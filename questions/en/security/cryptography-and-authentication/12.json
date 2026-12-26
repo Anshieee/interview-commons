@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A site's table of user names and salted bcrypt password hashes is copied by an intruder. What should the site do about its users' passwords?",
+    "options": [
+      "Give every stored hash a new salt, which makes the table the intruder copied useless",
+      "Nothing: bcrypt hashes cannot be turned back into passwords, so the copy is useless",
+      "Make users choose new passwords, since weak ones can still be guessed against the hashes",
+      "Encrypt the hash column from now on, which also protects the copy that the intruder took"
+    ],
+    "answer": 2,
+    "explanation": "Slow, salted hashing makes guessing expensive, not impossible: common passwords fall quickly. Nothing done to the site's own table afterwards changes the copy the intruder already holds, so the passwords themselves have to change."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A login service allows 5 failed attempts per account in each quarter of an hour; the count starts again at every quarter hour. An attacker has a list of 12,000 likely passwords. At that rate, how many full days does it take to try the whole list against one account?",
+    "options": [
+      "5 days",
+      "100 days",
+      "2 days",
+      "25 days"
+    ],
+    "answer": 3,
+    "explanation": "A day has 24 × 4 = 96 quarter hours, so 96 × 5 = 480 attempts fit into a day. 12,000/480 = 25 days."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "An account is protected by a password plus a code from an authenticator app. The site's reset flow emails a link, and following the link sets a new password and signs the user in without asking for a code. What has the reset flow done to the account's protection?",
+    "options": [
+      "Nothing: the emailed link counts as the second factor, in place of the code",
+      "Nothing, as long as the link expires within a day and can be used only once",
+      "Strengthened it, because the link is much longer than a six-digit code",
+      "Reduced it to one factor: control of the mailbox is now enough to get in"
+    ],
+    "answer": 3,
+    "explanation": "An account is as strong as its weakest way in. If the reset path asks only for access to the mailbox, the second factor protects nothing against someone who has the mailbox; the code should still be required after the reset."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "When a user forgets their password, a site makes up a new one, emails it in plain text, and lets the user keep it for as long as they like. Which flow is better?",
+    "options": [
+      "Email the made-up password in two halves, sent a minute apart from different addresses",
+      "Email a single-use link that expires soon and lets the user choose a new password",
+      "Email the made-up password as an attached text file instead of in the message itself",
+      "Show the made-up password on the screen of whoever filled in the form"
+    ],
+    "answer": 1,
+    "explanation": "A password that sits in a mailbox for ever is a standing risk. A link that works once and for a short time leaves nothing useful behind, and the password the user then chooses never travels by email."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A Python service must create password reset tokens that nobody can predict. Which call is suitable?",
+    "options": [
+      "`str(uuid.uuid1())`",
+      "`random.randint(0, 10**12)`",
+      "`secrets.token_urlsafe(32)`",
+      "`hashlib.sha256(email.encode()).hexdigest()`"
+    ],
+    "answer": 2,
+    "explanation": "The `secrets` module draws from the operating system's secure random source. The `random` module is not meant for security, `uuid1` is built from the clock and the machine's address, and a hash of the email is the same every time and can be computed by anyone."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "The secret key with which a site signs its session tokens (an HMAC key) is found in a public file. The team replaces the key. What must happen to the tokens that were signed with the old key?",
+    "options": [
+      "They may run until they expire, since they were issued before the leak was found",
+      "They should be signed again with the new key and handed back to whoever presents them",
+      "All must be refused: with the old key, anyone could have made a valid token for any user",
+      "Only the tokens that belong to administrators need to be refused, since those carry the risk"
+    ],
+    "answer": 2,
+    "explanation": "With the signing key, an outsider can create a token for any account, and it looks exactly like a genuine one. Every token under the old key is therefore untrustworthy; re-signing them would bless forged tokens too, so users must sign in again."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Rashid's account is disabled in the staff directory at 17:00 on his last day. His session on the admin dashboard, opened that morning, lasts 7 days and is never checked against the directory. What follows, and what is the fix?",
+    "options": [
+      "He is locked out of the dashboard but can still reset his password; the fix is to delete his password",
+      "He can go on using the dashboard for days; disabling an account must also end its sessions",
+      "He can use the dashboard, but only to read; the fix is a longer session lifetime",
+      "Nothing: the sessions of a disabled account end by themselves at the same moment; no fix is needed"
+    ],
+    "answer": 1,
+    "explanation": "A session is a separate credential that was issued while the account was valid. Unless disabling the account also revokes it, or every request re-checks the account's status, it keeps working until it expires."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A webhook receiver checks a request's signature with `received == expected`. A reviewer asks for `hmac.compare_digest(received, expected)` instead. What does the change prevent?",
+    "options": [
+      "Working out the right value piece by piece from how long the comparison takes",
+      "The comparison failing for strings longer than 64 characters",
+      "The signature being read out of the server's memory after the comparison",
+      "Two different signatures being judged equal by accident when they share a first character"
+    ],
+    "answer": 0,
+    "explanation": "An ordinary comparison may stop at the first character that differs, so its running time hints at how much of a guess was right. `hmac.compare_digest` takes the same time wherever the difference lies."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A site limits login attempts strictly. Its database of salted password hashes is then stolen. Why does the login limit not protect the passwords now?",
+    "options": [
+      "It still protects them: every guess has to pass through the login page to be checked",
+      "Guesses are now tested against the stolen hashes on the attacker's own machines",
+      "A salted hash can be reversed directly once the salt stored beside it is known",
+      "The limit is switched off automatically when a copy of the database is made"
+    ],
+    "answer": 1,
+    "explanation": "Rate limiting works only on guesses sent to the server. With the hashes in hand, an attacker can test guesses offline as fast as the hash function allows, which is why that function should be slow."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "After each failed login a service makes the client wait before the next attempt: 1 second after the first failure, and twice as long as the time before after each further failure in a row. What do the waits after the first 10 failures in a row add up to?",
+    "options": [
+      "512 seconds",
+      "1,023 seconds",
+      "1,024 seconds",
+      "55 seconds"
+    ],
+    "answer": 1,
+    "explanation": "The waits are 1, 2, 4, ... up to $2^9 = 512$ seconds, and their sum is $2^{10} - 1 = 1023$ seconds, about 17 minutes. Doubling delays cost an honest user little and a guessing script a great deal."
+  }
+]

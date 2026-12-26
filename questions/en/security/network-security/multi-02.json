@@ -1,0 +1,196 @@
+[
+  {
+    "id": 1,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "Two internal services talk over mutual TLS. Which of these statements about mutual TLS are true?",
+    "options": [
+      "The client's certificate contains the client's private key",
+      "The traffic between the two services is left unencrypted, as only identities are checked",
+      "The server checks that the client's certificate chains to an authority it trusts",
+      "The client presents a certificate, as the server does",
+      "The client must hold the private key that matches its certificate"
+    ],
+    "answer": [
+      2,
+      3,
+      4
+    ],
+    "explanation": "Mutual TLS is ordinary TLS in which the client is authenticated by certificate as well: each side shows a certificate and proves that it holds the matching private key. The connection is encrypted as usual, and private keys never leave their owners."
+  },
+  {
+    "id": 2,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "A server is hit by a SYN flood. Which of these statements about this attack are true?",
+    "options": [
+      "It fills the server's table of half-open connections, so real clients cannot start new ones",
+      "SYN cookies let the server answer without keeping any state until the handshake is completed",
+      "The source addresses in the flood's packets are often forged",
+      "A valid TLS certificate on the server prevents it",
+      "It works only if the attacker sends more traffic than the server's link can carry"
+    ],
+    "answer": [
+      0,
+      1,
+      2
+    ],
+    "explanation": "A SYN flood exhausts memory set aside for unfinished handshakes, which takes little bandwidth, and the attacker never needs the replies, so the sources can be forged. SYN cookies remove the stored state; TLS begins only after the handshake that is under attack."
+  },
+  {
+    "id": 3,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "The only rule on a stateful firewall says that machines on the office side may start TCP connections to port 443 on the internet side. Which of these packets does the firewall pass?",
+    "options": [
+      "An ACK from an internet host that belongs to no connection in the firewall's table",
+      "A SYN from an internet host to port 443 of an office machine",
+      "A SYN-ACK from port 443 of an internet server, in reply to a SYN that an office machine sent to that port",
+      "A SYN from an office machine to port 443 of an internet server",
+      "A SYN from an office machine to port 25 of an internet server",
+      "Data that an internet server sends later on a connection which an office machine started to its port 443"
+    ],
+    "answer": [
+      2,
+      3,
+      5
+    ],
+    "explanation": "The firewall records each connection that the rule lets an office machine start, and passes later packets in either direction that belong to it. Packets that start a connection from outside, belong to no recorded connection or aim at another port match nothing."
+  },
+  {
+    "id": 4,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "From an airport's Wi-Fi, Joon-ho connects to a commercial VPN that carries all of his laptop's traffic. Which of these statements are true?",
+    "options": [
+      "The VPN's operator is able to see which servers he connects to",
+      "The VPN removes malware that is already on his laptop",
+      "The websites he visits see the VPN server's address, not the airport's",
+      "When he opens a plain `http://` site, the traffic between the VPN server and that site is unencrypted",
+      "The VPN stops a look-alike phishing site from collecting a password he types into it",
+      "People on the airport's network cannot read the contents of his traffic"
+    ],
+    "answer": [
+      0,
+      2,
+      3,
+      5
+    ],
+    "explanation": "The tunnel protects the stretch between the laptop and the VPN server, and the traffic leaves that server under the server's address. Beyond it the traffic is as it would have been, the operator stands where the airport stood, and a tunnel does nothing about malware or deception."
+  },
+  {
+    "id": 5,
+    "kind": "multi",
+    "difficulty": 1,
+    "text": "Which of these are sound steps when hardening a server that faces the internet?",
+    "options": [
+      "Turning off the host's own firewall because the network already has one",
+      "Switching off services that the server does not need",
+      "Installing security updates promptly",
+      "Replacing default passwords and removing default accounts",
+      "Running every service as `root` so that all of them can use the low-numbered ports"
+    ],
+    "answer": [
+      1,
+      2,
+      3
+    ],
+    "explanation": "Fewer services, fewer known flaws and no default logins leave an attacker less to work with. Dropping a layer of defence, or giving every service full control of the machine, does the opposite."
+  },
+  {
+    "id": 6,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "A domain publishes SPF, DKIM and DMARC records. Which of these statements are true?",
+    "options": [
+      "DMARC tells receiving servers what to do with mail that fails these checks",
+      "SPF and DKIM encrypt the body of a message so that only the recipient can read it",
+      "DKIM adds a signature to each message, which receivers check with a public key published in the domain's DNS",
+      "SPF lists the servers that are allowed to send mail for the domain",
+      "With all three in place, mail from a look-alike domain that publishes its own valid records is rejected"
+    ],
+    "answer": [
+      0,
+      2,
+      3
+    ],
+    "explanation": "The three records let receivers verify that mail claiming to come from the domain really does, and say how to treat mail that does not. They encrypt nothing, and they say nothing about a different domain that merely looks similar."
+  },
+  {
+    "id": 7,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "A company splits its network into three segments: office PCs, application servers and database servers. Staff use the application over HTTPS (port 443). The application queries the databases on port 5432. Database administrators log in to the database servers over SSH (port 22) from one bastion host. Which of these flows should the firewalls between the segments allow?",
+    "options": [
+      "Office PCs to application servers, port 22",
+      "The bastion host to database servers, port 22",
+      "Office PCs to application servers, port 443",
+      "Application servers to database servers, port 5432",
+      "Database servers to any address on the internet, any port",
+      "Office PCs to database servers, port 5432"
+    ],
+    "answer": [
+      1,
+      2,
+      3
+    ],
+    "explanation": "Each allowed flow matches one stated need: staff to the application, the application to its databases, and administrators through the bastion. Nothing in the description needs office PCs to reach a database or an SSH port, or databases to reach the internet."
+  },
+  {
+    "id": 8,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "An intrusion detection system (IDS) watches a copy of the traffic; an intrusion prevention system (IPS) sits in the traffic's path. Which of these statements are true of both?",
+    "options": [
+      "It can raise an alert when traffic matches a known attack pattern",
+      "It can drop a malicious packet before the packet reaches its target",
+      "If it fails, the traffic it was watching may stop flowing",
+      "It cannot inspect the content of encrypted traffic that it has no means to decrypt",
+      "Its list of attack patterns has to be kept up to date"
+    ],
+    "answer": [
+      0,
+      3,
+      4
+    ],
+    "explanation": "Both recognise attacks in the same ways and share the same blind spots. Only a device in the path can drop a packet, and only a device in the path can take the traffic down with it."
+  },
+  {
+    "id": 9,
+    "kind": "multi",
+    "difficulty": 1,
+    "text": "A simple packet filter decides on the header fields of each packet and nothing else. Which of these can it base a rule on?",
+    "options": [
+      "The source IP address",
+      "The destination port",
+      "The name of the user who is signed in to the web application",
+      "Whether the packet is TCP or UDP",
+      "Whether the body of an HTTPS request contains a SQL injection string"
+    ],
+    "answer": [
+      0,
+      1,
+      3
+    ],
+    "explanation": "Addresses, ports and the protocol are fields in the IP and transport headers. Who is signed in and what a request contains belong to the application's data, which here is also encrypted."
+  },
+  {
+    "id": 10,
+    "kind": "multi",
+    "difficulty": 3,
+    "text": "A rule must admit the hosts 10.8.4.20 and 10.8.7.200 but not the host 10.8.8.1. Which of these source ranges do that?",
+    "options": [
+      "10.8.4.0/24",
+      "10.8.4.0/22",
+      "10.8.0.0/21",
+      "10.8.4.0/23",
+      "10.8.0.0/20",
+      "10.8.6.0/23"
+    ],
+    "answer": [
+      1,
+      2
+    ],
+    "explanation": "10.8.4.0/22 covers 10.8.4.0 to 10.8.7.255 and 10.8.0.0/21 covers 10.8.0.0 to 10.8.7.255: both hold the two wanted hosts and stop before 10.8.8.1. The /20 runs on to 10.8.15.255, and each of the smaller ranges misses one of the wanted hosts."
+  }
+]

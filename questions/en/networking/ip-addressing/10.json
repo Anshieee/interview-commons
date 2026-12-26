@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "What is the shortest form of the IPv6 address fe80:0000:0000:0000:0202:b3ff:fe1e:8329?",
+    "options": [
+      "fe80:0:202:b3ff:fe1e:8329",
+      "fe80::202:b3ff:fe1e:8329",
+      "fe80::0202:b3ff:fe1e:8329",
+      "fe8::202:b3ff:fe1e:8329"
+    ],
+    "answer": 1,
+    "explanation": "The three all-zero groups become `::`, and the leading zero of 0202 is dropped. Zeros at the end of a group, as in fe80, must stay."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "In the address 2001:db8:a::5:1, how many all-zero groups does the `::` stand for?",
+    "options": [
+      "3",
+      "5",
+      "4",
+      "2"
+    ],
+    "answer": 0,
+    "explanation": "An IPv6 address has eight groups. Five are written (2001, db8, a, 5 and 1), so the `::` stands for 8 − 5 = 3 groups of zeros."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "In one office the default gateway always takes the last usable address. The hosts are in 172.18.64.0/19. What is the gateway's address?",
+    "options": [
+      "172.18.127.254",
+      "172.18.95.254",
+      "172.18.64.254",
+      "172.18.95.255"
+    ],
+    "answer": 1,
+    "explanation": "A /19 spans 32 values of the third octet, 64 to 95, so the broadcast is 172.18.95.255. The last usable address is one below it: 172.18.95.254."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "How many addresses in all, counting the network and broadcast addresses, are in the block 10.32.0.0/11?",
+    "options": [
+      "1,048,576",
+      "2,097,150",
+      "2,097,152",
+      "4,194,304"
+    ],
+    "answer": 2,
+    "explanation": "A /11 leaves 32 − 11 = 21 host bits, so the block holds $2^{21} = 2,097,152$ addresses."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Amara's laptop gets 172.19.141.9/20 from DHCP. Which network is it on?",
+    "options": [
+      "172.19.136.0",
+      "172.19.141.0",
+      "172.19.128.0",
+      "172.19.140.0"
+    ],
+    "answer": 2,
+    "explanation": "A /20 leaves 4 bits of the third octet for hosts, so networks step by 16 there. 141 falls in the block 128 to 143, so the network is 172.19.128.0."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Kenji's PC is 172.24.9.200 with a /23 prefix. At which address does his subnet start?",
+    "options": [
+      "172.24.8.0",
+      "172.24.0.0",
+      "172.24.9.0",
+      "172.24.9.128"
+    ],
+    "answer": 0,
+    "explanation": "A /23 leaves one bit of the third octet for hosts, so subnets start on even values there. 9 belongs with 8, so the subnet starts at 172.24.8.0."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "In the subnet 198.51.100.16/28, which address is the last one a host can use?",
+    "options": [
+      "198.51.100.31",
+      "198.51.100.32",
+      "198.51.100.29",
+      "198.51.100.30"
+    ],
+    "answer": 3,
+    "explanation": "A /28 holds 16 addresses, 16 to 31. 31 is the broadcast, so the last host address is 198.51.100.30."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A host is 172.25.37.10 with the mask 255.255.252.0. What is the usable host range of its subnet?",
+    "options": [
+      "172.25.36.1 to 172.25.39.254",
+      "172.25.32.1 to 172.25.39.254",
+      "172.25.36.1 to 172.25.37.254",
+      "172.25.37.1 to 172.25.37.254"
+    ],
+    "answer": 0,
+    "explanation": "255.255.252.0 is /22, so networks step by 4 in the third octet and 37 is in the block 36 to 39. The subnet runs from 172.25.36.0 to 172.25.39.255, leaving hosts 172.25.36.1 to 172.25.39.254."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Four subnets must hold 500, 120, 60 and 2 hosts. Which list gives the longest prefix that fits each, in that order?",
+    "options": [
+      "/22, /25, /26, /30",
+      "/23, /25, /27, /30",
+      "/23, /25, /26, /30",
+      "/23, /24, /25, /30"
+    ],
+    "answer": 2,
+    "explanation": "Usable addresses are 510 in a /23, 126 in a /25, 62 in a /26 and 2 in a /30. Each is the smallest size that still holds 500, 120, 60 and 2 hosts."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "The multicast address ff02:0000:0000:0000:0000:0001:ff00:0042 is written as briefly as possible. Which is it?",
+    "options": [
+      "ff02:0:1:ff00:42",
+      "ff02::1:ff:42",
+      "ff2::1:ff00:42",
+      "ff02::1:ff00:42"
+    ],
+    "answer": 3,
+    "explanation": "The four zero groups become `::`, 0001 becomes 1 and 0042 becomes 42. The zeros in ff02 and ff00 are not leading zeros, so they stay."
+  }
+]

@@ -1,0 +1,143 @@
+[
+  {
+    "id": 1,
+    "kind": "order",
+    "difficulty": 2,
+    "text": "One column of a query is a moving total over the current row and the two before it, worked out separately for each region. Put the five pieces of that column in the order they must be written.",
+    "options": [
+      "`SUM(amount) OVER (`",
+      "`PARTITION BY region`",
+      "`ORDER BY sold_on`",
+      "`ROWS BETWEEN 2 PRECEDING AND CURRENT ROW`",
+      "`) AS moving_total`"
+    ],
+    "explanation": "Inside OVER the order is fixed: PARTITION BY, then ORDER BY, then the frame clause. The function stands before OVER and the alias after the closing bracket."
+  },
+  {
+    "id": 2,
+    "kind": "order",
+    "difficulty": 3,
+    "text": "Table `entries`:\n| name | score |\n| --- | --- |\n| Hugo | 88 |\n| Isla | 92 |\n| Jun | 88 |\n| Kira | 75 |\n| Leo | 92 |\n```sql\nSELECT name, RANK() OVER (ORDER BY score DESC) AS pos\nFROM entries\nORDER BY pos DESC, name;\n```\nPut the five rows of the result in order, top row first.",
+    "options": [
+      "Kira, 5",
+      "Hugo, 3",
+      "Jun, 3",
+      "Isla, 1",
+      "Leo, 1"
+    ],
+    "explanation": "RANK gives equal scores the same number and then leaves a gap: Isla and Leo are 1, Hugo and Jun are 3, Kira is 5. The outer sort is by that rank from largest to smallest, with ties in name order."
+  },
+  {
+    "id": 3,
+    "kind": "order",
+    "difficulty": 2,
+    "text": "Table `shop_a`:\n| item | price |\n| --- | --- |\n| ink | 9 |\n| tape | 4 |\n| glue | 6 |\nTable `shop_b`:\n| item | price |\n| --- | --- |\n| ink | 9 |\n| tape | 5 |\n| clip | 6 |\n```sql\nSELECT item, price FROM shop_a\nUNION\nSELECT item, price FROM shop_b\nORDER BY price DESC, item;\n```\nThe query returns five rows. Put them in order, first row first.",
+    "options": [
+      "ink, 9",
+      "clip, 6",
+      "glue, 6",
+      "tape, 5",
+      "tape, 4"
+    ],
+    "explanation": "UNION removes the repeated row (ink, 9) but keeps both tape rows, because their prices differ. The five rows are sorted by price descending, and the tie at 6 is settled by item: clip before glue."
+  },
+  {
+    "id": 4,
+    "kind": "order",
+    "difficulty": 1,
+    "text": "Table `gauges`:\n| tag | drift |\n| --- | --- |\n| g1 | -7 |\n| g2 | 3 |\n| g3 | -1 |\n| g4 | 5 |\n| g5 | -9 |\n```sql\nSELECT tag FROM gauges ORDER BY ABS(drift);\n```\nIn what order are the gauges listed? Put them first to last.",
+    "options": [
+      "g3",
+      "g2",
+      "g4",
+      "g1",
+      "g5"
+    ],
+    "explanation": "ABS drops the sign, so the keys are 7, 3, 1, 5 and 9. In rising order: 1, 3, 5, 7, 9."
+  },
+  {
+    "id": 5,
+    "kind": "order",
+    "difficulty": 1,
+    "text": "The six lines of one query were cut apart and mixed up. Put them back in the order in which they have to be written.",
+    "options": [
+      "`SELECT region, COUNT(*) AS shops`",
+      "`FROM shops`",
+      "`WHERE floor_area > 80`",
+      "`GROUP BY region`",
+      "`HAVING COUNT(*) >= 3`",
+      "`ORDER BY shops DESC`"
+    ],
+    "explanation": "The written order is fixed: SELECT, FROM, WHERE, GROUP BY, HAVING, ORDER BY. It is not the order of evaluation, which starts at FROM."
+  },
+  {
+    "id": 6,
+    "kind": "order",
+    "difficulty": 2,
+    "text": "A condition is written with no brackets. Put these operators in their order of precedence in standard SQL, from the one applied first to the one applied last.",
+    "options": [
+      "`*`",
+      "`+`",
+      "`=`",
+      "`NOT`",
+      "`AND`",
+      "`OR`"
+    ],
+    "explanation": "Arithmetic is done first, multiplication before addition, and then the comparisons. NOT is applied next, then AND, and OR last, so `a = 1 OR b = 2 AND c = 3` means `a = 1 OR (b = 2 AND c = 3)`."
+  },
+  {
+    "id": 7,
+    "kind": "order",
+    "difficulty": 3,
+    "text": "The `tips` column of a six-row table `shifts` holds 3, NULL, 3, 5, NULL and 8. Each expression below is put in `SELECT ... FROM shifts`. Put the expressions in order of the value returned, smallest first.",
+    "options": [
+      "`COUNT(DISTINCT tips)`",
+      "`COUNT(tips)`",
+      "`AVG(tips)`",
+      "`COUNT(*)`",
+      "`MAX(tips)`",
+      "`SUM(tips)`"
+    ],
+    "explanation": "Aggregates skip NULL, so they work on 3, 3, 5 and 8: three different values, COUNT(tips) = 4, AVG = 19 / 4 = 4.75, MAX = 8 and SUM = 19. Only COUNT(*) counts all 6 rows."
+  },
+  {
+    "id": 8,
+    "kind": "order",
+    "difficulty": 1,
+    "text": "An expression labels a score of 50 or more as a pass and any other score as a fail. Put its five parts in the order they are written.",
+    "options": [
+      "`CASE`",
+      "`WHEN score >= 50`",
+      "`THEN 'pass'`",
+      "`ELSE 'fail'`",
+      "`END`"
+    ],
+    "explanation": "A CASE expression opens with CASE, pairs each WHEN condition with a THEN result, may give an ELSE for everything else, and closes with END."
+  },
+  {
+    "id": 9,
+    "kind": "order",
+    "difficulty": 2,
+    "text": "Table `scores`:\n| player | team | goals |\n| --- | --- | --- |\n| Ines | red | 3 |\n| Jomo | blue | 5 |\n| Kai | red | 4 |\n| Lior | green | 6 |\n| Mina | blue | 3 |\n| Nuno | gold | 2 |\n| Omar | green | 5 |\n```sql\nSELECT team, SUM(goals) AS total\nFROM scores\nGROUP BY team\nORDER BY total DESC;\n```\nPut the teams in the order the query lists them, first row first.",
+    "options": [
+      "green",
+      "blue",
+      "red",
+      "gold"
+    ],
+    "explanation": "The totals are red 3 + 4 = 7, blue 5 + 3 = 8, green 6 + 5 = 11 and gold 2. ORDER BY may use the alias `total`, and DESC puts 11 first."
+  },
+  {
+    "id": 10,
+    "kind": "order",
+    "difficulty": 3,
+    "text": "Table `authors`:\n| id | name |\n| --- | --- |\n| 1 | Farah |\n| 2 | Goran |\n| 3 | Hana |\n| 4 | Imre |\n| 5 | Jude |\nTable `books`:\n| book_id | author_id |\n| --- | --- |\n| 101 | 1 |\n| 102 | 3 |\n| 103 | 1 |\n| 104 | 2 |\n| 105 | 3 |\n| 106 | 5 |\n| 107 | 3 |\n| 108 | 5 |\n```sql\nSELECT a.name\nFROM authors AS a\nJOIN books AS b ON b.author_id = a.id\nGROUP BY a.id, a.name\nORDER BY COUNT(*) DESC, a.name;\n```\nThe query returns four rows. Put the names in the order returned, first row first.",
+    "options": [
+      "Hana",
+      "Farah",
+      "Jude",
+      "Goran"
+    ],
+    "explanation": "Imre has no book, so the inner join leaves him out. Hana has 3 books, Farah and Jude 2 each and Goran 1; the tie at 2 is settled by name, Farah before Jude."
+  }
+]

@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Ines's team keeps the production database password in `settings.py`, committed to a private Git repository. \"The repository is private, so the password is safe,\" she says. What is the main weakness of this?",
+    "options": [
+      "Only that a file is harder to edit than a deployment setting would be; there is no security difference",
+      "A private repository is still indexed by public search engines, which will sooner or later publish the file",
+      "Nothing: a secret is exactly as safe as the code that uses it, and the code is private",
+      "Every clone, backup and build system that holds the repository now holds the password too"
+    ],
+    "answer": 3,
+    "explanation": "A secret in source code is copied to every place the code goes: laptops, build servers, backups and old commits. Keeping it outside the code, in a secrets manager or in settings supplied at deployment, limits who holds it and lets it be changed without a commit."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A database product's installer sets it up to accept connections from any network address, with an administrator account that has no password, \"so that it works at once\". Which default would be secure?",
+    "options": [
+      "Accept connections from anywhere, but on an unusual port number",
+      "Accept connections from anywhere, with the password `admin` that the manual tells users to change",
+      "Accept connections from the local machine only, and require a password to be set during installation",
+      "Accept connections from anywhere, and print a reminder at the end of installation to set a password later"
+    ],
+    "answer": 2,
+    "explanation": "Many installations are never changed after the first day, so the first day's settings must already be safe. Opening the database to other machines should be a deliberate step taken by someone who has set a password."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "On Monday Kofi commits a file holding a payment provider's secret key. On Tuesday he notices, deletes the line and pushes a new commit. The repository has six other contributors. What is the state of the key now?",
+    "options": [
+      "Exposed only until Git's next clean-up run, which throws away superseded commits",
+      "Still exposed: Monday's commit remains in the history and in every clone",
+      "Safe: the newest commit no longer contains it, and Git hands out only the newest commit",
+      "Safe as soon as all six contributors have pulled Tuesday's commit into their clones"
+    ],
+    "answer": 1,
+    "explanation": "A new commit does not erase an older one: anyone with the repository can read Monday's version. The only step that makes the key harmless is revoking it at the provider and issuing a new one."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A help-desk tool defines this role.\n| Role | View orders | Refund an order | Create staff accounts |\n| --- | --- | --- | --- |\n| Support agent | yes | yes | yes |\nSupport agents answer customers' questions about orders and issue refunds. New staff accounts are created by the two team managers only. Which permission breaks the principle of least privilege?",
+    "options": [
+      "Create staff accounts",
+      "View orders",
+      "None: a role should hold every permission, in case it is needed one day",
+      "Refund an order"
+    ],
+    "answer": 0,
+    "explanation": "Least privilege gives a role the rights its work needs and no others. Agents need to view and refund orders, but creating staff accounts is not part of their work, and a stolen agent login could use it to make new accounts."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "At 09:10 Tomasz sees that a colleague pasted a live cloud access key into a public chat channel at 08:40. Which action comes first?",
+    "options": [
+      "Write the incident report, and decide about the key afterwards",
+      "Watch the account for a week to see whether anybody uses the key",
+      "Delete the chat message and carry on, since few people will have seen it",
+      "Revoke the key at the provider, so that it stops working"
+    ],
+    "answer": 3,
+    "explanation": "A leaked key is dangerous for as long as it works, so making it useless comes before everything else. Deleting the message does not undo copies already taken; investigation and reporting follow the revocation."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "On a Linux server the file `server.key`, a TLS private key, is owned by `root` and has the permissions `rw-r--r--`. The web service runs as the user `www`. Who can read the key?",
+    "options": [
+      "Every user account on the server",
+      "Only `root`",
+      "Only `root` and the members of the file's group",
+      "Only `root` and `www`"
+    ],
+    "answer": 0,
+    "explanation": "`rw-r--r--` means that the owner may read and write, the group may read, and all other users may read too. A private key should be readable only by the account that needs it, for example `rw-------` with the right owner."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A project's build system runs the test suite for every pull request, including those sent by strangers. The test job's settings include the key used to deploy to production, although the job never deploys. What is the risk, and the fix?",
+    "options": [
+      "Strangers can see the test results, which name the key; make the results private and leave the key where it is",
+      "There is no risk, since test code cannot read a job's settings; no change is needed",
+      "The key may wear out sooner because it is read on every run; issue a key with a longer life",
+      "Code in a stranger's pull request runs in the job and can read the key; only the deploy job should hold it"
+    ],
+    "answer": 3,
+    "explanation": "A test job executes whatever code the pull request contains, with access to everything the job was given. A job should receive only the secrets its own task needs, so an untrusted test run has nothing valuable to steal."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Which of these log lines for a failed login is both useful for investigating attacks and free of secrets?",
+    "options": [
+      "`WARN login failed`",
+      "`14:03:51 WARN login failed user=amara ip=198.51.100.7 reason=bad_password`",
+      "`14:03:51 WARN login failed user=amara tried=Sunfl0wer2 ip=198.51.100.7`",
+      "`14:03:51 WARN login failed user=amara session_cookie=7f3a9c21e0 ip=198.51.100.7`"
+    ],
+    "answer": 1,
+    "explanation": "A good security log says when, who, from where and why, and holds nothing that could be replayed. A mistyped password is often one character away from the real one, and a cookie value can be reused."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A secrets manager is set to replace a service's database password automatically every 30 days. What does regular rotation chiefly limit?",
+    "options": [
+      "How many services may read the password at the same moment",
+      "How long a password that leaked unnoticed stays usable",
+      "How often the database has to be backed up",
+      "How many characters the password needs to have to be safe"
+    ],
+    "answer": 1,
+    "explanation": "Rotation puts an upper limit on the life of any copy of the secret, including copies nobody knows about. It does not replace revoking a secret at once when a leak is known."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "To avoid surprises, a team pins every dependency to an exact version and then never updates any of them. What risk have they accepted?",
+    "options": [
+      "Two builds of the same commit installing different versions",
+      "Receiving a hijacked new release automatically at the next build, without any review",
+      "Staying on versions whose flaws become public while the fixes are never installed",
+      "None: a pinned version cannot contain a flaw that was unknown on the day it was pinned"
+    ],
+    "answer": 2,
+    "explanation": "Pinning stops unexpected changes, but a flaw already inside the pinned version stays there until someone updates. Pinning has to go together with regular, reviewed updates."
+  }
+]

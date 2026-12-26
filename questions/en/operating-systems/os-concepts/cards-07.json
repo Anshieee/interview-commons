@@ -1,0 +1,72 @@
+[
+  {
+    "id": 1,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "What are the states a process goes through during its life?",
+    "explanation": "A process starts in the new state while it is being created, then moves to ready, where it waits for the CPU. When the scheduler picks it, it becomes running. From running it can go back to ready if it is preempted, go to waiting (also called blocked) if it needs I/O or an event, or go to terminated when it finishes. A waiting process returns to ready, not directly to running, once its event happens. Knowing these transitions helps explain why a program that does a lot of disk or network I/O spends most of its time blocked rather than using the CPU."
+  },
+  {
+    "id": 2,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Explain starvation in CPU scheduling to a junior with an example, and how aging fixes it.",
+    "explanation": "Imagine a priority scheduler where a long report job has priority 10 and a steady stream of small jobs keeps arriving with priority 1, where lower numbers run first. As long as small jobs keep coming, the report job is never picked, even though it is ready to run; that is starvation. Aging fixes this by slowly raising the priority of a process the longer it waits, for example by one level every second. Eventually the report job's priority beats the newcomers and it gets the CPU. The same idea of rewarding waiting time is used in disk and network schedulers to keep the system fair."
+  },
+  {
+    "id": 3,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "What is a device driver?",
+    "explanation": "A device driver is a piece of software, usually running inside the kernel, that knows how to talk to one particular kind of hardware such as a printer, a network card or a disk controller. It translates general requests from the operating system, like read this block or send this packet, into the exact commands and register writes that the device understands. This lets the rest of the system use a common interface without knowing the details of every device. The pitfall is that a buggy driver runs with kernel privileges, so it can crash or freeze the whole machine, which is why many system crashes are traced back to drivers."
+  },
+  {
+    "id": 4,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "In a system you built, a low-priority logging thread almost never gets CPU time when the machine is busy, so its buffer fills up and log lines are lost. What is happening, and how would you fix it?",
+    "explanation": "This is starvation under strict priority scheduling: as long as any higher-priority thread is ready, the low-priority one is never picked. One fix inside a scheduler is aging, which slowly raises the priority of a thread the longer it waits, so it eventually runs. In application code it is usually simpler not to depend on priorities for correctness, and to give the logging thread a normal priority with a bounded queue. You also need a clear policy for a full buffer, such as blocking the writer briefly, dropping debug lines first, or counting how many lines were dropped. The general lesson is that priorities decide who goes first, but they should not decide whether a needed task ever runs."
+  },
+  {
+    "id": 5,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is DMA, and why is it useful?",
+    "explanation": "Direct Memory Access lets a device such as a disk or network card copy a block of data straight into main memory without the CPU moving every byte. The CPU only sets up the transfer by telling the DMA controller the memory address, the size and the direction, and then goes on with other work. When the whole block has been copied, the controller raises a single interrupt to say it is done. Without DMA the CPU would have to read each word from the device and write it to memory, which wastes a lot of cycles on large transfers. The small cost is that the device and the CPU now compete for the memory bus while the transfer runs."
+  },
+  {
+    "id": 6,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Compare contiguous, linked and indexed allocation of file blocks on disk. Where is each a good fit?",
+    "explanation": "Contiguous allocation stores a file in one run of adjacent blocks, so reading it sequentially or jumping to any block is very fast, but files are hard to grow and free space becomes fragmented. Linked allocation stores a pointer in each block to the next one, so a file can grow into any free block, but reaching block 1000 means following 999 pointers and one damaged pointer loses the rest of the file. Indexed allocation keeps all block addresses of a file in an index block, like the inode in Unix, giving direct access to any block without needing contiguous space. Contiguous allocation still suits read-only media like CDs, the FAT file system is a linked scheme with the links moved into a table, and most modern file systems use indexing, often with extents that combine it with contiguous runs."
+  },
+  {
+    "id": 7,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "What is the difference between concurrency and parallelism?",
+    "explanation": "Concurrency means dealing with several tasks at once by making progress on each over overlapping periods of time, even if only one runs at any instant. Parallelism means actually running several tasks at the same instant, which needs multiple cores or processors. A single-core CPU can be concurrent by switching quickly between threads, but it cannot be parallel. A web server handling many slow network requests on one thread with async I/O is concurrent, while splitting a large image across eight cores to process it is parallel. Concurrency is about structure and responsiveness, and parallelism is about speed."
+  },
+  {
+    "id": 8,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What happens inside the operating system when a program calls open() and then read() on a file?",
+    "explanation": "On open, the kernel walks the path one directory at a time, using its cache of directory entries, to find the file's inode, and checks the permissions against the process's user. It then creates an open file entry holding the current offset and access mode and returns a file descriptor pointing to it. On read, the kernel uses the offset to work out which blocks are needed and looks for them in the page cache. If they are there, it simply copies the bytes into the user's buffer; if not, it asks the disk driver to read them, blocks the process until the I/O completes, and then copies. Finally it advances the offset, so the next read continues where this one stopped."
+  },
+  {
+    "id": 9,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "What do fork() and exec() do in Unix, and what is copy-on-write?",
+    "explanation": "fork() creates a new child process that is an almost exact copy of the parent; it returns zero in the child and the child's process ID in the parent. exec() replaces the current process's program with a new program from disk, keeping the same process ID. A shell runs a command by calling fork() and then exec() in the child, while the parent waits. Copying all of the parent's memory on every fork would be wasteful, so modern systems use copy-on-write: parent and child share the same physical pages marked read-only, and a page is copied only when one of them writes to it. This makes fork() fast, especially when exec() follows immediately and most pages are never copied."
+  },
+  {
+    "id": 10,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "What is a zombie process?",
+    "explanation": "In Unix-like systems a zombie is a process that has finished running but still has an entry in the process table, because its parent has not yet read its exit status with wait(). It uses no CPU or memory apart from that entry. Once the parent calls wait(), the entry is removed. If many zombies build up, the system can run out of process IDs; if the parent dies, the orphan is adopted by init, which reaps it."
+  }
+]

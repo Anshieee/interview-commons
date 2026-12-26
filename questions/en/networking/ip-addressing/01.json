@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What is the broadcast address of the subnet that holds host 172.16.45.130/26?",
+    "options": [
+      "172.16.45.191",
+      "172.16.45.255",
+      "172.16.45.192",
+      "172.16.45.190"
+    ],
+    "answer": 0,
+    "explanation": "A /26 makes blocks of 64 in the last octet (0, 64, 128, 192); 130 lies in 128-191, so the broadcast is the last address, 172.16.45.191."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A Windows PC set to obtain an address automatically finds no DHCP server. From which block does it give itself an address?",
+    "options": [
+      "192.168.0.0/16",
+      "169.254.0.0/16",
+      "10.0.0.0/8",
+      "127.0.0.0/8"
+    ],
+    "answer": 1,
+    "explanation": "This is automatic private IP addressing (APIPA), which uses the link-local block 169.254.0.0/16."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A single subnet must hold 500 hosts. What is the longest prefix (smallest subnet) that can do this?",
+    "options": [
+      "/25",
+      "/23",
+      "/24",
+      "/22"
+    ],
+    "answer": 1,
+    "explanation": "/24 gives only 254 hosts; /23 has 9 host bits, 2⁹ - 2 = 510, which is enough."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "The masks 255.255.255.128, 255.255.255.192, 255.255.255.224 and 255.255.255.240 follow a pattern. Which mask comes next?",
+    "options": [
+      "255.255.255.248",
+      "255.255.255.244",
+      "255.255.255.252",
+      "255.255.255.250"
+    ],
+    "answer": 0,
+    "explanation": "Each mask turns on one more bit: 128, 128 + 64, + 32, + 16, so the next adds 8: 240 + 8 = 248 (/29)."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Which of these IPv4 addresses belongs to a private (RFC 1918) range?",
+    "options": [
+      "172.20.1.1",
+      "172.32.1.1",
+      "11.0.0.1",
+      "192.169.1.1"
+    ],
+    "answer": 0,
+    "explanation": "The private ranges are 10.0.0.0/8, 172.16.0.0/12 (172.16-172.31) and 192.168.0.0/16; only 172.20.1.1 falls inside one."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A telecom uses /30 subnets for its point-to-point links. How many /30 subnets fit in one /24 block?",
+    "options": [
+      "32",
+      "128",
+      "64",
+      "62"
+    ],
+    "answer": 2,
+    "explanation": "There are 30 - 24 = 6 extra bits, so $2^6$ = 64 subnets, each with 2 usable hosts."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A router must advertise the eight networks 192.168.32.0/24 to 192.168.39.0/24 as a single route. What is the summary route?",
+    "options": [
+      "192.168.0.0/16",
+      "192.168.32.0/22",
+      "192.168.32.0/20",
+      "192.168.32.0/21"
+    ],
+    "answer": 3,
+    "explanation": "Eight /24s are $2^3$ networks, so 3 bits come off the prefix: 24 - 3 = 21; 32 is a multiple of 8, so the block starts cleanly at 192.168.32.0."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What is the last usable host address in 192.168.1.0/28?",
+    "options": [
+      "192.168.1.30",
+      "192.168.1.16",
+      "192.168.1.14",
+      "192.168.1.15"
+    ],
+    "answer": 2,
+    "explanation": "A /28 holds 16 addresses, 192.168.1.0-15; .15 is the broadcast, so the last usable host is .14."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Are the hosts 10.20.30.62 and 10.20.30.65 on the same /26 subnet?",
+    "options": [
+      "It cannot be told without the default gateway",
+      "Yes: both are in 10.20.30.64/26",
+      "Yes: both are in 10.20.30.0/26",
+      "No: one is in 10.20.30.0/26 and the other in 10.20.30.64/26"
+    ],
+    "answer": 3,
+    "explanation": "A /26 cuts the last octet at multiples of 64; 62 falls in 0-63 and 65 in 64-127, so they sit in different subnets even though the numbers are close."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Which address can an office use inside its own LAN as a private address?",
+    "options": [
+      "172.32.4.10",
+      "172.18.4.10",
+      "192.169.1.1",
+      "11.0.0.5"
+    ],
+    "answer": 1,
+    "explanation": "The private ranges are 10.0.0.0/8, 172.16.0.0/12 (172.16 to 172.31) and 192.168.0.0/16; only 172.18.4.10 is inside one."
+  }
+]

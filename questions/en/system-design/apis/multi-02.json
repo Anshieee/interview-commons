@@ -1,0 +1,221 @@
+[
+  {
+    "id": 1,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "Which statements about API styles are true?",
+    "options": [
+      "A gRPC service is described in a `.proto` file from which client code is generated",
+      "A GraphQL API is usually served from a single endpoint",
+      "gRPC messages are plain JSON text by default",
+      "gRPC by default encodes messages with Protocol Buffers and runs over HTTP/2",
+      "REST `GET` responses can be stored by ordinary HTTP caches",
+      "A GraphQL client names the fields it wants in its query"
+    ],
+    "answer": [
+      0,
+      1,
+      3,
+      4,
+      5
+    ],
+    "explanation": "GraphQL sends queries that list the wanted fields to one endpoint. gRPC generates clients from a `.proto` definition and sends binary Protocol Buffers messages, not JSON, over HTTP/2. REST uses plain HTTP, so `GET` responses work with HTTP caching."
+  },
+  {
+    "id": 2,
+    "kind": "multi",
+    "difficulty": 3,
+    "text": "A server answers `GET /docs/9` with `ETag: \"v7\"`. Later the client sends the same `GET` with `If-None-Match: \"v7\"`. Which statements are true?",
+    "options": [
+      "If it has changed, the server answers 200 with the new document and a new `ETag`",
+      "A 304 tells the client to throw its stored copy away",
+      "If the document is unchanged, the server answers 304 Not Modified with no body",
+      "A 304 saves sending the body but still costs a round trip",
+      "Sending `If-Match: \"v7\"` with a `PUT` lets the server refuse with 412 if the document has changed since"
+    ],
+    "answer": [
+      0,
+      2,
+      3,
+      4
+    ],
+    "explanation": "`If-None-Match` asks for the document only if its tag differs: a match gives 304 and the client goes on using its copy, a mismatch gives 200 with fresh content. `If-Match` is the opposite test, used to stop an update from overwriting someone else's change."
+  },
+  {
+    "id": 3,
+    "kind": "multi",
+    "difficulty": 3,
+    "text": "A token bucket holds at most 10 tokens, gains 2 tokens per second and starts full; each request uses one token or is refused. A client sends 30 requests at once, then keeps sending 4 requests per second. Which statements are true?",
+    "options": [
+      "Over a long time the client cannot average more than 2 accepted requests per second",
+      "After that, 2 of every 4 requests per second are accepted",
+      "If the client then pauses for 5 seconds, the bucket is full again",
+      "If the client pauses for a minute, it can then have 120 requests accepted at once",
+      "Of the first 30 requests, 10 are accepted and 20 refused"
+    ],
+    "answer": [
+      0,
+      1,
+      2,
+      4
+    ],
+    "explanation": "The full bucket pays for 10 requests, after which only the refill of 2 tokens a second is available. Five seconds of refill is 10 tokens, and the bucket never holds more than 10 however long the pause."
+  },
+  {
+    "id": 4,
+    "kind": "multi",
+    "difficulty": 3,
+    "text": "A queue delivers each `payment.captured` message at least once, so a consumer sometimes receives the same message twice. Which handlers still leave correct data after a repeat?",
+    "options": [
+      "One that stores the message id under a unique constraint in the same transaction as its changes, and skips ids already stored",
+      "One that inserts or overwrites a single row keyed by the payment's id",
+      "One that adds a new row to the ledger on every delivery",
+      "One that runs `balance = balance + amount` with no check for repeats",
+      "One that sets the order's status to `PAID`"
+    ],
+    "answer": [
+      0,
+      1,
+      4
+    ],
+    "explanation": "A handler is safe under at-least-once delivery if it is idempotent: it either remembers which messages it has handled or writes a result that is the same when written twice. Adding to a balance or appending a row counts the payment twice."
+  },
+  {
+    "id": 5,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "Service A calls service B on every request. B slows down until each call takes 30 seconds, and A, which sets no timeout, soon has all 200 of its worker threads stuck waiting for B. Which measures protect A?",
+    "options": [
+      "A timeout of one second on calls to B",
+      "A circuit breaker that stops calling B for a while after repeated failures",
+      "Retrying every failed call to B five times straight away",
+      "A cap on how many of A's threads may be waiting for B at once",
+      "Letting each call to B wait for as long as it needs"
+    ],
+    "answer": [
+      0,
+      1,
+      3
+    ],
+    "explanation": "A timeout frees a thread quickly, a circuit breaker fails fast while B is unhealthy, and a cap (a bulkhead) keeps threads free for other work. Immediate retries multiply the load on B, and unlimited waiting is what caused the trouble."
+  },
+  {
+    "id": 6,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "Leilani's client sends a `GET` request and receives an error. For which responses is sending exactly the same request again after a pause a sensible thing to do?",
+    "options": [
+      "504 Gateway Timeout",
+      "503 Service Unavailable",
+      "403 Forbidden",
+      "429 Too Many Requests",
+      "400 Bad Request"
+    ],
+    "answer": [
+      0,
+      1,
+      3
+    ],
+    "explanation": "503, 504 and 429 describe a passing condition: the service is overloaded, an upstream was slow, or the client must slow down. A malformed or forbidden request fails in the same way each time it is repeated unchanged."
+  },
+  {
+    "id": 7,
+    "kind": "multi",
+    "difficulty": 1,
+    "text": "Which of these jobs are commonly done by an API gateway in front of a set of microservices?",
+    "options": [
+      "Running each service's database schema migrations",
+      "Checking the caller's token",
+      "Routing each request to the service that owns its path",
+      "Compiling each service",
+      "Limiting how many requests each client may send"
+    ],
+    "answer": [
+      1,
+      2,
+      4
+    ],
+    "explanation": "A gateway is the single entry point: it routes, authenticates and rate-limits. Migrations and builds belong to each service's own deployment pipeline."
+  },
+  {
+    "id": 8,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "A web page at `https://app.example` calls an API at `https://api.example` from the browser. Which statements about CORS are true?",
+    "options": [
+      "CORS makes authentication on the API unnecessary",
+      "CORS stops a command-line HTTP client from calling the API",
+      "The browser, not the API server, stops the page's script from reading a response that lacks the needed headers",
+      "`Access-Control-Allow-Origin` in the response names the origin allowed to read it",
+      "A preflight check is sent with the `OPTIONS` method"
+    ],
+    "answer": [
+      2,
+      3,
+      4
+    ],
+    "explanation": "CORS is a browser rule: the server states in headers which origins may read its responses, and the browser enforces it, sometimes after an `OPTIONS` preflight. Other clients ignore it, so it is no replacement for authentication."
+  },
+  {
+    "id": 9,
+    "kind": "multi",
+    "difficulty": 1,
+    "text": "Which of these pairs of situation and HTTP status code match?",
+    "options": [
+      "The request body fails validation: 500 Internal Server Error",
+      "The resource has moved permanently to a new URL: 404 Not Found",
+      "A `POST` has created a new resource: 201 Created",
+      "The caller is logged in but lacks permission: 403 Forbidden",
+      "The request carries no credentials at all: 401 Unauthorized",
+      "The client has gone over its rate limit: 429 Too Many Requests"
+    ],
+    "answer": [
+      2,
+      3,
+      4,
+      5
+    ],
+    "explanation": "A body that fails validation is the client's fault, so it gets a 4xx code such as 400 or 422, and a permanent move is 301 or 308. The other four pairs are the standard meanings."
+  },
+  {
+    "id": 10,
+    "kind": "multi",
+    "difficulty": 1,
+    "text": "Which of these HTTP methods does the HTTP standard define as idempotent?",
+    "options": [
+      "`DELETE`",
+      "`PATCH`",
+      "`PUT`",
+      "`POST`",
+      "`HEAD`",
+      "`GET`"
+    ],
+    "answer": [
+      0,
+      2,
+      4,
+      5
+    ],
+    "explanation": "The standard defines `PUT`, `DELETE` and the safe methods, which include `GET` and `HEAD`, as idempotent: repeating the request has the same intended effect as sending it once. `POST` and `PATCH` carry no such promise."
+  },
+  {
+    "id": 11,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "Clients of a JSON API ignore fields they do not know. Which changes can be made without breaking those existing clients?",
+    "options": [
+      "Removing a field from a response",
+      "Adding a new endpoint",
+      "Changing a field from a number to a string",
+      "Adding a new optional field to a response",
+      "Renaming a field in a response",
+      "Adding an optional query parameter whose default keeps the old behaviour"
+    ],
+    "answer": [
+      1,
+      3,
+      5
+    ],
+    "explanation": "Additions that old clients can ignore are backward compatible. Removing, renaming or retyping a field takes away something those clients rely on."
+  }
+]

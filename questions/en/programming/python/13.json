@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this print?\n```python\nclass Point:\n    def __init__(self, x, y):\n        self.x, self.y = x, y\n    def __repr__(self):\n        return f\"Point({self.x}, {self.y})\"\n    def __str__(self):\n        return f\"({self.x}, {self.y})\"\n\np = Point(1, 2)\nprint(p, [p])\n```",
+    "options": [
+      "`Point(1, 2) [(1, 2)]`",
+      "`(1, 2) [(1, 2)]`",
+      "`(1, 2) [Point(1, 2)]`",
+      "`Point(1, 2) [Point(1, 2)]`"
+    ],
+    "answer": 2,
+    "explanation": "`print` shows an object with `__str__`. A list, however, shows each of its items with `__repr__`, so the same point appears as `Point(1, 2)` inside the brackets."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "What does this print?\n```python\ndef tagger(tag):\n    return lambda text: f\"<{tag}>{text}</{tag}>\"\n\nbold = tagger(\"b\")\ntag = \"i\"\nprint(bold(\"hi\"))\n```",
+    "options": [
+      "Nothing: it raises `NameError`",
+      "`<b>hi</b>`",
+      "`<i>hi</i>`",
+      "`<tag>hi</tag>`"
+    ],
+    "answer": 1,
+    "explanation": "The lambda closes over the parameter `tag` of the call `tagger(\"b\")`, which stays alive after `tagger` returns. The module-level `tag = \"i\"` is a different variable and is never looked at."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this print?\n```python\nclass Trace:\n    def __enter__(self):\n        return self\n    def __exit__(self, kind, value, tb):\n        print(\"exit\", end=\" \")\n\ntry:\n    with Trace():\n        1 / 0\nexcept ZeroDivisionError:\n    print(\"caught\")\n```",
+    "options": [
+      "`caught`",
+      "`caught exit`",
+      "`exit caught`",
+      "`exit`"
+    ],
+    "answer": 2,
+    "explanation": "`__exit__` runs as the exception leaves the block. It returns `None`, which is false, so the exception is not suppressed and goes on to the outer handler."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this print?\n```python\ndef counter():\n    count = 0\n    def bump():\n        nonlocal count\n        count += 1\n        return count\n    return bump\n\na = counter()\nb = counter()\na()\na()\nprint(a(), b())\n```",
+    "options": [
+      "`3 1`",
+      "`3 3`",
+      "`1 1`",
+      "`3 4`"
+    ],
+    "answer": 0,
+    "explanation": "Every call to `counter()` makes a separate `count`. `a` is on its third call, so it returns 3; `b` is on its first, so it returns 1."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this print?\n```python\nfrom contextlib import suppress\n\nsteps = []\nwith suppress(KeyError):\n    steps.append(1)\n    {}[\"missing\"]\n    steps.append(2)\nsteps.append(3)\nprint(steps)\n```",
+    "options": [
+      "`[1, 2, 3]`",
+      "`[1]`",
+      "`[1, 3]`",
+      "`[3]`"
+    ],
+    "answer": 2,
+    "explanation": "The `KeyError` ends the block at the line that raised it, so 2 is never added. `suppress` swallows the exception and the program continues after the block, adding 3."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this print?\n```python\nclass Door:\n    def __enter__(self):\n        print(\"open\", end=\" \")\n        return \"room\"\n    def __exit__(self, *exc):\n        print(\"close\", end=\" \")\n\nwith Door() as d:\n    print(d, end=\" \")\nprint(\"out\")\n```",
+    "options": [
+      "`open room out close`",
+      "`room open close out`",
+      "`open close room out`",
+      "`open room close out`"
+    ],
+    "answer": 3,
+    "explanation": "`__enter__` runs first and its return value is bound to `d`. The body runs next, then `__exit__` as the block is left, and only then the code after the block."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this print?\n```python\ndef timed(fn):\n    def inner(*args):\n        return fn(*args)\n    return inner\n\n@timed\ndef area(w, h):\n    return w * h\n\nprint(area.__name__, area(3, 4))\n```",
+    "options": [
+      "`inner 12`",
+      "`area 12`",
+      "`inner None`",
+      "`timed 12`"
+    ],
+    "answer": 0,
+    "explanation": "After decoration the name `area` refers to the function `inner`, so `__name__` is \"inner\". It still passes the call on and returns 3 * 4 = 12. `functools.wraps` is what would keep the original name."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "What does this print?\n```python\ndef account():\n    total = 0\n    def put(n):\n        nonlocal total\n        total += n\n    def show():\n        return total\n    return put, show\n\nput, show = account()\nput(40)\nput(15)\nput2, show2 = account()\nput2(1)\nprint(show(), show2())\n```",
+    "options": [
+      "`55 56`",
+      "`0 0`",
+      "`56 56`",
+      "`55 1`"
+    ],
+    "answer": 3,
+    "explanation": "`put` and `show` made by the same call share one `total`, so `show()` sees 40 + 15 = 55. The second call to `account()` creates a new `total`, which only ever receives 1."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "What does this print?\n```python\ntry:\n    print(\"try\", end=\" \")\nexcept ValueError:\n    print(\"except\", end=\" \")\nelse:\n    print(\"else\", end=\" \")\nfinally:\n    print(\"finally\")\n```",
+    "options": [
+      "`try except else finally`",
+      "`try else finally`",
+      "`try finally else`",
+      "`try finally`"
+    ],
+    "answer": 1,
+    "explanation": "No exception is raised, so the `except` block is skipped and the `else` block runs. `finally` always runs, and it runs last."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What happens when this runs?\n```python\ndef move(x, y=0):\n    return (x, y)\n\nargs = (1, 2)\nprint(move(*args, y=5))\n```",
+    "options": [
+      "It raises `TypeError`, because `y` is given two values",
+      "It prints `(1, 2, 5)`, a tuple of all three values",
+      "It prints `(1, 5)`, because the keyword wins",
+      "It prints `(1, 2)`, because positions are filled first"
+    ],
+    "answer": 0,
+    "explanation": "`*args` fills `x` with 1 and `y` with 2 by position, and then `y=5` tries to set `y` again. Python refuses a parameter that receives two values and raises `TypeError`."
+  }
+]

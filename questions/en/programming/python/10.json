@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "What does this print?\n```python\ntry:\n    try:\n        value = int(\"12\")\n    except ValueError:\n        print(\"inner\", end=\" \")\n    else:\n        value = value / 0\nexcept ZeroDivisionError:\n    print(\"outer\", end=\" \")\nprint(\"after\")\n```",
+    "options": [
+      "`inner outer after`",
+      "`outer after`",
+      "`inner after`",
+      "Nothing: it stops with an unhandled `ZeroDivisionError`"
+    ],
+    "answer": 1,
+    "explanation": "`int(\"12\")` succeeds, so the `else` block runs and divides by zero. An exception raised in `else` is not handled by the `except` clauses of the same `try`; it moves out to the enclosing `try`, which prints `outer`."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this print?\n```python\ntry:\n    {}[\"k\"]\nexcept LookupError:\n    print(\"lookup\")\nexcept KeyError:\n    print(\"key\")\nexcept Exception:\n    print(\"other\")\n```",
+    "options": [
+      "`key`",
+      "`lookup`",
+      "`lookup` and then `key`",
+      "`other`"
+    ],
+    "answer": 1,
+    "explanation": "Handlers are tried from top to bottom and only the first match runs. `KeyError` is a subclass of `LookupError`, so the first handler takes it and the more specific one below is never reached."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "What does this print?\n```python\nops = [lambda x, p=p: x ** p for p in range(1, 4)]\nlate = [lambda x: x ** p for p in range(1, 4)]\nprint(ops[0](2), late[0](2))\n```",
+    "options": [
+      "`8 8`",
+      "`2 8`",
+      "`2 4`",
+      "`2 2`"
+    ],
+    "answer": 1,
+    "explanation": "In `ops` each lambda keeps its own `p` as a default, so `ops[0]` computes 2 ** 1 = 2. In `late` all three lambdas read the comprehension's single `p`, which finished at 3, so `late[0]` computes 2 ** 3 = 8."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this print?\n```python\ndef announce(fn):\n    print(\"decorating\", end=\" \")\n    def wrapper():\n        print(\"calling\", end=\" \")\n        return fn()\n    return wrapper\n\n@announce\ndef job():\n    return \"result\"\n\nprint(\"ready\", end=\" \")\nprint(job())\n```",
+    "options": [
+      "`decorating ready calling result`",
+      "`ready decorating calling result`",
+      "`ready calling result`",
+      "`decorating calling ready result`"
+    ],
+    "answer": 0,
+    "explanation": "The body of a decorator runs once, when the `def` under it is executed, so `decorating` comes before `ready`. The wrapper's own code runs each time `job()` is called."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "What does this print?\n```python\nclass Ticket:\n    issued = 0\n    def __init__(self):\n        self.issued += 1\n\nt1 = Ticket()\nt2 = Ticket()\nprint(t1.issued, t2.issued, Ticket.issued)\n```",
+    "options": [
+      "`2 2 2`",
+      "`1 2 2`",
+      "`1 2 0`",
+      "`1 1 0`"
+    ],
+    "answer": 3,
+    "explanation": "`self.issued += 1` reads the class value 0, adds 1 and stores the result as a new instance attribute. The class attribute is never changed, so each object gets its own 1 and `Ticket.issued` stays 0."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What happens when this runs?\n```python\nclass Order:\n    def __init__(self):\n        self.items = [3, 4]\n    @property\n    def total(self):\n        return sum(self.items)\n\no = Order()\nprint(o.total())\n```",
+    "options": [
+      "It raises `TypeError`: `o.total` is already 7, and an integer cannot be called",
+      "It prints the method object itself, without running it",
+      "It raises `AttributeError`: a property cannot be reached with brackets",
+      "It prints `7`, exactly as `print(o.total)` would"
+    ],
+    "answer": 0,
+    "explanation": "Reading `o.total` runs the property and gives the integer 7. The brackets then try to call that integer, which raises `TypeError`."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this print?\n```python\ndef describe(name, age=0, **extra):\n    return f\"{name}:{age}:{sorted(extra)}\"\n\ninfo = {\"age\": 31, \"team\": \"red\", \"job\": \"pilot\"}\nprint(describe(\"Ana\", **info))\n```",
+    "options": [
+      "`Ana:31:['age', 'job', 'team']`",
+      "`Ana:31:[]`",
+      "`Ana:31:['job', 'team']`",
+      "`Ana:0:['age', 'job', 'team']`"
+    ],
+    "answer": 2,
+    "explanation": "`**info` passes each key as a keyword argument. `age` matches a named parameter and fills it; the keys with no matching parameter, `team` and `job`, are collected in `extra`."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "What does this print?\n```python\nclass Dog:\n    legs = 4\n\na = Dog()\nb = Dog()\na.legs = 3\nprint(a.legs, b.legs, Dog.legs)\n```",
+    "options": [
+      "`3 4 4`",
+      "`4 4 4`",
+      "`3 4 3`",
+      "`3 3 3`"
+    ],
+    "answer": 0,
+    "explanation": "`a.legs = 3` creates an instance attribute on `a` only, which hides the class attribute for that object. `b` has no attribute of its own, so it still finds 4 on the class."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this print?\n```python\nclass Res:\n    def __init__(self, name):\n        self.name = name\n    def __enter__(self):\n        print(\"+\" + self.name, end=\" \")\n    def __exit__(self, *exc):\n        print(\"-\" + self.name, end=\" \")\n\nwith Res(\"a\"), Res(\"b\"):\n    print(\"body\", end=\" \")\nprint()\n```",
+    "options": [
+      "`+a +b body -a -b`",
+      "`+a body -a +b -b`",
+      "`+b +a body -a -b`",
+      "`+a +b body -b -a`"
+    ],
+    "answer": 3,
+    "explanation": "Several managers in one `with` behave like nested blocks: they are entered from left to right and left in the reverse order, so the last one entered is the first one closed."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this print?\n```python\nclass Multiplier:\n    def __init__(self, k):\n        self.k = k\n    def __call__(self, x):\n        return x * self.k\n\ntriple = Multiplier(3)\nprint(triple(4), callable(triple), list(map(triple, [1, 2])))\n```",
+    "options": [
+      "`7 True [4, 5]`",
+      "`12 True [1, 2, 1, 2, 1, 2]`",
+      "`12 True [3, 6]`",
+      "`12 False [3, 6]`"
+    ],
+    "answer": 2,
+    "explanation": "`__call__` lets an instance be used like a function: `triple(4)` is 4 * 3 = 12. The object counts as callable and can be handed to `map`, giving 1 * 3 and 2 * 3."
+  }
+]

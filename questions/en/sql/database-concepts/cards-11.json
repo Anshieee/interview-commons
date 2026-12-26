@@ -1,0 +1,72 @@
+[
+  {
+    "id": 1,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is third normal form (3NF)? Give an example of a table that violates it.",
+    "explanation": "A table is in third normal form when it is in 2NF and no non-key column depends on another non-key column, which is called a transitive dependency. In employees(emp_id, name, dept_id, dept_name), the key emp_id determines dept_id, and dept_id determines dept_name, so dept_name depends on the key only through dept_id. To fix it, keep dept_id in employees and move dept_name into a departments table. Without that, renaming a department needs every employee row in it to be updated, and a missed row leaves the data inconsistent."
+  },
+  {
+    "id": 2,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Your database is overloaded by reads. How do you choose between adding read replicas and adding a cache?",
+    "explanation": "A cache such as Redis keeps the results of frequent queries in memory, so a hit costs well under a millisecond and never touches the database. It is the best choice when a small set of data is read again and again, like a product page or a user's profile, but you must handle stale data and invalidation. Read replicas are full copies of the database that accept any query, so they help when reads are varied, like search filters or reports, which a cache would rarely hit. Replicas lag a little behind the primary and every one costs as much as another database server. So I add a cache for hot, repeated reads, and replicas when the read load is broad and cannot be cached well."
+  },
+  {
+    "id": 3,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "For a bus ticket booking site where many people may try to book the same seat, would you use optimistic or pessimistic locking?",
+    "explanation": "Pessimistic locking locks the seat row when a user starts booking, for example with SELECT FOR UPDATE, so others must wait until that transaction finishes. It guarantees no double booking, but locks held for long, or by many users at once, cause waiting and possible deadlocks, so the lock must cover only the short final step, not the whole time a user fills in a form. Optimistic locking lets everyone read freely and checks at write time, for example UPDATE seats SET booked_by = 7 WHERE id = 12 AND booked_by IS NULL, and if no row changed, the seat was already taken. Optimistic is cheaper when conflicts are rare, but on a festival rush where hundreds want the same seats it causes many failed attempts. A common design is optimistic updates plus a short seat hold with an expiry time."
+  },
+  {
+    "id": 4,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "A query that sums the sales amount over a billion rows takes minutes in your OLTP database but seconds in a columnar warehouse. Where does the difference come from?",
+    "explanation": "A row-oriented database stores all of a row's columns together on a page, so to sum one column it still reads every page and therefore every column of every row. A columnar store keeps each column in its own files, so the query reads only the amount column, which may be a small fraction of the data. Values in one column are also similar to each other, so they compress very well, often by ten times or more, which cuts disk reads further. The engine then processes values in batches using vectorised CPU instructions instead of one row at a time. The cost is that inserting or updating single rows is slow in a columnar store, which is why OLTP systems stay row-oriented and analytics data is copied to a warehouse."
+  },
+  {
+    "id": 5,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "How does a B-tree index make a lookup faster?",
+    "explanation": "A B-tree index keeps the indexed values in sorted order in a balanced tree whose nodes each hold many keys, so the tree is very shallow. To find a value, the database starts at the root and follows one pointer per level down to a leaf, which takes a number of steps that grows only logarithmically with the table size. Even a table of millions of rows needs only a few page reads, instead of a full scan of every row. Because the leaves are sorted and linked, the same index also helps with range conditions such as BETWEEN and with ORDER BY on the indexed column."
+  },
+  {
+    "id": 6,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "How would you write a money transfer between two accounts so that it stays correct under concurrent transfers?",
+    "explanation": "Do the debit and the credit inside one transaction so that either both happen or neither does. Lock both account rows before changing them, for example with SELECT ... FOR UPDATE, and always lock them in a fixed order such as by smaller account id first, so that two opposite transfers between the same accounts cannot deadlock. Check the balance after taking the lock, or use a conditional update like UPDATE accounts SET balance = balance - 1000 WHERE id = 3 AND balance >= 1000 and confirm one row changed. A CHECK constraint that balance is not negative adds a final safety net. Finally, record the transfer with a unique request id so that if the client retries after a timeout, the same transfer is not applied twice."
+  },
+  {
+    "id": 7,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "Under load, your service starts logging \"timeout waiting for a connection from the pool\", while the database itself shows low CPU. What would you check?",
+    "explanation": "The database is not busy, so the problem is likely that connections are being held and not returned to the pool. The first suspect is a leak, such as a code path that opens a connection and does not close it when an exception occurs, so the pool slowly empties. Another is a request that holds a connection while it waits on a slow external API, which ties up connections doing nothing. I would look at pool metrics for active and idle connections and enable the pool's leak detection, which logs the stack trace of connections held too long. The fix is to release connections in a finally block or a with-statement, keep transactions short, and only then consider sizing the pool."
+  },
+  {
+    "id": 8,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Would you put an index on a gender or status column that has only a few distinct values? Why?",
+    "explanation": "Usually not on its own, because the index has low selectivity: each value matches a large fraction of the table. If a value matches, say, half the rows, reading them through the index means jumping around the table for each row, which is slower than simply scanning the whole table in order, so the optimiser will often ignore the index. The index still costs space and slows every insert and update. It can be worthwhile when the values are very uneven and you query the rare one, such as finding the few orders with status 'failed', or as the second column of a composite index. A partial index on just the rare value is often the better tool in that case."
+  },
+  {
+    "id": 9,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "How is Boyce-Codd normal form (BCNF) stricter than third normal form?",
+    "explanation": "BCNF requires that for every functional dependency in a table, the left side is a super key, in other words every determinant must be a candidate key. 3NF allows one exception: a dependency whose right side is part of some candidate key. Consider enrolments(student, course, teacher), where each teacher teaches only one course and each student has one teacher per course. Here (student, course) determines teacher and teacher determines course, and since teacher is not a key, the table is in 3NF but not in BCNF. Splitting it into (teacher, course) and (student, teacher) reaches BCNF, though the rule that a student has only one teacher per course can then no longer be enforced by a key in a single table."
+  },
+  {
+    "id": 10,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "A meeting-room booking app checks for overlapping bookings before inserting a new one, but under load two overlapping bookings still get saved. How would you make overlaps impossible?",
+    "explanation": "The check and the insert are two steps, and two transactions can both run the check before either inserts, so both see no overlap and both insert. A unique constraint does not help, because the two bookings have different start times and only clash as ranges. In PostgreSQL the clean fix is an exclusion constraint: store each booking's time as a range and declare that no two rows with the same room may have overlapping ranges, using a GiST index with the btree_gist extension, so the database itself rejects the second insert even under concurrency. Without that feature, I would lock the room's row with SELECT ... FOR UPDATE before checking, so bookings for the same room are serialised, or run the transaction at serializable isolation and retry on failure. The exclusion constraint is the strongest choice because it also protects against any other code path that inserts bookings."
+  }
+]

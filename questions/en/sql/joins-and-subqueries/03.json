@@ -1,0 +1,128 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Table `Lane`:\n| id | pool |\n| --- | --- |\n| 1 | north |\n| 2 | south |\n| 3 | west |\nTable `Swimmer`:\n| id | name | lane_id |\n| --- | --- | --- |\n| 1 | Diego | 1 |\n| 2 | Eun | 5 |\n| 3 | Fatima | 2 |\n| 4 | Gabriel | NULL |\nHow many rows of this query's result have NULL in `pool`?\n```sql\nSELECT l.pool, s.name\nFROM Lane l\nRIGHT JOIN Swimmer s ON s.lane_id = l.id;\n```",
+    "options": [
+      "0",
+      "2",
+      "1",
+      "4"
+    ],
+    "answer": 1,
+    "explanation": "A right join keeps every swimmer. Eun's lane 5 is not in `Lane` and Gabriel's lane_id is NULL, so those two rows have NULL in `pool`; Diego and Fatima match."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Table `Cable`:\n| id | port |\n| --- | --- |\n| 1 | p1 |\n| 2 | NULL |\n| 3 | p3 |\n| 4 | NULL |\nTable `Socket`:\n| id | port |\n| --- | --- |\n| 1 | p1 |\n| 2 | NULL |\n| 3 | p2 |\nHow many rows does this query return?\n```sql\nSELECT c.id, s.id\nFROM Cable c\nJOIN Socket s ON s.port = c.port;\n```",
+    "options": [
+      "2",
+      "3",
+      "0",
+      "1"
+    ],
+    "answer": 3,
+    "explanation": "Only cable 1 and socket 1 share a port value, p1. NULL = NULL is unknown, not true, so the cables with a NULL port do not match the socket with a NULL port: 1 row."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Table `Course`:\n| id | title |\n| --- | --- |\n| 1 | Algebra |\n| 2 | Botany |\n| 3 | Ceramics |\nTable `Enrol`:\n| student | course_id |\n| --- | --- |\n| Mateo | 1 |\n| Nia | 1 |\n| Omar | 3 |\nIn the result of this query, what does `student` hold in the row for Botany?\n```sql\nSELECT c.title, e.student\nFROM Course c\nLEFT JOIN Enrol e ON e.course_id = c.id;\n```",
+    "options": [
+      "NULL",
+      "Omar",
+      "There is no row for Botany",
+      "An empty string"
+    ],
+    "answer": 0,
+    "explanation": "No row of `Enrol` has course_id 2, but a left join still keeps Botany and fills the columns of the right-hand table with NULL."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Table `Team`:\n| id | name |\n| --- | --- |\n| 1 | Falcons |\n| 2 | Otters |\n| 3 | Lynx |\nTable `Player`:\n| id | name | team_id |\n| --- | --- | --- |\n| 1 | Hana | 1 |\n| 2 | Ivo | 1 |\n| 3 | Jamila | NULL |\n| 4 | Kofi | 5 |\n| 5 | Leila | 3 |\nHow many rows does this query return?\n```sql\nSELECT t.name, p.name\nFROM Team t\nRIGHT JOIN Player p ON p.team_id = t.id;\n```",
+    "options": [
+      "4",
+      "3",
+      "5",
+      "6"
+    ],
+    "answer": 2,
+    "explanation": "A right join keeps every row of the right-hand table, `Player`. Each player matches at most one team, so there is one row per player: 5. Jamila and Kofi appear with NULL as the team name, and Otters does not appear at all."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Table `Card`:\n| id | suit | face |\n| --- | --- | --- |\n| 1 | hearts | 7 |\n| 2 | spades | 7 |\n| 3 | hearts | 9 |\nTable `Draw`:\n| id | suit | face |\n| --- | --- | --- |\n| 1 | hearts | 7 |\n| 2 | clubs | 9 |\n| 3 | spades | 2 |\nHow many rows does this query return?\n```sql\nSELECT c.id, d.id\nFROM Card c\nJOIN Draw d ON c.suit = d.suit OR c.face = d.face;\n```",
+    "options": [
+      "5",
+      "3",
+      "6",
+      "9"
+    ],
+    "answer": 0,
+    "explanation": "A pair of rows appears once if the condition is true, even when both halves of the OR hold. Card 1 matches draw 1; card 2 matches draws 1 (face) and 3 (suit); card 3 matches draws 1 (suit) and 2 (face). That is 1 + 2 + 2 = 5 rows."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Table `Rider`:\n| id | name |\n| --- | --- |\n| 1 | Tala |\n| 2 | Umar |\n| 3 | Vanya |\n| 4 | Wiremu |\nTable `Race`:\n| id | status |\n| --- | --- |\n| 1 | done |\n| 2 | cancelled |\n| 3 | done |\nHow many rows does this query return?\n```sql\nSELECT name\nFROM Rider\nWHERE EXISTS (SELECT 1 FROM Race WHERE status = 'cancelled');\n```",
+    "options": [
+      "0",
+      "4",
+      "1",
+      "2"
+    ],
+    "answer": 1,
+    "explanation": "The subquery does not refer to the outer row, so it gives the same answer for every rider. One race is cancelled, so EXISTS is true each time and all 4 riders are returned."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Table `Doctor`:\n| id | name |\n| --- | --- |\n| 1 | Dalia |\n| 2 | Emre |\n| 3 | Farah |\n| 4 | Goran |\nTable `Visit`:\n| id | doctor_id | weekday |\n| --- | --- | --- |\n| 1 | 2 | Mon |\n| 2 | 2 | Tue |\n| 3 | 4 | Tue |\nHow many rows does this query return?\n```sql\nSELECT d.name, v.weekday\nFROM Doctor d\nLEFT JOIN Visit v ON v.doctor_id = d.id;\n```",
+    "options": [
+      "3",
+      "4",
+      "5",
+      "7"
+    ],
+    "answer": 2,
+    "explanation": "A left join keeps every doctor. Emre matches 2 visits and Goran 1, which is 3 rows; Dalia and Farah match nothing and get one row each with NULL, so 3 + 2 = 5."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Table `Writer`:\n| id | name |\n| --- | --- |\n| 1 | Kwame |\n| 2 | Lars |\n| 3 | Mina |\nTable `Draft`:\n| id | writer_id | genre_id |\n| --- | --- | --- |\n| 1 | 1 | 1 |\n| 2 | 1 | NULL |\n| 3 | 3 | 2 |\nTable `Genre`:\n| id | label |\n| --- | --- |\n| 1 | essay |\n| 2 | fable |\n| 3 | ode |\nHow many rows does this query return?\n```sql\nSELECT w.name, g.label\nFROM Writer w\nLEFT JOIN Draft d ON d.writer_id = w.id\nJOIN Genre g ON g.id = d.genre_id;\n```",
+    "options": [
+      "3",
+      "5",
+      "4",
+      "2"
+    ],
+    "answer": 3,
+    "explanation": "The left join gives 4 rows: Kwame twice, Lars with NULL, and Mina. The inner join that follows needs `d.genre_id` to equal a genre id, which fails for Lars's NULL row and for the draft with a NULL genre, so only 2 rows are left."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Table `Tag`:\n| item | colour |\n| --- | --- |\n| cup | blue |\n| bowl | blue |\n| plate | green |\n| jug | red |\nTable `Paint`:\n| code | colour |\n| --- | --- |\n| 1 | blue |\n| 2 | blue |\n| 3 | blue |\n| 4 | green |\nHow many rows does this query return?\n```sql\nSELECT t.item, p.code\nFROM Tag t\nJOIN Paint p ON p.colour = t.colour;\n```",
+    "options": [
+      "3",
+      "7",
+      "16",
+      "4"
+    ],
+    "answer": 1,
+    "explanation": "Every matching pair is a row. Blue has 2 tags and 3 paints, so $2 \\times 3 = 6$ rows; green has $1 \\times 1 = 1$; red has no paint. That is 7 rows."
+  }
+]

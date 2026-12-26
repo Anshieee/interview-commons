@@ -1,0 +1,65 @@
+[
+  {
+    "id": 1,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is a generator in Python, and why would you use one instead of returning a list?",
+    "explanation": "A generator is a function that uses yield instead of return; calling it gives a generator object that produces values one at a time, pausing and keeping its local state between values. Because values are made lazily, only one item is in memory at a time, so a generator can walk through a huge file or even an endless sequence that a list could never hold. It also starts producing results immediately instead of waiting for the whole list to be built. The trade-off is that a generator can be iterated only once and does not support indexing or len, so convert it to a list if you need those."
+  },
+  {
+    "id": 2,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Why does reading a global variable inside a Python function work, but adding count += 1 to the same function raises UnboundLocalError?",
+    "explanation": "Python decides whether a name is local when it compiles the function, not when the line runs. If a name is assigned anywhere in the function body, including through +=, it is treated as local everywhere in that function. So count += 1 tries to read a local count that has not been given a value yet, and Python raises UnboundLocalError instead of falling back to the global. To change a module-level variable you declare global count, and to change a variable of an enclosing function you declare nonlocal count. In practice it is usually cleaner to pass the value in and return the new value, because hidden global state is harder to test."
+  },
+  {
+    "id": 3,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "In Python, should you use threads or processes to speed up a CPU-heavy task such as resizing thousands of images?",
+    "explanation": "In standard CPython, the global interpreter lock lets only one thread run Python bytecode at a time, so several threads doing pure Python computation take about as long as one. Separate processes each have their own interpreter and their own lock, so a process pool can really use all cores for CPU-bound work. The cost is that processes do not share memory, so arguments and results must be pickled and copied between them, and starting a process is slower than starting a thread. Threads are still the right choice for I/O-bound work like downloading files, because the lock is released while a thread waits on the network or disk. Libraries written in C, such as many image and numeric libraries, also release the lock during heavy work, so threads can help there too."
+  },
+  {
+    "id": 4,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Why can a tuple be a dictionary key in Python but a list cannot, and can every tuple be a key?",
+    "explanation": "A dictionary stores each key in a slot chosen from its hash, so the key's hash must stay the same for as long as it is in the dictionary. A list is mutable, and if it could change after insertion its hash would change and the dictionary would look in the wrong slot, so lists are deliberately unhashable. A tuple is immutable, so its hash is computed from the hashes of its items. However, a tuple is hashable only if all of its items are hashable, so (1, [2, 3]) raises a TypeError when used as a key. For your own classes, if you override __eq__ you should also define __hash__ from fields that never change."
+  },
+  {
+    "id": 5,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "For memoising an expensive Python function, would you use functools.lru_cache or a hand-written dictionary, and what can go wrong with each?",
+    "explanation": "lru_cache is one line, thread-safe, and with a maxsize such as 1024 it evicts the least recently used results so memory stays bounded; it also reports hits and misses through cache_info. Its limits are that every argument must be hashable, so a list argument raises TypeError, and that maxsize=None, or the newer functools.cache, grows without limit. A subtle pitfall is decorating an instance method, because self becomes part of the key and the cache keeps every object alive for as long as the cache exists, which looks like a memory leak. A hand-written dictionary gives you full control over the key, for example converting a list to a tuple, and over when to clear entries, but you must write eviction yourself. I start with lru_cache with a sensible maxsize and switch to a custom cache only when I need special keys or expiry by time."
+  },
+  {
+    "id": 6,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Your code checks if status is 'done' and it works in your tests but fails in production for some strings. What is wrong with this comparison?",
+    "explanation": "The is operator tests whether two names point to the same object, while == tests whether the values are equal. CPython interns some short strings and literals, so two equal strings often happen to be the same object in small tests, which hides the bug. Strings built at run time, for example read from a file, a socket or made by concatenation, are usually new objects, so is returns False even though the text is equal. The fix is to use == for every value comparison. Keep is for identity checks against singletons such as None, True and False, where identity is exactly what you mean."
+  },
+  {
+    "id": 7,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "In a Python class, when would you use @classmethod and when @staticmethod? Give an example of each.",
+    "explanation": "A classmethod receives the class itself as its first argument, usually named cls, so it can create and return objects of that class. The classic use is an alternative constructor, such as Date.from_string('2024-05-01'), and because it uses cls, a subclass calling it gets an object of the subclass, not of the parent. A staticmethod receives no automatic argument at all; it is just a plain function placed inside the class because it belongs there logically, for example a helper is_valid_month(m) on the same Date class. If the method needs neither the object nor the class, staticmethod is the honest choice, and if it does not even belong with the class, a module-level function is often cleaner. The pitfall is using staticmethod for a factory, because hard-coding Date() inside it breaks subclassing."
+  },
+  {
+    "id": 8,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Python has type hints. Does the interpreter enforce them at runtime, and what are they for?",
+    "explanation": "No, the standard interpreter does not check type hints when the program runs. A function declared as def add(a: int, b: int) -> int will happily accept two strings and return their concatenation. Hints are stored as annotations and are used by external tools such as mypy or pyright, and by editors, to catch mistakes before the code runs. They also act as documentation and help with autocompletion in large code bases. If you need runtime checks, for example on data coming from an API, you validate explicitly or use a library such as pydantic that reads the annotations and enforces them."
+  },
+  {
+    "id": 9,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "How does Python handle private attributes, and what does a double underscore prefix really do?",
+    "explanation": "Python has no access control enforced by the language. A single leading underscore, as in _balance, is only a convention telling other programmers that the attribute is internal. A double leading underscore, as in __balance, triggers name mangling: inside the class Account it is stored as _Account__balance. The main purpose of mangling is to avoid accidental name clashes when a subclass defines an attribute with the same name, not to hide data, because anyone can still read _Account__balance. To control how an attribute is read or changed, Python programmers use properties, which let you add validation later without changing the calling code."
+  }
+]

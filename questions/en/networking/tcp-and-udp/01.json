@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Fast retransmit fires on the third duplicate ACK. Counting the original ACK as well, how many ACKs carrying the same acknowledgement number has the sender then received?",
+    "options": [
+      "2",
+      "5",
+      "3",
+      "4"
+    ],
+    "answer": 3,
+    "explanation": "A duplicate ACK repeats an ACK already received. One original plus three duplicates makes 4 ACKs with the same number."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A file server on an uncongested local network sends to a small embedded device whose application reads its socket slowly. No packets are lost, yet the server's sending rate stays low. Which TCP mechanism is holding it back?",
+    "options": [
+      "Slow start: its window can never grow beyond one segment",
+      "Fast retransmit: the server keeps re-sending segments",
+      "Flow control: the device advertises a small receive window",
+      "Congestion control: the server keeps halving its congestion window"
+    ],
+    "answer": 2,
+    "explanation": "With no loss the congestion window keeps growing, so the limit must be the receiver. A slow reader leaves its buffer nearly full and advertises a small window, and flow control holds the sender to it."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A segment times out and is retransmitted, and then an ACK covering it arrives. Why does TCP not take a round-trip sample from this ACK (Karn's algorithm)?",
+    "options": [
+      "The round-trip estimate is fixed once the handshake is over",
+      "The sender cannot tell whether the ACK answers the first copy or the retransmitted one",
+      "The congestion window is 1 MSS, which makes any sample too small",
+      "Receivers never send ACKs for retransmitted segments"
+    ],
+    "answer": 1,
+    "explanation": "The ACK looks the same whichever copy caused it, so the measured time could be far too long or far too short. Samples are taken only from segments sent once."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A market-data service must send each price update once and have it reach 500 receivers on a network at the same moment by multicast. Which transport fits, and why?",
+    "options": [
+      "UDP, because a TCP connection always joins exactly two endpoints and cannot address a group",
+      "Either one, because multicast is handled entirely below the transport layer",
+      "TCP, because only TCP segments may carry a multicast destination address",
+      "TCP, because multicast delivery needs acknowledgements from every receiver"
+    ],
+    "answer": 0,
+    "explanation": "TCP is strictly one-to-one: its handshake, sequence numbers and windows belong to a pair of endpoints. One-to-many delivery by multicast or broadcast needs connectionless UDP."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Which of these TCP segments uses up one sequence number even though it carries no data?",
+    "options": [
+      "A duplicate ACK",
+      "A window update with no data",
+      "A pure ACK segment",
+      "A FIN segment"
+    ],
+    "answer": 3,
+    "explanation": "SYN and FIN each consume one sequence number so that they can be acknowledged and, if lost, retransmitted. Plain ACKs consume none."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "UDP's 16-bit Length field counts the 8-byte header and the data, and an IPv4 packet with a 20-byte header can be at most 65,535 bytes long. What is the largest amount of data one UDP datagram can carry over IPv4?",
+    "options": [
+      "65,535 bytes",
+      "65,507 bytes",
+      "65,515 bytes",
+      "65,527 bytes"
+    ],
+    "answer": 1,
+    "explanation": "The IP packet limit leaves 65,535 - 20 = 65,515 bytes for UDP, and the UDP header takes 8 of them: 65,507 bytes of data."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A receiver's buffer fills up and it advertises a window of 0. What does a TCP sender do next?",
+    "options": [
+      "It closes the connection with a FIN and reconnects",
+      "It halves its congestion window and carries on sending",
+      "It keeps sending at the same rate and lets the receiver drop the excess",
+      "It stops sending data and sends small probes from time to time until a non-zero window is advertised"
+    ],
+    "answer": 3,
+    "explanation": "A zero window halts the sender. Its persist timer makes it send window probes so that it learns when space opens up, even if the window update is lost."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A TCP sender's congestion window is 12,000 bytes and the receiver advertises a window of 8,000 bytes. The MSS is 1,000 bytes, and 3,000 bytes already sent have not yet been acknowledged. How many more full segments may the sender transmit right now?",
+    "options": [
+      "5",
+      "9",
+      "8",
+      "12"
+    ],
+    "answer": 0,
+    "explanation": "The sender may have at most min(12,000, 8,000) = 8,000 bytes unacknowledged. With 3,000 in flight, 5,000 bytes are left, which is 5 segments."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A sender's congestion window is 32 MSS when a timeout occurs, so the threshold becomes 16 MSS and the window 1 MSS. The window doubles each round trip while below the threshold and then grows by 1 MSS per round trip. How many round trips after the timeout does it take for the window to reach 20 MSS?",
+    "options": [
+      "8",
+      "19",
+      "5",
+      "6"
+    ],
+    "answer": 0,
+    "explanation": "Slow start takes 4 round trips to go 1, 2, 4, 8, 16. Congestion avoidance then needs 4 more for 17, 18, 19, 20, making 8."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A sender builds 1,500-byte IPv4 packets with the Don't Fragment flag set. One router on the path must forward them over a link whose MTU is 1,300 bytes. What does that router do?",
+    "options": [
+      "It splits each packet into two fragments and forwards both",
+      "It forwards the packet unchanged and leaves the problem to the next router",
+      "It drops the packet and returns an ICMP 'fragmentation needed' message, so the sender can use smaller segments",
+      "It cuts the payload down to fit and forwards the shortened packet"
+    ],
+    "answer": 2,
+    "explanation": "With Don't Fragment set a router may not fragment. It discards the packet and reports the smaller MTU by ICMP; this is how path MTU discovery lets TCP shrink its segments."
+  }
+]

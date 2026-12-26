@@ -1,0 +1,92 @@
+[
+  {
+    "id": 1,
+    "kind": "num",
+    "difficulty": 2,
+    "text": "A sender has transmitted every byte up to and including 58,400. The latest acknowledgement number it has received is 52,561. How many bytes are sent but not yet acknowledged?",
+    "answer": 5840,
+    "unit": "bytes",
+    "explanation": "Acknowledgement number 52,561 confirms the bytes up to 52,560. The bytes 52,561 to 58,400 are outstanding: 58,400 - 52,560 = 5,840."
+  },
+  {
+    "id": 2,
+    "kind": "num",
+    "difficulty": 2,
+    "text": "Zanele's server opens each connection with a congestion window of 10 MSS. In slow start with no loss the window doubles every round trip. What is the window, in MSS, after 4 round trips?",
+    "answer": 160,
+    "unit": "MSS",
+    "explanation": "10 → 20 → 40 → 80 → 160: the window is 10 × $2^4$ = 160 MSS."
+  },
+  {
+    "id": 3,
+    "kind": "num",
+    "difficulty": 1,
+    "text": "A UDP header is four 16-bit fields: source port, destination port, length and checksum. How many bytes long is the whole header?",
+    "answer": 8,
+    "unit": "bytes",
+    "explanation": "4 × 16 = 64 bits, which is 8 bytes."
+  },
+  {
+    "id": 4,
+    "kind": "num",
+    "difficulty": 2,
+    "text": "The MSS is 536 bytes and slow start begins from 2 MSS, doubling once per round trip. With no loss, how many bytes is the congestion window after 5 round trips?",
+    "answer": 34304,
+    "unit": "bytes",
+    "explanation": "The window is 2 × $2^5$ = 64 MSS, and 64 × 536 = 34,304 bytes."
+  },
+  {
+    "id": 5,
+    "kind": "num",
+    "difficulty": 2,
+    "text": "A TCP Reno sender in congestion avoidance has a window of 50 MSS when three duplicate ACKs arrive, so it halves the window. It then gains 1 MSS per round trip. What is the window after 10 more round trips without loss?",
+    "answer": 35,
+    "unit": "MSS",
+    "explanation": "Halving gives 25 MSS, and ten round trips of additive increase add 10 MSS: 25 + 10 = 35 MSS."
+  },
+  {
+    "id": 6,
+    "kind": "num",
+    "difficulty": 2,
+    "text": "With the window scale option, the value in TCP's 16-bit Window field is shifted left by up to 14 bits. What is the largest window, in bytes, that a receiver can advertise?",
+    "answer": 1073725440,
+    "unit": "bytes",
+    "explanation": "The largest field value is 65,535, and shifting by 14 bits multiplies it by $2^{14} = 16384$: 65,535 × 16,384 = 1,073,725,440 bytes, just under 1 GiB."
+  },
+  {
+    "id": 7,
+    "kind": "num",
+    "difficulty": 1,
+    "text": "The Length field of a UDP header reads 1,208. How many bytes of application data does the datagram carry?",
+    "answer": 1200,
+    "unit": "bytes",
+    "explanation": "The Length field counts the 8-byte header as well as the data: 1,208 - 8 = 1,200."
+  },
+  {
+    "id": 8,
+    "kind": "num",
+    "difficulty": 2,
+    "text": "Two ACKs in a row carry the acknowledgement numbers 88,201 and 91,121. Every data segment on this connection carries 730 bytes. How many segments does the second ACK newly confirm?",
+    "answer": 4,
+    "unit": "segments",
+    "explanation": "91,121 - 88,201 = 2,920 newly confirmed bytes, and 2,920 ÷ 730 = 4 segments."
+  },
+  {
+    "id": 9,
+    "kind": "num",
+    "difficulty": 1,
+    "text": "TCP and UDP port numbers are 16-bit values. Counting port 0, how many different port numbers are there?",
+    "answer": 65536,
+    "unit": "ports",
+    "explanation": "$2^{16} = 65536$: the ports run from 0 to 65,535."
+  },
+  {
+    "id": 10,
+    "kind": "num",
+    "difficulty": 2,
+    "text": "A UDP datagram carries 492 bytes of application data. What percentage of the whole datagram is the UDP header? Give the answer to one decimal place.",
+    "answer": 1.6,
+    "unit": "%",
+    "explanation": "The header is 8 bytes and the datagram is 492 + 8 = 500 bytes: 8 ÷ 500 = 1.6%."
+  }
+]

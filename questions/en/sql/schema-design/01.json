@@ -1,0 +1,128 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Post has a `tag_ids` column holding text such as '3,8,12'. Finding every post with tag 8 needs slow text matching, and nothing stops a tag id that does not exist. Which redesign solves both problems?",
+    "options": [
+      "A `post_ids` text column in Tag, listing post ids instead",
+      "A Post_Tag(post_id, tag_id) table with one row per pair and a foreign key on each column",
+      "Three columns tag1, tag2 and tag3 in Post",
+      "A longer text column, so that more ids fit"
+    ],
+    "answer": 1,
+    "explanation": "With one row per post-tag pair, a search is a plain comparison on tag_id, and the foreign key rejects unknown tags. Lists in a cell and numbered columns can be neither indexed well nor checked."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "In standard SQL, City.country_code is to be a foreign key that refers to Country.iso_code, which is not Country's primary key. What must be true of Country.iso_code?",
+    "options": [
+      "It has the same name as the column in City",
+      "It has a DEFAULT value",
+      "It is declared UNIQUE",
+      "It is declared NOT NULL, even if its values repeat"
+    ],
+    "answer": 2,
+    "explanation": "A foreign key must refer to a primary key or to columns under a UNIQUE constraint, so that each value in City matches at most one Country row. The column names need not match."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A billing database has Invoice(invoice_no, customer_id, total) and Payment(payment_id, invoice_no, amount). A payment was saved against invoice 9907, which does not exist. Which missing constraint would have rejected it?",
+    "options": [
+      "A CHECK that Payment.amount is above zero",
+      "A foreign key from Invoice.invoice_no to Payment.invoice_no",
+      "A UNIQUE constraint on Payment.invoice_no",
+      "A foreign key from Payment.invoice_no to Invoice.invoice_no"
+    ],
+    "answer": 3,
+    "explanation": "A foreign key on Payment.invoice_no lets in only values that already exist in Invoice. The reverse foreign key would instead demand a payment for every invoice."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Team(team_id, name, player1, player2, player3) has one column per player. A fourth player cannot be added, and small teams leave cells empty. Which redesign removes both problems?",
+    "options": [
+      "One `players` column in Team holding all the names with commas between",
+      "A Player(player_id, name, team_id) table with one row per player",
+      "Making (team_id, player1) the primary key of Team",
+      "Adding player4 and player5 columns to Team"
+    ],
+    "answer": 1,
+    "explanation": "Numbered columns are a repeating group. One row per player, each pointing at its team, allows any number of players and stores nothing for players who do not exist."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Orders.customer_id refers to Customer.id ON DELETE CASCADE. Invoice.order_id refers to Orders.id ON DELETE RESTRICT. Customer 4 has two orders, and one of them has an invoice. `DELETE FROM Customer WHERE id = 4` is run. What is the result?",
+    "options": [
+      "The statement fails, and no row is removed from any table",
+      "The customer, both orders and the invoice are all removed",
+      "The customer and the order without an invoice go; the other order stays",
+      "The customer and both orders go; the invoice stays"
+    ],
+    "answer": 0,
+    "explanation": "The cascade tries to delete both orders, but RESTRICT forbids deleting the order that has an invoice. The whole statement fails, so the customer and both orders remain."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Actor and Film are linked many-to-many through Casting(actor_id, film_id), and an actor plays one character in a film. The character's name differs from film to film. Where does `character_name` belong?",
+    "options": [
+      "In Film, because the character belongs to the film's story",
+      "In Casting, because it depends on the actor and the film together",
+      "In Actor, because the actor plays the character",
+      "In a new table keyed by character_name alone"
+    ],
+    "answer": 1,
+    "explanation": "The name is a fact about one actor in one film, so it belongs on the row for that pair. In Actor it could hold one film's character only, and in Film one actor's only."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Enrol(student_id, course_id) has a foreign key to Student and one to Course, both ON DELETE CASCADE. Its rows are:\n| student_id | course_id |\n| --- | --- |\n| 1 | 10 |\n| 1 | 20 |\n| 2 | 10 |\n| 3 | 30 |\n| 3 | 10 |\n| 2 | 20 |\nCourse 10 is deleted, and then student 3 is deleted. How many rows are left in Enrol?",
+    "options": [
+      "4",
+      "1",
+      "3",
+      "2"
+    ],
+    "answer": 3,
+    "explanation": "Deleting course 10 removes (1, 10), (2, 10) and (3, 10). Deleting student 3 then removes (3, 30). Only (1, 20) and (2, 20) remain: 2 rows."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "When a sales agent leaves and the Agent row is deleted, the clients that agent looked after must stay in the database, shown as having no agent. Which definition of Client.agent_id does this?",
+    "options": [
+      "A nullable foreign key with ON DELETE SET NULL",
+      "A nullable foreign key with ON DELETE CASCADE",
+      "A nullable foreign key with ON DELETE RESTRICT",
+      "A NOT NULL foreign key with ON DELETE CASCADE"
+    ],
+    "answer": 0,
+    "explanation": "SET NULL keeps the Client rows and clears their agent_id, which the column must allow. CASCADE would delete the clients, and RESTRICT would stop the agent being deleted at all."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "In standard SQL, Guest is created with `name VARCHAR(40) NOT NULL` and no DEFAULT. The statement `INSERT INTO Guest (id) VALUES (5)` leaves `name` out. What happens?",
+    "options": [
+      "The row is saved with an empty string as the name",
+      "The row is saved, and the name is copied from the row before",
+      "The insert is rejected, because the missing column would be NULL",
+      "The row is saved with NULL as the name"
+    ],
+    "answer": 2,
+    "explanation": "A column left out of an INSERT takes its default, and with no DEFAULT declared that is NULL. NOT NULL forbids it, so the whole row is refused."
+  }
+]

@@ -1,0 +1,72 @@
+[
+  {
+    "id": 1,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "A user reports a bug that you cannot reproduce. How do you approach it?",
+    "explanation": "First I gather as much context as possible: exact steps, time, user account, device, browser, app version and any screenshots, and I check the logs, error tracking and monitoring around that time. Then I look for what differs between the user's situation and mine, such as data, permissions, time zone, network speed, or concurrency, since bugs that appear only sometimes are often race conditions or depend on particular data. If I still cannot reproduce it, I add targeted logging around the suspected code so the next occurrence leaves evidence, and try to recreate the environment more closely, for example with a copy of the relevant data. Once reproduced, I write a failing test first, fix it, and keep the test to prevent regressions. Throughout, I keep the reporter informed."
+  },
+  {
+    "id": 2,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is test-driven development?",
+    "explanation": "Test-driven development is a practice where you write a failing test before writing the code that makes it pass. The cycle is often called red, green, refactor: write a small test that fails, write the simplest code that makes it pass, then clean up the code while keeping all tests green. This forces you to think about the expected behaviour and interface first, and it leaves a full set of regression tests behind. It also tends to produce smaller, more decoupled units because code must be easy to test. The trade-off is that it can feel slower at the start and is harder to apply when requirements are still very unclear."
+  },
+  {
+    "id": 3,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Compare asynchronous pull request reviews with synchronous reviews, such as pairing or walking a teammate through the code. When is each better?",
+    "explanation": "In an asynchronous review the author opens a pull request and reviewers comment when they have time, which fits people in different time zones, leaves a written record and lets the reviewer think carefully. Its cost is waiting: a small change can sit for a day, and long comment threads can go back and forth many times. A synchronous review, where author and reviewer look at the code together, settles questions in minutes and is great for teaching a new team member or for a design that is hard to explain in writing. Its cost is that both people stop their own work at the same time and the discussion leaves less of a trail. I would review most changes asynchronously and switch to a short call whenever a thread passes three or four rounds."
+  },
+  {
+    "id": 4,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is the difference between logs, metrics and traces, and why do you need all three in production?",
+    "explanation": "Metrics are numbers collected over time, such as request rate, error rate and latency, which are cheap to store and good for dashboards and alerts that tell you something is wrong. Logs are detailed records of individual events, such as an error with its stack trace, which help you understand why something went wrong. Traces follow a single request as it moves through several services and show how long each step took, which tells you where the problem is. Usually an alert on a metric starts the investigation, a trace narrows it to one service, and the logs of that service explain the cause."
+  },
+  {
+    "id": 5,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "To investigate a production fault, would you attach a debugger to the running service or add logging and redeploy? What does each cost?",
+    "explanation": "Attaching a debugger and stopping at a breakpoint freezes the thread, and often the whole process, so every request it was serving waits or times out, which can turn one bug into an outage. A debugger also needs network access and permissions into production that are a security risk. Adding log lines and redeploying is slower, since each round needs a build and deploy, but it is safe and leaves a record you can share. A middle path is non-breaking tools: snapshot debuggers that capture variables without pausing, or taking a thread dump or heap dump, which pause the process only briefly. I would almost never pause a live production process, and would instead reproduce the problem on a copy or capture data without stopping it."
+  },
+  {
+    "id": 6,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "What is the difference between a sampling profiler and an instrumenting profiler, and which would you use in production?",
+    "explanation": "A sampling profiler interrupts the program many times a second, records which function is currently on the stack, and builds a statistical picture of where the time goes. Its overhead is low, often a few percent, so it is safe to run on production for short periods or even all the time. An instrumenting profiler adds timing code to every function entry and exit, so it gives exact call counts and durations, but the extra work can slow the program a lot and distort the result for small, frequently called functions. For finding why a production service is using too much CPU, I would take a sampling profile and view it as a flame graph. Instrumenting profilers are more useful on a developer machine when exact call counts matter."
+  },
+  {
+    "id": 7,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "What is the difference between a unit test and an integration test?",
+    "explanation": "A unit test checks one small piece of code, such as a single function or class, in isolation, often replacing its dependencies with mocks or stubs. It runs in milliseconds and tells you exactly where a bug is. An integration test checks that several parts work together correctly, for example that a repository class really saves and loads rows from a test database, or that two services talk correctly over HTTP. Integration tests catch problems that unit tests miss, such as wrong SQL or misconfigured connections, but they are slower and harder to set up. A healthy project has both."
+  },
+  {
+    "id": 8,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is a postmortem after an incident, and why should it be blameless?",
+    "explanation": "A postmortem is a written review after an outage or serious bug that records what happened, the timeline, the impact, the root causes and the actions to prevent it happening again. Blameless means it focuses on how the system and process allowed the mistake, not on punishing the person who made it. If people fear blame they hide details, and the team loses the information it needs to fix the real weakness. For example, instead of 'an engineer deleted the table', a good postmortem asks why a production delete was possible without a review or a backup check."
+  },
+  {
+    "id": 9,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "Which programming language should you choose for a coding interview when you are given a choice?",
+    "explanation": "I choose the language I am most fluent in, because the interview tests problem solving, and fighting syntax wastes time and confidence. Python is popular for its short code and built-in lists, dictionaries and sorting, but only if I really know it well. Java or C++ are fine choices too, and they make types and integer limits explicit, which some interviewers like. I should know the standard library of my language well, such as how to use a hash map, a heap and a sort with a custom key. If the job uses a particular language, I mention that I am happy to discuss it, but I still solve the problem in the one I write best."
+  },
+  {
+    "id": 10,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "Several microservices need the same Student class and validation rules. Would you share them through a common library or let each service keep its own copy?",
+    "explanation": "A shared library removes duplication and keeps rules identical, which is good for stable, purely technical code such as logging, retry helpers or date utilities. Sharing domain models is risky, because every change to the library forces all services to upgrade together, which brings back the coupling that microservices were meant to remove. Each service usually needs a different view of a student anyway: the fees service cares about dues while the exam service cares about roll numbers. Keeping separate models and communicating through clear API contracts lets each service change at its own speed. So I share technical libraries freely, and for domain concepts I accept some duplication in exchange for independence."
+  }
+]

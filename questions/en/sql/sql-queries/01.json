@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Table Emp has five salaries: 42000, 68000, 68000, 51000 and 39000. What does SELECT MAX(salary) FROM Emp WHERE salary < (SELECT MAX(salary) FROM Emp); return?",
+    "options": [
+      "39000",
+      "51000",
+      "42000",
+      "68000"
+    ],
+    "answer": 1,
+    "explanation": "The inner query gives 68000, and the largest salary strictly below it is 51000; sorting and skipping one row would wrongly give the second 68000."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "In a table Staff(id, bonus), the bonus column holds 100, NULL, 300, NULL and 200 in its five rows. How many rows does the filter WHERE bonus <> 200 keep?",
+    "options": [
+      "2",
+      "5",
+      "4",
+      "3"
+    ],
+    "answer": 0,
+    "explanation": "A comparison with NULL gives UNKNOWN, which WHERE treats as not true, so only the rows with 100 and 300 pass: 2 rows."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Table Emp(id, name, dept, salary) holds five rows: (1, Asha, IT, 50000), (2, Bikash, HR, 40000), (3, Chhiring, IT, 60000), (4, Dawa, Sales, 45000) and (5, Esha, HR, 55000). If the rows are grouped by dept, which department has the highest AVG(salary)?",
+    "options": [
+      "IT",
+      "Sales",
+      "HR and IT, tied",
+      "HR"
+    ],
+    "answer": 0,
+    "explanation": "IT averages (50000 + 60000) / 2 = 55000, HR (40000 + 55000) / 2 = 47500 and Sales 45000, so IT is highest."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A telecom table Usage(sim, data_gb) has five rows whose data_gb values are 10, NULL, 25, 5 and NULL. What does SELECT SUM(COALESCE(data_gb, 2)) FROM Usage; return?",
+    "options": [
+      "40",
+      "44",
+      "42",
+      "NULL"
+    ],
+    "answer": 1,
+    "explanation": "COALESCE turns each NULL into 2, so the sum is 10 + 2 + 25 + 5 + 2 = 44."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Branch A of a cooperative has customers Ram, Sita and Hari; branch B has Sita and Gita. How many rows does SELECT name FROM A UNION SELECT name FROM B; return?",
+    "options": [
+      "5",
+      "4",
+      "3",
+      "2"
+    ],
+    "answer": 1,
+    "explanation": "UNION removes duplicates, so Sita appears once: Ram, Sita, Hari and Gita make 4 rows (UNION ALL would give 5)."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Table Emp(id, name, dept, salary) holds five rows: (1, Asha, IT, 50000), (2, Bikash, HR, 40000), (3, Chhiring, IT, 60000), (4, Dawa, Sales, 45000) and (5, Esha, HR, 55000). What does SELECT COUNT(DISTINCT dept) FROM Emp; return?",
+    "options": [
+      "3",
+      "1",
+      "2",
+      "5"
+    ],
+    "answer": 0,
+    "explanation": "The dept column holds IT, HR, IT, Sales, HR, which has 3 different values."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Table Orders(id, customer, amount) holds six rows: (1, Anil, 500), (2, Binita, 300), (3, Anil, 200), (4, Chandra, NULL), (5, Binita, 700) and (6, Deepa, 300). What does SELECT COUNT(*) - COUNT(amount) FROM Orders; return?",
+    "options": [
+      "5",
+      "6",
+      "0",
+      "1"
+    ],
+    "answer": 3,
+    "explanation": "COUNT(*) counts all 6 rows and COUNT(amount) skips the NULL, giving 5, so the difference is the number of NULLs: 1."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Table Customer(cid) has rows 101, 102, 103 and 104. Table Account(acc, cid) has rows (A1, 101), (A2, 101), (A3, 103) and (A4, 105). How many rows does Customer LEFT JOIN Account ON Customer.cid = Account.cid produce?",
+    "options": [
+      "5",
+      "4",
+      "3",
+      "6"
+    ],
+    "answer": 0,
+    "explanation": "Customer 101 matches two accounts (2 rows), 103 matches one, and 102 and 104 are kept once each with NULLs: 2 + 1 + 1 + 1 = 5."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A table Score(roll, marks) has five rows whose marks are 40, NULL, 70, NULL and 90. What does SELECT COUNT(*) - COUNT(marks) FROM Score; return?",
+    "options": [
+      "0",
+      "5",
+      "2",
+      "3"
+    ],
+    "answer": 2,
+    "explanation": "COUNT(*) counts all 5 rows, while COUNT(marks) skips NULLs and counts 3, so the difference is 5 - 3 = 2, the number of missing marks."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Table Hall(name, seats) has rows (A, 120), (B, 80), (C, 200) and (D, 150). How many rows does SELECT name FROM Hall WHERE seats > (SELECT AVG(seats) FROM Hall); return?",
+    "options": [
+      "3",
+      "4",
+      "1",
+      "2"
+    ],
+    "answer": 3,
+    "explanation": "The average is (120 + 80 + 200 + 150) / 4 = 137.5, and only C (200) and D (150) are above it, so 2 rows."
+  }
+]

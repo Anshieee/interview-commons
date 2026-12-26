@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this program do?\n```python\ntry:\n    print(\"a\", end=\" \")\n    int(\"x\")\n    print(\"b\", end=\" \")\nexcept TypeError:\n    print(\"c\", end=\" \")\nfinally:\n    print(\"d\", end=\" \")\nprint(\"e\")\n```",
+    "options": [
+      "It prints `a c d e` and ends normally",
+      "It prints `a d e` and ends normally",
+      "It prints `a`, then stops with an unhandled `ValueError`",
+      "It prints `a d`, then stops with an unhandled `ValueError`"
+    ],
+    "answer": 3,
+    "explanation": "`int(\"x\")` raises `ValueError`, which the `except TypeError` handler does not match. `finally` still runs and prints `d`, and then the exception carries on upwards, so the last line is never reached."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "What does this print?\n```python\ndef count_calls(fn):\n    def wrapper(*args):\n        wrapper.calls += 1\n        return fn(*args)\n    wrapper.calls = 0\n    return wrapper\n\n@count_calls\ndef fib(n):\n    return n if n < 2 else fib(n - 1) + fib(n - 2)\n\nfib(4)\nprint(fib.calls)\n```",
+    "options": [
+      "`9`",
+      "`1`",
+      "`5`",
+      "`4`"
+    ],
+    "answer": 0,
+    "explanation": "The name `fib` now refers to the wrapper, so the recursive calls inside the function are counted too. `fib(4)` leads to one call with 4, one with 3, two with 2, three with 1 and two with 0: 1 + 1 + 2 + 3 + 2 = 9."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this print?\n```python\nclass Vehicle:\n    wheels = 4\n    def info(self):\n        return self.wheels\n\nclass Bike(Vehicle):\n    wheels = 2\n\nVehicle.wheels = 6\nprint(Vehicle().info(), Bike().info())\n```",
+    "options": [
+      "`6 2`",
+      "`6 6`",
+      "`6 4`",
+      "`4 2`"
+    ],
+    "answer": 0,
+    "explanation": "Attribute lookup starts at the object's own class. `Bike` has its own `wheels`, 2, so the change to `Vehicle.wheels` does not reach it; a plain `Vehicle` sees the new value 6."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "What does this print?\n```python\nnums = [1, 2, 3, 4, 5, 6]\nit = iter(nums)\npairs = list(zip(it, it))\nprint(pairs)\n```",
+    "options": [
+      "`[(1, 4), (2, 5), (3, 6)]`",
+      "`[(1, 1), (2, 2), (3, 3), (4, 4), (5, 5), (6, 6)]`",
+      "`[(1, 2), (2, 3), (3, 4), (4, 5), (5, 6)]`",
+      "`[(1, 2), (3, 4), (5, 6)]`"
+    ],
+    "answer": 3,
+    "explanation": "Both arguments of `zip` are the same iterator. For each tuple `zip` takes one item for the left place and then the next item for the right place, so the list is cut into consecutive pairs."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this print?\n```python\ndef add_one(fn):\n    return lambda x: fn(x) + 1\n\ndef double(fn):\n    return lambda x: fn(x) * 2\n\n@add_one\n@double\ndef base(x):\n    return x\n\nprint(base(5))\n```",
+    "options": [
+      "`12`",
+      "`11`",
+      "`10`",
+      "`6`"
+    ],
+    "answer": 1,
+    "explanation": "Stacked decorators are applied from the bottom up: `base = add_one(double(base))`. The call doubles first and then adds one: 5 * 2 + 1 = 11."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "What happens when this runs?\n```python\nerr = \"start\"\ntry:\n    1 / 0\nexcept ZeroDivisionError as err:\n    pass\nprint(err)\n```",
+    "options": [
+      "It prints `division by zero`: `err` still holds the exception",
+      "It raises `NameError`: `err` is deleted when the `except` block ends",
+      "It prints `None`: `err` is cleared when the `except` block ends",
+      "It prints `start`: the handler's `err` is a separate, local name"
+    ],
+    "answer": 1,
+    "explanation": "`except ... as err` rebinds the existing name `err`, and Python deletes that name at the end of the handler. The earlier value \"start\" is gone as well, so the last line fails with `NameError`."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "What does this print?\n```python\ndef volume(length, width, height):\n    return length * width * height\n\ndims = [2, 3, 4]\nprint(volume(*dims), volume(*dims[:2], height=10))\n```",
+    "options": [
+      "`9 15`",
+      "`24 240`",
+      "`24 24`",
+      "`24 60`"
+    ],
+    "answer": 3,
+    "explanation": "`*dims` spreads the list over the three parameters: 2 * 3 * 4 = 24. `*dims[:2]` supplies only length 2 and width 3, and height comes from the keyword: 2 * 3 * 10 = 60."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "With this function defined, which call raises `TypeError`?\n```python\ndef power(base, exp, /, mod=None):\n    return pow(base, exp, mod)\n```",
+    "options": [
+      "`power(2, 5, 7)`",
+      "`power(2, exp=5)`",
+      "`power(2, 5)`",
+      "`power(2, 5, mod=7)`"
+    ],
+    "answer": 1,
+    "explanation": "Parameters written before `/` are positional-only, so `exp` cannot be passed by keyword. `mod` comes after the `/` and may be given either by position or by keyword."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this print?\n```python\nclass Session:\n    def __enter__(self):\n        return 42\n    def __exit__(self, *exc):\n        return False\n\nwith Session() as s:\n    pass\nprint(s, type(s).__name__)\n```",
+    "options": [
+      "Nothing: it raises `NameError`, as `s` exists only inside the block",
+      "`42 Session`",
+      "`42 int`",
+      "`None NoneType`"
+    ],
+    "answer": 2,
+    "explanation": "The name after `as` receives whatever `__enter__` returns, here the integer 42, not the context manager object. The name is still bound after the block ends."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "What does this print?\n```python\nclass Report:\n    def title(self):\n        return \"report\"\n    def render(self):\n        return \"[\" + self.title() + \"]\"\n\nclass Invoice(Report):\n    def title(self):\n        return \"invoice\"\n\nprint(Invoice().render())\n```",
+    "options": [
+      "`invoice`",
+      "`[report]`",
+      "`[invoice]`",
+      "`report`"
+    ],
+    "answer": 2,
+    "explanation": "`render` is inherited, but `self` is an `Invoice`, so `self.title()` finds the overriding method in `Invoice`. `render` then puts its result in square brackets."
+  }
+]

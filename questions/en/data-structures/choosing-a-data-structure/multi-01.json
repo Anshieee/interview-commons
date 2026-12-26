@@ -1,0 +1,152 @@
+[
+  {
+    "id": 1,
+    "kind": "multi",
+    "difficulty": 3,
+    "text": "A cache must do `get` and `put` in O(1) time and, when full, evict the entry that has gone unused for the longest time. Which designs meet all three demands?",
+    "options": [
+      "A hash map that also keeps its entries in access order and can move one to the end in O(1), such as Java's `LinkedHashMap` in access-order mode",
+      "A hash map from key to list node, plus a doubly linked list kept in order of last use",
+      "A hash map alone, scanning every entry for the oldest when evicting",
+      "An array of entries sorted by last-use time, put back in order after every access",
+      "A min-heap keyed by last-use time, with a linear search to find a key"
+    ],
+    "answer": [
+      0,
+      1
+    ],
+    "explanation": "The hash map finds an entry in O(1) and the doubly linked list lets it be unlinked and moved to the recent end in O(1), with the victim always at the other end; an access-ordered linked hash map is the same design ready-made. The other three need O(n) work for an access, a lookup or an eviction."
+  },
+  {
+    "id": 2,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "A set of n numeric keys can be kept in a balanced binary search tree or in a hash table. Which requests can the tree answer in O(log n) time while the hash table would have to scan all its keys?",
+    "options": [
+      "Add x to the set",
+      "What is the smallest key?",
+      "Is x one of the keys?",
+      "What is the smallest key larger than x?",
+      "What is the largest key that is not above x?"
+    ],
+    "answer": [
+      1,
+      3,
+      4
+    ],
+    "explanation": "The tree keeps its keys in order, so minimum, successor and floor each follow one root-to-leaf path. A hash table has no order and must look at every key for those, but it handles membership and insertion in O(1) on average without any scan."
+  },
+  {
+    "id": 3,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "Chidi's scheduler holds n tasks, each with a deadline. It keeps adding tasks and removing the task with the earliest deadline. Which structures do both operations in O(log n) time or better?",
+    "options": [
+      "A binary min-heap keyed by deadline",
+      "An unsorted array",
+      "An array kept sorted by deadline",
+      "A linked list kept sorted by deadline",
+      "A balanced binary search tree keyed by deadline"
+    ],
+    "answer": [
+      0,
+      4
+    ],
+    "explanation": "A heap and a balanced search tree both insert and remove the minimum in O(log n). An unsorted array needs O(n) to find the earliest deadline, and a sorted array or sorted list needs O(n) to put a new task in its place."
+  },
+  {
+    "id": 4,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "A price index must answer \"list every stored price between lo and hi, in ascending order\" without looking at every stored price. Which structures allow that?",
+    "options": [
+      "A binary min-heap",
+      "A B+ tree",
+      "A balanced binary search tree",
+      "A hash table keyed by price",
+      "A sorted array"
+    ],
+    "answer": [
+      1,
+      2,
+      4
+    ],
+    "explanation": "The first three keep the prices in order, so a search finds lo in O(log n) and the answer is read off from there. A hash table scatters neighbouring prices, and a heap orders only parents against children, so both would have to examine everything."
+  },
+  {
+    "id": 5,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "A browser has Back and Forward buttons; visiting a new page after going back discards the pages that were ahead. Which designs can always give the right page for a Back or Forward press?",
+    "options": [
+      "A hash set of the visited pages",
+      "A single first-in first-out queue of visited pages, read from its front",
+      "Two stacks: one of the pages behind the current page and one of the pages ahead",
+      "A doubly linked list of pages with a pointer to the current page",
+      "A dynamic array of pages with an index marking the current page"
+    ],
+    "answer": [
+      2,
+      3,
+      4
+    ],
+    "explanation": "Back and Forward need the pages on both sides of the current one in order, which two stacks, a doubly linked list with a cursor or an array with a cursor index all provide. A queue only hands out the oldest page, and a hash set does not remember order at all."
+  },
+  {
+    "id": 6,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "A search box must list every stored word that starts with the letters typed so far, without examining every stored word. Which structures make that possible?",
+    "options": [
+      "A stack of the words in the order they were added",
+      "A sorted array of the words, searched by binary search",
+      "A hash set of the whole words",
+      "A trie",
+      "An unsorted linked list of the words"
+    ],
+    "answer": [
+      1,
+      3
+    ],
+    "explanation": "In a trie the words with a given prefix are exactly the subtree under that prefix's node, and in a sorted array they form one contiguous block that binary search can locate. A hash of the whole word says nothing about its prefix, and an unsorted list or stack must be scanned from end to end."
+  },
+  {
+    "id": 7,
+    "kind": "multi",
+    "difficulty": 1,
+    "text": "An editor's undo feature must always reverse the most recent action first. Which structures can add an action and remove the most recent one in O(1) time each (amortised time is acceptable)?",
+    "options": [
+      "A singly linked list, adding and removing at its head",
+      "A double-ended queue, adding and removing at the same end",
+      "A binary min-heap keyed by the action's name",
+      "A dynamic array, adding and removing at its end",
+      "A first-in first-out queue"
+    ],
+    "answer": [
+      0,
+      1,
+      3
+    ],
+    "explanation": "Undo is last-in first-out, which is a stack, and each of the three working choices behaves as one in O(1). A first-in first-out queue hands back the oldest action, and a heap hands back the smallest name, not the latest action."
+  },
+  {
+    "id": 8,
+    "kind": "multi",
+    "difficulty": 1,
+    "text": "A sign-up form must say exactly, never wrongly, whether a username is among 10 million taken names. Which structures answer in O(log n) time or better (average time for hashing)?",
+    "options": [
+      "A hash set of the names",
+      "A sorted array of the names with binary search",
+      "A balanced binary search tree of the names",
+      "A Bloom filter by itself",
+      "An unsorted linked list of the names",
+      "A first-in first-out queue of the names"
+    ],
+    "answer": [
+      0,
+      1,
+      2
+    ],
+    "explanation": "A hash set answers in O(1) on average, and a balanced tree or binary search in about 24 comparisons for 10 million names. A list or queue must be scanned, and a Bloom filter can call a free name taken (a false positive), so by itself it is not exact."
+  }
+]

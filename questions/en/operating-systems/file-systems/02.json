@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A process whose umask is 022 creates a file with the call `open(\"key.pem\", O_CREAT | O_WRONLY, 0600)`. Which mode does the new file have?",
+    "options": [
+      "578",
+      "622",
+      "600",
+      "644"
+    ],
+    "answer": 2,
+    "explanation": "The umask can only take permission bits away from the requested mode; it never adds any. 600 has no group or other bits for 022 to clear, so the file is created as 600."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "On a file system without a journal, appending one block to a file takes three separate writes: the data block, the file's inode, and the free-space bitmap. The system crashes when only the bitmap write has reached the disk. What is the result?",
+    "options": [
+      "A block is marked as used although no file refers to it, so its space is leaked",
+      "Two different files may later come to share the same block",
+      "The file's recorded size is larger than the data it really has",
+      "The inode points to a block holding garbage instead of the new data"
+    ],
+    "answer": 0,
+    "explanation": "The bitmap says the block is taken, but the inode was never updated to point to it. No file owns the block, and it stays unusable until a consistency check frees it."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "The file `plan.txt` has mode 444 and belongs to Omar. It sits in a directory on which Hana has write and execute permission, and the sticky bit is not set. Can Hana delete the file?",
+    "options": [
+      "Only if she first gives herself write permission on the file",
+      "No, because only the owner of a file may delete it",
+      "Yes, because deleting a file changes the directory, and she may write to the directory",
+      "No, because the file is read-only for everyone"
+    ],
+    "answer": 2,
+    "explanation": "Removing a file removes its entry from the directory, which needs write and execute permission on the directory. The file's own permission bits are not consulted."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Under contiguous allocation a file starts at disk block 40 and is 12 blocks long. Counting the file's own blocks from 0, which disk block holds its block 7?",
+    "options": [
+      "48",
+      "46",
+      "52",
+      "47"
+    ],
+    "answer": 3,
+    "explanation": "With contiguous allocation the disk block is simply start + offset: 40 + 7 = 47."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "With linked allocation, every 4,096-byte block gives up 4 bytes to the pointer to the next block. How many blocks does a file of 40,960 bytes need?",
+    "options": [
+      "12",
+      "11",
+      "10",
+      "9"
+    ],
+    "answer": 1,
+    "explanation": "Each block carries 4,096 − 4 = 4,092 bytes of data. Ten blocks carry only 40,920 bytes, 40 short, so an 11th block is needed."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A 16 GiB volume with 4 KiB blocks tracks free space with a bitmap, one bit per block. How big is the bitmap?",
+    "options": [
+      "64 KiB",
+      "128 KiB",
+      "512 KiB",
+      "4 MiB"
+    ],
+    "answer": 2,
+    "explanation": "$2^{34} \\div 2^{12} = 2^{22}$ blocks, so $2^{22}$ bits. Dividing by 8 gives $2^{19}$ bytes = 512 KiB."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A process has `log.txt` open, and the file's link count is 1. Another user runs `rm log.txt`. When are the file's disk blocks released?",
+    "options": [
+      "When the process closes the file, since only then is nothing using the inode",
+      "Only at the next restart of the system",
+      "Never, until an administrator runs a file-system check",
+      "At once, so the process's next read fails"
+    ],
+    "answer": 0,
+    "explanation": "`rm` removes the name and the link count drops to 0, but the inode and blocks are freed only when the count is 0 and no process has the file open. Until then the process can keep reading and writing."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Which permission string does `ls -l` show for a regular file after `chmod 640 notes.txt`?",
+    "options": [
+      "`-rwxr-----`",
+      "`-rw-r-----`",
+      "`-rw--w----`",
+      "`-rw-r--r--`"
+    ],
+    "answer": 1,
+    "explanation": "6 = 4 + 2 is read and write for the owner, 4 is read for the group, and 0 is nothing for others: `rw-`, `r--`, `---`."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "After months of creating and deleting files, a volume has 500 free blocks in total, yet it cannot store a 200-block file because no single free run is long enough. Which allocation method is in use?",
+    "options": [
+      "Allocation through a file allocation table",
+      "Linked allocation",
+      "Indexed allocation",
+      "Contiguous allocation"
+    ],
+    "answer": 3,
+    "explanation": "Only contiguous allocation needs all of a file's blocks to sit side by side, so only it suffers this external fragmentation. The other methods can use free blocks scattered anywhere."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A directory has mode 711, so users other than its owner have execute permission on it but neither read nor write. What can those users do there?",
+    "options": [
+      "Open a file inside it if they already know its name and the file's own permissions allow it, but not list the names in it",
+      "Nothing at all, because read permission is needed before execute has any effect",
+      "List the names in it, but not open any of the files",
+      "List the names in it and create new files, but not delete existing ones"
+    ],
+    "answer": 0,
+    "explanation": "On a directory, execute means the right to pass through it and look up a known name, while read means the right to list its entries. With execute alone, names cannot be listed but can still be used."
+  }
+]

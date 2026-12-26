@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "What does this Java program print?\n```java\npublic class Usable {\n    public static void main(String[] args) {\n        String[] tags = {\"ok\", null, \"\", \"fine\"};\n        int usable = 0;\n        for (String tag : tags) {\n            if (tag != null && !tag.isEmpty()) {\n                usable++;\n            }\n        }\n        System.out.println(usable);\n    }\n}\n```",
+    "options": [
+      "`4`",
+      "`2`",
+      "It throws `NullPointerException`",
+      "`3`"
+    ],
+    "answer": 1,
+    "explanation": "For the null element `tag != null` is false, so `&&` never calls `isEmpty` on it and nothing is thrown. The empty string fails the second test, leaving `ok` and `fine`."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this Java program print?\n```java\npublic class Exchange {\n    static void swap(int[] pair) {\n        int keep = pair[0];\n        pair[0] = pair[1];\n        pair[1] = keep;\n    }\n\n    static void swap(int a, int b) {\n        int keep = a;\n        a = b;\n        b = keep;\n    }\n    public static void main(String[] args) {\n        int[] duo = {3, 8};\n        int inner = 3, outer = 8;\n        swap(duo);\n        swap(inner, outer);\n        System.out.println(duo[0] + \" \" + duo[1] + \" \" + inner + \" \" + outer);\n    }\n}\n```",
+    "options": [
+      "`3 8 3 8`",
+      "`3 8 8 3`",
+      "`8 3 8 3`",
+      "`8 3 3 8`"
+    ],
+    "answer": 3,
+    "explanation": "The array version swaps elements inside the caller's array through the copied reference, so `duo` becomes 8, 3. The `int` version swaps only its own copies, so `inner` and `outer` stay 3 and 8."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this Java program print?\n```java\npublic class Megaphone {\n    static String shout(String text) {\n        text = text + \"!\";\n        return text;\n    }\n    public static void main(String[] args) {\n        String msg = \"go\";\n        String loud = shout(msg);\n        System.out.println(msg + \" \" + loud);\n    }\n}\n```",
+    "options": [
+      "`go go!`",
+      "`go go`",
+      "`go! go!`",
+      "`go! go`"
+    ],
+    "answer": 0,
+    "explanation": "Assigning to the parameter `text` re-points a local copy of the reference; the caller's `msg` still refers to `go`. The new string `go!` reaches the caller only as the return value."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "What does this Java program print?\n```java\npublic class Overloads {\n    static String kind(long n) { return \"long\"; }\n\n    static String kind(Integer n) { return \"Integer\"; }\n\n    static String kind(Object n) { return \"Object\"; }\n    public static void main(String[] args) {\n        System.out.println(kind(5) + \" \" + kind(Integer.valueOf(5)) + \" \" + kind(\"5\"));\n    }\n}\n```",
+    "options": [
+      "`Integer Integer Object`",
+      "`Object Integer Object`",
+      "`long Integer Object`",
+      "`long long Object`"
+    ],
+    "answer": 2,
+    "explanation": "The compiler first looks for a method that fits without boxing, so the `int` 5 is widened to `long`. An `Integer` argument fits both `Integer` and `Object`, and the more specific one wins; a `String` fits only `Object`."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "What does this Java program print?\n```java\npublic class Calendar {\n    public static void main(String[] args) {\n        int month = 4;\n        int days = switch (month) {\n            case 2 -> 28;\n            case 4, 6, 9, 11 -> 30;\n            default -> 31;\n        };\n        System.out.println(days + month);\n    }\n}\n```",
+    "options": [
+      "`34`",
+      "`32`",
+      "`304`",
+      "`35`"
+    ],
+    "answer": 0,
+    "explanation": "The switch expression gives 30, because 4 is one of the labels listed with it. `days + month` adds two ints: 30 + 4 = 34."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "What does this Java program print?\n```java\npublic class Chat {\n    static void mix(StringBuilder one, StringBuilder two) {\n        one.append(\"!\");\n        two = one;\n        two.append(\"?\");\n    }\n    public static void main(String[] args) {\n        StringBuilder first = new StringBuilder(\"hi\");\n        StringBuilder second = new StringBuilder(\"yo\");\n        mix(first, second);\n        System.out.println(first + \" \" + second);\n    }\n}\n```",
+    "options": [
+      "`hi!? yo`",
+      "`hi!? hi!?`",
+      "`hi! yo`",
+      "`hi! yo?`"
+    ],
+    "answer": 0,
+    "explanation": "`one.append` changes the caller's first builder. `two = one` only re-points the local copy of the reference, so the `?` is also appended to the first builder and `second` is left as `yo`."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "What does this Java program print?\n```java\npublic class Wardrobe {\n    public static void main(String[] args) {\n        int temp = 15;\n        String wear = temp > 25 ? \"shirt\" : temp > 10 ? \"jacket\" : \"coat\";\n        System.out.println(wear);\n    }\n}\n```",
+    "options": [
+      "`coat`",
+      "`shirt`",
+      "`jacket`",
+      "It does not compile"
+    ],
+    "answer": 2,
+    "explanation": "The conditional operator groups from the right: `temp > 25 ? \"shirt\" : (temp > 10 ? \"jacket\" : \"coat\")`. 15 is not above 25 but is above 10, so the result is `jacket`."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "What does this Java program print?\n```java\npublic class Badge {\n    public static void main(String[] args) {\n        String visitor = null;\n        System.out.println(\"Visitor: \" + visitor == null ? \"unknown\" : visitor);\n    }\n}\n```",
+    "options": [
+      "`Visitor: null`",
+      "`null`",
+      "`Visitor: unknown`",
+      "`unknown`"
+    ],
+    "answer": 1,
+    "explanation": "`+` binds tighter than `==`, so the test is `(\"Visitor: \" + visitor) == null`, which is false. The result is therefore `visitor` itself, and printing a null string reference shows `null`."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this Java program print?\n```java\npublic class Running {\n    public static void main(String[] args) {\n        Integer total = 120;\n        Integer same = total;\n        total += 5;\n        System.out.println((total == same) + \" \" + same + \" \" + total);\n    }\n}\n```",
+    "options": [
+      "`true 125 125`",
+      "`true 120 125`",
+      "`false 120 125`",
+      "`false 125 125`"
+    ],
+    "answer": 2,
+    "explanation": "`Integer` objects are immutable. `total += 5` unboxes, adds and boxes a new object for 125, which `total` now refers to; `same` still refers to the object for 120."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this Java program print?\n```java\npublic class Arrows {\n    public static void main(String[] args) {\n        int tally = 0;\n        for (int round = 1; round <= 5; round++) {\n            switch (round) {\n                case 1, 3 -> tally += round;\n                case 4 -> tally -= 1;\n                default -> tally += 10;\n            }\n        }\n        System.out.println(tally);\n    }\n}\n```",
+    "options": [
+      "`13`",
+      "`24`",
+      "`51`",
+      "`23`"
+    ],
+    "answer": 3,
+    "explanation": "A `case ... ->` branch never falls through, so each round runs one branch only: +1, +10, +3, -1, +10. That is 1, 11, 14, 13, 23."
+  }
+]

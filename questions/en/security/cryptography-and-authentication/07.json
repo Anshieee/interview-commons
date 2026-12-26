@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Ten application servers sit behind a load balancer that sends each request to any server. Each server keeps sessions in its own memory. What do users experience?",
+    "options": [
+      "They can log in only ten times before they are locked out",
+      "Their passwords are checked ten times on every request",
+      "Nothing unusual, since a session ID is valid on every server by itself",
+      "They seem logged out whenever a request reaches a server without their session"
+    ],
+    "answer": 3,
+    "explanation": "A session ID means something only to the server that stored the session. Sessions must live in a store all servers share, or requests must stick to one server, or the state must travel in a signed token."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "What is the essential difference between encrypting data and hashing it?",
+    "options": [
+      "Hashing hides the data from everyone but the receiver; encryption only detects changes",
+      "Encryption can be reversed by whoever holds the key; a hash cannot be reversed",
+      "Encryption gives an output of fixed length; a hash is always as long as its input",
+      "Hashing can be reversed by whoever holds the key; encryption cannot be reversed"
+    ],
+    "answer": 1,
+    "explanation": "Encryption is built to be undone with the right key, so the data can be read again. A hash is a fixed-length fingerprint with no way back to the input."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "What problem does a Diffie-Hellman key exchange solve?",
+    "options": [
+      "A password is stored in a form that cannot be recovered",
+      "Two parties agree on a shared secret over a channel that others can read",
+      "Each party proves its identity to the other without any certificate",
+      "A long message is encrypted faster than a symmetric cipher could manage"
+    ],
+    "answer": 1,
+    "explanation": "Each side sends a public value and combines the other's public value with its own secret, and both arrive at the same shared secret. By itself the exchange does not prove who is at the other end."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Each update file carries its publisher's public key, and the device checks the update's signature with the key found in that file. What is wrong?",
+    "options": [
+      "A signature cannot be checked with a public key",
+      "The key in the file should have been Base64-encoded first",
+      "A public key must never be sent over a network",
+      "An attacker can replace the update, the key and the signature together"
+    ],
+    "answer": 3,
+    "explanation": "The check only shows that the file is consistent with itself, which an attacker's own key pair achieves just as well. Trust has to start from a key the device already holds, or from a certificate chain ending in one."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Paulo decodes his JSON Web Token, changes `\"role\":\"user\"` to `\"role\":\"admin\"` in the payload, encodes it again and sends it with the original signature. The server verifies tokens correctly. What happens?",
+    "options": [
+      "The token is rejected: payloads are encrypted and cannot be edited",
+      "The token is rejected: the signature no longer matches",
+      "The token is accepted until its expiry time and rejected after it",
+      "The token is accepted: the signature covers only the header"
+    ],
+    "answer": 1,
+    "explanation": "The signature is computed over the header and the payload, so any edit makes the recomputed value differ. Paulo cannot make a new valid signature without the server's key."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Amara wants to send Kenji a file that only Kenji can read, using public-key encryption. Which key does Amara use to encrypt it?",
+    "options": [
+      "Amara's public key",
+      "Kenji's private key",
+      "Kenji's public key",
+      "Amara's private key"
+    ],
+    "answer": 2,
+    "explanation": "Anything encrypted with Kenji's public key can be opened only with Kenji's private key, which he alone holds. Amara never needs his private key, and her own keys play no part in keeping the file secret."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Ngozi must send one large encrypted file to Hiro, Elena and Omar. Each should open it with their own private key, and the file itself should be encrypted only once. Which design does this?",
+    "options": [
+      "Encrypt the file with one random symmetric key, then encrypt that key under each public key",
+      "Encrypt the file with Ngozi's private key, so that each recipient opens it with her public key",
+      "Encrypt the file with one random symmetric key and send that key, unencrypted, to all three recipients",
+      "Encrypt the file under Hiro's public key, then the result under Elena's, then that result under Omar's"
+    ],
+    "answer": 0,
+    "explanation": "The bulk data is encrypted once, and only the short symmetric key is wrapped three times, once per public key. Layering the public keys would need all three people together, and a private-key operation or a key sent in the clear hides nothing."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A backup service encrypts each customer's files with a key derived from the customer's password on the customer's own device. The service never receives the password or the key. Wanjiru forgets her password. What can the service do for her?",
+    "options": [
+      "Reset her password, after which the old backups open with the new one",
+      "Recover the key from the stored ciphertext, since symmetric encryption is reversible",
+      "Nothing: without the password the key cannot be rebuilt",
+      "Decrypt her backups with the master key that the service holds for every account"
+    ],
+    "answer": 2,
+    "explanation": "In this design only the password leads to the key, and the service holds neither. A reset would give a new key that does not fit the old ciphertext, and good ciphertext does not reveal its key."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A thief copies Yuki's private key without her noticing. Her key pair is used both for encryption and for signing. What can the thief now do?",
+    "options": [
+      "Only verify Yuki's signatures, which anyone could already do",
+      "Read messages that Yuki encrypted to other people's public keys",
+      "Replace Yuki's public key on each of her correspondents' devices",
+      "Read messages encrypted to Yuki and sign in her name"
+    ],
+    "answer": 3,
+    "explanation": "The private key is what decrypts messages sent to Yuki and what creates her signatures, so a copy gives both powers. Messages she sent to others need their private keys, not hers."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A JSON Web Token is three Base64url parts separated by dots. In what order do they come?",
+    "options": [
+      "Header, payload, signature",
+      "Header, signature, payload",
+      "Payload, header, signature",
+      "Signature, header, payload"
+    ],
+    "answer": 0,
+    "explanation": "The header names the token type and algorithm, the payload carries the claims, and the signature is computed over the first two parts, so it comes last."
+  }
+]

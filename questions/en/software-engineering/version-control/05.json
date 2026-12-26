@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "On the branches `a` and `b`, two developers each fix the same typo on the same line of `LICENSE`, and both type exactly the same new text. What happens to that line when `b` is merged into `a`?",
+    "options": [
+      "No conflict: both sides made the identical change, so Git keeps it once",
+      "The line appears twice in the merged file",
+      "Git keeps the line as it was in the common ancestor",
+      "A conflict, because the same line was changed on both branches"
+    ],
+    "answer": 0,
+    "explanation": "A conflict arises only when the two sides change the same lines in different ways. When both sides end up with the same text, there is nothing to choose between."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "The tag `draft-1` and the branch `feature` both point at E:\n```text\nA---B---C  main\n     \\\n      D---E  feature, draft-1\n```\nGabriel rebases `feature` onto `main`, which produces D' and E'. Where does `draft-1` point afterwards?",
+    "options": [
+      "At C, the new base",
+      "Nowhere: a rebase deletes the tags on the commits it rewrites",
+      "At E', because a tag follows the branch it was created on",
+      "Still at the original E, which stays in the repository because the tag refers to it"
+    ],
+    "answer": 3,
+    "explanation": "A rebase moves only the branch being rebased. Tags are fixed names for commits, so `draft-1` keeps pointing at the old E and keeps it, and D, reachable."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "`main` was `A-B-C`. Ngozi ran `git reset --hard HEAD~1` and at once realised that she still needs C, which was never pushed. She has run nothing since. Which command puts `main` back on C?",
+    "options": [
+      "`git restore .`",
+      "`git reset --hard HEAD@{1}`",
+      "`git revert HEAD`",
+      "`git reset --hard HEAD^`"
+    ],
+    "answer": 1,
+    "explanation": "The reflog records where HEAD has been, and `HEAD@{1}` is where it was before the last move: C. The commit still exists, because Git does not delete unreachable commits straight away."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "`main` is `A-B-C`. Hana runs `git checkout` with the hash of B, and Git says she is in \"detached HEAD\" state. What does that mean?",
+    "options": [
+      "Commit C has been deleted",
+      "The working tree is cut off from the repository, so nothing can be committed",
+      "The branch `main` has been moved back to B",
+      "HEAD points straight at commit B and not at any branch"
+    ],
+    "answer": 3,
+    "explanation": "Normally HEAD names a branch, which in turn names a commit. Checking out a commit directly makes HEAD hold that commit itself; no branch is moved and nothing is deleted."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "The tag `beta` exists both in Chidi's clone and on the server. He runs `git tag -d beta`. What is the state now?",
+    "options": [
+      "The tag is gone from the server only",
+      "The tag is gone from his clone only; the server keeps it until someone runs `git push origin --delete beta`",
+      "The tag is gone from his clone and from the server",
+      "The tag and the commit it pointed to are both deleted"
+    ],
+    "answer": 1,
+    "explanation": "`git tag -d` deletes a tag in the local repository. Deleting it on the server is a separate push, and the tagged commit is not affected."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "`build.log` is tracked. Jun runs `git rm --cached build.log`. What is the effect?",
+    "options": [
+      "The file is deleted from every earlier commit in the history",
+      "The file is deleted from his disk and from the index",
+      "The file is removed from the index, so the next commit stops tracking it, but it stays on his disk",
+      "Only the staged changes to the file are dropped; it stays tracked"
+    ],
+    "answer": 2,
+    "explanation": "`--cached` limits `git rm` to the index. The working copy is kept, and earlier commits still contain the file."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "The tag `v1.0` was created when `main` was at C. Since then the commits D and E have been added to `main`. Which commit does `v1.0` point to?",
+    "options": [
+      "None: the tag is removed when the branch moves",
+      "C: a tag stays on the commit it was given",
+      "E: a tag follows the tip of its branch",
+      "D: a tag moves on by one commit at a time"
+    ],
+    "answer": 1,
+    "explanation": "A branch moves forward with each new commit; a tag does not. That is what makes a tag a reliable name for a release."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Chiara is on `topic` in this history:\n```text\nP---Q---R---S  main\n     \\\n      T---U  topic\n```\nShe runs `git rebase main` and it finishes without conflicts. Which line describes the history now?",
+    "options": [
+      "`P-Q-R-S-T'-U'`, with `main` at S and `topic` at U'",
+      "`P-Q-R-S` and `P-Q-T-U` joined by a merge commit that `topic` points to",
+      "`P-Q-R-S-T-U`, with `main` and `topic` both at U and the hashes of T and U unchanged",
+      "`P-Q-T-U-R'-S'`, with `main` at S' and `topic` at U"
+    ],
+    "answer": 0,
+    "explanation": "Rebase replays the commits that are only on `topic` (T and U) on top of the tip of `main`, as new commits T' and U' with new hashes. `main` itself does not move."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Release `v1.2` was tagged at C. `main` has since moved on to E, with unfinished work. A bug in the release must be patched without that work. Which command starts a branch `hotfix` exactly at the released commit and switches to it?",
+    "options": [
+      "`git checkout v1.2`",
+      "`git tag hotfix v1.2`",
+      "`git switch -c hotfix`",
+      "`git switch -c hotfix v1.2`"
+    ],
+    "answer": 3,
+    "explanation": "`git switch -c` takes a start point after the branch name, and a tag is a valid start point. Without it the branch would start at the current commit, E; checking out the tag alone would only detach HEAD."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "```text\nA---B---C  main\n```\nSanti runs `git checkout` with the hash of B, edits a file and commits, which creates X. Where do `main` and HEAD point now?",
+    "options": [
+      "`main` at C; HEAD at X, whose parent is C",
+      "`main` at X; HEAD at X",
+      "`main` at C; HEAD at X, whose parent is B",
+      "`main` at B; HEAD at X, whose parent is B"
+    ],
+    "answer": 2,
+    "explanation": "With HEAD detached at B, a commit moves only HEAD: X is created with B as its parent. No branch was checked out, so `main` stays at C."
+  }
+]

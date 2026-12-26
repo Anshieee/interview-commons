@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "`jar` is a child of `shelf`. Each variable holds the element whose id is its name. What does this code log?\n```js\nshelf.addEventListener('restock', () => console.log('shelf'));\njar.addEventListener('restock', () => console.log('jar'));\njar.dispatchEvent(new Event('restock'));\n```",
+    "options": [
+      "`shelf`, `jar`",
+      "`jar` only",
+      "`jar`, `shelf`",
+      "Nothing: `restock` is not a real event name"
+    ],
+    "answer": 1,
+    "explanation": "An event made with `new Event(name)` does not bubble unless `{ bubbles: true }` is passed, so it is delivered to `jar` alone. Any string may be used as an event name."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Which DOM property holds the value of an element's `class` attribute as one string?",
+    "options": [
+      "`el.class`",
+      "`el.classes`",
+      "`el.className`",
+      "`el.cssClass`"
+    ],
+    "answer": 2,
+    "explanation": "`class` was a reserved word in JavaScript, so the property that reflects the attribute is named `className`. `classList` gives the same classes as a list with `add`, `remove` and `toggle`."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "The page is at `https://shop.example/items/list.html`. What does this code log?\n```html\n<a id=\"cart\" href=\"../cart\">Cart</a>\n```\n```js\nconst cart = document.getElementById('cart');\nconsole.log(cart.getAttribute('href'), cart.href);\n```",
+    "options": [
+      "`../cart https://shop.example/cart`",
+      "`../cart ../cart`",
+      "`../cart https://shop.example/items/cart`",
+      "`https://shop.example/cart https://shop.example/cart`"
+    ],
+    "answer": 0,
+    "explanation": "`getAttribute` returns the text exactly as written. The `href` property returns the full URL after resolving it against the page: `..` leaves `/items/`, giving `/cart`."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this code log?\n```html\n<button id=\"pay\" disabled=\"false\">Pay</button>\n```\n```js\nconst pay = document.getElementById('pay');\nconsole.log(pay.disabled, pay.getAttribute('disabled'));\n```",
+    "options": [
+      "`true true`",
+      "`true null`",
+      "`true false`",
+      "`false false`"
+    ],
+    "answer": 2,
+    "explanation": "`disabled` is a boolean attribute: its presence alone disables the button, whatever its value, so the property is `true`. `getAttribute` returns the written text, the string `'false'`."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Which of these events does not bubble?",
+    "options": [
+      "`click`",
+      "`focus`",
+      "`input`",
+      "`keydown`"
+    ],
+    "answer": 1,
+    "explanation": "`focus` and `blur` are fired on the element only and do not bubble; `focusin` and `focusout` are the bubbling versions. Clicks, key presses and `input` events all bubble."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "No element on the page has the id `missing`. What does `document.querySelector('#missing')` return?",
+    "options": [
+      "`undefined`",
+      "Nothing: it throws a `TypeError`",
+      "An empty NodeList",
+      "`null`"
+    ],
+    "answer": 3,
+    "explanation": "`querySelector` returns `null` when nothing matches. The `TypeError` learners meet comes later, when they read a property of that `null`."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Each variable holds the element whose id is its name. What is logged when the span is clicked?\n```html\n<nav id=\"menu\">\n  <div id=\"item\"><span id=\"label\">Docs</span></div>\n</nav>\n```\n```js\nconst say = (word) => () => console.log(word);\nmenu.addEventListener('click', say('menu'), true);\nitem.addEventListener('click', say('item'));\nlabel.addEventListener('click', say('label'));\n```",
+    "options": [
+      "`menu`, `label`, `item`",
+      "`menu`, `item`, `label`",
+      "`label`, `item`, `menu`",
+      "`label`, `menu`, `item`"
+    ],
+    "answer": 0,
+    "explanation": "The listener on `menu` was registered for the capturing phase, so it runs first, on the way down. Then the target `label` runs, and `item` runs last as the event bubbles up."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A list uses event delegation: one click listener on the `<ul>`. Each `<li>` contains a `<span>` with a label, so a click may land on the `<span>` or on the `<li>` itself. Inside the listener, which expression gives the clicked row's `<li>` in both cases?",
+    "options": [
+      "`e.currentTarget`",
+      "`e.target.parentNode`",
+      "`e.target.querySelector('li')`",
+      "`e.target.closest('li')`"
+    ],
+    "answer": 3,
+    "explanation": "`closest('li')` starts at the clicked element itself and walks up until it meets an `<li>`. `parentNode` gives the `<ul>` when the `<li>` itself is clicked, `currentTarget` is always the `<ul>`, and `querySelector` searches downward."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A `<footer id=\"footer\">` contains the link `<a id=\"help\" href=\"/faq\">`. Each variable holds the element whose id is its name. What happens when the user clicks the link?\n```js\nhelp.addEventListener('click', (e) => e.stopPropagation());\nfooter.addEventListener('click', () => console.log('footer'));\n```",
+    "options": [
+      "Nothing is logged, and the browser follows the link to `/faq`",
+      "`footer` is logged, and the browser stays on the page",
+      "`footer` is logged, and the browser follows the link to `/faq`",
+      "Nothing is logged, and the browser stays on the page"
+    ],
+    "answer": 0,
+    "explanation": "`stopPropagation()` keeps the click from reaching the footer's listener, but it does not cancel the link's default action. Only `preventDefault()` would stop the navigation."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this code log?\n```js\nconst a = document.createElement('p');\nconst b = document.createElement('p');\na.textContent = '<b>hi</b>';\nb.innerHTML = '<b>hi</b>';\nconsole.log(a.children.length, b.children.length, b.textContent);\n```",
+    "options": [
+      "`0 0 hi`",
+      "`0 1 <b>hi</b>`",
+      "`0 1 hi`",
+      "`1 1 hi`"
+    ],
+    "answer": 2,
+    "explanation": "`textContent` stores the string as plain text, so `a` gets no child element. `innerHTML` parses the string as markup, so `b` gets one `<b>` child whose text is `hi`."
+  }
+]

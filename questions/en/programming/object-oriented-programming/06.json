@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A `Tag` is changed after it has been put into a set. What does this Python code print?\n```python\nclass Tag:\n    def __init__(self, name):\n        self.name = name\n\n    def __eq__(self, other):\n        return self.name == other.name\n\n    def __hash__(self):\n        return hash(self.name)\n\nt = Tag(\"a\")\ns = {t}\nt.name = \"b\"\nprint(t in s, Tag(\"a\") in s, len(s))\n```",
+    "options": [
+      "`False False 1`",
+      "`True False 1`",
+      "`False True 1`",
+      "`True True 1`"
+    ],
+    "answer": 0,
+    "explanation": "The set filed `t` under the hash of `a`. Looking for `t` now uses the hash of `b` and misses; looking for `Tag(\"a\")` reaches the stored entry but finds its name is `b`, so they are unequal. The object is still in the set, lost: fields used for hashing should not change."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A `Queue` class stores its items in an array named `data`. Priya's team wants to switch it to a linked list without changing its public methods. Three callers use the queue like this:\n| Caller | What it does |\n| --- | --- |\n| Billing | calls `q.enqueue(x)` and `q.dequeue()` |\n| Audit | calls `q.size()` |\n| Monitor | reads `q.data[0]` to look at the front item |\nWhich callers have to be rewritten?",
+    "options": [
+      "Audit and Monitor",
+      "Monitor only",
+      "All three",
+      "Billing and Monitor"
+    ],
+    "answer": 1,
+    "explanation": "Billing and Audit use only the public operations, which keep their meaning whatever holds the items. Monitor reaches into the array `data`, a detail of the old representation that no longer exists."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Thirty classes read and write the static fields of a `Settings` class directly. Why does this make those classes hard to unit-test?",
+    "options": [
+      "Static fields are created again for every object, so the tests run out of memory",
+      "Static fields cannot be read from test code",
+      "The fields are shared global state: a value set by one test is still there in the next, and a class under test cannot be given settings of its own",
+      "A class with static fields cannot be instantiated"
+    ],
+    "answer": 2,
+    "explanation": "There is one copy of a static field for the whole program, so tests interfere with one another through it. Passing a settings object to each class would let every test supply its own."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "`Point` defines no comparison methods. What does this Python code print?\n```python\nclass Point:\n    def __init__(self, x, y):\n        self.x = x\n        self.y = y\n\np = Point(1, 2)\nq = Point(1, 2)\nprint(p == q, p == p)\n```",
+    "options": [
+      "`False False`",
+      "Nothing: a `TypeError` is raised, because `Point` has no `__eq__`",
+      "`False True`",
+      "`True True`"
+    ],
+    "answer": 2,
+    "explanation": "Without an `__eq__` method, `==` falls back to comparing identity. `p` and `q` are two objects with the same field values, so they are unequal, while any object is equal to itself."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Changing the way tax is rounded requires edits in nine different classes of a billing system. What does this most directly reveal?",
+    "options": [
+      "Each of the nine classes is too cohesive",
+      "The tax-rounding responsibility is scattered over many classes instead of living in one",
+      "The nine classes are too loosely coupled to one another",
+      "The system uses too little inheritance"
+    ],
+    "answer": 1,
+    "explanation": "When one decision is repeated in many places, every change to it must be made in all of them. A single class that owns the rounding rule, used by the other nine, would need one edit."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A program handles four kinds of shape. Six free functions (`area`, `perimeter`, `draw` and three more) each contain an `if`/`else if` chain with one branch per kind. A fifth kind, `Hexagon`, is added. How many of the six existing functions must be edited? And how many existing classes would have to be edited if, instead, each kind were a class implementing a `Shape` interface with six methods?",
+    "options": [
+      "6 functions; 0 classes",
+      "6 functions; 4 classes",
+      "1 function; 4 classes",
+      "4 functions; 1 class"
+    ],
+    "answer": 0,
+    "explanation": "Every chain needs a branch for the new kind, so all 6 functions change. With one class per kind, `Hexagon` is a new class that supplies its own six methods, and no existing class is touched."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A Python class has a method named `_rebuild_index`. What does the single leading underscore do?",
+    "options": [
+      "It makes Python raise `AttributeError` when code outside the class calls the method",
+      "It signals, by convention only, that the method is internal; Python still lets outside code call it",
+      "It makes Python store the method under the name `_ClassName_rebuild_index`",
+      "It turns the method into a class method"
+    ],
+    "answer": 1,
+    "explanation": "Python has no enforced private members: one underscore is an agreement among programmers that the name is not part of the public interface. Renaming happens only for names that begin with two underscores."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "The author of this Python class wants the balance to change only through `deposit`.\n```python\nclass Account:\n    def __init__(self):\n        self._balance = 0\n\n    def deposit(self, amount):\n        if amount <= 0:\n            raise ValueError(\"amount must be positive\")\n        self._balance += amount\n\n    def balance(self):\n        return self._balance\n\nacct = Account()\n```\nWhich statement, written outside the class, goes around the protection the author intended?",
+    "options": [
+      "`acct.deposit(-50)`",
+      "`acct.deposit(50)`",
+      "`print(acct.balance())`",
+      "`acct._balance += -50`"
+    ],
+    "answer": 3,
+    "explanation": "The leading underscore marks `_balance` as internal, and writing to it directly skips the check in `deposit`, leaving a balance of -50. `acct.deposit(-50)` is stopped by that check with a `ValueError`."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "An `Order` creates its own `OrderLine` objects, no other object refers to them, and they are deleted when the order is deleted. Which relationship is this?",
+    "options": [
+      "Realisation of an interface",
+      "Inheritance",
+      "Aggregation",
+      "Composition"
+    ],
+    "answer": 3,
+    "explanation": "The parts are created by the whole, belong to it alone and do not outlive it: that is composition. In aggregation the parts could exist independently of the whole."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Characters in a game may have any combination of four abilities (walk, swim, fly, climb), and every character has at least one. Design X writes one subclass of `Character` for each possible combination. Design Y writes one class per ability and gives each character a list of ability objects. How many classes does each design need to cover the abilities?",
+    "options": [
+      "16 in X, 4 in Y",
+      "15 in X, 8 in Y",
+      "24 in X, 4 in Y",
+      "15 in X, 4 in Y"
+    ],
+    "answer": 3,
+    "explanation": "Four abilities give $2^4 - 1 = 15$ non-empty combinations, so X needs 15 subclasses. Y needs only the 4 ability classes, because any combination is made by putting objects in the list."
+  }
+]

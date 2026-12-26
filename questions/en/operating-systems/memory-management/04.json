@@ -1,0 +1,128 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Without paging, a memory reference takes 200 ns. Single-level paging is then switched on, with a TLB whose lookup time can be ignored and whose hit ratio is 75%. By what percentage does the average reference get slower?",
+    "options": [
+      "75%",
+      "25%",
+      "50%",
+      "12.5%"
+    ],
+    "answer": 1,
+    "explanation": "A hit still costs 200 ns and a miss costs 400 ns, so the average is 0.75 × 200 + 0.25 × 400 = 250 ns. That is 50 ns more than 200 ns, a 25% slowdown."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A TLB lookup takes 5 ns and a memory access takes 60 ns. Paging is single-level and the TLB hit ratio is 95%. What is the effective memory access time?",
+    "options": [
+      "65 ns",
+      "71 ns",
+      "63 ns",
+      "68 ns"
+    ],
+    "answer": 3,
+    "explanation": "A hit costs 5 + 60 = 65 ns and a miss costs 5 + 60 + 60 = 125 ns. The average is 0.95 × 65 + 0.05 × 125 = 61.75 + 6.25 = 68 ns."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A process with 4 frames (empty at first) runs these 20 references under LRU: 4 3 5 3 1 6 3 1 7 3 6 3 4 6 2 4 2 6 2 4. What share of the references are hits?",
+    "options": [
+      "65%",
+      "50%",
+      "40%",
+      "60%"
+    ],
+    "answer": 3,
+    "explanation": "LRU faults on 4, 3, 5, 1 (filling the frames), then on 6, 7, the second 4 and 2: 8 faults. The other 12 of the 20 references are hits, which is 60%."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "For one segment, the base register holds 18,000 and the limit register holds 2,500 (the segment's length in bytes). What happens on a reference to offset 2,500 in that segment?",
+    "options": [
+      "Physical address 20,499 is accessed",
+      "Physical address 2,500 is accessed",
+      "A trap to the operating system: legal offsets run from 0 to 2,499",
+      "Physical address 20,500 is accessed"
+    ],
+    "answer": 2,
+    "explanation": "A segment of 2,500 bytes has offsets 0 to 2,499. The hardware checks that the offset is less than the limit before adding the base, so offset 2,500 causes an addressing-error trap."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A process is given 3 empty frames and the system replaces pages first-in, first-out. How many page faults does the reference string 2 3 2 1 5 2 4 5 3 2 5 2 cause?",
+    "options": [
+      "9",
+      "6",
+      "7",
+      "8"
+    ],
+    "answer": 0,
+    "explanation": "Faults: 2, 3, 1 fill the frames (3 faults); then 5, 2, 4, 3, 5 and 2 each fault as FIFO evicts 2, 3, 1, 5, 2 and 4 in turn, while the references to 2 (third), 5 (eighth) and 2 (tenth) are hits. That is 3 + 6 = 9 faults."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A system has 32-bit virtual addresses, 64 GB of physical memory and 4 KB pages. Each page table entry stores the frame number plus 5 status bits, rounded up to a whole number of bytes. How large is a single-level page table for one process?",
+    "options": [
+      "4 MB",
+      "6 MB",
+      "3 MB",
+      "64 MB"
+    ],
+    "answer": 0,
+    "explanation": "64 GB = $2^{36}$ bytes is $2^{24}$ frames, so the frame number takes 24 bits; with 5 status bits that is 29 bits, rounded up to 4 bytes. The table has $2^{32} / 2^{12} = 2^{20}$ entries, so it takes $2^{20}$ × 4 bytes = 4 MB."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A 32-bit system uses two-level paging with a 10-bit outer index, a 10-bit inner index and 4 KB pages; every table fills one 4 KB page. A process uses 5 MB of code starting at address 0, 3 MB of heap starting at address 1 GB, and 2 MB of stack ending at the very top of the address space. How much memory do its page tables take, counting the outer table?",
+    "options": [
+      "12 KB",
+      "20 KB",
+      "16 KB",
+      "4 MB"
+    ],
+    "answer": 1,
+    "explanation": "Each inner table maps 1,024 × 4 KB = 4 MB. The code needs 2 inner tables, the heap 1 and the stack 1, and the outer table makes 5 tables of 4 KB each: 20 KB."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Physical addresses are 36 bits and pages are 4 KB. At least how many bits of a page table entry must be given to the frame number?",
+    "options": [
+      "24",
+      "12",
+      "20",
+      "36"
+    ],
+    "answer": 0,
+    "explanation": "A 4 KB page uses 12 offset bits, which are not stored in the entry. The remaining 36 - 12 = 24 bits name the frame."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A program loops over pages 1, 2, 3, 4 in that order, five times round (20 references), with 3 frames that start empty. How many page faults occur under LRU and under the optimal policy?",
+    "options": [
+      "20 under LRU, 20 under optimal",
+      "8 under LRU, 4 under optimal",
+      "20 under LRU, 9 under optimal",
+      "20 under LRU, 14 under optimal"
+    ],
+    "answer": 2,
+    "explanation": "Under LRU the page needed next is always the one that was just replaced, so all 20 references fault. The optimal policy faults on the first 4 references and then only once in every 3 references (the 7th, 10th, 13th, 16th and 19th): 4 + 5 = 9 faults."
+  }
+]

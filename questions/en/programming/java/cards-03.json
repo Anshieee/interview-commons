@@ -1,0 +1,79 @@
+[
+  {
+    "id": 1,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "When would you use LinkedHashMap instead of HashMap in Java? Explain how it can be used to build a simple LRU cache.",
+    "explanation": "HashMap gives no guarantee about iteration order, and the order can even change when the map resizes. LinkedHashMap adds a doubly linked list through all its entries, so it iterates in insertion order, which is useful for output that must be stable, such as JSON fields or a report. It can also be created in access order by passing true as the third constructor argument, and then every get moves that entry to the end of the list. If you also override removeEldestEntry to return true when size() goes above your limit, the least recently used entry at the front is removed automatically on each insert, which gives an LRU cache in a few lines. The cost is two extra references per entry and slightly slower updates, and the class is not thread-safe, so a shared cache needs a lock or a library such as Caffeine."
+  },
+  {
+    "id": 2,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "A method needs to use a file and a database connection and close both even if an error occurs. How would you write this in modern Java, and why is it better than finally blocks?",
+    "explanation": "I would use try-with-resources, declaring both resources in the parentheses of the try. Any object that implements AutoCloseable is closed automatically when the block ends, in reverse order of opening, whether it ends normally or with an exception. Writing the same by hand with finally blocks needs nested null checks, and an exception thrown by close can hide the original exception. Try-with-resources keeps the original exception and attaches close failures to it as suppressed exceptions, which you can read with getSuppressed. The result is shorter code with no leaked connections, which matters because a connection pool runs out quickly when connections are not returned."
+  },
+  {
+    "id": 3,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What happens when an int overflows in Java, and how can it break a binary search?",
+    "explanation": "Java ints are 32-bit two's complement, and arithmetic that goes past Integer.MAX_VALUE silently wraps around to a large negative number, with no exception. In binary search the classic line mid = (low + high) / 2 can overflow when low and high are both large, giving a negative index and an ArrayIndexOutOfBoundsException. The fix is mid = low + (high - low) / 2, or (low + high) >>> 1, which uses an unsigned shift. When overflow must never pass silently, such as in money calculations, Math.addExact and Math.multiplyExact throw an ArithmeticException instead. For values that can be truly huge, long or BigInteger is the right type."
+  },
+  {
+    "id": 4,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "Your team must decide between making a value class immutable or giving it setters. It is shared across many threads and used as a map key. Which design would you choose, and what does it cost?",
+    "explanation": "I would make it immutable: final class, private final fields, no setters, and defensive copies of any mutable inputs such as lists. An immutable object is thread-safe without locks, because no thread can see it half-changed, and its hash code never changes, so it is safe as a map key. It can also be cached and shared freely. The cost is that every change creates a new object, which adds allocation and garbage collection work when values change very often. Builders or with-methods that return a modified copy keep the code readable, and Java records give most of this with little boilerplate."
+  },
+  {
+    "id": 5,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Why does \"www.example.com\".split(\".\") return an empty array in Java, and how do you split on a dot correctly?",
+    "explanation": "The argument of String.split is a regular expression, not plain text, and in a regular expression a dot means any single character. So every character in the string is treated as a separator, every piece between them is empty, and split then removes trailing empty strings, which leaves an array of length zero. To split on a real dot you must escape it as \\\\. in Java source, or write Pattern.quote(\".\") to treat the text literally. The same trap catches the pipe character and the dollar sign, which also have special meanings. A second detail is that split discards trailing empty pieces by default, so if you need them, for example when parsing CSV lines with empty last columns, pass a negative limit, as in line.split(\",\", -1)."
+  },
+  {
+    "id": 6,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "A HashMap keyed by a custom Order class keeps returning null for keys you just inserted. You find the class overrides equals but not hashCode. Explain the bug.",
+    "explanation": "HashMap first uses hashCode to pick a bucket and only then uses equals to compare keys within that bucket. If equals is overridden but hashCode is not, two equal Order objects still get different identity-based hash codes, so the lookup searches a different bucket and never calls equals on the stored key. The contract is that equal objects must return equal hash codes. The fix is to override hashCode using the same fields that equals uses, for example with Objects.hash. Those fields should also not change while the object sits in the map, or the same lookup failure returns."
+  },
+  {
+    "id": 7,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "A Java service sees long pauses of several seconds at random times, and the logs show full GC events. How would you investigate and reduce these pauses?",
+    "explanation": "A full GC pauses all application threads while the collector scans the old generation, so the pause grows with the heap's size and the number of live objects. First I would turn on GC logging and check whether the old generation is filling up because of a leak, because of objects promoted too early, or simply because the heap is too small for the live data. If the live set is steady but large, a low-pause collector such as G1 with a pause-time goal, or ZGC on newer JDKs, keeps most work concurrent. Reducing allocation in hot paths, for example reusing buffers and avoiding needless boxing, lowers the pressure on every collector. Giving a bigger heap can make pauses rarer but, with older collectors, longer when they do come."
+  },
+  {
+    "id": 8,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Two Integer variables both hold 127 and compare equal with ==, but when both hold 1000 the same comparison is false. Why, and what should the code use?",
+    "explanation": "With Integer, == compares object references, not numeric values. Java caches Integer objects for values from -128 to 127, so autoboxing small numbers reuses the same object and == happens to be true. Larger values usually create new objects, so two equal numbers are different objects and == is false. The fix is to use equals, or compare the primitive int values after unboxing. A related pitfall is that unboxing a null Integer throws NullPointerException, so a Map lookup that returns null and is assigned to an int will crash."
+  },
+  {
+    "id": 9,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "In Java, would you copy objects with clone() or with a copy constructor or copy factory method? Why?",
+    "explanation": "The clone method depends on the Cloneable interface, which has a strange design: the interface has no methods, clone itself is protected in Object and returns Object, and it does a shallow copy by default. It skips constructors, so any validation or setup in them is bypassed, and it does not work well with final fields that must point to fresh copies. A copy constructor, such as new Timetable(otherTimetable), or a static copyOf method is ordinary code that you control, can deep-copy what needs copying, and can even accept an interface type as input. Arrays are the one place where clone is fine and simple. For my own classes I prefer copy constructors or factories, and even better, immutable objects that need no copying at all."
+  },
+  {
+    "id": 10,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "In Java, a subclass declares a field with the same name as a field in its parent. Explain to a junior why parent.name and child.name can give different results for the same object.",
+    "explanation": "Methods in Java are overridden and chosen at runtime by the real object type, but fields are not: a field with the same name in a subclass only hides the parent's field, and both exist inside the object. Which one you get depends on the declared type of the variable, decided at compile time. So if Animal has name 'animal' and Dog declares its own name 'dog', then Animal a = new Dog() gives 'animal' for a.name but 'dog' for ((Dog) a).name. Code inside Animal's methods also sees only Animal's field. This is confusing and almost always a mistake, which is why fields should be private and accessed through methods, which do behave polymorphically."
+  },
+  {
+    "id": 11,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "When do you implement Comparable on a class, and when do you write a Comparator instead?",
+    "explanation": "Comparable puts one natural ordering inside the class itself through compareTo, so Collections.sort(list) and a TreeSet work with no extra arguments; it suits types with one obvious order, such as dates or version numbers. A Comparator is a separate object, so you can have as many orderings as you like without touching the class, which matters when the class comes from a library or when users can sort by name, by salary or by joining date. Modern Java makes comparators short, for example Comparator.comparing(Employee::getSalary).thenComparing(Employee::getName). One pitfall applies to both: if the comparison says two objects are equal but equals says they differ, a TreeSet will silently drop one of them, because it uses the comparison and not equals to detect duplicates."
+  }
+]

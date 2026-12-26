@@ -1,0 +1,72 @@
+[
+  {
+    "id": 1,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "In Python, why is a variable created inside a for loop or an if block still visible after the block ends, unlike in C or Java?",
+    "explanation": "Python has no block scope: only modules, functions, classes and comprehensions create a new scope. A name assigned inside a for loop or an if block belongs to the enclosing function, so the loop variable still exists after the loop and holds the last value it was given. In C or Java each pair of braces starts a new scope, so a variable declared in a loop disappears at the end of it. The pitfall in Python is a variable that is assigned only in one branch of an if: reading it later raises UnboundLocalError or NameError when the other branch was taken. Comprehensions in Python 3 do have their own scope, so their loop variable does not leak."
+  },
+  {
+    "id": 2,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "Is Python pass-by-value or pass-by-reference? Explain with a list passed to a function.",
+    "explanation": "Python is best described as pass-by-object-reference: the function parameter becomes a new name bound to the same object the caller passed. If the function mutates that object, for example by calling items.append(5), the caller sees the change because both names point to one list. If the function rebinds the name, as in items = [1, 2], only the local name now points to a new list and the caller's list is untouched. With immutable objects such as integers and strings you can only rebind, which is why they behave as if passed by value. The practical rule is to return a new value rather than silently mutating arguments, unless mutation is the stated purpose of the function."
+  },
+  {
+    "id": 3,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "What does __slots__ do in a Python class, and why would you use it?",
+    "explanation": "Normally each Python instance stores its attributes in its own dictionary, __dict__, which is flexible but costs memory for every object. Declaring __slots__ = ('x', 'y') tells Python to reserve fixed storage for exactly those attributes and not create a per-instance dictionary. This can cut memory use a lot when you create millions of small objects, such as points or records, and attribute access becomes slightly faster. The trade-off is that you cannot add new attributes that are not listed, and every class in the inheritance chain must also use slots, otherwise a __dict__ comes back. It is an optimisation for data-heavy code, not something to add to every class."
+  },
+  {
+    "id": 4,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "In Python, would you represent a student record as a dictionary or as a dataclass? Compare them.",
+    "explanation": "A dictionary is flexible and needs no definition, which is handy for data you only pass along, such as JSON you forward unchanged. But a typo like student['nmae'] fails only at runtime, editors cannot autocomplete keys, and any code can add or remove keys, so the structure is unclear. A dataclass declares the fields and their types once, gives autocomplete and type checking, and can add default values, validation in __post_init__, or be made frozen to stop changes. It also documents the shape of the data for the next developer. For data that the program really works with, I prefer a dataclass, and I keep dicts for loose or dynamic data at the edges."
+  },
+  {
+    "id": 5,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Python integers never overflow. How does that work, and what does it cost compared with an int in C?",
+    "explanation": "In Python 3 an int is an object that stores its value as an array of digits in a large base, and the array grows as the number grows. So 2 ** 100 is computed exactly instead of wrapping around as a 32-bit or 64-bit integer in C would. The cost is that even a small integer is a full object of about 28 bytes on a 64-bit machine, and every addition must check sizes and may allocate a new object. That is one reason pure Python loops over numbers are much slower than C. Libraries such as NumPy use fixed-size machine integers for speed, so they can overflow silently, which surprises people who assume Python rules apply."
+  },
+  {
+    "id": 6,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "You build a list of lambdas in a loop, for i in range(3), each returning i, but all three return 2 when called. Why, and how do you get 0, 1 and 2?",
+    "explanation": "Python closures capture variables, not values, so each lambda looks up i in the enclosing scope at the moment it is called. By the time you call them the loop has finished and i holds its last value, 2. The usual fix is to bind the current value as a default argument, lambda i=i: i, because defaults are evaluated when the lambda is created. Another clean fix is functools.partial or a small factory function that takes i as a parameter and returns the inner function. JavaScript had the same problem with var, which is one reason let gives a new binding per loop iteration."
+  },
+  {
+    "id": 7,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "In a Python app, every new ShoppingCart object starts with the items left by the previous user. What are the likely causes?",
+    "explanation": "The two usual causes both make several objects share one list. The first is a mutable default argument, such as def __init__(self, items=[]), because Python creates that default list once when the function is defined and reuses it on every call. The second is a list declared at class level, items = [] inside the class body, which is a class attribute shared by all instances unless each instance assigns its own. The fix for the first is to use None as the default and create a new list inside the method, and for the second to create the list in __init__ as self.items. A quick check is to compare id(cart1.items) and id(cart2.items): if they are equal, the carts are sharing one list."
+  },
+  {
+    "id": 8,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "A Python helper add_item(item, bucket=[]) keeps returning lists that contain items from earlier calls. What is causing this, and how would you fix it?",
+    "explanation": "Default argument values in Python are evaluated once, when the def statement runs, not each time the function is called. So every call that leaves out bucket shares the same list object, and each append changes that one shared list. The fix is to use None as the default and create the list inside the body, as in if bucket is None then bucket equals a new empty list. The same trap applies to any mutable default such as a dict or a set. You can confirm the cause by printing add_item.__defaults__, which shows the list growing between calls."
+  },
+  {
+    "id": 9,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What does the line if __name__ == \"__main__\": do in a Python file?",
+    "explanation": "Every module has a built-in variable __name__; it is set to \"__main__\" when the file is run directly and to the module's own name when the file is imported. Code placed under that check therefore runs only when the file is executed as a script, not when another file imports it. This lets one file serve as both a reusable module and a runnable program, for example with a quick demo or test at the bottom. Without the guard, simply importing the module would run that code, which can cause surprising side effects such as starting a server."
+  },
+  {
+    "id": 10,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "In Python, when would you write a module of plain functions instead of a class?",
+    "explanation": "If a 'class' has no state and just groups related functions, for example a MarkCalculator with only static-like methods, a module already does that grouping and the class only adds noise. The same goes for a class with one method besides __init__, which is usually a function with some fixed arguments, and functools.partial or a closure can do the job. A class earns its place when several functions share state that must stay consistent, when you need many instances, or when you want different implementations behind one interface. Plain functions are easier to test and reuse because they take everything as parameters. So in Python I start with functions and introduce a class when shared state or polymorphism appears."
+  }
+]

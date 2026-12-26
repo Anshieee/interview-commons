@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "New filtering rules are added by passing a new function, and `filterBy` itself is never edited. Which principle does this design follow?\n```js\nfunction filterBy(items, test) {\n  return items.filter(test);\n}\n\nconst cheap = filterBy(products, (p) => p.price < 20);\nconst inStock = filterBy(products, (p) => p.stock > 0);\n```",
+    "options": [
+      "YAGNI",
+      "Liskov substitution principle",
+      "Law of Demeter",
+      "Open-closed principle"
+    ],
+    "answer": 3,
+    "explanation": "`filterBy` is closed to modification, because its code never changes, and open to extension, because any new rule arrives as an argument."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Adding one new order status, `on hold`, forces small edits in 14 classes: the status menu, three reports, two validators, the mailer and more. Which smell is this?",
+    "options": [
+      "Lazy Class",
+      "Shotgun Surgery",
+      "Divergent Change",
+      "Feature Envy"
+    ],
+    "answer": 1,
+    "explanation": "Shotgun Surgery is one kind of change that needs many small edits scattered over many classes. The knowledge about statuses should be gathered into one place."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "`name` and `age` are fields of `Animal`. Which refactoring removes the duplication?\n```java\nclass Dog extends Animal {\n    String label() { return name + \" (\" + age + \")\"; }\n}\n\nclass Cat extends Animal {\n    String label() { return name + \" (\" + age + \")\"; }\n}\n```",
+    "options": [
+      "Push Down Method",
+      "Extract Interface",
+      "Pull Up Method",
+      "Inline Class"
+    ],
+    "answer": 2,
+    "explanation": "The two methods are identical and use only superclass fields, so `label()` can move up into `Animal` and be inherited by both."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Results of a function are to be cached by its arguments, so that later calls with the same arguments skip the work. For which function is that always safe?",
+    "options": [
+      "`def stock_left(item_id): return db.query(item_id)`",
+      "`def roll(sides): return random.randint(1, sides)`",
+      "`def next_ticket(prefix): counter.n += 1; return prefix + str(counter.n)`",
+      "`def slug(title): return title.strip().lower().replace(\" \", \"-\")`"
+    ],
+    "answer": 3,
+    "explanation": "Caching by arguments is only correct for a pure function, whose result is fixed by its arguments. The others depend on a database, a random source, or a counter they also change."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Which refactoring fits this function, and which principle supports it?\n```python\ndef send_invoice(invoice, customer, retries=0, locale=None, template=None):\n    # retries, locale and template are not used yet;\n    # they were added \"for later\"\n    mailer.send(customer.email, render(invoice))\n```",
+    "options": [
+      "Keep them and add a fourth for the time zone, as the open-closed principle advises",
+      "Group the three into a parameter object, as DRY advises",
+      "Remove the unused parameters, as YAGNI advises",
+      "Move them to a subclass, as Liskov substitution advises"
+    ],
+    "answer": 2,
+    "explanation": "Parameters that nothing reads mislead callers and cost upkeep without doing anything. They can be added back, in the right form, when a real need arrives."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Checks like these for a missing customer appear in 30 places. Which refactoring removes them?\n```python\nname = customer.name if customer is not None else \"guest\"\nplan = customer.plan if customer is not None else \"free\"\n```",
+    "options": [
+      "Encapsulate Field for `name` and `plan`",
+      "Extract Variable for `customer is not None`",
+      "Replace Magic Number with a named constant",
+      "Introduce Null Object (Special Case): a `GuestCustomer` whose `name` is `\"guest\"` and whose `plan` is `\"free\"`"
+    ],
+    "answer": 3,
+    "explanation": "An object that stands in for 'no customer' and answers with the default values lets callers treat every case alike. The 30 checks collapse into one class."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Which refactoring makes the meaning of this condition clear without changing behaviour?\n```python\nif (order.total > 500 or order.customer.orders_this_year > 12) and not order.has_returns:\n    apply_free_shipping(order)\n```",
+    "options": [
+      "Pull Up Field",
+      "Extract Variable: name the test, for example `ships_free = ...`, and write `if ships_free:`",
+      "Replace Inheritance with Delegation",
+      "Inline Variable"
+    ],
+    "answer": 1,
+    "explanation": "Extract Variable gives a hard-to-read expression a name that says what it means. The logic is unchanged; only its readability improves."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "The same `switch` on `e.type` appears in four other methods of this payroll code. Which refactoring removes all five?\n```java\ndouble pay(Employee e) {\n    switch (e.type) {\n        case \"ENGINEER\": return e.salary;\n        case \"SALES\":    return e.salary + e.commission;\n        case \"MANAGER\":  return e.salary + e.bonus;\n        default: throw new IllegalStateException();\n    }\n}\n```",
+    "options": [
+      "Replace Conditional with Polymorphism",
+      "Introduce Parameter Object",
+      "Inline Method",
+      "Extract Variable"
+    ],
+    "answer": 0,
+    "explanation": "Each employee type becomes a subclass that overrides `pay()` and the other four methods, so the type test is done once by dynamic dispatch. A new type is then a new class, not five edited switches."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Module `reports` reads and rewrites the private list `_rows` inside module `ledger` directly, bypassing `ledger`'s functions. Which kind of coupling is this, the tightest on the classic scale?",
+    "options": [
+      "Stamp coupling",
+      "Control coupling",
+      "Content coupling",
+      "Data coupling"
+    ],
+    "answer": 2,
+    "explanation": "Content coupling is one module depending on, or changing, the insides of another. Any change to how `ledger` stores its rows can now break `reports`."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A new `Clearance` discount (30% off) is wanted. Which of the code shown must be edited to add it?\n```python\nclass Discount:\n    def apply(self, price):\n        return price\n\nclass Seasonal(Discount):\n    def apply(self, price):\n        return price * 0.9\n\nclass Member(Discount):\n    def apply(self, price):\n        return price - 5\n\ndef checkout(price, discounts):\n    for d in discounts:\n        price = d.apply(price)\n    return price\n```",
+    "options": [
+      "No line of it: a new subclass of `Discount` is written beside it",
+      "`checkout`, to add a branch for the new kind of discount",
+      "`Discount.apply`, to return the clearance price",
+      "`Seasonal` and `Member`, so that they call the new class"
+    ],
+    "answer": 0,
+    "explanation": "`checkout` only calls `apply` on whatever it is given, so a new `Clearance(Discount)` class with its own `apply` is enough. This is the open-closed principle at work: extension by adding code, not by changing it."
+  }
+]

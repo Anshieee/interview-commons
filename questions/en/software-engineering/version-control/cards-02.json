@@ -1,0 +1,72 @@
+[
+  {
+    "id": 1,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "What does git stash do, and when would you use it?",
+    "explanation": "git stash saves your uncommitted changes on a temporary stack and returns your working directory to the last commit. You use it when you must switch tasks quickly, for example to fix an urgent bug on another branch, but your current work is not ready to commit. By default it saves only changes to tracked files; new untracked files stay behind unless you use git stash -u. Later you bring the changes back with git stash pop, or git stash apply if you want to keep the copy on the stack. A pitfall is leaving many stashes for weeks and forgetting what they hold; for anything long-lived, a work-in-progress commit on a branch is clearer."
+  },
+  {
+    "id": 2,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "You ran a command that seemed to delete your recent commits. How can git reflog help you recover them?",
+    "explanation": "Git records every position HEAD and each branch has pointed to in a local log called the reflog, including moves caused by reset, rebase, checkout and amend. Commits that no branch points to are not deleted immediately; they stay in the object store until garbage collection removes them, by default after several weeks. So I run git reflog, find the line from just before the mistake, and create a branch or reset to that hash to get the work back. The reflog is local only, so it cannot recover commits that were never on this machine, and it does not help for changes that were never committed at all."
+  },
+  {
+    "id": 3,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Someone ran a code formatter over the whole project, and now git blame shows that person on almost every line. How do you get useful blame information back?",
+    "explanation": "A large mechanical commit hides the real history because blame reports the last commit that touched each line. Git can skip such commits: list their hashes in a file, usually named .git-blame-ignore-revs, and run blame with --ignore-revs-file, or set blame.ignoreRevsFile in the config so it is always used. Blame then looks past the formatting commit to the commit that made the meaningful change. Hosting sites such as GitHub read the same file automatically. The lesson for the future is to keep pure formatting changes in their own commit with no logic changes mixed in, so they can be ignored cleanly."
+  },
+  {
+    "id": 4,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "A teammate accidentally committed an API key and pushed it to the repository. What do you do?",
+    "explanation": "The first step is to treat the key as leaked: revoke or rotate it immediately with the provider, because anyone who saw the repository may already have it. Deleting the line in a new commit is not enough, since the key stays in the history and in every clone. If needed, the history can be rewritten with a history-cleaning tool and the team told to re-clone, but rotation is what actually removes the risk. Afterwards you prevent a repeat by moving secrets into environment variables or a secret manager, adding the config file to .gitignore, and using a secret-scanning check in the pipeline."
+  },
+  {
+    "id": 5,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What does interactive rebase do, and why would you use it before opening a pull request?",
+    "explanation": "Interactive rebase, git rebase -i, lets you edit a series of your own commits: reorder them, squash several into one, reword messages or drop a commit. While working you often make small commits like fix typo or try again, which are useless to a reviewer. Before opening the pull request you can squash those into a few meaningful commits, each of which builds and tells one clear story. Because rebase creates new commits, you should only do this on a branch nobody else has pulled, and then push with --force-with-lease, which refuses to overwrite the remote if someone else has pushed in the meantime."
+  },
+  {
+    "id": 6,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "Two services in separate repositories need the same validation code. Would you copy it, use a Git submodule, or publish a shared package? What does each cost?",
+    "explanation": "Copying is quickest but the copies drift, and a bug fix has to be found and repeated in every place. A Git submodule pins an exact commit of the shared repository inside each service, which keeps one source, but submodules are easy to forget to update and confuse many developers during clone and checkout. Publishing a versioned package to a private registry is usually the cleanest: each service declares the version it wants, upgrades on its own schedule, and semantic versioning signals breaking changes. The cost is the extra release step and the discipline of keeping the package stable. If the services are owned by one team and change together often, a monorepo can be simpler than any of these."
+  },
+  {
+    "id": 7,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "When would you use git worktree instead of git stash or a second clone of the repository?",
+    "explanation": "git worktree lets one repository have several working folders at once, each with a different branch checked out, while sharing a single object database. It is useful when you are in the middle of a feature and must fix an urgent bug on another branch, and you do not want to stash half-finished work or lose your build state. Compared with stash, nothing gets pushed onto a stack that you might forget, and you can run the old branch's tests while your feature folder stays untouched. Compared with a second clone, it uses almost no extra disk space and commits made in one folder are instantly visible in the other. The one rule is that the same branch cannot be checked out in two worktrees at the same time."
+  },
+  {
+    "id": 8,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "You pushed a bad commit to a shared branch. How do you undo it, and why not use git reset there?",
+    "explanation": "On a shared branch the right tool is git revert, which creates a new commit that applies the opposite of the bad one, so history only moves forward. git reset moves the branch pointer back and removes commits from the branch's history, which is fine for local commits that nobody else has. If you reset a pushed branch and force push, everyone who already pulled the old commits now has a history that conflicts with the remote, and work can be lost. So the rule of thumb is: reset for private, unpushed work; revert for anything others may already have."
+  },
+  {
+    "id": 9,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is the staging area in Git, and why does Git have it instead of committing all changes at once?",
+    "explanation": "The staging area, also called the index, is a list of exactly what will go into the next commit. You add changes to it with git add, and git commit records only what is staged, not everything that changed in the folder. This lets you split work into small, logical commits, for example committing a bug fix separately from an unrelated formatting change in the same file by staging only some lines with git add -p. Small focused commits are easier to review, easier to revert and make git bisect far more useful. The cost is one extra step, which is why beginners sometimes forget to stage a file and wonder why it is missing from the commit."
+  },
+  {
+    "id": 10,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Why is force pushing to a shared branch dangerous?",
+    "explanation": "A force push replaces the remote branch with your local version even when the remote has commits you do not have. Any commits your teammates pushed in the meantime are silently dropped from the branch, and their local copies no longer match the remote history. That is why main branches are usually protected so force pushes are blocked. If you must rewrite history on your own feature branch, the safer option is a force push with lease, which refuses to overwrite the remote if someone else has pushed since you last fetched."
+  }
+]

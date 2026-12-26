@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Five identical servers each run at 70% of their capacity. One fails, and the load balancer spreads its traffic evenly over the other four. At what share of capacity does each of the four now run?",
+    "options": [
+      "140%",
+      "87.5%",
+      "77%",
+      "84%"
+    ],
+    "answer": 1,
+    "explanation": "The total load is 5 × 70% = 350% of one server. Shared by four servers that is 350 / 4 = 87.5% each."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A service receives 2,000 requests per second, and each takes 150 ms on average from start to finish. On average, how many requests are in progress at the same moment?",
+    "options": [
+      "300",
+      "30,000",
+      "3,000",
+      "13"
+    ],
+    "answer": 0,
+    "explanation": "Requests in progress = arrival rate × time each one stays: 2,000 per second × 0.15 s = 300."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Yuki's service handles an update like this: it writes the new value to the cache, the cache writes it to the database, and only when both have succeeded is the caller told that the update worked. Which caching strategy is this?",
+    "options": [
+      "Cache-aside",
+      "Refresh-ahead",
+      "Write-through",
+      "Write-behind (write-back)"
+    ],
+    "answer": 2,
+    "explanation": "Write-through sends each write through the cache to the database before it is confirmed, so the two stay in step. Write-behind would confirm first and save to the database later."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A response is stored at t = 0 with the header `Cache-Control: max-age=60, stale-while-revalidate=30` by a cache that supports both directives. A request reaches the cache at t = 75 seconds. What does the cache do?",
+    "options": [
+      "It returns the stored copy at once and refreshes it from the origin in the background",
+      "It returns an error, because the copy expired at 60 seconds",
+      "It returns the stored copy as fresh and does not contact the origin",
+      "It makes the client wait while it fetches a new copy from the origin"
+    ],
+    "answer": 0,
+    "explanation": "The copy is fresh for 60 seconds and may be served stale for 30 seconds more while the cache revalidates it. 75 seconds falls in that window, so the client gets the old copy without waiting and the cache fetches a new one behind the scenes."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "On a consistent hashing ring numbered 0 to 99, nodes sit at positions 10, 40 and 75. A key is stored on the first node found by moving clockwise from the key's position: towards higher numbers, and from 99 round to 0. Which node stores a key at position 82?",
+    "options": [
+      "The node at 75",
+      "The node at 10",
+      "No node, because 82 lies past the last node",
+      "The node at 40"
+    ],
+    "answer": 1,
+    "explanation": "Moving clockwise from 82 there is no node up to 99, so the search wraps round to 0 and meets the node at 10 first."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A lookup service takes 2,000 requests per second. 30% are for ids that do not exist; the cache stores only rows that were found, so those requests always reach the database. For ids that exist, the cache hit ratio is 95%. How many requests per second reach the database?",
+    "options": [
+      "70",
+      "100",
+      "600",
+      "670"
+    ],
+    "answer": 3,
+    "explanation": "The 600 requests per second for missing ids all reach the database, and so do 5% of the other 1,400, which is 70: 600 + 70 = 670. Caching the answer \"not found\" for a short time would remove most of the 600."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "An app has 28.8 million daily active users who each make 15 requests a day. The busiest moments carry 4 times the average rate. What peak rate should the servers be sized for?",
+    "options": [
+      "5,000 requests per second",
+      "1,250 requests per second",
+      "20,000 requests per second",
+      "300,000 requests per second"
+    ],
+    "answer": 2,
+    "explanation": "28.8 million × 15 = 432 million requests a day; divided by 86,400 seconds that is 5,000 per second on average. Four times the average is 20,000 per second."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A product's price is cached at t = 0 with a TTL of 300 seconds, and nothing invalidates the entry. The price changes in the database at t = 40 seconds. For how long after the change can a reader still be given the old price?",
+    "options": [
+      "300 seconds",
+      "340 seconds",
+      "260 seconds",
+      "40 seconds"
+    ],
+    "answer": 2,
+    "explanation": "The cached copy lasts until t = 300 whatever happens in the database. The change comes at t = 40, so the old price can be served for another 300 − 40 = 260 seconds."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A service takes 3,000 reads per second through a cache-aside cache, and its database can serve 1,200 reads per second. All the cache nodes are restarted at once and come back empty. In the first moments, how does the load on the database compare with what it can serve?",
+    "options": [
+      "Exactly what it can serve, because the cache holds back the rest",
+      "No load at all, because an empty cache answers with empty values",
+      "About 0.4 times what it can serve",
+      "About 2.5 times what it can serve"
+    ],
+    "answer": 3,
+    "explanation": "With an empty cache every read is a miss, so all 3,000 reads per second go to the database: 3,000 / 1,200 = 2.5 times its capacity. This is why caches are restarted a node at a time or warmed first."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Two requests update the same row, and each then sets the cache to the value it wrote. The steps happen in this order:\n| Step | Action |\n| --- | --- |\n| 1 | Request P writes 5 to the database |\n| 2 | Request Q writes 7 to the database |\n| 3 | Request Q sets the cache to 7 |\n| 4 | Request P sets the cache to 5 |\nWhat do the database and the cache hold afterwards?",
+    "options": [
+      "Database 7, cache 5",
+      "Database 5, cache 7",
+      "Database 7, cache 7",
+      "Database 5, cache 5"
+    ],
+    "answer": 0,
+    "explanation": "The last database write was 7 (step 2) but the last cache write was 5 (step 4), so the cache is left with an older value than the database. Deleting the cache key after a write, instead of setting it, avoids this ordering problem."
+  }
+]

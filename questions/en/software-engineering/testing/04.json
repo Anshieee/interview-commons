@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A project has 40 unit tests, 120 integration tests and 600 end-to-end browser tests. What is a test suite of this shape usually called?",
+    "options": [
+      "A test trophy",
+      "A test pyramid",
+      "An ice-cream cone, the pyramid turned upside down",
+      "A test diamond"
+    ],
+    "answer": 2,
+    "explanation": "Most of the tests sit at the slow top layer and fewest at the bottom, the reverse of the pyramid. That shape is known as the ice-cream cone."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A year is a leap year if it is divisible by 4, except that a year divisible by 100 is a leap year only if it is also divisible by 400. Which set of years has one test for each of the four cases of this rule?",
+    "options": [
+      "2023, 2000, 1600, 1900",
+      "2023, 2024, 1900, 2100",
+      "2020, 2024, 1900, 2000",
+      "2023, 2024, 1900, 2000"
+    ],
+    "answer": 3,
+    "explanation": "2023 is not divisible by 4, 2024 is divisible by 4 but not by 100, 1900 is divisible by 100 but not by 400, and 2000 is divisible by 400. Each other set repeats one case and leaves another out."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "An end-to-end test catches a bug: one function rounds tax the wrong way. Tariq fixes the function. Following the test pyramid, what should he add?",
+    "options": [
+      "Nothing: the end-to-end test already covers it",
+      "A unit test of that function that fails without the fix",
+      "A second end-to-end test of the same journey with another product",
+      "A step in the release checklist to check tax by hand"
+    ],
+    "answer": 1,
+    "explanation": "A fault found high in the pyramid should be pinned down by a test at the lowest level that can show it. The unit test gives the same protection in milliseconds and names the faulty function when it fails."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "```python\ndef fee(age):\n    price = 10\n    if age < 12:\n        price = 5\n    return price\n```\nThe only test is `assert fee(8) == 5`. What are the statement coverage and the branch coverage?",
+    "options": [
+      "Statement 100%, branch 100%",
+      "Statement 100%, branch 50%",
+      "Statement 75%, branch 50%",
+      "Statement 50%, branch 50%"
+    ],
+    "answer": 1,
+    "explanation": "With age 8 every statement runs, so statement coverage is 100%. The `if` was only ever true, so 1 of its 2 outcomes was taken: 50% branch coverage."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A pipeline runs 20 tests that are flaky independently of one another; on correct code each one passes 99% of the time. To the nearest whole percent, how often does the whole run pass on correct code?",
+    "options": [
+      "82%",
+      "98%",
+      "80%",
+      "99%"
+    ],
+    "answer": 0,
+    "explanation": "All 20 must pass, so the chance is 0.99 multiplied by itself 20 times, about 0.818, or 82%. Roughly one run in five fails although nothing is wrong."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A suite runs every line and every branch of a module, but none of its tests contains an assertion. What does its 100% coverage figure tell you?",
+    "options": [
+      "Only that the code ran without raising an error, not that any result was right",
+      "That the suite would fail if a bug were added to the module",
+      "That every result the module produced was right",
+      "That the module has no untested inputs"
+    ],
+    "answer": 0,
+    "explanation": "Coverage records which code was executed. Whether the results are correct is decided by assertions, and here there are none."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "```python\ndef flags(a, b, c):\n    n = 0\n    if a:\n        n += 1\n    if b:\n        n += 2\n    if c:\n        n += 4\n    return n\n```\nWhat is the smallest number of tests for full branch coverage, and how many tests does it take to run every different path?",
+    "options": [
+      "6 for branch coverage, 8 for every path",
+      "2 for branch coverage, 6 for every path",
+      "3 for branch coverage, 6 for every path",
+      "2 for branch coverage, 8 for every path"
+    ],
+    "answer": 3,
+    "explanation": "`flags(True, True, True)` and `flags(False, False, False)` take both outcomes of all three conditions, so 2 tests give full branch coverage. The three independent conditions give 2 x 2 x 2 = 8 paths."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "```python\ndef can_ship(paid, in_stock):\n    if paid and in_stock:\n        return \"ship\"\n    return \"hold\"\n```\nThe tests call `can_ship(True, True)` and `can_ship(False, True)`. Which statement is correct?",
+    "options": [
+      "Statement coverage is below 100%",
+      "Branch coverage is 100%, yet no test shows what happens when `in_stock` is false",
+      "Every combination of the two inputs has been tested",
+      "Branch coverage is 50%, because `in_stock` is never false"
+    ],
+    "answer": 1,
+    "explanation": "The `if` as a whole is true in one test and false in the other, so both branches are taken and all statements run. Branch coverage looks at the whole decision, not at each part of it, so the case of a paid order that is out of stock goes unchecked."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "```python\ndef test_discount():\n    result = discount(100)\n    assert result == 90 or 80\n```\n`discount(100)` wrongly returns 50, yet the test passes. Why?",
+    "options": [
+      "`result == 90` is true, because both values are integers",
+      "`or` compares `result` with both numbers, and 50 is close enough to 80",
+      "The expression is read as `(result == 90) or 80`, and 80 counts as true, so the assertion can never fail",
+      "An `assert` with two values checks only the first of them"
+    ],
+    "answer": 2,
+    "explanation": "`==` binds tighter than `or`, so the assertion sees `False or 80`, which is 80, a true value. The author meant `result in (90, 80)`."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Before calling the code under test, Emeka tells his stand-in for the payment gateway to expect exactly one call, `charge(500)`. At the end the stand-in itself fails the test if that call did not happen or if anything else was called. In the usual naming of test doubles, which kind is it?",
+    "options": [
+      "Mock",
+      "Spy",
+      "Fake",
+      "Stub"
+    ],
+    "answer": 0,
+    "explanation": "A mock carries expectations set in advance and verifies them itself. A spy only records calls for the test to examine later, and a stub only returns fixed answers."
+  }
+]

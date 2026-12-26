@@ -1,0 +1,58 @@
+[
+  {
+    "id": 1,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "Adding `config/local.env` to `.gitignore` makes Git stop tracking that file even when it was committed earlier.",
+    "answer": false,
+    "explanation": "Ignore rules apply only to untracked files. A file that is already tracked keeps being tracked until it is removed from the index, for example with `git rm --cached`."
+  },
+  {
+    "id": 2,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "Amara edits line 4 of `report.md` on `main`, and Jun edits line 310 of the same file on a branch. Merging the branch normally completes without a conflict.",
+    "answer": true,
+    "explanation": "Git merges line by line against the common ancestor. Changes to separate regions of one file are combined automatically; a conflict needs overlapping or adjacent changes."
+  },
+  {
+    "id": 3,
+    "kind": "tf",
+    "difficulty": 1,
+    "text": "An annotated Git tag is an object of its own that stores a tagger, a date and a message, while a lightweight tag is only a name that points at a commit.",
+    "answer": true,
+    "explanation": "`git tag -a` creates a tag object with its own metadata. A lightweight tag is just a ref, like a branch that never moves."
+  },
+  {
+    "id": 4,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "`git cherry-pick` leaves the picked commit where it is on its own branch and records the same change as a new commit on the current branch.",
+    "answer": true,
+    "explanation": "Cherry-picking copies a change, it does not move it. The copy is a separate commit with its own parent and its own hash."
+  },
+  {
+    "id": 5,
+    "kind": "tf",
+    "difficulty": 3,
+    "text": "Dmitri rebases a branch of three commits onto a newer tip of `main`, with no conflicts. Because the three diffs are unchanged, the three commits keep their original hashes.",
+    "answer": false,
+    "explanation": "Each replayed commit gets a new parent, and the parent is part of what is hashed. All three commits are therefore new objects with new hashes."
+  },
+  {
+    "id": 6,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "`git reset --hard HEAD~2` moves the current branch back two commits and makes the index and the tracked files in the working tree match that older commit.",
+    "answer": true,
+    "explanation": "A hard reset moves the branch pointer and then overwrites both the index and the tracked working files, so uncommitted changes to them are lost."
+  },
+  {
+    "id": 7,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "Lucia runs `git revert` on a commit that sits three commits behind the tip of `main`. From then on, `git log` on `main` no longer lists the reverted commit.",
+    "answer": false,
+    "explanation": "`git revert` adds a new commit that applies the opposite change. The original commit stays in the history and is still listed."
+  }
+]

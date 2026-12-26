@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "What does eventual consistency promise?",
+    "options": [
+      "Every read returns the most recent acknowledged write",
+      "If writes stop, all replicas converge to the same value in time",
+      "A user always sees the effect of their own writes at once",
+      "Replicas agree within a fixed limit of one second"
+    ],
+    "answer": 1,
+    "explanation": "Eventual consistency only says that replicas converge once updates stop arriving. It sets no time limit, and reads in the meantime may return old values."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A document store keeps each blog post as one document with its comments embedded in an array. One post goes viral and collects 2 million comments. What is the main problem?",
+    "options": [
+      "The document grows without limit, so every read or write of the post handles a huge document",
+      "Embedded comments cannot be shown in the order they were posted",
+      "Embedding forces each comment onto a different shard",
+      "The comments are lost whenever the post's title is edited"
+    ],
+    "answer": 0,
+    "explanation": "Embedding suits small, bounded lists that are read with their parent. An unbounded list makes the document ever larger, slows every access to it and can exceed the store's document size limit; such comments belong in documents of their own that refer to the post."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A counter holds 10 on two replicas. Client A reads 10 from replica 1 and writes 11. At the same moment client B reads 10 from replica 2 and writes 11. The replicas then reconcile with last-write-wins. Two increments were made; what is the final value?",
+    "options": [
+      "10",
+      "11",
+      "12",
+      "21"
+    ],
+    "answer": 1,
+    "explanation": "Both clients wrote the value 11, and last-write-wins keeps one whole value, so the result is 11 and one increment is lost. Merging increments needs a structure that records the operations, such as a counter that sums per-replica counts."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "What does sharding a database mean?",
+    "options": [
+      "Compressing old rows so that they take less disk space",
+      "Keeping a full copy of all rows on each of several nodes",
+      "Splitting the rows across several nodes, each holding a different subset",
+      "Moving rarely used columns into a separate table on the same node"
+    ],
+    "answer": 2,
+    "explanation": "Sharding is horizontal partitioning: each node (shard) stores a different part of the data, chosen by a shard key, so data size and write load are divided. Full copies on every node is replication."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Sign-up must keep usernames unique. The check \"is this name free?\" and the insert run on whichever replica is nearest, and the replicas sync asynchronously. Two people ask for the name `river` at the same moment on different replicas. What can happen?",
+    "options": [
+      "Both sign-ups fail, because each replica sees the other's request",
+      "The second request waits until the first has been replicated",
+      "One replica rejects its request after a majority vote",
+      "Both sign-ups succeed, and two accounts hold the same name"
+    ],
+    "answer": 3,
+    "explanation": "Each replica checks only its own copy, finds the name free and accepts. Uniqueness needs one decision point, such as a unique constraint on a single leader or a write agreed by consensus."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A table has 6 secondary indexes. Each inserted row is written once to the table and once to every index. At 2,000 inserted rows per second, how many structure writes per second is that in total?",
+    "options": [
+      "12,000",
+      "2,000",
+      "8,000",
+      "14,000"
+    ],
+    "answer": 3,
+    "explanation": "Each row causes 1 table write and 6 index writes, 7 in all. 7 × 2,000 = 14,000 writes per second, of which 12,000 are index maintenance."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Accounts are sharded by `account_id`. A transfer debits an account on shard 2 and credits one on shard 5, and both changes must happen or neither. Why is this harder than a transfer inside one shard?",
+    "options": [
+      "Rows placed by hashing can be read but not updated in place",
+      "A foreign key between the two shards must first be declared",
+      "No single node's transaction covers both rows, so a protocol such as two-phase commit is needed",
+      "The two shards may store the balance in different data types"
+    ],
+    "answer": 2,
+    "explanation": "Inside one shard, the node's ordinary local transaction makes the debit and the credit atomic. Across shards no node sees both rows, so the shards must coordinate, with two-phase commit or with a saga that can compensate a half-done transfer."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "In leader-follower (primary-replica) replication, which nodes accept writes from clients?",
+    "options": [
+      "Only the followers; the leader is kept for reads",
+      "Any node; conflicting writes are merged afterwards",
+      "Only the leader; followers apply the stream of changes it sends them",
+      "Whichever node holds the most recent backup"
+    ],
+    "answer": 2,
+    "explanation": "All writes go to the single leader, which sends its change log to the followers. Followers are read-only copies, which is why this design has no write conflicts to resolve."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A leader has three followers. It acknowledges a write as soon as at least one follower has confirmed it; the other followers receive it asynchronously. In the worst case, how many nodes can be lost for good straight after an acknowledgement while that write still survives on some node?",
+    "options": [
+      "1",
+      "0",
+      "3",
+      "2"
+    ],
+    "answer": 0,
+    "explanation": "At the moment of acknowledgement the write is guaranteed on only two nodes: the leader and one follower. Losing either of them leaves a copy, but losing both loses the write, so only 1 failure is safe in the worst case."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "50,000 sensors each write one reading per second. Nearly every query is \"readings of sensor S between two times\". Which design serves both the writes and that query well?",
+    "options": [
+      "Shard by ranges of the reading's timestamp",
+      "Shard by a hash of the sensor id, and sort each shard's rows by sensor id and time",
+      "Shard by a hash of the sensor id and timestamp taken together",
+      "Shard by a hash of the reading's timestamp"
+    ],
+    "answer": 1,
+    "explanation": "Hashing the sensor id spreads the write load over all shards and keeps each sensor's readings on one shard, where the sort order makes a time range one contiguous scan. Timestamp ranges send all new writes to one shard; hashing the timestamp, alone or combined, scatters a sensor's readings over every shard."
+  }
+]

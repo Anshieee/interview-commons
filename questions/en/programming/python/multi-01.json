@@ -1,0 +1,230 @@
+[
+  {
+    "id": 1,
+    "kind": "multi",
+    "difficulty": 1,
+    "text": "A list of three numbers is defined in Python.\n```python\nnums = [4, 8, 15]\n```\nEach line below is run on its own after it. Which of them raise an error?",
+    "options": [
+      "`nums.insert(10, 9)`",
+      "`nums[1:10]`",
+      "`nums.index(9)`",
+      "`nums[3]`",
+      "`nums[-3]`"
+    ],
+    "answer": [
+      2,
+      3
+    ],
+    "explanation": "The valid indices are 0 to 2 and -1 to -3, so `nums[3]` raises `IndexError`, and `index` raises `ValueError` for a value that is not there. A slice and `insert` both accept positions past the end."
+  },
+  {
+    "id": 2,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "A display name is chosen with `and` and `or` from three strings, one of them empty.\n```python\nname = \"\"\nnick = \"x\"\nbackup = \"y\"\n```\nWhich of these expressions evaluate to `\"x\"`?",
+    "options": [
+      "`name and nick`",
+      "`backup and nick`",
+      "`name or nick`",
+      "`nick or backup`",
+      "`not name and nick`",
+      "`nick and backup`"
+    ],
+    "answer": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "explanation": "`or` gives its first truthy operand, or else the last one, and `and` gives its first falsy operand, or else the last one. So `nick and backup` is `\"y\"`, `name and nick` is the empty string, and `not name` is `True`, which lets `and` go on to `nick`."
+  },
+  {
+    "id": 3,
+    "kind": "multi",
+    "difficulty": 3,
+    "text": "Four words are sorted in different ways.\n```python\nwords = [\"pear\", \"Fig\", \"apple\", \"kiwi\"]\n```\nWhich of these expressions evaluate to `[\"Fig\", \"pear\", \"kiwi\", \"apple\"]`?",
+    "options": [
+      "`sorted(words, key=len)`",
+      "`sorted(words, key=len, reverse=True)[::-1]`",
+      "`sorted(words, key=lambda w: -len(w), reverse=True)`",
+      "`sorted(sorted(words), key=len)`",
+      "`sorted(words, key=lambda w: (len(w), w))`"
+    ],
+    "answer": [
+      0,
+      2
+    ],
+    "explanation": "`sorted` is stable, so the two four-letter words keep their first order, `pear` before `kiwi`, and `reverse=True` keeps that order for equal keys too. Reversing the finished list, breaking ties by the word itself, or sorting by name first each put `kiwi` ahead of `pear`."
+  },
+  {
+    "id": 4,
+    "kind": "multi",
+    "difficulty": 1,
+    "text": "Which of these Python expressions evaluate to `True`?",
+    "options": [
+      "`not []`",
+      "`(1, 2) < (1, 1, 5)`",
+      "`[] is []`",
+      "`\"10\" < \"9\"`"
+    ],
+    "answer": [
+      0,
+      3
+    ],
+    "explanation": "Strings compare character by character so `\"1\"` comes before `\"9\"`, and an empty list is falsy. Two separately built lists are different objects, and tuples compare item by item, where 2 is not less than 1."
+  },
+  {
+    "id": 5,
+    "kind": "multi",
+    "difficulty": 1,
+    "text": "A list of three numbers is defined in Python.\n```python\nxs = [3, 1, 2]\n```\nEach expression below is evaluated on its own after it. Which of them evaluate to `None`?",
+    "options": [
+      "`xs.pop()`",
+      "`sorted(xs)`",
+      "`xs.reverse()`",
+      "`xs.sort()`",
+      "`xs.index(1)`"
+    ],
+    "answer": [
+      2,
+      3
+    ],
+    "explanation": "`sort` and `reverse` change the list in place and return `None`. `sorted` returns a new list, `pop` returns the item it removed, and `index` returns a position."
+  },
+  {
+    "id": 6,
+    "kind": "multi",
+    "difficulty": 3,
+    "text": "A function collects extra positional and keyword arguments.\n```python\ndef report(*args, sep=\"-\", **extra):\n    return sep.join(args) + str(len(extra))\n```\nWhich of these are true?",
+    "options": [
+      "`report(*\"xy\", sep=\"\")` returns `\"xy0\"`",
+      "`report(1, 2)` returns `\"1-20\"`",
+      "`report(\"a\", \"b\")` returns `\"a-b0\"`",
+      "`report(\"a\", \"b\", \"+\")` returns `\"a+b0\"`",
+      "`report(\"a\", sep=\"+\", end=\"!\")` returns `\"a1\"`",
+      "`report()` returns `\"0\"`"
+    ],
+    "answer": [
+      0,
+      2,
+      4,
+      5
+    ],
+    "explanation": "Every positional argument lands in `args`, so a third one is joined like the rest (`\"a-b-+0\"`) and `sep` can only be set by name; unknown keywords are counted in `extra`. `join` needs strings, so `report(1, 2)` raises `TypeError`."
+  },
+  {
+    "id": 7,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "A dictionary of stock counts has no key `\"cap\"`.\n```python\nstock = {\"pen\": 4, \"ink\": 0}\n```\nEach line below is run on its own after it. Which of them raise `KeyError`?",
+    "options": [
+      "`stock[\"cap\"]`",
+      "`stock.pop(\"cap\", 0)`",
+      "`stock.pop(\"cap\")`",
+      "`stock.setdefault(\"cap\", 1)`",
+      "`stock.get(\"cap\")`"
+    ],
+    "answer": [
+      0,
+      2
+    ],
+    "explanation": "Indexing and a one-argument `pop` both need the key to exist. `get` returns `None`, `pop` with a default returns that default, and `setdefault` adds the key."
+  },
+  {
+    "id": 8,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "Three assignments in Python use unpacking.\n```python\nfirst, *mid, last = [5, 6, 7, 8]\na, b = \"hi\"\n*head, tail = (9,)\n```\nWhich of these are true afterwards?",
+    "options": [
+      "`first` is 5",
+      "`mid` is the list `[6, 7]`",
+      "`a` is `\"h\"` and `b` is `\"i\"`",
+      "`last` is the list `[8]`",
+      "`head` is an empty list",
+      "`tail` is the tuple `(9,)`"
+    ],
+    "answer": [
+      0,
+      1,
+      2,
+      4
+    ],
+    "explanation": "A starred name collects whatever is left over into a list, which may be empty; the other names each take one item, so `last` is 8 and `tail` is 9. A string unpacks into its characters."
+  },
+  {
+    "id": 9,
+    "kind": "multi",
+    "difficulty": 1,
+    "text": "This Python code runs without error.\n```python\na = [3, 1, 2]\nb = a\nc = a[:]\nb.append(4)\n```\nWhich of these are true once it has run?",
+    "options": [
+      "`c is a` is `True`",
+      "`a is b` is `True`",
+      "`a == c` is `False`",
+      "`len(c)` is 4"
+    ],
+    "answer": [
+      1,
+      2
+    ],
+    "explanation": "`b = a` gives the same list a second name, so the append shows through `a`. The slice `a[:]` made a separate copy, which still holds three items."
+  },
+  {
+    "id": 10,
+    "kind": "multi",
+    "difficulty": 3,
+    "text": "Two lists of lambdas are built in a loop.\n```python\nfs = [lambda x: x + i for i in range(3)]\ngs = [lambda x, i=i: x + i for i in range(3)]\n```\nWhich of these are true?",
+    "options": [
+      "`fs[1](0)` returns 1",
+      "`fs[2](1) == gs[2](1)` is `True`",
+      "`gs[0](10)` returns 10",
+      "`gs[1](5, 5)` returns 6",
+      "`fs[0](10)` returns 12"
+    ],
+    "answer": [
+      1,
+      2,
+      4
+    ],
+    "explanation": "Each lambda in `fs` looks `i` up when it is called, and by then the loop has left `i` at 2, so every one of them adds 2. In `gs` the default `i=i` keeps the value of its own turn, unless a second argument replaces it, as in `gs[1](5, 5)`, which gives 10."
+  },
+  {
+    "id": 11,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "Which of these Python expressions evaluate to the integer `2` (an `int`, not a `float`)?",
+    "options": [
+      "`round(2.5)`",
+      "`7 // 3`",
+      "`int(2.9)`",
+      "`-7 // 3 * -1`",
+      "`4 / 2`",
+      "`5 / 2`"
+    ],
+    "answer": [
+      0,
+      1,
+      2
+    ],
+    "explanation": "`//` rounds down, `round` sends a tie to the even neighbour and `int` cuts off the fraction, so each of those gives 2. `/` always gives a float (2.5 and 2.0), and `-7 // 3` is -3, which times -1 is 3."
+  },
+  {
+    "id": 12,
+    "kind": "multi",
+    "difficulty": 3,
+    "text": "A tuple that holds a list is built in Python.\n```python\nt = (1, [2, 3], \"x\")\n```\nEach statement below is run on its own, straight after that line. Which of them raise an error?",
+    "options": [
+      "`t[1] += [6]`",
+      "`t[1].append(4)`",
+      "`del t[0]`",
+      "`t[1][0] = 9`",
+      "`t[2] = \"y\"`",
+      "`t += (5,)`"
+    ],
+    "answer": [
+      0,
+      2,
+      4
+    ],
+    "explanation": "A tuple's slots cannot be assigned or deleted, and `t[1] += [6]` ends with an assignment to `t[1]`, so it raises `TypeError` even though the list inside has already grown. Changing the list in place is allowed, and `t += (5,)` only binds the name `t` to a new tuple."
+  }
+]

@@ -1,0 +1,128 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What is logged when the badge is clicked?\n```js\nconst badge = document.querySelector('#badge');\nbadge.addEventListener('click', (e) => {\n  console.log('A');\n  e.stopImmediatePropagation();\n});\nbadge.addEventListener('click', () => console.log('B'));\ndocument.body.addEventListener('click', () => console.log('C'));\n```",
+    "options": [
+      "`A`, `B`",
+      "`A`, `B`, `C`",
+      "`A`, `C`",
+      "`A` only"
+    ],
+    "answer": 3,
+    "explanation": "`stopImmediatePropagation()` stops the event from reaching ancestors and also skips the remaining listeners on the same element, so neither `B` nor `C` runs."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What is logged when the user clicks the item \"Teal\"?\n```html\n<ul id=\"colors\">\n  <li>Red</li>\n  <li>Teal</li>\n</ul>\n```\n```js\nconst list = document.getElementById('colors');\nlist.addEventListener('click', (e) => {\n  console.log(e.target.tagName, e.currentTarget.tagName);\n});\n```",
+    "options": [
+      "`UL UL`",
+      "`LI UL`",
+      "`UL LI`",
+      "`LI LI`"
+    ],
+    "answer": 1,
+    "explanation": "`target` is the element the event started on, the clicked `<li>`. `currentTarget` is the element whose listener is running, the `<ul>`."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Each variable holds the element whose id is its name. The page is at `/home`. What happens when the user clicks the link?\n```html\n<div id=\"wrap\">\n  <a id=\"more\" href=\"/pricing\">Pricing</a>\n</div>\n```\n```js\nmore.addEventListener('click', (e) => {\n  e.preventDefault();\n  console.log('link');\n});\nwrap.addEventListener('click', (e) => {\n  console.log('wrap', e.defaultPrevented);\n});\n```",
+    "options": [
+      "`link`, then `wrap false` are logged, and the page goes to `/pricing`",
+      "`link`, then `wrap true` are logged, and the page stays at `/home`",
+      "Only `link` is logged, and the page stays at `/home`",
+      "`link`, then `wrap true` are logged, and the page goes to `/pricing`"
+    ],
+    "answer": 1,
+    "explanation": "`preventDefault()` cancels the navigation but does not stop bubbling, so the handler on `wrap` still runs. It sees `defaultPrevented` as `true`."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "`agree` is a checkbox that starts unchecked. What does this code log?\n```js\nconst agree = document.querySelector('#agree');\nagree.addEventListener('click', (e) => {\n  console.log(agree.checked);\n  e.preventDefault();\n});\nagree.click();\nconsole.log(agree.checked);\n```",
+    "options": [
+      "`false`, then `true`",
+      "`false`, then `false`",
+      "`true`, then `false`",
+      "`true`, then `true`"
+    ],
+    "answer": 2,
+    "explanation": "The browser flips a checkbox before it runs the click listeners, so the listener sees `true`. Because the default action is cancelled, the browser then puts the box back to `false`."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this code log?\n```html\n<a href=\"https://a.example/doc\">One</a>\n<a href=\"http://b.example/\">Two</a>\n<a href=\"/local/https\">Three</a>\n<a>Four</a>\n```\n```js\nconst count = (sel) => document.querySelectorAll(sel).length;\nconsole.log(\n  count('a[href]'),\n  count('a[href^=\"https\"]'),\n  count('a[href*=\"https\"]')\n);\n```",
+    "options": [
+      "`3 1 2`",
+      "`3 1 1`",
+      "`3 2 2`",
+      "`4 1 2`"
+    ],
+    "answer": 0,
+    "explanation": "`[href]` needs the attribute to be present (three links), `^=` needs the value to start with the text (One only), and `*=` needs the value to contain it anywhere (One and Three)."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "In which order does a DOM event pass through its three phases?",
+    "options": [
+      "Target, bubbling, capturing",
+      "Capturing, target, bubbling",
+      "Bubbling, target, capturing",
+      "Target, capturing, bubbling"
+    ],
+    "answer": 1,
+    "explanation": "The event first travels down from the window to the target's parent (capturing), then reaches the target, then travels back up through the ancestors (bubbling)."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Each of the three elements gets a click listener that logs its own id. What is logged when the button is clicked?\n```html\n<section id=\"card\">\n  <p id=\"note\">\n    <button id=\"save\">Save</button>\n  </p>\n</section>\n```\n```js\nfor (const id of ['card', 'note', 'save']) {\n  document.getElementById(id)\n    .addEventListener('click', () => console.log(id));\n}\n```",
+    "options": [
+      "`card`, `note`, `save`",
+      "`save` only",
+      "`save`, `note`, `card`",
+      "`card`, `save`, `note`"
+    ],
+    "answer": 2,
+    "explanation": "Listeners added without a third argument run in the bubbling phase, so the event starts at the clicked button and then moves outward through its ancestors."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "How often is `sent` logged by this code?\n```js\nconst send = document.querySelector('#send');\nsend.addEventListener('click', () => console.log('sent'));\nsend.removeEventListener('click', () => console.log('sent'));\nsend.click();\nsend.click();\n```",
+    "options": [
+      "Once",
+      "Not at all: the listener has been removed",
+      "Not at all: `removeEventListener` throws a `TypeError`",
+      "Twice"
+    ],
+    "answer": 3,
+    "explanation": "The two arrow functions look alike but are different objects, so `removeEventListener` finds nothing to remove and does so silently. The listener stays and runs for both clicks."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this code log?\n```html\n<input id=\"drink\" value=\"tea\">\n```\n```js\nconst drink = document.getElementById('drink');\ndrink.value = 'milk';\nconsole.log(drink.getAttribute('value'), drink.value);\n```",
+    "options": [
+      "`tea milk`",
+      "`milk milk`",
+      "`milk tea`",
+      "`tea tea`"
+    ],
+    "answer": 0,
+    "explanation": "The `value` attribute is the field's starting value and is not changed by setting the `value` property. The property holds the current value, `milk`."
+  }
+]

@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Table `pets`:\n| name | owner |\n| --- | --- |\n| Rex | Lena |\n| Coco | Lena |\n| Milo | NULL |\n| Luna | Omar |\n| Nala | NULL |\n| Tiko | NULL |\n| Bibi | Omar |\nHow many rows does this query return, and what does it show for the pets without an owner?\n```sql\nSELECT owner, COUNT(*) AS n\nFROM pets\nGROUP BY owner;\n```",
+    "options": [
+      "2 rows; pets with a NULL owner are left out",
+      "3 rows; the NULL group has n = 0",
+      "5 rows; every NULL owner is a group of its own",
+      "3 rows; the NULL group has n = 3"
+    ],
+    "answer": 3,
+    "explanation": "GROUP BY puts all NULLs into one group, so the groups are Lena, Omar and NULL: three rows. `COUNT(*)` counts rows, not values, so the NULL group shows its 3 pets."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Table `players`:\n| player | goals |\n| --- | --- |\n| Siddharth | 9 |\n| Malia | 7 |\n| Tomas | 7 |\n| Ingrid | 4 |\nA query adds a column `r` to these rows and shows Siddharth 1, Malia 2, Tomas 2 and Ingrid 3. Which expression produced `r`?",
+    "options": [
+      "`DENSE_RANK() OVER (ORDER BY goals DESC)`",
+      "`ROW_NUMBER() OVER (ORDER BY goals DESC)`",
+      "`NTILE(3) OVER (ORDER BY goals DESC)`",
+      "`RANK() OVER (ORDER BY goals DESC)`"
+    ],
+    "answer": 0,
+    "explanation": "DENSE_RANK gives tied rows the same number and continues with the next number, so the result is 1, 2, 2, 3. RANK would give Ingrid 4, ROW_NUMBER would give Malia and Tomas different numbers, and NTILE(3) would put Siddharth and one of the tied players in bucket 1."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Table `ledger`:\n| acct | day_no | delta |\n| --- | --- | --- |\n| cash | 1 | 100 |\n| card | 1 | 40 |\n| cash | 2 | -30 |\n| card | 2 | 25 |\n| cash | 3 | 50 |\n| card | 3 | -10 |\nWhat is `balance` for the `cash` row of day 3 in the result of this query?\n```sql\nSELECT acct, day_no,\n       SUM(delta) OVER (PARTITION BY acct\n                        ORDER BY day_no) AS balance\nFROM ledger;\n```",
+    "options": [
+      "50",
+      "120",
+      "175",
+      "180"
+    ],
+    "answer": 1,
+    "explanation": "The running total restarts for each account and follows the days in order. For cash it is 100, then 100 - 30 = 70, then 70 + 50 = 120; the card rows are not part of it."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Table `swimmers`:\n| name | secs |\n| --- | --- |\n| Lucia | 58 |\n| Mateo | 54 |\n| Nia | 61 |\n| Otto | 56 |\nWhat is `pos` for Otto in the result of this query?\n```sql\nSELECT name,\n       ROW_NUMBER() OVER (ORDER BY secs) AS pos\nFROM swimmers;\n```",
+    "options": [
+      "1",
+      "3",
+      "4",
+      "2"
+    ],
+    "answer": 3,
+    "explanation": "The rows are numbered in rising order of `secs`: Mateo (54) is 1, Otto (56) is 2, Lucia (58) is 3 and Nia (61) is 4. The order of the rows in the table does not matter."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Table `odometer`:\n| trip | km |\n| --- | --- |\n| 1 | 100 |\n| 2 | 160 |\n| 3 | 250 |\n| 4 | 280 |\nWhat does this query return?\n```sql\nSELECT AVG(gain)\nFROM (SELECT km - LAG(km, 1, km) OVER (ORDER BY trip) AS gain\n      FROM odometer) AS t;\n```",
+    "options": [
+      "45",
+      "60",
+      "197.5",
+      "70"
+    ],
+    "answer": 0,
+    "explanation": "The third argument of LAG is the default for the first row, so trip 1 gets 100 - 100 = 0 instead of NULL. The gains are 0, 60, 90 and 30, and all four are averaged: 180 / 4 = 45. With a NULL first gain the average would be 180 / 3 = 60."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Table `runs` has ten rows and one column, `seq`, holding the whole numbers 1 to 10.\nWhich buckets `b` do the rows with `seq` 3 and `seq` 8 get in this query?\n```sql\nSELECT seq,\n       NTILE(4) OVER (ORDER BY seq) AS b\nFROM runs;\n```",
+    "options": [
+      "2 and 3",
+      "1 and 3",
+      "1 and 4",
+      "2 and 4"
+    ],
+    "answer": 1,
+    "explanation": "NTILE(4) splits 10 rows into 4 buckets; 10 / 4 leaves 2 over, and the extra rows go to the first buckets, so the sizes are 3, 3, 2, 2. Rows 1 to 3 are bucket 1, 4 to 6 bucket 2, 7 and 8 bucket 3, 9 and 10 bucket 4."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Table `payroll`:\n| emp | unit | pay |\n| --- | --- | --- |\n| e1 | audit | 70 |\n| e2 | audit | 70 |\n| e3 | audit | 65 |\n| e4 | audit | 60 |\n| e5 | legal | 80 |\n| e6 | legal | 75 |\n| e7 | legal | 75 |\nWhat does this query return?\n```sql\nSELECT unit, pay\nFROM (SELECT DISTINCT unit, pay,\n             DENSE_RANK() OVER (PARTITION BY unit\n                                ORDER BY pay DESC) AS dr\n      FROM payroll) AS t\nWHERE dr = 2\nORDER BY unit;\n```",
+    "options": [
+      "audit 70 and legal 75, one row each",
+      "legal 75 only",
+      "audit 65 and legal 75, one row each",
+      "audit 65 once and legal 75 twice"
+    ],
+    "answer": 2,
+    "explanation": "DENSE_RANK numbers the different pay values without gaps: in audit 70 is 1 and 65 is 2; in legal 80 is 1 and 75 is 2. DISTINCT folds the two legal rows of 75 into one, so each unit shows its second-highest pay once."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Table `deliveries`:\n| driver | status |\n| --- | --- |\n| Yuki | late |\n| Yuki | on time |\n| Yuki | late |\n| Zane | on time |\n| Zane | on time |\n| Zane | late |\n| Yuki | on time |\n| Zane | on time |\nWhat does this query return?\n```sql\nSELECT driver,\n       SUM(CASE WHEN status = 'late' THEN 1 ELSE 0 END) AS late,\n       COUNT(*) AS total\nFROM deliveries\nGROUP BY driver\nORDER BY driver;\n```",
+    "options": [
+      "Yuki: late 4, total 4; Zane: late 4, total 4",
+      "Yuki: late 2, total 4; Zane: late 1, total 4",
+      "Yuki: late 2, total 2; Zane: late 1, total 1",
+      "Yuki: late 2, total 8; Zane: late 1, total 8"
+    ],
+    "answer": 1,
+    "explanation": "Each driver has four rows, so `COUNT(*)` is 4 for both. The CASE gives 1 for a late delivery and 0 otherwise, so the SUM counts late ones: 2 for Yuki and 1 for Zane."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Table `exams`:\n| pupil_no | mark |\n| --- | --- |\n| 1 | 35 |\n| 2 | 62 |\n| 3 | 48 |\n| 4 | 71 |\n| 5 | 90 |\n| 6 | 55 |\nWhat are `a` and `b` in the result of this query?\n```sql\nSELECT COUNT(CASE WHEN mark >= 60 THEN 1 END) AS a,\n       COUNT(CASE WHEN mark >= 60 THEN 1 ELSE 0 END) AS b\nFROM exams;\n```",
+    "options": [
+      "a = 6, b = 6",
+      "a = 3, b = 0",
+      "a = 3, b = 6",
+      "a = 3, b = 3"
+    ],
+    "answer": 2,
+    "explanation": "A CASE with no ELSE gives NULL when the test fails, and COUNT skips NULLs, so `a` counts the marks 62, 71 and 90: 3. With `ELSE 0` every row gives a non-NULL value (1 or 0), so `b` counts all 6 rows."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Table `intake`:\n| term | pupils |\n| --- | --- |\n| 1 | 40 |\n| 1 | 60 |\n| 2 | 90 |\n| 2 | 70 |\n| 3 | 50 |\n| 3 | 80 |\nWhat is `diff` for term 3 in the result of this query?\n```sql\nSELECT term,\n       SUM(pupils) - LAG(SUM(pupils)) OVER (ORDER BY term) AS diff\nFROM intake\nGROUP BY term;\n```",
+    "options": [
+      "NULL",
+      "30",
+      "130",
+      "-30"
+    ],
+    "answer": 3,
+    "explanation": "GROUP BY gives one row per term with totals 100, 160 and 130, and the window function then runs over those three rows. For term 3, LAG returns term 2's total, so `diff` is 130 - 160 = -30."
+  }
+]

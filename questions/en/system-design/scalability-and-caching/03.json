@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A consistent hashing ring is numbered 0 to 99, and a key belongs to the first node at or after its position, going clockwise and wrapping round. Nodes sit at 10, 40 and 75. Keys sit at 5, 22, 45, 52, 60, 70 and 88. A new node joins at position 55. Which keys move?",
+    "options": [
+      "45 and 52",
+      "45, 52, 60 and 70",
+      "60 and 70",
+      "All seven keys"
+    ],
+    "answer": 0,
+    "explanation": "The new node takes over the positions after 40 up to 55, which belonged to the node at 75. Only the keys at 45 and 52 lie there; 60 and 70 stay with the node at 75."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Three servers have the weights 5, 3 and 2 in a weighted round robin pool. Out of 600 requests, how many go to the server with weight 3?",
+    "options": [
+      "300",
+      "180",
+      "200",
+      "120"
+    ],
+    "answer": 1,
+    "explanation": "The weights add up to 10, so the server with weight 3 gets 3/10 of the requests: 600 × 3 / 10 = 180."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A load balancer uses round robin over three servers in the order S1, S2, S3, and the first request goes to S1. Which server receives the 8th request?",
+    "options": [
+      "Whichever server has the fewest open connections",
+      "S3",
+      "S1",
+      "S2"
+    ],
+    "answer": 3,
+    "explanation": "The pattern repeats every three requests: 8 = 2 × 3 + 2, so the 8th request goes to the second server in the cycle, S2. Round robin does not look at connection counts."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A write-behind cache confirms each write at once and saves the changes to the database in one batch every 5 seconds. The service takes 400 writes per second. The single cache node loses power just before a batch is saved. At most how many confirmed writes are lost?",
+    "options": [
+      "80",
+      "2,000",
+      "0",
+      "400"
+    ],
+    "answer": 1,
+    "explanation": "Up to 5 seconds of writes exist only in the cache's memory: 400 × 5 = 2,000. This window of possible loss is the price of write-behind's fast writes."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Which of these is the worst choice to cache at a shared CDN edge for 24 hours?",
+    "options": [
+      "A signed-in user's order history page",
+      "A JavaScript bundle whose file name contains a hash of its contents",
+      "The site's logo image",
+      "A font file used on every page"
+    ],
+    "answer": 0,
+    "explanation": "The order history is private and differs for every user, so a shared copy could be shown to the wrong person and would soon be out of date. The other three are the same for everyone and change rarely."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "At start-up a service loads 100,000 keys into its cache at the same moment. With a fixed TTL of 600 seconds they would all expire together. Instead each key is given a random TTL spread evenly between 540 and 660 seconds. About how many keys now expire per second while the expiry lasts?",
+    "options": [
+      "About 1,667",
+      "About 100,000",
+      "About 833",
+      "About 167"
+    ],
+    "answer": 2,
+    "explanation": "The expiries are spread over 660 − 540 = 120 seconds, so about 100,000 / 120 ≈ 833 keys expire each second. Random spread of this kind keeps the reloads from reaching the database all at once."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A cache of fruit prices holds 4 entries with LRU eviction. From empty, the requests are apple, pear, plum, fig, pear, kiwi, plum, apple, fig, lime, and every missing price is stored. If one more new fruit is requested, which entry is evicted?",
+    "options": [
+      "fig",
+      "apple",
+      "lime",
+      "plum"
+    ],
+    "answer": 3,
+    "explanation": "kiwi evicts apple, the second apple evicts fig, the second fig evicts pear and lime evicts kiwi, leaving plum, apple, fig, lime from least to most recently used. The next eviction therefore takes plum."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A search service needs 150 CPU cores at its peak today and grows by about 30% a year. The largest machine its provider sells has 96 cores. Which plan can carry the load?",
+    "options": [
+      "Move to the 96-core machine and keep an idle standby copy, since a standby doubles the capacity",
+      "Move to the 96-core machine, since one large machine always carries more than many small ones",
+      "Run several smaller machines behind a load balancer and add more as the load grows",
+      "Move to the 96-core machine and double its memory, since memory can stand in for missing cores"
+    ],
+    "answer": 2,
+    "explanation": "150 cores is already more than the 96 the largest machine has, so scaling up cannot work; the load has to be spread over several machines. Extra memory does not replace CPU, and an idle standby adds safety, not capacity."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "An API takes 40,000 reads per second, and its database can safely serve 2,000 reads per second. If every cache miss becomes one database read, what is the lowest cache hit ratio that keeps the database within its limit?",
+    "options": [
+      "5%",
+      "90%",
+      "95%",
+      "99.5%"
+    ],
+    "answer": 2,
+    "explanation": "At most 2,000 / 40,000 = 5% of the reads may miss, so at least 95% must be hits."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A database primary can apply at most 2,000 writes per second. The application sends 12,000 queries per second, of which 25% are writes. Reads may be served by replicas, but every write must go to the primary. Hamid proposes adding five read replicas. Does that fix the overload?",
+    "options": [
+      "No: the primary still receives 3,000 writes per second, above its limit of 2,000",
+      "No: the replicas would have to take the 3,000 writes, and each can apply only 600",
+      "Yes: the primary is left with only 500 writes per second",
+      "Yes: six machines then share the 12,000 queries, 2,000 each"
+    ],
+    "answer": 0,
+    "explanation": "25% of 12,000 is 3,000 writes per second, and all of them still go to the one primary. Replicas take away only the 9,000 reads, so the writes need a faster primary or the data split over several primaries."
+  }
+]

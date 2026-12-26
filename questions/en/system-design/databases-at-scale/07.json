@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "In a discussion app, a reply must never be shown to a reader who cannot yet see the message it answers. Messages with no such link may appear in any order. Which is the weakest of these models that guarantees this?",
+    "options": [
+      "Linearizability",
+      "Causal consistency",
+      "Eventual consistency",
+      "Read-your-writes consistency"
+    ],
+    "answer": 1,
+    "explanation": "Causal consistency keeps every cause visible before its effect and leaves unrelated writes unordered, which is exactly the requirement. Eventual and read-your-writes consistency do not guarantee it; linearizability does, but is stronger and costlier than needed."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "In the CAP theorem, what does partition tolerance mean?",
+    "options": [
+      "Every request to a working node receives a response",
+      "The data is split into partitions that are stored on different nodes",
+      "The system keeps working although the network drops messages between some nodes",
+      "Every node holds the same data at the same moment"
+    ],
+    "answer": 2,
+    "explanation": "A partition here is a network fault that stops some nodes talking to others. A partition-tolerant system keeps operating through it; the word has nothing to do with splitting data into shards."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Which statement gives the meaning of \"availability\" as the CAP theorem uses the word?",
+    "options": [
+      "Committed data survives the loss of a disk",
+      "Every request received by a working node gets a non-error response",
+      "Every read returns the most recent write",
+      "The system is up for at least 99.9% of each year"
+    ],
+    "answer": 1,
+    "explanation": "In CAP, availability is about every non-failed node answering every request it receives. It is not an uptime percentage, it is not durability, and returning the latest write is consistency."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "To give read-your-writes, a client remembers the log position of its last write and sends it with each read. A follower receives a read whose position is ahead of what it has applied. What should it do?",
+    "options": [
+      "Wait until it has caught up, or pass the read to a node that has",
+      "Ask the client for the missing value and apply it itself",
+      "Discard the client's position and answer from its current data",
+      "Answer at once from its current data and mark the reply as fresh"
+    ],
+    "answer": 0,
+    "explanation": "The position tells the follower how recent its data must be for this client. If it is behind, answering would hide the client's own write, so it waits for replication to reach that position or forwards the read to the leader or an up-to-date replica."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A team describes its three-node replicated database as \"CA: consistent and available, so we skip partition tolerance\". What is wrong with this claim?",
+    "options": [
+      "No system can be consistent and available, even on a healthy network",
+      "Partitions will happen anyway, and then it must give up consistency or availability",
+      "Partition tolerance matters only when the data is sharded",
+      "The CAP theorem applies only to clusters of five or more nodes"
+    ],
+    "answer": 1,
+    "explanation": "A network between nodes can always fail, so partition tolerance is not something a distributed system can opt out of. The real choice is what to do when a partition occurs: refuse some requests, or answer with possibly inconsistent data."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A feature must answer \"which friends of my friends follow this band?\", walking several steps along relationships between people. Which kind of database is built for this?",
+    "options": [
+      "A key-value store",
+      "A wide-column store",
+      "A document store",
+      "A graph database"
+    ],
+    "answer": 3,
+    "explanation": "Graph databases store nodes and the edges between them and are built to follow edges for several hops. In the other families each hop becomes a separate lookup or join, written by hand."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Ingrid switches one follower from asynchronous to synchronous replication, so the leader waits for that follower before acknowledging each write. What is the main price?",
+    "options": [
+      "That follower can no longer be promoted after a failure",
+      "Reads from the leader may now return stale data",
+      "Write conflicts between leader and follower must now be resolved",
+      "Writes become slower, and stall if that follower is slow or unreachable"
+    ],
+    "answer": 3,
+    "explanation": "Every write now waits for the follower's confirmation, so the follower's latency and any outage are added to the write path. In return, an acknowledged write exists on two nodes."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A chat service stores billions of messages. Almost every read is \"the latest messages of conversation X, newest first\". Which shard key suits this workload best?",
+    "options": [
+      "A random id generated for each message",
+      "The sender's language setting",
+      "The conversation id",
+      "The time the message was sent"
+    ],
+    "answer": 2,
+    "explanation": "With the conversation id as key, all messages of one conversation sit on one shard, so the main query touches a single shard. Sharding by send time puts all new writes on one shard, a random id scatters each conversation over every shard, and a language setting has few, very uneven values."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Which sentence states the read-your-writes guarantee?",
+    "options": [
+      "After a user writes, that user's later reads show the write",
+      "After a user writes, every other user sees the write at once",
+      "A user's writes are applied in the order they were sent",
+      "A user never reads data older than what they have read before"
+    ],
+    "answer": 0,
+    "explanation": "Read-your-writes (read-after-write) consistency is a promise to the writer only: their own later reads reflect their write. Never going back in time is monotonic reads, and immediate visibility to everyone is strong consistency."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A counter stored under the single key `views:today` receives 50,000 increments per second and overloads its shard. Yuki appends a random suffix from 0 to 9 to the key on each write, so the increments spread over ten keys. What does this fix cost?",
+    "options": [
+      "Increments are now lost when two writers pick the same suffix",
+      "The ten keys are certain to land on the same shard as before",
+      "The counter can no longer be reset at the end of the day",
+      "A read must now fetch all ten keys and add them up"
+    ],
+    "answer": 3,
+    "explanation": "Salting the key spreads the writes, since the ten keys can hash to different shards, but the total is now the sum of ten counters, so every read does ten lookups. Hot-key fixes usually trade cheaper writes for dearer reads."
+  }
+]

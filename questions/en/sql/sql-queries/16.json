@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Which of these set operators keeps duplicate rows in its result?",
+    "options": [
+      "UNION",
+      "EXCEPT",
+      "UNION ALL",
+      "INTERSECT"
+    ],
+    "answer": 2,
+    "explanation": "UNION, INTERSECT and EXCEPT each return distinct rows. Only the ALL form skips the duplicate-removal step, which also makes UNION ALL cheaper to run."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Table `Web` holds the names Xin and Yusuf. Table `App` holds the names Yusuf and Zara. How many rows does this query return?\n```sql\nSELECT name, 'web' AS src FROM Web\nUNION\nSELECT name, 'app' FROM App;\n```",
+    "options": [
+      "3",
+      "2",
+      "1",
+      "4"
+    ],
+    "answer": 3,
+    "explanation": "The added literal makes the two Yusuf rows different: (Yusuf, web) and (Yusuf, app). UNION finds no duplicate whole rows, so all four are returned."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "An order's rows are stored in `Line`.\n| item | price | qty |\n| --- | --- | --- |\n| ink | 12 | 3 |\n| pad | 4 | 10 |\n| clip | 1 | 30 |\n| tape | 9 | 4 |\nWhich item does this query return?\n```sql\nSELECT item, price * qty AS total\nFROM Line\nORDER BY total DESC, item\nLIMIT 1;\n```",
+    "options": [
+      "clip",
+      "pad",
+      "None: ORDER BY cannot use the alias `total`",
+      "ink"
+    ],
+    "answer": 1,
+    "explanation": "ORDER BY is evaluated after SELECT, so it may use the alias. The totals are ink 36, pad 40, clip 30 and tape 36, and the largest is pad."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "An evening school lists its fees in `Course`.\n| title | fee |\n| --- | --- |\n| algebra | 300 |\n| biology | 500 |\n| chemistry | 500 |\n| drama | 400 |\n| ethics | 300 |\n| french | 200 |\nWhat does this query return?\n```sql\nSELECT DISTINCT fee FROM Course ORDER BY fee DESC LIMIT 1 OFFSET 2;\n```",
+    "options": [
+      "300",
+      "200",
+      "400",
+      "500"
+    ],
+    "answer": 0,
+    "explanation": "DISTINCT is applied before ORDER BY and LIMIT, so the sorted list is 500, 400, 300, 200 and skipping two leaves 300. Without DISTINCT the list would start 500, 500, 400 and the answer would be 400."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Column `tag` of table `Label` holds a, b, a, c and b in its five rows. How many rows does this query, which combines the table with itself, return?\n```sql\nSELECT tag FROM Label\nUNION\nSELECT tag FROM Label;\n```",
+    "options": [
+      "5",
+      "6",
+      "3",
+      "10"
+    ],
+    "answer": 2,
+    "explanation": "UNION removes all duplicate rows from the combined result, so it behaves here like SELECT DISTINCT: a, b and c. UNION ALL would return all 10 rows."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "An address book is stored in `Contact`.\n| name | mobile | landline |\n| --- | --- | --- |\n| Ines | 555-0101 | 555-0199 |\n| Kofi | NULL | 555-0142 |\n| Mai | NULL | NULL |\nWhat does this query return, from the first row to the last?\n```sql\nSELECT COALESCE(mobile, landline, 'none') FROM Contact ORDER BY name;\n```",
+    "options": [
+      "555-0199, 555-0142, none",
+      "555-0101, NULL, NULL",
+      "555-0101, 555-0142, none",
+      "555-0101, 555-0142, NULL"
+    ],
+    "answer": 2,
+    "explanation": "COALESCE returns its first argument that is not NULL: the mobile for Ines, the landline for Kofi, and the text 'none' for Mai."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A sales team keeps the table `Prospect`.\n| id | region |\n| --- | --- |\n| 1 | east |\n| 2 | NULL |\n| 3 | west |\n| 4 | NULL |\n| 5 | east |\nHow many rows does the first query return, and what number does the second return?\n```sql\nSELECT DISTINCT region FROM Prospect;\nSELECT COUNT(DISTINCT region) FROM Prospect;\n```",
+    "options": [
+      "3 rows, then the number 2",
+      "2 rows, then the number 2",
+      "3 rows, then the number 3",
+      "4 rows, then the number 2"
+    ],
+    "answer": 0,
+    "explanation": "SELECT DISTINCT keeps NULL as one of its values: east, west and NULL. COUNT(DISTINCT region) ignores NULL and counts east and west only."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "In standard SQL an empty string is a value, not NULL. What does the last statement return?\n```sql\nCREATE TABLE Player (name TEXT, nick TEXT);\nINSERT INTO Player VALUES ('Oskar', 'Oz'), ('Priya', ''), ('Rafael', NULL);\nSELECT COUNT(*) FROM Player WHERE COALESCE(nick, name) = name;\n```",
+    "options": [
+      "1",
+      "2",
+      "0",
+      "3"
+    ],
+    "answer": 0,
+    "explanation": "COALESCE replaces only NULL. Priya's empty nick is kept and is not equal to her name, and Oskar's nick is 'Oz', so only Rafael's row, where the nick is NULL, passes."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A contest's results are in `Finish`.\n| name | score |\n| --- | --- |\n| Ada | 90 |\n| Bjorn | 85 |\n| Carmen | 85 |\n| Deng | 70 |\nWhat is certain about the output of this query?\n```sql\nSELECT name FROM Finish ORDER BY score DESC LIMIT 2;\n```",
+    "options": [
+      "Ada, then Bjorn, because ties are broken alphabetically",
+      "Ada comes first, and the second row may be Bjorn or Carmen",
+      "Ada, then Bjorn, because tied rows keep the table's order",
+      "Three rows, because tied rows are returned together"
+    ],
+    "answer": 1,
+    "explanation": "ORDER BY fixes the order only as far as its sort keys go. Bjorn and Carmen tie on 85, so either may fill the second place unless a tie-breaker such as `, name` is added."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A greenhouse logs temperatures in `Reading`; two readings were lost.\n| id | deg |\n| --- | --- |\n| 1 | 31 |\n| 2 | NULL |\n| 3 | 12 |\n| 4 | 25 |\n| 5 | NULL |\nWhat does this query return?\n```sql\nSELECT COUNT(*) FROM Reading\nWHERE CASE WHEN deg >= 20 THEN 'warm' ELSE 'cold' END = 'cold';\n```",
+    "options": [
+      "2",
+      "5",
+      "1",
+      "3"
+    ],
+    "answer": 3,
+    "explanation": "For a NULL reading `deg >= 20` is UNKNOWN, so the WHEN does not fire and the row falls to ELSE. The two NULL rows and the reading of 12 are all labelled 'cold'."
+  }
+]

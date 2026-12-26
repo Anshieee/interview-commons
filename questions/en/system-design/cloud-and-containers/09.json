@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A team hands its application code to a platform as a service (PaaS). A serious flaw is then announced in the operating system under the application. Who is expected to patch that operating system?",
+    "options": [
+      "Nobody, since a PaaS runs applications without an operating system",
+      "The provider, since the operating system is part of the platform that it manages",
+      "The application's users, through their browsers",
+      "The team, since it deployed the application"
+    ],
+    "answer": 1,
+    "explanation": "With PaaS the provider runs the servers, the operating system and the runtime, and the customer is responsible for the application and its data."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A database in one region copies its changes asynchronously to a standby in another region; the standby is usually about 5 seconds behind. The first region is lost without warning and the standby takes over. What is the likely data loss?",
+    "options": [
+      "Only the queries that were being read at that moment",
+      "The writes of roughly the last 5 seconds before the failure",
+      "Everything written since the last nightly backup",
+      "None, since every write was confirmed by both regions"
+    ],
+    "answer": 1,
+    "explanation": "Asynchronous replication confirms a write before the standby has it. Whatever had not yet been copied, here about 5 seconds of writes, is lost with the first region."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Consider this Dockerfile.\n```dockerfile\nFROM debian:12-slim\nCOPY dataset.tar /tmp/dataset.tar\nRUN tar -xf /tmp/dataset.tar -C /opt\nRUN rm /tmp/dataset.tar\n```\n`dataset.tar` is 300 MB. The last line was added in the hope of a smaller image. What does it do to the image's size?",
+    "options": [
+      "It makes the image about 300 MB larger, because deleting a file stores a second copy of it",
+      "It makes the image about 300 MB smaller, because the file is gone from the final filesystem",
+      "It makes the image about 300 MB smaller, but only once a container has been started",
+      "Almost nothing: the `COPY` layer still holds the 300 MB file, and the `rm` layer only marks it as deleted"
+    ],
+    "answer": 3,
+    "explanation": "Each instruction adds a layer on top of the earlier ones, and earlier layers are never changed. The file stays in the `COPY` layer; the later layer merely hides it."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A serverless platform charges 0.00002 units for each GB-second: the memory given to a function multiplied by the time it runs. A function has 0.5 GB of memory and runs for 200 ms per call. What do 3 million calls cost?",
+    "options": [
+      "6 units",
+      "60 units",
+      "30 units",
+      "12 units"
+    ],
+    "answer": 0,
+    "explanation": "One call uses 0.5 GB x 0.2 s = 0.1 GB-seconds. 3,000,000 x 0.1 = 300,000 GB-seconds, and 300,000 x 0.00002 = 6 units."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Three nodes each have 4 CPU cores free. Every replica of a service reserves 1.5 cores, and one replica cannot be split between nodes. What is the largest number of replicas that can be scheduled?",
+    "options": [
+      "7",
+      "6",
+      "8",
+      "3"
+    ],
+    "answer": 1,
+    "explanation": "Each node fits 2 replicas (3 cores) and has 1 core left, which is too little for a third. 3 x 2 = 6; the figure 12 / 1.5 = 8 would need the leftovers to be joined across nodes."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Aiko must run an old billing program that needs a different operating-system kernel from the one on her host server. Which choice fits, and why?",
+    "options": [
+      "A container, because every image brings its own kernel",
+      "A container, because the needed kernel can be installed inside it like any package",
+      "Either one, because both emulate a full set of hardware",
+      "A virtual machine, because it boots its own guest kernel"
+    ],
+    "answer": 3,
+    "explanation": "A container has no kernel of its own: it uses the host's. Only a virtual machine boots a separate guest kernel, so it is the choice when the kernel must differ."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "An image can be named by a tag, such as `shop-api:2.4`, or by a digest, a hash of the image's content. What is the key difference between the two?",
+    "options": [
+      "A tag names an image; a digest names a running container",
+      "A tag works only on the build machine; a digest works only in a registry",
+      "A digest can later be pointed at a different image; a tag always names exactly the same content",
+      "A tag can later be pointed at a different image; a digest always names exactly the same content"
+    ],
+    "answer": 3,
+    "explanation": "A tag is a movable label that a later push can reassign. A digest is computed from the content, so different content always has a different digest."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A team moves from a database that it runs itself to one run by a provider. Under the twelve-factor idea of treating backing services as attached resources, what should have to change in the application?",
+    "options": [
+      "Only the connection details in its configuration",
+      "Nothing at all, not even its configuration",
+      "The data-access code, rewritten for the new host",
+      "The image, rebuilt with the new address compiled in"
+    ],
+    "answer": 0,
+    "explanation": "A backing service is reached through a locator and credentials kept in the configuration. Swapping a local service for a provider's one means changing those values, with no change to code."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "After a deploy of a service with 10 replicas behind an even load balancer, the median latency stays at 40 ms, but the 99th percentile rises from 200 ms to 4 seconds. Every slow trace passes through the same replica. What is the most likely picture?",
+    "options": [
+      "All ten replicas became slower by the same amount",
+      "The load balancer is sending all of the traffic to a single replica",
+      "One replica is unhealthy and slows the roughly one request in ten that it receives",
+      "The database behind all the replicas became slower for every query"
+    ],
+    "answer": 2,
+    "explanation": "A fault shared by all requests would move the median as well. An unchanged median with a much worse tail, and slow traces that all share one replica, point to that one replica."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A replica's process is still running, but it is stuck in a deadlock and answers no requests. A monitor that only asks whether the process exists sees nothing wrong. Which mechanism gets the replica restarted?",
+    "options": [
+      "A rolling update setting that allows one extra replica",
+      "A readiness check, which takes the replica out of the load balancer's rotation",
+      "A liveness check that calls the service and fails when no answer comes",
+      "An autoscaler that watches the average CPU use"
+    ],
+    "answer": 2,
+    "explanation": "A liveness check tests whether the service can still do work, and repeated failures make the platform restart the container. A readiness check would stop the traffic but leave the stuck process in place."
+  }
+]

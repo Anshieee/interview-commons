@@ -1,0 +1,128 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A process has been blocked, waiting for a keystroke. The key is pressed and the keyboard interrupt is handled. Which state does the process enter next?",
+    "options": [
+      "Ready",
+      "Terminated",
+      "New",
+      "Running"
+    ],
+    "answer": 0,
+    "explanation": "When the awaited event occurs, a process moves from waiting to ready. It runs again only when the scheduler later dispatches it."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A running process calls `getpid()`, a system call that returns at once without waiting for anything. What happens to the process's state during the call?",
+    "options": [
+      "It moves to new while the kernel does the work",
+      "It moves to ready and must be dispatched again",
+      "It moves to waiting until the kernel replies",
+      "It stays running; only the CPU mode changes, from user to kernel and back"
+    ],
+    "answer": 3,
+    "explanation": "A system call that does not block is a mode switch, not a change of process state: the same process keeps the CPU while kernel code runs on its behalf."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A child process has called `exit()`, but its parent has not yet called `wait()`. On a Unix-like system, what is the child now?",
+    "options": [
+      "A daemon: it runs in the background with no terminal",
+      "A ready process: it is queued for the CPU",
+      "A zombie: it no longer runs, but its entry stays in the process table",
+      "An orphan: it keeps running under a new parent"
+    ],
+    "answer": 2,
+    "explanation": "A terminated process whose exit status has not yet been collected by its parent is a zombie. Its entry in the process table is removed when the parent calls `wait()`."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Two processes are in the ready queue of a single CPU at time 0, A ahead of B. The CPU is scheduled first come, first served. Each process runs a first CPU burst, then does I/O on a device of its own (so I/O never has to queue), then runs a last CPU burst. A process whose I/O ends joins the back of the ready queue. Times are in ms.\n| Process | First CPU burst | I/O | Last CPU burst |\n| --- | --- | --- | --- |\n| A | 3 | 4 | 2 |\n| B | 5 | 2 | 1 |\nFor how long in total is B in the ready state?",
+    "options": [
+      "1 ms",
+      "3 ms",
+      "5 ms",
+      "0 ms"
+    ],
+    "answer": 1,
+    "explanation": "A runs 0-3, then does I/O until 7. B is ready 0-3, runs 3-8 and does I/O 8-10. A runs its last burst 8-10, so the CPU is free when B returns at 10 and B runs 10-11. B's only time in the ready queue is 0-3."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Tariq's program is running on the CPU and calls `read()` for a disk block that is not yet in memory. Into which state does the operating system move the process while the disk works?",
+    "options": [
+      "New",
+      "Terminated",
+      "Waiting (blocked)",
+      "Ready"
+    ],
+    "answer": 2,
+    "explanation": "A process that cannot continue until an I/O operation completes leaves the CPU and is placed in the waiting (blocked) state, so another process can run."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Naledi presses Ctrl+Z while a long-running program, which does not handle signals itself, is in the foreground of a Linux shell. What happens to the process?",
+    "options": [
+      "It receives SIGKILL and becomes a zombie",
+      "It receives SIGTSTP and is stopped until it is sent SIGCONT",
+      "It receives SIGINT and terminates",
+      "It keeps running, but in the background"
+    ],
+    "answer": 1,
+    "explanation": "Ctrl+Z makes the terminal send SIGTSTP, whose default action is to stop (suspend) the process. It stays stopped until SIGCONT arrives, for example from the shell's `fg` or `bg` command."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A running process touches a page that is not in main memory, and the page has to be read from disk. Which transitions does the process make?",
+    "options": [
+      "Running to waiting, then waiting to ready once the page is loaded",
+      "Running to terminated, because a page fault is an error",
+      "Running to ready, then ready to running once the page is loaded",
+      "None: it stays running while the disk works"
+    ],
+    "answer": 0,
+    "explanation": "A page fault that needs disk I/O blocks the process like any other I/O request. When the page has been loaded the process becomes ready and waits to be dispatched."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "During its life a process is dispatched to the CPU 6 times. It blocks for I/O twice and finally terminates normally. How many times was it preempted (moved from running back to ready)?",
+    "options": [
+      "4",
+      "6",
+      "3",
+      "2"
+    ],
+    "answer": 2,
+    "explanation": "Each of the 6 stays on the CPU ends in a block, a termination or a preemption. Two ended in a block and one in termination, so 6 - 2 - 1 = 3 ended in preemption."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "In a process model with suspended states, a process is in the blocked/suspend state: it has been swapped out and is still waiting for a disk read. The disk read completes. Which state does it enter?",
+    "options": [
+      "Blocked",
+      "Ready",
+      "Running",
+      "Ready/suspend"
+    ],
+    "answer": 3,
+    "explanation": "The event it was waiting for has happened, so it is no longer blocked, but it is still swapped out. It becomes ready/suspend until it is brought back into memory."
+  }
+]

@@ -1,0 +1,72 @@
+[
+  {
+    "id": 1,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is a class invariant, and who is responsible for keeping it true?",
+    "explanation": "A class invariant is a condition about an object's state that must always be true whenever the object is visible to outside code, for example that a BankAccount's balance is never negative or that a DateRange's start is not after its end. The class itself is responsible: the constructor must establish the invariant, and every public method must keep it true when it finishes. It may be broken briefly inside a method, but never between calls. This is the real reason fields are private, because if outside code could set the balance directly, the class could not guarantee anything. Writing invariants down, or checking them with assertions, makes bugs show up close to their cause."
+  },
+  {
+    "id": 2,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "A code review finds 'if shape is a Circle, else if it is a Square, else if it is a Triangle' checks in many places. What is the problem, and what are your options?",
+    "explanation": "Each chain of type checks repeats knowledge about every shape, so adding a new shape means finding and editing all of them, and missing one gives a silent bug. The usual fix is to replace the conditional with polymorphism: give the Shape type a method such as area or draw, let each subclass implement it, and call shape.area() without asking what it is. If the set of shapes is fixed and the operations change more often, a sealed type with pattern matching is a good alternative, because the compiler warns when a case is missing. Type checks are still fine at the edges of a program, for example when reading input and deciding which object to create. The cost of polymorphism is that one operation is now spread across many classes."
+  },
+  {
+    "id": 3,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What are generics, and why are they better than using a general Object type for a container?",
+    "explanation": "Generics let you write a class or method with a type parameter, so one List class can be used as a list of strings or a list of integers while the compiler knows which. Without generics, a container would store everything as Object, forcing a cast on every read and allowing the wrong type to be inserted without any error until runtime. With generics, putting an integer into a list of strings is a compile-time error and no casts are needed. They also document intent, since a method returning Map of String to Integer says far more than one returning Map. One pitfall in Java is that generic type information is erased at runtime, so you cannot, for example, create a new array of a type parameter."
+  },
+  {
+    "id": 4,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "How does garbage collection work, in outline?",
+    "explanation": "Garbage collection automatically frees memory occupied by objects that the program can no longer reach. The collector starts from roots such as local variables, static fields and the call stack, follows every reference, and treats anything not reached as garbage that can be reclaimed. Many collectors are generational: most objects die young, so the young generation is collected often and cheaply, while long-lived objects are moved to an older generation that is collected less often. Python mainly uses reference counting, with a cycle detector for objects that refer to each other. Garbage collection prevents most dangling pointers and double frees, but leaks can still happen if you keep references you no longer need, such as in a growing cache."
+  },
+  {
+    "id": 5,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Should a Student hold a list of its Courses, each Course hold its Students, or both? How do you decide on the direction of an association?",
+    "explanation": "A one-way link is simpler: only one side must be updated, and there is no risk of the two sides disagreeing. You choose the direction from the questions the code really asks, so if the app mostly shows a student's courses, Student knows its courses and a course's students can be found through a query. A two-way link makes navigation easy from both sides, but every add and remove must update both ends, usually inside one method so they cannot get out of sync. It also creates cycles that complicate JSON conversion, equality and loading from the database. I start with one direction and add the reverse only when a real use case needs it often."
+  },
+  {
+    "id": 6,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "What is the fragile base class problem?",
+    "explanation": "The fragile base class problem is when a seemingly safe change to a base class breaks subclasses that the author of the base class never saw. It happens because a subclass depends on the base class's internal behaviour, such as which of its own methods it calls internally, not just on its public contract. A classic example is a counting set that overrides both add and addAll to count insertions; if the base addAll internally calls add, every item is counted twice, and a later change in the base class can silently fix or break that. This is a main argument for preferring composition, marking classes final unless designed for extension, and documenting which methods call which."
+  },
+  {
+    "id": 7,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is the difference between encapsulation and abstraction?",
+    "explanation": "Abstraction is about showing only what an object does and hiding how it does it, so users work with a simple interface. Encapsulation is about bundling data with the methods that act on it and restricting direct access to that data, usually with private fields and public methods. In short, abstraction is a design-level idea that decides what to expose, while encapsulation is the mechanism that protects internal state. A car is a good example: the steering wheel and pedals are the abstraction, while the engine being sealed under the bonnet, so you cannot change the fuel mixture directly, is encapsulation. Encapsulation also lets a class validate changes, such as refusing a negative bank balance."
+  },
+  {
+    "id": 8,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "What is the difference between method overloading and method overriding?",
+    "explanation": "Overloading means several methods in the same class share a name but have different parameter lists, and the compiler picks one based on the arguments, so it is resolved at compile time. Overriding means a subclass provides its own version of a method that already exists in its parent class with the same signature. The version that runs is chosen at run time from the actual type of the object, which is how runtime polymorphism works. For example, area() overridden in Circle and Square gives each shape its own formula."
+  },
+  {
+    "id": 9,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "What is the Open/Closed Principle?",
+    "explanation": "The Open/Closed Principle says a class or module should be open for extension but closed for modification. New behaviour should be added by writing new code, for example a new subclass or a new implementation of an interface, rather than by editing code that already works and is tested. For instance, a payment system can accept a new payment method by adding a class that implements a Payment interface instead of adding another branch to a long if-else chain. This lowers the risk of breaking existing features."
+  },
+  {
+    "id": 10,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "What does the this keyword (or self in Python) refer to?",
+    "explanation": "Inside a method, this or self refers to the particular object on which the method was called. It lets the method read and change that object's own fields and call its other methods. It is needed to tell a field apart from a parameter with the same name, as in this.name = name inside a constructor. In Python self must be written as the first parameter of every instance method, while in Java and C++ it is passed implicitly. A static method has no this, because it is not called on any object, which is why a static method cannot touch instance fields directly."
+  }
+]

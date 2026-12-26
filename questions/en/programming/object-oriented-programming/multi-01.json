@@ -1,0 +1,211 @@
+[
+  {
+    "id": 1,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "A Python class mixes an instance method, a class method and a static method.\n```python\nclass Ticket:\n    issued = 0\n\n    def __init__(self):\n        Ticket.issued += 1\n        self.no = Ticket.issued\n\n    @classmethod\n    def reset(cls):\n        cls.issued = 0\n\n    @staticmethod\n    def valid(no):\n        return no > 0\n\na = Ticket()\nb = Ticket()\n```\nWhich of these are true?",
+    "options": [
+      "After `a.reset()`, `Ticket.issued` is 0",
+      "After `Ticket.reset()`, `b.no` is 0",
+      "`b.no` is 2",
+      "`a.valid(0)` raises `TypeError`"
+    ],
+    "answer": [
+      0,
+      2
+    ],
+    "explanation": "A class method receives the class whether it is called on the class or on an instance, and a static method receives nothing extra, so `a.valid(0)` simply returns `False`. Resetting the class counter does not touch the numbers already stored on each ticket."
+  },
+  {
+    "id": 2,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "An abstract class leaves one step to its subclass.\n```java\nabstract class Employee {\n    private final String name;\n    Employee(String name) { this.name = name; }\n    abstract double pay();\n    String slip() { return name + \": \" + pay(); }\n}\nclass Hourly extends Employee {\n    private final double rate;\n    private final int hours;\n    Hourly(String name, double rate, int hours) {\n        super(name);\n        this.rate = rate;\n        this.hours = hours;\n    }\n    double pay() { return rate * hours; }\n}\n```\nWhich of these are true?",
+    "options": [
+      "`new Hourly(\"Ana\", 10.0, 3).slip()` returns `\"Ana: 30.0\"`",
+      "`slip()` fixes the overall steps and leaves one of them, `pay()`, to each subclass",
+      "An abstract class may declare a constructor, as `Employee` does",
+      "Code inside `Hourly` can read the field `name` directly",
+      "`new Employee(\"Ana\")` compiles"
+    ],
+    "answer": [
+      0,
+      1,
+      2
+    ],
+    "explanation": "`slip()` joins the name with whatever the subclass's `pay()` returns, here 10.0 times 3, which is 30.0. An abstract class can have constructors for its subclasses to call but cannot be instantiated itself, and a `private` field is hidden even from subclasses."
+  },
+  {
+    "id": 3,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "A JavaScript subclass overrides one method of its parent.\n```js\nclass Shape {\n  area() {\n    return 0;\n  }\n  describe() {\n    return \"area \" + this.area();\n  }\n}\nclass Sq extends Shape {\n  constructor(s) {\n    super();\n    this.s = s;\n  }\n  area() {\n    return this.s ** 2;\n  }\n}\nconst x = new Sq(3);\n```\nWhich of these are true?",
+    "options": [
+      "`x.describe()` returns `\"area 9\"`",
+      "`x instanceof Shape` is `true`",
+      "Without the `super()` call, `new Sq(3)` would still work",
+      "`Object.getPrototypeOf(Sq.prototype) === Shape.prototype` is `true`",
+      "`Object.hasOwn(Sq.prototype, \"describe\")` is `true`"
+    ],
+    "answer": [
+      0,
+      1,
+      3
+    ],
+    "explanation": "`describe` is not copied into `Sq`: it is found on `Shape.prototype` through the prototype chain, and its `this.area()` then picks the override of the actual object. A subclass constructor must call `super()` before it uses `this`, or it throws."
+  },
+  {
+    "id": 4,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "`Square` extends `Rectangle` and overrides both setters.\n```java\nclass Rectangle {\n    protected int w, h;\n    void setW(int w) { this.w = w; }\n    void setH(int h) { this.h = h; }\n    int area() { return w * h; }\n}\nclass Square extends Rectangle {\n    @Override void setW(int w) { this.w = w; this.h = w; }\n    @Override void setH(int h) { this.w = h; this.h = h; }\n}\n// in a method:\nRectangle r = new Square();\nr.setW(4);\nr.setH(5);\n```\nWhich of these are true?",
+    "options": [
+      "`r.area()` returns 25",
+      "Code that expects `setW` to leave the height alone gets a wrong result, which breaks the Liskov substitution principle",
+      "`r.area()` returns 20",
+      "The two calls run the `Square` versions of the setters, chosen at run time",
+      "The compiler rejects `Rectangle r = new Square();`"
+    ],
+    "answer": [
+      0,
+      1,
+      3
+    ],
+    "explanation": "The object is a `Square`, so its overrides run: after `setH(5)` both sides are 5 and the area is 25, not the 20 a caller of `Rectangle` would expect. A subclass that cannot stand in for its parent without surprising the caller violates Liskov substitution."
+  },
+  {
+    "id": 5,
+    "kind": "multi",
+    "difficulty": 3,
+    "text": "`Derived` declares a `show` method whose parameter type differs from the one in `Base`.\n```java\nclass Base {\n    void show(Object o) { System.out.print(\"O\"); }\n}\nclass Derived extends Base {\n    void show(String s) { System.out.print(\"S\"); }\n}\n// in a method:\nBase b = new Derived();\nDerived d = new Derived();\n```\nWhich of these are true?",
+    "options": [
+      "`b.show(\"x\")` prints `O`",
+      "`d.show(\"x\")` prints `S`",
+      "Writing `@Override` above `Derived.show` would cause a compile error",
+      "`Derived.show` overrides `Base.show`",
+      "`d.show(5)` does not compile"
+    ],
+    "answer": [
+      0,
+      1,
+      2
+    ],
+    "explanation": "The parameter types differ, so `Derived.show` is an overload, not an override. The compiler picks the overload from the variable's declared type: `Base` knows only `show(Object)`, while `Derived` has both and uses the more specific one for a `String`, and `show(Object)` for a boxed 5."
+  },
+  {
+    "id": 6,
+    "kind": "multi",
+    "difficulty": 3,
+    "text": "A Python class defines `__eq__` and `__add__` and nothing else special.\n```python\nclass Money:\n    def __init__(self, units):\n        self.units = units\n\n    def __eq__(self, other):\n        return self.units == other.units\n\n    def __add__(self, other):\n        return Money(self.units + other.units)\n\na, b = Money(5), Money(5)\n```\nWhich of these are true?",
+    "options": [
+      "`a + 5` returns a `Money` of 10 units",
+      "`a != b` is `True`",
+      "`a == b` is `True`",
+      "`hash(a)` raises `TypeError`",
+      "`a is b` is `True`",
+      "`(a + b).units` is 10"
+    ],
+    "answer": [
+      2,
+      3,
+      5
+    ],
+    "explanation": "`==` and `+` call the two methods, and `!=` is taken as the opposite of `__eq__`. A class that defines `__eq__` without `__hash__` becomes unhashable, and `a + 5` fails inside `__add__` because an int has no `units`."
+  },
+  {
+    "id": 7,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "Two objects of a Java record are created.\n```java\nrecord Point(int x, int y) { }\n// in a method:\nPoint a = new Point(1, 2);\nPoint b = new Point(1, 2);\n```\nWhich of these are true?",
+    "options": [
+      "`a.hashCode() == b.hashCode()` is `true`",
+      "`a.equals(b)` is `true`",
+      "The statement `a.x = 5;` compiles",
+      "`a.x()` returns 1",
+      "`a == b` is `true`",
+      "`a.toString()` returns `\"Point[x=1, y=2]\"`"
+    ],
+    "answer": [
+      0,
+      1,
+      3,
+      5
+    ],
+    "explanation": "A record gets `equals`, `hashCode` and `toString` built from its components, plus an accessor method named after each one. Its fields are final, and two `new` expressions still give two separate objects, so `==` is `false`."
+  },
+  {
+    "id": 8,
+    "kind": "multi",
+    "difficulty": 1,
+    "text": "Two small interfaces are implemented by two classes.\n```java\ninterface Printable { void print(String doc); }\ninterface Scannable { String scan(); }\n\nclass Basic implements Printable {\n    public void print(String doc) { }\n}\nclass Combo implements Printable, Scannable {\n    public void print(String doc) { }\n    public String scan() { return \"page\"; }\n}\n```\nWhich of these are true?",
+    "options": [
+      "`Scannable s = new Basic();` compiles",
+      "`Printable p = new Combo();` compiles",
+      "After `Printable p = new Combo();`, the call `p.scan()` compiles",
+      "`Basic` is not forced to supply a `scan()` method that it has no use for"
+    ],
+    "answer": [
+      1,
+      3
+    ],
+    "explanation": "A `Combo` is both a `Printable` and a `Scannable`, but through a `Printable` variable only `print` can be called, and a `Basic` is not a `Scannable` at all. Keeping the two abilities in separate interfaces means a class implements only what it needs."
+  },
+  {
+    "id": 9,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "A Python class exposes a computed value as a property.\n```python\nclass Temp:\n    def __init__(self, c):\n        self._c = c\n\n    @property\n    def f(self):\n        return self._c * 9 / 5 + 32\n\nt = Temp(100)\n```\nWhich of these are true?",
+    "options": [
+      "After `t._c = 0`, `t.f` is `32.0`",
+      "`\"f\" in t.__dict__` is `True`",
+      "`t._c = 0` raises `AttributeError`",
+      "`t.f()` raises `TypeError`",
+      "`t.f = 50` raises `AttributeError`",
+      "`t.f` is `212.0`"
+    ],
+    "answer": [
+      0,
+      3,
+      4,
+      5
+    ],
+    "explanation": "A property is read like an attribute, so `t.f` is the number itself and calling it tries to call a float. With no setter it cannot be assigned. It lives on the class and is worked out afresh on every read, and the leading underscore of `_c` is only a convention."
+  },
+  {
+    "id": 10,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "Two Python dataclasses are declared, one of them frozen.\n```python\nfrom dataclasses import dataclass\n\n@dataclass\nclass P:\n    x: int\n    y: int = 0\n\n@dataclass(frozen=True)\nclass Q:\n    x: int\n```\nWhich of these are true?",
+    "options": [
+      "`hash(P(1))` returns an integer",
+      "`P(1) == P(1, 0)` is `True`",
+      "`P()` creates an object whose `x` is 0",
+      "`P(1) is P(1)` is `True`",
+      "`Q(1).x = 2` raises an error",
+      "`hash(Q(1)) == hash(Q(1))` is `True`"
+    ],
+    "answer": [
+      1,
+      4,
+      5
+    ],
+    "explanation": "A dataclass compares its fields, so two objects with the same values are equal though they are separate objects. A frozen one rejects assignment and is hashable by its fields; an ordinary one, which defines `__eq__` and stays mutable, is unhashable, and `x` has no default."
+  },
+  {
+    "id": 11,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "A class hands out one shared object.\n```java\nclass Config {\n    private static Config instance;\n\n    private Config() { }\n\n    static Config get() {\n        if (instance == null) {\n            instance = new Config();\n        }\n        return instance;\n    }\n}\n```\nWhich of these are true?",
+    "options": [
+      "The object is created on the first call to `get()`, not when the class is loaded",
+      "As written, two threads that call `get()` at the same moment can never create two objects",
+      "In a single thread, `Config.get() == Config.get()` is `true`",
+      "`new Config()` compiles in another class"
+    ],
+    "answer": [
+      0,
+      2
+    ],
+    "explanation": "This is a lazily created singleton: the private constructor keeps other classes from creating one, and `get()` builds the object the first time and returns the same one afterwards. The `null` test and the assignment are not synchronised, so two threads can both see `null` and each create an object."
+  }
+]

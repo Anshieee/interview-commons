@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Ama's dynamic array has capacity 8 and holds 8 items. When an append finds it full, it doubles its capacity and copies the stored items into the new block. What happens on the next append?",
+    "options": [
+      "8 items are copied and the capacity becomes 9",
+      "9 items are copied and the capacity becomes 16",
+      "Nothing is copied and the capacity becomes 16",
+      "8 items are copied and the capacity becomes 16"
+    ],
+    "answer": 3,
+    "explanation": "The array is full, so a block of 2 x 8 = 16 slots is taken and the 8 stored items are copied into it. The new item is then written directly, not copied."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "`adj` is the adjacency matrix (n rows of n zeros and ones) of an undirected graph with n vertices and e edges. Which expression gives the running time for every such graph?\n```python\ndef edge_count(adj):\n    total = 0\n    for row in adj:\n        for cell in row:\n            total += cell\n    return total // 2\n```",
+    "options": [
+      "$\\Theta(ne)$",
+      "$\\Theta(n^2)$",
+      "$\\Theta(e)$",
+      "$\\Theta(n + e)$"
+    ],
+    "answer": 1,
+    "explanation": "The loops visit every one of the $n^2$ cells of the matrix, however few edges there are."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "`triple` returns the number of calls it took to finish. What is printed?\n```python\ndef triple(n):\n    if n <= 1:\n        return 1\n    return 1 + triple(n // 2) + triple(n // 2) + triple(n // 2)\n\nprint(triple(8))\n```",
+    "options": [
+      "64",
+      "13",
+      "27",
+      "40"
+    ],
+    "answer": 3,
+    "explanation": "The argument goes 8, 4, 2, 1, and each level has three times as many calls as the one above it: 1 + 3 + 9 + 27 = 40."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Every push and every single pop costs 1. What total cost does this program print?\n```python\nstack, cost = [], 0\n\ndef multipop(k):\n    global cost\n    while stack and k > 0:\n        stack.pop()\n        k -= 1\n        cost += 1\n\nfor x in range(10):\n    stack.append(x)\n    cost += 1\nmultipop(4)\nfor x in range(5):\n    stack.append(x)\n    cost += 1\nmultipop(20)\nprint(cost)\n```",
+    "options": [
+      "15",
+      "39",
+      "30",
+      "19"
+    ],
+    "answer": 2,
+    "explanation": "There are 15 pushes. The first multipop removes 4 items, and the second can remove only the 11 that are left, not 20. 15 + 4 + 11 = 30: an item is popped at most once."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "`runs` counts the blocks of equal neighbours in a list of n values. What is its worst-case running time?\n```python\ndef runs(xs):\n    blocks = 0\n    i = 0\n    while i < len(xs):\n        j = i\n        while j < len(xs) and xs[j] == xs[i]:\n            j += 1\n        blocks += 1\n        i = j\n    return blocks\n```",
+    "options": [
+      "$\\Theta(n^2)$",
+      "$\\Theta(n \\log n)$",
+      "$\\Theta(n)$",
+      "$\\Theta(\\log n)$"
+    ],
+    "answer": 2,
+    "explanation": "`j` never moves backwards and `i` jumps straight to `j`, so the inner loop passes over each element once. The two loops together take at most about n steps."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Both functions return the same value for every `n`. How do their running times grow?\n```python\ndef slow(n):\n    if n <= 1:\n        return 1\n    return slow(n - 1) + slow(n - 1)\n\ndef quick(n):\n    if n <= 1:\n        return 1\n    return 2 * quick(n - 1)\n```",
+    "options": [
+      "`slow` is $\\Theta(2^n)$ and `quick` is $\\Theta(n)$",
+      "Both are $\\Theta(2^n)$",
+      "Both are $\\Theta(n)$",
+      "`slow` is $\\Theta(n^2)$ and `quick` is $\\Theta(n)$"
+    ],
+    "answer": 0,
+    "explanation": "`slow` makes two calls at every level, so the calls double n - 1 times: about $2^n$ of them. `quick` makes a single call per level, so n calls in all."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "`log` and `compare` take constant time. For a list of n items, how does the running time of `report` grow?\n```python\ndef report(items):\n    for a in items:\n        log(a)\n    for a in items:\n        for b in items:\n            compare(a, b)\n```",
+    "options": [
+      "$\\Theta(n)$",
+      "$\\Theta(n^2)$",
+      "$\\Theta(n^3)$",
+      "$\\Theta(n \\log n)$"
+    ],
+    "answer": 1,
+    "explanation": "The first loop makes n calls and the nested pair makes $n^2$. In $n + n^2$ the squared term dominates."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A stack offers push at a cost of 1, and multipop(k), which removes the top k items, or all of them if there are fewer, at a cost of 1 for each item removed. The stack holds 12 items. What does multipop(20) cost?",
+    "options": [
+      "8",
+      "12",
+      "20",
+      "32"
+    ],
+    "answer": 1,
+    "explanation": "Only 12 items are there to remove, so the cost is 12. A multipop can never cost more than the number of items on the stack."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Mei's dynamic array doubles its capacity when an append finds it full, and halves its capacity as soon as a removal leaves it exactly half full. Either change copies every stored item. The array is full with n items, and she then alternates: append, remove the last item, append, remove the last item, and so on. What does each of these operations cost?",
+    "options": [
+      "$O(1)$ amortised, exactly as with doubling alone",
+      "$\\Theta(n)$ for each append, but $O(1)$ for each removal",
+      "$\\Theta(\\log n)$ each",
+      "$\\Theta(n)$ each, because every one of them triggers a copy"
+    ],
+    "answer": 3,
+    "explanation": "The append doubles the capacity to 2n and copies n items; the removal then leaves the array exactly half full, so it halves the capacity and copies n items again. The array is full once more and the cycle repeats."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "`thin` loops over its whole input and then calls itself twice on a quarter of it. How many times is `work()` called, as a function of n?\n```python\ndef thin(n):\n    if n <= 1:\n        return\n    for i in range(n):\n        work()\n    thin(n // 4)\n    thin(n // 4)\n```",
+    "options": [
+      "$\\Theta(n)$",
+      "$\\Theta(n^2)$",
+      "$\\Theta(n \\log n)$",
+      "$\\Theta(\\sqrt{n})$"
+    ],
+    "answer": 0,
+    "explanation": "$T(n) = 2T(n/4) + n$. The levels of the recursion do n, n/2, n/4, ... units of work, a sum below 2n; equally, $n^{\\log_4 2} = \\sqrt{n}$ is smaller than n, so the top level dominates."
+  }
+]

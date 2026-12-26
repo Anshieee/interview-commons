@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Yuki writes a `Stack` class with the methods `push`, `pop` and `peek`. The values are kept in a public list `items`, and some callers insert into the middle of `items` directly. Which description of this design is accurate?",
+    "options": [
+      "It is well encapsulated but badly abstracted, because three methods are too few for a stack",
+      "It breaks polymorphism, because a list and a stack cannot share method names",
+      "It offers a stack abstraction, but encapsulation is broken: callers can change the storage behind the methods' backs",
+      "It is sound on both counts, because a caller who wants stack behaviour can choose to use the three methods"
+    ],
+    "answer": 2,
+    "explanation": "The three methods give callers the idea of a stack, which is the abstraction. Because `items` is public, nothing stops a caller from breaking the last-in, first-out rule, so the state is not protected."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "`add` writes `self.total`, while `total` is first defined on the class. What does this Python code print?\n```python\nclass Tally:\n    total = 0\n\n    def add(self, n):\n        self.total += n\n\nx = Tally()\ny = Tally()\nx.add(5)\nTally.total = 2\ny.add(1)\nprint(x.total, y.total, Tally.total)\n```",
+    "options": [
+      "`2 3 2`",
+      "`5 3 2`",
+      "`5 1 2`",
+      "`3 3 3`"
+    ],
+    "answer": 1,
+    "explanation": "`self.total += n` reads the value it can find (the class's, when the object has none) and stores the result on the object. So `x` gets its own total $0 + 5 = 5$; the class value then becomes 2; `y` reads that 2 and stores $2 + 1 = 3$ on itself."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "`Account.withdraw(amount)` is documented to succeed for any amount up to the balance. Four subclasses override it. Which override breaks substitutability, so that code written for `Account` can fail when it is handed the subclass?",
+    "options": [
+      "One that does the same work with a faster data structure",
+      "One that rejects every amount above 100, even when the balance is larger",
+      "One that also accepts amounts up to the balance plus an agreed overdraft",
+      "One that does the same work and also writes a line to an audit log"
+    ],
+    "answer": 1,
+    "explanation": "An override may accept more than the parent promised, never less. Refusing amounts that the parent accepted makes callers that follow the parent's contract fail; a wider limit, a log entry or more speed leaves every promise intact."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "`Whistle` and `Drum` have no common base class other than `object`. What does this Python code do?\n```python\nclass Whistle:\n    def sound(self):\n        return \"tweet\"\n\nclass Drum:\n    def sound(self):\n        return \"boom\"\n\ndef play(things):\n    return \" \".join(t.sound() for t in things)\n\nprint(play([Whistle(), Drum()]))\n```",
+    "options": [
+      "It prints `tweet tweet`",
+      "It raises `AttributeError`, because `sound` is not declared in a shared base class",
+      "It raises `TypeError`, because the list mixes two unrelated classes",
+      "It prints `tweet boom`"
+    ],
+    "answer": 3,
+    "explanation": "Python looks up `sound` on each object when the call is made, so any object that has the method will do. Each object answers with its own version."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Farah declares the variable with the interface type `List`, not the class `ArrayList`.\n```java\nList<String> names = new ArrayList<>();\n```\nWhat does this buy her?",
+    "options": [
+      "The list is created faster, because an interface has no fields",
+      "The list becomes read-only for the rest of the method",
+      "She can later switch to another `List` implementation by changing only the `new` expression",
+      "The variable can later hold a `Map` as well, because both are collections"
+    ],
+    "answer": 2,
+    "explanation": "The rest of the code can use only what `List` promises, so it does not depend on `ArrayList`. Replacing the implementation, for example with `LinkedList`, is then a change to one expression."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "`Score` never changes its own field. What does this Python code print?\n```python\nclass Score:\n    def __init__(self, points):\n        self._points = points\n\n    def plus(self, n):\n        return Score(self._points + n)\n\n    @property\n    def points(self):\n        return self._points\n\nm = Score(10)\nm.plus(5)\nn = m.plus(7)\nprint(m.points, n.points)\n```",
+    "options": [
+      "`10 17`",
+      "`22 22`",
+      "`15 17`",
+      "`15 22`"
+    ],
+    "answer": 0,
+    "explanation": "`plus` builds and returns a new `Score` and leaves the original alone. The result of `m.plus(5)` is thrown away, so `m` still holds 10, and `n` is a new object holding $10 + 7 = 17$."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Which of the marked lines does the Java compiler reject?\n```java\nfinal StringBuilder sb = new StringBuilder(\"ab\");\nsb.append(\"c\");                 // line A\nsb = new StringBuilder(\"x\");    // line B\n```",
+    "options": [
+      "Line B only",
+      "Neither line",
+      "Line A only",
+      "Both lines"
+    ],
+    "answer": 0,
+    "explanation": "`final` stops the variable from being pointed at a different object, so line B fails. It says nothing about the object itself, and a `StringBuilder` is mutable, so the append on line A is allowed."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does the last line print?\n```java\nclass Ticket {\n    static int next = 1;\n    final int id;\n\n    Ticket() {\n        id = next;\n        next = next + 2;\n    }\n}\n\nTicket a = new Ticket();\nTicket b = new Ticket();\nTicket c = new Ticket();\nSystem.out.println(a.id + b.id + c.id + \" \" + Ticket.next);\n```",
+    "options": [
+      "`135 7`",
+      "`6 4`",
+      "`15 7`",
+      "`9 7`"
+    ],
+    "answer": 3,
+    "explanation": "`next` is shared, so the three objects get the ids 1, 3 and 5 and `next` ends at 7. The three `int` values are added before the string is reached: $1 + 3 + 5 = 9$, giving `9 7`."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "`Printer` declares `print(int copies)` and `print(String text)`. `ColourPrinter` extends `Printer` and declares its own `print(String text)`. Which statement names the relationships correctly?",
+    "options": [
+      "The two methods in `Printer` override each other; the one in `ColourPrinter` overloads `Printer.print(String)`",
+      "All three methods override one another, because they share a name",
+      "All three methods overload one another, because they share a name",
+      "The two methods in `Printer` overload each other; the one in `ColourPrinter` overrides `Printer.print(String)`"
+    ],
+    "answer": 3,
+    "explanation": "Overloading is one name with different parameter lists in the same class. Overriding is a subclass supplying its own version of an inherited method with the same name and parameter list."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A `sortBy` routine must order employees by salary in one report and by name in another, and callers should be able to add new orderings without editing the routine. Which design fits best?",
+    "options": [
+      "`Employee` gets a static field that says which ordering is in force at the moment",
+      "The routine takes a parameter of an interface type with one method `compare(a, b)`, and each caller passes its own implementation",
+      "The routine takes a text parameter such as `salary` or `name` and has one branch for each ordering",
+      "Each ordering is written as a subclass of `Employee` that overrides `compare`"
+    ],
+    "answer": 1,
+    "explanation": "An interface with one method lets the varying part be handed in as an object, so a new ordering is a new small class and the routine never changes. The other designs need the routine or `Employee` to know every ordering."
+  }
+]

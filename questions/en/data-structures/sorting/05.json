@@ -1,0 +1,128 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Chen must sort 1,000 whole numbers, each anywhere between 0 and 999,999,999. Why is plain counting sort a poor choice here?",
+    "options": [
+      "It needs about a million comparisons between keys",
+      "Its count array needs one entry for every possible key, about a billion entries",
+      "It is not stable, so equal keys may be reordered",
+      "It cannot handle keys that occur more than once"
+    ],
+    "answer": 1,
+    "explanation": "Counting sort takes time and memory proportional to n + k, where k is the size of the key range. With k near a billion and only 1,000 keys, almost all the work is setting up and scanning an empty count array."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A staff list must end up ordered by department, and alphabetically by name inside each department. The only tool is a stable sort on one field at a time. Which plan works?",
+    "options": [
+      "Sort by department, then sort by name",
+      "Sort by name, then sort by department",
+      "Sort by department twice",
+      "Sort by name, then by department, then by name again"
+    ],
+    "answer": 1,
+    "explanation": "The most important field is sorted last. The second sort groups the departments, and because it is stable it leaves the names inside each department in the alphabetical order made by the first sort."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Which of these algorithms makes exactly the same number of element comparisons on sorted, reversed and shuffled inputs of the same size?",
+    "options": [
+      "Selection sort",
+      "Bubble sort that stops after a pass with no swaps",
+      "Insertion sort",
+      "Quicksort with the first element as pivot"
+    ],
+    "answer": 0,
+    "explanation": "Selection sort always scans the entire unsorted part to find its minimum, so it makes n(n - 1)/2 comparisons whatever the order. The other three do more or less work depending on the input."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Yusuf hands an insertion sort seven distinct numbers arranged from largest to smallest and asks for ascending order. How many element comparisons are made?",
+    "options": [
+      "6",
+      "42",
+      "49",
+      "21"
+    ],
+    "answer": 3,
+    "explanation": "Every new key is smaller than the whole sorted prefix, so the insertion number k makes k comparisons: 1 + 2 + 3 + 4 + 5 + 6 = 21, the worst case."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "This partition step takes the first element as the pivot and moves two indices towards each other. What does it print?\n```python\ndef partition(a, lo, hi):\n    pivot = a[lo]\n    i, j = lo - 1, hi + 1\n    while True:\n        i += 1\n        while a[i] < pivot:\n            i += 1\n        j -= 1\n        while a[j] > pivot:\n            j -= 1\n        if i >= j:\n            return j\n        a[i], a[j] = a[j], a[i]\n\na = [33, 58, 12, 47, 9, 26, 61]\nprint(partition(a, 0, 6), a)\n```",
+    "options": [
+      "2 [26, 9, 12, 47, 58, 33, 61]",
+      "5 [26, 58, 12, 47, 9, 33, 61]",
+      "3 [26, 9, 12, 33, 58, 47, 61]",
+      "3 [26, 9, 12, 33, 47, 58, 61]"
+    ],
+    "answer": 0,
+    "explanation": "i stops at 33 and j at 26, which are swapped; then i stops at 58 and j at 9, which are swapped, giving [26, 9, 12, 47, 58, 33, 61]. Next i stops at index 3 and j at index 2, so they have crossed and 2 is returned. The pivot 33 is not in its final place, only on the correct side of the split."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A bubble sort that stops as soon as a full pass makes no swap is given [11, 23, 35, 47, 52, 68]. How many comparisons does it make?",
+    "options": [
+      "0",
+      "6",
+      "5",
+      "15"
+    ],
+    "answer": 2,
+    "explanation": "The array is already in order, so the first pass compares the 5 neighbouring pairs, swaps nothing, and the sort stops."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "This partition step takes the last element as the pivot. What does it print?\n```python\ndef partition(a, lo, hi):\n    pivot = a[hi]\n    i = lo\n    for j in range(lo, hi):\n        if a[j] < pivot:\n            a[i], a[j] = a[j], a[i]\n            i += 1\n    a[i], a[hi] = a[hi], a[i]\n    return i\n\na = [27, 14, 39, 8, 45, 21]\npartition(a, 0, 5)\nprint(a)\n```",
+    "options": [
+      "[14, 8, 21, 27, 39, 45]",
+      "[8, 14, 21, 27, 39, 45]",
+      "[14, 8, 21, 27, 45, 39]",
+      "[14, 8, 39, 27, 45, 21]"
+    ],
+    "answer": 2,
+    "explanation": "14 and 8 are smaller than the pivot 21 and are swapped to the front, giving [14, 8, 39, 27, 45, 21]. The final swap puts 21 at index 2 in exchange for 39, so the larger values end as 27, 45, 39."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "An LSD radix sort works in base 10 on whole numbers from 0 to 99,999. How many digit passes does it make?",
+    "options": [
+      "17",
+      "6",
+      "10",
+      "5"
+    ],
+    "answer": 3,
+    "explanation": "The largest value has five decimal digits, and the sort makes one stable pass per digit position."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Merge sort can count inversions: each time the merge takes an element from the right run, every element still waiting in the left run forms an inversion with it. How many inversions are counted while merging the left run [14, 29, 35] with the right run [11, 20, 40]?",
+    "options": [
+      "3",
+      "5",
+      "4",
+      "9"
+    ],
+    "answer": 1,
+    "explanation": "Taking 11 counts all three waiting values (14, 29, 35). Taking 20 counts 29 and 35. When 40 is taken the left run is empty. That is 3 + 2 + 0 = 5."
+  }
+]

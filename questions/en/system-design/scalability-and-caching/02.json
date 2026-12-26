@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "One million keys are spread over 4 nodes by consistent hashing with many virtual nodes per node, so each node holds about a quarter. A fifth node of the same size is added. About how many keys move to a different node?",
+    "options": [
+      "250,000",
+      "200,000",
+      "500,000",
+      "800,000"
+    ],
+    "answer": 1,
+    "explanation": "Afterwards each of the five nodes holds about a fifth, so the new node takes about 1,000,000 / 5 = 200,000 keys from the others. No key moves between the old nodes."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Three servers hold 300 long-lived connections each. A fourth, empty server joins the pool. Then 300 new connections arrive and none close. How many of the 300 does the new server get under least connections, and how many under round robin?",
+    "options": [
+      "300 under least connections, 75 under round robin",
+      "300 under least connections, 100 under round robin",
+      "100 under least connections, 75 under round robin",
+      "75 under least connections, 75 under round robin"
+    ],
+    "answer": 0,
+    "explanation": "Until it reaches 300 the new server always has the fewest connections, so least connections gives it all 300. Round robin deals the 300 out over four servers, 75 each."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A report cache holds 3 results with LRU eviction. Four reports are requested in a fixed rotation, q1, q2, q3, q4, q1, q2 and so on, for 12 requests in all, starting from an empty cache. How many of the 12 requests are hits?",
+    "options": [
+      "0",
+      "3",
+      "9",
+      "8"
+    ],
+    "answer": 0,
+    "explanation": "Each time a report comes round again it is exactly the one that was evicted three requests earlier, so every request is a miss. With room for 4 results there would be 8 hits."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A cache cluster of 3 nodes places keys by `hash mod 3`, and every key is in place. A fourth node is added and the rule becomes `hash mod 4`. Hash values are spread evenly. Right after the change, about what share of lookups go to a node that does not hold the key?",
+    "options": [
+      "25%",
+      "33%",
+      "75%",
+      "50%"
+    ],
+    "answer": 2,
+    "explanation": "A key is found only if `hash mod 3` equals `hash mod 4`, which holds when the hash leaves remainder 0, 1 or 2 on division by 12: 3 values in 12, or 25%. The other 75% of lookups miss."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "An audit service stores 10,000 new records per second, and only about 1 record in 100 is ever read again. Cache memory is limited. Which approach uses the cache best?",
+    "options": [
+      "Write-through: put every record in the cache as it is written",
+      "Write-through with no expiry, so that no record is ever loaded twice",
+      "Write-behind: put every record in the cache and save it to the database later",
+      "Cache-aside: put a record in the cache only when it is first read"
+    ],
+    "answer": 3,
+    "explanation": "Caching on write would fill the memory with records of which 99 in 100 are never read. Cache-aside loads only what is asked for, so the memory goes to the 1% that is used."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "One public address must send requests for `/api/` paths to the API servers and requests for `/img/` paths to the image servers. Which kind of load balancer can do this?",
+    "options": [
+      "A layer 4 (transport) load balancer, because the path is carried in the TCP header",
+      "A DNS round robin record, because DNS sees the path of each request",
+      "A layer 7 (application) load balancer, because it reads the HTTP request",
+      "Any round robin load balancer, because the two kinds of path alternate"
+    ],
+    "answer": 2,
+    "explanation": "The path is part of the HTTP request, so only a balancer that reads HTTP (layer 7) can route by it. A layer 4 balancer sees addresses and ports only, and DNS sees only the host name."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Wanjiru's reporting database runs on one server with 8 CPU cores and 32 GB of memory. She moves it to a single server with 32 cores and 256 GB. What is this kind of scaling called?",
+    "options": [
+      "Replication",
+      "Sharding",
+      "Horizontal scaling (scaling out)",
+      "Vertical scaling (scaling up)"
+    ],
+    "answer": 3,
+    "explanation": "One machine was made bigger, which is vertical scaling. Horizontal scaling would add more machines and share the work between them."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Marta wants browsers and the CDN to keep her JavaScript bundle for a year, yet every visitor must get new code right after a deploy. Which approach gives both?",
+    "options": [
+      "Keep one file name and send `Cache-Control: no-store` together with a one-year `Expires` header",
+      "Put a hash of the file's contents in its name, and give the HTML page that refers to it a short TTL",
+      "Keep one file name and purge the CDN after each deploy, which also empties browser caches",
+      "Keep one file name and set the bundle's TTL to one year less one day"
+    ],
+    "answer": 1,
+    "explanation": "New contents give a new file name, which no cache has seen, so the long TTL on old names does no harm. The page that names the bundle must itself be short-lived so that visitors learn the new name quickly; a purge cannot reach copies held in browsers."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A live stream is watched by 40,000 viewers at once, each receiving 5 Mbit/s. How much outgoing bandwidth does the stream need?",
+    "options": [
+      "1,600 Gbit/s",
+      "25 Gbit/s",
+      "200 Gbit/s",
+      "200 Mbit/s"
+    ],
+    "answer": 2,
+    "explanation": "40,000 × 5 Mbit/s = 200,000 Mbit/s, which is 200 Gbit/s. The rate is already in bits, so there is no factor of 8 to apply."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Four servers share 200 requests per second equally. The load balancer checks each server every 5 seconds and removes a server after 3 failed checks in a row. One server stops answering just after passing a check. About how many requests are sent to it before it is removed?",
+    "options": [
+      "750",
+      "150",
+      "3,000",
+      "250"
+    ],
+    "answer": 0,
+    "explanation": "The next three checks fail at 5, 10 and 15 seconds, so the dead server stays in the pool for about 15 seconds. It is sent 200 / 4 = 50 requests per second, and 50 × 15 = 750."
+  }
+]

@@ -1,0 +1,66 @@
+[
+  {
+    "id": 1,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "If one TCP segment is lost, later bytes that have already arrived are held back from the application until the missing segment has been sent again.",
+    "answer": true,
+    "explanation": "TCP hands data to the application strictly in order. Data after a gap waits in the receive buffer, which is known as head-of-line blocking."
+  },
+  {
+    "id": 2,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "A web server listening on port 443 gives each client connection it accepts a different server-side port number.",
+    "answer": false,
+    "explanation": "Every accepted connection keeps server port 443. Connections are told apart by the full set of client address, client port, server address and server port."
+  },
+  {
+    "id": 3,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "UDP has no checksum, so a datagram damaged in transit is handed to the application as it is.",
+    "answer": false,
+    "explanation": "The UDP header includes a checksum, and a datagram that fails it is dropped without notice. What UDP leaves out is retransmission, ordering and flow control."
+  },
+  {
+    "id": 4,
+    "kind": "tf",
+    "difficulty": 3,
+    "text": "The amount of unacknowledged data a TCP sender may have in flight is limited by the smaller of its congestion window and the receiver's advertised window.",
+    "answer": true,
+    "explanation": "The advertised window protects the receiver's buffer and the congestion window protects the network. The sender must respect both, so the smaller one decides."
+  },
+  {
+    "id": 5,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "On one host a TCP socket and a UDP socket can both be bound to port 53 at the same time.",
+    "answer": true,
+    "explanation": "TCP and UDP have separate sets of port numbers, and the IP header says which protocol a packet belongs to. DNS servers commonly listen on port 53 in both."
+  },
+  {
+    "id": 6,
+    "kind": "tf",
+    "difficulty": 1,
+    "text": "A UDP sender can send a datagram without any handshake, and the protocol gives it no confirmation that the datagram arrived.",
+    "answer": true,
+    "explanation": "UDP is connectionless and has no acknowledgements. An application that needs to know must build its own replies on top."
+  },
+  {
+    "id": 7,
+    "kind": "tf",
+    "difficulty": 3,
+    "text": "During slow start a TCP sender's congestion window grows by one segment for each round trip.",
+    "answer": false,
+    "explanation": "In slow start the window grows by one segment for each acknowledgement, which doubles it every round trip. Growth of one segment per round trip is the later congestion-avoidance phase."
+  },
+  {
+    "id": 8,
+    "kind": "tf",
+    "difficulty": 3,
+    "text": "Once a host has sent a FIN on a TCP connection, it can no longer receive data on that connection.",
+    "answer": false,
+    "explanation": "A FIN says only that the sender has nothing more to send. The connection is half closed: the other side may go on sending, and the first side goes on receiving, until the other side sends its own FIN."
+  }
+]

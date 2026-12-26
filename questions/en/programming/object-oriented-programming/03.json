@@ -1,0 +1,156 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Class `Draft` declares `protected void save() { }`. Which declaration in a subclass of `Draft` is a legal override?",
+    "options": [
+      "`private void save() { }`",
+      "`public void save() { }`",
+      "`void save() { }`",
+      "`protected int save() { return 1; }`"
+    ],
+    "answer": 1,
+    "explanation": "An override may keep or widen access, so `protected` can become `public`. Package access and `private` are narrower than `protected`, and `int` is not compatible with the return type `void`."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "`Guide` receives `hello()` twice: from its superclass and, as a default method, from an interface.\n```java\ninterface Greeter {\n    default String hello() { return \"interface\"; }\n}\nclass Host {\n    public String hello() { return \"class\"; }\n}\nclass Guide extends Host implements Greeter { }\n```\nWhat does `System.out.println(new Guide().hello());` print?",
+    "options": [
+      "`class`",
+      "Nothing: `Guide` does not compile, because `Host` does not implement `Greeter`",
+      "Nothing: `Guide` does not compile until it overrides `hello()`",
+      "`interface`"
+    ],
+    "answer": 0,
+    "explanation": "When a method is inherited both from a superclass and as an interface default, the class's method always wins. `Guide` therefore uses `Host.hello()`, with no conflict to resolve."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "`Invoice` inherits `header()` unchanged but overrides `title()`.\n```java\nclass Report {\n    String title() { return \"report\"; }\n    String header() { return \"[\" + title() + \"]\"; }\n}\nclass Invoice extends Report {\n    @Override\n    String title() { return \"invoice\"; }\n}\n```\nWhat does `System.out.println(new Invoice().header());` print?",
+    "options": [
+      "`invoice`",
+      "`[report]`",
+      "`[report][invoice]`",
+      "`[invoice]`"
+    ],
+    "answer": 3,
+    "explanation": "`header()` is inherited from `Report`, but its call to `title()` is made on `this`, which is an `Invoice`. Dynamic dispatch therefore runs the overriding `title()`."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A `Bell` is created with a class body written straight after the constructor call. What is printed?\n```java\nclass Bell {\n    String ring() { return \"ding\"; }\n}\n\nBell b = new Bell() {\n    @Override\n    String ring() { return \"dong\"; }\n};\nSystem.out.println(b.ring() + \" \" + (b.getClass() == Bell.class));\n```",
+    "options": [
+      "`ding true`",
+      "`dong true`",
+      "`dong false`",
+      "`ding false`"
+    ],
+    "answer": 2,
+    "explanation": "The braces after `new Bell()` declare an anonymous subclass of `Bell` that overrides `ring()`. The object's class is that unnamed subclass, not `Bell` itself, so the class comparison is false."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "`Seat` overrides `toString()`.\n```java\nclass Seat {\n    int row = 4;\n    @Override\n    public String toString() { return \"Seat#\" + row; }\n}\n```\nWhat does `System.out.println(\"Your \" + new Seat());` print?",
+    "options": [
+      "Nothing: it does not compile, because a `Seat` cannot be joined to a `String`",
+      "`Your Seat#4`",
+      "`Your 4`",
+      "`Your Seat@` followed by a hexadecimal number"
+    ],
+    "answer": 1,
+    "explanation": "String concatenation calls `toString()` on the object. `Seat` overrides it, so the overridden text is used and not the default class name with a hash code."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "What happens when this class is compiled?\n```java\nclass Calc {\n    int half(int n) { return n / 2; }\n    double half(int n) { return n / 2.0; }\n}\n```",
+    "options": [
+      "It compiles; a call picks the version that matches the type of the variable receiving the result",
+      "It compiles; `half(7)` always runs the `int` version",
+      "It fails: two methods with the same name and parameter types cannot differ only in return type",
+      "It compiles; `half(7)` always runs the `double` version"
+    ],
+    "answer": 2,
+    "explanation": "Overloads are told apart by their parameter lists only. Both methods are `half(int)`, so the second is a duplicate declaration."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Given `abstract class Shape { abstract double area(); }`, which statement compiles?",
+    "options": [
+      "`Shape s = new Shape() { double area() { return 1.0; } };`",
+      "`Shape s = Shape.area();`",
+      "`Shape s = new abstract Shape();`",
+      "`Shape s = new Shape();`"
+    ],
+    "answer": 0,
+    "explanation": "An abstract class cannot be instantiated directly, but an anonymous subclass that implements every abstract method can be created in place. `area()` is not static, so it cannot be called on the class name."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "`Dog` adds a `greet` method whose parameter type is `Dog`. What do the three calls print, in order?\n```java\nclass Animal {\n    void greet(Animal other) { System.out.print(\"animal \"); }\n}\nclass Dog extends Animal {\n    void greet(Dog other) { System.out.print(\"dog \"); }\n}\n\nAnimal a = new Dog();\nDog d = new Dog();\na.greet(d);\nd.greet(a);\nd.greet(d);\n```",
+    "options": [
+      "`animal animal dog`",
+      "`dog dog dog`",
+      "`animal dog dog`",
+      "`dog animal dog`"
+    ],
+    "answer": 0,
+    "explanation": "`greet(Dog)` has a different parameter type, so it overloads `greet(Animal)` and does not override it. Through the `Animal` variable only `greet(Animal)` is visible; `d.greet(a)` has an `Animal` argument, so it also picks `greet(Animal)`; only `d.greet(d)` matches `greet(Dog)`."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A mail class has two overloads of `send`, called first with `null` and then with a variable declared as `Object`. What is printed?\n```java\nstatic void send(Object o) { System.out.print(\"object \"); }\nstatic void send(String s) { System.out.print(\"string \"); }\n\nsend(null);\nObject note = \"memo\";\nsend(note);\n```",
+    "options": [
+      "`object object`",
+      "Nothing: `send(null)` is ambiguous, so it does not compile",
+      "`string object`",
+      "`string string`"
+    ],
+    "answer": 2,
+    "explanation": "`null` fits both parameters, and the compiler takes the most specific one, `String`. For `note` the overload is chosen from the declared type `Object`, even though the object is a `String`."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "An abstract class redeclares, as abstract, a method that its interface supplies as a default. What happens when this code is compiled?\n```java\ninterface Named {\n    default String name() { return \"named\"; }\n}\nabstract class Item implements Named {\n    public abstract String name();\n}\nclass Pen extends Item { }\n```",
+    "options": [
+      "It fails: an abstract class may not redeclare a default method as abstract",
+      "It compiles, but `new Pen().name()` throws `AbstractMethodError`",
+      "It fails: `Item` made `name()` abstract again, so the concrete class `Pen` must implement it",
+      "It compiles; `new Pen().name()` returns \"named\""
+    ],
+    "answer": 2,
+    "explanation": "An abstract class may override an inherited method, even one with a body, with an abstract declaration. The default is then no longer inherited below `Item`, so every concrete subclass has to supply `name()`."
+  },
+  {
+    "id": 11,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "The default method `info()` calls the abstract method `litres()` of the same interface.\n```java\ninterface Tank {\n    int litres();\n    default String info() { return \"holds \" + litres(); }\n}\nclass Barrel implements Tank {\n    public int litres() { return 200; }\n}\n```\nWhat does `System.out.println(new Barrel().info());` print?",
+    "options": [
+      "`holds 0`",
+      "Nothing: `Tank` does not compile, because a default method cannot call an abstract method",
+      "Nothing: `Barrel` does not compile, because it must also override `info()`",
+      "`holds 200`"
+    ],
+    "answer": 3,
+    "explanation": "A default method may call the interface's abstract methods; the call is dispatched to the implementing class. `Barrel` inherits `info()`, which calls `Barrel.litres()`."
+  }
+]

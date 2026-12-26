@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What is the font size of 'Text'?\n```html\n<div class=\"a\">\n  <div class=\"b\">Text</div>\n</div>\n```\n```css\nhtml { font-size: 16px; }\n.a { font-size: 1.5em; }\n.b { font-size: 2em; }\n```",
+    "options": [
+      "32px",
+      "24px",
+      "48px",
+      "56px"
+    ],
+    "answer": 2,
+    "explanation": "In `font-size`, `em` refers to the parent's font size, so the factors multiply down the tree: 16 × 1.5 = 24px for `.a`, then 24 × 2 = 48px for `.b`."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "`.bar` holds two child `div` elements. How far is the first one from the left edge of `.bar`?\n```css\n.bar { display: flex; justify-content: space-around; width: 500px; }\n.bar div { width: 100px; }\n```",
+    "options": [
+      "0",
+      "75px",
+      "100px",
+      "150px"
+    ],
+    "answer": 1,
+    "explanation": "The free space is 500 − 200 = 300px. `space-around` gives each item an equal share on both of its sides, 300 ÷ 4 = 75px, so the edge gaps are 75px and the middle gap is 150px."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What is the paragraph's font size in a viewport 700px wide?\n```css\np { font-size: 14px; }\n@media (min-width: 500px) { p { font-size: 16px; } }\n@media (min-width: 900px) { p { font-size: 20px; } }\n```",
+    "options": [
+      "16px",
+      "18px",
+      "20px",
+      "14px"
+    ],
+    "answer": 0,
+    "explanation": "At 700px the first media query matches (700 ≥ 500) and the second does not (700 < 900). The 16px rule comes after the 14px one with the same specificity, so it wins."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Which colour does the link get?\n```html\n<nav id=\"top\"><a href=\"/\">Home</a></nav>\n```\n```css\n:where(#top) a { color: red; }\nnav a { color: green; }\na { color: blue; }\n```",
+    "options": [
+      "red",
+      "blue",
+      "green",
+      "The browser's default link colour"
+    ],
+    "answer": 2,
+    "explanation": "Everything inside `:where()` counts for nothing, so the first selector is only (0,0,1), the same as the plain `a`. `nav a` is (0,0,2) and beats both."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Each post on Mei's blog makes sense by itself and could be republished on another site unchanged. Which element should wrap one post?",
+    "options": [
+      "`<article>`",
+      "`<section>`",
+      "`<aside>`",
+      "`<div>`"
+    ],
+    "answer": 0,
+    "explanation": "`<article>` is for a self-contained piece that could be distributed or reused independently. `<section>` is a thematic part of something larger, and `<div>` carries no meaning."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Which text turns red?\n```html\n<div>\n  <h3>Menu</h3>\n  <p>Soup</p>\n  <p>Rice</p>\n</div>\n```\n```css\np:nth-child(2) { color: red; }\n```",
+    "options": [
+      "Rice",
+      "Menu",
+      "None of it",
+      "Soup"
+    ],
+    "answer": 3,
+    "explanation": "`:nth-child(2)` counts every child of the parent, whatever its type. The second child is the 'Soup' paragraph, and it is a `p`, so it matches; `p:nth-of-type(2)` would pick 'Rice'."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A decorative divider image adds nothing to the content of a page. How should its `alt` be written so that screen readers pass over it?",
+    "options": [
+      "With no `alt` attribute at all",
+      "`alt=\"decorative image\"`",
+      "`alt=\"\"`",
+      "`alt=\"divider.png\"`"
+    ],
+    "answer": 2,
+    "explanation": "An empty `alt` marks the image as decorative, so it is skipped. With the attribute missing, a screen reader may read out the file name."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Which colour is the word shown in?\n```html\n<p id=\"lead\" class=\"note tip\">Welcome</p>\n```\n```css\np.note.tip { color: green; }\n#lead { color: blue; }\n.note { color: red; }\n```",
+    "options": [
+      "black",
+      "green",
+      "red",
+      "blue"
+    ],
+    "answer": 3,
+    "explanation": "`#lead` has specificity (1,0,0). That beats `p.note.tip` at (0,2,1) and `.note` at (0,1,0): one ID outweighs any number of classes and element types."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "`.wrap` has no padding, no border and no other content. How tall is it?\n```html\n<div class=\"wrap\"><div class=\"note\">Saved</div></div>\n```\n```css\n.wrap { position: relative; }\n.note { position: absolute; height: 80px; }\n```",
+    "options": [
+      "The height of one line of text",
+      "80px",
+      "The full height of the viewport",
+      "0"
+    ],
+    "answer": 3,
+    "explanation": "An absolutely positioned element is taken out of the flow, so it adds nothing to its parent's height. With nothing else inside, `.wrap` is 0 tall."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What colour is the sentence, and why?\n```html\n<div class=\"card\">\n  <p class=\"intro\">Fresh bread daily</p>\n</div>\n```\n```css\n.card p { color: teal; }\n.intro { color: navy; }\n```",
+    "options": [
+      "black: the two rules conflict, so neither applies",
+      "teal: `.card p` is more specific than `.intro`",
+      "navy: a class on the element itself beats a descendant selector",
+      "navy: the later rule wins"
+    ],
+    "answer": 1,
+    "explanation": "`.card p` has specificity (0,1,1) and `.intro` has (0,1,0). Source order only settles a tie, so the more specific rule wins and the text is teal."
+  }
+]

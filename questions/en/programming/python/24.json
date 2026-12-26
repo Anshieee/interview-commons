@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "What does this program print?\n```python\nimport json\n\ndata = {\"id\": 7, \"tags\": (\"a\", \"b\"), \"ok\": True, \"note\": None}\nprint(json.dumps(data))\n```",
+    "options": [
+      "`{\"id\": 7, \"tags\": [\"a\", \"b\"], \"ok\": true, \"note\": null}`",
+      "`{\"id\": 7, \"tags\": [\"a\", \"b\"], \"ok\": True, \"note\": None}`",
+      "`{'id': 7, 'tags': ('a', 'b'), 'ok': True, 'note': None}`",
+      "`{\"id\":7,\"tags\":[\"a\",\"b\"],\"ok\":true,\"note\":null}`"
+    ],
+    "answer": 0,
+    "explanation": "`dumps` writes JSON, not Python: strings in double quotes, the tuple as an array, `True` as `true` and `None` as `null`. By default it puts a space after each comma and each colon."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "What does this program print?\n```python\nfrom functools import reduce\n\ndigits = [4, 0, 7]\nnumber = reduce(lambda acc, d: acc * 10 + d, digits)\nprint(number)\n```",
+    "options": [
+      "`11`",
+      "`47`",
+      "`407`",
+      "`704`"
+    ],
+    "answer": 2,
+    "explanation": "`reduce` folds the list from the left: it starts with 4, then 4 × 10 + 0 = 40, then 40 × 10 + 7 = 407."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What is printed when this code runs?\n```python\nfrom collections import deque\n\nd = deque([5])\nd.extend([6, 7])\nd.extendleft([4, 3, 2])\nprint(list(d), d[0], d[-1])\n```",
+    "options": [
+      "`[5, 6, 7, 4, 3, 2] 5 2`",
+      "`[2, 3, 4, 5, 6, 7] 5 7`",
+      "`[2, 3, 4, 5, 6, 7] 2 7`",
+      "`[4, 3, 2, 5, 6, 7] 4 7`"
+    ],
+    "answer": 2,
+    "explanation": "`extendleft` adds the items one at a time on the left, so they end up in reverse order: 4, then 3 in front of it, then 2 in front of that. `extend` adds 6 and 7 on the right in the order given."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "What is printed when this code runs?\n```python\nfrom itertools import product\n\nsizes = [\"S\", \"M\", \"L\"]\ncolors = [\"red\", \"blue\"]\ncombos = list(product(sizes, colors))\nprint(len(combos), combos[1], combos[-1])\n```",
+    "options": [
+      "`6 ('M', 'red') ('L', 'blue')`",
+      "`6 ('S', 'blue') ('L', 'blue')`",
+      "`2 ('M', 'blue') ('M', 'blue')`",
+      "`5 ('S', 'blue') ('L', 'blue')`"
+    ],
+    "answer": 1,
+    "explanation": "`product` pairs every size with every colour, 3 × 2 = 6 tuples. The rightmost iterable changes fastest, so the order starts (S, red), (S, blue) and ends with (L, blue)."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "What does this program print?\n```python\nmonday = {\"Ali\", \"Bao\", \"Chi\", \"Dev\"}\nfriday = {\"Chi\", \"Dev\", \"Eli\"}\nboth = monday & friday\nonly_one = monday ^ friday\nprint(len(monday | friday), sorted(both), sorted(only_one), sorted(friday - monday))\n```",
+    "options": [
+      "`7 ['Chi', 'Dev'] ['Ali', 'Bao', 'Eli'] ['Eli']`",
+      "`5 ['Chi', 'Dev'] ['Ali', 'Bao', 'Eli'] ['Eli']`",
+      "`5 ['Chi', 'Dev'] ['Ali', 'Bao'] ['Eli']`",
+      "`5 ['Chi', 'Dev'] ['Ali', 'Bao', 'Eli'] ['Ali', 'Bao']`"
+    ],
+    "answer": 1,
+    "explanation": "The union holds 5 different names. `&` keeps the names in both sets, `^` keeps those in exactly one of them, and `friday - monday` keeps those that are only in `friday`."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "What is printed when this code runs?\n```python\ndef check(n):\n    seen.append(n)\n    return n > 2\n\nseen = []\na = all(check(n) for n in [5, 1, 9])\nb = any([check(n) for n in [0, 4, 6]])\nprint(a, b, seen)\n```",
+    "options": [
+      "`False True [5, 1, 9, 0, 4]`",
+      "`False True [5, 1, 9, 0, 4, 6]`",
+      "`False True [5, 1, 0, 4]`",
+      "`False True [5, 1, 0, 4, 6]`"
+    ],
+    "answer": 3,
+    "explanation": "`all` over a generator stops at the first false result, so it calls `check` for 5 and 1 only. The list comprehension inside `any` builds the whole list first, so `check` runs for 0, 4 and 6 before `any` looks at anything."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "What does this program print?\n```python\nfrom collections import namedtuple\n\nCard = namedtuple(\"Card\", \"rank suit\")\nhand = [Card(9, \"hearts\"), Card(4, \"spades\"), Card(9, \"clubs\")]\nbest = max(hand)\nlookup = {Card(4, \"spades\"): \"low\"}\ndistinct = set(hand + [(9, \"clubs\")])\nprint(best.suit, lookup[(4, \"spades\")], sorted(hand)[0].rank, len(distinct))\n```",
+    "options": [
+      "Nothing: it raises `KeyError`, because a plain tuple is not a `Card`",
+      "`clubs low 4 3`",
+      "`hearts low 4 4`",
+      "`hearts low 4 3`"
+    ],
+    "answer": 3,
+    "explanation": "Named tuples compare and hash like plain tuples. `(9, 'hearts')` is the largest because `hearts` sorts after `clubs`, the tuple `(4, 'spades')` finds the `Card` key, and `(9, 'clubs')` repeats a card already in the set, which leaves 3 items."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What is printed when this code runs?\n```python\nreadings = [7, None, 3, None, 12, 5]\nordered = sorted(readings, key=lambda r: (r is None, r or 0))\nprint(ordered)\n```",
+    "options": [
+      "`[3, 5, 7, 12, None, None]`",
+      "`[3, 5, 7, 12]`",
+      "Nothing: it raises `TypeError`, because `None` cannot be compared with an integer",
+      "`[None, None, 3, 5, 7, 12]`"
+    ],
+    "answer": 0,
+    "explanation": "The first part of the key is `False` for numbers and `True` for `None`, so every number sorts before every `None`. `r or 0` gives each number its own value and gives `None` a 0, so `None` is never compared with an integer."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "What does this print?\n```python\nfrom collections import Counter\n\na = Counter(x=3, y=1)\nb = Counter(x=1, y=2, z=4)\nboth = a & b\neither = a | b\nprint(sorted(both.items()), sum(either.values()), (a + b)[\"x\"])\n```",
+    "options": [
+      "`[('x', 1), ('y', 1)] 9 4`",
+      "`[('x', 3), ('y', 2)] 9 4`",
+      "`[('x', 1), ('y', 1), ('z', 0)] 9 4`",
+      "`[('x', 1), ('y', 1)] 11 4`"
+    ],
+    "answer": 0,
+    "explanation": "`&` takes the smaller count of each key and leaves out keys that end at zero, giving x: 1 and y: 1. `|` takes the larger count, x: 3, y: 2 and z: 4, which sum to 9. `+` adds the counts, so x is 3 + 1 = 4."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "What does this print?\n```python\nfrom functools import lru_cache\n\n@lru_cache(maxsize=None)\ndef fib(n):\n    return n if n < 2 else fib(n - 1) + fib(n - 2)\n\nfib(6)\ninfo = fib.cache_info()\nprint(fib(6), info.misses, info.hits)\n```",
+    "options": [
+      "`8 25 0`",
+      "`8 7 5`",
+      "`8 7 4`",
+      "`8 6 4`"
+    ],
+    "answer": 2,
+    "explanation": "Each of the seven arguments 0 to 6 is computed once, which is 7 misses. For n from 3 to 6 the second recursive call, `fib(n - 2)`, finds its value already cached, which is 4 hits. `info` was taken before the last `fib(6)` call, which returns 8."
+  }
+]

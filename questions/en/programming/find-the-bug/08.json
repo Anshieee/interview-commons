@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "`dropNegatives` should remove every negative number from the array in place, so `[-1, -2, 3, -4]` should become `[3]`. As written it leaves `[-2, 3]`.\n```js\nfunction dropNegatives(nums) {\n  for (let i = 0; i < nums.length; i++) {\n    if (nums[i] < 0) {\n      nums.splice(i, 1);\n    }\n  }\n  return nums;\n}\n```\nWhich change makes it correct?",
+    "options": [
+      "Change `nums.splice(i, 1)` to `nums.splice(i, 2)`",
+      "Change `i < nums.length` to `i <= nums.length`",
+      "Change `nums[i] < 0` to `nums[i] <= 0`",
+      "Loop backwards, with `for (let i = nums.length - 1; i >= 0; i--)`"
+    ],
+    "answer": 3,
+    "explanation": "After `splice` removes an item, the next one slides into position `i`, and `i++` then steps over it, so the second of two neighbouring negatives survives. Walking from the end backwards means a removal only shifts items that were already checked."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "`longest_run` should return the length of the longest stretch of equal neighbouring values in a list.\n```python\ndef longest_run(values):\n    best = 0\n    run = 0\n    prev = None\n    for v in values:\n        if v == prev:\n            run += 1\n        else:\n            best = max(best, run)\n            run = 1\n        prev = v\n    return best\n```\nWhat does `longest_run([4, 4, 7, 7, 7])` return?",
+    "options": [
+      "`3`",
+      "`5`",
+      "`1`",
+      "`2`"
+    ],
+    "answer": 3,
+    "explanation": "`best` is only updated when a stretch is ended by a different value, so the stretch of three 7s that reaches the end of the list is never recorded and the earlier 2 is returned. Returning `max(best, run)` gives 3."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "`index_of_smallest` should return the position of the smallest value in a non-empty list.\n```python\ndef index_of_smallest(values):\n    best = 0\n    for i in range(1, len(values)):\n        if values[i] < best:\n            best = i\n    return best\n```\nWhat does `index_of_smallest([3, -2, -1, 0])` return?",
+    "options": [
+      "`2`",
+      "`0`",
+      "`3`",
+      "`1`"
+    ],
+    "answer": 2,
+    "explanation": "The test compares a value with `best`, which is an index, instead of with `values[best]`: -2 < 0 sets `best` to 1, -1 < 1 sets it to 2, and 0 < 2 sets it to 3. Comparing with `values[best]` gives 1, the position of -2."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "`running_totals` should return the cumulative sums of a list: `[1, 2, 3]` should give `[1, 3, 6]`.\n```python\ndef running_totals(values):\n    totals = []\n    current = 0\n    for v in values:\n        totals.append(current)\n        current += v\n    return totals\n```\nWhich change makes it correct?",
+    "options": [
+      "Change `current = 0` to `current = 1`",
+      "Swap the two lines inside the loop, so that `current += v` runs first",
+      "Change `totals.append(current)` to `totals.append(v)`",
+      "Change `current += v` to `current = v`"
+    ],
+    "answer": 1,
+    "explanation": "The total is stored before the current value has been added, so the output lags one step behind: `[0, 1, 3]`. Adding first and appending afterwards gives `[1, 3, 6]`."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "`reverse_in_place` should reverse the list it is given.\n```python\ndef reverse_in_place(items):\n    n = len(items)\n    for i in range(n):\n        items[i], items[n - 1 - i] = items[n - 1 - i], items[i]\n    return items\n```\nWhat does `reverse_in_place([1, 2, 3, 4])` return?",
+    "options": [
+      "`[4, 2, 3, 1]`",
+      "`[1, 3, 2, 4]`",
+      "`[1, 2, 3, 4]`",
+      "`[4, 3, 2, 1]`"
+    ],
+    "answer": 2,
+    "explanation": "The loop runs over every index, so each pair is swapped in the first half and swapped back in the second half, leaving `[1, 2, 3, 4]`. Stopping halfway, `range(n // 2)`, gives `[4, 3, 2, 1]`."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "`second_largest` should return the biggest value that is smaller than the maximum of the list.\n```python\ndef second_largest(values):\n    return sorted(values)[-2]\n```\nFor which call is the result wrong?",
+    "options": [
+      "`second_largest([3, 8, 8])`",
+      "`second_largest([8, 3, 5])`",
+      "`second_largest([6, 6, 7])`",
+      "`second_largest([1, 2, 2, 3])`"
+    ],
+    "answer": 0,
+    "explanation": "When the maximum appears twice, the item next to the end of the sorted list is the maximum again: `[3, 8, 8]` gives 8 instead of 3. Sorting `set(values)` removes the repeats first; in the other calls the maximum appears once."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "`squares(n)` should return the squares of 0, 1, ..., n - 1 as a list.\n```python\ndef squares(n):\n    out = []\n    for i in range(n):\n        out = out.append(i * i)\n    return out\n```\nWhat happens when `squares(3)` is called?",
+    "options": [
+      "It returns `[0, 1, 4]`",
+      "It returns `None`",
+      "It raises `TypeError` on the first pass of the loop",
+      "It raises `AttributeError` on the second pass of the loop"
+    ],
+    "answer": 3,
+    "explanation": "`append` changes the list and returns `None`, so after the first pass `out` is `None` and the next `out.append(...)` fails with `AttributeError`. Calling `out.append(i * i)` without assigning the result gives `[0, 1, 4]`."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "`withItem` should add `item` to the end of the list and return the list.\n```js\nfunction withItem(list, item) {\n  return list.push(item);\n}\n```\nWhat does `withItem(['a', 'b'], 'c')` return?",
+    "options": [
+      "`['a', 'b', 'c']`",
+      "`3`",
+      "`undefined`",
+      "`'c'`"
+    ],
+    "answer": 1,
+    "explanation": "`push` returns the new length of the array, not the array, so the function returns 3. Calling `list.push(item);` and then `return list;` gives `['a', 'b', 'c']`."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "`userName` should give the name of the user that `loadUser` loads.\n```js\nasync function loadUser() {\n  return { name: 'Noor', age: 31 };\n}\n\nasync function userName() {\n  const user = loadUser();\n  return user.name;\n}\n```\nWhat does `await userName()` produce?",
+    "options": [
+      "`'Noor'`",
+      "`undefined`",
+      "Nothing: it throws a `TypeError`",
+      "`null`"
+    ],
+    "answer": 1,
+    "explanation": "Without `await`, `user` is a Promise, and a Promise has no `name` property, so the result is `undefined`. `const user = await loadUser();` gives `'Noor'`."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A sensor reports `NaN` when it has no reading. `isBlank` should return `true` exactly when its argument is `NaN`.\n```js\nfunction isBlank(reading) {\n  return reading === NaN;\n}\n```\nWhich change makes it correct?",
+    "options": [
+      "Change `reading === NaN` to `Number.isNaN(reading)`",
+      "Change `reading === NaN` to `reading == NaN`",
+      "Change `reading === NaN` to `!reading`",
+      "Change `reading === NaN` to `reading === 'NaN'`"
+    ],
+    "answer": 0,
+    "explanation": "`NaN` is not equal to anything, itself included, so `reading === NaN` is always `false`. `Number.isNaN(reading)` is the reliable test; `!reading` would also call a reading of 0 blank."
+  }
+]

@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "PC A is 192.168.3.100/25 and PC B is 192.168.3.130/25. Can they exchange frames directly, without a router?",
+    "options": [
+      "Yes: both are in 192.168.3.64/25",
+      "Yes: both are in 192.168.3.128/25",
+      "No: A is in 192.168.3.0/25 and B is in 192.168.3.128/25",
+      "Yes: both are in 192.168.3.0/25"
+    ],
+    "answer": 2,
+    "explanation": "A /25 cuts the last octet into 0 to 127 and 128 to 255. 100 is in the lower half and 130 in the upper, so the PCs are on different subnets and need a router."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Which of these addresses is NOT in a private (RFC 1918) block?",
+    "options": [
+      "192.168.0.1",
+      "172.31.255.254",
+      "10.255.255.254",
+      "172.32.0.1"
+    ],
+    "answer": 3,
+    "explanation": "The private blocks are 10.0.0.0/8, 172.16.0.0/12 (172.16.0.0 to 172.31.255.255) and 192.168.0.0/16. 172.32.0.1 lies just past the end of the second block."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "From 10.4.0.0/20, blocks are handed out in order from the start: a /22 to site A, a /23 to site B, then a /24 each to sites C and D. What is the broadcast address of site D's block?",
+    "options": [
+      "10.4.6.255",
+      "10.4.7.254",
+      "10.4.8.255",
+      "10.4.7.255"
+    ],
+    "answer": 3,
+    "explanation": "Site A takes third-octet values 0 to 3, site B takes 4 and 5, site C takes 6 and site D takes 7. Site D's block is 10.4.7.0/24, whose broadcast is 10.4.7.255."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "One group of an IPv6 address is 0a00. What is the shortest correct way to write that group?",
+    "options": [
+      "a",
+      "a00",
+      "0a",
+      "a0"
+    ],
+    "answer": 1,
+    "explanation": "Only leading zeros may be dropped from a group. Removing the one leading zero gives a00; the two zeros at the end are part of the value and must stay."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A server has the address 10.200.77.19/13. What is its network address?",
+    "options": [
+      "10.200.0.0",
+      "10.200.64.0",
+      "10.192.0.0",
+      "10.200.72.0"
+    ],
+    "answer": 0,
+    "explanation": "A /13 uses 5 bits of the second octet, so networks step by 8 there, and 200 is itself a multiple of 8. The third and fourth octets are all host bits, so the network is 10.200.0.0."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Wei's subnet has the network address 10.5.5.32 and the broadcast address 10.5.5.47. What is its prefix length?",
+    "options": [
+      "/29",
+      "/28",
+      "/27",
+      "/26"
+    ],
+    "answer": 1,
+    "explanation": "The subnet runs from 32 to 47, which is 16 addresses, so it has 4 host bits. 32 − 4 = 28, so the prefix is /28."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "From 10.20.0.0/24, one /25 and one /26 have been given out. How many /28 subnets can still be made from the space that is left?",
+    "options": [
+      "4",
+      "8",
+      "2",
+      "6"
+    ],
+    "answer": 0,
+    "explanation": "The /25 takes 128 addresses and the /26 takes 64, leaving 256 − 192 = 64. A /28 holds 16 addresses, so 64 ÷ 16 = 4 subnets fit."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Which mask gives a subnet with exactly 126 usable host addresses?",
+    "options": [
+      "255.255.255.128",
+      "255.255.255.192",
+      "255.255.255.0",
+      "255.255.254.0"
+    ],
+    "answer": 0,
+    "explanation": "$126 = 2^7 - 2$, so the subnet has 7 host bits and a /25 prefix. The mask of a /25 is 255.255.255.128."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A /22 network is cut into /26 subnets. How many usable host addresses do all the /26 subnets offer together?",
+    "options": [
+      "1024",
+      "1022",
+      "992",
+      "960"
+    ],
+    "answer": 2,
+    "explanation": "26 − 22 = 4 borrowed bits give 16 subnets, each with $2^6 - 2 = 62$ usable hosts. 16 × 62 = 992."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A small lab has 12 computers that must share one subnet. What is the longest prefix that gives each a usable address?",
+    "options": [
+      "/30",
+      "/28",
+      "/27",
+      "/29"
+    ],
+    "answer": 1,
+    "explanation": "A /29 has only 6 usable addresses, while a /28 has $2^4 - 2 = 14$, enough for 12. So /28 is the longest prefix that fits."
+  }
+]

@@ -1,0 +1,199 @@
+[
+  {
+    "id": 1,
+    "kind": "multi",
+    "difficulty": 1,
+    "text": "Which of these SQL statements belong to the data definition language (DDL)?",
+    "options": [
+      "`GRANT`",
+      "`DROP INDEX`",
+      "`UPDATE`",
+      "`INSERT`",
+      "`ALTER TABLE`",
+      "`CREATE TABLE`"
+    ],
+    "answer": [
+      1,
+      4,
+      5
+    ],
+    "explanation": "DDL statements define or change the structure of the database: CREATE, ALTER and DROP. INSERT and UPDATE change the data itself (DML), and GRANT gives permissions (DCL)."
+  },
+  {
+    "id": 2,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "A transaction updates one row, and the client is told that COMMIT succeeded. One second later the server crashes; the changed data page was still only in memory. Which of these statements about an ACID database are true?",
+    "options": [
+      "Recovery applies the update again from the log",
+      "Durability requires the update to be there after the restart",
+      "The client has to send the update again after the restart",
+      "The update is lost, because its data page never reached the disk",
+      "The transaction's log records were on stable storage before COMMIT was confirmed",
+      "Atomicity requires the update to be rolled back, because the crash interrupted it"
+    ],
+    "answer": [
+      0,
+      1,
+      4
+    ],
+    "explanation": "A commit is confirmed only after the transaction's log records are safely on disk, so the change survives even if the data page does not. On restart, recovery redoes the logged change. Nothing is rolled back or resent, because the transaction had finished."
+  },
+  {
+    "id": 3,
+    "kind": "multi",
+    "difficulty": 1,
+    "text": "Which of these SQL statements are used to control a transaction, rather than to change data or permissions?",
+    "options": [
+      "`REVOKE`",
+      "`COMMIT`",
+      "`ROLLBACK`",
+      "`SAVEPOINT`",
+      "`DELETE`"
+    ],
+    "answer": [
+      1,
+      2,
+      3
+    ],
+    "explanation": "COMMIT makes a transaction's work permanent, ROLLBACK undoes it, and SAVEPOINT marks a point to roll back to. REVOKE takes a permission away, and DELETE removes rows."
+  },
+  {
+    "id": 4,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "One transaction moves 300 units from account P to account Q. The server loses power after P has been debited but before Q is credited, and before any COMMIT. Which of these statements about an ACID database are true once it has restarted?",
+    "options": [
+      "Atomicity requires the debit of P to be undone",
+      "Durability requires the debit to be kept, because it had already been written",
+      "Recovery uses the log to roll the unfinished transaction back",
+      "Recovery finishes the transfer by crediting Q"
+    ],
+    "answer": [
+      0,
+      2
+    ],
+    "explanation": "Atomicity means all or nothing: a transaction that never committed must leave no trace, so recovery undoes the debit from the log and both balances are as they were. Durability protects only committed transactions, and the database cannot guess the missing steps and finish them."
+  },
+  {
+    "id": 5,
+    "kind": "multi",
+    "difficulty": 3,
+    "text": "Two sessions each sell one unit of the same item at the READ COMMITTED level. Each first runs `SELECT qty FROM stock WHERE id = 9` and reads 5. Each then runs `UPDATE stock SET qty = 4 WHERE id = 9` and commits. Which of these statements are true?",
+    "options": [
+      "Had each session read the row with `SELECT ... FOR UPDATE`, the second would have waited and then read 4",
+      "This is a dirty read, because one session read uncommitted data",
+      "Had each session run `UPDATE stock SET qty = qty - 1 WHERE id = 9` instead, qty would have ended at 3",
+      "At READ COMMITTED the second UPDATE fails with an error",
+      "Two units were sold but qty went down by only one: a lost update"
+    ],
+    "answer": [
+      0,
+      2,
+      4
+    ],
+    "explanation": "Both sessions read the committed value 5 and each writes 4, so one sale disappears: a lost update, with no uncommitted data read and no error raised. Locking the row when reading it, or letting the UPDATE compute `qty - 1` from the current row, makes the second sale start from 4."
+  },
+  {
+    "id": 6,
+    "kind": "multi",
+    "difficulty": 1,
+    "text": "Which of these statements about clustered and non-clustered indexes are true?",
+    "options": [
+      "A non-clustered index is a separate structure whose entries point to the rows",
+      "A table can have at most one clustered index",
+      "A clustered index decides the order in which the table's rows are stored",
+      "A table can have at most one non-clustered index",
+      "A table with a clustered index can also have non-clustered indexes",
+      "A clustered index can be built only on a column of numbers"
+    ],
+    "answer": [
+      0,
+      1,
+      2,
+      4
+    ],
+    "explanation": "Rows can be stored in only one order, so a table has one clustered index at most. Non-clustered indexes are separate structures that lead to the rows, and a table can have many of them. Either kind can be built on any type that can be sorted."
+  },
+  {
+    "id": 7,
+    "kind": "multi",
+    "difficulty": 1,
+    "text": "Which of these statements about removing data in SQL are true?",
+    "options": [
+      "`DELETE FROM t` with no WHERE clause also removes the table's columns",
+      "`DELETE FROM t WHERE ...` can remove some of the rows and keep the rest",
+      "`TRUNCATE TABLE t` removes every row but keeps the table and its columns",
+      "`TRUNCATE TABLE t` takes a WHERE clause to keep some of the rows",
+      "`DROP TABLE t` removes the rows and the table itself"
+    ],
+    "answer": [
+      1,
+      2,
+      4
+    ],
+    "explanation": "DELETE removes the rows that match its WHERE clause, or all rows if there is none, and leaves the table in place. TRUNCATE empties the whole table and cannot filter. DROP removes the table together with its definition."
+  },
+  {
+    "id": 8,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "A primary database server copies its changes to a replica. Which of these statements are true?",
+    "options": [
+      "An asynchronous replica always returns the very latest committed data",
+      "With asynchronous replication, the newest commits can be lost if the primary fails",
+      "A replica that lags behind can return older data than the primary holds",
+      "With synchronous replication, a commit is confirmed only after the replica has received the change",
+      "Synchronous replication makes commits faster, because two servers share the work",
+      "Read replicas take read queries off the primary but add no capacity for writes"
+    ],
+    "answer": [
+      1,
+      2,
+      3,
+      5
+    ],
+    "explanation": "Synchronous replication waits for the replica before confirming, which protects every commit at the cost of slower commits. Asynchronous replication confirms at once and ships changes afterwards, so the replica can lag and the last commits can be lost in a failure. Every write still goes through the primary."
+  },
+  {
+    "id": 9,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "A database uses a write-ahead log. Which of these statements are true?",
+    "options": [
+      "After a crash the log is used to undo the changes of transactions that never committed",
+      "A transaction becomes durable only at the next checkpoint",
+      "The log record of a change reaches stable storage before the changed data page does",
+      "At COMMIT the transaction's log records are forced to stable storage",
+      "At COMMIT every data page that the transaction changed must be written to disk",
+      "After a crash the log is used to redo committed changes that had not reached the data files"
+    ],
+    "answer": [
+      0,
+      2,
+      3,
+      5
+    ],
+    "explanation": "Write-ahead logging has two rules: log a change before the page it describes is written, and force the log at commit. The log alone then makes a commit durable, so data pages can be written later; a checkpoint only shortens recovery. After a crash the log supplies both the redo of committed work and the undo of unfinished work."
+  },
+  {
+    "id": 10,
+    "kind": "multi",
+    "difficulty": 3,
+    "text": "Two tables are created like this, in a database that enforces foreign keys.\n```sql\nCREATE TABLE cat (id INT PRIMARY KEY);\nCREATE TABLE item (\n  id     INT PRIMARY KEY,\n  sku    TEXT NOT NULL UNIQUE,\n  price  NUMERIC CHECK (price > 0),\n  cat_id INT REFERENCES cat(id)\n);\n```\n`cat` holds the ids 1 and 2, and `item` holds the one row (1, 'K-10', 25, 1). Each statement below is tried by itself. Which of them are accepted?",
+    "options": [
+      "`INSERT INTO item VALUES (7, 'K-15', 12, 2)`",
+      "`INSERT INTO item VALUES (4, 'K-10', 30, 2)`",
+      "`INSERT INTO item VALUES (2, 'K-11', NULL, 1)`",
+      "`INSERT INTO item VALUES (5, 'K-13', 0, 2)`",
+      "`INSERT INTO item VALUES (6, 'K-14', 30, 9)`",
+      "`INSERT INTO item VALUES (3, 'K-12', 30, NULL)`"
+    ],
+    "answer": [
+      0,
+      2,
+      5
+    ],
+    "explanation": "A CHECK constraint fails only when its condition is false; for a NULL price the test `price > 0` is unknown, so the row passes. A NULL foreign key points at nothing and is allowed too. The other three break a rule: 'K-10' is already used, a price of 0 fails the check, and there is no category 9."
+  }
+]

@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "The table lists the cables of a small network and their delays.\n| Cable | Delay |\n| --- | --- |\n| G-H | 3 |\n| G-I | 8 |\n| H-I | 4 |\n| H-J | 9 |\n| I-J | 1 |\n| I-K | 7 |\n| J-L | 5 |\n| K-L | 2 |\nDijkstra's algorithm computes least-delay routes from G. Counting G as the first, which vertex is the fifth to be finalised?",
+    "options": [
+      "L",
+      "I",
+      "K",
+      "J"
+    ],
+    "answer": 0,
+    "explanation": "The final delays are G = 0, H = 3, I = 7, J = 8, L = 13, K = 14. In increasing order the fifth is L, which is reached through J before K is settled."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A college lists which course must be passed before another: algebra before calculus, algebra before stats, logic before proofs, logic before stats, calculus before models, stats before models, and proofs before models. In the prerequisite graph, which course has the highest in-degree, and what is it?",
+    "options": [
+      "stats, with in-degree 3",
+      "logic, with in-degree 2",
+      "models, with in-degree 3",
+      "algebra, with in-degree 2"
+    ],
+    "answer": 2,
+    "explanation": "The in-degree of a course is the number of prerequisites pointing at it. Models has three (calculus, stats and proofs); stats has two; algebra and logic have none, although two edges leave each of them."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "The arrows show the only direction in which each edge may be used, with its weight in brackets: A → B (3), B → C (4), C → A (1), A → D (10), C → D (2), D → B (1), D → E (5), B → E (12). What is the length of the shortest path from D to A?",
+    "options": [
+      "3",
+      "10",
+      "9",
+      "6"
+    ],
+    "answer": 3,
+    "explanation": "From D the only way out that leads to A is D → B → C → A, of length 1 + 4 + 1 = 6. The edges A → D and C → D point the wrong way and cannot be used."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A directed graph has the edges S → A (2), S → B (5), B → A (-4), A → T (2). Farid runs the textbook Dijkstra's algorithm from S, which never changes a vertex once it has been finalised. What distance does it report for T, and what is the true shortest distance to T?",
+    "options": [
+      "It reports 4; the true distance is 4",
+      "It reports 4; the true distance is 3",
+      "It reports 7; the true distance is 3",
+      "It reports 3; the true distance is 3"
+    ],
+    "answer": 1,
+    "explanation": "A is finalised at 2 and T at 4 before B (5) is taken. The edge B → A would lower A to 1, but A is already final, so the answer 4 stands. The real shortest route S, B, A, T costs 5 - 4 + 2 = 3."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "An undirected graph without self-loops is given by its adjacency matrix; a 1 means the two vertices are joined.\n| Vertex | A | B | C | D | E |\n| --- | --- | --- | --- | --- | --- |\n| A | 0 | 1 | 1 | 0 | 1 |\n| B | 1 | 0 | 1 | 0 | 0 |\n| C | 1 | 1 | 0 | 1 | 1 |\n| D | 0 | 0 | 1 | 0 | 1 |\n| E | 1 | 0 | 1 | 1 | 0 |\nHow many edges does the graph have?",
+    "options": [
+      "14",
+      "6",
+      "7",
+      "8"
+    ],
+    "answer": 2,
+    "explanation": "The matrix holds 14 ones, and each edge appears twice, once in the row of each end, so there are 14 / 2 = 7 edges."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A recipe has six steps, and some must come before others: wash before chop, chop before fry, boil before mix, fry before mix, and mix before serve. Which order of the steps respects every rule?",
+    "options": [
+      "wash, chop, mix, fry, boil, serve",
+      "boil, chop, wash, fry, mix, serve",
+      "wash, chop, fry, mix, boil, serve",
+      "wash, boil, chop, fry, mix, serve"
+    ],
+    "answer": 3,
+    "explanation": "In this order every step comes after the steps it depends on: chop follows wash, fry follows chop, and mix follows both boil and fry. Each other order puts mix before fry or boil, or chop before wash."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "How many strongly connected components does the directed graph with edges A → B, B → C, C → A, C → D, D → E, E → F, F → D, F → G have?",
+    "options": [
+      "3",
+      "2",
+      "7",
+      "1"
+    ],
+    "answer": 0,
+    "explanation": "A, B, C lie on one directed cycle and D, E, F on another, so each trio is one component. From D there is no way back to C, and nothing leaves G, so G is a component of its own: 3 in all."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Leila runs Bellman-Ford from S and relaxes the edges in the order of the table, top to bottom. A value written during a pass is used by the later edges of the same pass.\n| Edge | Weight |\n| --- | --- |\n| S → A | 6 |\n| S → B | 2 |\n| B → A | 3 |\n| A → C | 1 |\n| B → C | 7 |\n| C → D | 2 |\nWhat are the stored distances after the first pass?",
+    "options": [
+      "A = 5, B = 2, C = 9, D = 11",
+      "A = 5, B = 2, C = 6, D = 8",
+      "A = 6, B = 2, C = 7, D = 9",
+      "A = 6, B = 2, C = infinity, D = infinity"
+    ],
+    "answer": 1,
+    "explanation": "In order: A = 6, B = 2, then B → A lowers A to 5, A → C gives C = 6, B → C offers 9 and is refused, and C → D gives D = 8. With this edge order one pass already produces the final distances."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Depth-first search starts at A on the directed graph with edges A → B, A → C, B → D, C → D, D → E, C → F, taking out-neighbours alphabetically. A clock starts at 1 and goes up by one each time a vertex is discovered and each time a vertex is finished. What are the discovery and finishing times of C?",
+    "options": [
+      "7 and 10",
+      "8 and 11",
+      "3 and 10",
+      "8 and 9"
+    ],
+    "answer": 1,
+    "explanation": "A, B, D, E are discovered at 1, 2, 3, 4; E, D, B finish at 5, 6, 7. C is discovered at 8, its edge to D leads nowhere new, F takes times 9 and 10, and C finishes at 11."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Kahn's algorithm sorts the directed graph with edges A → D, B → D, B → E, C → E, D → F, E → F, C → A. Whenever several vertices have in-degree 0, it removes the alphabetically first one. What order does it output?",
+    "options": [
+      "C, A, B, D, E, F",
+      "A, B, C, D, E, F",
+      "B, C, A, D, E, F",
+      "B, C, E, A, D, F"
+    ],
+    "answer": 2,
+    "explanation": "At the start only B and C have in-degree 0, so B goes first, then C. Removing C frees A and E; A goes first and frees D, then D, E and finally F follow."
+  }
+]

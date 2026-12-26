@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A scan reports four weaknesses, and there is time to fix only one today. Which should be fixed first?",
+    "options": [
+      "A remotely exploitable flaw with a public exploit, on an internet-facing server holding customer data",
+      "A flaw that can be used only with physical access to a server kept in a locked, guarded room",
+      "A flaw of the same severity on a test machine with no network connection and no real data",
+      "A weak setting on an internal wiki that lets logged-in staff see each other's display names"
+    ],
+    "answer": 0,
+    "explanation": "Priority follows risk: how likely the flaw is to be used and how bad the result would be. A public exploit against an exposed server with valuable data scores highest on both; the others are hard to reach or have little to lose."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A shop's checkout page sends the item's price in the request. Using a proxy tool, a buyer changes `price=500` to `price=5` before the request reaches the server, and the server charges 5. Which STRIDE category describes this threat?",
+    "options": [
+      "Information disclosure",
+      "Spoofing",
+      "Tampering",
+      "Repudiation"
+    ],
+    "answer": 2,
+    "explanation": "The buyer altered data in transit that the server went on to trust, which is tampering. He did not pretend to be someone else, deny an action or read anything secret."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A team scores four threats by their yearly chance and the loss if they happen.\n| Threat | Chance per year | Loss (units) |\n| --- | --- | --- |\n| Stolen laptop | 0.5 | 20,000 |\n| Data-centre fire | 0.05 | 150,000 |\n| Phishing of one mailbox | 0.9 | 5,000 |\n| Website outage | 0.2 | 40,000 |\nRanked by expected yearly loss, which threat comes first?",
+    "options": [
+      "Data-centre fire",
+      "Stolen laptop",
+      "Phishing of one mailbox",
+      "Website outage"
+    ],
+    "answer": 1,
+    "explanation": "Expected loss is chance times loss: stolen laptop 10,000, fire 7,500, phishing 4,500 and outage 8,000 units a year. The laptop is the largest, although the fire has the biggest single loss and phishing the highest chance."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A team models threats to a video doorbell fixed beside a front door. It leaves out the debug port inside the case, noting 'needs physical access, so unlikely'. Why is that judgement weak for this product?",
+    "options": [
+      "Debug ports can be reached over Wi-Fi from anywhere in the world",
+      "The device hangs outside within anyone's reach, so physical access is a realistic way in",
+      "A threat model must list every port, whether or not anyone can reach it",
+      "Physical attacks are always more likely than attacks over a network"
+    ],
+    "answer": 1,
+    "explanation": "How likely a threat is depends on where the system lives. A doorbell sits unattended on a public-facing wall, so someone opening or removing it is plausible, unlike a server locked in a data centre."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "After an incident, investigators cannot put the events from the firewall, the web server and the database in order, because each device's clock is off by several minutes. Which practice prevents this?",
+    "options": [
+      "Synchronising every device's clock to the same time source and logging in one time zone",
+      "Logging less detail on each device so that the files are shorter",
+      "Restarting every device at the same moment once a week",
+      "Storing each device's logs in a different format to tell them apart"
+    ],
+    "answer": 0,
+    "explanation": "A timeline across systems is only as good as the clocks behind it. Keeping all clocks in step with a common source, for example by NTP, and recording times in one zone such as UTC lets entries be lined up."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Ngozi, an engineer, needs administrator rights on the production database for a one-hour migration. Which arrangement fits least privilege best?",
+    "options": [
+      "Administrator rights for her whole team, in case she needs help",
+      "The shared administrator password, sent to her in the team chat",
+      "Permanent administrator rights, so that she need not ask again next time",
+      "Rights granted for the migration window, removed automatically afterwards, with the session logged"
+    ],
+    "answer": 3,
+    "explanation": "Least privilege covers time as well as scope: the access should exist only while the task needs it and should leave a record. Standing or shared administrator rights stay open to misuse long after the job is done."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A company replaces 'anything on the office network is trusted' with a zero-trust approach. Which statement describes the new approach?",
+    "options": [
+      "Once a device has passed the firewall, it may reach every internal system",
+      "Staff working from home are refused, since only the office network is trusted",
+      "Passwords are dropped, because the network itself verifies each user",
+      "Every request is checked for who the user is and the state of the device, wherever it comes from"
+    ],
+    "answer": 3,
+    "explanation": "Zero trust removes the idea of a trusted inside: being on the office network earns nothing by itself. Each access is authenticated and authorised on identity, device and context."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "An invoice is emailed as a PDF. On the way, an attacker replaces the supplier's bank account number with his own, and the customer pays the wrong account. The invoice held nothing secret, and it arrived on time. Which security property failed?",
+    "options": [
+      "Availability",
+      "Anonymity",
+      "Integrity",
+      "Confidentiality"
+    ],
+    "answer": 2,
+    "explanation": "The data was changed without authorisation between sender and receiver, which is a failure of integrity. Secrecy and timely access were not the issue."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "An attacker gains administrator rights on a server and deletes its log files to hide what was done. Which practice would have kept a trustworthy record?",
+    "options": [
+      "Sending each log entry, as it is written, to a separate log server that the first server cannot alter",
+      "Writing the logs on the same server in two different formats, so that one can check the other",
+      "Compressing the logs on the same server every night, so that they take up less space",
+      "Keeping the logs in a hidden folder on the same server, under a name that is hard to guess"
+    ],
+    "answer": 0,
+    "explanation": "Whoever controls a machine controls everything stored on it, hidden or not. Forwarding entries immediately to a separate, append-only store keeps a copy beyond the attacker's reach."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "An accounts clerk, Oluwaseun, gets an email that seems to come from a regular supplier: 'Our bank has changed. Please use the new account below for this month's payment.' The sender's address and signature look right. What is the safest way to handle it?",
+    "options": [
+      "Pay a small test amount to the new account and see whether anyone complains",
+      "Reply to the email and ask the sender to confirm that the request is genuine",
+      "Phone the supplier on a number already on file and confirm the change before paying",
+      "Call the phone number given in the email's signature to check the request"
+    ],
+    "answer": 2,
+    "explanation": "If the email is forged or the supplier's mailbox has been taken over, a reply or a number in the message leads back to the attacker. Checking through a contact detail obtained before the email arrived is independent of it."
+  }
+]

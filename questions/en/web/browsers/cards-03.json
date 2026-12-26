@@ -1,0 +1,72 @@
+[
+  {
+    "id": 1,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is mixed content, and why do browsers block it?",
+    "explanation": "Mixed content is when a page loaded over HTTPS includes resources fetched over plain HTTP, such as a script, stylesheet, image or API call. Those parts travel unencrypted, so an attacker on the network could read or change them; a replaced script, for example, would take over the whole secure page. Browsers therefore block active mixed content such as scripts and frames outright, and upgrade or warn about passive content such as images. The fix is to load every resource over HTTPS, and the upgrade-insecure-requests directive of Content Security Policy can help while moving an old site over."
+  },
+  {
+    "id": 2,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Your frontend is on app.example.com and the API on a different domain. Login succeeds, but the next API call says you are not logged in. How do you debug it?",
+    "explanation": "The session cookie is probably being set but not sent on the following cross-site request. I would open the network panel and check two things: whether the Set-Cookie header was accepted, and whether the next request carries a Cookie header at all. For cookies to go cross-site the fetch call must use credentials include, the cookie must have SameSite None together with Secure, and the API must reply with Access-Control-Allow-Credentials true and an exact origin, not a star. Many browsers also block third-party cookies, so the more reliable fix is to put the API on a subdomain of the same site, such as api.example.com, or to send all requests through the frontend's own domain. That turns the cookie into a same-site cookie and removes most of the trouble."
+  },
+  {
+    "id": 3,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "For an animation in the browser, why prefer requestAnimationFrame over setTimeout?",
+    "explanation": "requestAnimationFrame asks the browser to run your function just before it draws the next frame, so your updates line up with the screen's refresh, usually sixty times a second. setTimeout runs on its own timer, which is not aligned with frames, so some frames get two updates and others none, and the animation looks jerky. requestAnimationFrame also pauses when the tab is hidden, which saves battery, while timers keep running at a reduced rate. You should still calculate movement from the time stamp the callback receives, not assume each frame is exactly sixteen milliseconds, because slow devices drop frames. setTimeout is still the right tool for things that are not drawing, such as retrying a request after two seconds."
+  },
+  {
+    "id": 4,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is the back/forward cache in a browser, and what can stop a page from using it?",
+    "explanation": "The back/forward cache keeps a complete snapshot of a page in memory, including its JavaScript state, when the user navigates away. If the user presses Back, the browser restores the snapshot instantly instead of reloading and rerunning everything, which makes back navigation feel immediate. A page may be excluded if it uses an unload event handler, keeps an open WebSocket or other connection, or is served with Cache-Control: no-store in some browsers. Developers should replace unload with pagehide and listen for the pageshow event to refresh data that may be stale after the page is restored. Browser developer tools have a panel that tests whether a page is eligible and lists the reasons if it is not."
+  },
+  {
+    "id": 5,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "How does a browser turn HTML and CSS into pixels on the screen?",
+    "explanation": "This sequence is called the critical rendering path. The browser parses the HTML into the DOM tree and the CSS into the CSSOM, then combines them into a render tree that holds only the visible elements with their computed styles. In the layout step it works out the size and position of every box, then it paints the pixels and composites the layers onto the screen. CSS blocks rendering because the browser needs it before it can paint, and ordinary scripts block parsing because they may change the DOM. That is why pages load faster when critical CSS is small and scripts are deferred."
+  },
+  {
+    "id": 6,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "What is a Content Security Policy, and how does it reduce the damage from XSS?",
+    "explanation": "Content Security Policy is a response header, Content-Security-Policy, in which the site tells the browser which sources of scripts, styles, images, frames and connections it may load. For example, a policy may allow scripts only from the site itself and block inline scripts. If an attacker manages to inject a script tag through an XSS bug, the browser refuses to run it because it breaks the policy, and violations can be reported back to the site. CSP is a second line of defence, not a replacement for escaping output. The usual difficulty is that old code with many inline scripts and handlers must be cleaned up, or given nonces, before a strict policy can be turned on."
+  },
+  {
+    "id": 7,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is the same-origin policy, and what counts as the same origin?",
+    "explanation": "The same-origin policy is the browser rule that stops a script running in a page from one origin from reading responses or data that belong to a different origin. An origin is the combination of scheme, host and port, so https://shop.example.com and http://shop.example.com are different origins, as are https://example.com and https://api.example.com, or the same host on port 443 and 8443. Without this rule, a malicious page you visit could read your bank account page using your logged-in cookies. The policy restricts reading responses, not sending requests, so it does not on its own stop CSRF, and servers that want to share data relax it in a controlled way with CORS."
+  },
+  {
+    "id": 8,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is the difference between debouncing and throttling an event handler?",
+    "explanation": "Both limit how often a function runs when an event fires very often, such as typing, scrolling or resizing. Debouncing waits until the events have stopped for a set time and then runs the function once; a search box that calls the server only after the user pauses typing for 300 milliseconds is the classic example. Throttling runs the function at most once in each time window, however many events arrive, which suits things like updating a position while scrolling. The choice depends on whether you need only the final value, which calls for debouncing, or regular updates during the activity, which calls for throttling."
+  },
+  {
+    "id": 9,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is the difference between a Web Worker and a Service Worker?",
+    "explanation": "A Web Worker is a background thread that one page starts to run heavy JavaScript, such as parsing a large file or doing image processing, so the main thread stays free for scrolling and taps. It lives only as long as that page and talks to it by passing messages. A Service Worker is registered for a whole origin, sits between the pages and the network, and can intercept requests, serve responses from a cache, and receive push messages even when no page is open. So you choose a Web Worker to avoid freezing the user interface and a Service Worker to make the site work offline or load faster on repeat visits. Neither can touch the DOM directly, and a Service Worker can only be registered over HTTPS, or on localhost during development, because it is so powerful."
+  },
+  {
+    "id": 10,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "When does a browser send a CORS preflight request, and how can you reduce its cost?",
+    "explanation": "A preflight is an OPTIONS request the browser sends before the real cross-origin request to ask the server whether it is allowed. It is skipped only for simple requests, which means GET, HEAD or POST with ordinary headers and a content type of form data or plain text. Sending JSON with Content-Type: application/json, using PUT or DELETE, or adding a custom header such as Authorization all trigger a preflight. That doubles the round trips for an API call, which hurts on slow mobile networks. The server can send Access-Control-Max-Age so the browser remembers the answer for a while, and serving the API from the same origin as the page avoids CORS entirely."
+  }
+]

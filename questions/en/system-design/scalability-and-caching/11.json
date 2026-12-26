@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Tala's service must notify the 30 million subscribers of a topic. A single job that walks the whole list at 5,000 per second would take 100 minutes, and a crash would start it again from the top. What is the better design?",
+    "options": [
+      "Keep the single job, and run it on a machine with more memory and a faster disk",
+      "Cut the list into batches of about 10,000, each queued as a job of its own",
+      "Keep the single job, and raise its time limit from 2 hours to 4 hours",
+      "Keep the single job, and start a second copy of it alongside as a spare"
+    ],
+    "answer": 1,
+    "explanation": "Small batches run in parallel on many workers, and a crash repeats only one batch of 10,000. More memory or more time does not make one walker faster than 5,000 per second (30,000,000 ÷ 5,000 = 6,000 seconds), and a spare copy sends everything twice."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "In Ines's chat app, opening a conversation loads its latest 50 messages, and 90% of opens are for conversations that were active in the last day. What should the cache hold?",
+    "options": [
+      "Nothing: chat data changes far too often for any cache of it to be worth having",
+      "Each conversation's page at a shared CDN edge, open to anyone who has the address",
+      "The latest 50 messages of each recently active conversation, and nothing older",
+      "Every message ever sent, so that no read of any kind ever reaches the database"
+    ],
+    "answer": 2,
+    "explanation": "A small, recent slice serves nearly all opens for little memory. Caching everything needs as much memory as the whole database, caching nothing sends every open to it, and private messages must not sit in a shared public cache."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Elif's app sends one push notification to 10 million users at 09:00. About 2 million of them open the app within a minute, which is roughly 33,000 requests per second against a normal 3,000. Adding servers automatically takes 5 minutes. What is the best plan?",
+    "options": [
+      "Send at once, and restart the servers just before 09:00 to clear their memory",
+      "Send at once, and raise every timeout so that slow requests can still finish in the peak",
+      "Send at once, and rely on the automatic scaling to add servers as the load rises",
+      "Spread the sends over about 15 minutes, so that the opens arrive as a steady flow"
+    ],
+    "answer": 3,
+    "explanation": "Over 15 minutes the same 2 million opens arrive at about 2,000,000 ÷ 900 ≈ 2,200 per second, which the normal fleet can absorb. The one-minute peak is over before new servers arrive after 5 minutes, and neither longer timeouts nor a restart adds any capacity."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "The top-100 page of Winnie's game is requested 20,000 times per second. Scores change all the time, and players accept a page that is up to 2 seconds old. What is the best way to serve it?",
+    "options": [
+      "Build the page once and cache it for 2 seconds, shared by all requests",
+      "Build the page afresh for every request, because the scores change all the time",
+      "Build the page once and cache it for an hour, to save as much work as possible",
+      "Cache a separate copy of the page for each player, stored under the player's id"
+    ],
+    "answer": 0,
+    "explanation": "A 2-second lifetime stays inside what players accept, and 20,000 × 2 = 40,000 requests are served by one build. Building per request does 40,000 times the work, an hour is far too stale, and per-player copies of the same page almost never get a hit."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Paulo's site takes 10 million photo uploads a day. Each photo can be asked for in 12 sizes, but for most photos only 2 of the sizes are ever viewed. How should the resized copies be made?",
+    "options": [
+      "Make all 12 sizes of every photo at upload time, so that any view is instant",
+      "Send the original every time, and let each phone shrink it to fit the screen",
+      "Resize the photo afresh for every request, and store nothing but the original",
+      "Make a size the first time it is requested, and keep the result"
+    ],
+    "answer": 3,
+    "explanation": "Making sizes on first request does only the work that is used, and caching the result means it is done once. Making all 12 produces 120 million images a day of which about 100 million are never viewed, resizing every time repeats the work, and sending originals wastes mobile data."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "After paying, Aroha's customers land on a 'my tickets' page that reads from a database replica running about 2 seconds behind the primary. The page shows no ticket, and worried customers book again. What is the best fix?",
+    "options": [
+      "Add more replicas, so that the reads are spread more thinly and each replica keeps up",
+      "Cache the 'my tickets' page for a minute, so that it no longer depends on the replica",
+      "For a short time after a user's own write, send that user's reads to the primary",
+      "Send every read of every page to the primary, so that no page is ever behind"
+    ],
+    "answer": 2,
+    "explanation": "Only the person who has just written needs to see that write at once, so only those reads have to go to the primary. More replicas lag just as much, a cache would keep the empty page for a minute, and sending all reads to the primary gives up the replicas altogether."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Halima's chat app sends 'is typing' signals, about 200,000 per second in all. Each one is worthless after a few seconds. How should they be handled?",
+    "options": [
+      "Sent as push notifications through the phone maker's notification service",
+      "Put on a durable queue and retried until every one of them has been delivered",
+      "Passed through an in-memory publish-subscribe channel, and never stored",
+      "Stored in the message database in the same way as the chat messages themselves"
+    ],
+    "answer": 2,
+    "explanation": "A signal that is useless within seconds does not justify disk writes, retries or a push notification. Sending it once through memory and forgetting it keeps 200,000 events per second away from the database."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Esi's link shortener never changes where a link points once the link exists. Lookups run at 40,000 per second, and the cache has room for the busiest links only. Which cache policy fits?",
+    "options": [
+      "Cache nothing, so that the database sees every lookup and stays the single source",
+      "Cache each mapping for a long time, with least-recently-used eviction to make room",
+      "Cache only the links created in the last hour, since new links matter most",
+      "Cache each mapping for only 1 second, so that a cached entry can never be out of date"
+    ],
+    "answer": 1,
+    "explanation": "Data that never changes cannot go stale, so a long lifetime is safe and gives the best hit ratio, while eviction by recent use keeps the busy links in memory. A 1-second lifetime throws that away, and a link's age says little about how busy it is."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Samir's limiter serves 10 million clients with a limit of 1,000 requests an hour. It must not allow the double burst that a fixed window permits around a window boundary, and memory is tight. Which algorithm fits?",
+    "options": [
+      "No stored state at all: one request in every ten is refused at random",
+      "Sliding-window counter: two counters per client, the older one weighted by its overlap",
+      "Fixed-window counter: one counter per client, set back to zero at the start of every hour",
+      "Sliding-window log: an 8-byte timestamp stored for every request that is accepted"
+    ],
+    "answer": 1,
+    "explanation": "Two counters per client cost a few tens of megabytes and smooth the boundary. A log can need 10 million × 1,000 × 8 bytes = 80 GB, a fixed window lets a client send 1,000 just before a reset and 1,000 just after, and random refusal enforces no limit at all."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Users of Jae-won's feed almost never scroll past the first 300 posts. How long should each user's stored feed be?",
+    "options": [
+      "A few hundred of the newest entries; older posts come from the database",
+      "The newest 5 entries only, so as to save as much cache memory as possible",
+      "Unlimited, so that any depth of scrolling at all is served straight from the cache",
+      "A few hundred of the oldest entries, since those are the ones that change least"
+    ],
+    "answer": 0,
+    "explanation": "A cap just above what people really scroll serves almost every read from memory at a bounded cost. An unlimited list spends memory on entries nobody reads, 5 entries miss on the first scroll, and the oldest entries are the ones nobody asks for."
+  }
+]

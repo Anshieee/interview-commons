@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "What is logged?\n```js\nconst field = \"colour\";\nconst paint = { colour: \"teal\", litres: 4, matt: true };\nconst { [field]: shade, ...restOfPaint } = paint;\nconsole.log(shade, Object.keys(restOfPaint).join(\",\"), \"colour\" in paint);\n```",
+    "options": [
+      "`teal litres,matt false`",
+      "`teal colour,litres,matt true`",
+      "`teal litres,matt true`",
+      "`undefined colour,litres,matt true`"
+    ],
+    "answer": 2,
+    "explanation": "The computed key `[field]` reads the `colour` property into `shade`. The rest pattern collects the other properties into a new object, and `paint` itself is not changed."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "What does this program log?\n```js\n\"use strict\";\nconst band = {\n  name: \"Tide\",\n  members: [\"Ama\", \"Lars\"],\n  arrowTags() {\n    return this.members.map((m) => this.name + m).join(\" \");\n  },\n  plainTags() {\n    try {\n      return this.members.map(function (m) {\n        return this.name + m;\n      }).join(\" \");\n    } catch (err) {\n      return err.name;\n    }\n  },\n};\nconsole.log(band.arrowTags(), \"|\", band.plainTags());\n```",
+    "options": [
+      "`TideAma TideLars | undefinedAma undefinedLars`",
+      "`TideAma TideLars | TypeError`",
+      "`TideAma TideLars | TideAma TideLars`",
+      "`TypeError | TideAma TideLars`"
+    ],
+    "answer": 1,
+    "explanation": "An arrow function has no `this` of its own and uses the method's, which is `band`. The plain `function` is called by `map` with no object, so in strict mode its `this` is `undefined` and reading `.name` throws a `TypeError`."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "What does this code log?\n```js\nconst wallet = {\n  valueOf() {\n    return 30;\n  },\n  toString() {\n    return \"thirty\";\n  },\n};\nconsole.log(wallet + 1, String(wallet), wallet > 29);\n```",
+    "options": [
+      "`31 30 true`",
+      "`31 thirty true`",
+      "`thirty1 thirty false`",
+      "`thirty1 thirty true`"
+    ],
+    "answer": 1,
+    "explanation": "`+` and `>` ask an object for a primitive through `valueOf` first, so they see 30: `31` and `true`. `String()` asks `toString` first and gets `thirty`."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "What does this snippet log?\n```js\nfunction area() {\n  return this.side * this.side;\n}\nconst tile = { side: 3, area };\nconst rug = { side: 5, measure: tile.area };\nconsole.log(tile.area(), rug.measure());\n```",
+    "options": [
+      "`25 25`",
+      "`9 NaN`",
+      "`9 9`",
+      "`9 25`"
+    ],
+    "answer": 3,
+    "explanation": "`this` is set by how a function is called, not by where it is stored. `rug.measure()` runs the same function with `this` as `rug`, so it gives `5 * 5 = 25`."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "What is logged?\n```js\nlet speed = 50;\nlet cruise = speed;\ncruise += 20;\nconst car = { speed };\nspeed = 0;\nconsole.log(speed, cruise, car.speed);\n```",
+    "options": [
+      "`0 70 50`",
+      "`70 70 50`",
+      "`0 70 0`",
+      "`0 20 0`"
+    ],
+    "answer": 0,
+    "explanation": "Numbers are copied by value. `cruise` and `car.speed` each took a copy of 50, so later changes to `speed` or `cruise` do not affect the others."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "What does this program log?\n```js\nfunction fetchCount() {\n  return 12;\n}\nconsole.log(typeof fetchCount, typeof fetchCount(), typeof fetchCount.name);\n```",
+    "options": [
+      "`function number string`",
+      "`function function string`",
+      "`object number string`",
+      "`function number undefined`"
+    ],
+    "answer": 0,
+    "explanation": "Without brackets `fetchCount` is the function itself; with brackets it is the returned value, the number 12. Every function has a `name` property, here the string `\"fetchCount\"`."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "What does this program log?\n```js\nfunction gather(lead, ...rest) {\n  return lead + rest.length;\n}\nconst cargo = [10, 20, 30];\nconsole.log(gather(...cargo), gather(cargo), Math.max(...cargo, 5));\n```",
+    "options": [
+      "`13 10,20,300 30`",
+      "`12 12 30`",
+      "`12 10,20,300 30`",
+      "`12 10,20,30 30`"
+    ],
+    "answer": 2,
+    "explanation": "`gather(...cargo)` passes three arguments: `lead` is 10 and `rest` holds 2, giving 12. `gather(cargo)` passes the whole array as `lead` with an empty `rest`, and array + 0 joins text into `\"10,20,300\"`."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "What does this code log?\n```js\nconst tone = \"low\";\nfunction outer() {\n  const tone = \"mid\";\n  function inner() {\n    return tone;\n  }\n  {\n    const tone = \"high\";\n  }\n  return inner();\n}\nconsole.log(outer());\n```",
+    "options": [
+      "`mid`",
+      "`low`",
+      "`high`",
+      "`undefined`"
+    ],
+    "answer": 0,
+    "explanation": "`inner` looks for `tone` in the scope where it was written, which is the body of `outer`, and finds `\"mid\"`. The `\"high\"` one lives only inside its own block."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this code log?\n```js\nconst [first, , third = \"none\", ...others] = [\"do\", \"re\", undefined, \"fa\", \"so\"];\nconsole.log(first, third, others.length);\n```",
+    "options": [
+      "`do re 3`",
+      "`do none 3`",
+      "`do none 2`",
+      "`do undefined 2`"
+    ],
+    "answer": 2,
+    "explanation": "The empty place skips `\"re\"`. A default is used when the value is `undefined`, so `third` is `\"none\"`, and the rest pattern collects the two items left over."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What number does this program log?\n```js\nconst taps = [];\nfor (let drop = 0; drop < 3; drop++) {\n  taps.push(() => drop * 10);\n}\nconsole.log(taps[0]() + taps[2]());\n```",
+    "options": [
+      "`60`",
+      "`40`",
+      "`30`",
+      "`20`"
+    ],
+    "answer": 3,
+    "explanation": "`let` in a `for` header gives every turn of the loop its own `drop`. The first function sees 0 and the third sees 2, so the sum is `0 + 20 = 20`."
+  }
+]

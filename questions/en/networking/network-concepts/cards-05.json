@@ -1,0 +1,72 @@
+[
+  {
+    "id": 1,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is negative caching in DNS, and how can it cause a problem when you launch a new subdomain?",
+    "explanation": "Resolvers cache not only successful answers but also the answer that a name does not exist, called NXDOMAIN, so they do not have to ask the authoritative server again for every typo. How long they keep that negative answer is controlled by a value in the zone's SOA record. Suppose you test api.example.com before creating its record; the resolver caches that it does not exist. When you add the record a minute later, users of that resolver still get no such name until the negative cache entry expires, which can be an hour or more. The lesson is to create records before anyone looks them up, and to keep the negative TTL reasonably short for zones that change often."
+  },
+  {
+    "id": 2,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "What is the difference between circuit switching and packet switching?",
+    "explanation": "In circuit switching, a dedicated path with fixed capacity is set up between the two ends for the whole conversation, as in the traditional telephone network. In packet switching, data is cut into packets that travel independently and share links with everyone else's traffic, as on the internet. Circuit switching gives steady quality but wastes capacity when nobody is talking. Packet switching uses links far more efficiently, at the cost of variable delay and possible packet loss when links are busy."
+  },
+  {
+    "id": 3,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Why not simply spread traffic with several DNS A records instead of running a load balancer?",
+    "explanation": "DNS round robin returns several IP addresses for one name, so different clients connect to different servers, and it costs almost nothing. The problem is that DNS answers are cached by browsers, operating systems and resolvers for the length of the TTL and sometimes longer, so if one server dies, many clients keep trying its address for minutes. DNS also knows nothing about server health or current load, so it cannot steer traffic away from a busy machine. A load balancer checks health every few seconds and removes a dead server at once, and can balance by real load. In practice DNS is used to spread users across regions or several load balancers, and the load balancer spreads requests across servers inside each one."
+  },
+  {
+    "id": 4,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "What is the loopback address 127.0.0.1 used for?",
+    "explanation": "The loopback address lets a computer send network traffic to itself without the traffic ever reaching a physical network card. The whole 127.0.0.0/8 block is reserved for this in IPv4, and the name localhost normally points to 127.0.0.1; in IPv6 the loopback address is ::1. Developers use it to run and test a web server or database on their own machine. A service listening only on the loopback address cannot be reached from other computers, which is a simple way to keep it private."
+  },
+  {
+    "id": 5,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is the difference between an IP address and a MAC address?",
+    "explanation": "A MAC address is a hardware address assigned to a network interface and is used to deliver frames within the same local network. An IP address is a logical address assigned to a device on a network and is used to route packets between networks across the internet. A device's IP address can change when it joins a different network, while its MAC address normally stays the same. Within a local network, ARP is used to find the MAC address that belongs to a given IPv4 address."
+  },
+  {
+    "id": 6,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is a firewall, and what is the difference between a stateless and a stateful firewall?",
+    "explanation": "A firewall controls which network traffic is allowed in or out according to a set of rules, for example allowing port 443 from anywhere but SSH only from the office network. A stateless firewall judges each packet on its own using fields like source and destination address, port and protocol, which is fast but naive. A stateful firewall tracks active connections, so it can automatically allow the reply packets for a connection that started inside and block unexpected incoming packets that do not belong to any known connection. Firewalls can run on a network device or on each host, such as Windows Defender Firewall or iptables on Linux. A common pitfall is leaving a broad allow rule in place that defeats all the stricter rules after it."
+  },
+  {
+    "id": 7,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "For the address 192.168.1.130/26, what are the network address, broadcast address and number of usable hosts?",
+    "explanation": "A /26 prefix means 26 bits for the network, so the subnet mask is 255.255.255.192 and each subnet has 2 to the power 6, which is 64 addresses. The subnets in the last octet start at 0, 64, 128 and 192, and 130 falls in the block from 128 to 191. So the network address is 192.168.1.128 and the broadcast address is 192.168.1.191. The usable host range is 192.168.1.129 to 192.168.1.190, which gives 64 minus 2, or 62 usable hosts. Two are subtracted because the network and broadcast addresses cannot be given to a device."
+  },
+  {
+    "id": 8,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "How does QUIC let a phone keep a connection alive when it moves from Wi-Fi to mobile data?",
+    "explanation": "A TCP connection is tied to the four-tuple of IP addresses and ports, so when the phone's IP address changes the old connection is simply dead and the app must reconnect and redo the TLS handshake. QUIC instead identifies a connection by connection IDs carried in every packet, chosen by the endpoints rather than by the network addresses. When packets start arriving from a new address with a known connection ID, the server can continue the same session after a quick path check that the new address really belongs to the client. Because QUIC runs over UDP in user space, this logic could be shipped in apps and browsers without changing operating system kernels or middleboxes. The result is that a video or download keeps going across a network change instead of stalling."
+  },
+  {
+    "id": 9,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "What is the TTL field in an IP packet, and why does it exist?",
+    "explanation": "TTL, time to live, is a counter in the IP header that every router decreases by one before forwarding the packet. When it reaches zero, the router discards the packet and usually sends an ICMP Time Exceeded message back to the sender. Its purpose is to stop a packet from looping forever if routes are misconfigured. In IPv6 the same field is called the hop limit, and traceroute relies on it to discover each router along a path."
+  },
+  {
+    "id": 10,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "What does the ping command do, and which protocol does it use?",
+    "explanation": "Ping checks whether a host can be reached and measures the round-trip time to it. It sends ICMP echo request messages and waits for echo replies, reporting the time taken and how many packets were lost. It works at the network layer, so it has no port number, and it tests basic IP reachability rather than whether a particular service such as a web server is running. A failed ping does not always mean the host is down, because many firewalls block ICMP. For example, ping 8.8.8.8 working while ping google.com fails points to a DNS problem rather than a broken connection."
+  }
+]

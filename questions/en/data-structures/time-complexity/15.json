@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "How does the number of `<` comparisons this selection sort makes on a list of n values that is already sorted compare with the number on a list in reverse order?\n```python\ndef selection_sort(xs):\n    n = len(xs)\n    for i in range(n - 1):\n        m = i\n        for j in range(i + 1, n):\n            if xs[j] < xs[m]:\n                m = j\n        xs[i], xs[m] = xs[m], xs[i]\n```",
+    "options": [
+      "0 for the sorted list and $n(n-1)/2$ for the reversed one",
+      "$n - 1$ for the sorted list and $n(n-1)/2$ for the reversed one",
+      "It is $n(n-1)/2$ for both lists",
+      "$n(n-1)/2$ for the sorted list and $n^2$ for the reversed one"
+    ],
+    "answer": 2,
+    "explanation": "Neither loop has an early exit, so the comparison runs $(n-1) + (n-2) + \\dots + 1 = n(n-1)/2$ times whatever the order of the values. Best case and worst case are the same."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Let $T(n)$ be the number of `work()` calls made by `solve(n)`. Which recurrence describes it?\n```python\ndef solve(n):\n    if n <= 1:\n        return\n    for i in range(n):\n        for j in range(n):\n            work()\n    solve(n // 4)\n    solve(n // 4)\n    solve(n // 4)\n```",
+    "options": [
+      "$T(n) = 3T(n/4) + n$",
+      "$T(n) = 3T(n/4) + n^2$",
+      "$T(n) = T(3n/4) + n^2$",
+      "$T(n) = 4T(n/3) + n^2$"
+    ],
+    "answer": 1,
+    "explanation": "The nested loops call `work()` $n^2$ times, and there are three recursive calls, each on an input of a quarter of the size."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Appending to a dynamic array is said to take amortised $O(1)$ time. What does that claim mean?",
+    "options": [
+      "Any sequence of n appends takes $O(n)$ time in total, although a single append may take much longer",
+      "Every single append takes constant time",
+      "An append takes constant time only as long as the array never has to grow",
+      "An append takes constant time on average over random inputs, but some sequences of n appends take $\\Theta(n^2)$ time"
+    ],
+    "answer": 0,
+    "explanation": "Amortised cost is the total cost of a worst-case sequence shared out over its operations. An append that triggers a copy is slow, but such appends are rare enough that n appends still cost $O(n)$ together."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Each call of `quarter` does a constant amount of work besides its four recursive calls. How does the running time of `quarter(n)` grow?\n```python\ndef quarter(n):\n    if n <= 1:\n        return\n    quarter(n // 2)\n    quarter(n // 2)\n    quarter(n // 2)\n    quarter(n // 2)\n```",
+    "options": [
+      "$\\Theta(n)$",
+      "$\\Theta(4^n)$",
+      "$\\Theta(n^2)$",
+      "$\\Theta(n \\log n)$"
+    ],
+    "answer": 2,
+    "explanation": "$T(n) = 4T(n/2) + 1$. Here $n^{\\log_2 4} = n^2$ grows faster than the constant extra work, so the master theorem gives $\\Theta(n^2)$."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "The outer counter doubles while the inner one moves in steps of `i`. How does the value returned by `sweep(n)` grow?\n```python\ndef sweep(n):\n    count = 0\n    i = 1\n    while i < n:\n        j = i\n        while j < n:\n            j += i\n            count += 1\n        i *= 2\n    return count\n```",
+    "options": [
+      "$\\Theta(\\log^2 n)$",
+      "$\\Theta(n \\log n)$",
+      "$\\Theta(n^2)$",
+      "$\\Theta(n)$"
+    ],
+    "answer": 3,
+    "explanation": "For each `i` the inner loop runs about n/i times, and `i` takes the values 1, 2, 4, 8, .... The total n + n/2 + n/4 + ... stays below 2n, so it is linear."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Each pass adds the number of bits that change when a binary counter goes from `value` to `value + 1`. What is printed?\n```python\nflips = 0\nfor value in range(20):\n    flips += bin(value ^ (value + 1)).count(\"1\")\nprint(flips)\n```",
+    "options": [
+      "38",
+      "100",
+      "40",
+      "20"
+    ],
+    "answer": 0,
+    "explanation": "The lowest bit flips on all 20 increments, the next on 10 of them, then 5, 2 and 1. 20 + 10 + 5 + 2 + 1 = 38, fewer than 2 flips per increment on average."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A list of 20 values is all different, except that its last two values are equal. What is `checks` when `has_duplicate` returns?\n```python\ndef has_duplicate(xs):\n    checks = 0\n    for i in range(len(xs)):\n        for j in range(i + 1, len(xs)):\n            checks += 1\n            if xs[i] == xs[j]:\n                return True, checks\n    return False, checks\n```",
+    "options": [
+      "380",
+      "189",
+      "190",
+      "19"
+    ],
+    "answer": 2,
+    "explanation": "The last two positions form the very last pair the loops reach, so every pair is checked: 20 x 19 / 2 = 190. A duplicate found late saves nothing."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "How many calls of `down` are made in all, counting the first one?\n```python\ndef down(n):\n    if n == 0:\n        return\n    down(n - 1)\n\ndown(10)\n```",
+    "options": [
+      "11",
+      "20",
+      "10",
+      "55"
+    ],
+    "answer": 0,
+    "explanation": "The argument takes the values 10, 9, 8, ..., 1, 0. That is 11 values, the last one being the call that stops the chain."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Which list puts these four running times in order from the slowest-growing to the fastest-growing?",
+    "options": [
+      "$n \\log n$, $n^{1.5}$, $n \\log^2 n$, $n^2 / \\log n$",
+      "$n \\log n$, $n \\log^2 n$, $n^{1.5}$, $n^2 / \\log n$",
+      "$n^{1.5}$, $n \\log n$, $n \\log^2 n$, $n^2 / \\log n$",
+      "$n \\log n$, $n \\log^2 n$, $n^2 / \\log n$, $n^{1.5}$"
+    ],
+    "answer": 1,
+    "explanation": "Divide each by n: $\\log n$, $\\log^2 n$, $\\sqrt{n}$ and $n / \\log n$. Powers of a logarithm grow more slowly than $\\sqrt{n}$, and $n / \\log n$ grows faster than $\\sqrt{n}$."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "`build(0, n)` makes about 2n calls in all. What is the greatest number of calls that are on the call stack at the same moment, as a function of n?\n```python\ndef build(lo, hi):\n    if hi - lo <= 1:\n        return\n    mid = (lo + hi) // 2\n    build(lo, mid)\n    build(mid, hi)\n```",
+    "options": [
+      "$\\Theta(n \\log n)$",
+      "$\\Theta(1)$",
+      "$\\Theta(n)$",
+      "$\\Theta(\\log n)$"
+    ],
+    "answer": 3,
+    "explanation": "Every nested call works on half the range of its caller, so a chain of calls is about $\\log_2 n$ deep. The two halves are handled one after the other, never together."
+  }
+]

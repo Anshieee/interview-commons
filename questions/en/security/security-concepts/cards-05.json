@@ -1,0 +1,72 @@
+[
+  {
+    "id": 1,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Why do parameterised queries stop SQL injection when escaping user input often fails?",
+    "explanation": "SQL injection happens because user input is pasted into the text of a query, so the database cannot tell which parts are code and which are data. Escaping tries to neutralise special characters, but the rules differ between databases, character sets and contexts, such as numbers without quotes or column names, so it is easy to miss one case. With a parameterised query, the query text with placeholders is sent separately from the values, and the database parses the structure first and then only fills in the values as data. Whatever the user types, even a quote followed by OR 1=1, it can never change the query's structure. Parameters cannot be used for table or column names, so those must come from a fixed allow-list in your code."
+  },
+  {
+    "id": 2,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "On a cafe Wi-Fi protected by a WPA2 password that everyone knows, can other customers read your traffic?",
+    "explanation": "WPA2-Personal does give each client its own session keys, but those keys are derived from the shared password and from values exchanged in the four-way handshake, which are sent in the clear. So anyone who knows the password and captures your handshake, which they can force by briefly disconnecting you, can calculate your keys and decrypt your Wi-Fi traffic. An attacker can also set up an evil twin access point with the same name and password, and devices may join it. WPA3 uses a different handshake, SAE, which stops this kind of passive decryption, and enterprise Wi-Fi uses separate credentials per user. Either way, the practical protection is to rely on HTTPS or a VPN rather than on the Wi-Fi encryption."
+  },
+  {
+    "id": 3,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "What is the difference between a signed JWT and an encrypted JWT, and when would you need encryption?",
+    "explanation": "A normal JWT is signed, which is called JWS: anyone can decode the header and payload because they are only Base64URL-encoded, but no one can change them without breaking the signature. So signing gives integrity and proves who issued the token, but not secrecy. An encrypted JWT, called JWE, encrypts the payload so only the holder of the right key can read it. You need encryption when the token carries data the client or anyone in between should not see, such as personal details passed between services through a browser. Most of the time the better design is simply to keep sensitive data out of the token and put only an ID in it, because JWE adds complexity and key management."
+  },
+  {
+    "id": 4,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "How does a digital signature work, and what does it prove?",
+    "explanation": "To sign a message, the sender computes a hash of it and transforms that hash with their private key, producing the signature. The receiver recomputes the hash and checks it against the signature using the sender's public key. If they match, the receiver knows the message came from the holder of that private key and was not changed on the way, which gives authenticity and integrity, and the signer cannot easily deny having signed it. A signature does not hide the message, so it gives no confidentiality on its own. Its strength depends on the public key really belonging to the claimed sender, which is what certificates are for."
+  },
+  {
+    "id": 5,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "How does a browser find out that a certificate has been revoked, and why is this hard to do well?",
+    "explanation": "When a private key leaks, the certificate authority can revoke the certificate before it expires. The first method is a certificate revocation list, a signed list of revoked serial numbers, but these lists grow large and are downloaded rarely. The second is OCSP, where the client asks the CA whether one certificate is still good, which adds a network request, slows the handshake and tells the CA which sites you visit. If the OCSP server is unreachable, most browsers fail open and accept the certificate anyway, which weakens the whole idea. OCSP stapling fixes much of this by having the web server fetch a fresh signed OCSP answer and attach it to the handshake, and the industry is also moving to short-lived certificates so revocation matters less."
+  },
+  {
+    "id": 6,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Your login page is being hit by thousands of password guesses per minute from many IP addresses. What can you do?",
+    "explanation": "This is a credential stuffing or brute-force attack, often using passwords leaked from other sites. Rate limiting by IP alone is weak when the attacker uses many addresses, so I would also limit failed attempts per account and slow responses down after repeated failures. A CAPTCHA shown after a few failures stops most automated tools with little cost to real users. Making sure passwords are stored with a slow hash like bcrypt or Argon2 limits damage if the database is ever leaked. Offering two-factor authentication and checking new passwords against lists of known breached ones protects users who reuse passwords."
+  },
+  {
+    "id": 7,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is DNS over HTTPS, and what problem does it solve?",
+    "explanation": "Classic DNS queries travel in plain text over UDP, so your internet provider, the Wi-Fi owner or anyone on the path can see every site name you look up and can even change the answers. DNS over HTTPS sends the same queries inside an encrypted HTTPS connection to a chosen resolver, so they look like ordinary web traffic and cannot be read or tampered with on the way. DNS over TLS does the same on its own port, 853, which is easier for networks to identify. The trade-off is that you move trust to the resolver operator, who still sees all your lookups. It also bypasses local DNS-based controls such as company or school filters, which is why some networks block it."
+  },
+  {
+    "id": 8,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "Your API uses a session cookie and accepts only JSON bodies. A teammate says that means you do not need CSRF protection. Do you agree?",
+    "explanation": "Only partly. A plain HTML form on another site cannot send a body with Content-Type application/json, and a cross-site fetch with that content type triggers a CORS preflight that your server will refuse, so the most common CSRF attacks fail. But the protection is fragile: if the server also parses form-encoded or text/plain bodies, ignores the Content-Type, or has a loose CORS policy that allows credentials from other origins, the attack works again. SameSite Lax or Strict cookies block most cross-site sends in modern browsers, which is a strong layer. For important actions I would still add an explicit defence, such as a CSRF token or a check of the Origin header, rather than relying on a side effect of the content type."
+  },
+  {
+    "id": 9,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "WPA3-Personal replaced the pre-shared key handshake of WPA2 with SAE. What attack does that stop?",
+    "explanation": "In WPA2-Personal, an attacker who captures the four-way handshake when any device joins the network can take it home and try millions of password guesses offline with a GPU, with no further contact with the network. That makes a short or common Wi-Fi password, like a phone number, crackable in hours. WPA3's Simultaneous Authentication of Equals is a password-authenticated key exchange, so a captured exchange does not give the attacker anything to test guesses against offline; each guess requires a fresh live attempt with the access point, which can be noticed and slowed. It also gives forward secrecy, so learning the password later does not decrypt traffic recorded earlier. A strong password is still important, and the benefit only applies when the network does not fall back to WPA2 in mixed mode."
+  },
+  {
+    "id": 10,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "A junior developer says the API key in a config file is safe because it is Base64-encoded. How would you explain why it is not?",
+    "explanation": "Base64 is an encoding, not encryption: it just turns bytes into letters, digits and a few symbols so they can travel safely in text formats like JSON or HTTP headers. There is no key involved, so anyone can reverse it instantly, for example the string c2VjcmV0 decodes to secret with one command or any online tool. Encryption is different because without the right key the output cannot be turned back. So a Base64-encoded secret is exactly as exposed as the plain secret. The real fix is to keep secrets out of the code and config files altogether and load them from environment variables or a secrets manager."
+  }
+]

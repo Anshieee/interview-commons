@@ -1,0 +1,128 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A table has three candidate keys and one of them is chosen as the primary key. What are the other two called?",
+    "options": [
+      "Surrogate keys",
+      "Partial keys",
+      "Alternate keys",
+      "Foreign keys"
+    ],
+    "answer": 2,
+    "explanation": "Candidate keys that are not picked as the primary key are called alternate keys."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Relation R(A, B, C) has the dependencies AB → C and C → B. What is the highest normal form it is in?",
+    "options": [
+      "1NF",
+      "3NF",
+      "BCNF",
+      "2NF"
+    ],
+    "answer": 1,
+    "explanation": "The keys are AB and AC; C → B has a left side that is not a super key, so BCNF fails, but B is a prime attribute, so 3NF holds."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A Citizen table has three candidate keys: citizenship_no, passport_no and national_id. How many of them can be made the primary key?",
+    "options": [
+      "Exactly one",
+      "Any two",
+      "All three",
+      "None, as they are all alternate keys"
+    ],
+    "answer": 0,
+    "explanation": "A table has only one primary key; one candidate key is chosen and the other two become alternate keys."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Emp(EmpID, DeptID, DeptName) has the key EmpID, with EmpID → DeptID and DeptID → DeptName. What is the highest normal form it satisfies?",
+    "options": [
+      "1NF",
+      "3NF",
+      "BCNF",
+      "2NF"
+    ],
+    "answer": 3,
+    "explanation": "With a single-attribute key there can be no partial dependency, so it is in 2NF; DeptName depends on EmpID through DeptID, a transitive dependency, so it is not in 3NF."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A table uses an auto-increment number with no business meaning as its primary key. What is this kind of key called?",
+    "options": [
+      "A natural key",
+      "A foreign key",
+      "A composite key",
+      "A surrogate key"
+    ],
+    "answer": 3,
+    "explanation": "A surrogate key is made up by the system just to identify rows, unlike a natural key taken from real data."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A Contact table stores two phone numbers, separated by a comma, inside one Phone cell. Which normal form does this break?",
+    "options": [
+      "BCNF",
+      "1NF",
+      "3NF",
+      "2NF"
+    ],
+    "answer": 1,
+    "explanation": "1NF needs every cell to hold a single atomic value, and a list of numbers in one cell breaks that."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Relation R(A, B, C, D, E) has exactly two candidate keys, {A} and {B}. How many super keys does R have?",
+    "options": [
+      "8",
+      "24",
+      "16",
+      "32"
+    ],
+    "answer": 1,
+    "explanation": "A super key is any set containing A or B. All subsets number 2^5 = 32; those with neither A nor B are the subsets of {C, D, E}, 2^3 = 8; so 32 - 8 = 24."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Account.branch_code refers to Branch.code with ON DELETE CASCADE. What happens when a Branch row still used by three accounts is deleted?",
+    "options": [
+      "The three matching Account rows are deleted too",
+      "The delete is rejected",
+      "The three branch_code values are set to NULL",
+      "The Account rows stay unchanged"
+    ],
+    "answer": 0,
+    "explanation": "CASCADE carries the delete to the child rows; rejection is RESTRICT and NULL is SET NULL."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A single Sales table repeats each customer's address on every invoice. Changing one customer's address needs many rows updated, and a missed row leaves two different addresses. What is this problem called?",
+    "options": [
+      "Insertion anomaly",
+      "Deletion anomaly",
+      "Update anomaly",
+      "Lost update"
+    ],
+    "answer": 2,
+    "explanation": "Redundant copies that must all be changed together cause an update (modification) anomaly."
+  }
+]

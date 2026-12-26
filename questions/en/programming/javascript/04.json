@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this program log?\n```js\nconst queue = [5];\nconsole.log(queue + 1, queue - 1, queue * \"2\");\n```",
+    "options": [
+      "`51 4 10`",
+      "`6 4 10`",
+      "`5,1 4 10`",
+      "`51 NaN NaN`"
+    ],
+    "answer": 0,
+    "explanation": "`+` turns the array into the string `\"5\"` and joins it with 1, giving `\"51\"`. `-` and `*` need numbers, so `[5]` becomes 5: `5 - 1 = 4` and `5 * 2 = 10`."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "What does this code log?\n```js\nconst ledger = {};\nconst keyA = { id: 1 };\nconst keyB = { id: 2 };\nledger[keyA] = \"first\";\nledger[keyB] = \"second\";\nconsole.log(ledger[keyA], Object.keys(ledger).length);\n```",
+    "options": [
+      "`first 2`",
+      "`second 1`",
+      "`undefined 0`",
+      "`second 2`"
+    ],
+    "answer": 1,
+    "explanation": "Property names of a plain object are strings, and both objects turn into the same string `\"[object Object]\"`. The second assignment overwrites the first, leaving one key."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What is logged?\n```js\nconst marks = [3, 1, 2];\nconst ranked = marks.sort((a, b) => b - a);\nranked.push(0);\nconsole.log(marks.join(\"\"), ranked === marks);\n```",
+    "options": [
+      "`3210 true`",
+      "`3120 true`",
+      "`321 false`",
+      "`312 false`"
+    ],
+    "answer": 0,
+    "explanation": "`sort` reorders the array in place and returns that same array, not a copy. `ranked` and `marks` are one array, so the pushed 0 shows in both."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this code log?\n```js\nfunction frame({ width = 10, height = width * 2 } = {}) {\n  return width + \"x\" + height;\n}\nconsole.log(frame(), frame({ width: 3 }), frame({ height: 1 }));\n```",
+    "options": [
+      "`10x20 3x20 10x1`",
+      "Nothing: a TypeError is thrown",
+      "`10x20 3x6 10x20`",
+      "`10x20 3x6 10x1`"
+    ],
+    "answer": 3,
+    "explanation": "With no argument the parameter defaults to `{}`, so both inner defaults apply. Defaults are worked out from left to right, so `height` can use the `width` already set: `3 * 2 = 6`."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this program log, line by line?\n```js\nconsole.log(greet());\ntry {\n  console.log(wave());\n} catch (err) {\n  console.log(err.name);\n}\nfunction greet() {\n  return \"hello\";\n}\nvar wave = function () {\n  return \"bye\";\n};\n```",
+    "options": [
+      "`hello` then `bye`",
+      "`hello` then `ReferenceError`",
+      "`hello` then `TypeError`",
+      "`undefined` then `TypeError`"
+    ],
+    "answer": 2,
+    "explanation": "A function declaration is hoisted whole, so `greet()` works before its line. `var wave` is hoisted only as `undefined`, and calling `undefined` is a `TypeError`."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "What does this program log?\n```js\nconst blank = null;\nlet missing;\nconsole.log(typeof blank, typeof missing, typeof NaN, typeof []);\n```",
+    "options": [
+      "`null undefined NaN array`",
+      "`null undefined number object`",
+      "`object undefined number object`",
+      "`object undefined NaN array`"
+    ],
+    "answer": 2,
+    "explanation": "`typeof null` is `\"object\"`, a long-standing quirk. `NaN` is a value of the number type, and an array is an object; `typeof` has no `\"array\"` or `\"null\"` result."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this code log?\n```js\nlet stock;\nconst empty = null;\nconsole.log(stock + 5, empty + 5, stock == empty, stock === empty);\n```",
+    "options": [
+      "`NaN NaN true false`",
+      "`5 5 true false`",
+      "`NaN 5 true false`",
+      "`NaN 5 false false`"
+    ],
+    "answer": 2,
+    "explanation": "A variable with no value is `undefined`, which becomes `NaN` in arithmetic, while `null` becomes 0. `undefined == null` is true, but `===` also compares the types and gives false."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Four string comparisons are logged. What is the output?\n```js\nconst fruit = \"apple\";\nconsole.log(\"b\" > \"a\", \"B\" > \"a\", fruit < \"apricot\", \"2\" < \"12\");\n```",
+    "options": [
+      "`true true true false`",
+      "`true false true false`",
+      "`true false false false`",
+      "`true false true true`"
+    ],
+    "answer": 1,
+    "explanation": "Strings are compared by character codes from the left. Capital letters come before small ones, so `\"B\" > \"a\"` is false; `\"apple\"` and `\"apricot\"` first differ at `p` against `r`; and `\"2\" < \"12\"` compares `\"2\"` with `\"1\"`, which is false."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "What does this code log?\n```js\nfunction makeTally() {\n  let hits = 0;\n  return () => ++hits;\n}\nconst north = makeTally();\nconst south = makeTally();\nnorth();\nnorth();\nsouth();\nconsole.log(north(), south());\n```",
+    "options": [
+      "`4 5`",
+      "`1 1`",
+      "`3 3`",
+      "`3 2`"
+    ],
+    "answer": 3,
+    "explanation": "Every call of `makeTally` creates a separate `hits`. The logged calls are the third call of `north` and the second call of `south`."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "What is logged?\n```js\nconst sides = [2, 3, 4];\nconst squares = sides.map((s) => s * s);\nconst nothing = sides.forEach((s) => s * s);\nconsole.log(squares.join(\",\"), nothing);\n```",
+    "options": [
+      "`4,9,16 null`",
+      "`4,9,16 undefined`",
+      "`4,9,16 4,9,16`",
+      "`2,3,4 undefined`"
+    ],
+    "answer": 1,
+    "explanation": "`map` returns a new array holding the callback's results. `forEach` only runs the callback and always returns `undefined`."
+  }
+]

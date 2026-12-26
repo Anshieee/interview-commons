@@ -1,0 +1,79 @@
+[
+  {
+    "id": 1,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is the Prototype pattern?",
+    "explanation": "The Prototype pattern creates new objects by copying an existing object, the prototype, instead of building them from scratch with a constructor. It is useful when creating an object is expensive, for example it needs a database lookup or a complex setup, or when the caller does not know the object's concrete class but has an instance of it. Each class provides a clone method that returns a copy of itself. For example, a drawing app can duplicate any selected shape by calling clone without knowing whether it is a circle or a polygon. The main pitfall is deciding between a shallow and a deep copy, since a shallow copy shares nested objects with the original."
+  },
+  {
+    "id": 2,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "A loan system has eligibility rules such as minimum income, age range and no default in the last two years, and the bank keeps asking for new combinations for different products. How would you model the rules?",
+    "explanation": "If each product gets its own method with nested ifs, the same rules are copied and drift apart. I would use the Specification pattern: each rule is a small object with one method, isSatisfiedBy(applicant), and rules can be combined with and, or and not to build each product's policy. A product's policy then reads almost like the business wording, and each single rule is tested once and reused. A useful extra is to have each rule return a reason when it fails, so the applicant can be told why they were rejected. The cost is another layer of small classes, and if the rules must also be turned into database queries, translating combined specifications into SQL adds real complexity, so I would only add that when needed."
+  },
+  {
+    "id": 3,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Your web framework passes each request through a chain of middleware handlers, and after someone added a new handler, some requests hang without a response. What would you check?",
+    "explanation": "In a chain of responsibility each handler must either produce a response or pass the request to the next handler, and a hang usually means the new handler did neither on some path. A typical cause is an early return or an error branch that forgets to call next, or an asynchronous handler that never awaits or resolves. I would read the new handler's code for every branch, and add a log line or a timer at the start and end of each handler to see where requests stop. A good habit is to make every branch either return a response or call next exactly once, and to add a test that sends a request down each branch. Many frameworks also allow a request timeout, which turns a silent hang into a visible error."
+  },
+  {
+    "id": 4,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "You made the app's configuration a Singleton, and now the unit tests pass one at a time but fail when the whole suite runs. Why, and how would you fix it?",
+    "explanation": "A Singleton is global state that lives for the whole test run, so when one test changes a setting, the next test silently starts with that changed value. The result depends on the order the tests run in, which is why each test passes alone but the suite fails. A quick patch is a reset method called before each test, but that only hides the coupling. The proper fix is to create the configuration once at startup and pass it into the classes that need it through their constructors, so each test can build its own fresh configuration. You still have only one instance in production, but nothing reaches for it through a global access point."
+  },
+  {
+    "id": 5,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "With a dependency injection container, a service registered as a singleton receives a database session that was meant to live for one request. Users start seeing 'session closed' errors or even each other's data. What went wrong?",
+    "explanation": "This is a lifetime mismatch, sometimes called a captive dependency: a long-lived object captured a short-lived one at creation time and keeps it forever. The singleton got the session of the first request, so later requests reuse a session that is closed, or worse, shared across users at the same time. The rule is that an object may depend only on things that live at least as long as it does. The fixes are to make the service request-scoped as well, or to inject a factory or provider so the singleton asks for the current request's session each time it needs one. Many containers can validate scopes at startup and refuse this kind of wiring, and that check is worth turning on."
+  },
+  {
+    "id": 6,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "What is the difference between the Template Method and Strategy patterns?",
+    "explanation": "Both let part of an algorithm vary, but they do it differently. Template Method defines the skeleton of an algorithm in a base class method and lets subclasses override specific steps, so variation comes from inheritance and is fixed when the object is created. Strategy puts the varying algorithm in a separate object behind an interface and passes it in, so variation comes from composition and can be changed at runtime. For example, a report generator with a fixed sequence of load, format and export steps, where subclasses override format, is a template method; a sorter that is given a comparison object is a strategy. Strategy is usually more flexible and easier to test, while Template Method is simpler when the steps are tightly tied to the base class."
+  },
+  {
+    "id": 7,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "Calls to a payment SDK and catches of its exception types are spread over sixty files, and the vendor is releasing a new major version with renamed methods. How should this have been structured, and how do you fix it now?",
+    "explanation": "The SDK should have been hidden behind a wrapper, an adapter, that exposes only the few operations we need in our own words, such as charge and refund, and turns the vendor's exceptions into our own small set of errors. Then a version upgrade would touch one class instead of sixty files. To fix it now, I would first write that adapter against the current version, with tests that cover the calls we really make. Next I would move the sixty call sites onto the adapter one module at a time, which is a safe and mostly mechanical change. Only after no code imports the SDK directly would I upgrade, changing just the adapter and running its tests. The extra cost is one thin layer, which is small compared with the cost of every future upgrade."
+  },
+  {
+    "id": 8,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "Your Order object raises an OrderPlaced event, and a listener sends a confirmation email. Should listeners run immediately inside the database transaction or only after it commits?",
+    "explanation": "If listeners run inside the transaction, they see a consistent state and can make their own database changes atomically with the order, which suits work such as updating a stock count. But side effects that leave the database, like sending an email or calling a payment service, cannot be rolled back, so a later failure leaves the customer with an email for an order that does not exist. Running those listeners after commit avoids that, but now a crash between commit and sending can lose the email. The robust answer is to save the event in an outbox table within the same transaction and have a separate worker deliver it afterwards. So in-transaction listeners are for local database work, and external effects belong after commit, ideally through an outbox."
+  },
+  {
+    "id": 9,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "How is the Observer pattern different from publish-subscribe through an event bus?",
+    "explanation": "In the Observer pattern the observers register directly with the subject, so the subject holds a list of them and calls them itself, usually synchronously and in the same process. In publish-subscribe there is a broker or event bus in the middle: publishers send messages to a topic, subscribers listen on that topic, and neither knows the other exists. This makes pub-sub more loosely coupled and suitable across processes or machines, as with message brokers like Kafka or RabbitMQ, and delivery is often asynchronous. The cost is that the flow is even harder to trace, messages can be delayed, duplicated or lost, and you need to handle those cases. Observer is simpler and fine within one component."
+  },
+  {
+    "id": 10,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "A map game creates a hundred thousand tree objects, and each one loads its own copy of the tree's texture and model, so memory runs out. What would you change?",
+    "explanation": "Almost all of that data is identical between trees of the same kind, and only the position, size and maybe tint differ. The Flyweight idea splits the state into shared intrinsic data, such as the texture and the mesh, kept once per tree type, and small extrinsic data stored per tree or passed in when drawing. So a hundred thousand trees might hold only three shared tree types plus a few numbers each, instead of a hundred thousand textures. In graphics this is very close to instanced rendering, where the GPU draws one model many times with different positions. The cost is that the shared part must be treated as read-only, because changing it changes every tree that uses it."
+  },
+  {
+    "id": 11,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "Your repository methods return an open query object, and now controllers add their own filters and joins to it, so database logic is spread across the codebase. What is wrong, and what would you change?",
+    "explanation": "Returning a query object that callers can keep building leaks the persistence layer, so the repository no longer decides how data is fetched. Query logic ends up in controllers, slow queries are hard to find, and swapping the storage or adding caching becomes almost impossible. I would make repository methods return finished results, such as a list of orders, and give them intention-revealing names like findOverdueOrders or findByCustomer with paging parameters. When many filter combinations are needed, a small criteria or specification object passed into one method keeps the flexibility without exposing the query builder. The cost is writing more repository methods, but every query is now in one place where it can be indexed, tested and reviewed."
+  }
+]

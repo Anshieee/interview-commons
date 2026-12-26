@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "In table `contacts(id, phone, email)` either `phone` or `email` may be NULL. Which query returns the contacts that have exactly one of the two filled in?",
+    "options": [
+      "`SELECT id FROM contacts WHERE phone IS NULL AND email IS NULL`",
+      "`SELECT id FROM contacts WHERE phone IS NULL OR email IS NULL`",
+      "`SELECT id FROM contacts WHERE (phone IS NULL AND email IS NOT NULL) OR (phone IS NOT NULL AND email IS NULL)`",
+      "`SELECT id FROM contacts WHERE phone IS NOT NULL OR email IS NOT NULL`"
+    ],
+    "answer": 2,
+    "explanation": "Exactly one filled in means phone missing and email present, or phone present and email missing. `phone IS NULL OR email IS NULL` also accepts a contact with neither, and `phone IS NOT NULL OR email IS NOT NULL` also accepts a contact with both."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Table `articles(id, title, posted)` feeds a web page that shows 10 articles at a time, newest first; no two articles were posted at the same moment, and the system supports `LIMIT` and `OFFSET`. Which query returns the articles for the third page?",
+    "options": [
+      "`SELECT title FROM articles ORDER BY posted DESC LIMIT 20 OFFSET 10`",
+      "`SELECT title FROM articles ORDER BY posted DESC LIMIT 10 OFFSET 20`",
+      "`SELECT title FROM articles ORDER BY posted DESC LIMIT 10 OFFSET 30`",
+      "`SELECT title FROM articles ORDER BY posted LIMIT 10 OFFSET 20`"
+    ],
+    "answer": 1,
+    "explanation": "Pages one and two hold 20 articles, so page three skips 20 rows and takes the next 10: `LIMIT 10 OFFSET 20`, sorted with the newest first. `OFFSET 30` is page four, `LIMIT 20 OFFSET 10` returns pages two and three together, and ascending order starts from the oldest."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "In table `profiles(id, old_city, new_city)` either city may be NULL, meaning unknown. A profile has changed when the two cities differ or when exactly one of them is NULL; it has not changed when both are NULL. Which query returns the changed profiles?",
+    "options": [
+      "`SELECT id FROM profiles WHERE old_city IS DISTINCT FROM new_city`",
+      "`SELECT id FROM profiles WHERE old_city <> new_city OR old_city IS NULL OR new_city IS NULL`",
+      "`SELECT id FROM profiles WHERE old_city <> new_city`",
+      "`SELECT id FROM profiles WHERE COALESCE(old_city, new_city) <> COALESCE(new_city, old_city)`"
+    ],
+    "answer": 0,
+    "explanation": "`IS DISTINCT FROM` treats NULL as a value: it is true when exactly one side is NULL and false when both are. `<>` is unknown whenever a NULL is involved and misses those changes, the `COALESCE` version makes both sides equal when one is NULL, and adding the two `IS NULL` tests also returns the rows where both are NULL."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Table `lockers(code, floor)` holds codes such as 'AX17' and 'XB2'. Which query returns the codes whose second character is X, whatever their length?",
+    "options": [
+      "`SELECT code FROM lockers WHERE code LIKE '%X%'`",
+      "`SELECT code FROM lockers WHERE code LIKE '_X%'`",
+      "`SELECT code FROM lockers WHERE code LIKE 'X%'`",
+      "`SELECT code FROM lockers WHERE code LIKE '_X'`"
+    ],
+    "answer": 1,
+    "explanation": "`_` stands for exactly one character and `%` for any run of characters, so `'_X%'` means one character, then X, then anything. `'%X%'` accepts an X anywhere, `'X%'` wants it first, and `'_X'` matches only codes of two characters."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Table `stays(id, first_night, last_night)` records each hotel stay by day number, with `first_night` never after `last_night`. Which query returns every stay that includes at least one night from day 10 to day 15?",
+    "options": [
+      "`SELECT id FROM stays WHERE first_night BETWEEN 10 AND 15`",
+      "`SELECT id FROM stays WHERE first_night <= 15 AND last_night >= 10`",
+      "`SELECT id FROM stays WHERE first_night <= 10 AND last_night >= 15`",
+      "`SELECT id FROM stays WHERE first_night >= 10 AND last_night <= 15`"
+    ],
+    "answer": 1,
+    "explanation": "A stay touches the period when it starts on or before day 15 and ends on or after day 10. The other conditions find only the stays that lie wholly inside the period, the stays that start inside it, or the stays that cover all of it."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "In table `sessions(id, user_id, ended_at)` the column `ended_at` stays NULL while a session is still open. Which statement deletes the sessions that have ended and keeps the open ones?",
+    "options": [
+      "`DELETE FROM sessions WHERE ended_at IS NULL`",
+      "`DELETE FROM sessions WHERE ended_at <> NULL`",
+      "`DELETE FROM sessions`",
+      "`DELETE FROM sessions WHERE ended_at IS NOT NULL`"
+    ],
+    "answer": 3,
+    "explanation": "An ended session has a value in `ended_at`, which `IS NOT NULL` tests. `<> NULL` is never true and deletes nothing, `IS NULL` deletes the open sessions, and a `DELETE` with no `WHERE` empties the table."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Tables `web_sales(ref, amount)` and `shop_sales(ref, amount)` have one row per sale, and many sales are for the same amount. Which query returns one row for every sale in either table, so that the amounts can then be added up correctly?",
+    "options": [
+      "`SELECT amount FROM web_sales INTERSECT SELECT amount FROM shop_sales`",
+      "`SELECT amount FROM web_sales UNION SELECT amount FROM shop_sales`",
+      "`SELECT amount FROM web_sales UNION ALL SELECT amount FROM shop_sales`",
+      "`SELECT w.amount FROM web_sales w JOIN shop_sales s ON s.ref = w.ref`"
+    ],
+    "answer": 2,
+    "explanation": "`UNION ALL` keeps every row of both tables. `UNION` removes repeated amounts, so two sales of the same amount would be counted once; `INTERSECT` keeps only the amounts found in both tables, and the join pairs rows instead of stacking them."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Table `emails(id, address)` holds some addresses in several rows, and `id` is unique. Which statement deletes the repeats, keeping for each address only the row with the lowest `id`?",
+    "options": [
+      "`DELETE FROM emails WHERE id NOT IN (SELECT MIN(id) FROM emails GROUP BY address)`",
+      "`DELETE FROM emails WHERE address IN (SELECT address FROM emails GROUP BY address HAVING COUNT(*) > 1)`",
+      "`DELETE FROM emails WHERE id > (SELECT MIN(id) FROM emails)`",
+      "`DELETE FROM emails WHERE id IN (SELECT MIN(id) FROM emails GROUP BY address)`"
+    ],
+    "answer": 0,
+    "explanation": "The subquery returns the lowest `id` of each address, the rows to keep, so every row whose `id` is not in that list is deleted. With `IN` the rows to keep are deleted instead, deleting by repeated address removes every copy, and comparing with the single lowest `id` leaves one row in the whole table."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Table `gadgets(id, name, price)` has a different price in every row, in a system that supports `LIMIT`. Which query returns the names of the three most expensive gadgets?",
+    "options": [
+      "`SELECT name FROM gadgets LIMIT 3`",
+      "`SELECT name FROM gadgets ORDER BY price LIMIT 3`",
+      "`SELECT name FROM gadgets ORDER BY price DESC LIMIT 3`",
+      "`SELECT name FROM gadgets ORDER BY name DESC LIMIT 3`"
+    ],
+    "answer": 2,
+    "explanation": "Sorting by price from high to low and keeping three rows gives the three dearest gadgets. Ascending order gives the three cheapest, `LIMIT 3` without `ORDER BY` gives any three rows, and sorting by name ignores the price."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Table `shipments(id, origin, destination)` has one row per shipment, and many shipments use the same route. Which query lists every different route, meaning every different pair of origin and destination, once?",
+    "options": [
+      "`SELECT COUNT(DISTINCT origin), COUNT(DISTINCT destination) FROM shipments`",
+      "`SELECT DISTINCT origin FROM shipments`",
+      "`SELECT origin, destination FROM shipments`",
+      "`SELECT DISTINCT origin, destination FROM shipments`"
+    ],
+    "answer": 3,
+    "explanation": "`DISTINCT` applies to the whole selected row, so with both columns selected each different pair appears once. Without `DISTINCT` a route repeats for every shipment, and selecting `origin` alone loses the destination."
+  }
+]

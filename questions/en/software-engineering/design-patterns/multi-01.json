@@ -1,0 +1,172 @@
+[
+  {
+    "id": 1,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "A pricing service uses a third-party tax library whose method names and parameter types do not match the `TaxCalculator` interface that the rest of the code expects. Kofi writes a class that implements `TaxCalculator` and translates each call into calls on the library. Which statements about his class are right?",
+    "options": [
+      "The rest of the code can stay unaware of the library's own method names",
+      "Its purpose is to stack extra tax behaviour onto the library at run time",
+      "The pattern requires that only one instance of it exists in the program",
+      "Moving to a different tax library means writing another class of this kind, not editing every caller",
+      "It is an example of the Adapter pattern"
+    ],
+    "answer": [
+      0,
+      3,
+      4
+    ],
+    "explanation": "An Adapter makes an existing class usable through the interface the client expects, so callers depend only on `TaxCalculator`. Stacking behaviour at run time is the Decorator's job, and a single instance is the Singleton's rule."
+  },
+  {
+    "id": 2,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "In which of these patterns does the new object offer the same interface as the object it wraps, so that a caller can use either one without knowing which it has?",
+    "options": [
+      "Proxy",
+      "Facade",
+      "Adapter",
+      "Decorator"
+    ],
+    "answer": [
+      0,
+      3
+    ],
+    "explanation": "A Decorator and a Proxy both implement the interface of the object they wrap, one to add behaviour and the other to control access. An Adapter exists to change the interface, and a Facade offers a new, simpler one over a subsystem."
+  },
+  {
+    "id": 3,
+    "kind": "multi",
+    "difficulty": 3,
+    "text": "Which statements about this Java code are true?\n```java\nabstract class Report {\n    public final String build() {\n        return header() + body() + footer();\n    }\n    protected String header() { return \"H\"; }\n    protected abstract String body();\n    protected String footer() { return \"F\"; }\n}\n\nclass Sales extends Report {\n    protected String body() { return \"S\"; }\n    protected String footer() { return \"\"; }\n}\n```",
+    "options": [
+      "`build` is a template method: it fixes the order of the steps",
+      "`header` and `footer` have default versions that a subclass may replace",
+      "`new Sales().build()` returns `\"HS\"`",
+      "`new Report().build()` returns `\"HF\"`",
+      "`Sales` could override `build` to put the footer first"
+    ],
+    "answer": [
+      0,
+      1,
+      2
+    ],
+    "explanation": "`Sales` keeps the default header, supplies the body and replaces the footer with an empty string, giving `HS`. `build` is `final`, so it cannot be overridden, and `Report` is abstract, so `new Report()` does not compile."
+  },
+  {
+    "id": 4,
+    "kind": "multi",
+    "difficulty": 1,
+    "text": "Which of these Gang of Four patterns belong to the structural group?",
+    "options": [
+      "Strategy",
+      "Bridge",
+      "Adapter",
+      "Factory Method",
+      "Composite"
+    ],
+    "answer": [
+      1,
+      2,
+      4
+    ],
+    "explanation": "Adapter, Composite and Bridge are about how classes and objects are put together, so they are structural. Strategy is behavioural and Factory Method is creational."
+  },
+  {
+    "id": 5,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "A route planner must find routes by fastest time, shortest distance or lowest toll. The user picks one while the program runs, and more ways will be added. Which statements describe a Strategy-based design?",
+    "options": [
+      "The algorithm can be swapped for another while the program is running",
+      "Each routing algorithm sits in its own class behind one shared interface",
+      "The planner has one subclass per algorithm, so the choice is fixed when the planner object is created",
+      "The planner contains a `switch` on the algorithm's name with each algorithm's code in a branch",
+      "The planner holds a reference to the current algorithm and hands the work to it"
+    ],
+    "answer": [
+      0,
+      1,
+      4
+    ],
+    "explanation": "Strategy puts each algorithm behind a common interface and lets the context delegate to whichever one it currently holds. Subclassing the planner fixes the choice by inheritance, and a `switch` inside the planner is the code the pattern removes."
+  },
+  {
+    "id": 6,
+    "kind": "multi",
+    "difficulty": 3,
+    "text": "Which statements about this Python code are true?\n```python\nclass Text:\n    def render(self):\n        return \"hi\"\n\nclass Bold:\n    def __init__(self, inner):\n        self.inner = inner\n    def render(self):\n        return \"b(\" + self.inner.render() + \")\"\n\nclass Upper:\n    def __init__(self, inner):\n        self.inner = inner\n    def render(self):\n        return self.inner.render().upper()\n\na = Upper(Bold(Text())).render()\nb = Bold(Upper(Text())).render()\n```",
+    "options": [
+      "`b` is the string `b(HI)`",
+      "`a` is the string `B(HI)`",
+      "`Bold` and `Upper` act as decorators: each has the same `render` method as the object it wraps",
+      "Adding an `Italic` wrapper would require editing the `Text` class",
+      "`a == b` is `True`"
+    ],
+    "answer": [
+      0,
+      1,
+      2
+    ],
+    "explanation": "In `a` the upper-casing is outermost, so it also changes the `b(` added by `Bold`: `B(HI)`. In `b` only `hi` is upper-cased before `Bold` wraps it: `b(HI)`. A new wrapper is a new class; `Text` stays as it is."
+  },
+  {
+    "id": 7,
+    "kind": "multi",
+    "difficulty": 1,
+    "text": "Which of these pairings of a need with a pattern are correct?",
+    "options": [
+      "Walk through a collection without exposing how it is stored: Mediator",
+      "Give one simple entry point to a complicated subsystem of many classes: Facade",
+      "Let an object change its behaviour when its internal mode changes, without large conditionals: State",
+      "Create a new object by copying an existing one: Builder",
+      "Make a class with an unsuitable interface usable where another interface is expected: Adapter",
+      "Share the unchanging part of many similar small objects to save memory: Flyweight"
+    ],
+    "answer": [
+      1,
+      2,
+      4,
+      5
+    ],
+    "explanation": "Facade, Flyweight, State and Adapter are matched correctly. Walking through a collection is the Iterator pattern, and creating by copying is Prototype."
+  },
+  {
+    "id": 8,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "An `HttpRequest` object has two required fields, the method and the URL, and nine optional ones such as headers, timeout and body. It must not change once created. Which statements about using a Builder for it are right?",
+    "options": [
+      "It avoids a row of constructors with longer and longer parameter lists",
+      "The builder gathers the values step by step and `build()` creates the finished object",
+      "Builder is classed as a structural pattern",
+      "`build()` is a good place to check that the required fields were given",
+      "The finished request needs public setters so that the builder's choices can be changed later"
+    ],
+    "answer": [
+      0,
+      1,
+      3
+    ],
+    "explanation": "A Builder collects many optional values readably and can validate before creating an immutable object, which replaces telescoping constructors. Public setters would break immutability, and Builder is a creational pattern."
+  },
+  {
+    "id": 9,
+    "kind": "multi",
+    "difficulty": 3,
+    "text": "A UI toolkit must create buttons, checkboxes and menus that all match one theme, light or dark, and it must be impossible to mix widgets from two themes by accident. The team uses Abstract Factory. Which statements are right?",
+    "options": [
+      "There is one concrete factory per theme, and it creates every widget of that theme",
+      "A third theme is added by writing a new factory and its widget classes",
+      "A new kind of widget, such as a slider, can be added without touching the existing factories",
+      "Client code depends on the factory interface and the widget interfaces, not on the themed classes"
+    ],
+    "answer": [
+      0,
+      1,
+      3
+    ],
+    "explanation": "Abstract Factory creates whole families through one interface, so a new family is one more factory. A new product kind is its known weak point: the factory interface gains a method, so every existing factory must change."
+  }
+]

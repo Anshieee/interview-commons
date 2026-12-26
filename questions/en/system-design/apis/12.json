@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "The push provider tells Malia's notification service that a device token is no longer registered, because the app was removed from that phone. What should the service do?",
+    "options": [
+      "Keep the token, and try it again with every later campaign",
+      "Send the same notification again with a growing delay between tries",
+      "Switch that user to SMS without asking",
+      "Delete the token from its records, and stop sending to it"
+    ],
+    "answer": 3,
+    "explanation": "The failure is permanent, so no retry can succeed, and removing the token saves a wasted call in every later campaign. Moving someone to another channel without consent is not the service's decision to make."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A short link in Nour's service existed for a year, and then its owner deleted it for good. Which status tells browsers and crawlers that the link is gone and will not come back?",
+    "options": [
+      "410 Gone",
+      "301 Moved Permanently",
+      "503 Service Unavailable",
+      "404 Not Found"
+    ],
+    "answer": 0,
+    "explanation": "410 states that the resource used to exist and has been removed on purpose and permanently. 404 says only that nothing was found, 301 points to a new address, and 503 promises that the service will return."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A user of Tevita's chat app opens a conversation with 300 unread messages, numbered 4,513 to 4,812. What is the most economical correct way for the app to report them as read?",
+    "options": [
+      "One call listing all 300 numbers",
+      "No call: the server treats a message as read once it has been delivered",
+      "One call saying 'read up to 4,812'",
+      "300 calls, one for each message"
+    ],
+    "answer": 2,
+    "explanation": "Messages are read in order, so one high-water mark describes all 300 with a single small call and a single stored value. Separate calls or a full list grow with the backlog, and delivery to a phone does not mean that the user has looked."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Pita's leaderboard page only displays score changes as they happen; the page never sends anything back. It should use ordinary HTTP and reconnect by itself after a drop. Which fits best?",
+    "options": [
+      "Webhooks: the server calls an address that the page listens on",
+      "Short polling: a request every second, whether or not anything changed",
+      "A WebSocket: a two-way channel whose reconnection the page has to code for itself",
+      "Server-Sent Events: a one-way HTTP stream that the browser reopens by itself"
+    ],
+    "answer": 3,
+    "explanation": "Server-Sent Events are made for one-way updates: they run over plain HTTP and the browser's event source reconnects automatically. A WebSocket adds a direction that is never used, polling wastes requests, and a web page cannot receive webhook calls."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Pilar's feed endpoint takes a `limit` parameter, and a faulty client sends `limit=1000000`. What should the API do?",
+    "options": [
+      "Apply a maximum page size, such as 100, and return no more than that",
+      "Return an empty list with 200 OK, so that the client stops asking",
+      "Fail with 500 Internal Server Error, to show that the request was too large",
+      "Return all one million items, since the client asked for them"
+    ],
+    "answer": 0,
+    "explanation": "A server-side maximum protects the database and the network from one bad request and still gives the client useful data. Returning a million items lets any client overload the service, a 500 wrongly blames the server, and an empty 200 is simply false."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "In Rahim's chat app, scrolling up loads older messages 50 at a time while new messages keep arriving. With `offset=50` the second page repeats messages, because the new arrivals have pushed everything down. Message 4812 is the oldest one on screen. Which request avoids the repeats?",
+    "options": [
+      "`GET /conversations/9/messages?offset=50&limit=50&sort=newest`",
+      "`GET /conversations/9/messages?limit=100`, with the first 50 thrown away on the phone",
+      "`GET /conversations/9/messages?page=2&limit=50`",
+      "`GET /conversations/9/messages?before=4812&limit=50`"
+    ],
+    "answer": 3,
+    "explanation": "'Before message 4812' names a fixed place in the conversation, so new arrivals cannot shift it. A page number or an offset counts from the newest message, which keeps moving, and fetching 100 to discard 50 has the same fault."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Kirra's `POST /login` is limited to 1,000 attempts a minute per IP address. An attacker uses 5,000 addresses to guess passwords for one account. Which extra limit stops this best?",
+    "options": [
+      "A limit on failed attempts per account, such as 5 in 15 minutes",
+      "A limit on the size of each login request",
+      "A lower limit of 100 attempts a minute per IP address",
+      "A limit of 1,000 successful logins a minute for the whole service"
+    ],
+    "answer": 0,
+    "explanation": "The attack is spread over addresses but aimed at one account, so the count has to be kept per account. Even at 100 per address, 5,000 addresses allow 500,000 guesses a minute; request size is irrelevant, and a cap on successful logins blocks real users, not guesses."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A client of Aigerim's API has used up its quota of 100 requests a minute and sends one more. Which response is right?",
+    "options": [
+      "200 OK, with an empty list of results",
+      "403 Forbidden, with an empty body",
+      "429 Too Many Requests, with a `Retry-After` header",
+      "503 Service Unavailable, with no extra headers at all"
+    ],
+    "answer": 2,
+    "explanation": "429 says that this client has sent too much, and `Retry-After` says when to try again. 503 blames the server, 403 suggests that waiting will not help, and a 200 makes the client believe that the call worked."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Davina's API accepts up to 1,000 notifications in one `POST /notifications/batch`, and the items are independent of each other. In one batch of 1,000, 3 phone numbers are invalid. Which response is best?",
+    "options": [
+      "500 Internal Server Error, so that the client sends the whole batch again",
+      "A success status with one result per item: 997 accepted and the 3 failures named",
+      "200 OK with the single word 'accepted', the 3 bad items being dropped silently",
+      "400 Bad Request for the whole batch, so that nothing is sent until all 1,000 are valid"
+    ],
+    "answer": 1,
+    "explanation": "Independent items should succeed or fail one by one, and the client needs to know which 3 failed and why. Refusing all 1,000 delays 997 good messages, a bare 'accepted' hides the failures, and a 500 blames the server and invites a resend that duplicates the 997."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "On pull-to-refresh, Sakura's feed app already holds every post up to id 881, and post ids rise with time. Which request fetches only what is new?",
+    "options": [
+      "`GET /feed?limit=50`, which returns the newest 50 posts again in full",
+      "`POST /feed/refresh`, which rebuilds the whole feed on the server",
+      "`GET /feed?since_id=881`, which returns the posts newer than 881, or an empty list",
+      "`GET /feed?offset=881`, which skips the first 881 posts in the list"
+    ],
+    "answer": 2,
+    "explanation": "Telling the server the newest id already held lets it return just the difference, which is often nothing. Fetching the newest 50 again resends posts the app has, an offset counts positions and not ids, and a full rebuild does far more work than the refresh needs."
+  }
+]

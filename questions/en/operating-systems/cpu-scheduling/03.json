@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Under preemptive priority scheduling (priority 1 is the highest), count a context switch whenever the CPU passes from one process to a different one, leaving out the first dispatch and the final exit.\n| Process | Arrival time (ms) | Burst time (ms) | Priority |\n| --- | --- | --- | --- |\n| P1 | 0 | 7 | 4 |\n| P2 | 2 | 2 | 2 |\n| P3 | 3 | 3 | 1 |\n| P4 | 9 | 1 | 3 |\nHow many context switches are there?",
+    "options": [
+      "7",
+      "6",
+      "3",
+      "5"
+    ],
+    "answer": 1,
+    "explanation": "Gantt chart: P1 0-2, P2 2-3, P3 3-6, P2 6-7, P1 7-9, P4 9-10, P1 10-13. P1 is preempted by P2 and by P4, and P2 by P3; each preemption costs a switch away and, later, a switch back, giving 6 in all."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A process arrives at t = 4 ms, needs 6 ms of CPU in total, does no I/O, and completes at t = 19 ms. What is its waiting time?",
+    "options": [
+      "9 ms",
+      "10 ms",
+      "13 ms",
+      "15 ms"
+    ],
+    "answer": 0,
+    "explanation": "Turnaround time is 19 - 4 = 15 ms. Waiting time is turnaround minus burst: 15 - 6 = 9 ms."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "The same four processes are scheduled twice on one CPU: once first come, first served, and once with non-preemptive shortest job first.\n| Process | Arrival time (ms) | Burst time (ms) |\n| --- | --- | --- |\n| P1 | 0 | 7 |\n| P2 | 1 | 5 |\n| P3 | 2 | 1 |\n| P4 | 3 | 2 |\nHow much lower is the average waiting time under shortest job first?",
+    "options": [
+      "7 ms",
+      "4.75 ms",
+      "3.75 ms",
+      "1.75 ms"
+    ],
+    "answer": 3,
+    "explanation": "FCFS (P1 0-7, P2 7-12, P3 12-13, P4 13-15) gives waits of 0, 6, 10 and 10 ms, average 6.5. SJF (P1 0-7, P3 7-8, P4 8-10, P2 10-15) gives 0, 9, 5 and 5 ms, average 4.75. The difference is 1.75 ms."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Response time is measured from arrival to the first moment a process gets the CPU. Four processes are queued at time 0, in the order shown, under round robin with a quantum of 3 ms.\n| Process | Burst time (ms) |\n| --- | --- |\n| P1 | 5 |\n| P2 | 2 |\n| P3 | 7 |\n| P4 | 3 |\nWhat is the average response time?",
+    "options": [
+      "4 ms",
+      "3 ms",
+      "7.25 ms",
+      "4.5 ms"
+    ],
+    "answer": 0,
+    "explanation": "The first turns start at 0, 3, 5 and 8 ms, because P2 needs only 2 ms of its quantum. The average is 16 / 4 = 4 ms."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Four jobs are ready at time 0 on a first-come, first-served CPU. Their run times, in queue order, are 20, 2, 3 and 3 ms. If the 20 ms job is moved from the front of the queue to the back, and the other three keep their order, by how much does the average waiting time fall?",
+    "options": [
+      "13 ms",
+      "52 ms",
+      "3.75 ms",
+      "16.75 ms"
+    ],
+    "answer": 0,
+    "explanation": "With the long job first the waits are 0, 20, 22 and 25 ms, an average of 16.75 ms. With it last they are 0, 2, 5 and 8 ms, an average of 3.75 ms. The fall is 16.75 - 3.75 = 13 ms."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A highest-response-ratio-next scheduler picks the waiting process with the largest value of (time waited + burst time) / burst time. The CPU becomes free at t = 20 ms with these four processes waiting.\n| Process | Arrival time (ms) | Burst time (ms) |\n| --- | --- | --- |\n| P1 | 2 | 12 |\n| P2 | 10 | 4 |\n| P3 | 18 | 2 |\n| P4 | 16 | 8 |\nWhich process runs next?",
+    "options": [
+      "P1",
+      "P2",
+      "P4",
+      "P3"
+    ],
+    "answer": 1,
+    "explanation": "At t = 20 the ratios are P1 (18 + 12) / 12 = 2.5, P2 (10 + 4) / 4 = 3.5, P3 (2 + 2) / 2 = 2 and P4 (4 + 8) / 8 = 1.5. P2 has the largest."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A scheduler always runs the ready task with the highest priority, and on this system a LARGER number means a HIGHER priority. All tasks are ready at time 0 and none is interrupted.\n| Task | Run time (s) | Priority |\n| --- | --- | --- |\n| backup | 4 | 1 |\n| email | 2 | 5 |\n| video | 6 | 3 |\n| index | 3 | 2 |\nIn what order do the tasks run?",
+    "options": [
+      "email, index, backup, video",
+      "backup, email, video, index",
+      "email, video, index, backup",
+      "backup, index, video, email"
+    ],
+    "answer": 2,
+    "explanation": "Larger numbers go first here, so the order follows the priorities 5, 3, 2, 1: email, video, index, backup. Run time plays no part."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A preemptive priority scheduler treats a smaller number as a higher priority. A process with priority number 2 is running when a new process with priority number 4 arrives. What happens to the new process?",
+    "options": [
+      "It is refused admission until the CPU is idle",
+      "It joins the ready queue and the running process keeps the CPU",
+      "It preempts the running process at once",
+      "It is moved to the waiting (blocked) state"
+    ],
+    "answer": 1,
+    "explanation": "Preemption happens only when the newcomer outranks the running process. Number 4 is a lower priority than number 2, so the new process simply waits in the ready queue."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "One table of processes is run under non-preemptive shortest job first (SJF) and again under shortest remaining time first (SRTF).\n| Process | Arrival time (ms) | Burst time (ms) |\n| --- | --- | --- |\n| P1 | 0 | 6 |\n| P2 | 1 | 3 |\n| P3 | 2 | 1 |\n| P4 | 5 | 2 |\nBy how much is the average turnaround time lower under SRTF?",
+    "options": [
+      "6.5 ms",
+      "4.75 ms",
+      "1.75 ms",
+      "7 ms"
+    ],
+    "answer": 2,
+    "explanation": "SJF: P1 0-6, P3 6-7, P4 7-9, P2 9-12, turnarounds 6, 11, 5 and 4 ms, average 6.5. SRTF: P1 0-1, P2 1-2, P3 2-3, P2 3-5, P4 5-7, P1 7-12, turnarounds 12, 4, 1 and 2 ms, average 4.75. The gain is 1.75 ms."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Under round robin with a 4 ms quantum, a process needs 17 ms of CPU time in total and never blocks. If other processes are always waiting, how many separate turns on the CPU does it need?",
+    "options": [
+      "17",
+      "6",
+      "4",
+      "5"
+    ],
+    "answer": 3,
+    "explanation": "Four full quanta give 16 ms, and a fifth turn is needed for the last 1 ms: 17 / 4 rounded up is 5."
+  }
+]

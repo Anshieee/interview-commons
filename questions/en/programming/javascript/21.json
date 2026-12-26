@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Words are grouped by their length. What does this program log?\n```js\nconst crops = [\"kiwi\", \"fig\", \"plum\", \"pear\", \"yam\"];\nconst byLength = crops.reduce((acc, w) => {\n  acc[w.length] = [...(acc[w.length] ?? []), w];\n  return acc;\n}, {});\nconsole.log(Object.keys(byLength).length, byLength[4].join(\"\"), byLength[3][1]);\n```",
+    "options": [
+      "`2 kiwiplumpear yam`",
+      "`5 kiwiplumpear yam`",
+      "`2 kiwiplumpear fig`",
+      "`2 pear yam`"
+    ],
+    "answer": 0,
+    "explanation": "Each step replaces the list for that length with a copy that has the new word at the end, so nothing is lost. Length 4 collects kiwi, plum and pear, length 3 collects fig and then yam, which makes 2 keys and puts yam at index 1."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "`cfg` is an object whose `limits` property is another object. Which expression gives a copy whose `limits` can be changed without changing `cfg.limits`?",
+    "options": [
+      "`{ ...cfg }`",
+      "`Object.fromEntries(Object.entries(cfg))`",
+      "`Object.assign({}, cfg)`",
+      "`structuredClone(cfg)`"
+    ],
+    "answer": 3,
+    "explanation": "`structuredClone` makes a deep copy, so the nested object is copied too. The other three copy only the top level, and their `limits` is the same object as `cfg.limits`."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Bids are sorted with a comparator. What does this code log?\n```js\nconst bids = [40, 100, 9];\nbids.sort((a, b) => b - a);\nconsole.log(bids[0], bids.at(-1));\n```",
+    "options": [
+      "`100 40`",
+      "`100 9`",
+      "`40 9`",
+      "`9 100`"
+    ],
+    "answer": 1,
+    "explanation": "`b - a` is negative when `b` is smaller, so larger numbers are placed first: 100, 40, 9. Index 0 holds 100 and `at(-1)` reads the last element, 9."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "The callback counts how often it is called. What does this program log?\n```js\nlet calls = 0;\nconst forecast = [12, 18, 25, 31];\nconst hot = forecast.some((t) => {\n  calls++;\n  return t > 20;\n});\nconsole.log(hot, calls);\n```",
+    "options": [
+      "`true 4`",
+      "`true 1`",
+      "`true 3`",
+      "`false 4`"
+    ],
+    "answer": 2,
+    "explanation": "`some` stops at the first element that passes. 12 and 18 fail and 25 passes, so the callback runs 3 times and 31 is never looked at."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A reducer counts the votes for paint colours. What is logged?\n```js\nconst picks = [\"teal\", \"plum\", \"teal\", \"sand\", \"plum\", \"teal\"];\nconst counts = picks.reduce((acc, colour) => {\n  acc[colour] = (acc[colour] ?? 0) + 1;\n  return acc;\n}, {});\nconsole.log(JSON.stringify(counts));\n```",
+    "options": [
+      "`{\"teal\":1,\"plum\":1,\"sand\":1}`",
+      "`{\"teal\":2,\"plum\":1,\"sand\":0}`",
+      "`{\"plum\":2,\"sand\":1,\"teal\":3}`",
+      "`{\"teal\":3,\"plum\":2,\"sand\":1}`"
+    ],
+    "answer": 3,
+    "explanation": "Each pick adds 1 to its own key, starting from 0 the first time it is seen, so teal reaches 3, plum 2 and sand 1. String keys keep the order in which they were first added, not alphabetical order."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A price is formatted with `toFixed`. What does this snippet log?\n```js\nconst fare = 2.5;\nconst shown = fare.toFixed(1);\nconsole.log(typeof shown, shown + 1, Number(shown) + 1, (1.005).toFixed(2));\n```",
+    "options": [
+      "`string 2.51 3.5 1.00`",
+      "`string 2.51 3.5 1.01`",
+      "`number 3.5 3.5 1.01`",
+      "`string 3.5 3.5 1.00`"
+    ],
+    "answer": 0,
+    "explanation": "`toFixed` returns a string, so `shown + 1` joins text into \"2.51\" and the value must be converted back before adding. 1.005 is stored as a number slightly below 1.005, so it rounds down to \"1.00\"."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "The string starts with two spaces and ends with one. What does this snippet log?\n```js\nconst entry = \"  hi there \";\nconsole.log(entry.trim().length, entry.trimStart().length, entry.trimEnd().length);\n```",
+    "options": [
+      "`8 10 9`",
+      "`7 9 10`",
+      "`8 9 10`",
+      "`8 9 9`"
+    ],
+    "answer": 2,
+    "explanation": "The string has 11 characters: 2 spaces, the 8 of \"hi there\" and 1 space. `trim` leaves 8, `trimStart` removes only the 2 at the front and leaves 9, and `trimEnd` removes only the 1 at the back and leaves 10."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Some decimal fractions are stored exactly and some are not. What does this code log?\n```js\nconsole.log(0.5 + 0.25 === 0.75, 0.1 * 3 === 0.3, 0.1 * 3);\n```",
+    "options": [
+      "`true false 0.3`",
+      "`true false 0.30000000000000004`",
+      "`true true 0.3`",
+      "`false false 0.30000000000000004`"
+    ],
+    "answer": 1,
+    "explanation": "0.5, 0.25 and 0.75 are sums of powers of two, so they are stored exactly and the first comparison is `true`. 0.1 is not, and three times its stored value comes out as 0.30000000000000004."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "One pattern has a plain dot and the other an escaped dot. What does this code log?\n```js\nconst loose = /a.c/;\nconst exact = /a\\.c/;\nconsole.log(loose.test(\"abc\"), exact.test(\"abc\"), exact.test(\"a.c\"), loose.test(\"ac\"));\n```",
+    "options": [
+      "`false false true false`",
+      "`true false true false`",
+      "`true true true false`",
+      "`true false true true`"
+    ],
+    "answer": 1,
+    "explanation": "A plain dot matches any one character, so `loose` matches \"abc\" but not \"ac\", which has nothing between the letters. `\\.` matches only a real full stop, so `exact` matches \"a.c\" and not \"abc\"."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Items and prices are read from a string with `matchAll`. What number is logged?\n```js\nconst bill = \"tea:3 bun:12 jam:5\";\nlet total = 0;\nfor (const [, item, cost] of bill.matchAll(/(\\w+):(\\d+)/g)) {\n  if (item !== \"bun\") total += Number(cost);\n}\nconsole.log(total);\n```",
+    "options": [
+      "`12`",
+      "`035`",
+      "`20`",
+      "`8`"
+    ],
+    "answer": 3,
+    "explanation": "Each match is an array holding the whole match and then the two groups, so the loop skips the first item and names the groups `item` and `cost`. Leaving out the bun, $3 + 5 = 8$; `Number` is needed because captured groups are strings."
+  }
+]

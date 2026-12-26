@@ -1,0 +1,79 @@
+[
+  {
+    "id": 1,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is the telescoping constructor problem, and when is a builder overkill?",
+    "explanation": "The telescoping constructor problem appears when a class has many optional parameters and you write a chain of constructors with one, two, three and more arguments. Calls like new Pizza(12, true, false, true, false) are hard to read and it is easy to swap two booleans of the same type without any compiler error. A builder fixes this with named steps such as size(12).cheese(true).build(), and it can validate everything in build before the object exists. It is overkill for classes with two or three required fields and no optional ones, where a constructor is clearer. In languages with named and default arguments, such as Python or Kotlin, those features usually solve the problem without a builder at all."
+  },
+  {
+    "id": 2,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is the difference between a DAO and a Repository, and does the choice matter in practice?",
+    "explanation": "A Data Access Object is close to the database: typically one per table, with methods that mirror database operations such as insertRow or selectByColumn, and it hides how SQL is run. A Repository is closer to the domain: it acts like an in-memory collection of whole domain objects, often an aggregate with its children, with methods named after business needs, such as findActiveScholarships. So a repository might use several DAOs underneath to rebuild one object. In small CRUD apps the two look almost the same and the naming barely matters. The choice matters when the domain model differs from the table layout, because then the repository is the place that hides that mapping from business code."
+  },
+  {
+    "id": 3,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is the Chain of Responsibility pattern?",
+    "explanation": "In the Chain of Responsibility pattern, a request is passed along a chain of handler objects, and each handler either deals with it or passes it to the next one. The sender does not need to know which handler will finally process the request, and handlers can be added, removed or reordered without changing the sender. Middleware in web frameworks is a common example: a request passes through logging, authentication and rate limiting before reaching the actual handler, and any step can stop it. Another example is a support system that escalates a ticket from the help desk to a supervisor to a manager. The pitfall is that a request can fall off the end unhandled, so a default handler is often added."
+  },
+  {
+    "id": 4,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Why is the Singleton pattern often called an anti-pattern, and what would you use instead?",
+    "explanation": "A singleton is really a global variable wrapped in a class, so any code anywhere can reach it, which hides dependencies because you cannot see from a method's signature that it uses the database connection. It also makes unit tests hard, since tests share its state and you cannot easily replace it with a fake. It mixes two jobs as well, the real work and controlling how many instances exist. The usual alternative is to create one instance at application start-up and pass it to the classes that need it through their constructors, often with a dependency injection container that keeps it as a single shared instance. You still have one object, but the dependency is explicit and replaceable. A true singleton is acceptable for something stateless and truly global, such as a logger."
+  },
+  {
+    "id": 5,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Constructor injection, setter injection and field injection: which would you prefer and why?",
+    "explanation": "Constructor injection is usually preferred because the object cannot be created without its required dependencies, so it is never in a half-ready state, and the fields can be final or read-only. It also makes the dependencies obvious, and a constructor with eight parameters is an honest warning that the class does too much. Setter injection is reasonable for optional dependencies that have a sensible default, but it lets the object exist without them and allows them to change later. Field injection, where a framework writes into private fields through reflection, is short to write but hides dependencies and makes the class impossible to create in a plain unit test without the framework. So use constructors for required dependencies and setters only for truly optional ones."
+  },
+  {
+    "id": 6,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "How do you make a Singleton thread-safe?",
+    "explanation": "The danger is lazy initialisation: if two threads check that the instance is null at the same moment, both may create one, giving two singletons. The simplest fix is eager initialisation, creating the instance when the class is loaded, which the runtime guarantees to do once. If lazy creation is needed, you can synchronise the access method, which is correct but adds locking on every call. Double-checked locking checks for null, locks, and checks again, but in Java it is correct only if the instance field is volatile, otherwise another thread may see a partly constructed object. In Java the holder-class idiom or a single-element enum gives lazy, thread-safe creation without explicit locks."
+  },
+  {
+    "id": 7,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "What is a design pattern, and what are the three main categories?",
+    "explanation": "A design pattern is a named, reusable solution to a problem that keeps recurring in software design, described at the level of classes and their relationships rather than as finished code. The classic catalogue groups patterns into three categories. Creational patterns, such as Factory, Builder and Singleton, deal with how objects are created. Structural patterns, such as Adapter, Decorator and Facade, deal with how classes and objects are combined into larger structures, and behavioural patterns, such as Observer, Strategy and Command, deal with how objects communicate and share responsibility. Their main value is a shared vocabulary, but using a pattern where the problem does not exist only adds complexity."
+  },
+  {
+    "id": 8,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "When is a dependency injection container overkill?",
+    "explanation": "A dependency injection container builds objects and wires their dependencies automatically, which helps when an application has hundreds of classes, several lifetimes such as per request and singleton, and many configurations. For a small script, a command-line tool or a service with a handful of classes, you can just create the objects by hand in the main function and pass them in, which is called pure DI or a composition root. That code is plain, easy to read and fails at compile time instead of at start-up with a reflection error. Containers also add magic: it can be hard to find where an object came from. Remember that dependency injection is the idea of passing dependencies in; the container is only an optional tool for it."
+  },
+  {
+    "id": 9,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What are the advantages and drawbacks of static factory methods compared with constructors?",
+    "explanation": "A static factory method, such as Integer.valueOf or List.of in Java, can have a descriptive name, so fromCelsius and fromFahrenheit can both take a double, which two constructors cannot. It does not have to create a new object every time, so it can return cached instances, and it can return a subclass or a hidden implementation of an interface. The drawbacks are that a class with only private constructors cannot be subclassed, and static factories do not stand out in documentation the way constructors do, so naming conventions like of, from and valueOf help. They also cannot be replaced in tests as easily as an injected factory object. They are a good default for value classes and immutable types."
+  },
+  {
+    "id": 10,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "An Order class has methods ship, cancel and refund, each full of checks like 'if paid and not shipped', and a bug lets an order be refunded twice. What design would you move to?",
+    "explanation": "The real problem is that the allowed transitions are scattered across many conditions, so it is easy to miss one, like refunding an already refunded order. I would make the order's life an explicit state machine: one status value such as Created, Paid, Shipped, Cancelled or Refunded, and one table or set of state classes that says which action is legal from which state. Every action first checks that table and rejects anything not listed, so refund from Refunded fails in one obvious place. To guard against two requests at once, the status change should also be saved with a conditional update, for example update only where status is still Paid. The cost is a little more structure up front, but the rules become readable and testable as a list of transitions."
+  },
+  {
+    "id": 11,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "A screen needs to show the latest exam count. One option is to ask the data object every second whether it changed; the other is to let the object notify the screen. How would you choose?",
+    "explanation": "Asking every second is polling, and letting the object call the screen when its value changes is the Observer approach. Polling is simple and keeps the data object unaware of the screen, but it wastes work when nothing changes and still shows the new value up to a second late. Observer gives an immediate update and no wasted checks, but the data object now keeps a list of listeners, and you must remember to unsubscribe or the screen stays in memory. If changes are frequent and the screen only needs a fresh value now and then, polling at a calm rate can actually be cheaper. If changes are rare and the screen must react at once, Observer is the better fit."
+  }
+]

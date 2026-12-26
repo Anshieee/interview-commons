@@ -1,0 +1,72 @@
+[
+  {
+    "id": 1,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "What is the difference between a forward proxy and a reverse proxy?",
+    "explanation": "A forward proxy sits in front of clients and makes requests to the internet on their behalf; servers see the proxy's address instead of the clients'. Organisations use it to filter websites, cache content or control outbound access. A reverse proxy sits in front of servers and receives requests from the internet on their behalf; clients think they are talking to the real server. It is used for load balancing, TLS termination, caching and hiding the internal servers, and Nginx is a common example. The short way to remember it: a forward proxy acts for the client, and a reverse proxy acts for the server."
+  },
+  {
+    "id": 2,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "When a firewall blocks a connection, it can silently drop the packet or reject it with a reset or ICMP error. Which would you choose for an internet-facing server?",
+    "explanation": "With reject, the client immediately learns that the port is closed and fails fast; with drop, the client hears nothing and waits until its own timeout, often many seconds. For your own internal network, reject is friendlier, because a misconfigured application fails quickly with a clear error instead of hanging. On the internet-facing side many teams prefer drop, because it gives a scanner less information and slows it down, and it avoids sending reply traffic to spoofed source addresses. Drop is not a real security control by itself, though, since a scan still reveals open ports, and it can make debugging harder. A common compromise is to drop unsolicited traffic from the internet and reject inside the network."
+  },
+  {
+    "id": 3,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "Describe the TLS handshake in outline.",
+    "explanation": "The client starts by sending a hello with the TLS versions and cipher suites it supports and a random value. The server replies with its choice of cipher suite and its certificate, which contains its public key and is signed by a certificate authority. The client checks the certificate against its trusted authorities and that the domain name matches, then both sides perform a key exchange, typically Diffie-Hellman, to agree on a shared secret without sending it in the clear. From that secret both derive symmetric session keys and confirm the handshake with finished messages. After that, all application data is encrypted with fast symmetric encryption, because asymmetric cryptography is too slow for bulk data."
+  },
+  {
+    "id": 4,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is a digital certificate, and what role does a certificate authority play?",
+    "explanation": "A digital certificate binds a public key to an identity, such as a domain name, and includes details like the issuer and the validity period. A certificate authority is a trusted organisation that checks that the requester really controls the domain and then signs the certificate with its own private key. Browsers and operating systems ship with a list of trusted root authorities, so they can verify that signature, usually through a chain of intermediate certificates. If the signature is invalid, the certificate has expired or the name does not match, the browser shows a warning. This is what stops an attacker from simply presenting their own key and pretending to be your bank."
+  },
+  {
+    "id": 5,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "A computer shows an IP address starting with 169.254. What does that tell you?",
+    "explanation": "An address in the 169.254.0.0/16 range is a link-local address that the computer gave itself because it could not get an address from a DHCP server. With it, the machine can talk only to other devices on the same local link, not to the internet, since it has no gateway. So the real problem is DHCP: the cable or Wi-Fi association may be down, the DHCP server may be off, or the server may have run out of addresses. A good first step is to check the physical connection and then renew the lease."
+  },
+  {
+    "id": 6,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "What is head-of-line blocking?",
+    "explanation": "Head-of-line blocking happens when the first item in a queue is stuck and every item behind it must wait, even if those items are ready. In TCP, if one segment is lost, the data after it cannot be given to the application until the missing segment is retransmitted, because TCP delivers a single ordered byte stream. In HTTP, sending several requests over one connection in strict order has the same problem at the application level: a slow response delays all the others. Protocols reduce it by multiplexing independent streams, and newer transports built on UDP keep streams separate so that a lost packet only delays the stream it belongs to."
+  },
+  {
+    "id": 7,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "How is HTTPS different from HTTP?",
+    "explanation": "HTTPS is HTTP sent over an encrypted TLS connection. Before any data is exchanged, the server proves its identity with a certificate signed by a trusted certificate authority, and both sides agree on encryption keys. This keeps the data private from anyone on the network, protects it from being changed in transit, and confirms that you are talking to the real site. Plain HTTP sends everything as readable text, so passwords or personal data can be intercepted."
+  },
+  {
+    "id": 8,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Your hosting provider asks you to point www.yoursite.com at their service. Should you create an A record with their IP or a CNAME to the name they give you?",
+    "explanation": "An A record pins the name to one IP address, so if the provider moves your site to another server or changes IPs during maintenance, your site breaks until you update the record. A CNAME points your name at the provider's own host name, so the provider can change the underlying addresses whenever needed and your name follows automatically. The cost of a CNAME is one extra lookup in resolution, which is usually cached and negligible. So for a subdomain like www I would use the CNAME they give. The exception is the bare domain, example.com itself, which cannot be a CNAME; there you use the provider's ALIAS or flattening feature or the stable IPs they publish."
+  },
+  {
+    "id": 9,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "Your college wants to stream a live lecture to 500 computers on the campus LAN. Would you use many unicast streams or one multicast stream?",
+    "explanation": "With unicast, the server sends a separate copy of the stream to every viewer, so 500 viewers of a 4 Mbps stream need about 2 Gbps from the server and across the core links. With multicast, the server sends one stream to a group address, and the switches and routers copy it only toward the ports where someone has joined the group, so the load stays at about 4 Mbps no matter how many watch. The catch is that multicast needs network support: switches need IGMP snooping, or the stream floods every port like a broadcast, and routers between buildings need multicast routing. Multicast is usually UDP, so there is no retransmission and lost packets show as glitches. On a well-configured campus network multicast is the efficient choice, while across the internet you would use unicast with a CDN because multicast is not routed there."
+  },
+  {
+    "id": 10,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "What does DNS do?",
+    "explanation": "DNS, the Domain Name System, translates human-readable names such as example.com into the IP addresses that computers use to connect. When you visit a site, your computer asks a DNS resolver, which looks up the answer through the hierarchy of root, top-level domain and authoritative name servers. Answers are cached for a set time so that repeated lookups are fast. Without DNS, users would have to remember numeric addresses for every site."
+  }
+]

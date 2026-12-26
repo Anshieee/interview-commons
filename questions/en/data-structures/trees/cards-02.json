@@ -1,0 +1,86 @@
+[
+  {
+    "id": 1,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "What is a splay tree, and when could it beat a balanced tree such as a red-black tree?",
+    "explanation": "A splay tree is a binary search tree that stores no balance information; instead, every access moves the accessed node to the root through a series of rotations. Its operations take O(log n) amortized time, though a single operation can take O(n). Because recently used keys end up near the root, it does very well when accesses are skewed, for example when ninety percent of lookups hit the same hundred keys, since those keys stay close to the top and are found in a few steps. A red-black tree gives every key the same O(log n) bound and does not adapt to the access pattern. The downside of a splay tree is that even a read changes the tree, which hurts multi-threaded use and caches, and its occasional slow operation makes it a poor fit where every request has a strict time limit."
+  },
+  {
+    "id": 2,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "A food-delivery app finds the nearest restaurant by computing the distance to all 100,000 restaurants for every request. How would you make this faster?",
+    "explanation": "A linear scan is O(n) per request, which is fine once but heavy at thousands of requests per second. A simple fix is a grid: split the map into cells, keep a list of restaurants per cell, and search the user's cell and its neighbours, widening the ring only if nothing is close enough. A k-d tree splits space alternately by one coordinate and then the other, and answers nearest-neighbour queries in about O(log n) on typical data by skipping regions that cannot hold anything closer. Databases use R-trees or geohash prefixes for the same purpose. Distance on latitude and longitude is not plain Euclidean over large areas, but within a city the error is small, and you can check the final few candidates with the exact formula."
+  },
+  {
+    "id": 3,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "How would you check whether a binary tree is a valid binary search tree?",
+    "explanation": "Walk the tree recursively while passing down an allowed range: the root may hold any value, its left subtree must stay below the root's value, and its right subtree must stay above it, with the range narrowing at every level. Another way is an in-order traversal, which must produce strictly increasing values for a valid BST. Both visit each node once, so they are O(n) time and O(h) stack space. The classic mistake is checking only that each node is greater than its left child and smaller than its right child; a node deep in the left subtree could still be larger than the root, and that local check would miss it."
+  },
+  {
+    "id": 4,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "How do you insert a new value into a binary search tree, and what does it cost?",
+    "explanation": "Start at the root and compare: if the new value is smaller go to the left child, otherwise go to the right, and repeat until you reach an empty spot, where the new node is attached as a leaf. Existing nodes never move, so the tree keeps the rule that left is smaller and right is larger. The cost is O(h), where h is the height: about O(log n) for a balanced tree but O(n) for a skewed one. For example, inserting already sorted values 1, 2, 3, 4, 5 builds a tree that is just a chain, which is why self-balancing trees exist. You should also decide how duplicates are handled, such as ignoring them or keeping a count."
+  },
+  {
+    "id": 5,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "A room-booking system checks a new booking for clashes by comparing it with every existing booking, and it slows down as bookings grow. How would you make the check faster?",
+    "explanation": "Because the stored bookings for one room never overlap each other, you only need to look at the two bookings closest to the new start time. Keep them in a balanced search tree keyed by start time, such as Java's TreeMap. For a new booking from s to e, the booking that starts at or just before s clashes if it ends after s, and the booking that starts at or just after s clashes if it starts before e. Each check and each insert takes O(log n) instead of O(n). If the stored intervals could overlap, as for a calendar of many people, you would need an interval tree instead."
+  },
+  {
+    "id": 6,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "How do you delete a node that has two children from a binary search tree?",
+    "explanation": "Find the node's in-order successor, which is the smallest value in its right subtree, found by going right once and then left as far as possible. Copy that value into the node being deleted, then delete the successor from the right subtree; the successor has no left child, so removing it is the easy case of zero or one child. The in-order predecessor, the largest value in the left subtree, works just as well. The whole operation is O(h). The other two cases are simpler: a leaf is just removed, and a node with one child is replaced by that child."
+  },
+  {
+    "id": 7,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "How would you print a binary tree level by level?",
+    "explanation": "Do a breadth-first traversal with a queue. Put the root in the queue, then repeatedly take a node from the front, print it and add its left and right children to the back. To print each level on its own line, record the queue's size at the start of a level and process exactly that many nodes before moving on. It visits every node once, so it is O(n) time, and the extra space is O(w), where w is the width of the widest level, which can be about n / 2 nodes for a perfect tree."
+  },
+  {
+    "id": 8,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "You must store a category tree of many levels in a relational database and often fetch a whole subtree. What designs are there, and what does each cost?",
+    "explanation": "The simplest design stores a parent_id in each row, which makes inserts and moves cheap, but fetching a subtree needs one query per level or a recursive common table expression. A materialized path stores each node's full path, such as '1/4/9', so a subtree is a single prefix query on an index, but moving a subtree means rewriting the paths of all its descendants. Nested sets give each node a left and right number so that a subtree is a range query, which is fast to read but makes inserts very expensive because many numbers must shift. A closure table stores one row for every ancestor and descendant pair, which makes most queries simple at the cost of extra rows, roughly the depth times the number of nodes. For a tree that is read often and changed rarely, a materialized path or a closure table is usually the best choice."
+  },
+  {
+    "id": 9,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "How would you find the lowest common ancestor of two nodes in an ordinary binary tree whose values are in no particular order?",
+    "explanation": "Without the ordering of a search tree, you cannot tell which way to go by comparing values, so you search both subtrees recursively. The function returns the node itself if it is null or equals one of the two targets; otherwise it recurses into the left and right children. If both calls return something, the targets are on different sides, so the current node is the lowest common ancestor; if only one side returns something, pass that result upward. This visits each node once, so it takes O(n) time and O(h) stack space, where h is the height. If many such queries are asked on the same tree, preprocessing with binary lifting answers each in O(log n)."
+  },
+  {
+    "id": 10,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "How does Morris traversal walk a binary tree in order without a stack or recursion, and why is it rarely used in production code?",
+    "explanation": "Morris traversal borrows the empty right pointers of the tree. At each node with a left child, it finds the node's in-order predecessor, the rightmost node of the left subtree; if that node's right pointer is empty, it points it back to the current node and moves left, and if the pointer already leads back, it removes the link, visits the current node and moves right. A node with no left child is simply visited before moving right. Each edge is followed only a few times, so it runs in O(n) time with O(1) extra memory, instead of the O(h) stack of the usual method. It is rarely used because it temporarily changes the tree, which breaks other threads reading it, and an exception in the middle leaves the tree corrupted. It is also harder to read, and for a balanced tree the O(log n) stack is tiny anyway."
+  },
+  {
+    "id": 11,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "Prefix sums answer range-sum queries in O(1). What happens when the array also receives frequent updates, and what structure would you use instead?",
+    "explanation": "A prefix sum array stores the running total, so one update to a[i] changes every prefix after i, which costs O(n). With many updates mixed with queries, the total becomes O(n) per update and the approach falls apart. A segment tree stores the sum of each half, quarter and so on of the array in a binary tree, so both a point update and a range query touch only O(log n) nodes. A Fenwick tree, also called a binary indexed tree, gives the same O(log n) bounds for sums with less code and memory, using the lowest set bit of the index to jump between ranges. The segment tree is more flexible, since it can also handle range minimum, range maximum and lazy range updates."
+  },
+  {
+    "id": 12,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "A candidate validates a binary search tree by checking only that each node is greater than its left child and smaller than its right child. Why is that wrong, and what is the fix?",
+    "explanation": "The BST rule is about whole subtrees, not just direct children: every value in the left subtree must be smaller than the node, and every value in the right subtree larger. Consider a root of 10 with left child 5, and 5 has right child 12. Each parent and child pair looks fine, but 12 sits in the left subtree of 10, so the tree is invalid. The fix is to pass down an allowed range: the root may be anything, going left sets the upper limit to the parent's value, and going right sets the lower limit. Another correct method is an in-order traversal that checks the values come out strictly increasing. Both are O(n) time and O(h) stack space."
+  }
+]

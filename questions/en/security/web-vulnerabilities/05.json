@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Under this policy, which element is blocked?\n```http\nContent-Security-Policy: default-src 'self'; img-src https://img.example\n```",
+    "options": [
+      "`<link rel=\"stylesheet\" href=\"/css/site.css\">`",
+      "`<img src=\"https://img.example/logo.png\">`",
+      "`<script src=\"/js/app.js\"></script>`",
+      "`<script src=\"https://img.example/lib.js\"></script>`"
+    ],
+    "answer": 3,
+    "explanation": "There is no `script-src`, so scripts fall back to `default-src 'self'`. `img.example` is allowed for images only, so a script from that host is refused, while same-origin scripts and styles load."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Why does this check give no protection against cross-site request forgery?\n```js\napp.post(\"/transfer\", (req, res) => {\n  if (!req.cookies.csrf_token) return res.sendStatus(403);\n  doTransfer(req.session.user, req.body);\n  res.sendStatus(204);\n});\n```",
+    "options": [
+      "Cookies cannot be read on the server for POST requests",
+      "The check should answer `401` instead of `403`",
+      "The browser attaches the `csrf_token` cookie to a forged request by itself; the server must compare it with a copy sent in a form field or a header",
+      "The token should be checked after `doTransfer`, once the body is known to be valid"
+    ],
+    "answer": 2,
+    "explanation": "Anything in a cookie arrives automatically, forged request or not, so its mere presence proves nothing. A token works only if it must also be supplied somewhere a foreign page cannot fill in, and the two values are compared."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "The table `users` holds three rows, with the names `ana`, `bo` and `chen`. The code below runs with `name` set to `x' OR '1'='1`. How many rows does it return?\n```python\nsql = \"SELECT name FROM users WHERE name = '\" + name + \"'\"\nrows = conn.execute(sql).fetchall()\n```",
+    "options": [
+      "3",
+      "None: the database rejects the query with a syntax error",
+      "1",
+      "0"
+    ],
+    "answer": 0,
+    "explanation": "The query becomes `SELECT name FROM users WHERE name = 'x' OR '1'='1'`. No name equals `x`, but `'1'='1'` is true for every row, so all 3 rows are returned."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A redirect is allowed only when this test passes. Why is the test weak?\n```js\nif (target.includes(\"shop.example\")) {\n  res.redirect(target);\n}\n```",
+    "options": [
+      "`https://evil.example/?x=shop.example` also contains the text, yet leads to another site",
+      "`res.redirect` ignores its argument and always goes to the home page",
+      "`includes` returns a number, so the test passes for every target",
+      "A redirect can be sent only in response to a POST request"
+    ],
+    "answer": 0,
+    "explanation": "A substring match says nothing about which host the URL points at; the trusted name can appear in a path, a query string or a longer hostname. Parse the URL and compare the hostname exactly."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A redirect target is accepted only if `is_safe` returns `True`. Which of these targets does it reject?\n```python\nfrom urllib.parse import urlparse\n\ndef is_safe(target):\n    parts = urlparse(target)\n    return parts.scheme == \"\" and parts.netloc == \"\"\n```",
+    "options": [
+      "`//evil.example/login`",
+      "`/help#top`",
+      "`/account/orders`",
+      "`orders?page=2`"
+    ],
+    "answer": 0,
+    "explanation": "`//evil.example/login` has no scheme but does have a host, so `netloc` is `evil.example` and the test fails; a browser would have followed it to that host. The other three are paths on the same site, with an empty scheme and host."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Hiro is on public Wi-Fi and follows an old `http://shop.example/` link. His browser sends the session cookie in clear text before the site redirects him to HTTPS. Which attribute on the cookie prevents this?\n```http\nSet-Cookie: sid=5d0c7e; Path=/; HttpOnly\n```",
+    "options": [
+      "`Path=/account`",
+      "`Secure`",
+      "`Max-Age=86400`",
+      "`SameSite=Lax`"
+    ],
+    "answer": 1,
+    "explanation": "A cookie marked `Secure` is sent only over HTTPS, so the plain HTTP request leaves without it. `HttpOnly` is about script access, not about the transport."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "In this template engine, `{{ ... }}` HTML-encodes its output by default. `bio` is text typed by the user. What is the effect of this line?\n```html\n<p>{{ bio | safe }}</p>\n```",
+    "options": [
+      "The `safe` filter encodes the text twice, so readers see `&amp;lt;` on the page",
+      "The `safe` filter strips every tag out of `bio`",
+      "The `safe` filter turns the encoding off, so markup in `bio` reaches the page as HTML: stored XSS",
+      "The line allows SQL injection, because `bio` is read from the database"
+    ],
+    "answer": 2,
+    "explanation": "`safe` marks a value as already trusted HTML, so it is written out untouched. It should be used only on markup the application itself produced, never on user text."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A browser is sent to `/api/echo?q=<b>hi</b>` and shows the word \"hi\" in bold. Which change fixes the cause?\n```js\napp.get(\"/api/echo\", (req, res) => {\n  res.set(\"Content-Type\", \"text/html\");\n  res.send(JSON.stringify({ q: req.query.q }));\n});\n```",
+    "options": [
+      "Call `JSON.stringify` twice on the object",
+      "Send the response with status `201` instead of `200`",
+      "Send the response with `Content-Type: application/json`",
+      "Add a `Cache-Control: no-store` header"
+    ],
+    "answer": 2,
+    "explanation": "`JSON.stringify` does not HTML-encode, and the `text/html` label tells the browser to parse the body as a page, so the endpoint is open to reflected XSS. Labelled as JSON, the body is not rendered as HTML."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Placeholders can stand for values, but not for column names. This endpoint lets the user choose the sort column. Which change removes the injection and keeps sorting by the chosen column working?\n```python\nsort = request.args[\"sort\"]\ncur.execute(\"SELECT name, price FROM products ORDER BY \" + sort)\n```",
+    "options": [
+      "Double every single quote in `sort` before concatenating it",
+      "Bind it as a value with `ORDER BY ?`",
+      "Read `sort` from a POST body instead of the query string",
+      "Accept `sort` only if it is in a fixed list such as `{\"name\", \"price\"}`, and otherwise use a default"
+    ],
+    "answer": 3,
+    "explanation": "An allow-list means only known column names ever reach the SQL text. A bound value in `ORDER BY ?` is treated as a constant, so the rows are no longer sorted by that column, and quote doubling does nothing against input that needs no quotes."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A developer says: \"The same-origin policy stops `evil.example` from reading responses from our site, so cross-site request forgery cannot work.\" What is wrong with this?",
+    "options": [
+      "The same-origin policy is switched off whenever a site uses HTTPS",
+      "The forged request is still sent with the user's cookies and acted on; the attack never needs to read the response",
+      "The policy blocks the request only when the cookie is marked `HttpOnly`",
+      "The same-origin policy applies only to images, not to forms"
+    ],
+    "answer": 1,
+    "explanation": "The same-origin policy limits what a page can read from another origin; it does not stop a form from being submitted there. CSRF is about the side effect of the request, so the server needs a token or a `SameSite` cookie."
+  }
+]

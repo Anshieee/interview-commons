@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "The query `SELECT name FROM Courier LIMIT 3;` has no ORDER BY, and `Courier` has fifty rows. Which three rows does SQL promise to return?",
+    "options": [
+      "The three rows that were inserted last",
+      "Any three rows: without ORDER BY the order is not defined",
+      "The three rows that were inserted first",
+      "The three rows with the smallest primary key"
+    ],
+    "answer": 1,
+    "explanation": "A table is an unordered set of rows, and only ORDER BY fixes an order. A database may return whichever three rows are cheapest to reach, and the choice can change between runs."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A conference stores its speakers in `Speaker`, in the order they signed up.\n| name |\n| --- |\n| Farah |\n| Chen |\n| Amara |\n| Goran |\n| Dalia |\n| Bruno |\n| Erik |\nWhich names does this query return, in order?\n```sql\nSELECT name FROM Speaker ORDER BY name LIMIT 3 OFFSET 3;\n```",
+    "options": [
+      "Dalia, Erik, Farah",
+      "Chen, Dalia, Erik",
+      "Goran, Dalia, Bruno",
+      "Erik, Farah, Goran"
+    ],
+    "answer": 0,
+    "explanation": "The names are sorted first: Amara, Bruno, Chen, Dalia, Erik, Farah, Goran. OFFSET 3 skips the first three, and LIMIT 3 takes the next three."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "An estate agency ranks its staff from `Agent`.\n| name | team | sold |\n| --- | --- | --- |\n| Hana | B | 7 |\n| Ivo | A | 3 |\n| Jun | B | 9 |\n| Kemal | A | 8 |\n| Lia | A | 5 |\nWhich name does this query return?\n```sql\nSELECT name FROM Agent ORDER BY team, sold DESC LIMIT 1 OFFSET 2;\n```",
+    "options": [
+      "Ivo",
+      "Lia",
+      "Kemal",
+      "Hana"
+    ],
+    "answer": 0,
+    "explanation": "DESC applies to `sold` only; `team` sorts upward. The order is Kemal, Lia, Ivo for team A and then Jun, Hana for team B, and skipping two rows leaves Ivo."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A delivery firm logs every journey in `Trip`.\n| driver | car |\n| --- | --- |\n| Noor | van |\n| Noor | van |\n| Noor | bike |\n| Sven | van |\n| Sven | van |\n| Tao | bike |\nHow many rows does this query return?\n```sql\nSELECT DISTINCT driver, car FROM Trip;\n```",
+    "options": [
+      "3",
+      "2",
+      "6",
+      "4"
+    ],
+    "answer": 3,
+    "explanation": "DISTINCT applies to the whole row, not to the first column. The different pairs are (Noor, van), (Noor, bike), (Sven, van) and (Tao, bike)."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "When `SUBSTR(text, start)` is called without a count it returns the rest of the string from that position. What does this statement return?\n```sql\nSELECT UPPER(SUBSTR('query', 1, 1)) || SUBSTR('query', 2);\n```",
+    "options": [
+      "Qu",
+      "Q",
+      "Query",
+      "Qquery"
+    ],
+    "answer": 2,
+    "explanation": "SUBSTR('query', 1, 1) is 'q', which UPPER turns into 'Q'. SUBSTR('query', 2) is the rest of the word, 'uery', and `||` joins the two pieces into 'Query'."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A depot has two tables. `Crew`:\n| name | badge |\n| --- | --- |\n| Mateo | 1 |\n| Nadia | NULL |\n| Olu | 2 |\n`Locker`:\n| num | badge |\n| --- | --- |\n| 11 | NULL |\n| 12 | 2 |\n| 13 | 2 |\nWhat does this query return?\n```sql\nSELECT COUNT(*) FROM Crew c JOIN Locker k ON c.badge = k.badge;\n```",
+    "options": [
+      "3",
+      "1",
+      "4",
+      "2"
+    ],
+    "answer": 3,
+    "explanation": "Olu's badge 2 matches two lockers and Mateo's badge 1 matches none. Nadia's NULL badge does not join to the locker with a NULL badge, because NULL = NULL is not TRUE."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Three tables each have one column `v`. `Mon` holds 1, 1 and 2; `Tue` holds 2 and 3; `Wed` holds 3 and 3. How many rows does this query return?\n```sql\nSELECT v FROM Mon\nUNION ALL\nSELECT v FROM Tue\nUNION\nSELECT v FROM Wed;\n```",
+    "options": [
+      "7",
+      "3",
+      "5",
+      "4"
+    ],
+    "answer": 1,
+    "explanation": "The operators are applied from left to right. UNION ALL first gives 1, 1, 2, 2, 3; the final UNION then removes every duplicate from the whole result, leaving 1, 2 and 3."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Some scores are still missing from `Fixture`.\n| team | score |\n| --- | --- |\n| red | 8 |\n| red | 5 |\n| blue | NULL |\n| blue | NULL |\n| green | 11 |\n| gold | 10 |\n| gold | NULL |\nHow many rows does this query return?\n```sql\nSELECT team FROM Fixture GROUP BY team HAVING SUM(score) >= 10;\n```",
+    "options": [
+      "1",
+      "4",
+      "3",
+      "2"
+    ],
+    "answer": 2,
+    "explanation": "The sums are red 13, green 11 and gold 10, where the NULL is skipped. Blue has only NULLs, so its SUM is NULL and `NULL >= 10` is UNKNOWN, which HAVING does not keep."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A hotel's `Guest` table has gaps in its names.\n| id | first_name | last_name |\n| --- | --- | --- |\n| 1 | Aiko | Mori |\n| 2 | Tunde | NULL |\n| 3 | NULL | Silva |\n| 4 | Lena | Vogel |\nWhat does this query return?\n```sql\nSELECT COUNT(first_name || ' ' || last_name) FROM Guest;\n```",
+    "options": [
+      "4",
+      "0",
+      "2",
+      "3"
+    ],
+    "answer": 2,
+    "explanation": "Joining strings with `||` gives NULL as soon as one part is NULL, so rows 2 and 3 produce NULL. COUNT of an expression counts only non-NULL results: 2."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A website logs how long each visit to a page lasted in `Visit`.\n| page | secs |\n| --- | --- |\n| home | 5 |\n| home | 30 |\n| home | 40 |\n| home | 22 |\n| pricing | 12 |\n| pricing | 15 |\n| cart | 25 |\n| cart | 50 |\n| cart | 8 |\n| cart | 9 |\nWhat does this query return?\n```sql\nSELECT page FROM Visit\nWHERE secs >= 10\nGROUP BY page\nHAVING AVG(secs) > 20\nORDER BY COUNT(*) DESC, page\nLIMIT 1;\n```",
+    "options": [
+      "No rows",
+      "home",
+      "cart",
+      "pricing"
+    ],
+    "answer": 1,
+    "explanation": "WHERE first drops the visits under 10 seconds: home keeps 30, 40, 22 (average 30.67), pricing keeps 12, 15 (13.5) and cart keeps 25, 50 (37.5). HAVING removes pricing, and home has three rows against cart's two."
+  }
+]

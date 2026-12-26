@@ -1,0 +1,110 @@
+[
+  {
+    "id": 1,
+    "kind": "num",
+    "difficulty": 2,
+    "text": "An old disk has 4,096 cylinders, 16 recording surfaces, 64 sectors on every track and 512 bytes in each sector. What is its capacity in GiB?",
+    "answer": 2,
+    "unit": "GiB",
+    "explanation": "The capacity is 4,096 × 16 × 64 × 512 bytes = $2^{12} \\times 2^4 \\times 2^6 \\times 2^9 = 2^{31}$ bytes, which is 2 GiB."
+  },
+  {
+    "id": 2,
+    "kind": "num",
+    "difficulty": 3,
+    "text": "A disk has an average seek time of 8 ms, spins at 6,000 revolutions per minute and has 500 sectors on each track. Using the average seek time and half a revolution as the rotational delay, how long does it take on average to read one sector? Answer in ms to two decimal places.",
+    "answer": 13.02,
+    "unit": "ms",
+    "explanation": "One revolution takes 10 ms, so the average rotational delay is 5 ms and one sector passes under the head in 10 / 500 = 0.02 ms. The total is 8 + 5 + 0.02 = 13.02 ms."
+  },
+  {
+    "id": 3,
+    "kind": "num",
+    "difficulty": 3,
+    "text": "A disk uses C-LOOK and serves requests only while the head moves towards higher cylinder numbers. After the highest pending request it jumps back to the lowest pending request and carries on upwards. The head is at cylinder 64, and requests are pending for cylinders 20, 150, 88, 5, 110, 47, 176. Counting the jump back, how many cylinders does the head cross?",
+    "answer": 325,
+    "unit": "cylinders",
+    "explanation": "Up from 64 to 176 is 112 cylinders, the jump back to 5 is 171, and the last sweep up to 47 is 42: 112 + 171 + 42 = 325."
+  },
+  {
+    "id": 4,
+    "kind": "num",
+    "difficulty": 2,
+    "text": "A disk head is at cylinder 80. Requests are waiting for cylinders 132, 45, 170, 23, 96, 150, 61, in that order, and are served first come, first served. What is the total head movement?",
+    "answer": 627,
+    "unit": "cylinders",
+    "explanation": "The head visits the cylinders in the order given, so the moves are 52 + 87 + 125 + 147 + 73 + 54 + 89 = 627 cylinders."
+  },
+  {
+    "id": 5,
+    "kind": "num",
+    "difficulty": 2,
+    "text": "A volume is formatted with 20,000 inodes of 128 bytes each, packed into 4 KiB blocks. How many blocks does the inode table take?",
+    "answer": 625,
+    "unit": "blocks",
+    "explanation": "One block holds 4,096 / 128 = 32 inodes, and 20,000 / 32 = 625 blocks."
+  },
+  {
+    "id": 6,
+    "kind": "num",
+    "difficulty": 2,
+    "text": "The seek time of a drive is modelled as 3 ms plus 0.05 ms for every cylinder crossed. The head is at cylinder 40 and serves a request at cylinder 100, then one at cylinder 20. What is the total seek time?",
+    "answer": 13,
+    "unit": "ms",
+    "explanation": "The first seek crosses 60 cylinders: 3 + 60 × 0.05 = 6 ms. The second crosses 80: 3 + 80 × 0.05 = 7 ms. Together they take 13 ms."
+  },
+  {
+    "id": 7,
+    "kind": "num",
+    "difficulty": 2,
+    "text": "A FAT volume uses 2 KiB clusters. A file's directory entry gives its first cluster, and the FAT entry of each cluster gives the next one. Starting from the first cluster, how many FAT entries must be followed to reach the cluster that holds the byte at offset 9,000?",
+    "answer": 4,
+    "unit": "entries",
+    "explanation": "9,000 / 2,048 = 4 remainder 808, so the byte is in the file's cluster number 4, counting from 0. Reaching it from cluster 0 means following 4 links in the FAT."
+  },
+  {
+    "id": 8,
+    "kind": "num",
+    "difficulty": 3,
+    "text": "A disk spins at 7,200 revolutions per minute, and each track holds 600 sectors of 512 bytes. While it reads one track over and over without seeking, how fast does data come off the disk? Answer in KiB per second.",
+    "answer": 36000,
+    "unit": "KiB/s",
+    "explanation": "The disk turns 120 times a second and reads 600 × 512 = 307,200 bytes per turn, so the rate is 120 × 307,200 = 36,864,000 bytes per second. Dividing by 1,024 gives 36,000 KiB per second."
+  },
+  {
+    "id": 9,
+    "kind": "num",
+    "difficulty": 3,
+    "text": "A disk has cylinders 0 to 299. The head is at cylinder 140, moving towards higher numbers, with requests pending for cylinders 210, 35, 260, 90, 175, 120, 8. C-SCAN is used: the head serves requests on the way up to cylinder 299, returns straight to cylinder 0 without serving anything, then sweeps up again and stops at the last request. Counting the return trip, what is the total head movement?",
+    "answer": 578,
+    "unit": "cylinders",
+    "explanation": "Up from 140 to 299 is 159 cylinders, the return to 0 is 299, and the second sweep ends at 120, the highest request below the starting point: 159 + 299 + 120 = 578."
+  },
+  {
+    "id": 10,
+    "kind": "num",
+    "difficulty": 2,
+    "text": "A simple file system stores a directory as an array of 32-byte entries in 4 KiB blocks. How many blocks does a directory with 1,000 entries need?",
+    "answer": 8,
+    "unit": "blocks",
+    "explanation": "One block holds 4,096 / 32 = 128 entries. Seven blocks hold only 896, so 1,000 entries need 8 blocks."
+  },
+  {
+    "id": 11,
+    "kind": "num",
+    "difficulty": 1,
+    "text": "A disk head resting at cylinder 60 is sent to cylinder 199 and then to cylinder 20. How many cylinders does it cross in all?",
+    "answer": 318,
+    "unit": "cylinders",
+    "explanation": "The first move is 199 - 60 = 139 cylinders and the second is 199 - 20 = 179, a total of 318."
+  },
+  {
+    "id": 12,
+    "kind": "num",
+    "difficulty": 3,
+    "text": "A disk has cylinders 0 to 199; its head is at cylinder 90 and moving up. Requests wait for cylinders 125, 30, 160, 72, 148, 55. SCAN would run to cylinder 199 before turning back, whereas LOOK turns back at the highest request; both stop at the last request served. How many cylinders of head movement does LOOK save compared with SCAN?",
+    "answer": 78,
+    "unit": "cylinders",
+    "explanation": "SCAN moves (199 - 90) + (199 - 30) = 278 cylinders. LOOK moves (160 - 90) + (160 - 30) = 200. The saving is 78, twice the gap between 160 and 199."
+  }
+]

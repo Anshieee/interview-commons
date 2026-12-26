@@ -1,0 +1,72 @@
+[
+  {
+    "id": 1,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "When does a TCP connection end with a RST instead of the normal FIN exchange, and what does the application see?",
+    "explanation": "A FIN is a graceful close: one side says it has finished sending, the other side can still send its remaining data, and each side's data is delivered in full. A RST aborts the connection at once, and any data still in buffers is thrown away. A RST is sent when a packet arrives for a connection that does not exist, such as connecting to a closed port or after a server restarted, when a program closes a socket while unread data is still waiting, or when a firewall or load balancer decides to kill an idle connection. The application on the receiving side sees an error such as connection reset by peer instead of a normal end of stream. Seeing many resets in logs usually points to a crashing process, an idle timeout in the middle of the path, or a client and server disagreeing about keep-alive."
+  },
+  {
+    "id": 2,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Why can a change to a DNS record take hours to be seen by everyone?",
+    "explanation": "Every DNS record carries a TTL, a number of seconds for which resolvers and browsers are allowed to cache it. Until a cached copy expires, the resolver keeps handing out the old answer without asking the authoritative server again, so different users see the old and new values at different times. This is often loosely called propagation, but it is really cache expiry. A good practice before moving a website to a new server is to lower the record's TTL a day ahead, make the change, and raise the TTL again once the move is done."
+  },
+  {
+    "id": 3,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What are the main differences between IPv4 and IPv6?",
+    "explanation": "IPv4 uses 32-bit addresses, giving about 4.3 billion addresses, which is not enough for today's devices. IPv6 uses 128-bit addresses, written as eight groups of hexadecimal digits, so the address space is vastly larger. IPv6 also has a simpler fixed header and was designed to work without NAT. The two are not directly compatible, so networks use dual stack or translation during the move from one to the other."
+  },
+  {
+    "id": 4,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Your chat app's WebSocket connections drop after about a minute of silence in production but stay open on your laptop. What is the likely cause, and what is the fix?",
+    "explanation": "In production the connection passes through proxies and load balancers, and many of them close any connection that has carried no data for a set idle time, often around 60 seconds. On your laptop there is nothing in between, so the connection stays open. The fix is a heartbeat: the server or client sends a small ping message every 20 to 30 seconds, which keeps the connection active and also detects dead connections quickly. You can also raise the idle timeout on the load balancer, but heartbeats are still needed because mobile networks and home routers have their own timeouts. The client should also reconnect automatically with a backoff whenever the connection does drop."
+  },
+  {
+    "id": 5,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is CIDR, and why did it replace classful IP addressing?",
+    "explanation": "CIDR, Classless Inter-Domain Routing, lets the boundary between the network part and the host part of an address fall at any bit, written as a suffix such as /22. The old classful scheme allowed only fixed sizes, so an organisation needing 500 addresses had to take a class B block of about 65,000 and waste most of it. CIDR allows a block sized to the real need, which slowed the exhaustion of IPv4 addresses. It also allows route aggregation, where many neighbouring networks are advertised as one shorter prefix, keeping internet routing tables smaller."
+  },
+  {
+    "id": 6,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "You are designing how a thousand small sensors send a reading every few seconds over a poor 2G or 3G connection. Would you use plain TCP, UDP or something on top, and why?",
+    "explanation": "Each reading is tiny, so the cost of a full TCP and TLS handshake every time would be much larger than the data itself, and on a lossy mobile link those handshakes also fail often. Plain UDP is cheap but gives no delivery guarantee, so the device would have to add its own acknowledgements and retries for readings that matter. A common middle path is MQTT over one long-lived TCP connection, which sends small messages with little overhead and offers different delivery levels, or CoAP over UDP, which was designed for constrained devices and has optional confirmable messages. I would also batch several readings into one message and accept that a reading which is replaced a few seconds later does not always need to be retried. The choice trades battery and data cost against how important it is never to lose a reading."
+  },
+  {
+    "id": 7,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "Your video-call app connects two users directly, but the call fails when both are behind home routers doing NAT. How do apps solve this, and what does it cost?",
+    "explanation": "Behind NAT neither phone has a public address, and a router drops incoming packets that do not match a connection started from inside. The standard approach is ICE: each side asks a STUN server what public address and port its router shows to the internet, the two sides exchange these candidates through the app's signalling server, and both send packets to each other at the same time so their routers open a path. This hole punching works for most home routers. When it fails, usually with strict or symmetric NAT or corporate firewalls, the call falls back to a TURN server that relays all the media. Relaying works everywhere but costs the operator real bandwidth and adds latency, so a good app tries direct paths first."
+  },
+  {
+    "id": 8,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "DNS mostly uses UDP. When does it switch to TCP, and why?",
+    "explanation": "DNS uses UDP on port 53 for ordinary queries because a question and answer usually fit in one small packet, so there is no handshake cost and a server can answer huge numbers of clients cheaply. If a response is too large for UDP, the server sets the truncated flag and the client repeats the query over TCP. Large answers are common with DNSSEC signatures or many records, although the EDNS extension lets UDP carry bigger packets first. Zone transfers between primary and secondary servers always use TCP because they move a whole zone reliably. TCP also makes spoofing harder, which is one reason some resolvers fall back to it when they suspect an attack."
+  },
+  {
+    "id": 9,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is the MSS in TCP, and how is it different from the MTU?",
+    "explanation": "The MTU is the largest packet a link can carry, about 1500 bytes on normal Ethernet, and it includes the IP and TCP headers. The maximum segment size is the largest amount of TCP payload one segment may carry, so on Ethernet it is usually 1500 minus 20 bytes of IP header minus 20 bytes of TCP header, which is 1460. Each side announces its MSS in the SYN during the handshake, and the sender then cuts its data into pieces no larger than that. This avoids IP fragmentation, which is costly because losing any fragment loses the whole packet. Routers on tunnels such as PPPoE or VPNs often rewrite the MSS in passing SYNs to a smaller value, called MSS clamping, because their path MTU is lower than 1500."
+  },
+  {
+    "id": 10,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Why does TCP start each connection with a random initial sequence number instead of zero?",
+    "explanation": "There are two reasons. The first is safety against old packets: if a connection between the same two addresses and ports is closed and quickly reopened, a delayed segment from the old connection could otherwise have a sequence number that fits the new one and be accepted as valid data. Choosing a fresh, far-away starting number makes that very unlikely. The second is security: if sequence numbers were predictable, an attacker who cannot see the traffic could forge packets with a spoofed source address and guess the right numbers, either injecting data or completing a fake handshake. In the 1990s this blind spoofing was a real attack against systems that trusted IP addresses, so modern stacks generate the number from a secret hash and a clock."
+  }
+]

@@ -1,0 +1,178 @@
+[
+  {
+    "id": 1,
+    "kind": "multi",
+    "difficulty": 1,
+    "text": "Which of these pipeline choices give developers faster feedback?",
+    "options": [
+      "Running the 40-minute end-to-end suite first and lint last",
+      "Running independent groups of tests in parallel",
+      "Sending developers one summary of failures at the end of the week",
+      "Stopping the pipeline at the first stage that fails",
+      "Running quick checks such as lint and unit tests before slow end-to-end tests",
+      "Caching downloaded dependencies between runs"
+    ],
+    "answer": [
+      1,
+      3,
+      4,
+      5
+    ],
+    "explanation": "Cheap checks first, fail fast, caching and parallel work all shorten the time from push to result. Putting the slowest stage first or delaying the report does the opposite."
+  },
+  {
+    "id": 2,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "A pipeline deploys to production only if the branch is `main` AND all tests passed AND (the change touches no migration files OR a manual approval was given). Which runs are deployed?",
+    "options": [
+      "A feature branch, tests passed, no migration files, approval given",
+      "`main`, tests passed, no migration files, approval given",
+      "`main`, one test failed, no migration files, approval given",
+      "`main`, tests passed, no migration files, no approval",
+      "`main`, tests passed, migration files, no approval",
+      "`main`, tests passed, migration files, approval given"
+    ],
+    "answer": [
+      1,
+      3,
+      5
+    ],
+    "explanation": "All three conditions must hold. On `main` with passing tests, the last condition is met when there are no migration files or when there is an approval. A migration without approval, a feature branch and a failed test each break one condition."
+  },
+  {
+    "id": 3,
+    "kind": "multi",
+    "difficulty": 1,
+    "text": "Which of these make a build more reproducible?",
+    "options": [
+      "Relying on tools that happen to be installed on one developer's laptop",
+      "Committing the lock file so that CI and developers resolve the same versions",
+      "Downloading the newest version of every dependency at build time",
+      "Pinning exact dependency versions in a lock file",
+      "Building inside a clean container image with fixed tool versions"
+    ],
+    "answer": [
+      1,
+      3,
+      4
+    ],
+    "explanation": "A reproducible build gives the same output from the same source, which needs fixed inputs: pinned dependencies and a defined build environment. Floating versions and an undocumented machine change the inputs without anyone noticing."
+  },
+  {
+    "id": 4,
+    "kind": "multi",
+    "difficulty": 1,
+    "text": "A team defines its servers and networks in files kept in version control, and a pipeline applies them. Which of these are real advantages?",
+    "options": [
+      "Changes to the infrastructure can be reviewed like code",
+      "The infrastructure can no longer fail",
+      "An environment can be rebuilt from the files",
+      "The history shows who changed what, and when",
+      "Access control on the cloud account is no longer needed"
+    ],
+    "answer": [
+      0,
+      2,
+      3
+    ],
+    "explanation": "Infrastructure as code brings review, repeatability and an audit trail. It does not make hardware or networks reliable, and the account that applies the files still needs to be protected."
+  },
+  {
+    "id": 5,
+    "kind": "multi",
+    "difficulty": 1,
+    "text": "Which statements about continuous delivery and continuous deployment are right?",
+    "options": [
+      "In continuous deployment every change that passes the pipeline goes to production automatically",
+      "Both depend on automated tests in the pipeline",
+      "In continuous delivery every change that passes the pipeline is ready to release, but going to production may need a manual approval",
+      "Continuous delivery means that a release happens once a year",
+      "Continuous deployment means deploying without running tests"
+    ],
+    "answer": [
+      0,
+      1,
+      2
+    ],
+    "explanation": "The two differ only in the last step: a person decides in delivery, the pipeline decides in deployment. Neither is safe without automated checks."
+  },
+  {
+    "id": 6,
+    "kind": "multi",
+    "difficulty": 3,
+    "text": "A column `fullname` must be renamed to `display_name` with no downtime, while a rolling deployment has old and new code running side by side. Which steps belong to a safe expand-and-contract migration?",
+    "options": [
+      "Drop the old column first to keep the table small",
+      "Deploy code that writes to both columns, and copy the existing data across",
+      "Add the new column while keeping the old one",
+      "Rename the column in a single migration at the moment the new code starts to roll out",
+      "Drop the old column only when no running version uses it"
+    ],
+    "answer": [
+      1,
+      2,
+      4
+    ],
+    "explanation": "Expand first (add the new column, write both, backfill), switch the readers, then contract (remove the old column). A direct rename or an early drop breaks whichever version still uses the old name."
+  },
+  {
+    "id": 7,
+    "kind": "multi",
+    "difficulty": 3,
+    "text": "A pipeline runs four stages one after another: lint 2 minutes, unit tests 6 minutes, build 5 minutes, integration tests 12 minutes. It is changed so that lint, unit tests and build run in parallel, and the integration tests start only when all three have passed. Which statements about a run that passes are right?",
+    "options": [
+      "The old pipeline takes 25 minutes",
+      "The new pipeline uses the same 25 machine-minutes of work as the old one",
+      "The new pipeline takes 18 minutes",
+      "The new pipeline takes 12 minutes",
+      "The new pipeline uses only 18 machine-minutes of work"
+    ],
+    "answer": [
+      0,
+      1,
+      2
+    ],
+    "explanation": "In sequence: 2 + 6 + 5 + 12 = 25 minutes. In parallel the first three finish when the slowest does, after 6 minutes, then 12 more gives 18. Running stages side by side shortens the wait but every stage still does its full work, 25 machine-minutes."
+  },
+  {
+    "id": 8,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "A staging environment exists to catch problems before production does. Which of these raise the chance that staging finds what production would hit?",
+    "options": [
+      "Running the same database engine and operating system versions in both",
+      "Deploying the same artifact and using the same infrastructure definitions in both",
+      "Making manual changes on the staging servers that are recorded nowhere",
+      "Keeping the configuration differences down to things like addresses and credentials",
+      "Using a different database engine in staging because it is cheaper"
+    ],
+    "answer": [
+      0,
+      1,
+      3
+    ],
+    "explanation": "The closer staging is to production, the more its results mean. A different engine behaves differently, and unrecorded manual changes make staging drift away from what production really runs."
+  },
+  {
+    "id": 9,
+    "kind": "multi",
+    "difficulty": 1,
+    "text": "Which of these practices lower the risk of a production deployment?",
+    "options": [
+      "Skipping the staging environment to save time",
+      "Saving up several weeks of changes for one large release",
+      "Rolling back automatically when health checks fail",
+      "Releasing small changes often",
+      "Sending the new version to 5% of users first and watching the error rate",
+      "Putting the new behaviour behind a feature flag that can be switched off"
+    ],
+    "answer": [
+      2,
+      3,
+      4,
+      5
+    ],
+    "explanation": "Canaries, flags, automatic rollback and small releases all limit how much can go wrong and how long it lasts. A large batch has more that can break and is harder to debug, and skipping staging removes a safety net."
+  }
+]

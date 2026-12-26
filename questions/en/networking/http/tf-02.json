@@ -1,0 +1,58 @@
+[
+  {
+    "id": 1,
+    "kind": "tf",
+    "difficulty": 1,
+    "text": "A HEAD request asks for the same headers that a GET would return, but without the body.",
+    "answer": true,
+    "explanation": "HEAD lets a client check that a resource exists, or read its size and type, without downloading it."
+  },
+  {
+    "id": 2,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "Because HTTP/1.1 keeps a TCP connection open across several requests, the server automatically knows that those requests come from the same logged-in user.",
+    "answer": false,
+    "explanation": "A persistent connection only saves the cost of new handshakes. HTTP stays stateless: every request must carry its own cookie or token, and one user's requests may arrive on different connections."
+  },
+  {
+    "id": 3,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "A 304 Not Modified response carries the full body of the resource once more.",
+    "answer": false,
+    "explanation": "A 304 has no body. It answers a conditional request by saying that the client's cached copy is still current, which saves sending the content again."
+  },
+  {
+    "id": 4,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "Even over HTTPS, data placed in a URL's query string can end up in the server's access logs and in the browser's history.",
+    "answer": true,
+    "explanation": "TLS protects the URL only while it travels. Both ends see it in full, and servers and browsers commonly record URLs, which is why secrets do not belong in them."
+  },
+  {
+    "id": 5,
+    "kind": "tf",
+    "difficulty": 1,
+    "text": "A 404 status code means that the client could not reach the server.",
+    "answer": false,
+    "explanation": "A 404 is a reply sent by the server, so the server was reached. It says the server has nothing at the requested URL."
+  },
+  {
+    "id": 6,
+    "kind": "tf",
+    "difficulty": 3,
+    "text": "From a reverse proxy, a 502 means the upstream server gave an invalid response, while a 504 means the upstream server did not answer in time.",
+    "answer": true,
+    "explanation": "502 Bad Gateway reports a broken or refused reply from the server behind the proxy. 504 Gateway Timeout reports that the proxy waited for that server and gave up."
+  },
+  {
+    "id": 7,
+    "kind": "tf",
+    "difficulty": 3,
+    "text": "The response header `Cache-Control: no-cache` forbids a browser from storing the response at all.",
+    "answer": false,
+    "explanation": "`no-cache` allows the response to be stored but requires the cache to check with the server before each reuse. The directive that forbids storing is `no-store`."
+  }
+]

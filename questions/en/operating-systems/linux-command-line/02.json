@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Root runs `chown lena:devs build.log`. What changes?",
+    "options": [
+      "The users `lena` and `devs` both gain read and write permission",
+      "The file's owner becomes `devs` and its group becomes `lena`",
+      "Only the group changes, to `devs`",
+      "The file's owner becomes `lena` and its group becomes `devs`"
+    ],
+    "answer": 3,
+    "explanation": "`chown` takes `owner:group`: the name before the colon is the new owner and the name after it is the new group. The permission bits are not changed."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A tree holds a directory `./tests` and three ordinary files: `./tests/test_a.py`, `./test.cfg` and `./src/latest.py`. Which paths does this print?\n```bash\nfind . -type f -name 'test*'\n```",
+    "options": [
+      "`./test.cfg`, `./tests` and `./tests/test_a.py`",
+      "`./test.cfg` only",
+      "`./test.cfg` and `./tests/test_a.py`",
+      "`./test.cfg`, `./tests/test_a.py` and `./src/latest.py`"
+    ],
+    "answer": 2,
+    "explanation": "The name must begin with `test`, which rules out `latest.py`, and `-type f` rules out the directory `tests`. The search still goes inside `tests` and finds `test_a.py`."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "`PATH` is `/opt/tools/bin:/usr/bin:/bin`, and an executable file named `python3` exists in both `/usr/bin` and `/opt/tools/bin`. Which one does the shell run for `python3 --version`?",
+    "options": [
+      "`/opt/tools/bin/python3`, the first match going left to right",
+      "`/usr/bin/python3`, because system directories are searched first",
+      "Neither: the shell reports that the name is ambiguous",
+      "Whichever of the two files is newer"
+    ],
+    "answer": 0,
+    "explanation": "The shell looks in the directories of `PATH` in the order they are written and runs the first match it finds."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "`a.txt` holds the single line `red` and `b.txt` holds the single line `blue`. What do the files hold after this command?\n```bash\ncp a.txt b.txt\n```",
+    "options": [
+      "`a.txt` is gone and `b.txt` holds `red`",
+      "Both hold `red`",
+      "Both are unchanged, because `cp` refuses to overwrite an existing file",
+      "`a.txt` holds `red`; `b.txt` holds `blue` followed by `red`"
+    ],
+    "answer": 1,
+    "explanation": "`cp` replaces the contents of an existing target without asking (unless `-i` or `-n` is given) and leaves the source as it was."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "`report.pdf` belongs to the user `ravi` and the group `ravi`. Root runs:\n```bash\nchown :finance report.pdf\n```\nWho owns the file now?",
+    "options": [
+      "User `root`, group `finance`",
+      "User `finance`, group `finance`",
+      "User `ravi`, group `finance`",
+      "User `finance`, group `ravi`"
+    ],
+    "answer": 2,
+    "explanation": "With nothing before the colon, `chown` leaves the owner alone and changes only the group, just as `chgrp finance report.pdf` would."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "No file named `ghost.txt` exists. What does this show?\n```bash\nrm -f ghost.txt\necho $?\n```",
+    "options": [
+      "`0`, after an error message",
+      "`0`, with no error message",
+      "`1`, with no error message",
+      "`1`, after an error message"
+    ],
+    "answer": 1,
+    "explanation": "`-f` tells `rm` to ignore files that do not exist: it prints nothing about them and still exits with status 0."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this print?\n```bash\nfalse\necho $?\necho $?\n```",
+    "options": [
+      "`0` then `0`",
+      "`1` then `1`",
+      "`0` then `1`",
+      "`1` then `0`"
+    ],
+    "answer": 3,
+    "explanation": "`$?` holds the exit status of the command that has just finished. The first `echo` reports the 1 from `false`; the second reports the 0 from that first `echo`."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A directory holds only the directory `src`, which holds the file `main.c`. Kofi runs the same command twice:\n```bash\ncp -r src backup\ncp -r src backup\n```\nWhich files exist under `backup` afterwards?",
+    "options": [
+      "`backup/src/main.c` only",
+      "`backup/main.c` only",
+      "`backup/main.c` and `backup/src/main.c`",
+      "`backup/main.c` and `backup/backup/main.c`"
+    ],
+    "answer": 2,
+    "explanation": "The first time `backup` does not exist, so it becomes a copy of `src`. The second time `backup` is an existing directory, so `src` is copied into it as `backup/src`."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What do these commands print?\n```bash\nunset level\necho \"${level:-info}\"\necho \"[$level]\"\n```",
+    "options": [
+      "`info` then `[]`",
+      "`level:-info` then `[]`",
+      "An empty line then `[]`",
+      "`info` then `[info]`"
+    ],
+    "answer": 0,
+    "explanation": "`${level:-info}` gives the value `info` in that one place when `level` is unset or empty, but it does not assign anything, so `level` is still empty on the next line."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "The directory `vault` has mode 711 and belongs to another user. Inside it is `plan.txt` with mode 644. Emeka is an ordinary user, not the owner and not in the group. What happens when he runs `ls vault` and `cat vault/plan.txt`?",
+    "options": [
+      "`ls` is refused, but `cat` prints the file",
+      "`ls` works, but `cat` is refused",
+      "Both work",
+      "Both are refused"
+    ],
+    "answer": 0,
+    "explanation": "For others the directory has execute only. Execute on a directory lets you pass through it to a name you already know; listing its names needs read, which Emeka does not have. The file itself is readable by everyone."
+  }
+]

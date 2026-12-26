@@ -1,0 +1,79 @@
+[
+  {
+    "id": 1,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "What is iterative deepening depth-first search, and when would you choose it over breadth-first search?",
+    "explanation": "Iterative deepening runs a depth-limited DFS with limit 0, then 1, then 2, and so on until it finds the goal. Like BFS it finds the shallowest goal, but it only stores the current path, so its memory is O(depth) instead of the whole frontier, which in BFS can be enormous. It repeats the shallow levels on every round, but when each state has many successors the deepest level dominates, so the total work is only a small factor more; with ten successors per state it is about 11 percent extra. I would choose it for huge search spaces such as puzzles or game trees, where BFS would run out of memory. BFS is better when the same states are reached by many different paths and memory is enough, because iterative deepening without a visited set explores those repeated states again and again."
+  },
+  {
+    "id": 2,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "How does Dijkstra's algorithm work, and what is its main limitation?",
+    "explanation": "Dijkstra's algorithm finds the shortest distance from one source to every vertex. It keeps a priority queue of vertices ordered by their current best distance, repeatedly takes the closest unfinished vertex, and relaxes its outgoing edges by updating a neighbour's distance if going through this vertex is shorter. With a binary heap it runs in O((V + E) log V). It does not work correctly when some edge weights are negative; Bellman-Ford handles that case."
+  },
+  {
+    "id": 3,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Given an array of integers and a target, how would you find two numbers that add up to the target?",
+    "explanation": "The brute-force way checks every pair, which is O(n^2). A better way walks through the array once while keeping a hash set of numbers already seen: for each number x, check whether target - x is in the set, and if not, add x. This takes O(n) time and O(n) extra space. If the array is already sorted, two pointers moving in from both ends solve it in O(n) time with O(1) space."
+  },
+  {
+    "id": 4,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Once you have a brute-force solution, how do you look for a faster one?",
+    "explanation": "I find the bottleneck, which is usually the innermost loop, and ask what that loop is really searching for. If it searches for a value I have seen before, a hash map can answer that in constant average time. If the data could be sorted, binary search or two pointers may replace the inner scan. If the same subproblem is solved again and again, I can store the results with memoization. I also ask what the brute force recomputes from scratch that could be updated step by step, as with a running sum or a sliding window. Saying these questions aloud lets the interviewer follow my thinking and give a hint if I head the wrong way."
+  },
+  {
+    "id": 5,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "A quiz app shuffles questions by swapping each position with a random position anywhere in the array, and users notice some orders appear more often than others. Why?",
+    "explanation": "With n positions, each of n steps picks one of n positions, so there are n to the power n equally likely runs, but there are only n factorial possible orders. For n equal to 3 that is 27 runs for 6 orders, and 27 is not divisible by 6, so some orders must come up more often than others. The correct method is the Fisher-Yates shuffle, which at step i swaps position i only with a random position from i to the end. That makes n factorial equally likely runs, one for each order, in O(n) time. In practice you should use the library shuffle, such as random.shuffle or Collections.shuffle, which already does this."
+  },
+  {
+    "id": 6,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "To find the greatest common divisor of two large numbers, why use Euclid's algorithm rather than factorising both numbers?",
+    "explanation": "Factorising is slow: there is no known fast method for large numbers, and simple trial division up to the square root of an 18-digit number needs around a billion divisions. Euclid's algorithm uses the fact that gcd(a, b) equals gcd(b, a mod b), because any number that divides both a and b also divides the remainder. For example, gcd(48, 18) becomes gcd(18, 12), then gcd(12, 6), then gcd(6, 0), which gives 6. The numbers shrink at least as fast as Fibonacci numbers, so the number of steps is O(log of the smaller number), under a hundred even for 64-bit values. The least common multiple then follows as a divided by the gcd, times b, dividing first so the product does not overflow."
+  },
+  {
+    "id": 7,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What does it mean for a sorting algorithm to be stable?",
+    "explanation": "A stable sort keeps items with equal keys in the same relative order they had before sorting. This matters when you sort by one field after another: for example, sort employees by name and then stably by department, and within each department they stay in name order. Merge sort and insertion sort are stable, while the usual in-place versions of quick sort and heap sort are not. Stability does not change which items end up where by key, only the order among equal keys."
+  },
+  {
+    "id": 8,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "When would you raise integer overflow during a coding interview, and how do you deal with it?",
+    "explanation": "I raise it whenever I add or multiply values that could be large, such as summing up to 100,000 numbers that can each be a billion, since the total exceeds the range of a 32-bit integer of about 2.1 billion. In Java or C I would use a 64-bit type such as long for the sum, while Python integers grow automatically, so it matters less there. In binary search, computing the middle as low plus high divided by two can overflow, so I use low plus half of high minus low. When a problem asks for an answer modulo a large prime, I take the modulus after every addition or multiplication so intermediate values stay small. Mentioning this briefly shows care without slowing the interview much."
+  },
+  {
+    "id": 9,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "The interviewer gives you a vague problem statement. How do you handle the parts that are not specified?",
+    "explanation": "I list the unclear points aloud and ask about the ones that change the solution, such as the input size, whether the input is sorted, and what to return when there is no answer. For points that do not change the approach much, I state a sensible assumption and continue, for example assuming the input is valid and not null. Writing my assumptions as a short comment at the top keeps them visible to both of us. If the interviewer has left the problem vague on purpose, this is part of what they are testing, because real tasks rarely come fully specified. Later I can mention how the code would change if an assumption were different."
+  },
+  {
+    "id": 10,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "What is backtracking? Give an example.",
+    "explanation": "Backtracking builds a solution one choice at a time and, as soon as a partial solution cannot lead to a valid answer, undoes the last choice and tries the next option. It is a depth-first search over the space of choices with pruning. The N-Queens puzzle is a classic example: place one queen per row, and if a queen cannot be placed safely in any column of the current row, go back and move the queen in the previous row. Other uses include solving Sudoku and generating all subsets or permutations."
+  },
+  {
+    "id": 11,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is a greedy algorithm, and when can it give a wrong answer?",
+    "explanation": "A greedy algorithm builds a solution step by step, always taking the choice that looks best at that moment and never going back. It is correct only for problems where local best choices lead to a global best, as in Dijkstra's shortest paths or Kruskal's minimum spanning tree. It can fail otherwise: making 6 from coins of 1, 3 and 4 greedily gives 4 + 1 + 1 (three coins), while the best answer is 3 + 3 (two coins). Such problems need dynamic programming instead."
+  }
+]

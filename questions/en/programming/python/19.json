@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What is the output of this program?\n```python\nnums = iter([3, 8, 5, 10, 7])\nfound = any(n % 2 == 0 for n in nums)\nrest = list(nums)\nprint(found, rest)\n```",
+    "options": [
+      "`True [3, 8, 5, 10, 7]`",
+      "`True [5, 10, 7]`",
+      "`True [8, 5, 10, 7]`",
+      "`True []`"
+    ],
+    "answer": 1,
+    "explanation": "`any` stops at the first true result. It reads 3 and then 8, which is even, so those two are used up and the iterator still holds 5, 10 and 7."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What is printed when this code runs?\n```python\ndefaults = {\"host\": \"local\", \"port\": 80, \"debug\": False}\nuser = {\"port\": 8080, \"user\": \"kai\"}\nmerged = defaults | user\nother = user | defaults\nprint(list(merged), merged[\"port\"], list(other), other[\"port\"])\n```",
+    "options": [
+      "`['host', 'port', 'debug', 'user'] 80 ['port', 'user', 'host', 'debug'] 8080`",
+      "`['host', 'debug', 'port', 'user'] 8080 ['user', 'port', 'host', 'debug'] 80`",
+      "`['host', 'port', 'debug', 'user'] 8080 ['port', 'user', 'host', 'debug'] 80`",
+      "`['host', 'port', 'debug', 'user'] 8080 ['host', 'port', 'debug', 'user'] 80`"
+    ],
+    "answer": 2,
+    "explanation": "With `|` the values of the right operand win, while each key keeps the position where it first appears reading from the left. `merged` starts with the keys of `defaults` and takes port 8080; `other` starts with the keys of `user` and takes port 80."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "What does this program print?\n```python\nbooks = [(\"Zadie\", 2005), (\"Amos\", 2012), (\"Zadie\", 2019), (\"Amos\", 1998), (\"Mo\", 2012)]\nbooks.sort(key=lambda b: b[1], reverse=True)\nbooks.sort(key=lambda b: b[0])\nprint([year for author, year in books], books[-1][0])\n```",
+    "options": [
+      "`[1998, 2012, 2012, 2005, 2019] Zadie`",
+      "`[2012, 1998, 2012, 2019, 2005] Zadie`",
+      "`[2012, 1998, 2012, 2005, 2019] Zadie`",
+      "`[2019, 2012, 2012, 2005, 1998] Amos`"
+    ],
+    "answer": 1,
+    "explanation": "The first sort puts the years in falling order. The second sort is stable, so within each author that order survives: Amos 2012, 1998; Mo 2012; Zadie 2019, 2005."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "What is printed when this code runs?\n```python\nfrom itertools import combinations\n\nweights = [2, 3, 5, 8]\nhits = [c for r in (2, 3) for c in combinations(weights, r) if sum(c) == 10]\nprint(hits)\n```",
+    "options": [
+      "`[(2, 8), (2, 3, 5)]`",
+      "`[(2, 3, 5), (2, 8)]`",
+      "`[(2, 8)]`",
+      "`[(2, 8), (8, 2), (2, 3, 5)]`"
+    ],
+    "answer": 0,
+    "explanation": "`combinations` follows the order of the input and never gives the same selection again in another order. Of the pairs only 2 + 8 makes 10, and of the triples only 2 + 3 + 5 does; the pair comes first because `r` is 2 before it is 3."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What is the output of this program?\n```python\nfrom itertools import groupby\n\nletters = \"aabbbacc\"\nruns = [(key, len(list(group))) for key, group in groupby(letters)]\nprint(runs)\n```",
+    "options": [
+      "`[('a', 3), ('b', 3), ('c', 2)]`",
+      "`[('a', 2), ('b', 3), ('c', 2)]`",
+      "`[('a', 2), ('b', 3), ('a', 1), ('c', 2)]`",
+      "`[('a', 1), ('b', 1), ('a', 1), ('c', 1)]`"
+    ],
+    "answer": 2,
+    "explanation": "`groupby` only groups neighbouring equal items; it does not collect all the equal items of the input. The single `a` after the three `b`s therefore starts a group of its own."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What is the output of this program?\n```python\nevens = {2, 4, 6, 8}\nsmall = {2, 4}\nprint(small < evens, evens >= evens, evens < evens, small.isdisjoint({6, 8}), set() <= small)\n```",
+    "options": [
+      "`True True False False True`",
+      "`True True False True False`",
+      "`True True True True True`",
+      "`True True False True True`"
+    ],
+    "answer": 3,
+    "explanation": "`<` tests for a proper subset, so a set is never `<` itself, while `>=` and `<=` allow equality. `small` shares no item with `{6, 8}`, and the empty set is a subset of every set."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "What does this print?\n```python\ndef area(width, height, scale=1):\n    return width * height * scale\n\ndims = (4, 5)\nopts = {\"scale\": 2}\nprint(area(*dims), area(*dims, **opts), area(*[3], **{\"height\": 3}))\n```",
+    "options": [
+      "Nothing: it raises `TypeError`, because one tuple is passed where two arguments are needed",
+      "`20 20 9`",
+      "`20 40 3`",
+      "`20 40 9`"
+    ],
+    "answer": 3,
+    "explanation": "`*dims` passes 4 and 5 as two positional arguments: 20. `**opts` adds `scale=2`: 40. In the last call `*[3]` supplies `width` and the dictionary supplies `height=3`: 9."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this program print?\n```python\nfrom functools import lru_cache\n\ncalls = 0\n\n@lru_cache(maxsize=None)\ndef square(n):\n    global calls\n    calls += 1\n    return n * n\n\ntotal = sum(square(n) for n in [3, 4, 3, 3, 4, 5])\nprint(total, calls)\n```",
+    "options": [
+      "`84 3`",
+      "`84 6`",
+      "`84 1`",
+      "`50 3`"
+    ],
+    "answer": 0,
+    "explanation": "The cache stores one result per distinct argument, so the body runs only for 3, 4 and 5; the other three calls are answered from the cache. The total still counts every call: 9 + 16 + 9 + 9 + 16 + 25 = 84."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "What is the output of this program?\n```python\nfrom collections import Counter\n\nc = Counter(a=2, b=1)\nc[\"b\"] -= 1\nc[\"d\"] += 0\nprint(len(c), \"b\" in c, len(+c), c.most_common(1))\n```",
+    "options": [
+      "`3 True 3 [('a', 2)]`",
+      "`1 False 1 [('a', 2)]`",
+      "`3 True 1 [('a', 2)]`",
+      "`2 True 1 [('a', 2)]`"
+    ],
+    "answer": 2,
+    "explanation": "A count that falls to zero does not remove its key, and `c[\"d\"] += 0` stores a new key with count 0, so the length is 3 and `b` is still a key. Unary `+` builds a new counter holding only the positive counts, which is just `a`."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What is printed when this code runs?\n```python\ntotal = 1234567.891\nshare = 0.4567\nprint(f\"{total:,.1f} {share:.1%} {total:_.0f} {1e6:,}\")\n```",
+    "options": [
+      "`1,234,567.9 45.7% 1_234_568 1,000,000.0`",
+      "`1,234,567.9 45.7% 1_234_567 1,000,000.0`",
+      "`1,234,567.9 45.7% 1_234_568 1,000,000`",
+      "`1,234,567.9 0.5% 1_234_568 1,000,000.0`"
+    ],
+    "answer": 0,
+    "explanation": "`,.1f` rounds to one decimal and groups the thousands with commas. `.1%` multiplies by 100 and adds a percent sign, giving 45.7%. `_.0f` rounds to the whole number 1234568 and groups with underscores, and a float formatted with `,` alone keeps its `.0`."
+  }
+]

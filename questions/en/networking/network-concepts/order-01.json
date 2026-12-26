@@ -1,0 +1,123 @@
+[
+  {
+    "id": 1,
+    "kind": "order",
+    "difficulty": 2,
+    "text": "A remote worker's laptop sends a packet to a file server in the office through a VPN tunnel. Put the events in order, first to last.",
+    "options": [
+      "An application creates a packet addressed to the file server's private address",
+      "The VPN client encrypts the packet and wraps it in a new packet addressed to the VPN gateway",
+      "The outer packet crosses the internet",
+      "The VPN gateway removes the outer header and decrypts the inner packet",
+      "The inner packet is forwarded to the file server"
+    ],
+    "explanation": "A tunnel carries one packet inside another. The original packet is encrypted and wrapped at the laptop, travels as the payload of the outer packet, and is unwrapped at the gateway before it goes on inside the office network."
+  },
+  {
+    "id": 2,
+    "kind": "order",
+    "difficulty": 1,
+    "text": "Put these kinds of network in order of the area they usually cover, from smallest to largest.",
+    "options": [
+      "Personal area network (PAN)",
+      "Local area network (LAN)",
+      "Metropolitan area network (MAN)",
+      "Wide area network (WAN)"
+    ],
+    "explanation": "A PAN covers the space around one person, a LAN a building or site, a MAN a city, and a WAN a country or more."
+  },
+  {
+    "id": 3,
+    "kind": "order",
+    "difficulty": 2,
+    "text": "Put the three private IPv4 address ranges in order of size, from the fewest addresses to the most.",
+    "options": [
+      "192.168.0.0/16",
+      "172.16.0.0/12",
+      "10.0.0.0/8"
+    ],
+    "explanation": "192.168.0.0/16 holds $2^{16}$ = 65,536 addresses, 172.16.0.0/12 holds $2^{20}$ = 1,048,576 and 10.0.0.0/8 holds $2^{24}$ = 16,777,216."
+  },
+  {
+    "id": 4,
+    "kind": "order",
+    "difficulty": 2,
+    "text": "A packet arrives at a router and is sent on over a long link. Put the four delays it meets in the order they occur, first to last.",
+    "options": [
+      "Processing delay, while the router examines the header",
+      "Queuing delay, while the packet waits for the link to be free",
+      "Transmission delay, while its bits are pushed onto the link",
+      "Propagation delay, while the bits travel along the link"
+    ],
+    "explanation": "The router must first decide where the packet goes, then the packet waits its turn, then it is put on the link bit by bit, and finally the signal travels to the other end."
+  },
+  {
+    "id": 5,
+    "kind": "order",
+    "difficulty": 2,
+    "text": "Aiko at `a.example` sends an email to Tomás at `b.example`. Put the journey of the message in order, first to last.",
+    "options": [
+      "Aiko's mail program submits the message to the mail server of `a.example` by SMTP",
+      "That server looks up the MX record of `b.example`",
+      "That server passes the message to the mail server of `b.example` by SMTP",
+      "The mail server of `b.example` stores the message in Tomás's mailbox",
+      "Tomás's mail program fetches the message by IMAP"
+    ],
+    "explanation": "SMTP pushes mail from the sender's program to the sender's server and on to the server named by the recipient domain's MX record. The recipient's program then pulls it from the mailbox with IMAP."
+  },
+  {
+    "id": 6,
+    "kind": "order",
+    "difficulty": 3,
+    "text": "A phone joins a home Wi-Fi network protected with WPA2 and a passphrase. Put the stages in order, first to last.",
+    "options": [
+      "The phone discovers the network from beacons or probe responses",
+      "The phone and the access point exchange 802.11 authentication frames",
+      "The phone associates with the access point",
+      "A four-way handshake derives the encryption keys",
+      "The phone obtains an IP address by DHCP"
+    ],
+    "explanation": "802.11 requires authentication before association, and the WPA2 four-way handshake runs only after association. DHCP is ordinary data traffic, so it has to wait until the keys are in place."
+  },
+  {
+    "id": 7,
+    "kind": "order",
+    "difficulty": 3,
+    "text": "A router holds these routes: 0.0.0.0/0, 10.0.0.0/8, 10.1.0.0/16, 10.1.2.0/24 and 10.1.2.64/26. For a packet addressed to 10.1.2.77, put the routes in the order the router prefers them, from most preferred to least.",
+    "options": [
+      "10.1.2.64/26",
+      "10.1.2.0/24",
+      "10.1.0.0/16",
+      "10.0.0.0/8",
+      "0.0.0.0/0"
+    ],
+    "explanation": "All five routes match 10.1.2.77 (the /26 covers 10.1.2.64 to 10.1.2.127), and the longest matching prefix wins. The default route, with a prefix length of 0, is the last resort."
+  },
+  {
+    "id": 8,
+    "kind": "order",
+    "difficulty": 1,
+    "text": "Diego runs `ping` against a server that is up and reachable. Put the events for one probe in order, first to last.",
+    "options": [
+      "His computer sends an ICMP Echo Request",
+      "Routers forward the request to the server",
+      "The server sends an ICMP Echo Reply",
+      "`ping` prints the round-trip time"
+    ],
+    "explanation": "Ping sends an ICMP Echo Request and times how long the matching Echo Reply takes to come back."
+  },
+  {
+    "id": 9,
+    "kind": "order",
+    "difficulty": 3,
+    "text": "A DHCP client holds a lease, and from now on no DHCP server answers it. Put what the client does in order as the lease runs out, first to last.",
+    "options": [
+      "It goes on using the address normally",
+      "At half the lease time it sends renewal requests straight to the server that granted the lease",
+      "At seven-eighths of the lease time it broadcasts renewal requests to any DHCP server",
+      "When the lease expires it stops using the address",
+      "It broadcasts a Discover to look for a new lease"
+    ],
+    "explanation": "Renewal starts at 50% of the lease with unicast requests to the original server. At 87.5% the client rebinds by broadcasting to any server, and at expiry it must give the address up and start again."
+  }
+]

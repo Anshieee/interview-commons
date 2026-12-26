@@ -1,0 +1,98 @@
+[
+  {
+    "id": 1,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "This JavaScript code prints `2`.\n```js\nconst queue = [\"a\", \"b\", \"c\"];\nqueue.length = 1;\nqueue[3] = \"z\";\nconsole.log(queue.length);\n```",
+    "answer": false,
+    "explanation": "Setting `length` to 1 cuts the array down to one element. Writing to index 3 then stretches it, and `length` is always one more than the highest index, so the code prints `4`."
+  },
+  {
+    "id": 2,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "This JavaScript code prints `2 2`.\n```js\nconst cfg = { size: 2, tags: [\"a\"] };\nconst dup = { ...cfg };\ndup.size = 9;\ndup.tags.push(\"b\");\nconsole.log(cfg.size, cfg.tags.length);\n```",
+    "answer": true,
+    "explanation": "Spread copies only the top level. `dup.size` is a separate property, but `dup.tags` is the same array as `cfg.tags`, which now has two items."
+  },
+  {
+    "id": 3,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "A JavaScript arrow function has its own `this` and its own `arguments` object.",
+    "answer": false,
+    "explanation": "An arrow function has neither: it uses the `this` and the `arguments` of the function that encloses it. That is why an arrow function cannot be used as a constructor."
+  },
+  {
+    "id": 4,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "After this JavaScript code runs, `rows[0]` and `rows[2]` are the same array object.\n```js\nconst rows = new Array(3).fill([]);\nrows[0].push(\"x\");\n```",
+    "answer": true,
+    "explanation": "`fill` puts the one array it was given into every slot, so all three elements are the same object and `rows[2]` also holds `\"x\"`."
+  },
+  {
+    "id": 5,
+    "kind": "tf",
+    "difficulty": 1,
+    "text": "The body of this JavaScript loop runs four times.\n```js\nlet runs = 0;\nfor (let i = 10; i > 0; i -= 3) {\n  runs++;\n}\n```",
+    "answer": true,
+    "explanation": "`i` takes the values 10, 7, 4 and 1; the next value, -2, fails the test `i > 0`."
+  },
+  {
+    "id": 6,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "This JavaScript code prints `11`.\n```js\nconst mixed = 1 + \"2\" - 1;\nconsole.log(mixed);\n```",
+    "answer": true,
+    "explanation": "`1 + \"2\"` joins to the string `\"12\"`. The `-` operator only works on numbers, so `\"12\" - 1` converts the string and gives 11."
+  },
+  {
+    "id": 7,
+    "kind": "tf",
+    "difficulty": 3,
+    "text": "This JavaScript code prints `8`.\n```js\nconst [first, second = 5, ...others] = [1, undefined, 3, 4];\nconsole.log(first + second + others.length);\n```",
+    "answer": true,
+    "explanation": "`first` is 1, `second` takes its default 5 because its element is `undefined`, and `others` is `[3, 4]`: 1 + 5 + 2 = 8."
+  },
+  {
+    "id": 8,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "This JavaScript code prints `2`.\n```js\nconst lookup = {};\nlookup[1] = \"a\";\nlookup[\"1\"] = \"b\";\nconsole.log(Object.keys(lookup).length);\n```",
+    "answer": false,
+    "explanation": "The keys of a plain object are strings, so `lookup[1]` and `lookup[\"1\"]` name the same property. One key remains, holding `\"b\"`, and the code prints `1`."
+  },
+  {
+    "id": 9,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "This JavaScript code prints `1,9,10`.\n```js\nconst sizes = [10, 9, 1];\nsizes.sort();\nconsole.log(sizes.join(\",\"));\n```",
+    "answer": false,
+    "explanation": "With no compare function, `sort` compares the elements as strings, and `\"10\"` comes before `\"9\"`. The output is `1,10,9`; `sort((a, b) => a - b)` orders by value."
+  },
+  {
+    "id": 10,
+    "kind": "tf",
+    "difficulty": 1,
+    "text": "This JavaScript code prints `array null`.\n```js\nconsole.log(typeof [], typeof null);\n```",
+    "answer": false,
+    "explanation": "`typeof` gives `\"object\"` for an array and for `null` alike, so the output is `object object`. `Array.isArray` is the test for an array."
+  },
+  {
+    "id": 11,
+    "kind": "tf",
+    "difficulty": 3,
+    "text": "This JavaScript code prints `4 undefined`.\n```js\nconst m = new Map();\nm.set(\"1\", \"a\");\nm.set(1, \"b\");\nconst key = {};\nm.set(key, \"c\");\nm.set({}, \"d\");\nconsole.log(m.size, m.get({}));\n```",
+    "answer": true,
+    "explanation": "A `Map` does not turn keys into strings, so `\"1\"` and `1` are separate keys, and objects are matched by identity, so the two `{}` are separate too: four entries. A fresh `{}` matches none of them."
+  },
+  {
+    "id": 12,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "This JavaScript code prints `0 2`.\n```js\nconst fns = [];\nfor (var i = 0; i < 3; i++) {\n  fns.push(() => i);\n}\nconsole.log(fns[0](), fns[2]());\n```",
+    "answer": false,
+    "explanation": "`var` gives one `i` shared by every pass, and it is 3 when the loop ends, so the output is `3 3`. With `let`, each pass would get its own `i`."
+  }
+]

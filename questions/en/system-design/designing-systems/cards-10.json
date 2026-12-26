@@ -1,0 +1,65 @@
+[
+  {
+    "id": 1,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "What do availability targets like 99.9 percent and 99.99 percent mean in actual downtime?",
+    "explanation": "Availability is the share of time a service works, so the target tells you how much downtime is allowed. A year has about 8,760 hours, so 99.9 percent allows about 8.8 hours of downtime a year, or about 43 minutes a month. 99.99 percent allows only about 53 minutes a year, or about 4 minutes a month, which is less than one careless deployment. Each extra nine costs much more, because it needs redundancy in every part, automatic failover and careful releases, since there is no time for a human to fix things by hand. So the target should match what the business really needs, and an internal tool rarely needs more than three nines."
+  },
+  {
+    "id": 2,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Your signup endpoint takes four seconds because it sends a welcome email and resizes the profile photo before replying. How would you redesign it, and what new problems does that bring?",
+    "explanation": "Only the work the user must wait for, creating the account, should happen in the request. The email and the image resizing can be put on a message queue as jobs and handled by background workers, so the API replies in a few tens of milliseconds. This also means a slow email provider no longer makes signup slow or fail. The new problems are that jobs can fail and must be retried, so they should be idempotent, and you need monitoring for the queue and a place for jobs that keep failing. There is also a short delay before the email arrives or the photo is ready, so the interface should show a placeholder. A subtle point is to enqueue the job only after the database transaction commits, or use an outbox table, so a job never refers to an account that was rolled back."
+  },
+  {
+    "id": 3,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Explain to a junior why batching database writes improves throughput, and what it costs.",
+    "explanation": "Every separate insert pays a fixed cost: a network round trip, parsing, a transaction commit and often a flush to disk. If a logging service inserts 10,000 rows a second one by one, most of the time goes on that overhead rather than on storing data. If it collects rows for 100 milliseconds and writes them in one insert of about 1,000 rows, the fixed cost is paid ten times a second instead of 10,000, so the same database handles far more data. The cost is latency, because a row may wait up to 100 milliseconds before it is saved, and the risk that rows still in memory are lost if the process crashes. So batching suits logs, metrics and analytics events, but not a payment that must be saved before replying."
+  },
+  {
+    "id": 4,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "How would the design of a read-heavy system differ from a write-heavy one? Give an example of each.",
+    "explanation": "A product catalogue is read-heavy: thousands of people view a product for every time an admin edits it. There you lean on caches, a CDN, read replicas and precomputed or denormalised data, because making reads cheap matters most and some staleness is fine. A system that records sensor readings or click events is write-heavy: millions of small writes and few reads. There you use append-only storage, batching, partitioning by time or device, queues to absorb bursts, and fewer indexes, since every index slows each write. Knowing the read-to-write ratio early is one of the most useful questions in a design interview, because it decides where to spend complexity."
+  },
+  {
+    "id": 5,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "Does a message queue keep messages in order when there are several consumers? How can you keep order where it matters?",
+    "explanation": "A queue may hand out messages in order, but with several consumers working in parallel they can finish in a different order, and a retried message comes back after later ones. So global order is lost as soon as you scale out. Usually only order per entity matters, for example all events for one order or one account. The common solution is to partition by a key such as the account ID, so all messages for that key go to the same partition and are handled by one consumer at a time, while different keys run in parallel. Consumers can also check a version or sequence number and ignore events older than what they have already applied."
+  },
+  {
+    "id": 6,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "A background job queue keeps growing and jobs are processed hours late. How would you investigate and fix it?",
+    "explanation": "A growing queue means jobs arrive faster than the workers finish them. I would first measure both rates and the time each job takes, and check if a few slow or failing jobs dominate, for example a job that retries forever. If one job type hangs on an external call, adding timeouts and moving failed jobs to a dead-letter queue after a few retries keeps them from blocking the rest. If all jobs are simply too many, adding workers helps only if the shared resource, often the database, can take the extra load. Separate queues for urgent and bulk work also make sure important jobs are not stuck behind a large batch."
+  },
+  {
+    "id": 7,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "You are adding a rate limit of 100 requests per minute per user to an API. How do a fixed-window counter and a token bucket differ, and which would you choose?",
+    "explanation": "A fixed-window counter counts requests in each calendar minute and resets at the boundary; it is very cheap, one counter per user, but it allows bursts at the edges, since a client can send 100 requests at 10:00:59 and another 100 at 10:01:00. A token bucket gives each user a bucket of, say, 100 tokens that refills at a steady rate, and every request spends one token. That allows short bursts up to the bucket size but enforces a smooth average rate, and it also needs only two numbers per user: the token count and the last refill time. In a cluster both need a shared store such as Redis with an atomic update so that several servers do not each allow the full limit. I would choose a token bucket for public APIs because it is fair to bursty but well-behaved clients while still capping abuse."
+  },
+  {
+    "id": 8,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "For a social media feed, what is the difference between fan-out on write and fan-out on read?",
+    "explanation": "With fan-out on write, when someone posts, the system immediately inserts the post into the precomputed feed of every follower, so reading a feed is a quick lookup. The cost is heavy writing: a user with a million followers creates a million feed inserts for one post. With fan-out on read, nothing is precomputed; when you open the app, the system fetches recent posts from everyone you follow and merges them, which keeps writes cheap but makes every feed load slower. Large systems use a hybrid: fan-out on write for ordinary users and fan-out on read for the few accounts with huge follower counts. The choice depends on the ratio of reads to writes and on how skewed follower counts are."
+  },
+  {
+    "id": 9,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Should a service's health check endpoint only report that the process is up, or also check its database and other dependencies?",
+    "explanation": "A shallow health check just returns OK if the process can answer, which tells the load balancer or orchestrator that this instance is alive. A deep check also tries the database, cache and other services, which tells you whether the instance can really do useful work. The danger of using a deep check for restarts is that when the shared database has a short problem, every instance fails its check together, gets restarted or removed at once, and the whole service goes down even after the database recovers. A common design is a shallow check for liveness, a check of the essential local dependencies for readiness, and a separate detailed status page for humans and monitoring. Deep checks should also be cheap and cached, so the health endpoint itself does not overload the database."
+  }
+]

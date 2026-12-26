@@ -1,0 +1,79 @@
+[
+  {
+    "id": 1,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "In a memoized dynamic programming solution, when would you store results in an array instead of a dictionary or hash map?",
+    "explanation": "If the states are small integers within known bounds, such as i and j each up to 1,000, an array indexed directly by state is best: one million cells, no hashing, and only four or eight bytes per cell. A Python dictionary with tuple keys can use around a hundred bytes per entry and pays for hashing on every access, so the same solution can be several times slower and use hundreds of megabytes. A dictionary is the right choice when the states are sparse or have no simple bound, for example tuples of mixed values, strings, or bitmasks where only a few combinations are ever reached, because it stores only the states actually visited. A middle option is to encode a state like (i, j) as the single index i times m plus j into a flat array."
+  },
+  {
+    "id": 2,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "Shortest paths can be solved with dynamic programming, but the longest simple path cannot be solved the same way. Why not?",
+    "explanation": "Dynamic programming needs optimal substructure: the best answer must be built from the best answers to independent subproblems. A shortest path has this property, since any part of a shortest path is itself a shortest path between its endpoints. For the longest simple path, the best route from A to C through B is not simply the longest path from A to B joined to the longest path from B to C, because the two pieces might reuse the same vertex. The subproblems are not independent, so their answers cannot be combined. In fact the longest simple path problem is NP-hard in general graphs. In a directed acyclic graph, though, no path can repeat a vertex, so the longest path becomes easy with DP in topological order."
+  },
+  {
+    "id": 3,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "Your dynamic programming solution uses a full two-dimensional table. How would you explain reducing its memory?",
+    "explanation": "I look at which earlier cells each cell depends on. In problems such as longest common subsequence, every cell depends only on the current row and the row above, so I never need older rows again. I can keep just two rows and swap them, reducing space from O(n times m) to O(m), and sometimes a single row with one saved variable is enough. The time stays the same, because I still compute every cell. The cost is that I lose the full table, so if the interviewer also wants the actual subsequence and not only its length, I may need the full table or a different technique to rebuild it."
+  },
+  {
+    "id": 4,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "A delivery rider must visit 15 shops and return to the start by the shortest route. Would you try every order, and what would you do if there were 200 shops?",
+    "explanation": "Trying every order with a fixed start means 14 factorial, about 87 billion routes, which is far too slow. The Held-Karp dynamic program stores, for every subset of visited shops and every last shop, the shortest path that does so, which is O(2 to the power n times n squared) time, about 7 million steps here, and fits in memory easily. For 200 shops, 2 to the power 200 states is impossible, and the problem is NP-hard, so no known algorithm finds the exact best route quickly. In practice you would build a route with a heuristic such as nearest neighbour and improve it with 2-opt, which swaps pairs of edges while that shortens the route. These give good routes quickly but without a promise that they are the best."
+  },
+  {
+    "id": 5,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "For a memoized solution, would you store the cache in a dictionary or in a pre-sized array? Explain what each costs.",
+    "explanation": "An array indexed by the state, such as memo[i][j], gives true constant-time access with no hashing and very little overhead per entry, but you must know the ranges of i and j in advance and it allocates every cell even if most states are never reached. A dictionary keyed by a tuple of the state only stores the states you actually visit and works for awkward states, such as a position plus a set of used items encoded as a bitmask, but each lookup pays for hashing and each entry uses noticeably more memory. For example, with i and j up to 1000 an array of a million integers is fine and fast, while a dictionary with a million tuple keys can use several times more memory. So I use an array when the state space is small, dense and known, and a dictionary, or a built-in cache decorator, when it is sparse or irregular."
+  },
+  {
+    "id": 6,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Explain Kadane's algorithm for the maximum subarray sum to a junior, and compare it with the brute force.",
+    "explanation": "The brute force tries every start and end and adds up each subarray, which is O(n squared) even with a running sum. Kadane's idea is that at each position, the best subarray ending here either extends the best one ending at the previous position or starts fresh at this element, whichever is larger. You keep that best ending value and a separate overall best, so one pass in O(n) time and O(1) memory is enough. For -2, 3, -1, 4 the ending values are -2, 3, 2, 6, so the answer is 6 from 3, -1, 4. One edge case to mention is an array of all negative numbers, where the answer is the largest single element, not zero, so you must initialise with the first element."
+  },
+  {
+    "id": 7,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is the difference between memoization and tabulation?",
+    "explanation": "Both store answers to subproblems so that each is solved only once. Memoization is top-down: you write the natural recursive solution and cache each result the first time it is computed, so only the subproblems actually needed are solved. Tabulation is bottom-up: you fill a table in an order where every entry's dependencies are already filled, using loops instead of recursion. Memoization is often easier to write but can hit recursion depth limits, while tabulation avoids the call stack and often allows memory to be cut down, for example by keeping only the previous row of the table."
+  },
+  {
+    "id": 8,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "When building a dynamic programming solution, how do you decide what the state should be?",
+    "explanation": "I ask what is the smallest amount of information that fully describes a subproblem, so that its answer does not depend on how I reached it. For robbing houses in a row without taking two neighbours, the state can simply be i, the best total using the first i houses, because that answer depends only on the best totals for i minus 1 and i minus 2, not on exactly which earlier houses were chosen. If the past still matters, I add it to the state, for example a remaining capacity in a knapsack problem. The number of states times the work per state gives the complexity, so a state with too many parts quickly becomes too slow. I state the meaning of the state in one sentence before writing any code, because a vague state is the most common source of wrong DP answers."
+  },
+  {
+    "id": 9,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "How would you solve the 0/1 knapsack problem?",
+    "explanation": "Use dynamic programming over items and capacities: best[i][w] is the largest value you can get using the first i items with capacity w. For each item you either skip it, keeping best[i - 1][w], or take it if it fits, getting its value plus best[i - 1][w minus its weight], and you keep the larger. This takes O(n times W) time, and the table can be reduced to one row of size W by looping the capacity downwards. Note that this is pseudo-polynomial: it is fast only when the capacity W is a modest number, since the problem is NP-hard in general."
+  },
+  {
+    "id": 10,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Compare top-down memoization with bottom-up tabulation. When would you choose each in an interview?",
+    "explanation": "Top-down memoization is the recursive solution plus a cache, so it is quick to write once you have the recurrence, and it only computes the states actually reached, which helps when many states are never needed. Its costs are function call overhead and recursion depth, which can overflow the stack for large inputs, especially in Python. Bottom-up tabulation fills a table in an order where every dependency is ready, so there is no recursion, it is usually faster in practice, and it makes memory reduction easier because you can see which rows you still need. The cost is that you must work out the fill order yourself. In an interview I often write memoization first because it follows naturally from the brute force, then offer tabulation if depth or memory becomes a concern."
+  },
+  {
+    "id": 11,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "Why does the order in which you multiply a chain of matrices matter, and how does dynamic programming find the best order?",
+    "explanation": "Matrix multiplication is associative, so every bracketing gives the same result, but the number of scalar multiplications can differ hugely. For matrices of size 10 by 100, 100 by 5 and 5 by 50, doing the first two first costs 5,000 plus 2,500, which is 7,500, while doing the last two first costs 25,000 plus 50,000, which is 75,000, ten times more. The DP defines cost of i to j as the cheapest way to multiply matrices i through j, and tries every split point k, adding the cost of each side plus the cost of multiplying the two results. Filling the table by increasing chain length takes O(n cubed) time and O(n squared) space. Trying every bracketing directly would be exponential, since the number of bracketings grows like the Catalan numbers."
+  }
+]

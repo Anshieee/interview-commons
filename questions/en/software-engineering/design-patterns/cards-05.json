@@ -1,0 +1,72 @@
+[
+  {
+    "id": 1,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "The Strategy and State patterns have almost the same class diagram. What really separates them, and how do you pick?",
+    "explanation": "In both, an object delegates work to an interface with several implementations, so the structure looks identical. The difference is who chooses the implementation and when it changes. With Strategy, the client picks the algorithm from outside, such as a sorting order or a discount rule, and the strategies do not know about each other. With State, the object switches its own behaviour as its situation changes, and the state classes usually decide the next state, for example a Draft exam moving to Published and then to Closed. So if the behaviour is a configurable choice, it is Strategy, and if it follows a life cycle with transitions, it is State."
+  },
+  {
+    "id": 2,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Five teams call a legacy billing module directly, each using a different mix of its thirty classes, and every change to billing breaks someone. How would you improve this?",
+    "explanation": "The teams depend on the internals of billing, so billing has no freedom to change. I would add a Facade: one class, or a small set, offering the few operations the teams really need, such as createInvoice, recordPayment and getBalance, and hiding the thirty classes behind it. Teams move to the facade one by one, and after that billing can be cleaned up internally without breaking anybody, as long as the facade's behaviour stays the same. A facade also gives a single place for logging and validation. The risk is that it slowly grows into a god class as every team asks for one more method, so I would keep it focused and split it by use case if it gets large."
+  },
+  {
+    "id": 3,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "What problems can heavy use of the Decorator pattern cause?",
+    "explanation": "Each decorator wraps another object, so a stack such as a buffered, encrypted, compressed, logging stream creates many small objects and a long chain of calls that is hard to follow in a debugger. The order of the wrappers matters, for example compressing before encrypting works well but encrypting before compressing gains almost nothing, and nothing in the types prevents the wrong order. Object identity also changes, so a check like 'is this the same object' or a downcast to the concrete class fails on the decorated version. A decorator must forward every method of the interface, so a large interface means a lot of boilerplate and a risk of forgetting one. When the combinations are few and fixed, a simple configuration option or a single class is often clearer."
+  },
+  {
+    "id": 4,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Do you still need the Builder pattern in a language with named and default arguments, such as Python or Kotlin?",
+    "explanation": "Mostly not, because the main reason for a builder is to avoid long constructors where nobody remembers which argument is which. With named arguments, a call like Exam(title='IOE Mock', duration=120, negative_marking=True) is already readable, and defaults cover the optional fields. A builder is still useful when the object is assembled step by step across different parts of the code, when some steps are conditional, or when you build many similar objects from one template. It also helps when the construction itself has rules that span fields and you want one validation at the end. Otherwise, adding a builder in these languages is extra code without benefit."
+  },
+  {
+    "id": 5,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "What is the Bridge pattern?",
+    "explanation": "The Bridge pattern separates an abstraction from its implementation so the two can vary independently, by having the abstraction hold a reference to an implementation object instead of inheriting from it. It solves the class explosion that happens when two independent dimensions are combined through inheritance. For example, with shapes Circle and Square and renderers for screen and printer, inheritance would need ScreenCircle, PrinterCircle, ScreenSquare and PrinterSquare, and the count multiplies with every addition. With Bridge, each Shape holds a Renderer, so you need only two shape classes plus two renderer classes. It is similar in structure to Strategy, but it is usually designed up front to split a whole hierarchy in two."
+  },
+  {
+    "id": 6,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "What are the trade-offs between the Active Record and Data Mapper patterns?",
+    "explanation": "In Active Record each object maps to a table row and knows how to save itself, so you write user.save(), as in Rails or Django models. It is quick to learn and very productive for applications whose objects look like their tables. The cost is that domain objects are tied to the database, so business logic is harder to test without a database and complex domains end up bending around the table structure. In Data Mapper a separate mapper layer moves data between plain domain objects and the database, as in Hibernate or SQLAlchemy's classic mapping, so the domain objects know nothing about persistence. That gives cleaner domain code and easier testing, but more setup and more concepts. Active Record suits simple CRUD apps; Data Mapper suits rich domains."
+  },
+  {
+    "id": 7,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "What is the Iterator pattern?",
+    "explanation": "The Iterator pattern gives a standard way to walk through the elements of a collection one by one without exposing how the collection is stored inside. The iterator object keeps track of the current position and offers operations such as has-next and next. Because of this, the same loop code works for an array, a linked list, a tree or even data read lazily from a file. Most languages build it in: the for-each loop in Java and the for loop in Python both use iterators. One pitfall is changing the collection while iterating over it, which in many languages throws an error or skips elements."
+  },
+  {
+    "id": 8,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "What are the common pitfalls of the Observer pattern?",
+    "explanation": "The most common one is the lapsed listener problem: the subject keeps a strong reference to every observer, so an observer that is never unregistered, such as a closed screen, is never garbage collected and keeps receiving events. Another is that the order in which observers are notified is usually not guaranteed, so code that depends on one observer running before another is fragile. An observer that changes the subject during notification can trigger further notifications, causing cascades or infinite loops, and adding or removing observers while iterating over the list can throw an error. Because notifications are invisible in the code flow, debugging who reacted to what is harder. Unsubscribing in a clear lifecycle method, using weak references, and copying the list before notifying are the usual defences."
+  },
+  {
+    "id": 9,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "What is the Flyweight pattern?",
+    "explanation": "The Flyweight pattern saves memory when a program needs a very large number of similar objects by sharing the parts they have in common. The shared part, called intrinsic state, is stored once in a flyweight object, while the part that differs, called extrinsic state, is kept outside and passed in when needed. For example, a text editor showing a million characters does not need a million objects each holding a font and glyph shape; it can share one object per character-and-font combination and store only the position of each character. A factory usually keeps a cache so the same flyweight is returned for the same key. Flyweights must be immutable, because a change to a shared object would affect every place that uses it."
+  },
+  {
+    "id": 10,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is the Proxy pattern, and how is it different from the Decorator pattern?",
+    "explanation": "A Proxy is an object with the same interface as a real object that stands in for it and controls access to it. Common uses are lazy loading, where an expensive object is created only when first used, access control, caching, and remote proxies that hide a network call. A Decorator also wraps an object with the same interface, but its purpose is to add new behaviour, and decorators are typically stacked by the client in different combinations. The structure is nearly identical, so the difference is intent: a proxy manages access to the object and often creates it itself, while a decorator enriches its behaviour. For example, an ORM returning a placeholder that loads a record on first access is a proxy, while wrapping a stream with buffering and compression is decoration."
+  }
+]

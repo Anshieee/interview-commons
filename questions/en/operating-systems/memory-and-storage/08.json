@@ -1,0 +1,156 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A heap allocator puts an 8-byte header in front of every block and rounds the whole block (header plus data) up to a multiple of 16 bytes. A program asks for 20, 50 and 100 bytes. How many bytes of heap do the three blocks take?",
+    "options": [
+      "232",
+      "208",
+      "170",
+      "194"
+    ],
+    "answer": 1,
+    "explanation": "With headers the blocks are 28, 58 and 108 bytes, which round up to 32, 64 and 112. Together that is 32 + 64 + 112 = 208 bytes, of which only 170 hold the program's data."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A process with 500 pages of memory calls `fork()` on a system that uses copy-on-write. Afterwards the child writes to 30 of the pages and the parent writes to 10 other pages. How many physical frames do the two processes use between them?",
+    "options": [
+      "500",
+      "1,000",
+      "530",
+      "540"
+    ],
+    "answer": 3,
+    "explanation": "After the fork both processes share the same 500 frames. Each first write to a shared page makes one private copy, so 30 + 10 = 40 new frames are added: 540 in all."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Memory is divided into fixed partitions of 300 KB, 150 KB, 500 KB and 200 KB, in that order, and each partition holds at most one process. Processes of 120 KB, 280 KB, 180 KB and 450 KB arrive in that order. Which statement is right?",
+    "options": [
+      "First fit leaves the 450 KB process waiting; best fit loads all four",
+      "First fit and best fit both load all four",
+      "Best fit leaves the 450 KB process waiting; first fit loads all four",
+      "First fit and best fit both leave the 450 KB process waiting"
+    ],
+    "answer": 0,
+    "explanation": "First fit puts 120 KB in the 300 KB partition, 280 KB in the 500 KB partition and 180 KB in the 200 KB partition, so only 150 KB is left for the 450 KB process. Best fit uses the 150, 300, 200 and 500 KB partitions in turn, and all four fit."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A buddy allocator manages 1,024 KB as one free block. The first request is for 70 KB. How many times is a block split, and what size of block is handed out?",
+    "options": [
+      "3 splits, giving a 70 KB block",
+      "2 splits, giving a 256 KB block",
+      "3 splits, giving a 128 KB block",
+      "4 splits, giving a 64 KB block"
+    ],
+    "answer": 2,
+    "explanation": "The smallest power of two that holds 70 KB is 128 KB. Reaching it takes three splits: 1,024 into 512, 512 into 256, and 256 into 128."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A free list holds blocks of 64 KB, 128 KB, 96 KB, 200 KB and 180 KB, in address order. A request for 90 KB arrives. From which block does worst fit cut it?",
+    "options": [
+      "The 128 KB block",
+      "The 180 KB block",
+      "The 200 KB block",
+      "The 96 KB block"
+    ],
+    "answer": 2,
+    "explanation": "Worst fit always cuts from the largest free block, here 200 KB, leaving a 110 KB remainder."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "In a buddy system whose memory starts at address 0, a free 16 KB block begins at address 48 KB. At which address does its buddy begin, the block it can merge with to make a 32 KB block?",
+    "options": [
+      "32 KB",
+      "64 KB",
+      "16 KB",
+      "0 KB"
+    ],
+    "answer": 0,
+    "explanation": "A 32 KB block must start at a multiple of 32 KB. The one that contains address 48 KB runs from 32 KB to 64 KB, and its two halves start at 32 KB and 48 KB, so the buddy starts at 32 KB."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A designer considers a flat, one-level page table for a machine with 40-bit virtual addresses, 16 KB pages and 8-byte entries. How much space would the table of a single process take?",
+    "options": [
+      "8 GB",
+      "64 MB",
+      "2 GB",
+      "512 MB"
+    ],
+    "answer": 3,
+    "explanation": "There are $2^{40} / 2^{14} = 2^{26}$ pages, and $2^{26}$ entries of 8 bytes take $2^{29}$ bytes = 512 MB. A table this large is why such machines use multi-level tables instead."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A machine has 4 GB of RAM, 4 KB frames and 48-bit virtual addresses. It keeps one inverted page table for the whole system, with an 8-byte entry per physical frame. How big is that table?",
+    "options": [
+      "1 MB",
+      "4 MB",
+      "8 MB",
+      "512 GB"
+    ],
+    "answer": 2,
+    "explanation": "An inverted page table has one entry per frame, whatever the size of the virtual address space. 4 GB ÷ 4 KB = $2^{20}$ frames, and $2^{20}$ × 8 bytes = 8 MB."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Free holes, in address order, are 150 KB, 420 KB, 90 KB, 310 KB and 260 KB. Requests for 240 KB, 80 KB and 300 KB arrive in that order and first fit is used. Which holes do the three requests take?",
+    "options": [
+      "The 420 KB and 310 KB holes, and the last request cannot be placed",
+      "The 420 KB hole, the 180 KB left over from it, and the 310 KB hole",
+      "The 260 KB, 90 KB and 310 KB holes",
+      "The 420 KB, 150 KB and 310 KB holes"
+    ],
+    "answer": 3,
+    "explanation": "First fit scans from the start each time. 240 KB skips the 150 KB hole and takes 420 KB; 80 KB fits the very first hole, 150 KB; 300 KB skips 70, 180 and 90 KB and takes the 310 KB hole."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A program makes 2,000,000 memory references. 0.01% of them cause a page fault, and each fault takes 5 ms to service from disk. How much time is spent servicing page faults?",
+    "options": [
+      "10 s",
+      "1 s",
+      "100 s",
+      "0.1 s"
+    ],
+    "answer": 1,
+    "explanation": "0.01% of 2,000,000 is 200 faults, and 200 × 5 ms = 1,000 ms = 1 second."
+  },
+  {
+    "id": 11,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "An operating system tracks free frames with a bitmap, one bit per frame. The machine has 8 GB of RAM and 4 KB frames. How big is the bitmap?",
+    "options": [
+      "32 KB",
+      "2 MB",
+      "8 MB",
+      "256 KB"
+    ],
+    "answer": 3,
+    "explanation": "8 GB ÷ 4 KB = $2^{33} / 2^{12} = 2^{21}$ frames, so the bitmap has $2^{21}$ bits. Dividing by 8 gives $2^{18}$ bytes = 256 KB."
+  }
+]

@@ -1,0 +1,174 @@
+[
+  {
+    "id": 1,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "A weather station object must tell a phone display, a logger and an alarm each time the temperature changes. More listeners will be added later, and the station should not know their concrete classes. Which statements describe a correct Observer design?",
+    "options": [
+      "The station's `setTemperature` method names each concrete listener class and calls it directly",
+      "Each listener must ask the station for its temperature on a timer",
+      "Listeners can register and unregister themselves while the program runs",
+      "A new type of listener can be added without changing the station class",
+      "The station keeps a list of listeners that all implement one common interface"
+    ],
+    "answer": [
+      2,
+      3,
+      4
+    ],
+    "explanation": "In Observer the subject knows only a listener interface and notifies whoever is registered, so new listeners need no change to the subject. Naming concrete classes brings the coupling back, and polling on a timer is what the pattern replaces."
+  },
+  {
+    "id": 2,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "A help desk passes each ticket to a level-1 handler. If that handler cannot solve it, the ticket goes to level 2, and then to level 3. Handlers can be added or reordered through configuration. Which statements about this Chain of Responsibility are right?",
+    "options": [
+      "Every handler must know all the other handlers in the chain",
+      "Each handler holds a reference to the next handler in the chain",
+      "Reordering the handlers means changing the sender's code",
+      "A ticket can fall off the end of the chain unhandled unless the design covers that case",
+      "The sender does not need to know which handler will finally deal with a ticket"
+    ],
+    "answer": [
+      1,
+      3,
+      4
+    ],
+    "explanation": "In a chain each handler knows only its successor, and the sender knows only the first link, so the chain can be rebuilt freely. A request that nobody handles is a known risk that needs a default handler or an error."
+  },
+  {
+    "id": 3,
+    "kind": "multi",
+    "difficulty": 3,
+    "text": "A forest scene has 60,000 trees. Each tree needs a position of 16 bytes and tree-type data of 2,000 bytes, and there are only 12 tree types. With Flyweight, each tree keeps its position and an 8-byte reference to a shared type object. Which statements are right?",
+    "options": [
+      "With Flyweight the total is 1,440,000 bytes",
+      "Each tree should be free to modify its shared type object to get its own look",
+      "The position is extrinsic state: it stays outside the shared object",
+      "With Flyweight, the trees and the shared types need 1,464,000 bytes",
+      "Without sharing, the trees need 120,960,000 bytes"
+    ],
+    "answer": [
+      2,
+      3,
+      4
+    ],
+    "explanation": "Without sharing: 60,000 x 2,016 = 120,960,000 bytes. With sharing: 60,000 x 24 + 12 x 2,000 = 1,464,000 bytes; 1,440,000 forgets the 12 type objects. Shared flyweights must not be changed by one user, because every tree of that type would change."
+  },
+  {
+    "id": 4,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "A photo viewer lists 5,000 pictures. Loading every full-size picture at start-up takes minutes, so each picture should be read from disk only when it is first shown, and the code that calls `image.draw()` must not change. Which statements are right?",
+    "options": [
+      "Every caller must first ask whether the picture is loaded before calling `draw()`",
+      "The Observer pattern is the one that puts off the loading until first use",
+      "The proxy can hold the file path and create the real image on the first `draw()` call",
+      "A virtual proxy that implements the same image interface fits this need",
+      "After the first draw, the proxy can pass later calls straight to the image it already loaded"
+    ],
+    "answer": [
+      2,
+      3,
+      4
+    ],
+    "explanation": "A virtual proxy stands in for an expensive object and creates it on first use behind the same interface, so callers are untouched. Observer is about notifying listeners of changes, not about lazy loading."
+  },
+  {
+    "id": 5,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "A drawing program has shapes, such as a circle and a line, and groups that can hold shapes and other groups. The call `move(dx, dy)` must work the same way on one shape and on a whole group. Which statements describe a Composite design here?",
+    "options": [
+      "Client code must test whether an item is a group before it calls `move`",
+      "Shapes and groups implement the same interface, which includes `move`",
+      "Every circle and line keeps its own list of child shapes",
+      "A group may contain other groups, so the objects form a tree",
+      "A group's `move` calls `move` on each of its children"
+    ],
+    "answer": [
+      1,
+      3,
+      4
+    ],
+    "explanation": "Composite treats single objects and groups of them uniformly through one interface, with groups passing the call down to their children. The point is that clients need no type test, and leaves have no children."
+  },
+  {
+    "id": 6,
+    "kind": "multi",
+    "difficulty": 3,
+    "text": "Which statements about this Python code are true once it has run?\n```python\nclass Stock:\n    def __init__(self):\n        self.listeners = []\n        self.price = 0\n    def subscribe(self, fn):\n        self.listeners.append(fn)\n    def set_price(self, p):\n        if p != self.price:\n            self.price = p\n            for fn in self.listeners:\n                fn(p)\n\nlog = []\ns = Stock()\ns.subscribe(lambda p: log.append(p))\ns.subscribe(lambda p: log.append(p * 2))\ns.set_price(5)\ns.set_price(5)\ns.set_price(7)\n```",
+    "options": [
+      "`log` holds six items",
+      "`log` is `[5, 10, 7, 14]`",
+      "The second `s.set_price(5)` call notifies no listener",
+      "Listeners are called in the order in which they subscribed",
+      "The `Stock` class must be edited before a third listener can be added"
+    ],
+    "answer": [
+      1,
+      2,
+      3
+    ],
+    "explanation": "The first call notifies both listeners (5, 10), the repeated price is skipped by the `if`, and the last call adds 7 and 14. A third listener only needs another `subscribe` call."
+  },
+  {
+    "id": 7,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "A `Config` class is a Singleton that every other class reaches through a global `Config.getInstance()`. Which of these are real consequences of that design?",
+    "options": [
+      "State stored in it can carry over from one unit test to the next",
+      "It is harder to replace with a test double than an object passed in as a parameter",
+      "Classes that use it hide the dependency: it does not appear in their constructors",
+      "It lowers the coupling between the classes that use it",
+      "Access to its fields from several threads is automatically safe"
+    ],
+    "answer": [
+      0,
+      1,
+      2
+    ],
+    "explanation": "A global Singleton is a hidden, shared, long-lived dependency, which hurts testability and lets state leak between tests. Being a single instance says nothing about thread safety, and global access raises coupling."
+  },
+  {
+    "id": 8,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "A text editor must let users undo and redo their actions, and record a series of actions as a macro to replay later. Which patterns are aimed at these needs?",
+    "options": [
+      "Flyweight, which shares common data between many small objects",
+      "Adapter, which converts one interface into another",
+      "Command, which turns each action into an object that can be stored, replayed and reversed",
+      "Memento, which saves a snapshot of the document's state so it can be restored",
+      "Abstract Factory, which creates families of related objects"
+    ],
+    "answer": [
+      2,
+      3
+    ],
+    "explanation": "Command objects can be kept in a history list for undo, redo and macros, and Memento restores an earlier state. Adapter, Abstract Factory and Flyweight deal with interfaces, creation and memory, not with reversing actions."
+  },
+  {
+    "id": 9,
+    "kind": "multi",
+    "difficulty": 1,
+    "text": "Chidi is listing the patterns whose main job is to control how objects get created. Which patterns go on his list?",
+    "options": [
+      "Abstract Factory",
+      "Facade",
+      "Singleton",
+      "Builder",
+      "Prototype",
+      "Iterator"
+    ],
+    "answer": [
+      0,
+      2,
+      3,
+      4
+    ],
+    "explanation": "Builder, Prototype, Singleton and Abstract Factory are creational patterns. Facade is structural and Iterator is behavioural."
+  }
+]

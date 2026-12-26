@@ -1,0 +1,128 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this code log?\n```js\nlet n = 0;\nconst plus = document.querySelector('#plus');\nplus.addEventListener('click', () => { n += 1; }, { once: true });\nplus.addEventListener('click', () => { n += 10; });\nplus.click();\nplus.click();\nplus.click();\nconsole.log(n);\n```",
+    "options": [
+      "`30`",
+      "`11`",
+      "`33`",
+      "`31`"
+    ],
+    "answer": 3,
+    "explanation": "The `once` listener runs for the first click only and adds 1. The other listener runs for all three clicks and adds 30, so $1 + 30 = 31$."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "The page holds exactly two elements with the class `tag`. What does this code log?\n```js\nconst a = document.querySelectorAll('.tag');\nconst b = document.getElementsByClassName('tag');\nconst more = document.createElement('span');\nmore.className = 'tag';\ndocument.body.append(more);\nconsole.log(a.length, b.length);\n```",
+    "options": [
+      "`3 2`",
+      "`2 3`",
+      "`3 3`",
+      "`2 2`"
+    ],
+    "answer": 1,
+    "explanation": "`querySelectorAll` returns a static NodeList, a snapshot taken when it was called. `getElementsByClassName` returns a live collection that follows later changes to the document."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Exactly four elements on the page have the class `old`. What does this code log?\n```js\nconst old = document.getElementsByClassName('old');\nfor (let i = 0; i < old.length; i++) {\n  old[i].classList.remove('old');\n}\nconsole.log(document.querySelectorAll('.old').length);\n```",
+    "options": [
+      "`0`",
+      "`4`",
+      "`1`",
+      "`2`"
+    ],
+    "answer": 3,
+    "explanation": "The collection is live, so each removal shrinks it and shifts the rest down. Index 0 clears the first element, index 1 then points at the original third, and the loop ends with the second and fourth still holding the class."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A label is written as `<label for=\"email\">Email</label>`. Which property of the label element reflects its `for` attribute?",
+    "options": [
+      "`label.htmlFor`",
+      "`label.for`",
+      "`label.forId`",
+      "`label.target`"
+    ],
+    "answer": 0,
+    "explanation": "`for` is a JavaScript keyword, so the reflecting property is named `htmlFor`. It is one of the few attributes whose property has a different name."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "`tile` is inside `grid`, and `grid` is inside `board`. Each variable holds the element whose id is its name. What is logged when `tile` is clicked?\n```js\ntile.addEventListener('click', () => console.log('tile'));\ngrid.addEventListener('click', (e) => {\n  e.stopPropagation();\n  console.log('grid');\n});\nboard.addEventListener('click', () => console.log('board'));\n```",
+    "options": [
+      "`tile`, `grid`, `board`",
+      "`tile` only",
+      "`tile`, `grid`",
+      "`grid` only"
+    ],
+    "answer": 2,
+    "explanation": "The event bubbles from `tile` to `grid`. The handler on `grid` still runs to its end, but `stopPropagation()` keeps the event from going on to `board`."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "`tabs` is a `<div>` that starts with exactly three `<button>` children. What does this code log?\n```js\nlet count = 0;\nconst tabs = document.getElementById('tabs');\ntabs.addEventListener('click', (e) => {\n  if (e.target.matches('button')) count += 1;\n});\ntabs.insertAdjacentHTML('beforeend', '<button>New</button>');\ntabs.querySelectorAll('button').forEach((b) => b.click());\ntabs.click();\nconsole.log(count);\n```",
+    "options": [
+      "`3`",
+      "`4`",
+      "`5`",
+      "`0`"
+    ],
+    "answer": 1,
+    "explanation": "The one delegated listener also catches clicks on the button added later, so the four button clicks count. The last click starts on the `<div>` itself, which does not match `button`."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "What is logged when the copy is clicked?\n```html\n<button id=\"buy\" onclick=\"console.log('attr')\">Buy</button>\n```\n```js\nconst buy = document.getElementById('buy');\nbuy.addEventListener('click', () => console.log('listener'));\nconst copy = buy.cloneNode(true);\ndocument.body.append(copy);\ncopy.click();\n```",
+    "options": [
+      "`attr` only",
+      "Nothing is logged",
+      "`attr`, `listener`",
+      "`listener` only"
+    ],
+    "answer": 0,
+    "explanation": "`cloneNode` copies the element with its attributes, and the `onclick` attribute is one of them. Listeners added with `addEventListener` are not part of the markup and are not copied."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A link sits inside a card, and both have click handlers. The link's handler must keep the card's handler from running, while the browser still follows the link. Which call in the link's handler does that?",
+    "options": [
+      "`event.preventDefault()` followed by `event.stopPropagation()`",
+      "`event.target.click()`",
+      "`event.stopPropagation()`",
+      "`event.preventDefault()`"
+    ],
+    "answer": 2,
+    "explanation": "`stopPropagation()` stops the event from travelling on to the card and leaves the default action alone. `preventDefault()` would cancel the navigation and still let the card's handler run."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this code log?\n```html\n<ul id=\"todo\">\n  <li>Wash</li>\n  <li>Cook</li>\n</ul>\n```\n```js\nlet hits = 0;\nconst todo = document.getElementById('todo');\ntodo.querySelectorAll('li').forEach((li) => {\n  li.addEventListener('click', () => { hits += 1; });\n});\nconst extra = document.createElement('li');\nextra.textContent = 'Shop';\ntodo.append(extra);\nfor (const li of todo.children) li.click();\nconsole.log(hits);\n```",
+    "options": [
+      "`0`",
+      "`2`",
+      "`1`",
+      "`3`"
+    ],
+    "answer": 1,
+    "explanation": "Listeners were attached only to the two items that existed at that moment. The item appended afterwards has no listener, so its click adds nothing."
+  }
+]

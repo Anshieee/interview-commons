@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "What does this Python code print?\n```python\nclass Config:\n    _inst = None\n\n    def __new__(cls, name):\n        if cls._inst is None:\n            cls._inst = super().__new__(cls)\n        return cls._inst\n\n    def __init__(self, name):\n        self.name = name\n\na = Config(\"dev\")\nb = Config(\"prod\")\nprint(a.name, a is b)\n```",
+    "options": [
+      "`dev False`",
+      "`dev True`",
+      "`prod False`",
+      "`prod True`"
+    ],
+    "answer": 3,
+    "explanation": "`__new__` returns the one stored object, so `a is b` is true. Python still runs `__init__` on that object at every call, so the second call overwrites `name` with \"prod\": a common fault in this way of writing a singleton."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A controller for a robot arm receives operations from a touch screen. Each operation must be stored in a queue, run later in order, written to a journal, and replayed from the journal after a power cut. Which pattern turns each operation into something that can be stored and replayed?",
+    "options": [
+      "Template Method",
+      "Proxy",
+      "Observer",
+      "Command"
+    ],
+    "answer": 3,
+    "explanation": "Command wraps a request, with its receiver and arguments, in an object. Such objects can be queued, logged and executed later, which is what journalling and replay need."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A settings dialog registers itself as a listener on a model that lives as long as the program. The dialog is closed but never unregisters. In a garbage-collected language, what follows?",
+    "options": [
+      "The dialog is collected at once, and the model's next notification crashes on the missing object",
+      "Nothing: closing a window removes it from every listener list automatically",
+      "The model's listener list still refers to the dialog, so it is not collected and goes on receiving updates",
+      "The model stops notifying every listener until the dialog is opened again"
+    ],
+    "answer": 2,
+    "explanation": "A reference held by a live object keeps its target alive. Forgotten registrations are a classic source of memory leaks and of updates sent to objects nobody uses, known as the lapsed listener problem."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Which pattern does `render()` show?\n```java\nabstract class Report {\n    public final String render() {\n        return header() + body() + footer();\n    }\n\n    protected String header() { return \"== Report ==\\n\"; }\n    protected abstract String body();\n    protected String footer() { return \"\\n-- end --\"; }\n}\n```",
+    "options": [
+      "Builder",
+      "Template Method",
+      "Facade",
+      "Strategy"
+    ],
+    "answer": 1,
+    "explanation": "`render()` fixes the skeleton of the algorithm in the base class and leaves particular steps, here `body()`, to subclasses. That is Template Method."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this Python code print?\n```python\nclass Slow:\n    calls = 0\n\n    def square(self, n):\n        Slow.calls += 1\n        return n * n\n\nclass Cached:\n    def __init__(self, real):\n        self.real = real\n        self.memo = {}\n\n    def square(self, n):\n        if n not in self.memo:\n            self.memo[n] = self.real.square(n)\n        return self.memo[n]\n\np = Cached(Slow())\ntotal = sum(p.square(n) for n in [3, 4, 3, 3, 4, 5])\nprint(total, Slow.calls)\n```",
+    "options": [
+      "`84 3`",
+      "`84 6`",
+      "`50 3`",
+      "`84 1`"
+    ],
+    "answer": 0,
+    "explanation": "The total is 9 + 16 + 9 + 9 + 16 + 25 = 84. The caching proxy passes on only the first request for each distinct argument (3, 4 and 5), so the real object is called 3 times."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What happens when this JavaScript runs?\n```js\nclass CarBuilder {\n  constructor() { this.car = { doors: 4 }; }\n  doors(n) { this.car.doors = n; return this; }\n  color(c) { this.car.color = c; }\n  build() { return this.car; }\n}\n\nconst car = new CarBuilder().doors(2).color(\"red\").build();\n```",
+    "options": [
+      "`car` becomes `{ doors: 2 }`, because the colour is silently dropped",
+      "`car` becomes `undefined`, because `build` returns nothing",
+      "A `TypeError` is thrown, because `color` returns `undefined`",
+      "`car` becomes `{ doors: 2, color: 'red' }`"
+    ],
+    "answer": 2,
+    "explanation": "A fluent chain works only if every step returns the builder. `color` has no `return this`, so the chain continues on `undefined` and reading `build` from it throws a `TypeError`."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A Composite and a Decorator both implement the component interface, and both hold components. What is the structural difference?",
+    "options": [
+      "A decorator may be nested inside another decorator; a composite may never contain a composite",
+      "A decorator wraps exactly one component; a composite holds any number of children",
+      "A decorator changes the component's interface; a composite keeps it",
+      "A decorator holds many components; a composite holds exactly one"
+    ],
+    "answer": 1,
+    "explanation": "Both keep the component interface and both can nest. The decorator has a single wrapped object and exists to add a responsibility; the composite has a collection of children and exists to represent a part-whole tree."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Every call to `Registry()` in this Python code returns the same object. Which pattern is being implemented?\n```python\nclass Registry:\n    _only = None\n\n    def __new__(cls):\n        if cls._only is None:\n            cls._only = super().__new__(cls)\n        return cls._only\n```",
+    "options": [
+      "Factory Method",
+      "Singleton",
+      "Prototype",
+      "Builder"
+    ],
+    "answer": 1,
+    "explanation": "The class keeps one instance in `_only` and hands it back on every construction, so only one `Registry` ever exists. That is Singleton."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Sofia puts a caching proxy in front of `PriceService.priceOf(item)`. The proxy keeps each answer for ever, and prices in the real service change a few times a day. Which problem follows, and what does the proxy need?",
+    "options": [
+      "The real service is called twice for each request; the proxy needs a lock",
+      "Callers get a compile error; the proxy needs an interface different from the service's",
+      "Callers must find out whether they hold the proxy; the proxy needs a public `isProxy()` method",
+      "Callers receive out-of-date prices; the proxy needs a rule for expiring or invalidating its entries"
+    ],
+    "answer": 3,
+    "explanation": "A cache that never forgets keeps returning the first price it saw. Because the proxy is transparent to callers, the fix belongs inside it: a time limit or an invalidation signal from the service."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "In this Java code, which creational pattern does `createButton()` illustrate?\n```java\nabstract class Dialog {\n    void show() {\n        Button b = createButton();\n        b.paint();\n    }\n\n    abstract Button createButton();\n}\n\nclass WebDialog extends Dialog {\n    Button createButton() { return new HtmlButton(); }\n}\n```",
+    "options": [
+      "Factory Method",
+      "Singleton",
+      "Builder",
+      "Abstract Factory"
+    ],
+    "answer": 0,
+    "explanation": "`Dialog` works only with the type `Button` and leaves the choice of concrete class to a subclass that overrides one creation method. That is Factory Method; an Abstract Factory would be a separate object making a family of products."
+  }
+]

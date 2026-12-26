@@ -1,0 +1,156 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Which of these typed values does the browser accept for this field?\n```html\n<input type=\"email\" name=\"mail\" required>\n```",
+    "options": [
+      "`ana@`",
+      "`ana.example.com`",
+      "`ana@example`",
+      "`@example.com`"
+    ],
+    "answer": 2,
+    "explanation": "The built-in check asks only for some text, an `@` and a host name after it; the host does not need a dot. That is one reason why the server must check an address again."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A seat number is entered in this field. Which entry is valid?\n```html\n<input type=\"number\" name=\"seat\" min=\"1\" max=\"20\" step=\"4\">\n```",
+    "options": [
+      "13",
+      "4",
+      "8",
+      "20"
+    ],
+    "answer": 0,
+    "explanation": "Steps are counted from `min`, so the valid values are 1, 5, 9, 13 and 17. 4, 8 and 20 are multiples of 4, but none of them is 1 plus a multiple of 4."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "An icon-only search button contains `<span class=\"label\">Search</span>`. Sighted users should not see the word, but a screen reader must still read it. Which styling of `.label` does that?",
+    "options": [
+      "`display: none;`",
+      "No CSS: put the `hidden` attribute on the `<span>`",
+      "`position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%);`",
+      "`visibility: hidden;`"
+    ],
+    "answer": 2,
+    "explanation": "A box shrunk to 1px and clipped is invisible on screen but stays in the accessibility tree, so the word is still read. `display: none`, `visibility: hidden` and the `hidden` attribute hide the text from screen readers too."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "How much of the strip's width of 320px is cut off from view?\n```html\n<div class=\"frame\"><div class=\"strip\"></div></div>\n```\n```css\n.frame { width: 200px; overflow: hidden; }\n.strip { width: 320px; height: 50px; margin-left: -40px; }\n```",
+    "options": [
+      "80px",
+      "120px",
+      "40px",
+      "160px"
+    ],
+    "answer": 1,
+    "explanation": "The strip runs from 40px left of the frame's edge to 280px, and the frame shows only 0 to 200px. So 40px is cut off on the left and 80px on the right: 120px in all."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "`box-sizing` is left at its default. How wide is `.veil`?\n```html\n<div class=\"stage\"><div class=\"veil\"></div></div>\n```\n```css\n.stage { position: relative; width: 300px; padding: 20px; }\n.veil  { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }\n```",
+    "options": [
+      "380px",
+      "340px",
+      "260px",
+      "300px"
+    ],
+    "answer": 1,
+    "explanation": "For an absolutely positioned box, a percentage width is measured against the padding box of its containing block. That is the 300px of content plus 20px of padding on each side: 340px."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Is the Help link shown?\n```html\n<nav class=\"drawer\">\n  <a class=\"help\" href=\"/help\">Help</a>\n</nav>\n```\n```css\n.drawer { display: none; }\n.help { display: block !important; }\n```",
+    "options": [
+      "Yes: the link's own `display` value replaces the one it would inherit",
+      "Yes: `!important` on the link overrides the rule of the parent",
+      "No: nothing inside a `display: none` element is rendered, whatever its own `display` says",
+      "Yes, but it cannot be clicked"
+    ],
+    "answer": 2,
+    "explanation": "`display: none` removes the element and its whole subtree from rendering, so no box is made for the link at all. Unlike `visibility`, it cannot be undone from inside."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "The body of a page holds only these two boxes. Which colour is seen where they lie?\n```html\n<div class=\"first\">One</div>\n<div class=\"second\">Two</div>\n```\n```css\ndiv { position: absolute; top: 0; left: 0; width: 120px; height: 120px; }\n.first { background: gold; }\n.second { background: teal; }\n```",
+    "options": [
+      "A mix of gold and teal, because the two boxes are blended",
+      "teal: with no `z-index`, the box that comes later in the HTML is drawn on top",
+      "gold: with no `z-index`, the box that comes first in the HTML is drawn on top",
+      "gold above teal: the second box is pushed down so that the two do not share a place"
+    ],
+    "answer": 1,
+    "explanation": "Both boxes are absolutely positioned at the same spot and neither has a `z-index`, so they are painted in source order and the later one, `.second`, covers the earlier one."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "The root font size is the browser's default of 16px. How wide is `main`?\n```html\n<div class=\"wrap\"><main></main><aside></aside></div>\n```\n```css\n.wrap { display: flex; width: 900px; }\naside { width: 260px; }\nmain { width: calc(100% - 260px - 2rem); }\n```",
+    "options": [
+      "608px",
+      "868px",
+      "640px",
+      "624px"
+    ],
+    "answer": 0,
+    "explanation": "100% is the 900px of `.wrap` and 2rem is 32px, so the width is 900 − 260 − 32 = 608px. Together with `aside` that makes 868px, which fits, so nothing has to shrink."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What background does `.bar` have in viewports 599px, 600px and 900px wide, in that order?\n```css\n.bar { background: white; }\n@media (min-width: 600px) and (max-width: 899px) { .bar { background: yellow; } }\n@media (min-width: 900px) { .bar { background: green; } }\n```",
+    "options": [
+      "yellow, yellow, green",
+      "white, white, green",
+      "white, yellow, yellow",
+      "white, yellow, green"
+    ],
+    "answer": 3,
+    "explanation": "`min-width` and `max-width` include their own value. 599px matches neither query, 600px is the first width inside the yellow range, and 900px lies outside that range, which ends at 899px, but matches the green query."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What can be seen on the page?\n```html\n<div class=\"box\">\n  Outer text\n  <span class=\"keep\">Inner text</span>\n</div>\n```\n```css\n.box { visibility: hidden; }\n.keep { visibility: visible; }\n```",
+    "options": [
+      "Nothing: a hidden parent hides everything inside it",
+      "Only 'Inner text', in the place where it would normally be",
+      "Both texts: the child's value switches the whole box back on",
+      "Only 'Inner text', moved left to where 'Outer text' would have been"
+    ],
+    "answer": 1,
+    "explanation": "`visibility` is inherited, but a child may set it back to `visible` and is then drawn. The hidden text still takes up its space, so 'Inner text' does not move."
+  },
+  {
+    "id": 11,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A stylesheet contains `a:focus { outline: none; }`. Keyboard users complain that they cannot tell which link they have reached as they press Tab. What is the right fix?",
+    "options": [
+      "Remove that rule, or replace it with a clearly visible `:focus-visible` style",
+      "Give every link an `aria-label`",
+      "Add `tabindex=\"0\"` to every link",
+      "Add `cursor: pointer` to the links"
+    ],
+    "answer": 0,
+    "explanation": "The outline is the indicator that shows where keyboard focus is, and the rule deletes it without a replacement. Links are already in the Tab order, so `tabindex` adds nothing, and a cursor or a label does not show focus."
+  }
+]

@@ -1,0 +1,128 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Stock(shop, colour, size) holds these rows.\n| shop | colour | size |\n| --- | --- | --- |\n| S1 | red | M |\n| S1 | blue | L |\n| S2 | red | L |\nIt is split into Stock_Colour(shop, colour) and Stock_Size(shop, size), and the two are joined back on shop. How many rows does the join return?",
+    "options": [
+      "6",
+      "4",
+      "5",
+      "3"
+    ],
+    "answer": 2,
+    "explanation": "Shop S1 has 2 colours and 2 sizes, so the join pairs them into $2 \\times 2 = 4$ rows; S2 gives 1 more, 5 in all. Two of them were never in Stock: the split is lossy, because shop determines neither colour nor size."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A Book table uses the ISBN printed on each title as its primary key, not a number made up by the database. What kind of key is the ISBN here?",
+    "options": [
+      "A composite key",
+      "A surrogate key",
+      "A natural key",
+      "A foreign key"
+    ],
+    "answer": 2,
+    "explanation": "A natural key is a value that already identifies the thing in the real world. A surrogate key is an invented value with no meaning outside the database."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Order_Line(order_id, line_no, qty, unit_price, line_total) always has line_total equal to qty times unit_price. Which column is derived data that a normalised design leaves out and works out in queries?",
+    "options": [
+      "unit_price",
+      "line_total",
+      "qty",
+      "line_no"
+    ],
+    "answer": 1,
+    "explanation": "line_total is fully determined by two other columns of the same row, so storing it only adds a value that can fall out of step. qty and unit_price are the facts it is computed from."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A table is in 1NF, and its only candidate key is the single column ticket_no. What can be said about 2NF?",
+    "options": [
+      "It is in 2NF, because no column can depend on part of a one-column key",
+      "It is in 2NF only if it has no non-key columns",
+      "It breaks 2NF if a non-key column depends on another non-key column",
+      "Nothing can be said until its rows are examined"
+    ],
+    "answer": 0,
+    "explanation": "2NF is broken only by a dependency on a proper part of a candidate key, and a one-column key has no proper part. A non-key column depending on another non-key column is a matter for 3NF."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Reading(sensor_id, read_at, value) stores sensor readings. A sensor reports at most once a second, and different sensors often report in the same second. Which is the smallest set of columns that identifies a row?",
+    "options": [
+      "(sensor_id, read_at, value)",
+      "read_at",
+      "sensor_id",
+      "(sensor_id, read_at)"
+    ],
+    "answer": 3,
+    "explanation": "A sensor has many readings and a second has many sensors, so neither column is enough alone; together they pick out one reading. Adding value still identifies the row but is not minimal."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "These are four rows of a Staff table.\n| badge | desk | team | start_year |\n| --- | --- | --- | --- |\n| 71 | D4 | Ops | 2019 |\n| 72 | D9 | Ops | 2021 |\n| 73 | D4 | Web | 2021 |\n| 74 | D2 | Web | 2019 |\nJudging only from these rows, which single column could still be a candidate key?",
+    "options": [
+      "desk",
+      "badge",
+      "start_year",
+      "team"
+    ],
+    "answer": 1,
+    "explanation": "A candidate key can never repeat. D4, Ops, Web, 2019 and 2021 each appear twice, so desk, team and start_year are ruled out; only badge has four different values."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Staff uses the work email as its primary key, and 14 other tables refer to it. People's emails change now and then. What is gained by switching the key to a meaningless `staff_id` number?",
+    "options": [
+      "A changed email is corrected in one Staff row, and no referring row is touched",
+      "The other 14 tables no longer need foreign keys",
+      "Two staff members can no longer be given the same email",
+      "Staff rows are stored in order of joining date"
+    ],
+    "answer": 0,
+    "explanation": "A surrogate key never changes, so the rows that refer to it never need updating; the email becomes an ordinary column changed in one place. Keeping emails free of duplicates would still need a UNIQUE constraint."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Each postcode lies in exactly one city, while a city has many postcodes. Which functional dependency states this?",
+    "options": [
+      "postcode → city",
+      "Both postcode → city and city → postcode",
+      "city → postcode",
+      "Neither column determines the other"
+    ],
+    "answer": 0,
+    "explanation": "X → Y means that one value of X goes with exactly one value of Y. A postcode fixes its city, but a city does not fix a single postcode."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Work(project_id, emp_id, emp_name, grade, grade_pay, hours) has the key (project_id, emp_id). emp_id decides emp_name and grade, grade decides grade_pay, and hours depends on the whole key. What is the smallest number of tables in a 3NF design that keeps all of these facts?",
+    "options": [
+      "2",
+      "4",
+      "5",
+      "3"
+    ],
+    "answer": 3,
+    "explanation": "Removing the partial dependency gives Work(project_id, emp_id, hours) and Employee(emp_id, emp_name, grade, grade_pay). Removing the transitive one then splits off Grade(grade, grade_pay), for 3 tables."
+  }
+]

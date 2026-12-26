@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Table `steps`:\n| day_no | km |\n| --- | --- |\n| 1 | 14 |\n| 2 | 17 |\n| 3 | 15 |\n| 4 | 19 |\n| 5 | 16 |\nWhat is `so_far` for day 4 in the result of this query?\n```sql\nSELECT day_no,\n       SUM(km) OVER (ORDER BY day_no) AS so_far\nFROM steps;\n```",
+    "options": [
+      "65",
+      "81",
+      "46",
+      "19"
+    ],
+    "answer": 0,
+    "explanation": "With ORDER BY inside OVER, SUM becomes a running total of all rows up to the current one. For day 4 that is 14 + 17 + 15 + 19 = 65."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Table `parcels`:\n| id | grams |\n| --- | --- |\n| 1 | 120 |\n| 2 | 300 |\n| 3 | 450 |\n| 4 | 180 |\nWhat does this query return?\n```sql\nSELECT COUNT(*), SUM(grams)\nFROM parcels\nWHERE grams > 500;\n```",
+    "options": [
+      "One row: 0 and NULL",
+      "No rows at all",
+      "One row: NULL and NULL",
+      "One row: 0 and 0"
+    ],
+    "answer": 0,
+    "explanation": "No parcel is heavier than 500, so the aggregates run over an empty set. Without GROUP BY the query still returns one row: `COUNT(*)` of nothing is 0, while `SUM` of nothing is NULL."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Table `tide`:\n| hr | height |\n| --- | --- |\n| 1 | 14 |\n| 2 | 17 |\n| 3 | 17 |\n| 4 | 12 |\n| 5 | 20 |\n| 6 | 23 |\nWhat does this query return?\n```sql\nSELECT COUNT(*)\nFROM (SELECT height,\n             LAG(height) OVER (ORDER BY hr) AS prev\n      FROM tide) AS t\nWHERE height > prev;\n```",
+    "options": [
+      "4",
+      "2",
+      "3",
+      "5"
+    ],
+    "answer": 2,
+    "explanation": "The height is above the previous hour's at hours 2 (17 > 14), 5 (20 > 12) and 6 (23 > 20). Hour 3 equals its predecessor, and hour 1 has a NULL `prev`, so the comparison is not true there. That leaves 3 rows."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Table `laps`:\n| lap | secs |\n| --- | --- |\n| 1 | 71 |\n| 2 | 69 |\n| 3 | 73 |\n| 4 | 68 |\n| 5 | 70 |\nWhat is `later` for laps 3 and 4 in the result of this query?\n```sql\nSELECT lap,\n       LEAD(secs, 2, 0) OVER (ORDER BY lap) AS later\nFROM laps;\n```",
+    "options": [
+      "68 and 70",
+      "71 and 69",
+      "70 and NULL",
+      "70 and 0"
+    ],
+    "answer": 3,
+    "explanation": "`LEAD(secs, 2, 0)` reads the value two rows ahead and gives 0 when there is no such row. Two rows after lap 3 is lap 5 (70); two rows after lap 4 would be lap 6, which does not exist, so the default 0 is used."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Table `probes`:\n| site | depth |\n| --- | --- |\n| reef | 12 |\n| reef | 30 |\n| reef | 21 |\n| bay | 8 |\n| bay | 15 |\nWhat does this query show for the site `reef`?\n```sql\nSELECT site, MAX(depth) - MIN(depth) AS spread\nFROM probes\nGROUP BY site;\n```",
+    "options": [
+      "30",
+      "18",
+      "22",
+      "9"
+    ],
+    "answer": 1,
+    "explanation": "The aggregates are worked out inside each group. For reef the largest depth is 30 and the smallest is 12, so the spread is 30 - 12 = 18."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Table `contacts`:\n| id | email |\n| --- | --- |\n| 1 | a@x.test |\n| 2 | b@x.test |\n| 3 | a@x.test |\n| 4 | c@x.test |\n| 5 | b@x.test |\n| 6 | a@x.test |\nWhich `id` values does this query return?\n```sql\nSELECT id\nFROM (SELECT id,\n             ROW_NUMBER() OVER (PARTITION BY email\n                                ORDER BY id) AS rn\n      FROM contacts) AS t\nWHERE rn = 1\nORDER BY id;\n```",
+    "options": [
+      "1, 2, 3, 4, 5 and 6",
+      "3, 5 and 6",
+      "4 only",
+      "1, 2 and 4"
+    ],
+    "answer": 3,
+    "explanation": "Each email is a partition numbered by rising `id`, so row 1 is the lowest id for that email: 1 for a@x.test, 2 for b@x.test and 4 for c@x.test. Keeping `rn = 1` leaves one row per email."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Table `stages`:\n| step_no | label |\n| --- | --- |\n| 1 | draft |\n| 2 | review |\n| 3 | final |\nWhat is `lv` for step 1 in the result of this query?\n```sql\nSELECT step_no,\n       LAST_VALUE(label) OVER (ORDER BY step_no) AS lv\nFROM stages;\n```",
+    "options": [
+      "NULL",
+      "review",
+      "draft",
+      "final"
+    ],
+    "answer": 2,
+    "explanation": "When a window has ORDER BY and no frame clause, the frame runs from the first row up to the current row. For step 1 the frame holds only that row, so its last value is `draft`; to get `final` on every row the frame must be extended to UNBOUNDED FOLLOWING."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Table `posts`:\n| id | author | likes |\n| --- | --- | --- |\n| 1 | Wanjiru | 14 |\n| 2 | Xavier | 30 |\n| 3 | Wanjiru | 52 |\n| 4 | Xavier | 8 |\n| 5 | Wanjiru | 27 |\n| 6 | Xavier | 19 |\nWhat is `rn` for the post with `id` 5 in the result of this query?\n```sql\nSELECT id,\n       ROW_NUMBER() OVER (PARTITION BY author\n                          ORDER BY likes DESC) AS rn\nFROM posts;\n```",
+    "options": [
+      "1",
+      "2",
+      "5",
+      "3"
+    ],
+    "answer": 1,
+    "explanation": "Post 5 belongs to Wanjiru, whose posts in falling order of likes are 52, 27 and 14. Post 5 has 27 likes, so it is row 2 of her partition; Xavier's posts are numbered separately."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Table `wages`:\n| name | dept | pay |\n| --- | --- | --- |\n| Kofi | lab | 30 |\n| Liv | lab | 50 |\n| Marta | shop | 45 |\n| Nasir | lab | 20 |\n| Oksana | shop | 65 |\nWhat is `dept_pay` for Nasir in the result of this query?\n```sql\nSELECT name, pay,\n       SUM(pay) OVER (PARTITION BY dept) AS dept_pay\nFROM wages;\n```",
+    "options": [
+      "20",
+      "100",
+      "80",
+      "210"
+    ],
+    "answer": 1,
+    "explanation": "With PARTITION BY and no ORDER BY, the SUM covers the whole partition and is repeated on each of its rows. Nasir is in `lab`, whose pay adds up to 30 + 50 + 20 = 100."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Table `seats`:\n| id | zone | price |\n| --- | --- | --- |\n| 1 | A | 90 |\n| 2 | B | 60 |\n| 3 | A | 85 |\n| 4 | C | 40 |\n| 5 | B | 65 |\n| 6 | C | 45 |\nWhat does column `n` hold in the result of this query?\n```sql\nSELECT id,\n       COUNT(*) OVER () AS n\nFROM seats\nWHERE zone <> 'A';\n```",
+    "options": [
+      "6 on every row",
+      "1 on every row",
+      "1, 2, 3 and 4 down the rows",
+      "4 on every row"
+    ],
+    "answer": 3,
+    "explanation": "WHERE is applied before window functions, so only the four rows outside zone A reach the window. An empty `OVER ()` makes the window the whole of that result, so `COUNT(*)` is 4 on each row."
+  }
+]

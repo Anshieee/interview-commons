@@ -1,0 +1,66 @@
+[
+  {
+    "id": 1,
+    "kind": "tf",
+    "difficulty": 1,
+    "text": "A process in the ready state is waiting for an I/O operation to complete.",
+    "answer": false,
+    "explanation": "A ready process has everything it needs except the CPU and is waiting to be scheduled. A process waiting for I/O is in the blocked (waiting) state."
+  },
+  {
+    "id": 2,
+    "kind": "tf",
+    "difficulty": 3,
+    "text": "Every system call makes the calling process give up the CPU to another process.",
+    "answer": false,
+    "explanation": "A system call is a mode switch, not a context switch. Many calls finish in the kernel and return to the same process; another process runs only if the caller blocks or is preempted."
+  },
+  {
+    "id": 3,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "As soon as its disk read completes, a blocked process moves straight to the running state.",
+    "answer": false,
+    "explanation": "Completion of the I/O moves the process from blocked to ready. It runs only when the scheduler later picks it from the ready queue."
+  },
+  {
+    "id": 4,
+    "kind": "tf",
+    "difficulty": 1,
+    "text": "Each process has its own virtual address space, so by default one process cannot read another process's variables.",
+    "answer": true,
+    "explanation": "The same virtual address in two processes maps to different physical memory. Processes must use an explicit mechanism such as a pipe or shared memory to exchange data."
+  },
+  {
+    "id": 5,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "A zombie process has released its memory but still occupies a process-table entry until its parent collects its exit status.",
+    "answer": true,
+    "explanation": "On exit the kernel frees the process's memory and other resources but keeps the entry holding the exit status. The entry is removed when the parent calls `wait`."
+  },
+  {
+    "id": 6,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "During a context switch the kernel needs to save only the program counter, since the other CPU registers can be rebuilt from the executable file.",
+    "answer": false,
+    "explanation": "The registers hold values computed while the program ran, which are not in the executable. The kernel saves the whole CPU state: program counter, stack pointer and the other registers."
+  },
+  {
+    "id": 7,
+    "kind": "tf",
+    "difficulty": 1,
+    "text": "On success, `fork()` returns 0 in the child and the child's process ID in the parent.",
+    "answer": true,
+    "explanation": "The two return values are how the same code tells which process it is in: zero means the child, and a positive value is the new child's ID seen by the parent."
+  },
+  {
+    "id": 8,
+    "kind": "tf",
+    "difficulty": 3,
+    "text": "A file descriptor inherited across `fork()` shares one file offset between parent and child, so a read by the child moves the position the parent reads from next.",
+    "answer": true,
+    "explanation": "Both descriptors refer to the same open-file entry in the kernel, and the offset is stored in that entry, not in each process."
+  }
+]

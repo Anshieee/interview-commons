@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "What does this statement return?\n```sql\nSELECT CAST('12' AS INTEGER) + CAST('3' AS INTEGER);\n```",
+    "options": [
+      "123",
+      "15",
+      "36",
+      "An error, because text cannot be cast to a number"
+    ],
+    "answer": 1,
+    "explanation": "CAST turns each digit string into a whole number, and `+` then adds them: 12 + 3 = 15. Joining the texts end to end would need `||`."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A weather station logs two readings per row in `Sensor`.\n| id | low | high |\n| --- | --- | --- |\n| 1 | 3 | NULL |\n| 2 | 7 | NULL |\n| 3 | 8 | 9 |\n| 4 | NULL | 2 |\n| 5 | NULL | NULL |\n| 6 | 6 | 4 |\nWhat does this query return?\n```sql\nSELECT COUNT(*) FROM Sensor WHERE NOT (low > 5 AND high > 5);\n```",
+    "options": [
+      "1",
+      "5",
+      "2",
+      "3"
+    ],
+    "answer": 3,
+    "explanation": "In rows 1, 4 and 6 one comparison is FALSE, so the AND is FALSE and NOT makes it TRUE. Rows 2 and 5 give UNKNOWN, which NOT leaves UNKNOWN, and row 3 gives TRUE, which NOT turns FALSE."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Column `n` of table `Early` holds 9 and 4. Column `n` of table `Late` holds 7, 1 and 4. Which values does this query return?\n```sql\nSELECT n FROM Early\nUNION\nSELECT n FROM Late\nORDER BY n DESC\nLIMIT 2;\n```",
+    "options": [
+      "9, 4, 7 and 4",
+      "9 and 4",
+      "9 and 7",
+      "7 and 4"
+    ],
+    "answer": 2,
+    "explanation": "An ORDER BY and LIMIT written after the last SELECT apply to the whole union, not to `Late` alone. The union is 9, 4, 7, 1; sorted downward, the top two are 9 and 7."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A shop wants the total of `Cart` after discounts, counting a missing discount as 0. The right total is 60.\n| item | price | discount |\n| --- | --- | --- |\n| pen | 10 | NULL |\n| bag | 40 | 5 |\n| cap | 15 | NULL |\nWhich expression, placed in `SELECT ... FROM Cart`, returns 60?",
+    "options": [
+      "`COALESCE(SUM(price - discount), 0)`",
+      "`SUM(NULLIF(price - discount, 0))`",
+      "`SUM(price - COALESCE(discount, 0))`",
+      "`SUM(COALESCE(price - discount, 0))`"
+    ],
+    "answer": 2,
+    "explanation": "The NULL has to be replaced before the subtraction: 10 + 35 + 15 = 60. In the other three, `price - discount` is already NULL for the pen and the cap, so only the bag's 35 is ever added."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A help desk wants to know how many calls in `PhoneCall` lasted over 100 seconds.\n| id | secs |\n| --- | --- |\n| 1 | 30 |\n| 2 | 200 |\n| 3 | 45 |\n| 4 | 310 |\n| 5 | 120 |\n| 6 | 15 |\nWhat does this query actually return?\n```sql\nSELECT COUNT(CASE WHEN secs > 100 THEN 1 ELSE 0 END) FROM PhoneCall;\n```",
+    "options": [
+      "6",
+      "0",
+      "1",
+      "3"
+    ],
+    "answer": 0,
+    "explanation": "COUNT counts every non-NULL value, and both 1 and 0 are non-NULL, so all six rows are counted. Dropping the ELSE, or using SUM, would give the intended 3."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "What does this statement return?\n```sql\nSELECT CASE WHEN 5 > 9 THEN 'yes' END;\n```",
+    "options": [
+      "An error, because CASE needs an ELSE",
+      "NULL",
+      "The text no",
+      "An empty string"
+    ],
+    "answer": 1,
+    "explanation": "When no WHEN condition is TRUE and there is no ELSE, a CASE expression returns NULL."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Table `Game(id, team)` holds several rows for each team. What happens when this query runs?\n```sql\nSELECT team FROM Game WHERE COUNT(*) > 2 GROUP BY team;\n```",
+    "options": [
+      "It fails, because an aggregate such as COUNT(*) cannot be used in WHERE",
+      "It returns one row holding the number of teams",
+      "It returns the teams that have more than two rows",
+      "It returns every team, because WHERE is ignored when GROUP BY is present"
+    ],
+    "answer": 0,
+    "explanation": "WHERE is applied to single rows before any grouping, so no count exists yet. A condition on an aggregate belongs in HAVING."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "In standard SQL, what does the comparison `NULL = NULL` evaluate to?",
+    "options": [
+      "A syntax error, because NULL may only follow IS",
+      "FALSE, so `NOT (NULL = NULL)` is TRUE",
+      "TRUE, because both sides are the same",
+      "UNKNOWN, so a WHERE clause does not keep the row"
+    ],
+    "answer": 3,
+    "explanation": "Any comparison with NULL gives UNKNOWN, even against another NULL, and WHERE keeps a row only when its condition is TRUE. Use `IS NULL` to test for a missing value."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A sync tool records a value before and after an edit in `Change`.\n| id | old_val | new_val |\n| --- | --- | --- |\n| 1 | 1 | 1 |\n| 2 | 1 | 2 |\n| 3 | NULL | NULL |\n| 4 | NULL | 3 |\n| 5 | 4 | NULL |\nWhat does this query return?\n```sql\nSELECT COUNT(*) FROM Change WHERE old_val IS DISTINCT FROM new_val;\n```",
+    "options": [
+      "3",
+      "1",
+      "4",
+      "2"
+    ],
+    "answer": 0,
+    "explanation": "IS DISTINCT FROM compares NULL like an ordinary value: two NULLs are not distinct, but a NULL and a number are. Rows 2, 4 and 5 qualify, whereas `old_val <> new_val` would find row 2 alone."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A club lists its games in `Game`.\n| title |\n| --- |\n| chess |\n| poker |\n| bridge |\n| skittles |\n| ludo |\n| reversi |\nWhat does this query return?\n```sql\nSELECT COUNT(*) FROM Game WHERE title LIKE '%e_';\n```",
+    "options": [
+      "3",
+      "1",
+      "2",
+      "5"
+    ],
+    "answer": 2,
+    "explanation": "The pattern asks for an e followed by exactly one more character at the end, so e must be the second-to-last letter. Only poker and skittles fit."
+  }
+]

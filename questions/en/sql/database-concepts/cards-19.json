@@ -1,0 +1,72 @@
+[
+  {
+    "id": 1,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "A report runs two queries, one for the total of all account balances and one for the totals per branch, and while transfers are running the two results do not add up. Why, and how would you fix it?",
+    "explanation": "Under read committed, the default in PostgreSQL, each statement sees the data committed at the moment that statement starts, not at the start of the transaction. Transfers committed between the two queries are seen by the second query but not by the first, so the numbers come from two different moments. The fix is to run both queries in one transaction at repeatable read, where every statement reads from the same snapshot; with MVCC this takes no extra locks and does not block the transfers. Another option is to compute both numbers in a single query, for example with GROUP BY ROLLUP, so they come from one statement. I would not solve it by locking the accounts table, because that would stop all transfers while the report runs."
+  },
+  {
+    "id": 2,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is the difference between SQL and NoSQL databases?",
+    "explanation": "SQL (relational) databases store data in tables with a fixed schema, link tables through keys and joins, and are queried with SQL; they suit structured data that needs strong consistency, such as banking records. NoSQL is a broad name for non-relational databases such as document, key-value, column-family and graph stores. They usually have flexible schemas and are designed to scale across many servers, which suits large or loosely structured data. The right choice depends on the shape of the data and the consistency and scaling needs, not on one being better overall."
+  },
+  {
+    "id": 3,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "What is a lossless-join decomposition, and why does it matter when you normalise a table?",
+    "explanation": "When you split a table into smaller tables, the decomposition is lossless if joining the pieces back gives exactly the original rows, no more and no fewer. A bad split produces spurious rows on the join, so information is effectively lost because you can no longer tell which combinations were real. For a split into two tables, it is lossless when the shared columns form a key of at least one of the two tables. For example, splitting (emp_id, dept_id, dept_name) into (emp_id, dept_id) and (dept_id, dept_name) is lossless because dept_id is the key of the second table. A related goal is dependency preservation, which means every functional dependency can still be checked inside a single table; BCNF decomposition always keeps the first property but sometimes has to give up the second."
+  },
+  {
+    "id": 4,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Your database is overloaded with read traffic. Would you add read replicas or a cache such as Redis? How do you decide?",
+    "explanation": "A cache is the better fit when a small set of data is read again and again, like a product page or the list of exam subjects, because it serves those reads from memory in under a millisecond without touching the database at all. Read replicas fit when the reads are varied and hard to cache, such as search pages, filters or reports, because a replica can run any SQL query. Both bring stale data: a cache until the key expires or is invalidated, a replica by its replication lag. A cache also adds code for invalidation, while a replica adds a server to run and the need to send fresh reads to the primary. Often the answer is both, a cache for hot keys and a replica for heavy reporting queries."
+  },
+  {
+    "id": 5,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "The default isolation level is read committed in PostgreSQL but repeatable read in MySQL InnoDB. What practical difference does that make to an application?",
+    "explanation": "Under read committed, each statement sees data committed before that statement started, so two identical SELECTs in the same transaction can return different results if another transaction commits in between. Under InnoDB's repeatable read, plain SELECTs read from a snapshot taken at the first read, so repeated reads give the same answer for the whole transaction. However, InnoDB's locking reads and updates work on the latest committed rows and use gap locks, so a transaction can read one value and then update a different, newer one. In practice, code written assuming a stable snapshot may behave differently when moved to PostgreSQL, and code that checks a value then updates it is unsafe in both unless it uses SELECT FOR UPDATE, an atomic UPDATE, or a stronger level. The lesson for an interview is to know your database's default and not assume the SQL standard's definitions match exactly."
+  },
+  {
+    "id": 6,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "When would a graph database be a better choice than a relational database? Give an example.",
+    "explanation": "A graph database stores nodes and the relationships between them directly, so following a link from one node to its neighbours is a cheap pointer hop rather than an index lookup and join. It shines when queries walk many hops of variable depth, such as finding friends of friends within three steps, recommending products bought by similar customers, or tracing chains of transactions in fraud detection. In SQL each extra hop is another join or a recursive query, and cost grows quickly as depth increases. For ordinary business data like orders, invoices and inventory, where queries are mostly fixed one or two joins and aggregates, a relational database is simpler and better supported. Many teams keep relational data as the main store and use a graph database only for the relationship-heavy feature."
+  },
+  {
+    "id": 7,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is eventual consistency, and when is it acceptable?",
+    "explanation": "Eventual consistency means that after a write, different copies of the data may disagree for a while, but if no new writes arrive they will all converge to the same value. It is part of the BASE approach used by many distributed databases, which trades strict consistency for availability and speed across many machines. It is acceptable when briefly stale data does no harm, such as a like count, a news feed or a product review appearing a second late. It is not acceptable where a wrong read causes real damage, such as a bank balance or the last seat on a bus, where you need strong consistency. A typical surprise is a user who updates their profile and then sees the old version because the next read went to a replica that had not caught up."
+  },
+  {
+    "id": 8,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "Under load, your application logs show occasional 'deadlock detected' errors from the database. How do you investigate and reduce them?",
+    "explanation": "A deadlock means two transactions each hold a lock the other one needs, so the database kills one of them to break the cycle. I would first read the database's deadlock report, which shows the two statements and the rows or indexes they were locking. Very often the cause is two code paths updating the same tables or rows in a different order, for example one updates account A then B while another updates B then A. The main fix is to always take locks in a consistent order, such as sorting by id before updating. Keeping transactions short, adding indexes so updates lock fewer rows, and retrying the failed transaction a small number of times also help, because some deadlocks cannot be ruled out completely."
+  },
+  {
+    "id": 9,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What happens to the child rows when a parent row referenced by a foreign key is deleted?",
+    "explanation": "That depends on the referential action defined on the foreign key. The default, often written as RESTRICT or NO ACTION, refuses the delete while child rows still point to the parent. ON DELETE CASCADE deletes the child rows along with the parent, ON DELETE SET NULL sets the foreign key column in the children to NULL, and ON DELETE SET DEFAULT sets it to the column's default value. CASCADE is convenient for things like order lines that have no meaning without their order, but it is dangerous on important data because one delete can silently remove many rows in other tables."
+  },
+  {
+    "id": 10,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "What are the main types of NoSQL databases?",
+    "explanation": "There are four common families. Key-value stores keep a value under a unique key and are very fast for simple lookups, which suits caches and sessions. Document stores keep records as JSON-like documents whose fields can differ from one record to the next, which suits product catalogues or user profiles. Wide-column stores organise data by rows and flexible column families and handle very high write volumes, while graph databases store nodes and edges and suit relationship-heavy questions such as friends of friends or recommendations."
+  }
+]

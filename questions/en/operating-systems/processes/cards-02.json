@@ -1,0 +1,58 @@
+[
+  {
+    "id": 1,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "A C program has a signal handler that logs a message with printf and frees some memory. Very rarely, the program freezes. What is the likely cause?",
+    "explanation": "A signal can arrive at any instruction, including in the middle of a call to printf or malloc in the main program. Those functions hold internal locks or are halfway through updating their data structures, so when the handler calls them again on the same thread, it can deadlock on a lock it already holds or corrupt the heap. That is why it only happens rarely, when the timing lines up. Only async-signal-safe functions, such as write and a few others listed by POSIX, may be called from a handler. The safe pattern is for the handler to only set a volatile sig_atomic_t flag or write a byte to a pipe, and for the main loop to notice that and do the real work, such as logging and cleanup."
+  },
+  {
+    "id": 2,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "What goes wrong if a multithreaded program calls fork()?",
+    "explanation": "In POSIX, fork in a multithreaded process creates a child with a copy of the whole address space but only one thread, the one that called fork. If another thread was holding a lock at that moment, such as the lock inside malloc, the child gets a copy of that lock in the locked state and no thread that will ever unlock it. If the child then calls malloc or another function that needs that lock, it deadlocks forever. That is why the safe rule is that after fork in a multithreaded program, the child should only call async-signal-safe functions and then call exec quickly. When that is not possible, posix_spawn or creating processes before starting threads are safer designs."
+  },
+  {
+    "id": 3,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Your app shuts down cleanly when you press Ctrl+C on your laptop, but inside a Docker container, docker stop always waits ten seconds and then kills it. Why?",
+    "explanation": "Inside the container your program, or a shell script that started it, runs as process ID 1, and the kernel treats PID 1 specially: signals it has no handler for, such as SIGTERM, are not given their default action of killing it. If the entry point is a shell running your app as a child, the shell receives SIGTERM and usually does not pass it on, so the app never hears it. Docker waits its grace period, ten seconds by default, then sends SIGKILL, which cannot be caught, so no cleanup happens. Fixes are to start the app with exec so it replaces the shell, to install a SIGTERM handler that shuts down gracefully, or to use a tiny init such as tini, which forwards signals and also reaps zombie processes."
+  },
+  {
+    "id": 4,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "What does the memory layout of a process look like?",
+    "explanation": "A process's address space is usually divided into a text section with the machine code, a data section with initialised global and static variables, and a section for uninitialised globals that starts as zeros. Above these is the heap, which holds memory allocated at run time and grows upward, and near the top of the address space is the stack, which holds function call frames and local variables and grows downward. The gap between heap and stack gives both room to grow. If the stack grows too far, for example through runaway recursion, the program crashes with a stack overflow."
+  },
+  {
+    "id": 5,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "A cron job runs every minute, but on busy days a run takes longer than a minute and several copies end up running at once, corrupting each other's output. How would you stop this?",
+    "explanation": "The job needs mutual exclusion between processes, and the simplest tool is a lock file held with flock. Each run tries to take an exclusive lock on a fixed file; if another copy holds it, the new run either exits at once or waits, depending on what the job needs. On Linux you can do this without changing the program by wrapping the cron line in the flock command with the non-blocking option. A lock taken with flock is released by the kernel when the process dies, so a crashed run does not leave a stale lock, which is the main weakness of simply creating a file and checking whether it exists. It is an advisory lock, so it only works if every copy of the job uses it, and the longer-term fix is to find out why the job got slow."
+  },
+  {
+    "id": 6,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "You stop your web server to restart it, but the new instance cannot bind to port 80 because the address is in use, even though the old server process is gone. A helper process the server had launched is still running. What happened?",
+    "explanation": "When a process forks and execs a child, the child inherits copies of all its open file descriptors unless they are marked close-on-exec. So the helper received a copy of the listening socket, and as long as any process holds that socket open, the port stays bound, even after the original server exits. You can confirm it with lsof or ss, which will show the helper owning the socket. The fix is to open sockets and files with the close-on-exec flag, such as O_CLOEXEC or SOCK_CLOEXEC, which many modern runtimes now do by default, or to close unneeded descriptors before exec. Leaked descriptors can also leak secrets, for example a child that can read a file it should never have seen."
+  },
+  {
+    "id": 7,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Why is creating a process more expensive than creating a thread?",
+    "explanation": "A new process needs its own address space, which means new page tables, its own copy of the open file table and other kernel structures, while a new thread simply shares all of these with its parent. A thread only needs its own stack, registers and a small control block, so the kernel has much less to set up. Switching between processes is also costlier because the memory map changes, which flushes or invalidates TLB entries and hurts cache performance, while threads of the same process share one memory map. Copy-on-write makes process creation cheaper than a full copy, but the bookkeeping is still heavier than for a thread."
+  },
+  {
+    "id": 8,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "You are designing a desktop app that will run plugins written by third parties. Would you run each plugin in a thread inside the app or in a separate process? What does each choice cost?",
+    "explanation": "I would run each plugin in a separate process. Threads share the whole address space, so a plugin bug that writes over memory or crashes takes the whole app down, and a malicious plugin could read anything the app holds. A separate process gets its own address space, can be given fewer permissions or sandboxed, and if it crashes the app can notice and restart it, which is why web browsers run tabs and extensions in their own processes. The cost is more memory per plugin, slower start-up, and communication through IPC such as pipes or sockets, where data must be copied and serialised instead of just passing a pointer. For trusted, performance-critical code, threads are simpler and faster, but for untrusted code isolation is worth the price."
+  }
+]

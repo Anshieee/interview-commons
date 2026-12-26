@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Stubs, mocks, spies, fakes and dummies all stand in for a real collaborator during a test. What is the general name for them?",
+    "options": [
+      "Test oracles",
+      "Test harnesses",
+      "Test doubles",
+      "Test fixtures"
+    ],
+    "answer": 2,
+    "explanation": "\"Test double\" is the general term for any object that takes the place of a real one in a test, like a stunt double in a film."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A function contains at least one `if`, and every statement in it can be reached. Which relation between full statement coverage and full branch coverage always holds for it?",
+    "options": [
+      "Neither one implies the other",
+      "Tests that give full statement coverage also give full branch coverage, but not the other way round",
+      "Each one always implies the other",
+      "Tests that give full branch coverage also give full statement coverage, but not the other way round"
+    ],
+    "answer": 3,
+    "explanation": "Taking every branch outcome passes through every reachable statement. The reverse fails: an `if` without an `else` has all its statements run by one test in which the condition is true, yet its false outcome is never taken."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "After every deployment, a two-minute suite checks that the application starts, the home page loads and a user can sign in. Only if it passes does the three-hour suite begin. What is the short suite called?",
+    "options": [
+      "A smoke test",
+      "A mutation test",
+      "A load test",
+      "A regression suite"
+    ],
+    "answer": 0,
+    "explanation": "A smoke test is a quick, shallow check that the build works at all. It saves the cost of running deeper tests on a build that is plainly broken."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A test opens a browser against a fully deployed copy of a shop, signs in as a customer, puts an item in the cart, pays with a test card and reads the confirmation page. What kind of test is it?",
+    "options": [
+      "Mutation test",
+      "End-to-end test",
+      "Unit test",
+      "Component test of the cart class"
+    ],
+    "answer": 1,
+    "explanation": "It drives the whole deployed system through a complete user journey, from the screen to the stored order, which makes it an end-to-end test."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A form accepts a whole-number age from 18 to 65, both ends included. Boundary value analysis with two values per boundary (the boundary and its nearest neighbour outside the range) picks which ages?",
+    "options": [
+      "19, 64",
+      "17, 18, 65, 66",
+      "18, 41, 65",
+      "0, 18, 65, 120"
+    ],
+    "answer": 1,
+    "explanation": "The boundaries are 18 and 65, and their nearest invalid neighbours are 17 and 66. Those four values are where a wrong comparison would show."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "```python\ndef test_colours():\n    seen = {\"red\", \"green\", \"blue\"}\n    assert list(seen) == [\"red\", \"green\", \"blue\"]\n```\nIn Python 3.12 this test passes on some runs of the interpreter and fails on others, with no change to the code. Why?",
+    "options": [
+      "A list and a set can never be compared, so the result is arbitrary",
+      "`list()` sorts its argument only when memory is short",
+      "Sets drop one of the three strings at random",
+      "A set has no promised order, and the order of strings in it can differ from one run of the interpreter to the next"
+    ],
+    "answer": 3,
+    "explanation": "Sets are unordered, and string hashes are randomised each time the interpreter starts, so the order of the items varies. Comparing `seen` with a set, or comparing `sorted(seen)`, removes the dependence on order."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "```js\nfunction shipping(total, member) {\n  let cost = 8;\n  if (member) {\n    cost = 0;\n  } else if (total >= 100) {\n    cost = 4;\n  }\n  return cost;\n}\n```\nThe tests call `shipping(120, true)` and `shipping(120, false)`. Which branch outcome has no test yet?",
+    "options": [
+      "`total >= 100` being true",
+      "`member` being true",
+      "`total >= 100` being false",
+      "`member` being false"
+    ],
+    "answer": 2,
+    "explanation": "The first call makes `member` true; the second makes it false and then `total >= 100` true. No test has a non-member with a total under 100, such as `shipping(30, false)`, which should return 8."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "```python\ndef tier(points):\n    level = \"basic\"\n    if points >= 100:\n        level = \"silver\"\n    if points >= 500:\n        level = \"gold\"\n    return level\n```\nHow many different paths through this function can a test actually take?",
+    "options": [
+      "3",
+      "4",
+      "8",
+      "2"
+    ],
+    "answer": 0,
+    "explanation": "Two conditions give 2 x 2 = 4 combinations, but `points >= 500` cannot be true while `points >= 100` is false. That leaves 3 paths: neither true, only the first true, both true."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Zanele's suite has 300 browser tests and takes 40 minutes. About 250 of them type different values into one form field to check its validation rule. Which change follows the test pyramid?",
+    "options": [
+      "Add a retry to each browser test so that failures are run again",
+      "Check the validation function directly with unit tests, and keep a few browser tests for the main journey",
+      "Delete the 250 tests, because one field needs only one check",
+      "Split the 250 tests over more browser windows and keep them all"
+    ],
+    "answer": 1,
+    "explanation": "The many cases of one rule belong at the lowest level that can check them, where each takes milliseconds. A few browser tests then show that the form is wired to the validator."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "In test-driven development the new test is run, and seen to fail, before any production code is written. What is the point of watching it fail?",
+    "options": [
+      "It shows that the test really can fail, so a later pass means the new code made the difference",
+      "It measures how long the test takes to run",
+      "It proves that the existing code has a bug",
+      "It raises the coverage figure before the code is written"
+    ],
+    "answer": 0,
+    "explanation": "A test that has never been seen to fail may be passing for the wrong reason, for example because it checks nothing. Seeing red first, then green, ties the pass to the code just written."
+  }
+]

@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "From which part of an arriving frame does a switch fill in its MAC address table?",
+    "options": [
+      "The destination MAC address, noted against the port the frame goes out of",
+      "The destination MAC address, noted against the port the frame came in on",
+      "The source MAC address, noted against the port the frame came in on",
+      "The source IP address, noted against the port the frame came in on"
+    ],
+    "answer": 2,
+    "explanation": "A switch learns where a station is by seeing a frame from it. The source address tells it which station is reachable through the arrival port."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Tariq's PC has the address 192.168.10.37 with mask /27. Which of these addresses could be its default gateway?",
+    "options": [
+      "192.168.10.30",
+      "192.168.10.62",
+      "192.168.10.65",
+      "192.168.10.1"
+    ],
+    "answer": 1,
+    "explanation": "A /27 has blocks of 32 addresses, so the PC's subnet is 192.168.10.32 to 192.168.10.63. A gateway must be a host address of the same subnet, 192.168.10.33 to 192.168.10.62, and only 192.168.10.62 is."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "What is gained by placing the ports of one switch in separate VLANs?",
+    "options": [
+      "The switch begins to forward by IP address",
+      "Each VLAN becomes a broadcast domain of its own",
+      "All ports of a VLAN come to share one collision domain",
+      "Frames between ports of a VLAN are encrypted"
+    ],
+    "answer": 1,
+    "explanation": "A VLAN is a logical LAN: a broadcast or flooded frame is delivered only to ports of the VLAN it belongs to, just as if each VLAN were a separate switch."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A PAT router sends an inside host's packet out to the internet. Which fields of the packet does it rewrite?",
+    "options": [
+      "The destination IP address and the source port",
+      "The source IP address and the destination port",
+      "The destination IP address and the destination port",
+      "The source IP address and the source port"
+    ],
+    "answer": 3,
+    "explanation": "Outgoing traffic must appear to come from the router's public address, so the source address is replaced, and the source port is changed to one that marks this connection in the translation table."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Two switches are joined by two parallel cables and spanning tree is turned off. One broadcast frame enters the network. Why does it go round and round without stopping?",
+    "options": [
+      "Broadcast frames are acknowledged and sent again",
+      "An Ethernet frame carries no hop counter such as TTL, so nothing removes the copies",
+      "The MAC tables are full, so no more addresses can be learned",
+      "Each switch resets the frame's TTL to its starting value"
+    ],
+    "answer": 1,
+    "explanation": "Each switch floods the broadcast out of its other ports, including the second cable, so copies keep coming back. IP packets die when their TTL reaches zero, but Ethernet frames have no such field."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A 4-port switch has just been powered on, so its MAC table is empty. Aiko's PC on port 1 sends a frame to Daniel's PC on port 2, and Daniel's PC then replies. Out of which ports does the switch send the reply?",
+    "options": [
+      "All four ports",
+      "Ports 1, 3 and 4",
+      "Port 1 only",
+      "Ports 3 and 4 only"
+    ],
+    "answer": 2,
+    "explanation": "The first frame taught the switch that Aiko's address is on port 1, even though that frame itself had to be flooded. The reply is addressed to a known MAC, so it leaves by port 1 alone."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A link-state network has these link costs: A to B 2, A to C 5, B to C 1, B to D 7, C to D 3. After running Dijkstra's algorithm, which next hop and cost does router A install for D?",
+    "options": [
+      "Next hop B, cost 9",
+      "Next hop C, cost 8",
+      "Next hop B, cost 6",
+      "Next hop C, cost 6"
+    ],
+    "answer": 2,
+    "explanation": "The cheapest path is A, B, C, D: 2 + 1 + 3 = 6. Going A, C, D costs 5 + 3 = 8 and A, B, D costs 2 + 7 = 9, so A sends traffic for D to B first."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A desk PC that knows nothing about VLANs is plugged into a switch port that belongs to exactly one VLAN and exchanges untagged frames with it. What is this kind of port called?",
+    "options": [
+      "An access port",
+      "A trunk port",
+      "A mirror port",
+      "A console port"
+    ],
+    "answer": 0,
+    "explanation": "An access port belongs to one VLAN and sends and receives ordinary untagged frames; the switch assigns the VLAN itself. Trunk ports are the ones that carry tagged frames of several VLANs."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Several entries in a routing table match a packet's destination address. Which one does the longest-prefix-match rule pick?",
+    "options": [
+      "The entry that was added to the table most recently",
+      "The entry whose network number is the largest",
+      "The entry that covers the largest number of addresses",
+      "The entry whose mask has the most network bits"
+    ],
+    "answer": 3,
+    "explanation": "The longest prefix is the most specific match: the entry with the most leading bits fixed, and so the smallest block of addresses that still holds the destination."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A home router does port address translation with the public address 198.51.100.7. The inside host 192.168.1.20 sends a TCP segment from port 5000 to 203.0.113.9 port 80, and the router chooses port 40001 for it. How do the source and destination read as the packet leaves the router?",
+    "options": [
+      "Source 198.51.100.7:40001, destination 203.0.113.9:80",
+      "Source 192.168.1.20:40001, destination 203.0.113.9:80",
+      "Source 192.168.1.20:5000, destination 198.51.100.7:40001",
+      "Source 198.51.100.7:5000, destination 203.0.113.9:40001"
+    ],
+    "answer": 0,
+    "explanation": "On the way out only the source is rewritten: the private address and port 192.168.1.20:5000 become the public pair 198.51.100.7:40001. The destination stays the web server's address and port 80."
+  }
+]

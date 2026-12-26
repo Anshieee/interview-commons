@@ -1,0 +1,179 @@
+[
+  {
+    "id": 1,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "A project reports 100% line coverage from its tests. Which conclusions does that figure justify?",
+    "options": [
+      "The code is free of bugs",
+      "A test with no assertions at all could have added to the figure",
+      "Every line of the code was run at least once during the tests",
+      "Every `if` in the code was taken both ways",
+      "The tests check the results the code produces"
+    ],
+    "answer": [
+      1,
+      2
+    ],
+    "explanation": "Line coverage records only which lines ran. An `if` with no `else` can be fully covered by lines with its false side never taken, and running a line is not the same as checking what it did."
+  },
+  {
+    "id": 2,
+    "kind": "multi",
+    "difficulty": 1,
+    "text": "A form accepts whole-number ages from 18 to 65, both included. Two-value boundary analysis takes each boundary of the valid range and the nearest value just outside it. Which values does it pick?",
+    "options": [
+      "17",
+      "65",
+      "40",
+      "18",
+      "66",
+      "0"
+    ],
+    "answer": [
+      0,
+      1,
+      3,
+      4
+    ],
+    "explanation": "The boundaries are 18 and 65, and their nearest invalid neighbours are 17 and 66. The values 40 and 0 lie well inside their partitions, not on an edge."
+  },
+  {
+    "id": 3,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "Which of these can make a test flaky, meaning it passes on some runs and fails on others with no change to the code?",
+    "options": [
+      "It calls a real third-party service over the network",
+      "It shares changeable static state with other tests that run in random order",
+      "It seeds its random number generator with a fixed value",
+      "It asserts the order of items from a collection whose order is not guaranteed and differs between runs",
+      "It sleeps for 100 ms and then expects a background job to have finished",
+      "It checks that a pure function returns 4 for the inputs 2 and 2"
+    ],
+    "answer": [
+      0,
+      1,
+      3,
+      4
+    ],
+    "explanation": "Networks, unspecified ordering, timing guesses and shared state all vary from run to run. A fixed seed makes randomness repeatable, and a pure function always gives the same answer."
+  },
+  {
+    "id": 4,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "A loan is approved only if the income is at least 3,000 units AND (the credit score is at least 700 OR there is a guarantor). Which test cases should give 'approved'?",
+    "options": [
+      "Income 5,000, score 699, no guarantor",
+      "Income 2,999, score 800, with a guarantor",
+      "Income 3,000, score 700, no guarantor",
+      "Income 5,000, score 650, with a guarantor",
+      "Income 3,000, score 300, with a guarantor"
+    ],
+    "answer": [
+      2,
+      3,
+      4
+    ],
+    "explanation": "The income test must pass and then either the score or the guarantor is enough. Income 2,999 fails the first condition, and a score of 699 with no guarantor fails the second."
+  },
+  {
+    "id": 5,
+    "kind": "multi",
+    "difficulty": 3,
+    "text": "A team wants to know how strong this test is. Which of the changed return lines below would the test FAIL to notice, so that it still passes?\n```python\ndef is_adult(age):\n    return age >= 18\n\ndef test_is_adult():\n    assert is_adult(30)\n    assert not is_adult(5)\n```",
+    "options": [
+      "`return True`",
+      "`return age > 18`",
+      "`return age >= 21`",
+      "`return age <= 18`",
+      "`return age >= 6`"
+    ],
+    "answer": [
+      1,
+      2,
+      4
+    ],
+    "explanation": "The test only tries 30 and 5, and `age > 18`, `age >= 21` and `age >= 6` all give true for 30 and false for 5. `age <= 18` is false for 30 and `True` is true for 5, so both are caught. Tests at 17 and 18 would catch the rest."
+  },
+  {
+    "id": 6,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "These two tests run one after the other in the same process. Which statements are right?\n```python\ncounter = {\"n\": 0}\n\ndef next_id():\n    counter[\"n\"] += 1\n    return counter[\"n\"]\n\ndef test_a():\n    assert next_id() == 1\n\ndef test_b():\n    assert next_id() == 1\n```",
+    "options": [
+      "Whichever test runs second fails",
+      "Each test passes when it is run alone in a fresh process",
+      "Setting `counter[\"n\"]` back to 0 before each test makes both pass in any order",
+      "Both tests pass, whichever order they run in",
+      "The failure is caused by `next_id` calling itself"
+    ],
+    "answer": [
+      0,
+      1,
+      2
+    ],
+    "explanation": "The first call returns 1 and the next returns 2, because both tests share the module-level `counter`. Resetting that shared state before each test makes them independent. There is no recursion in `next_id`."
+  },
+  {
+    "id": 7,
+    "kind": "multi",
+    "difficulty": 3,
+    "text": "A test suite calls only `grade(70, False)` and `grade(30, False)`. Which statements are right?\n```python\ndef grade(score, bonus):\n    if score >= 50:\n        result = \"pass\"\n    else:\n        result = \"fail\"\n    if bonus:\n        result += \"+\"\n    return result\n```",
+    "options": [
+      "The line `result += \"+\"` is never run by these tests",
+      "The two tests already give 100% branch coverage",
+      "The tests take 3 of the 4 branch outcomes, so branch coverage is 75%",
+      "Adding the call `grade(70, True)` brings statement and branch coverage to 100%",
+      "Running every path through the function takes at least four tests"
+    ],
+    "answer": [
+      0,
+      2,
+      3,
+      4
+    ],
+    "explanation": "Both tests pass `False`, so the true side of `if bonus` and its statement are missed: 3 of 4 outcomes. One call with `True` covers them. Two independent conditions give 2 x 2 = 4 paths, so full path coverage needs four tests."
+  },
+  {
+    "id": 8,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "The method `Signup.register` must read from a `UserStore` whether an email is already taken, and must send exactly one welcome message through a `Mailer`. A unit test may not touch a real database or mail server. Which choices of test double suit this test?",
+    "options": [
+      "A stub `UserStore` that always answers 'not taken'",
+      "An in-memory fake `UserStore` that keeps users in a dictionary",
+      "The real `Mailer`, pointed at the production mail server",
+      "A mock or spy `Mailer`, so the test can verify that `send` was called once",
+      "A `Mailer` double that throws an error whenever any of its methods is called"
+    ],
+    "answer": [
+      0,
+      1,
+      3
+    ],
+    "explanation": "A stub or fake supplies the answer the code reads, and a mock or spy lets the test check the outgoing call. A double that throws on every call would make the correct code fail, and the real server is exactly what the test must avoid."
+  },
+  {
+    "id": 9,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "A parking machine charges by whole hours parked: 1 to 2 hours costs 3 units, 3 to 8 hours costs 10 units and 9 to 24 hours costs 18 units. 0 hours or more than 24 hours is refused. Which pairs of neighbouring values sit on either side of a boundary where the result changes?",
+    "options": [
+      "24 and 25",
+      "8 and 9",
+      "12 and 13",
+      "0 and 1",
+      "5 and 6",
+      "2 and 3"
+    ],
+    "answer": [
+      0,
+      1,
+      3,
+      5
+    ],
+    "explanation": "The result changes between 0 and 1 (refused to 3 units), 2 and 3, 8 and 9, and 24 and 25 (18 units to refused). Both 5 and 6 cost 10 units, and both 12 and 13 cost 18 units."
+  }
+]

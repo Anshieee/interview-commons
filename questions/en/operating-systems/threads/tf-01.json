@@ -1,0 +1,66 @@
+[
+  {
+    "id": 1,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "Switching between two threads of the same process requires the CPU to switch to a different page table.",
+    "answer": false,
+    "explanation": "Threads of one process share one address space, so the page table stays the same. Only the registers and the stack pointer change, which is why such a switch is cheaper."
+  },
+  {
+    "id": 2,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "If one thread of a process triggers a fatal memory fault, the operating system normally terminates the whole process, including its other threads.",
+    "answer": true,
+    "explanation": "Threads are not isolated from one another. A fatal fault is charged to the process, and ending the process ends every thread in it."
+  },
+  {
+    "id": 3,
+    "kind": "tf",
+    "difficulty": 3,
+    "text": "A thread woken from a wait on a condition variable can safely assume that its condition now holds, so testing the condition with `if` is enough.",
+    "answer": false,
+    "explanation": "Another thread may run first and change the state again, and wake-ups can happen without a signal. The condition is therefore rechecked in a `while` loop after every wake-up."
+  },
+  {
+    "id": 4,
+    "kind": "tf",
+    "difficulty": 1,
+    "text": "A non-static local variable declared inside a function is shared by all the threads that call that function.",
+    "answer": false,
+    "explanation": "Each call puts its own copy of the variable on the calling thread's stack, so every thread works on a separate copy. Globals, statics and heap data are the shared ones."
+  },
+  {
+    "id": 5,
+    "kind": "tf",
+    "difficulty": 1,
+    "text": "Threads can be concurrent without being parallel: on one core they make interleaved progress without ever executing at the same instant.",
+    "answer": true,
+    "explanation": "Concurrency means several tasks are in progress over the same period. Parallelism means they execute at the same instant, which needs more than one core."
+  },
+  {
+    "id": 6,
+    "kind": "tf",
+    "difficulty": 3,
+    "text": "On a multicore machine a spinlock can beat a sleeping lock when the lock is held for less time than two context switches would take.",
+    "answer": true,
+    "explanation": "Sleeping costs one switch away from the waiting thread and one back to it. If the holder releases the lock sooner than that, spinning on another core wastes less time."
+  },
+  {
+    "id": 7,
+    "kind": "tf",
+    "difficulty": 3,
+    "text": "With purely user-level threads all mapped to one kernel thread, a blocking system call made by one thread leaves the other threads of that process free to run.",
+    "answer": false,
+    "explanation": "The kernel sees only one thread. When it blocks in the kernel, the whole process is blocked, and the user-level scheduler gets no chance to run another thread."
+  },
+  {
+    "id": 8,
+    "kind": "tf",
+    "difficulty": 1,
+    "text": "Creating a thread is usually cheaper than creating a process, because no new address space has to be built.",
+    "answer": true,
+    "explanation": "A new thread needs only a stack and a small control structure inside the existing process. A new process needs its own address space and its own copies of the process's resources."
+  }
+]

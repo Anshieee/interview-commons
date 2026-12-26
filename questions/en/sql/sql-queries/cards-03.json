@@ -1,0 +1,72 @@
+[
+  {
+    "id": 1,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "How do GRANT and REVOKE work, and what privileges should an application's database user have?",
+    "explanation": "GRANT gives a user or role a privilege on an object, for example GRANT SELECT, INSERT ON orders TO app_user, and REVOKE takes it away again. Privileges can cover reading, inserting, updating and deleting data, as well as creating or dropping objects. An application's account should follow the principle of least privilege: it needs only the data operations it actually performs, not the right to drop tables or create users. Schema changes should be run by a separate migration account. That way, if the application is compromised, for example through SQL injection, the attacker's damage is limited to what that account could do."
+  },
+  {
+    "id": 2,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "How would you find the top three earners in each department, and how should ties be handled?",
+    "explanation": "Use a window function to number employees within each department by salary, then keep the first three, for example DENSE_RANK() OVER (PARTITION BY dept_id ORDER BY salary DESC) computed in a subquery or CTE, followed by an outer WHERE rnk <= 3. The ranking has to happen in a subquery because window functions are evaluated after WHERE, so you cannot filter on them directly. The choice of function decides how ties are treated: ROW_NUMBER returns exactly three people and breaks ties arbitrarily, RANK may return more than three and skips numbers after a tie, and DENSE_RANK returns everyone in the top three distinct salary values. You should ask the interviewer which behaviour the business wants before choosing."
+  },
+  {
+    "id": 3,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "How would you use a recursive query to list every employee who reports, directly or indirectly, to a given manager?",
+    "explanation": "You write a recursive common table expression, which has two parts joined by UNION ALL. The anchor part selects the starting rows, here the direct reports of the manager, for example employees whose manager_id is 7. The recursive part joins the employees table to the CTE itself, picking employees whose manager_id matches an employee already found, and it repeats until no new rows appear. The final SELECT reads from the CTE, and you can carry a level column, adding one at each step, to show how deep each person sits. A pitfall is a cycle in the data, such as two people listed as each other's manager, which makes the recursion run forever unless you limit the depth or track visited IDs."
+  },
+  {
+    "id": 4,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Explain RIGHT JOIN and FULL OUTER JOIN using two tables, students and courses.",
+    "explanation": "Suppose students has a course_id column, some students have not chosen a course, and some courses have no students. A RIGHT JOIN from students to courses keeps every course, filling the student columns with NULL for courses that nobody has joined, and drops students without a course. It is the mirror of a LEFT JOIN, so most people simply swap the table order and write a LEFT JOIN instead. A FULL OUTER JOIN keeps rows from both sides: matched pairs, students with no course, and courses with no students, with NULLs filling the missing side."
+  },
+  {
+    "id": 5,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "What is the difference between the CHAR and VARCHAR data types?",
+    "explanation": "CHAR(n) is a fixed-length string: every value takes the full n characters, and shorter values are padded with spaces. VARCHAR(n) is a variable-length string that stores only the characters given, up to the limit n, plus a small length marker. CHAR suits values that always have the same length, such as a two-letter country code, while VARCHAR suits names, emails and addresses whose length varies. Using CHAR for variable data wastes space, and the trailing padding can cause surprises when comparing or concatenating strings."
+  },
+  {
+    "id": 6,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "What is the difference between SELECT ... FOR UPDATE and SELECT ... FOR SHARE, and when would you use each?",
+    "explanation": "FOR UPDATE takes an exclusive row lock, so no other transaction can update, delete or lock those rows until you commit, and it is used when you are about to change them, for example reading an account balance before subtracting from it. FOR SHARE takes a shared lock, so other transactions can also read and share-lock the rows, but nobody can change or delete them until you finish. FOR SHARE fits when you need a row to stay as it is while you do something that depends on it, such as making sure a product is not deleted while you insert an order line for it. Using FOR UPDATE everywhere would be safe but would block many readers that do not conflict. Using FOR SHARE when you plan to update can lead to deadlocks, since two transactions both hold shared locks and both then wait to upgrade."
+  },
+  {
+    "id": 7,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Why can comparing a column with a value of a different data type, such as a VARCHAR phone column with a number, make a query slow or wrong?",
+    "explanation": "When types differ, the database must convert one side before comparing. Depending on its rules it may convert the column value of every row, for example turning each phone string into a number, and once the column is wrapped in a conversion its index can no longer be searched directly, so the query becomes a full scan. The conversion can also change the meaning: in MySQL, comparing a string column with the number 0 can match strings that do not start with a digit, and leading zeros vanish when a string becomes a number. The fix is simple: pass the value with the same type as the column, for example as a quoted string, and use parameter types in your code that match the schema. This is a common hidden cause of slow queries in ORMs and dynamic SQL."
+  },
+  {
+    "id": 8,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "How do you return results page by page in SQL, and why do large offsets get slow?",
+    "explanation": "You sort the rows with ORDER BY and then skip and take a fixed number, for example ORDER BY id OFFSET 40 ROWS FETCH NEXT 20 ROWS ONLY for page 3, which many databases write as LIMIT 20 OFFSET 40. Without ORDER BY the order is not guaranteed, so pages can repeat or miss rows. Large offsets are slow because the database still has to find and throw away all the skipped rows, so page 5000 reads about 100,000 rows to return 20. For deep pages, keyset pagination is faster: remember the last id shown and ask for WHERE id > that value ORDER BY id with the same row limit."
+  },
+  {
+    "id": 9,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Why can SELECT COUNT(*) on a large table be slow in PostgreSQL, and what can you do about it?",
+    "explanation": "Under multiversion concurrency control different transactions can see different versions of the same rows, so there is no single stored row count that is correct for everyone. To answer COUNT(*) the database has to visit rows, or at least an index, and check which ones are visible to your transaction. On a table with tens of millions of rows that is a lot of I/O. If an exact number is not essential, you can use the planner's estimate from the system catalog, which is instant. If an exact number is needed often, you can keep a counter in a separate table updated in the same transaction as inserts and deletes, accepting some contention on that counter row."
+  },
+  {
+    "id": 10,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "What is the difference between DELETE, TRUNCATE and DROP, and when would you use each?",
+    "explanation": "DELETE removes the rows that match a WHERE clause, one by one, fires row triggers, logs each row and can be rolled back, so it is right for removing some data in normal application work. TRUNCATE removes all rows at once by releasing the table's storage, so it is much faster on a big table, but it takes no WHERE clause, usually does not fire delete triggers and resets the identity counter in many databases. DROP removes the table itself, including its structure, indexes and permissions. For example, clearing a staging table before every nightly import is a job for TRUNCATE, while deleting one cancelled order is a job for DELETE. Note that in MySQL TRUNCATE cannot be rolled back, while in PostgreSQL it can inside a transaction."
+  }
+]

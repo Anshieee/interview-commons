@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "`a.txt` holds two lines and no file named `missing.txt` exists. What is the result of this command?\n```bash\ncat a.txt missing.txt > all.txt 2> /dev/null\n```",
+    "options": [
+      "`all.txt` holds the two lines followed by the error message",
+      "`all.txt` holds the two lines, and an error message is shown on the screen",
+      "`all.txt` holds the two lines, and no error message is shown",
+      "`all.txt` is empty, because the command failed"
+    ],
+    "answer": 2,
+    "explanation": "`>` sends standard output, the two lines, into `all.txt`. `2>` sends standard error, the complaint about `missing.txt`, to `/dev/null`, where it is thrown away."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "`f.txt` holds the single line `apple`, and no file `g.txt` exists. What does this print?\n```bash\ngrep -q pear f.txt\necho $?\ngrep -q pear g.txt 2> /dev/null\necho $?\n```",
+    "options": [
+      "`1` then `1`",
+      "`0` then `1`",
+      "`1` then `2`",
+      "`2` then `2`"
+    ],
+    "answer": 2,
+    "explanation": "`grep` exits with 0 when a line matched, 1 when no line matched, and 2 when something went wrong, such as a file it cannot open."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "In this session, lines starting with `$` are commands. What does the last command print?\n```bash\n$ cat app.log\nerror: disk full\nok\nerror: retry error\nwarning\n$ grep -c error app.log\n```",
+    "options": [
+      "`2`",
+      "`3`",
+      "`4`",
+      "`1`"
+    ],
+    "answer": 0,
+    "explanation": "`grep -c` counts the lines that match, not the matches. Two lines hold `error`, even though the word appears three times."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "`v.txt` holds five lines: `a`, `b`, `a`, `a`, `b`. How many lines does `uniq v.txt` print?",
+    "options": [
+      "4",
+      "2",
+      "5",
+      "3"
+    ],
+    "answer": 0,
+    "explanation": "`uniq` only merges repeated lines that are next to each other. The two neighbouring `a` lines become one, giving `a`, `b`, `a`, `b`."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "The current directory holds two directories, `src` and `test`, and `src` holds one more directory, `lib`. Five ordinary files are spread among them. How many lines does this print?\n```bash\nfind . -type d\n```",
+    "options": [
+      "3",
+      "8",
+      "9",
+      "4"
+    ],
+    "answer": 3,
+    "explanation": "`-type d` keeps directories only, and the starting point `.` is itself one of them: `.`, `./src`, `./src/lib` and `./test`."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Ines owns the directory `work` (mode 755) and the file `work/final.txt` (mode 444). She is an ordinary user. What does this command do?\n```bash\nrm -f work/final.txt\n```",
+    "options": [
+      "Fails with \"Permission denied\", because the file is read-only",
+      "Empties the file but leaves its name in the directory",
+      "Fails until she first runs `chmod u+w` on the file",
+      "Removes the file: what counts is write permission on the directory"
+    ],
+    "answer": 3,
+    "explanation": "Removing a file changes the directory that holds its name, so it needs write and execute permission on the directory. The file's own mode does not matter, and `-f` skips the question `rm` would otherwise ask about a write-protected file."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "`cache` is a directory that holds two files. What does this command do?\n```bash\nrm cache\n```",
+    "options": [
+      "Removes the directory and both files",
+      "Prints an error saying `cache` is a directory, and removes nothing",
+      "Removes the two files but keeps the empty directory",
+      "Asks for a yes or no before removing each file"
+    ],
+    "answer": 1,
+    "explanation": "Plain `rm` does not remove directories. It needs `-r` to remove a directory and what is inside it."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "`img.txt` holds four lines: `photo.jpg`, `icon.png`, `doc.pdf`, `a.jpg|png`. How many lines does each of these GNU `grep` commands print?\n```bash\ngrep 'jpg|png' img.txt\ngrep -E 'jpg|png' img.txt\n```",
+    "options": [
+      "0 and 2",
+      "1 and 3",
+      "2 and 2",
+      "3 and 3"
+    ],
+    "answer": 1,
+    "explanation": "Without `-E` the pattern is a basic one, where `|` is an ordinary character, so only the line holding the text `jpg|png` matches. With `-E` the `|` means \"or\", and three lines hold `jpg` or `png`."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A file has mode 444 and the shell's umask is 022. What is the file's mode after this command?\n```bash\nchmod +w notes.txt\n```",
+    "options": [
+      "444",
+      "666",
+      "664",
+      "644"
+    ],
+    "answer": 3,
+    "explanation": "When no `u`, `g`, `o` or `a` is written, `chmod` acts on all three but leaves alone the bits that are set in the umask. The umask 022 holds the write bits of group and others, so only the owner gains write: 644."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A directory holds `a.txt`, `b.txt`, `.hidden.txt` and `c.md`. What does this print in bash?\n```bash\necho *.txt\n```",
+    "options": [
+      "`*.txt`",
+      "`a.txt b.txt`",
+      "`.hidden.txt a.txt b.txt`",
+      "`a.txt b.txt c.md`"
+    ],
+    "answer": 1,
+    "explanation": "The shell replaces `*.txt` with the matching names, but a `*` at the start of a pattern does not match names that begin with a dot."
+  }
+]

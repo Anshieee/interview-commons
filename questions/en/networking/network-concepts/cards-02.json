@@ -1,0 +1,72 @@
+[
+  {
+    "id": 1,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "Your API works when you call it with curl on the server itself, but other machines cannot connect to it. What would you check?",
+    "explanation": "First I would check which address the program is bound to, using ss -tlnp or netstat. Development servers often listen on 127.0.0.1 by default, and then only the same machine can reach them; binding to 0.0.0.0 or the server's real address fixes that. Next I would check the host firewall, such as ufw, iptables or Windows Firewall, and then any cloud security group or network ACL in front of the machine. If those are open, I would trace from the client side with nc or curl to see whether the connection is refused, which means the packet arrived but nothing listens, or times out, which means something on the path drops it. Each answer narrows the cause to one layer."
+  },
+  {
+    "id": 2,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Ethernet frames carry a CRC, and files are often checked with SHA-256. Why not use a CRC for everything?",
+    "explanation": "A CRC is designed to catch accidental errors such as flipped bits on a wire; it is very fast in hardware and is guaranteed to detect common patterns like burst errors up to a certain length. But it is a simple linear calculation, so anyone who wants to change the data can easily adjust a few bytes to keep the same CRC. A cryptographic hash such as SHA-256 is built so that finding two inputs with the same output is practically impossible, which protects against deliberate tampering. The price is more computation, which does not matter for files but would matter on every frame at line speed. So a CRC suits link-level error detection, and a cryptographic hash, or an HMAC when you also need authenticity, suits integrity against attackers."
+  },
+  {
+    "id": 3,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "A load balancer can check backend health by opening a TCP connection or by requesting an HTTP URL such as /health. Which would you use?",
+    "explanation": "A TCP check only proves that something is listening on the port, so a server whose application is stuck, out of database connections or returning errors still looks healthy and keeps receiving traffic. An HTTP check calls a real endpoint and expects, say, a 200 response within a short time, so it catches an application that is up but broken. The health endpoint should check what the app truly needs, but carefully: if it fails whenever a shared database is slow, every server may be marked down at once and you cause a full outage. A common pattern is a light liveness check that the process can serve requests, plus separate monitoring for dependencies. TCP checks are still the right choice for non-HTTP services such as a database proxy or an SMTP server."
+  },
+  {
+    "id": 4,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "How does traceroute find the path to a destination?",
+    "explanation": "Traceroute uses the time-to-live field in the IP header, which every router decreases by one and which causes the packet to be dropped when it reaches zero. Traceroute first sends packets with a TTL of 1, so the first router drops them and sends back an ICMP time exceeded message, revealing its address. It then repeats with a TTL of 2, 3 and so on, discovering one router per step until the destination itself replies. It also measures the round-trip time to each hop, which helps find where delay or loss begins. Lines of asterisks usually mean a router did not reply, often because it is set not to send ICMP, not necessarily that the path is broken. On Windows the command is called tracert."
+  },
+  {
+    "id": 5,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What does ARP do?",
+    "explanation": "ARP, the Address Resolution Protocol, finds the MAC address that belongs to an IPv4 address on the local network. When a host wants to send a packet to a local IP but does not know its MAC address, it broadcasts an ARP request asking who has that IP. The owner replies directly with its MAC address, and the sender stores the answer in its ARP cache for a while so it does not have to ask every time. For destinations on other networks, the host uses ARP to find the MAC address of its default gateway instead. Because ARP has no authentication, an attacker can send fake replies, which is called ARP spoofing and enables man-in-the-middle attacks."
+  },
+  {
+    "id": 6,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "Two laptops on the same Wi-Fi both have internet access, but they cannot reach each other. What could explain it?",
+    "explanation": "Many public, hostel and office access points enable client isolation, which lets each device reach the gateway but blocks traffic between wireless clients, precisely so that guests cannot attack each other. Another possibility is that the devices are in different subnets or VLANs, for example one on the guest network, or one has a wrong subnet mask so it sends local traffic to the router instead. The host firewall on each laptop may also block incoming connections, especially when Windows marks the network as public. I would compare the IP addresses and masks, try to ping and connect in both directions, and check the access point settings and the firewall profile."
+  },
+  {
+    "id": 7,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is port forwarding, and when would you need it?",
+    "explanation": "Port forwarding is a rule on a NAT router that sends incoming traffic on a chosen public port to a specific device and port inside the private network. Normally NAT only lets in replies to connections that inside devices started, so an outside client cannot reach a server at home. With a rule such as public port 8080 to 192.168.1.20 port 80, someone on the internet can reach that internal web server. The pitfall is security: every forwarded port exposes a service to the whole internet, so it must be patched and protected, and unused rules should be removed."
+  },
+  {
+    "id": 8,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "How does TCP decide that a segment was lost, and what is the difference between fast retransmit and a retransmission timeout?",
+    "explanation": "TCP notices loss in two ways. The receiver acknowledges the highest in-order byte it has, so if one segment is lost every later segment makes it send the same acknowledgement again. When the sender sees three duplicate acknowledgements it assumes that segment is missing and resends it at once, which is fast retransmit, and it only halves its congestion window because data is clearly still flowing. If instead no acknowledgement arrives at all before the retransmission timer fires, the sender assumes something worse happened, resends, and drops its congestion window back to the minimum to restart slow start. That is why a timeout hurts throughput far more than a single loss recovered by duplicate ACKs, and why short flows that send too few packets to trigger duplicate ACKs suffer badly from loss."
+  },
+  {
+    "id": 9,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "Which IPv4 address ranges are private, and why can't they be used directly on the internet?",
+    "explanation": "The private IPv4 ranges set aside for internal networks are 10.0.0.0/8, 172.16.0.0/12 and 192.168.0.0/16. Any organisation can reuse these addresses inside its own network, so they are not unique worldwide, and internet routers do not route them. To reach the internet, devices with private addresses go through NAT on a router, which swaps the private source address for a public one. This is why your home laptop may have 192.168.1.10 while websites see your ISP's public address. The address 127.0.0.1 is different again: it is the loopback address that always means this same machine."
+  },
+  {
+    "id": 10,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is the difference between static and dynamic routing?",
+    "explanation": "With static routing, an administrator types each route into the router by hand, while with dynamic routing the routers exchange information through a protocol such as OSPF or RIP and build their tables automatically. Static routes are simple, predictable and use no bandwidth, which suits a small office or a single default route to an internet provider. They do not adapt, however, so if a link fails traffic keeps going to the dead path until someone changes the configuration. Dynamic routing reacts to failures and scales to large networks, at the cost of more complexity and some protocol traffic."
+  }
+]

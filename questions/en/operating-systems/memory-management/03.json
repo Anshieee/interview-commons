@@ -1,0 +1,128 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A processor uses 48-bit virtual addresses, 4 KB pages and four levels of page table, each indexed by 9 bits. How much virtual memory does a single entry of the top-level table cover?",
+    "options": [
+      "512 GB",
+      "1 GB",
+      "256 TB",
+      "2 MB"
+    ],
+    "answer": 0,
+    "explanation": "Below the top level there are three more 9-bit levels and a 12-bit offset: 27 + 12 = 39 bits, so one top-level entry covers $2^{39}$ bytes = 512 GB."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Logical addresses are 32 bits, pages are 8 KB and each page table entry takes 4 bytes. How big is one process's single-level page table?",
+    "options": [
+      "1 MB",
+      "4 MB",
+      "2 MB",
+      "512 KB"
+    ],
+    "answer": 2,
+    "explanation": "There are $2^{32} / 2^{13} = 2^{19}$ pages, and one 4-byte entry for each gives $2^{19} \\times 4 = 2^{21}$ bytes = 2 MB."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "On a small embedded board, virtual addresses are 30 bits, pages are 1 KB and a page table entry is 2 bytes. Every process owns a complete single-level table. How much memory do the tables of 60 running processes take together?",
+    "options": [
+      "120 MB",
+      "2 MB",
+      "60 MB",
+      "240 MB"
+    ],
+    "answer": 0,
+    "explanation": "Each table has $2^{30} / 2^{10} = 2^{20}$ entries of 2 bytes, which is 2 MB. Sixty processes need 60 × 2 MB = 120 MB."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "With FIFO replacement, the reference string 3 0 6 2 5 0 6 3 0 6 2 5 3 is run twice from empty memory: once with 3 frames and once with 4. How many page faults occur in each run?",
+    "options": [
+      "10 with 3 frames, 9 with 4 frames",
+      "10 with 3 frames, 11 with 4 frames",
+      "10 with 3 frames, 10 with 4 frames",
+      "11 with 3 frames, 10 with 4 frames"
+    ],
+    "answer": 1,
+    "explanation": "With 3 frames the only hits are the 9th, 10th and 13th references (to 0, 6 and 3): 13 - 3 = 10 faults. With 4 frames the only hits are the 6th and 7th references (to 0 and 6): 13 - 2 = 11 faults. More memory giving more faults under FIFO is Belady's anomaly."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A 16-bit logical address gives its top 4 bits to the segment number and the rest to the offset. How many segments can a process have, and how large can each one be?",
+    "options": [
+      "12 segments of up to 16 bytes each",
+      "16 segments of up to 64 KB each",
+      "4 segments of up to 12 KB each",
+      "16 segments of up to 4 KB each"
+    ],
+    "answer": 3,
+    "explanation": "4 bits name $2^{4}$ = 16 segments. The remaining 12 bits are the offset, so a segment can be up to $2^{12}$ = 4,096 bytes = 4 KB."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A process has this segment table.\n| Segment | Base | Limit |\n| --- | --- | --- |\n| 0 | 2,100 | 750 |\n| 1 | 9,050 | 300 |\n| 2 | 5,600 | 1,200 |\n| 3 | 12,400 | 480 |\nWhat does the logical address (segment 2, offset 853) translate to?",
+    "options": [
+      "A trap, because the offset is outside the segment",
+      "Physical address 2,053",
+      "Physical address 6,800",
+      "Physical address 6,453"
+    ],
+    "answer": 3,
+    "explanation": "Offset 853 is less than the limit 1,200, so the reference is legal. The physical address is base + offset = 5,600 + 853 = 6,453."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Pages are 8 KB. A process's page table includes these entries.\n| Page | Frame |\n| --- | --- |\n| 1 | 0x0C |\n| 2 | 0x15 |\n| 5 | 0x09 |\nWhich physical address does logical address 0x5F24 map to?",
+    "options": [
+      "0x2BF24",
+      "0x9F24",
+      "0x2AF24",
+      "0x15F24"
+    ],
+    "answer": 0,
+    "explanation": "8 KB = $2^{13}$ bytes, so the offset is the low 13 bits: 0x5F24 = 010 1111100100100 in binary, giving page 2 and offset 0x1F24. Frame 0x15 starts at 0x15 × 0x2000 = 0x2A000, and 0x2A000 + 0x1F24 = 0x2BF24."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Virtual addresses are 28 bits, pages are 2 KB and each page table entry is 4 bytes. How many pages does a full single-level page table itself fill?",
+    "options": [
+      "131,072",
+      "256",
+      "128",
+      "512"
+    ],
+    "answer": 1,
+    "explanation": "The table has $2^{28} / 2^{11} = 2^{17}$ entries of 4 bytes, which is $2^{19}$ bytes. Dividing by the page size $2^{11}$ gives $2^{8}$ = 256 pages."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A database server maps its memory with 2 MB huge pages. How many bits of each address are the offset inside the page?",
+    "options": [
+      "22",
+      "20",
+      "21",
+      "11"
+    ],
+    "answer": 2,
+    "explanation": "2 MB = 2 × $2^{20}$ = $2^{21}$ bytes, so 21 bits are needed to pick a byte inside one page."
+  }
+]

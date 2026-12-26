@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "The current directory holds one directory, `a`, which is empty. What does this command do?\n```bash\nmkdir -p a/b/c\n```",
+    "options": [
+      "Removes `a` and then builds the whole path again",
+      "Creates `a/b` only; `c` needs a second command",
+      "Creates `a/b` and `a/b/c`, with no complaint that `a` is already there",
+      "Fails, because `a` already exists"
+    ],
+    "answer": 2,
+    "explanation": "With `-p`, `mkdir` creates every missing directory on the path and treats the ones that already exist as no error."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Which signal does `kill 4321` send when no signal is named?",
+    "options": [
+      "SIGKILL (9), which ends the process at once",
+      "SIGHUP (1), the hang-up signal",
+      "SIGINT (2), the same signal as Ctrl+C",
+      "SIGTERM (15), which a program may catch in order to shut down cleanly"
+    ],
+    "answer": 3,
+    "explanation": "The default signal of `kill` is SIGTERM, number 15: a polite request to end that the program is allowed to handle."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "`steps.txt` holds six lines, `s1` to `s6` in order. Which lines does this print?\n```bash\ntail -n +3 steps.txt\n```",
+    "options": [
+      "`s3` to `s6`",
+      "`s1` to `s3`",
+      "`s3` only",
+      "`s4` to `s6`"
+    ],
+    "answer": 0,
+    "explanation": "With a plus sign, `tail -n +3` starts at line 3 and prints to the end, which is four lines here. Without the plus it would print the last three."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this print?\n```bash\necho \"root:x:0:0:admin\" | cut -d: -f1,3\n```",
+    "options": [
+      "`root:x:0`",
+      "`root:0`",
+      "`root 0`",
+      "`root0`"
+    ],
+    "answer": 1,
+    "explanation": "`-f1,3` picks fields 1 and 3 only (not the range 1 to 3), and `cut` joins the chosen fields with the same delimiter it split on."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "What does this print?\n```bash\nprintf 'a b c\\nxyz\\n' | cut -d' ' -f2\n```",
+    "options": [
+      "`b` then an empty line",
+      "`b` then `yz`",
+      "`b` then `xyz`",
+      "`b` only"
+    ],
+    "answer": 2,
+    "explanation": "`cut` prints a line that has no delimiter in it whole, unless `-s` is given. The first line gives its second field, `b`; the second line has no space and is passed through as `xyz`."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A program catches SIGTERM and carries on, so `kill 4321` does not stop it. Why does `kill -9 4321` end it?",
+    "options": [
+      "The `-9` makes `kill` send SIGTERM nine times in a row",
+      "Signal 9 is SIGSTOP, which removes the process from memory",
+      "Signal 9 is SIGKILL, which a process cannot catch, block or ignore",
+      "Signal 9 asks the program's own handler to exit, and a handler must obey"
+    ],
+    "answer": 2,
+    "explanation": "SIGKILL is carried out by the kernel itself. The program is never given the chance to run a handler, so it cannot refuse."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "The three words below are separated by tab characters (written `\\t`). What is printed?\n```bash\nprintf 'id\\tname\\tcity\\n' | cut -f2\n```",
+    "options": [
+      "The whole line, `id`, `name` and `city`",
+      "`name`",
+      "`id`",
+      "`d`"
+    ],
+    "answer": 1,
+    "explanation": "When no `-d` is given, `cut` splits each line into fields at tab characters, so the second field is `name`."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this print?\n```bash\necho \"alpha beta\" > w.txt\ngrep -q gamma w.txt && echo found || echo missing\n```",
+    "options": [
+      "`missing`",
+      "Nothing at all",
+      "`alpha beta` then `missing`",
+      "`found`"
+    ],
+    "answer": 0,
+    "explanation": "`grep -q` prints nothing and reports through its exit status. No line holds `gamma`, so the status is 1, `&&` skips `echo found`, and `||` runs `echo missing`."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "No file or directory named `gone` exists. What appears on the terminal?\n```bash\nls gone | wc -l\n```",
+    "options": [
+      "The error message from `ls`, and `0` from `wc`",
+      "Only `1`",
+      "The error message from `ls`, and `1` from `wc`",
+      "Only `0`"
+    ],
+    "answer": 0,
+    "explanation": "A pipe carries standard output only. The error message travels on standard error straight to the terminal, and `wc -l` receives no lines at all, so it prints 0."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A directory holds only the files `x.c` and `y.c`. What does this print?\n```bash\necho * \"*\" \\*\n```",
+    "options": [
+      "`* * *`",
+      "`x.c y.c x.c y.c *`",
+      "`x.c y.c * \\*`",
+      "`x.c y.c * *`"
+    ],
+    "answer": 3,
+    "explanation": "An unquoted `*` is replaced by the matching file names. Double quotes and a backslash both switch that off, and the quotes and the backslash themselves are removed before `echo` runs."
+  }
+]

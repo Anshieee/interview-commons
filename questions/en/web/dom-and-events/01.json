@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "This code is meant to record every click on the page, but `track` never runs for clicks on `buyButton`.\n```js\ndocument.addEventListener('click', track);\nbuyButton.addEventListener('click', (e) => {\n  e.stopPropagation();\n  addToCart();\n});\n```\nWhich replacement for the first line fixes this without touching the button's code?",
+    "options": [
+      "`document.addEventListener('click', track, true);`",
+      "`window.addEventListener('click', track);`",
+      "`document.addEventListener('click', track, { once: true });`",
+      "`document.body.addEventListener('click', track);`"
+    ],
+    "answer": 0,
+    "explanation": "A capturing listener on `document` runs on the way down, before the button's handler can stop propagation. The bubbling listeners on `window` or `body` are still cut off, like the first version."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "The page contains `<input id=\"paint\" value=\"red\">` and the user has not typed in it. What does this code log?\n```js\nconst paint = document.querySelector('#paint');\npaint.setAttribute('value', 'blue');\nconsole.log(paint.value);\npaint.value = 'green';\npaint.setAttribute('value', 'gold');\nconsole.log(paint.value, paint.defaultValue);\n```",
+    "options": [
+      "`red`, then `green gold`",
+      "`blue`, then `gold gold`",
+      "`blue`, then `green red`",
+      "`blue`, then `green gold`"
+    ],
+    "answer": 3,
+    "explanation": "While a field is untouched, its `value` property follows the `value` attribute, giving `blue`. Once the property has been set, the attribute no longer changes it; the attribute is still readable as `defaultValue`."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "`toggle` is a button inside `panel`. Each variable holds the element whose id is its name. What is logged when the button is clicked?\n```js\npanel.addEventListener('click', (e) => {\n  console.log('panel');\n  e.stopPropagation();\n}, { capture: true });\ntoggle.addEventListener('click', () => console.log('toggle'));\n```",
+    "options": [
+      "`toggle`, `panel`",
+      "`toggle` only",
+      "`panel` only",
+      "`panel`, `toggle`"
+    ],
+    "answer": 2,
+    "explanation": "The capturing listener on `panel` runs before the event reaches the button. Stopping propagation there ends the event's journey, so the button's own listener never runs."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "The markup is written exactly as shown, with line breaks and indentation. What does this code log?\n```html\n<ul id=\"pets\">\n  <li>Cat</li>\n  <li>Dog</li>\n</ul>\n```\n```js\nconst pets = document.getElementById('pets');\nconsole.log(pets.childNodes.length, pets.children.length);\n```",
+    "options": [
+      "`5 2`",
+      "`2 2`",
+      "`3 2`",
+      "`4 2`"
+    ],
+    "answer": 0,
+    "explanation": "`children` holds element nodes only: the two items. `childNodes` also counts the three whitespace text nodes before, between and after them, so $2 + 3 = 5$."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "`next` holds the link `<a id=\"next\" href=\"/page2\">`. What happens when the user clicks it?\n```js\nnext.addEventListener('click', () => {\n  console.log('go');\n  return false;\n});\n```",
+    "options": [
+      "`go` is logged, and the link is not followed",
+      "`go` is logged, and the browser follows the link",
+      "`go` is logged twice, and the link is not followed",
+      "Nothing is logged, and the browser follows the link"
+    ],
+    "answer": 1,
+    "explanation": "The return value of a listener added with `addEventListener` is ignored, so `return false` cancels nothing. It cancels the default action only in a handler set through `onclick`; here `preventDefault()` is needed."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this code log?\n```html\n<ul id=\"menu\">\n  <li>File</li>\n  <li>Edit\n    <ul>\n      <li>Undo</li>\n      <li>Redo</li>\n    </ul>\n  </li>\n</ul>\n```\n```js\nconst a = document.querySelectorAll('#menu li').length;\nconst b = document.querySelectorAll('#menu > li').length;\nconsole.log(a, b);\n```",
+    "options": [
+      "`2 2`",
+      "`2 4`",
+      "`4 2`",
+      "`4 4`"
+    ],
+    "answer": 2,
+    "explanation": "A space selects descendants at any depth, so `#menu li` matches all four items. `>` selects direct children only: File and Edit."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Which of these assignments also changes the matching HTML attribute of the element, so that `getAttribute` returns the new value?",
+    "options": [
+      "`field.value = 'a'` on a text `<input>`",
+      "`tick.checked = true` on a checkbox",
+      "`choice.selected = true` on an `<option>`",
+      "`box.id = 'home'` on a `<div>`"
+    ],
+    "answer": 3,
+    "explanation": "`id` is a reflecting property: writing it writes the attribute. `value`, `checked` and `selected` hold the control's current state, while their attributes only give the starting state and are left as they were."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "What does this code log?\n```html\n<ul id=\"drinks\">\n  <li><span>Tea</span> hot</li>\n  <li>Juice</li>\n</ul>\n```\n```js\nconst drinks = document.getElementById('drinks');\ndrinks.addEventListener('click', (e) => {\n  if (e.target.tagName === 'LI') console.log(e.target.textContent.trim());\n  else console.log('skip');\n});\ndrinks.querySelector('span').click();\ndrinks.lastElementChild.click();\n```",
+    "options": [
+      "`skip`, `Juice`",
+      "`Tea hot`, `Juice`",
+      "`skip`, `skip`",
+      "`Tea`, `Juice`"
+    ],
+    "answer": 0,
+    "explanation": "The first click starts on the `<span>`, so `e.target` is the span and not its `<li>`: the test fails and `skip` is logged. The second click starts on the `<li>` itself."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this code log?\n```html\n<input type=\"checkbox\" id=\"news\" checked>\n```\n```js\nconst news = document.getElementById('news');\nnews.checked = false;\nconsole.log(news.hasAttribute('checked'), news.checked);\n```",
+    "options": [
+      "`false true`",
+      "`true false`",
+      "`true true`",
+      "`false false`"
+    ],
+    "answer": 1,
+    "explanation": "The `checked` attribute only sets the box's starting state; the `checked` property is its current state. Changing the property leaves the attribute in the markup untouched."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this code log?\n```html\n<div class=\"card active\" id=\"c1\">\n  <span class=\"active\" id=\"s1\">New</span>\n</div>\n<div class=\"card\" id=\"c2\"></div>\n```\n```js\nconsole.log(\n  document.querySelector('.card.active').id,\n  document.querySelector('.card .active').id\n);\n```",
+    "options": [
+      "`c1 c1`",
+      "`c1 s1`",
+      "`s1 s1`",
+      "`c1 c2`"
+    ],
+    "answer": 1,
+    "explanation": "With no space, `.card.active` asks for one element that has both classes: the first div. With a space, `.card .active` asks for an `.active` element inside a `.card`: the span."
+  }
+]

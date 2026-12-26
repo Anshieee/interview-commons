@@ -1,0 +1,105 @@
+[
+  {
+    "id": 1,
+    "kind": "order",
+    "difficulty": 1,
+    "text": "In the textbook state diagram of a transaction, one that succeeds passes through three states. Put them in order.",
+    "options": [
+      "Active: its statements are being executed",
+      "Partially committed: its last statement has just finished",
+      "Committed: its changes have been made permanent"
+    ],
+    "explanation": "A transaction is active while it runs, partially committed once its final statement has been executed, and committed when its changes are safely recorded."
+  },
+  {
+    "id": 2,
+    "kind": "order",
+    "difficulty": 2,
+    "text": "A table `users` has 1,000,000 rows. `email` is unique; the values of the other columns are spread evenly: `signup_day` has 2,000 different values, `region` has 50 and `plan` has 4. Put these conditions in order of the number of rows each one matches, fewest first.",
+    "options": [
+      "`email = 'kim@example.com'`",
+      "`signup_day = DATE '2023-05-14'`",
+      "`region = 'north'`",
+      "`plan = 'free'`"
+    ],
+    "explanation": "A unique column gives at most 1 row. The others give 1,000,000 / 2,000 = 500 rows, 1,000,000 / 50 = 20,000 rows and 1,000,000 / 4 = 250,000 rows."
+  },
+  {
+    "id": 3,
+    "kind": "order",
+    "difficulty": 2,
+    "text": "A coordinator commits one transaction across two databases with two-phase commit, and both databases vote yes. Put the events in order.",
+    "options": [
+      "The coordinator sends a prepare request to both databases",
+      "Each database saves the transaction durably and votes yes",
+      "The coordinator records its decision to commit",
+      "The coordinator sends commit to both databases",
+      "Each database commits and acknowledges"
+    ],
+    "explanation": "Phase one collects the votes: prepare, then the replies. Phase two starts once the coordinator has logged the decision: it sends commit, and the databases finish and acknowledge."
+  },
+  {
+    "id": 4,
+    "kind": "order",
+    "difficulty": 1,
+    "text": "One transaction sets a savepoint, later goes back to it, and then commits. Put its four statements in the order they run.",
+    "options": [
+      "`BEGIN;`",
+      "`SAVEPOINT before_fee;`",
+      "`ROLLBACK TO SAVEPOINT before_fee;`",
+      "`COMMIT;`"
+    ],
+    "explanation": "A savepoint is a mark inside an open transaction, so BEGIN comes first. ROLLBACK TO undoes the work done since the mark and leaves the transaction open, and COMMIT ends it."
+  },
+  {
+    "id": 5,
+    "kind": "order",
+    "difficulty": 2,
+    "text": "Several workers take jobs from a table `jobs`, and no job may be done twice. Put the steps one worker follows for one job in order.",
+    "options": [
+      "`BEGIN`",
+      "`SELECT id FROM jobs WHERE state = 'queued' ORDER BY id LIMIT 1 FOR UPDATE SKIP LOCKED`",
+      "Do the work of the job that was returned",
+      "`UPDATE jobs SET state = 'done' WHERE id = ?`",
+      "`COMMIT`"
+    ],
+    "explanation": "The row lock taken by the SELECT lasts until the end of the transaction, so the claim, the work and the change of state all sit between BEGIN and COMMIT. Other workers skip the locked row meanwhile."
+  },
+  {
+    "id": 6,
+    "kind": "order",
+    "difficulty": 2,
+    "text": "After a crash, a database that follows the ARIES recovery method restarts in three passes over its log. Put the passes in order.",
+    "options": [
+      "Analysis: find which transactions were active and which pages were dirty at the crash",
+      "Redo: repeat the logged changes so that the pages match the moment of the crash",
+      "Undo: roll back the changes of the transactions that never committed"
+    ],
+    "explanation": "Analysis works out where to start and what was unfinished, redo repeats history for all transactions, and undo then removes the work of the losers."
+  },
+  {
+    "id": 7,
+    "kind": "order",
+    "difficulty": 2,
+    "text": "A database uses write-ahead logging and confirms a commit only when the log is safe. A transaction changes one row and commits; the changed page stays in memory until the next checkpoint, minutes later. Put the events in order.",
+    "options": [
+      "The row is changed in a page held in memory, and a log record of the change is made",
+      "The log records of the transaction, ending with its commit record, are forced to the log file on disk",
+      "The client receives the reply that COMMIT succeeded",
+      "The checkpoint writes the changed page into the data file"
+    ],
+    "explanation": "The rule of write-ahead logging is that the log reaches the disk before the commit is confirmed, and before the data page it describes is written. The page itself can wait, because the log is enough to redo the change after a crash."
+  },
+  {
+    "id": 8,
+    "kind": "order",
+    "difficulty": 2,
+    "text": "The SQL standard names three read anomalies. Put them in order of the lowest isolation level that rules each one out, starting with the anomaly that is ruled out at the lowest level.",
+    "options": [
+      "Dirty read",
+      "Non-repeatable read",
+      "Phantom read"
+    ],
+    "explanation": "READ COMMITTED already forbids dirty reads, REPEATABLE READ forbids non-repeatable reads as well, and only SERIALIZABLE forbids phantoms."
+  }
+]

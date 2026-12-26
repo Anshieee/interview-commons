@@ -1,0 +1,128 @@
+[
+  {
+    "id": 1,
+    "kind": "order",
+    "difficulty": 3,
+    "text": "A client must upload a 4 GB file and wants to know that the server will accept it before sending the body, so it uses the `Expect` header. Put the messages in order, first to last.",
+    "options": [
+      "The request line and headers, including `Expect: 100-continue`",
+      "`100 Continue` from the server",
+      "The 4 GB body from the client",
+      "`201 Created` from the server"
+    ],
+    "explanation": "With `Expect: 100-continue` the client holds the body back until the server sends the interim 100 response. The final status comes after the body has been received."
+  },
+  {
+    "id": 2,
+    "kind": "order",
+    "difficulty": 3,
+    "text": "A script on `https://app.example.com` sends a PUT request with a JSON body to `https://api.example.net`, which allows that origin. Put the events in order, first to last.",
+    "options": [
+      "The browser sends an OPTIONS preflight request that names the origin and the PUT method",
+      "The API answers the preflight with headers that allow the origin and the method",
+      "The browser sends the real PUT request",
+      "The API sends its response with an `Access-Control-Allow-Origin` header",
+      "The browser lets the script read the response"
+    ],
+    "explanation": "A cross-origin PUT with a JSON body is not a simple request, so the browser asks permission first with a preflight. It sends the real request only after the preflight is approved, and hands over the response only if that also allows the origin."
+  },
+  {
+    "id": 3,
+    "kind": "order",
+    "difficulty": 2,
+    "text": "A web application runs behind a load balancer and keeps its data in a database. Put the path of one request and its response in order, first to last.",
+    "options": [
+      "The client's request arrives at the load balancer",
+      "The load balancer forwards it to one application server",
+      "The application server queries the database",
+      "The application server returns the response to the load balancer",
+      "The load balancer passes the response to the client"
+    ],
+    "explanation": "The load balancer is the only machine the client talks to. It picks an application server, which fetches what it needs from the database and sends its response back the way the request came."
+  },
+  {
+    "id": 4,
+    "kind": "order",
+    "difficulty": 2,
+    "text": "Put the steps of a cookie-based login session in order, first to last.",
+    "options": [
+      "The browser posts the user's name and password",
+      "The server creates a session and replies with a `Set-Cookie` header",
+      "The browser stores the cookie",
+      "The browser sends the cookie in a `Cookie` header with its next request",
+      "The server finds the session and treats the request as coming from that user"
+    ],
+    "explanation": "HTTP itself keeps no memory between requests. The server hands out a session identifier in `Set-Cookie`, and the browser returns it in `Cookie` so later requests can be tied to the login."
+  },
+  {
+    "id": 5,
+    "kind": "order",
+    "difficulty": 1,
+    "text": "Put the parts of the URL `https://shop.example.com:8443/items/list?page=2#top` in the order they are written, from left to right.",
+    "options": [
+      "Scheme",
+      "Host",
+      "Port",
+      "Path",
+      "Query",
+      "Fragment"
+    ],
+    "explanation": "Here the scheme is `https`, the host `shop.example.com`, the port `8443`, the path `/items/list`, the query `page=2` and the fragment `top`."
+  },
+  {
+    "id": 6,
+    "kind": "order",
+    "difficulty": 1,
+    "text": "Put the parts of an HTTP/1.1 response message in order, from the first line sent to the last.",
+    "options": [
+      "Status line",
+      "Header fields",
+      "Empty line",
+      "Message body"
+    ],
+    "explanation": "A response starts with the status line, then the header fields, then an empty line that marks the end of the headers, and last the body."
+  },
+  {
+    "id": 7,
+    "kind": "order",
+    "difficulty": 2,
+    "text": "Put these HTTP statuses in order of their code numbers, from lowest to highest.",
+    "options": [
+      "Created",
+      "No Content",
+      "Moved Permanently",
+      "Not Modified",
+      "Forbidden",
+      "Service Unavailable"
+    ],
+    "explanation": "The codes are 201 Created, 204 No Content, 301 Moved Permanently, 304 Not Modified, 403 Forbidden and 503 Service Unavailable."
+  },
+  {
+    "id": 8,
+    "kind": "order",
+    "difficulty": 1,
+    "text": "Put these versions of HTTP in the order they were introduced, from oldest to newest.",
+    "options": [
+      "HTTP/0.9",
+      "HTTP/1.0",
+      "HTTP/1.1",
+      "HTTP/2",
+      "HTTP/3"
+    ],
+    "explanation": "The versions were introduced in numerical order: 0.9, 1.0 and 1.1 in the 1990s, HTTP/2 in 2015 and HTTP/3, which runs over QUIC, after that."
+  },
+  {
+    "id": 9,
+    "kind": "order",
+    "difficulty": 2,
+    "text": "A browser fetches a logo that the server labels with an ETag, and asks for it again the next day. The logo has not changed. Put the events in order, first to last.",
+    "options": [
+      "The server sends the logo with `ETag: \"v7\"`",
+      "The browser stores the logo together with its ETag",
+      "The browser asks again with `If-None-Match: \"v7\"`",
+      "The server replies `304 Not Modified` with no body",
+      "The browser shows its stored copy"
+    ],
+    "explanation": "The ETag from the first response is sent back in `If-None-Match`. Since it still matches, the server sends only a 304 and the browser reuses what it has."
+  }
+]

@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A request counter has three labels: endpoint (5 values), status class (4 values) and, newly added, user ID (2 million users). Each distinct combination of label values is stored as a time series of its own. Up to how many series can the counter now have?",
+    "options": [
+      "2,000,009",
+      "40,000,000",
+      "2,000,020",
+      "10,000,000"
+    ],
+    "answer": 1,
+    "explanation": "The combinations multiply: 5 x 4 x 2,000,000 = 40,000,000. Identifiers without a small fixed set of values belong in logs or traces, not in metric labels."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Ravi opens a shell in a running container, installs a debugging tool there, and exits. A colleague then starts a second container from the same image. Is the tool in the second container?",
+    "options": [
+      "No: the install changed only the first container's writable layer, never the image",
+      "Yes: a change made in any container is saved back into its image",
+      "No: nothing can ever be installed in a running container",
+      "Yes, but only after the first container has been stopped"
+    ],
+    "answer": 0,
+    "explanation": "An image is read-only. What a container changes lives in that container's own writable layer, so a new container from the same image starts without it."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Consider this Dockerfile.\n```dockerfile\nFROM alpine:3.20\nRUN wget -O /opt/rates.csv https://example.com/rates.csv\nCOPY start.sh /opt/start.sh\nCMD [\"/opt/start.sh\"]\n```\nThe file at that address is replaced every day. One day after a first build, Mateo builds again on the same machine, with no change to the Dockerfile or to `start.sh`. Which `rates.csv` is in the new image?",
+    "options": [
+      "Neither: the build fails, because the cached layer is out of date",
+      "Today's: a `RUN` step that uses the network is never cached",
+      "Today's: the builder compares the remote file with the cached copy",
+      "Yesterday's: the `RUN` line reads the same as before, so its cached layer is reused and nothing is downloaded"
+    ],
+    "answer": 3,
+    "explanation": "For a `RUN` step the builder compares only the command text and the layer below it, not what the command would fetch. Both are unchanged, so the old layer with yesterday's file is reused."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "An orchestrator may replace the replicas of a stateless web service in any order and under new names. Why do the members of a three-node database cluster usually need stable names and their own persistent disks instead?",
+    "options": [
+      "Database software cannot run inside containers",
+      "Persistent disks are needed only for keeping log files",
+      "Each member holds its own copy of the data and a known place in the cluster, which a replacement must take over",
+      "Stable names make the members start faster"
+    ],
+    "answer": 2,
+    "explanation": "Stateless replicas are interchangeable because they hold nothing. A database member is tied to its data and its identity among its peers, so a replacement must come back with the same name and the same disk."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Compared with a rolling update, what is the main cost of a blue-green deployment?",
+    "options": [
+      "Users are served by two versions side by side for a long time",
+      "The service is always down for some minutes during the switch",
+      "Capacity for two full copies of the service is needed while the release is made",
+      "Going back to the old version is slow, because every instance must be rebuilt"
+    ],
+    "answer": 2,
+    "explanation": "Blue-green keeps the old environment running while a complete new one is brought up, so resources are doubled for a while. In return the switch, and a switch back, is quick."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A service runs in three availability zones of a single region. Which failure does this design not protect against?",
+    "options": [
+      "A fire in one zone's building",
+      "A power failure in one zone's data centre",
+      "A broken server in one zone",
+      "An outage that affects the whole region"
+    ],
+    "answer": 3,
+    "explanation": "Several zones cover the loss of a server, a building or a whole zone. A fault that takes out the entire region can be survived only with a deployment in a second region."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "An orchestrator has been told to keep four replicas of a service running. One replica's container crashes. With nobody stepping in, what does the orchestrator do?",
+    "options": [
+      "Restarts all four replicas, so that they stay identical",
+      "Lowers the wanted count to three, to match what is running",
+      "Marks the service as failed and waits for an operator",
+      "Starts a replacement, so that four replicas run again"
+    ],
+    "answer": 3,
+    "explanation": "An orchestrator keeps comparing the declared state with the actual state and acts to close the gap. Three running against four wanted means one more is started."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Consider this Dockerfile.\n```dockerfile\nFROM nginx:1.27\nCOPY site.conf /etc/nginx/conf.d/site.conf\nCOPY html /usr/share/nginx/html\n```\nA nightly script rewrites `site.conf` with exactly the same bytes as before, so only the file's modification time changes. On the next build on the same machine, what happens at the first `COPY`?",
+    "options": [
+      "It runs again, because a file with a newer modification time counts as changed",
+      "It is taken from the cache, because the builder looks at the file's content and not at its modification time",
+      "It runs again, because `COPY` steps are never cached",
+      "It is taken from the cache, but the second `COPY` has to run again"
+    ],
+    "answer": 1,
+    "explanation": "For `COPY` the builder computes a checksum of the files, and the modification time is not part of it. Identical bytes give the same checksum, so the cached layer is used."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Consider this Dockerfile.\n```dockerfile\nFROM ruby:3.3-slim\nWORKDIR /srv\nCOPY . .\nRUN bundle install\n```\nThe project's `.dockerignore` file contains the line `notes/`. After a first build, Farah edits only `notes/todo.md` and builds again on the same machine. What happens at `COPY . .`?",
+    "options": [
+      "It is taken from the cache: ignored files are left out of the build, so nothing that it copies has changed",
+      "The build stops with an error, because an ignored file was edited",
+      "It runs again, because a file inside the project folder has changed",
+      "It runs again, but `RUN bundle install` is then taken from the cache"
+    ],
+    "answer": 0,
+    "explanation": "Files matched by `.dockerignore` are not sent to the builder at all. The set of files that `COPY . .` sees is the same as before, so the step and those after it are cached."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "An orchestrator checks a replica's health every 10 seconds and restarts it after 3 failed checks in a row. The replica hangs just after passing a check. About how long after it hangs is the restart triggered?",
+    "options": [
+      "About 10 seconds",
+      "About 30 seconds",
+      "About 13 seconds",
+      "About 3 seconds"
+    ],
+    "answer": 1,
+    "explanation": "The next three checks, about 10, 20 and 30 seconds after the hang, all fail. The third failure in a row, at about 30 seconds, triggers the restart."
+  }
+]

@@ -1,0 +1,58 @@
+[
+  {
+    "id": 1,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "A 'people you may know' feature finds friends of friends for each user, but it times out for users who follow popular accounts. Why, and how would you fix it?",
+    "explanation": "Friends of friends costs the sum of the friend counts of all your friends, not the number of your friends. If one of your friends has a million connections, a single request walks a million edges, so the cost explodes for exactly the hubs that many users are linked to. Common fixes are to skip or cap very large accounts during the expansion, and to sample neighbours instead of reading all of them. Counting mutual friends with a hash map then ranks the candidates. Many systems also precompute suggestions offline in a batch job and only read the stored result at request time, trading freshness for speed."
+  },
+  {
+    "id": 2,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "Dijkstra's algorithm can be run with a binary heap or with a plain array to pick the next vertex. When is the array version actually faster?",
+    "explanation": "With a plain array, finding the closest unvisited vertex is a linear scan, so the total cost is O(V squared) no matter how many edges there are. With a binary heap the cost is O(E log V), because each edge can cause a heap operation. In a sparse graph, where E is close to V, the heap version is far better, about O(V log V). But in a dense graph where E is close to V squared, the heap version becomes O(V squared log V), which is worse than the array version. So for dense graphs, such as a complete graph given as an adjacency matrix, the simple array version is the better choice."
+  },
+  {
+    "id": 3,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "A social network wants to show how two users are connected through friends. Ordinary BFS from one user explores millions of people. What would you change?",
+    "explanation": "BFS from one side explores roughly b to the power d people, where b is the average number of friends and d is the distance. Bidirectional BFS searches from both users at the same time, one level at a time, and stops when the two frontiers meet, so each side only goes about half the distance. With 100 friends each and a distance of 6, that is about two million people instead of a trillion. A good habit is to expand whichever frontier is currently smaller. You also cap the depth, since showing a link longer than a few steps is not useful, and skip huge hub accounts if they make the frontier explode."
+  },
+  {
+    "id": 4,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "To build a minimum spanning tree, when would you choose Prim's algorithm over Kruskal's?",
+    "explanation": "Kruskal's algorithm sorts all edges and adds the cheapest one that does not form a cycle, using union-find, so it costs O(E log E) and suits sparse graphs or edges that already come as a list. Prim's algorithm grows one tree from a start vertex, and with a plain array of best distances it runs in O(V squared) time, which is optimal when the graph is dense. For example, connecting 5,000 points where any two can be joined gives about 12.5 million edges; Kruskal must create and sort all of them, while array-based Prim needs about 25 million simple steps and only O(V) memory because it can compute each distance when needed. For a sparse road network with a few edges per town, Kruskal is simple and fast, and so is Prim with a heap at O(E log V)."
+  },
+  {
+    "id": 5,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "Why is a single visited set not enough to detect a cycle in a directed graph with DFS, and what do you use instead?",
+    "explanation": "In an undirected graph, reaching an already visited node other than the parent means a cycle. In a directed graph that is not true: two different paths can lead to the same node, for example A to B, A to C and C to B, and reaching B again does not mean a cycle. What signals a cycle is reaching a node that is still on the current DFS path. So you use three states: unvisited, in progress and done. A cycle exists exactly when you meet an in-progress node, while meeting a done node is safe. This still runs in O(V plus E), and the same marks give a topological order when there is no cycle."
+  },
+  {
+    "id": 6,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "How does A* search differ from Dijkstra's algorithm, and when can A* return a wrong shortest path?",
+    "explanation": "Dijkstra's algorithm always expands the vertex with the smallest distance from the start, so it spreads out evenly in every direction. A* instead orders vertices by the distance so far plus a heuristic estimate of the remaining distance to the goal, such as the straight-line distance on a map, so it heads toward the goal and explores far fewer nodes. A* is guaranteed to find the shortest path only if the heuristic is admissible, meaning it never overestimates the true remaining cost. If it does overestimate, A* may reach the goal by a longer path first and stop there. With a heuristic of zero everywhere, A* becomes exactly Dijkstra's algorithm."
+  },
+  {
+    "id": 7,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "Why does breadth-first search find the shortest path in an unweighted graph?",
+    "explanation": "BFS explores the graph in layers: first all nodes one edge from the start, then all nodes two edges away, and so on. So the first time it reaches a node, it has used the fewest possible edges, and recording each node's parent lets you rebuild the path. It runs in O(V + E) time. This only holds when every edge has the same cost; with different weights you need Dijkstra's algorithm, or a 0-1 BFS with a deque when weights are only zero or one."
+  },
+  {
+    "id": 8,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "Explain to a junior developer why depth-first search on a general graph needs a visited set, while DFS on a tree does not.",
+    "explanation": "In a tree there is exactly one path between any two nodes, so if you only move from a node to its children you can never come back to a node you have already seen. A general graph can have cycles and several paths to the same node. For example, with edges A to B, B to C and C to A, a DFS without a visited set goes A, B, C, A, B, C forever until the stack overflows. Even without cycles, a node reachable by two routes would be processed twice, and in a graph built from stacked diamond shapes the repeated work can grow exponentially. A visited set makes sure each vertex is processed once, so the whole search is O(V + E). Note that a tree stored as an undirected adjacency list still needs you to skip the parent, because the edge back to the parent is listed too."
+  }
+]

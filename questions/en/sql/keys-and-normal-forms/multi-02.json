@@ -1,0 +1,198 @@
+[
+  {
+    "id": 1,
+    "kind": "multi",
+    "difficulty": 3,
+    "text": "F is the set of functional dependencies {A → BC, C → D} on R(A, B, C, D). Which of these sets are equivalent to F, that is, imply exactly the same dependencies?",
+    "options": [
+      "{A → BC, A → D}",
+      "{A → B, A → C, C → D}",
+      "{A → B, B → C, C → D}",
+      "{A → C, AC → B, C → D}",
+      "{A → BCD, C → D}"
+    ],
+    "answer": [
+      1,
+      3,
+      4
+    ],
+    "explanation": "Two sets are equivalent when each one implies every dependency of the other. Splitting A → BC, adding the implied A → D, or writing A → B as AC → B beside A → C changes nothing. B → C is not implied by F, since B⁺ = {B}, and a set without C → D cannot give it back."
+  },
+  {
+    "id": 2,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "Which of these statements about second normal form (2NF) are true?",
+    "options": [
+      "A relation in 1NF in which every attribute is prime is in 2NF",
+      "Every relation in 2NF is also in 3NF",
+      "A relation in 1NF whose candidate keys are all single attributes is in 2NF",
+      "2NF forbids a non-prime attribute that depends on only part of a candidate key",
+      "2NF forbids a non-prime attribute that depends on another non-prime attribute"
+    ],
+    "answer": [
+      0,
+      2,
+      3
+    ],
+    "explanation": "2NF rules out partial dependencies: a non-prime attribute decided by a proper part of a candidate key. That cannot happen when keys have one attribute or when there are no non-prime attributes. A non-prime attribute depending on another non-prime attribute is a transitive dependency, which 3NF forbids and 2NF allows."
+  },
+  {
+    "id": 3,
+    "kind": "multi",
+    "difficulty": 3,
+    "text": "F is the set of functional dependencies {A → BC, B → C, AB → D} on R(A, B, C, D). Which of these statements are true?",
+    "options": [
+      "A is a candidate key of R",
+      "B → D follows from F",
+      "{A → B, B → C, A → D} is a minimal cover of F",
+      "If A → BC is cut down to A → B, then A → C no longer follows",
+      "In AB → D the attribute B is extraneous: A → D already follows from F"
+    ],
+    "answer": [
+      0,
+      2,
+      4
+    ],
+    "explanation": "A⁺ = {A, B, C, D}, so A is a key. Because A → B, the B in AB → D adds nothing, and because B → C, the C in A → BC can be dropped: A → C still follows through B. That leaves the minimal cover {A → B, B → C, A → D}. B⁺ = {B, C}, so B does not determine D."
+  },
+  {
+    "id": 4,
+    "kind": "multi",
+    "difficulty": 3,
+    "text": "Relation R(X, Y, Z) has the functional dependencies X → Y and Y → Z. Which of these statements are true?",
+    "options": [
+      "Splitting into (X, Y) and (Y, Z) is lossless",
+      "Splitting into (X, Y) and (Y, Z) keeps both dependencies checkable inside single tables",
+      "Splitting into (X, Y) and (X, Z) preserves Y → Z",
+      "Splitting into (X, Y) and (X, Z) is lossless",
+      "Splitting into (X, Z) and (Y, Z) is lossless"
+    ],
+    "answer": [
+      0,
+      1,
+      3
+    ],
+    "explanation": "(X, Y) with (Y, Z) shares Y, and Y → Z makes Y a key of the second table: lossless, with each dependency inside one table. (X, Y) with (X, Z) shares X, a key of both, so it is lossless too, but Y and Z are never in the same table, so Y → Z is lost. (X, Z) with (Y, Z) shares only Z, which determines nothing."
+  },
+  {
+    "id": 5,
+    "kind": "multi",
+    "difficulty": 3,
+    "text": "Table Coach(coach, sport, weekday) records which sports each coach can teach and on which weekdays each coach works. The two facts are independent, so the table holds every combination of a coach's sports and weekdays. Which of these statements are true?",
+    "options": [
+      "Splitting it into (coach, sport) and (coach, weekday) loses no information",
+      "Giving one more weekday to a coach who teaches 3 sports means adding 3 rows",
+      "The table is in Boyce-Codd normal form",
+      "coach → sport is a functional dependency in this table",
+      "The only candidate key is all three columns together",
+      "The table is in fourth normal form"
+    ],
+    "answer": [
+      0,
+      1,
+      2,
+      4
+    ],
+    "explanation": "No column is determined by the others, so the key is the whole row and, with no non-trivial functional dependency, the table is in BCNF. But a coach's sports and weekdays are two independent multivalued dependencies, which breaks 4NF and forces one row per combination. Splitting on coach is lossless and removes the repetition."
+  },
+  {
+    "id": 6,
+    "kind": "multi",
+    "difficulty": 1,
+    "text": "Which of these statements about keys of a relation are true?",
+    "options": [
+      "A relation can have only one candidate key",
+      "Adding an attribute to a superkey gives another superkey",
+      "A candidate key that is not chosen as the primary key is called an alternate key",
+      "Every superkey is a candidate key",
+      "Every candidate key is a superkey",
+      "A candidate key is a superkey from which no attribute can be removed"
+    ],
+    "answer": [
+      1,
+      2,
+      4,
+      5
+    ],
+    "explanation": "A superkey is any set of attributes that identifies a row; a candidate key is a superkey with nothing to spare. So candidate keys are superkeys, but a superkey with an extra attribute is not a candidate key. A relation may have several candidate keys; one becomes the primary key and the rest are alternate keys."
+  },
+  {
+    "id": 7,
+    "kind": "multi",
+    "difficulty": 1,
+    "text": "Which of these designs break first normal form?",
+    "options": [
+      "A table in which a name column depends on only half of a two-column key",
+      "A `tags` column holding values such as 'sql,python,java'",
+      "An `order_lines` column whose value is itself a list of (product, quantity) pairs",
+      "A table that has two candidate keys",
+      "A table whose primary key is made of two columns"
+    ],
+    "answer": [
+      1,
+      2
+    ],
+    "explanation": "First normal form asks that every cell hold one atomic value, so a comma-separated list or a nested list of pairs breaks it. A composite key and several candidate keys are allowed in every normal form, and a column that depends on part of the key breaks second normal form, not first."
+  },
+  {
+    "id": 8,
+    "kind": "multi",
+    "difficulty": 1,
+    "text": "Which of these inference rules for functional dependencies are valid for all attribute sets X, Y and Z?",
+    "options": [
+      "If X → Y and Y → Z, then X → Z",
+      "If X → YZ, then X → Y",
+      "If X → Y and X → Z, then X → YZ",
+      "If X → Y, then Y → X",
+      "If XY → Z, then X → Z",
+      "If X → Y, then XZ → YZ"
+    ],
+    "answer": [
+      0,
+      1,
+      2,
+      5
+    ],
+    "explanation": "Transitivity, augmentation, decomposition and union are sound rules. A left side cannot be cut down (a pair may decide Z when neither part does), and a dependency cannot be turned round: an id decides a name, but a name need not decide an id."
+  },
+  {
+    "id": 9,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "A table has these five rows.\n| A | B | C | D |\n| --- | --- | --- | --- |\n| 1 | x | 10 | p |\n| 1 | x | 20 | q |\n| 2 | y | 10 | p |\n| 3 | x | 30 | q |\n| 2 | y | 20 | r |\nWhich of these functional dependencies are satisfied by the rows shown?",
+    "options": [
+      "D → C",
+      "BC → D",
+      "AC → D",
+      "C → D",
+      "A → B",
+      "B → A"
+    ],
+    "answer": [
+      1,
+      2,
+      4
+    ],
+    "explanation": "A dependency X → Y is broken when two rows agree on X but differ on Y. Rows with B = x have A = 1 and A = 3; rows with C = 20 have D = q and D = r; rows with D = q have C = 20 and C = 30. No two rows share the same A with a different B, the same (A, C) with a different D, or the same (B, C) with a different D."
+  },
+  {
+    "id": 10,
+    "kind": "multi",
+    "difficulty": 1,
+    "text": "Table Supply holds these rows; a supplier's phone number is repeated on each of its rows.\n| supplier | phone | part | qty |\n| --- | --- | --- | --- |\n| S1 | 5501 | bolt | 40 |\n| S1 | 5501 | nut | 25 |\n| S2 | 5502 | bolt | 10 |\n| S3 | 5503 | gear | 5 |\nThe row for S3 is deleted. Which facts can no longer be found in the table?",
+    "options": [
+      "That S3 is a supplier at all",
+      "That S2 supplies bolts",
+      "That there is a part called gear",
+      "The phone number of S1",
+      "The phone number of S3"
+    ],
+    "answer": [
+      0,
+      2,
+      4
+    ],
+    "explanation": "S3 and gear appear only in the deleted row, so the supplier, its phone number and the part all vanish with it: a deletion anomaly. The facts about S1 and S2 are in other rows."
+  }
+]

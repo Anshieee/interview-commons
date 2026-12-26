@@ -1,0 +1,128 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Which of these jobs is a poor fit for plain UDP with no extra logic in the application?",
+    "options": [
+      "A game sending player positions 60 times a second",
+      "Live commentary audio in which late sound is simply skipped",
+      "A clock query answered by a single small reply",
+      "Copying a 2 GB database backup that must arrive complete and in order"
+    ],
+    "answer": 3,
+    "explanation": "UDP neither retransmits lost datagrams nor puts them back in order, so a large file that must arrive whole needs TCP or the same work done by the application. The other three tolerate loss or fit in one datagram."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "TCP is called a byte-stream protocol. What do its sequence numbers count?",
+    "options": [
+      "Segments sent",
+      "Bytes of data",
+      "IP packets, including retransmitted ones",
+      "ACKs received"
+    ],
+    "answer": 1,
+    "explanation": "Every data byte has its own sequence number; a segment's header carries the number of its first byte. That is why an ACK rises by the number of bytes received, not by one per segment."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A 1,000,000-byte file is sent over TCP with an MSS of 1,460 bytes, every segment but the last being full. How many segments carry the file's data?",
+    "options": [
+      "684",
+      "667",
+      "686",
+      "685"
+    ],
+    "answer": 3,
+    "explanation": "684 full segments hold 684 × 1,460 = 998,640 bytes. The remaining 1,360 bytes need one more segment, making 685."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A sender in slow start has a congestion window of 4 MSS and four segments outstanding. ACKs for two of them arrive, each acknowledging one full segment. What is the congestion window now?",
+    "options": [
+      "6 MSS",
+      "4 MSS",
+      "8 MSS",
+      "5 MSS"
+    ],
+    "answer": 0,
+    "explanation": "In slow start the window grows by 1 MSS for every ACK of new data, so two ACKs take it from 4 to 6 MSS. That per-ACK growth is what doubles the window each round trip."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A client has just sent its SYN and is waiting for the server's reply. Which TCP state is the client in?",
+    "options": [
+      "SYN_RCVD",
+      "SYN_SENT",
+      "ESTABLISHED",
+      "LISTEN"
+    ],
+    "answer": 1,
+    "explanation": "The side that opens actively moves from CLOSED to SYN_SENT when it sends its SYN, and to ESTABLISHED when the SYN-ACK arrives and it replies with an ACK."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A UDP datagram arrives at a host for a port on which no program is listening. What does the host normally send back?",
+    "options": [
+      "An ICMP 'port unreachable' message",
+      "A UDP datagram with an error flag set",
+      "An ACK that advertises a window of 0",
+      "A TCP segment with the RST flag"
+    ],
+    "answer": 0,
+    "explanation": "UDP has no flags or control messages of its own, so the error is reported by ICMP as 'destination unreachable: port unreachable'. A RST is TCP's answer in the same situation."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A server receives a FIN from its client while the server application still has data to send. Once the server's TCP has acknowledged the FIN, which state is its end of the connection in?",
+    "options": [
+      "FIN_WAIT_1",
+      "TIME_WAIT",
+      "CLOSE_WAIT",
+      "LAST_ACK"
+    ],
+    "answer": 2,
+    "explanation": "The side that receives the first FIN waits in CLOSE_WAIT until its own application closes; only then does it send its FIN and move to LAST_ACK."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A sender holds EstimatedRTT = 100 ms and DevRTT = 10 ms when a sample of 140 ms arrives. It first sets DevRTT to 0.75 × DevRTT plus 0.25 × the gap between the sample and the old estimate, then sets EstimatedRTT to 0.875 × EstimatedRTT + 0.125 × the sample, and finally sets its timeout to EstimatedRTT + 4 × DevRTT. What is the new timeout?",
+    "options": [
+      "210 ms",
+      "145 ms",
+      "140 ms",
+      "175 ms"
+    ],
+    "answer": 3,
+    "explanation": "DevRTT = 0.75 × 10 + 0.25 × 40 = 17.5 ms. EstimatedRTT = 87.5 + 17.5 = 105 ms. Timeout = 105 + 4 × 17.5 = 175 ms."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A path can carry 200 Mbit/s and has a round-trip time of 40 ms. How large must the TCP window be for a single connection to keep the path full?",
+    "options": [
+      "65,535 bytes",
+      "8,000,000 bytes",
+      "1,000,000 bytes",
+      "125,000 bytes"
+    ],
+    "answer": 2,
+    "explanation": "The window must hold one round trip's worth of data: 200,000,000 bit/s × 0.04 s = 8,000,000 bits, which is 1,000,000 bytes."
+  }
+]

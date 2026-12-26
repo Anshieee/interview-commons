@@ -1,0 +1,66 @@
+[
+  {
+    "id": 1,
+    "kind": "tf",
+    "difficulty": 1,
+    "text": "A /16 network holds fewer addresses than a /24 network, because 16 is smaller than 24.",
+    "answer": false,
+    "explanation": "The prefix length counts network bits, so a shorter prefix leaves more host bits. A /16 has 65,536 addresses and a /24 has 256."
+  },
+  {
+    "id": 2,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "Port address translation lets many inside hosts share one public IPv4 address, because the router rewrites source port numbers as well as source addresses and remembers each mapping.",
+    "answer": true,
+    "explanation": "Each outgoing connection gets its own port on the public address. The router's table sends each reply back to the inside host and port that the mapping records."
+  },
+  {
+    "id": 3,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "IPv6 has no broadcast address; the jobs that broadcast did in IPv4 are done with multicast.",
+    "answer": true,
+    "explanation": "IPv6 defines unicast, multicast and anycast addresses only. Neighbour discovery, for example, uses multicast where IPv4's ARP used broadcast."
+  },
+  {
+    "id": 4,
+    "kind": "tf",
+    "difficulty": 3,
+    "text": "A NAT router that rewrites a packet's source IP address can leave the TCP checksum untouched, because that checksum covers only the TCP header and data.",
+    "answer": false,
+    "explanation": "The TCP checksum is also computed over a pseudo-header that includes the source and destination IP addresses. Changing an address therefore means correcting the TCP checksum as well as the IP header checksum."
+  },
+  {
+    "id": 5,
+    "kind": "tf",
+    "difficulty": 3,
+    "text": "The networks 192.168.5.0/24 and 192.168.6.0/24 can be summarised exactly as the single route 192.168.5.0/23.",
+    "answer": false,
+    "explanation": "A /23 must start where the third octet is even: 192.168.4.0/23 covers .4 and .5, and 192.168.6.0/23 covers .6 and .7. The two networks fall in different /23 blocks, so no /23 holds exactly these two."
+  },
+  {
+    "id": 6,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "The address 192.168.10.130/26 lies in the subnet 192.168.10.128/26.",
+    "answer": true,
+    "explanation": "A /26 has blocks of 64 addresses: 0, 64, 128 and 192. The address .130 falls in the block from .128 to .191."
+  },
+  {
+    "id": 7,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "A host on the Internet can open a connection to any device behind an ordinary home NAT router just by knowing that device's private address.",
+    "answer": false,
+    "explanation": "Private addresses are not routed on the Internet, and the router has no mapping for traffic that nobody inside asked for. Reaching an inside device needs port forwarding or a connection started from inside."
+  },
+  {
+    "id": 8,
+    "kind": "tf",
+    "difficulty": 3,
+    "text": "The address 172.16.4.255 can be given to a host in the network 172.16.4.0/23.",
+    "answer": true,
+    "explanation": "This /23 runs from 172.16.4.0 to 172.16.5.255, so its broadcast address is 172.16.5.255. The address 172.16.4.255 is in the middle of the range and is an ordinary host address."
+  }
+]

@@ -1,0 +1,72 @@
+[
+  {
+    "id": 1,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "A recursive function works on small inputs but crashes with a stack overflow on a deep input in Python, Java or C. What is the cause, and what are the common fixes?",
+    "explanation": "Each function call pushes a frame onto the call stack, and the stack has a fixed limit, often around 1 to 8 megabytes for a thread. Deep recursion, for example walking a linked list of a million nodes recursively, uses one frame per level and runs past the limit. Python stops early with RecursionError at about 1000 levels by default, Java throws StackOverflowError, and C usually crashes with a segmentation fault. The reliable fix is to turn the recursion into a loop, using an explicit stack data structure on the heap if needed. Raising the limit, such as sys.setrecursionlimit or a bigger thread stack, only moves the problem, and none of these three languages guarantees tail-call optimization."
+  },
+  {
+    "id": 2,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "What is a slab allocator, and what problem does it solve inside a kernel?",
+    "explanation": "A kernel constantly creates and destroys small objects of fixed types, such as process descriptors, inodes and network buffers. A slab allocator keeps a separate cache for each object type, made of slabs, which are one or more pages divided into slots of exactly that object's size. Allocating takes a free slot from a partly used slab and freeing puts it back, so there is almost no fragmentation and no searching. Objects can also be kept in an initialised state, so expensive setup is not repeated every time. Per-CPU caches on top of the slabs let most allocations happen without taking a global lock, which matters a lot on machines with many cores."
+  },
+  {
+    "id": 3,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "Every night a backup job reads hundreds of gigabytes of files, and the next morning your database server is slow for the first hour. What is the likely link, and how would you prevent it?",
+    "explanation": "The backup reads pass through the page cache, and because each backup file is read only once but is still recently used, the kernel evicts the database's frequently used pages to make room for it. In the morning the database's working data has to be read from disk again, so queries are slow until the cache warms up. One fix is to have the backup tell the kernel it will not reuse the data, using posix_fadvise with DONTNEED after reading, or to read with O_DIRECT so it bypasses the cache. Another is to run the backup in a cgroup with a memory limit, since page cache used by a process is charged to its cgroup. Taking the backup from a replica instead of the main database server avoids the problem altogether."
+  },
+  {
+    "id": 4,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "A long-running C++ service slowly grows in resident memory, but leak checkers find no leaks and the live data size stays the same. What could cause this, and what would you try?",
+    "explanation": "A likely cause is heap fragmentation. When a program allocates and frees many objects of different sizes, free space ends up scattered in small holes between live objects, so the allocator cannot return whole pages to the operating system and has to ask for new memory for larger requests. Multithreaded programs make it worse, because allocators like glibc malloc spread threads across several arenas, each holding its own free space. I would first confirm it by comparing the allocator's statistics of in-use bytes with the resident size. Fixes include trying an allocator designed for this such as jemalloc or tcmalloc, limiting the number of arenas, using object pools for objects of a fixed size, or allocating short-lived data from a region that is freed all at once."
+  },
+  {
+    "id": 5,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "Why is the page size usually 4 KB, and what are the trade-offs of using huge pages?",
+    "explanation": "The page size is a compromise. Small pages waste little memory to internal fragmentation, since on average only half a page is wasted at the end of each region, and they let the system load and protect memory at a fine grain. Large pages, such as 2 MB or 1 GB huge pages, mean one TLB entry covers much more memory, so programs with big working sets like databases get far fewer TLB misses, and page tables become smaller. The costs are more wasted memory per region, slower page faults because more data must be zeroed or read, and difficulty finding large contiguous physical blocks on a long-running system. That is why many systems keep 4 KB as the default and let specific applications opt into huge pages."
+  },
+  {
+    "id": 6,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What are the first-fit, best-fit and worst-fit memory allocation strategies?",
+    "explanation": "These strategies decide which free hole to use when a program asks for a block of memory under contiguous allocation. First fit takes the first hole that is large enough, which is fast because the search stops early. Best fit takes the smallest hole that is large enough, which wastes the least space in that hole but leaves many tiny unusable fragments and needs a full search. Worst fit takes the largest hole, hoping the leftover stays useful, but it tends to break up the big holes that large requests need. In practice first fit is usually as good as best fit in memory use and faster, while all three suffer from external fragmentation."
+  },
+  {
+    "id": 7,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "A C program crashes about once in a thousand runs, each time in a different place, and adding print statements makes the crash go away. How would you track down the bug?",
+    "explanation": "Crashes that move around and vanish when the code changes usually mean memory corruption, such as a use-after-free, a buffer overflow or an uninitialised variable, where the damage happens in one place and the crash much later somewhere else. Prints change the memory layout and timing, which is why they hide it. I would rebuild with AddressSanitizer, which places guard areas around allocations and keeps freed memory out of use for a while, so the bug is caught at the first bad access with a stack trace of where the memory was allocated and freed. Valgrind's memcheck does a similar job without recompiling, but runs much slower. If threads are involved I would also try ThreadSanitizer, because a data race can corrupt memory in the same way."
+  },
+  {
+    "id": 8,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Compare paging and segmentation as ways to manage memory. Which problem does each solve, and what does each cost?",
+    "explanation": "Segmentation divides a program into variable-sized logical pieces such as code, data and stack, each with its own base and limit, which matches how programmers think and makes per-segment protection natural. Its weakness is external fragmentation: as segments of different sizes come and go, free memory breaks into holes that are too small to use. Paging divides memory into fixed-size frames, usually 4 KB, so any free frame can hold any page and external fragmentation disappears. The costs of paging are internal fragmentation in the last page of each region and the need for page tables and a TLB to translate every address. Modern systems on x86-64 rely almost entirely on paging and keep only a trace of segmentation."
+  },
+  {
+    "id": 9,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "top shows your process with 4 GB of virtual memory but only 300 MB resident, and your manager is worried it is using 4 GB of RAM. How would you explain it?",
+    "explanation": "Virtual size counts all the address space the process has reserved, including memory-mapped files, shared libraries, thread stacks and heap regions that were reserved but never touched. Most of that has no physical page behind it, because the operating system only gives a page of RAM when the program first uses it. Resident size is the part actually in RAM right now, so 300 MB is much closer to the real cost. Even resident size counts shared library pages that other processes also use, so a figure like PSS, which splits shared pages between users, is fairer when adding up many processes. A large virtual size is normal, especially on 64-bit systems and in runtimes like the JVM that reserve big ranges up front."
+  },
+  {
+    "id": 10,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "What does Linux do when it truly runs out of memory, and what is overcommit?",
+    "explanation": "Linux by default overcommits memory, meaning it lets processes allocate more virtual memory than there is RAM plus swap, because most programs never touch all the memory they reserve. Physical pages are only given out when a page is first written. If too many processes then really use their memory and nothing more can be freed or swapped, the kernel runs the out-of-memory killer. It picks a victim using a score based mainly on how much memory the process uses, adjusted by a setting called oom_score_adj, and kills it to free memory. This is why a server process can disappear with no error in its own logs, and why important services often lower their OOM score or run with memory limits in containers."
+  }
+]

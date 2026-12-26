@@ -1,0 +1,128 @@
+[
+  {
+    "id": 1,
+    "kind": "order",
+    "difficulty": 2,
+    "text": "Put these IPv4 prefix lengths in order of the number of addresses in a block of that size, from fewest to most.",
+    "options": [
+      "/30",
+      "/27",
+      "/24",
+      "/22",
+      "/16"
+    ],
+    "explanation": "A /n block holds $2^{32-n}$ addresses: /30 has 4, /27 has 32, /24 has 256, /22 has 1,024 and /16 has 65,536. A longer prefix means a smaller block."
+  },
+  {
+    "id": 2,
+    "kind": "order",
+    "difficulty": 3,
+    "text": "Put these data rates in order from slowest to fastest. Take 1 MB as 1,000,000 bytes.",
+    "options": [
+      "5 Mbit/s",
+      "1 MB per second",
+      "12,000 kbit/s",
+      "2 MB per second",
+      "0.1 Gbit/s"
+    ],
+    "explanation": "In Mbit/s the rates are 5, 1 × 8 = 8, 12,000 / 1,000 = 12, 2 × 8 = 16 and 0.1 × 1,000 = 100."
+  },
+  {
+    "id": 3,
+    "kind": "order",
+    "difficulty": 2,
+    "text": "Put these services in order of their standard port numbers, from lowest to highest.",
+    "options": [
+      "FTP control",
+      "SSH",
+      "SMTP",
+      "DNS",
+      "HTTP",
+      "HTTPS"
+    ],
+    "explanation": "The ports are FTP control 21, SSH 22, SMTP 25, DNS 53, HTTP 80 and HTTPS 443."
+  },
+  {
+    "id": 4,
+    "kind": "order",
+    "difficulty": 1,
+    "text": "Hana's tablet joins a network for the first time and has no IP address. Put the four DHCP messages in order, first to last.",
+    "options": [
+      "Discover",
+      "Offer",
+      "Request",
+      "Acknowledge"
+    ],
+    "explanation": "The client broadcasts a Discover, a server answers with an Offer, the client asks for the offered address with a Request, and the server confirms the lease with an Acknowledge."
+  },
+  {
+    "id": 5,
+    "kind": "order",
+    "difficulty": 1,
+    "text": "Put the hops in order along the path of a request from a laptop at home to a public web server, first to last.",
+    "options": [
+      "The laptop",
+      "The home Wi-Fi router",
+      "A router of the internet provider",
+      "The router at the edge of the hosting data centre",
+      "The web server"
+    ],
+    "explanation": "Traffic leaves the home through its router, crosses the provider's network and the wider internet, and enters the data centre through its edge router before reaching the server."
+  },
+  {
+    "id": 6,
+    "kind": "order",
+    "difficulty": 2,
+    "text": "A client's subnet has no DHCP server; its router acts as a DHCP relay agent for a server on another subnet. Put the journey of the first two DHCP messages in order, first to last.",
+    "options": [
+      "The client broadcasts a Discover on its own subnet",
+      "The relay agent forwards the Discover as a unicast packet to the DHCP server",
+      "The DHCP server sends an Offer to the relay agent",
+      "The relay agent delivers the Offer on the client's subnet"
+    ],
+    "explanation": "Broadcasts do not cross routers, so the relay agent picks up the Discover and forwards it to the server's address. The server answers through the relay agent, which passes the Offer on to the client."
+  },
+  {
+    "id": 7,
+    "kind": "order",
+    "difficulty": 2,
+    "text": "A laptop at 192.168.1.20 behind a home NAT router opens a page on a public web server. Put the events for the first packet and its reply in order, first to last.",
+    "options": [
+      "The laptop sends a packet with source 192.168.1.20, port 50000",
+      "The router replaces the source with its public address and a port of its own, and records the mapping",
+      "The web server replies to the router's public address and port",
+      "The router finds the mapping and rewrites the destination to 192.168.1.20, port 50000",
+      "The laptop receives the reply"
+    ],
+    "explanation": "The private address cannot be routed on the internet, so the router rewrites the source on the way out and keeps a table entry. The reply comes to the router, which uses the entry to restore the private address and port."
+  },
+  {
+    "id": 8,
+    "kind": "order",
+    "difficulty": 2,
+    "text": "A traceroute tool maps a path on which the destination is the third hop. Put the events in order, first to last.",
+    "options": [
+      "A probe is sent with TTL 1",
+      "The first router discards it and returns ICMP Time Exceeded",
+      "A probe is sent with TTL 2",
+      "The second router discards it and returns ICMP Time Exceeded",
+      "A probe is sent with TTL 3",
+      "The destination itself answers and the tool stops"
+    ],
+    "explanation": "Each router lowers the TTL by one and discards a packet whose TTL reaches zero, reporting back to the sender. Raising the TTL by one per probe makes each router along the path reveal itself in turn."
+  },
+  {
+    "id": 9,
+    "kind": "order",
+    "difficulty": 2,
+    "text": "A laptop is switched on, plugged into a network and at once asked to open a web page. Its DNS server is on another network and nothing is cached. Put the first exchange of each kind in order, first to last.",
+    "options": [
+      "DHCP, to obtain an IP address and the addresses of the gateway and the DNS server",
+      "ARP, to find the MAC address of the default gateway",
+      "DNS, to find the web server's IP address",
+      "TCP, to open a connection to the web server",
+      "HTTP, to request the page"
+    ],
+    "explanation": "Nothing can be sent without an address, so DHCP is first. The DNS query has to leave through the gateway, which needs ARP; the name must be resolved before TCP can connect, and HTTP runs over that connection."
+  }
+]

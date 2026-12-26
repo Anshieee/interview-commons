@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A server reads the `alg` field in an incoming token's header and verifies the token in whatever way that field says. An attacker sends a token whose header says `none` and which has an empty signature. What is the design flaw?",
+    "options": [
+      "The signing key was too short for the chosen algorithm",
+      "The header should have been encrypted, so that `alg` could not be seen",
+      "Tokens without a signature are valid but should have expired sooner",
+      "The attacker's own data decides how the token is checked"
+    ],
+    "answer": 3,
+    "explanation": "The header is part of the untrusted input, so letting it select the check lets the attacker select no check at all. The server must fix the accepted algorithm and key in its own configuration."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A service issues access tokens that last 10 minutes and are verified by signature alone, plus refresh tokens that last 30 days and are looked up in a database each time they are used. What does this split achieve?",
+    "options": [
+      "The access token no longer needs a signature, since it is so short-lived",
+      "The refresh token never needs protecting, since it cannot be used without the access token",
+      "Users must type their password again every 10 minutes",
+      "A stolen access token is useful only briefly, and access can be cut off at a refresh"
+    ],
+    "answer": 3,
+    "explanation": "Most requests are checked quickly with no lookup, and the short lifetime limits the damage of a stolen access token. The database lookup at refresh is the point where the server can refuse a revoked user."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A leaked table of password hashes (shortened here) contains these rows.\n| User | Stored hash |\n| --- | --- |\n| ana | `9c1e77b0` |\n| bilal | `4fd02a6e` |\n| chen | `9c1e77b0` |\nWhat can be concluded?",
+    "options": [
+      "ana and chen are one person holding a single account under two names",
+      "The hash function is broken, since two different passwords have collided",
+      "No per-user salt was used, and ana and chen chose the same password",
+      "The passwords of ana and chen differ only in their last character"
+    ],
+    "answer": 2,
+    "explanation": "Without a salt, equal passwords always give equal hashes, so matching rows reveal a shared password. Cracking one of them cracks both; with a unique salt each the two hashes would differ."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "An app is granted an access token with the single scope `contacts.read`. It then calls the API to delete a contact. What should the API do?",
+    "options": [
+      "Refuse the call, as the scope does not cover it",
+      "Allow it, and tell the user about it afterwards",
+      "Allow it: any valid token gives full access to the account",
+      "Ask the app for the user's password before deleting"
+    ],
+    "answer": 0,
+    "explanation": "A scope limits what a token may be used for, and the user consented only to reading contacts. The API must check the scope on each call and refuse anything beyond it."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A login service signs tokens with RS256, an asymmetric algorithm, and twenty other services must check those tokens. Which key does each of the twenty need?",
+    "options": [
+      "Only the login service's public key",
+      "The login service's private key",
+      "A secret shared by all twenty-one services",
+      "Its own private key, registered with the login service"
+    ],
+    "answer": 0,
+    "explanation": "An asymmetric signature is verified with the signer's public key. The twenty services can check tokens without being able to create them, and only the login service holds the private key."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Kwame's app hashes the password in the browser with SHA-256 and sends only the hash. The server stores that hash as received and, at login, compares the incoming hash with the stored one. The database leaks. What can the attacker do?",
+    "options": [
+      "Nothing, since the passwords themselves were never sent or stored",
+      "Log in as any user by sending that user's stolen hash",
+      "Log in only after guessing the salt that each browser used",
+      "Read every password, since the server is able to reverse SHA-256"
+    ],
+    "answer": 1,
+    "explanation": "The server accepts whatever matches the stored value, so the hash has become the password and is stored as it is. The server must apply its own salted, slow hash to whatever the client sends."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "The same cryptographic hash function is applied to a 5-byte text and to a 5-gigabyte video. How do the two outputs compare in length?",
+    "options": [
+      "The lengths depend on the contents, not on the sizes",
+      "The video's hash is longer, but only up to a set maximum",
+      "They are the same fixed length",
+      "The video's hash is longer, in proportion to its size"
+    ],
+    "answer": 2,
+    "explanation": "A hash function maps input of any size to an output of one fixed length, such as 256 bits for SHA-256."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A mobile app encrypts the notes it stores using an AES key written into its code, the same in every copy of the app. What is the weakness?",
+    "options": [
+      "A key written into code changes each time the app starts",
+      "Anyone can pull the key out of the app and decrypt any user's notes",
+      "The notes can be decrypted only on the phone that wrote them",
+      "AES is too weak a cipher to be used on a phone"
+    ],
+    "answer": 1,
+    "explanation": "Whatever ships inside an app can be extracted by anyone who downloads it, so a built-in key is not secret. Each user needs a key of their own, generated on the device and kept in the platform's protected key storage."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A single-page app keeps its access token in the browser's `localStorage`. Which attack steals it most directly?",
+    "options": [
+      "Cross-site request forgery: another site can read it through a hidden form",
+      "SQL injection: a crafted query returns the browser's storage",
+      "Brute force: the name of the storage entry can be guessed",
+      "Cross-site scripting: script injected into the page can read it"
+    ],
+    "answer": 3,
+    "explanation": "Any script running in the page's origin can read `localStorage`, so one injected script can send the token away. Request forgery makes the browser send requests but cannot read stored values."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A device has its vendor's public key built in and installs only updates carrying a valid vendor signature. An attacker takes over the download server but not the vendor's signing key. What is the attacker unable to do?",
+    "options": [
+      "See which devices ask the server for updates",
+      "Get the device to install an update that the attacker has modified",
+      "Stop the device from receiving new updates",
+      "Offer the device an older update that the vendor really signed"
+    ],
+    "answer": 1,
+    "explanation": "A modified update has no valid signature, and the attacker cannot make one without the vendor's private key. Control of the server still allows blocking, logging and offering old signed files."
+  }
+]

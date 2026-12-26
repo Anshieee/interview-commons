@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "An index is defined on `lockers (shelf, slot)`. Which condition lets BOTH columns set the start and the end of the stretch of index entries that is read?",
+    "options": [
+      "`WHERE shelf = 4 AND slot BETWEEN 3 AND 5`",
+      "`WHERE shelf BETWEEN 3 AND 5 AND slot = 4`",
+      "`WHERE shelf > 3 AND slot > 4`",
+      "`WHERE slot BETWEEN 3 AND 5`"
+    ],
+    "answer": 0,
+    "explanation": "With `shelf = 4` fixed, the entries for that shelf are ordered by slot, so slots 3 to 5 form one short stretch. When `shelf` itself is a range, the scan covers every entry of the shelves in that range and `slot` can only filter them."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "In PostgreSQL, session A runs `BEGIN; UPDATE jobs SET state = 'running' WHERE id = 9;` and has not committed. Which statement, run now by session B at READ COMMITTED, has to wait for A?",
+    "options": [
+      "`UPDATE jobs SET worker = 'w2' WHERE id = 9`",
+      "`SELECT state FROM jobs WHERE id = 9`",
+      "`UPDATE jobs SET worker = 'w2' WHERE id = 10`",
+      "`INSERT INTO jobs (id, state) VALUES (11, 'new')`"
+    ],
+    "answer": 0,
+    "explanation": "A holds a lock on row 9 only. Another write to that same row must wait; plain reads never wait for writers in PostgreSQL, and writes to other rows are not affected."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "`invoices.issued_on` is a DATE column with a B-tree index. The condition `WHERE EXTRACT(YEAR FROM issued_on) = 2023` makes the database read the whole table. Which rewrite returns the same rows and lets the index be used?",
+    "options": [
+      "`WHERE EXTRACT(YEAR FROM issued_on) BETWEEN 2023 AND 2023`",
+      "`WHERE issued_on >= DATE '2023-01-01' AND issued_on < DATE '2024-01-01'`",
+      "`WHERE issued_on > DATE '2023-01-01' AND issued_on < DATE '2023-12-31'`",
+      "`WHERE CAST(issued_on AS VARCHAR(10)) LIKE '2023%'`"
+    ],
+    "answer": 1,
+    "explanation": "Comparing the bare column with two constants turns the test into one range of the index. The other forms still wrap the column in a function or a cast, or leave out the first and last days of the year."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A table has this index:\n```sql\nCREATE INDEX ix_orders ON orders (customer_id, status, created_at);\n```\nWhich WHERE clause can the database answer by seeking straight into this index on its leading columns?",
+    "options": [
+      "`WHERE created_at >= '2024-03-01'`",
+      "`WHERE customer_id = 88 AND status = 'paid'`",
+      "`WHERE status = 'paid' AND created_at >= '2024-03-01'`",
+      "`WHERE status = 'paid'`"
+    ],
+    "answer": 1,
+    "explanation": "A composite B-tree index is sorted by its first column, then the second, then the third, so a seek needs a condition on a leftmost prefix of the columns. Only this clause starts with `customer_id`."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "PostgreSQL, default READ COMMITTED level. Seat 14C in `seats` has `status` 'free'.\n```sql\nA: BEGIN;\nA: UPDATE seats SET status = 'held' WHERE seat_no = '14C';\nB: SELECT status FROM seats WHERE seat_no = '14C';\n```\nA has not committed. What happens to B's SELECT?",
+    "options": [
+      "It fails with a lock error",
+      "It waits until A commits or rolls back, then returns the result",
+      "It returns 'held' straight away",
+      "It returns 'free' straight away"
+    ],
+    "answer": 3,
+    "explanation": "PostgreSQL keeps the last committed version of the row for readers, so a plain SELECT neither waits for A's lock nor sees A's uncommitted change."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "`menu` has one row with `price` 40. Outside BEGIN ... COMMIT the session is in autocommit mode.\n```sql\nBEGIN;\nUPDATE menu SET price = price + 10;\nCOMMIT;\nBEGIN;\nUPDATE menu SET price = price * 3;\nROLLBACK;\nUPDATE menu SET price = price - 5;\n```\nWhat is `price` at the end?",
+    "options": [
+      "35",
+      "50",
+      "45",
+      "145"
+    ],
+    "answer": 2,
+    "explanation": "The first transaction commits $40 + 10 = 50$. The tripling is rolled back, leaving 50, and the last statement commits $50 - 5 = 45$."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Two PostgreSQL sessions at READ COMMITTED sell from the same shelf. Each application reads the count, subtracts in its own code, and writes the result back.\n```sql\nA: BEGIN;\nA: SELECT units FROM shelf WHERE id = 4;        -- 20; A will sell 5\nB: BEGIN;\nB: SELECT units FROM shelf WHERE id = 4;        -- 20; B will sell 8\nA: UPDATE shelf SET units = 15 WHERE id = 4;\nA: COMMIT;\nB: UPDATE shelf SET units = 12 WHERE id = 4;\nB: COMMIT;\n```\nWhat does `units` hold after both commits?",
+    "options": [
+      "7",
+      "15",
+      "20",
+      "12"
+    ],
+    "answer": 3,
+    "explanation": "B's UPDATE writes the fixed value 12 that it worked out from the stale 20, overwriting A's 15. The sale of 5 is lost; the right result would have been $20 - 5 - 8 = 7$."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "`users.email` has an ordinary B-tree index. Which query can NOT use it to seek, and so has to test every row?",
+    "options": [
+      "`SELECT * FROM users WHERE email >= 'm' AND email < 'n'`",
+      "`SELECT * FROM users WHERE email = 'mia@example.com'`",
+      "`SELECT * FROM users WHERE email IN ('mia@example.com', 'noor@example.com')`",
+      "`SELECT * FROM users WHERE LOWER(email) = 'mia@example.com'`"
+    ],
+    "answer": 3,
+    "explanation": "The index stores the values of `email`, not of `LOWER(email)`. Wrapping the column in a function hides it from the index unless an index on that expression exists."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Two PostgreSQL sessions at READ COMMITTED try to sell the last pieces of part 4; `spares.pieces` starts at 6.\n```sql\nA: BEGIN;\nA: SELECT pieces FROM spares WHERE part = 4 FOR UPDATE;   -- 6\nB: BEGIN;\nB: SELECT pieces FROM spares WHERE part = 4 FOR UPDATE;\nA: UPDATE spares SET pieces = 0 WHERE part = 4;\nA: COMMIT;\n```\nWhat does B's SELECT return, and when?",
+    "options": [
+      "0, after waiting for A to commit",
+      "6, after waiting for A to commit",
+      "6, at once",
+      "0, at once"
+    ],
+    "answer": 0,
+    "explanation": "FOR UPDATE asks for the row lock that A already holds, so B waits. Once A commits, a READ COMMITTED statement in PostgreSQL re-reads the locked row and returns its new committed value, 0, so B cannot oversell."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "`audit_log` is empty at the start.\n```sql\nBEGIN;\nINSERT INTO audit_log (id) VALUES (10);\nSAVEPOINT s1;\nINSERT INTO audit_log (id) VALUES (20);\nINSERT INTO audit_log (id) VALUES (30);\nROLLBACK TO SAVEPOINT s1;\nINSERT INTO audit_log (id) VALUES (40);\nCOMMIT;\n```\nWhich ids does it hold after this runs?",
+    "options": [
+      "40 only",
+      "10 only",
+      "10 and 40",
+      "10, 20, 30 and 40"
+    ],
+    "answer": 2,
+    "explanation": "ROLLBACK TO SAVEPOINT undoes only the work done after the savepoint (rows 20 and 30). The transaction stays open, so row 40 is added and committed together with row 10."
+  }
+]

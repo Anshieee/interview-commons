@@ -1,0 +1,65 @@
+[
+  {
+    "id": 1,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is automated rollback based on health checks, and what should those checks measure?",
+    "explanation": "After a new version is deployed, the pipeline watches health signals for a set period and automatically reverts if they cross a threshold, instead of waiting for a person to notice. The checks should measure what users feel, such as the rate of 5xx errors, request latency at the 95th or 99th percentile, and key business events like successful logins or payments, compared with the previous version. Only checking that the process is running is not enough, because a running server can still be returning errors. Thresholds must be chosen carefully so normal noise does not trigger rollbacks. This turns a bad release into a few minutes of impact instead of hours."
+  },
+  {
+    "id": 2,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "Your CI pipeline deploys to the cloud using a long-lived access key stored as a secret. Why is this risky, and what is a better design?",
+    "explanation": "A long-lived key works from anywhere until someone rotates it, so if it leaks through a log, a compromised build step or a malicious dependency, an attacker keeps access for a long time. Such keys are also often given wide permissions because that is easier to set up. A better design is for the CI system to prove its identity to the cloud using OpenID Connect, and receive short-lived credentials valid for a few minutes. The cloud role can be limited to one repository, one branch and only the permissions the deploy needs. That way there is no stored secret to steal, and a leaked token expires almost at once."
+  },
+  {
+    "id": 3,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "Why should CI jobs triggered by pull requests from forks not have access to secrets?",
+    "explanation": "A pull request from a fork contains code written by someone outside the team, and the CI job runs that code. If the job had access to secrets such as deployment keys or cloud credentials, an attacker could add a line that prints them or sends them to their own server. That is why CI platforms by default withhold secrets from fork pull requests and give them a read-only token. Jobs that truly need secrets, such as deployment, should run only after the code is merged or after a maintainer approves the run. The same principle of least privilege applies to internal branches too."
+  },
+  {
+    "id": 4,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "A deploy went out and the error rate jumped. What should you do first, and what would you do after things are stable?",
+    "explanation": "The first priority is to stop the harm, so I would roll back to the last good version or turn off the new feature with a feature flag, rather than trying to debug in production while users are affected. Once error rates are back to normal, I would compare logs and error traces from the bad version to find the cause, and check what changed in that deploy. Then I would write a test that reproduces the failure so it cannot come back unnoticed. Afterwards a short blameless review helps ask why tests and staging missed it. Practices such as canary releases, where a new version first gets a small share of traffic, make such problems smaller next time."
+  },
+  {
+    "id": 5,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "Compare versioned migration scripts, as in Flyway or Alembic, with declarative schema tools that compute the difference from a desired schema.",
+    "explanation": "With versioned migrations you write numbered scripts, such as 0007 add phone column, and the tool runs the ones a database has not seen yet, recording them in a table. You control every step exactly, can include data changes, and the same history runs everywhere, but the scripts pile up and a mistake must be fixed with yet another script. A declarative tool lets you describe the schema you want, and it compares that with the live database and generates the changes. That is convenient and keeps one readable picture of the schema, but the generated plan may do something risky, such as dropping and recreating a column when you renamed it, losing its data. I would use versioned migrations for production data that matters, and if a declarative tool is used, always review its generated plan before applying it."
+  },
+  {
+    "id": 6,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "A migration adds an index to a large, busy table, and during the deploy all writes to that table stop for several minutes. Why, and how do you avoid it?",
+    "explanation": "A normal index build takes a lock that blocks writes to the table for the whole build, so on millions of rows inserts and updates wait and requests start to time out. Most databases offer an online way to build an index, such as CREATE INDEX CONCURRENTLY in PostgreSQL, which allows writes to continue while it works. It takes longer, cannot run inside a transaction and can leave an invalid index if it fails, so the migration must be checked and retried carefully. It also helps to set a lock timeout so the migration gives up instead of blocking traffic. Testing on a production-sized copy first shows how long it will really take."
+  },
+  {
+    "id": 7,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What does it mean to separate deployment from release?",
+    "explanation": "Deployment means putting new code onto the production servers, while release means making a feature available to users. With feature flags, the code can be deployed days earlier with the feature switched off, and then released by turning on the flag, first for internal staff, then for ten percent of users, then for everyone. This makes deployments routine and low-risk, because deploying no longer changes what users see. It also lets the business choose the release moment, such as a launch date, without a rushed deployment. If the feature misbehaves, turning the flag off is faster than redeploying."
+  },
+  {
+    "id": 8,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "Why is running database migrations at application startup risky when several instances deploy at once?",
+    "explanation": "If each instance runs migrations when it starts, several instances may try to apply the same migration at the same moment, which can cause errors, lock tables or leave the schema half changed. A long migration can also make startup slow enough that health checks fail and the orchestrator keeps restarting the instances. A safer approach is to run migrations as a separate, single step in the pipeline before the new version is rolled out, or as a one-off job that holds a lock so only one runner proceeds. The migration must also be backward compatible, because old instances keep serving traffic while the new ones start."
+  },
+  {
+    "id": 9,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "How can a CI/CD pipeline protect against vulnerable or malicious third-party dependencies?",
+    "explanation": "Most code in a modern application comes from open-source packages, so a compromised package is a real risk. The pipeline can run a dependency scanner that checks the lock file against databases of known vulnerabilities and fails the build on serious ones. Versions should be pinned with a lock file and checksums, so a package cannot silently change between builds. Third-party CI actions or plugins should be pinned to an exact commit hash rather than a moving tag. Container images should also be scanned, and tools that update dependencies automatically through pull requests keep fixes flowing without large, risky upgrades."
+  }
+]

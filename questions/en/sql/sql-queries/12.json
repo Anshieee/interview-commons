@@ -1,0 +1,156 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Table `packages`:\n| emp | base | bonus |\n| --- | --- | --- |\n| 1 | 100 | 20 |\n| 2 | 150 | NULL |\n| 3 | 120 | 30 |\nWhat are `a` and `b` in the result of this query?\n```sql\nSELECT SUM(base + bonus) AS a,\n       SUM(base) + SUM(bonus) AS b\nFROM packages;\n```",
+    "options": [
+      "a = 270, b = 420",
+      "a = NULL, b = 420",
+      "a = 270, b = NULL",
+      "a = 420, b = 420"
+    ],
+    "answer": 0,
+    "explanation": "For employee 2, `base + bonus` is 150 + NULL = NULL, and SUM skips that row, so `a` is 120 + 150 = 270. In `b` each column is summed on its own: 370 + 50 = 420, so employee 2's base pay is kept."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Table `plays`:\n| id | track |\n| --- | --- |\n| 1 | dawn |\n| 2 | ember |\n| 3 | cobalt |\n| 4 | dawn |\n| 5 | ember |\n| 6 | dawn |\n| 7 | cobalt |\n| 8 | ember |\nWhich row comes first in the result of this query?\n```sql\nSELECT track, COUNT(*) AS n\nFROM plays\nGROUP BY track\nORDER BY n DESC, track DESC;\n```",
+    "options": [
+      "ember with 8",
+      "dawn with 3",
+      "cobalt with 2",
+      "ember with 3"
+    ],
+    "answer": 3,
+    "explanation": "Dawn and ember each have 3 plays and cobalt has 2, so the two with 3 come first. The tie is broken by `track DESC`, which puts ember ahead of dawn."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Table `plants`:\n| name | bed | height |\n| --- | --- | --- |\n| fern | A | 30 |\n| ivy | A | 50 |\n| moss | A | 70 |\n| sage | B | 20 |\n| thyme | B | 80 |\n| basil | C | 45 |\nWhat does this query return?\n```sql\nSELECT COUNT(*)\nFROM plants p\nWHERE height > (SELECT AVG(height)\n                FROM plants q\n                WHERE q.bed = p.bed);\n```",
+    "options": [
+      "0",
+      "1",
+      "3",
+      "2"
+    ],
+    "answer": 3,
+    "explanation": "The subquery is worked out for each row's own bed: the averages are 50 for A, 50 for B and 45 for C. Only moss (70) and thyme (80) are above their bed's average; ivy and basil equal theirs, so the count is 2."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Table `hubs`:\n| id | code |\n| --- | --- |\n| 1 | H1 |\n| 2 | H2 |\n| 3 | H3 |\nTable `vans`:\n| id | hub_id |\n| --- | --- |\n| 1 | 1 |\n| 2 | 1 |\n| 3 | 3 |\nA developer wants the hubs that have no vans and writes this query. What does it return?\n```sql\nSELECT h.code\nFROM hubs h\nLEFT JOIN vans v ON v.hub_id = h.id\nGROUP BY h.code\nHAVING COUNT(*) = 0;\n```",
+    "options": [
+      "H1, H2 and H3",
+      "H1 and H3",
+      "No rows",
+      "H2"
+    ],
+    "answer": 2,
+    "explanation": "After the LEFT JOIN, H2 still has one row (with NULLs for the van), so `COUNT(*)` is 1 for H2, 2 for H1 and 1 for H3. No group can ever have a `COUNT(*)` of 0, so nothing is returned; `COUNT(v.id) = 0` would find H2."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Table `fares`:\n| route | carrier | price |\n| --- | --- | --- |\n| r1 | ava | 90 |\n| r1 | bolt | 75 |\n| r2 | ava | 60 |\n| r2 | bolt | 60 |\n| r2 | cyan | 80 |\nHow many rows does this query return?\n```sql\nSELECT route, carrier\nFROM fares f\nWHERE price = (SELECT MIN(price)\n               FROM fares g\n               WHERE g.route = f.route);\n```",
+    "options": [
+      "3",
+      "5",
+      "1",
+      "2"
+    ],
+    "answer": 0,
+    "explanation": "The subquery finds the lowest price on each row's own route: 75 on r1 and 60 on r2. One carrier matches on r1 (bolt) and two tie on r2 (ava and bolt), so three rows come back, not one per route."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Table `tutors`:\n| id | name |\n| --- | --- |\n| 1 | Dalia |\n| 2 | Emre |\n| 3 | Fatou |\n| 4 | Goro |\nTable `sessions`:\n| id | tutor_id |\n| --- | --- |\n| 1 | 1 |\n| 2 | 3 |\n| 3 | 1 |\n| 4 | 3 |\n| 5 | 3 |\nWhich names does this query return?\n```sql\nSELECT t.name\nFROM tutors t\nLEFT JOIN sessions s ON s.tutor_id = t.id\nGROUP BY t.name\nHAVING COUNT(s.id) = 0\nORDER BY t.name;\n```",
+    "options": [
+      "No rows",
+      "Dalia and Fatou",
+      "Emre only",
+      "Emre and Goro"
+    ],
+    "answer": 3,
+    "explanation": "The LEFT JOIN keeps tutors without sessions, with NULL in the session columns. `COUNT(s.id)` skips those NULLs, so it is 0 for exactly the tutors with no session: Emre and Goro."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Table `gifts`:\n| id | wrap |\n| --- | --- |\n| 1 | red |\n| 2 | NULL |\n| 3 | blue |\n| 4 | red |\n| 5 | NULL |\n| 6 | green |\nWhat do query A and query B return?\n```sql\n-- A\nSELECT COUNT(*)\nFROM (SELECT DISTINCT wrap FROM gifts) AS d;\n-- B\nSELECT COUNT(DISTINCT wrap)\nFROM gifts;\n```",
+    "options": [
+      "A returns 4 and B returns 4",
+      "A returns 3 and B returns 3",
+      "A returns 4 and B returns 3",
+      "A returns 5 and B returns 3"
+    ],
+    "answer": 2,
+    "explanation": "`SELECT DISTINCT` treats the NULLs as one value and keeps it, so the subquery has four rows: red, blue, green and NULL, and `COUNT(*)` counts them all. `COUNT(DISTINCT wrap)` ignores NULL and counts only the three colours."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Table `baskets`:\n| id | shopper |\n| --- | --- |\n| 1 | Odalys |\n| 2 | Pita |\n| 3 | Odalys |\n| 4 | Rahim |\n| 5 | Pita |\n| 6 | Odalys |\n| 7 | Sven |\nWhat does this query return?\n```sql\nSELECT COUNT(*)\nFROM (SELECT shopper\n      FROM baskets\n      GROUP BY shopper\n      HAVING COUNT(*) > 1) AS r;\n```",
+    "options": [
+      "5",
+      "4",
+      "2",
+      "3"
+    ],
+    "answer": 2,
+    "explanation": "The inner query returns one row for each shopper with more than one basket: Odalys (3 baskets) and Pita (2). The outer `COUNT(*)` counts those rows, so the answer is 2 shoppers, not their 5 baskets."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Table `grades`:\n| pupil | term | pts |\n| --- | --- | --- |\n| Wen | 1 | 30 |\n| Wen | 2 | 45 |\n| Wen | 1 | 20 |\n| Yara | 1 | 40 |\n| Yara | 2 | 35 |\n| Wen | 2 | 10 |\nWhat are `t1` and `t2` in the result of this query?\n```sql\nSELECT SUM(CASE WHEN term = 1 THEN pts ELSE 0 END) AS t1,\n       SUM(CASE WHEN term = 2 THEN pts ELSE 0 END) AS t2\nFROM grades\nWHERE pupil = 'Wen';\n```",
+    "options": [
+      "t1 = 105, t2 = 105",
+      "t1 = 50, t2 = 55",
+      "t1 = 55, t2 = 50",
+      "t1 = 90, t2 = 90"
+    ],
+    "answer": 1,
+    "explanation": "WHERE keeps Wen's four rows. The first SUM adds `pts` only where the term is 1 (30 + 20 = 50) and the second only where it is 2 (45 + 10 = 55), which turns the two terms into two columns of one row."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Table `invoices`:\n| id | total |\n| --- | --- |\n| 1 | 100 |\n| 2 | 250 |\nTable `payments`:\n| invoice_id | paid |\n| --- | --- |\n| 1 | 60 |\n| 1 | 40 |\n| 2 | 250 |\nWhat does this query return?\n```sql\nSELECT SUM(i.total)\nFROM invoices i\nJOIN payments p ON p.invoice_id = i.id;\n```",
+    "options": [
+      "450",
+      "1050",
+      "700",
+      "350"
+    ],
+    "answer": 0,
+    "explanation": "Invoice 1 matches two payments, so the join repeats its row twice. The joined rows carry totals 100, 100 and 250, and the SUM is 450, not the 350 that the two invoices really add up to."
+  },
+  {
+    "id": 11,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Table `sales`:\n| rep | amount |\n| --- | --- |\n| Ines | 90 |\n| Ines | 20 |\n| Jomo | 60 |\n| Jomo | 70 |\n| Kavya | 30 |\n| Kavya | 80 |\n| Kavya | 55 |\nWhich reps does this query return?\n```sql\nSELECT rep\nFROM sales\nWHERE amount > 50\nGROUP BY rep\nHAVING COUNT(*) > 1\nORDER BY rep;\n```",
+    "options": [
+      "Jomo only",
+      "Jomo and Kavya",
+      "Kavya only",
+      "Ines, Jomo and Kavya"
+    ],
+    "answer": 1,
+    "explanation": "WHERE runs first and keeps only the sales above 50: Ines 90; Jomo 60 and 70; Kavya 80 and 55. HAVING then keeps the reps with more than one such sale, which are Jomo and Kavya."
+  }
+]

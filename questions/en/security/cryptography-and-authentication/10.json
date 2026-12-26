@@ -1,0 +1,156 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A site lets users reset a password by answering \"In which city were you born?\". Why is this a weak way to prove identity?",
+    "options": [
+      "The answer can often be guessed or found out by other people",
+      "The question can be asked only once in the life of an account",
+      "The site must store the answer, and a stored answer cannot be compared with a typed one",
+      "City names are too long to be stored safely in a database"
+    ],
+    "answer": 0,
+    "explanation": "Facts about a person's life are known to relatives and friends and are often public. An account guarded by such a question is only as safe as that fact is secret, which makes the answer a second and much weaker password."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A reset code has 4 digits (0000 to 9999) and is valid for 15 minutes. The server does not limit wrong guesses, and an attacker's script can try 20 codes a second. Can the script try every code before the code expires?",
+    "options": [
+      "No: 10,000 codes take 5,000 seconds, which is more than 83 minutes",
+      "Yes: 10,000 codes take 20 seconds",
+      "Yes: 10,000 codes take 500 seconds, a little over 8 minutes",
+      "No: 10,000 codes take 200,000 seconds, more than two days"
+    ],
+    "answer": 2,
+    "explanation": "10,000 codes at 20 a second take 10,000/20 = 500 seconds, which is 8 minutes 20 seconds and well inside 15 minutes. A short code is only safe when the number of guesses is limited."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A site ends a session after 20 minutes without a request (idle timeout), and in any case 8 hours after sign-in (absolute timeout). Samira signs in at 09:00 and sends requests at 09:15, 09:30 and 09:55, and at no other time. At what time did her session end?",
+    "options": [
+      "09:50",
+      "09:20",
+      "10:15",
+      "17:00"
+    ],
+    "answer": 0,
+    "explanation": "After the request at 09:30 the idle limit runs out at 09:50. The request at 09:55 comes 25 minutes after the one before it, so it finds the session already ended."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Lucía resets her password because she thinks someone else has been reading her account. The intruder is still signed in on another device. What should the site do when the reset completes?",
+    "options": [
+      "End only the session in which the reset was made",
+      "End every existing session of the account, so that each device must sign in again",
+      "Leave the other sessions alone, since they were opened with a password that was valid at the time",
+      "Email the new password to the account's address, so that every device can use it"
+    ],
+    "answer": 1,
+    "explanation": "A password reset is often a response to a takeover. If open sessions survive it, the intruder stays in without ever needing the new password."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A site stores each password reset token in its database exactly as it was emailed, although it hashes passwords properly. An attacker gains read-only access to the database through a flaw in a reporting page. What can the attacker do, and what prevents it?",
+    "options": [
+      "Read every user's password from the token table; moving the tokens to a second database prevents this",
+      "Only see how many resets were requested each day; keeping fewer rows in the table prevents this",
+      "Request a reset for any account and use the token read from the table; storing only a hash prevents this",
+      "Nothing: the access is read-only, and using a token needs write access to the table; no change is needed"
+    ],
+    "answer": 2,
+    "explanation": "A reset token stands in for the password for as long as it is valid, so it deserves the same care. If only its hash is stored, the server can still check a token that is presented, but a reader of the table learns nothing usable."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A login endpoint allows 10 attempts per minute from each IP address and has no other limit. An attacker controls 2,000 hijacked computers, each with its own address. How many passwords can the attacker try per minute?",
+    "options": [
+      "2,000",
+      "10",
+      "200",
+      "20,000"
+    ],
+    "answer": 3,
+    "explanation": "Each of the 2,000 addresses gets its own allowance of 10, so 2,000 × 10 = 20,000 attempts a minute pass. A limit per address needs a limit per account beside it."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "An intruder copies the private key that belongs to a web server's TLS certificate. The administrator plans to ask the certificate authority for a fresh certificate for the same key pair. Is that enough?",
+    "options": [
+      "Yes, provided the fresh certificate has a later expiry date than the one it replaces",
+      "Yes: the fresh certificate has a new serial number, which the stolen private key does not match",
+      "No: the domain name has to be changed as well, because the old name is tied to the stolen key",
+      "No: the intruder holds the private key, so a new key pair is needed and the old certificate revoked"
+    ],
+    "answer": 3,
+    "explanation": "A certificate only vouches for a public key; whoever holds the matching private key can use it. A fresh certificate for the same pair leaves the intruder able to pose as the server, so the pair must be replaced and the old certificate revoked."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A password reset uses a 6-digit code sent by text message. Every code from 000000 to 999999 is equally likely, and the server accepts at most 5 guesses for a code before cancelling it. What is the chance that someone guessing blindly gets a given code right?",
+    "options": [
+      "1 in 20,000",
+      "1 in 200,000",
+      "1 in 5,000,000",
+      "1 in 1,000,000"
+    ],
+    "answer": 1,
+    "explanation": "There are 1,000,000 possible codes and 5 different guesses can be made, so the chance is 5/1,000,000 = 1/200,000."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A data provider has five partner companies. Instead of one key shared by all five, it issues a separate API key to each. What is the main gain when one partner's key leaks?",
+    "options": [
+      "None: five keys leak five times as often, and each leak still affects every partner",
+      "Only that key is revoked, and the other four partners keep working",
+      "The leaked key stops working by itself as soon as it is used from a new address",
+      "The other four keys change automatically to match the replacement"
+    ],
+    "answer": 1,
+    "explanation": "A credential per client keeps the damage of a leak to that one client, and the logs show whose key was used. With a shared key, one leak forces all five partners to change keys at once."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A service protects accounts with a 4-digit PIN and locks an account after 5 wrong PINs in a row. An attacker tries only the 3 most common PINs on each of 10,000 accounts. If 2% of the accounts use one of those 3 PINs, what is the result?",
+    "options": [
+      "About 200 accounts are opened, and the other 9,800 are locked",
+      "About 6 accounts are opened, and no account is locked",
+      "About 200 accounts are opened, and no account is locked",
+      "No account is opened, because the lock stops the attack"
+    ],
+    "answer": 2,
+    "explanation": "2% of 10,000 is 200. Each account sees at most 3 wrong attempts, below the limit of 5, so a per-account lock never triggers; noticing this kind of attack needs limits or alarms across accounts, for example per source address or on the overall failure rate."
+  },
+  {
+    "id": 11,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "As soon as anyone requests a password reset for an email address, a site disables that account's current password until the emailed link is used. What does this allow?",
+    "options": [
+      "Anyone who knows the address can read the reset link that is sent",
+      "Nothing harmful: disabling the password early makes the account safer while the link is on its way",
+      "The owner can never change the password again, because the old one is gone",
+      "Anyone who knows the address can lock the owner out again and again"
+    ],
+    "answer": 3,
+    "explanation": "A reset request is not authenticated: all it takes is knowing an email address. It must therefore change nothing about the account, and the old password keeps working until the person holding the emailed link completes the reset."
+  }
+]

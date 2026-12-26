@@ -1,0 +1,65 @@
+[
+  {
+    "id": 1,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "How would you detect a cycle in a directed graph?",
+    "explanation": "Run depth-first search and give every vertex one of three states: not visited, on the current path, or finished. If the search meets an edge to a vertex that is still on the current path, that is a back edge and the graph has a cycle. Another method is Kahn's algorithm for topological sorting: if it cannot remove every vertex, a cycle exists. Both take O(V + E) time. A common mistake is using a single visited flag as for undirected graphs, which wrongly reports a cycle when two separate paths lead to the same finished vertex."
+  },
+  {
+    "id": 2,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "What are strongly connected components of a directed graph, and how can you find them in linear time?",
+    "explanation": "A strongly connected component is a largest group of vertices in which every vertex can reach every other one by following directed edges. Kosaraju's algorithm finds them with two depth-first searches: the first records vertices in order of finishing time, and the second runs on the reversed graph, taking vertices in decreasing finishing time, so that each search tree is exactly one component. Tarjan's algorithm does it in a single DFS using low-link values and a stack. Both run in O(V plus E). Collapsing each component into a single node turns any directed graph into a DAG, which is useful for problems such as 2-SAT or finding groups of web pages that can all reach each other through links."
+  },
+  {
+    "id": 3,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "When would you use the Bellman-Ford algorithm instead of Dijkstra's, and how does it detect negative cycles?",
+    "explanation": "Bellman-Ford handles edges with negative weights, which Dijkstra's algorithm cannot. It relaxes every edge V - 1 times, because a shortest path without cycles has at most V - 1 edges, so it costs O(V times E), slower than Dijkstra. To detect a negative cycle, run one more round of relaxation: if any distance still decreases, a cycle with negative total weight is reachable and shortest paths are not defined. A practical example is currency exchange: if each edge weight is the negative logarithm of an exchange rate, a negative cycle means an arbitrage loop that ends with more money than it started with."
+  },
+  {
+    "id": 4,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Topological sorting can be done with Kahn's algorithm or with depth-first search. How do you choose between them?",
+    "explanation": "Both run in O(V + E). Kahn's algorithm keeps the in-degree of every vertex, repeatedly removes a vertex with in-degree zero and lowers the counts of its neighbours, so it is iterative and detects a cycle simply because fewer than V vertices get output. It also lets you replace the queue with a priority queue to get the lexicographically smallest order, and processing it level by level shows which tasks can run in parallel. The DFS method outputs vertices in reverse order of finishing, which is short to write, but it needs three colours to detect cycles and its recursion can overflow on a long chain of dependencies. I would use Kahn's algorithm for build or course-scheduling problems, and DFS when I am already running a DFS for something else, such as finding strongly connected components."
+  },
+  {
+    "id": 5,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "How do you decide between breadth-first search and depth-first search for a problem?",
+    "explanation": "If I need the shortest path in an unweighted graph or grid, I use breadth-first search, because it explores nodes in order of distance, so the first time it reaches the target is through a shortest path. Depth-first search suits problems about exploring everything or about structure, such as detecting a cycle, topological sorting, or finding connected components. Both take O(V plus E) time with an adjacency list. Breadth-first search can use a lot of memory on wide graphs because the queue holds a whole level, while recursive depth-first search can overflow the stack on very deep graphs. I state which property of the problem made me choose, because that is what the interviewer is listening for."
+  },
+  {
+    "id": 6,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "What is a bridge in an undirected graph, and how would you find all bridges efficiently?",
+    "explanation": "A bridge is an edge whose removal splits the graph into more connected pieces, like the only road linking a village to the rest of the network. The brute-force way removes each edge and checks connectivity, which costs O(E times (V plus E)). The efficient way is one DFS that records each vertex's discovery time and a low value, the earliest discovery time reachable from its subtree using at most one back edge. A tree edge from u to child v is a bridge exactly when low of v is greater than the discovery time of u, because then nothing below v can reach u or above without that edge. This runs in O(V plus E), and a small change to the same idea finds articulation points."
+  },
+  {
+    "id": 7,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is a minimum spanning tree, and how do Kruskal's and Prim's algorithms build one?",
+    "explanation": "For a connected, undirected, weighted graph, a minimum spanning tree is a set of V - 1 edges that connects all vertices with the smallest possible total weight and contains no cycle. Kruskal's algorithm sorts all edges by weight and adds each one unless it would form a cycle, which it checks with a union-find structure, costing O(E log E). Prim's algorithm grows one tree from a starting vertex, always adding the cheapest edge that reaches a new vertex, using a priority queue in O(E log V). Kruskal suits sparse graphs given as an edge list, while Prim fits well with adjacency lists. A typical use is laying cable or pipes to connect towns at least cost."
+  },
+  {
+    "id": 8,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "What is a union-find (disjoint set) structure, and what makes it fast?",
+    "explanation": "Union-find keeps elements in disjoint groups and supports two operations: find, which returns the representative of an element's group, and union, which merges two groups. Each group is a tree with the representative at the root. Two tricks make it fast: union by rank or size attaches the smaller tree under the larger, and path compression makes every node on a find path point straight to the root. Together they make each operation almost constant time in amortised terms. It is used in Kruskal's algorithm and for tracking connected components as edges are added."
+  },
+  {
+    "id": 9,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Your build tool uses topological sort, but for one project the output contains fewer tasks than the project has. What does that mean, and how would you tell the user what is wrong?",
+    "explanation": "With Kahn's algorithm, a task is output only when all of its dependencies have been output, so tasks left over all still have an unmet dependency. That can only happen if the dependencies contain a cycle, for example A needs B, B needs C and C needs A. A good tool should not just say that a cycle exists but print it. You can run a depth-first search on the remaining tasks with three colours, and when you reach a task that is still on the current path, following the parent pointers back from there gives the exact cycle. Both steps are O(V + E), so the error message costs almost nothing extra."
+  }
+]

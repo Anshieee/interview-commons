@@ -1,0 +1,58 @@
+[
+  {
+    "id": 1,
+    "kind": "tf",
+    "difficulty": 3,
+    "text": "`Square` extends a mutable `Rectangle` and overrides `setWidth` so that it also changes the height. Since every square is a rectangle, this design satisfies the Liskov Substitution Principle.",
+    "answer": false,
+    "explanation": "Code written for `Rectangle` expects the height to stay the same when the width is set. A `Square` breaks that expectation, so it cannot stand in for a `Rectangle`: the principle is about behaviour, not about the names of shapes."
+  },
+  {
+    "id": 2,
+    "kind": "tf",
+    "difficulty": 1,
+    "text": "Separation of concerns means keeping user interface code, business rules and database access together in one module.",
+    "answer": false,
+    "explanation": "It means the opposite: each concern gets its own part of the program, so one can change without disturbing the others."
+  },
+  {
+    "id": 3,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "The call chain `order.getCustomer().getAddress().getCity()` respects the Law of Demeter, because every call in it is a simple getter.",
+    "answer": false,
+    "explanation": "The law says a method should talk only to its immediate collaborators. This chain reaches through `order` into a customer and then an address, tying the caller to the whole structure."
+  },
+  {
+    "id": 4,
+    "kind": "tf",
+    "difficulty": 1,
+    "text": "The Open/Closed Principle says that software entities should be open for extension but closed for modification.",
+    "answer": true,
+    "explanation": "New behaviour should be added by writing new code, such as a new implementation of an interface, and not by editing code that already works."
+  },
+  {
+    "id": 5,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "The Dependency Inversion Principle says that high-level modules should depend directly on the concrete classes of low-level modules.",
+    "answer": false,
+    "explanation": "It says the reverse: both high-level and low-level modules should depend on abstractions, and details should depend on abstractions, not the other way round."
+  },
+  {
+    "id": 6,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "Favouring composition over inheritance lets an object's behaviour be changed at run time by swapping the object it delegates to.",
+    "answer": true,
+    "explanation": "A delegate is held in a field and can be replaced while the program runs. A superclass is fixed when the class is written."
+  },
+  {
+    "id": 7,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "A `switch` on a type code that has to be edited every time a new type appears is a sign that the code is not closed for modification.",
+    "answer": true,
+    "explanation": "Each new type forces a change to existing code. Moving the varying behaviour behind an interface lets a new type arrive as a new class instead."
+  }
+]

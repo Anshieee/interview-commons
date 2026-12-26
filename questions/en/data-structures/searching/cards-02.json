@@ -1,0 +1,72 @@
+[
+  {
+    "id": 1,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "How would you search for a value in a matrix where every row and every column is sorted in increasing order?",
+    "explanation": "Start at the top-right corner. If the value there equals the target, you are done; if it is larger than the target, move left, because everything below in that column is even larger; if it is smaller, move down, because everything to the left in that row is smaller. Each step removes a whole row or column, so the search takes O(m + n) for an m by n matrix. Starting at the top-left does not work, because both moves from there increase the value."
+  },
+  {
+    "id": 2,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "What is ternary search, and why is it not faster than binary search on a sorted array?",
+    "explanation": "Ternary search checks two points that split the range into thirds and throws away the parts that cannot hold the answer. On a sorted array it keeps one third of the range each step, but it needs two comparisons to decide which third, so it makes about 2 times log base 3 of n comparisons. That works out to roughly 1.26 times log base 2 of n, which is more than the log base 2 of n comparisons binary search needs by halving with one comparison. So for plain searching, binary search always wins. Ternary search is still useful for finding the maximum or minimum of a unimodal function over real numbers, where it discards one third each step; on an integer array with a single peak, a binary search comparing a[mid] with a[mid + 1] does that job more cheaply."
+  },
+  {
+    "id": 3,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Binary search is O(log n) and linear search is O(n). Why can linear search still be faster on a sorted array of 16 items?",
+    "explanation": "Big-O describes growth for large inputs, and at 16 items the constant factors decide. Binary search needs about four comparisons, but each one jumps to a position the processor cannot predict, so it often pays for mispredicted branches. Linear search walks memory in order, which the cache and branch predictor handle very well, and compilers can even compare several elements at once with vector instructions. If the wanted item is usually near the front, linear search also stops after one or two steps. Many libraries therefore switch to a linear scan inside small ranges, but the crossover point depends on the hardware, so I would measure rather than guess."
+  },
+  {
+    "id": 4,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What are the common mistakes when writing binary search?",
+    "explanation": "The first is computing the middle as (low + high) / 2, which can overflow in languages with fixed-size integers; low + (high - low) / 2 is safe. The second is mismatching the loop condition with the bounds: if high starts at the last index the loop should run while low <= high, and the updates must be low = mid + 1 and high = mid - 1, otherwise the range may stop shrinking and the loop runs forever. You also have to handle an empty array and a value that is not present. Finally, binary search only works on sorted data; on an unsorted array it gives wrong answers without any error."
+  },
+  {
+    "id": 5,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "How would you find the first occurrence of a value in a sorted array with duplicates, and why is plain binary search not enough?",
+    "explanation": "Plain binary search stops at any position where the value matches, which could be in the middle of a run of duplicates. To get the first occurrence, when you find a match you record it and keep searching in the left half, or equivalently search for the first index whose value is greater than or equal to the target. For 1, 2, 2, 2, 5 and target 2 the answer is index 1, not index 2 where plain search might land. It is still O(log n), whereas finding any match and walking left could take O(n) if the whole array is one value. The same idea, run for the first value greater than the target, gives the count of a value as the difference of two positions."
+  },
+  {
+    "id": 6,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Explain the idea of binary searching on the answer to a junior, using a concrete problem.",
+    "explanation": "Sometimes you cannot search inside an array, but you can search over the possible answers if a yes-or-no check on a candidate answer is monotonic. Take the problem of shipping packages within d days: you want the smallest truck capacity that works. If capacity c is enough, every larger capacity is also enough, so the answers form a line of no, no, no, yes, yes, yes. You binary search capacity between the heaviest package and the total weight, and for each middle value you simulate loading greedily in O(n) to see if it fits in d days. That costs O(n log S) where S is the total weight, much better than trying every capacity one by one. The key thing to say aloud is why the check is monotonic, because without that the binary search is not valid."
+  },
+  {
+    "id": 7,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "When binary searching over real numbers, for example to compute a square root, why might you run a fixed number of iterations instead of looping until high minus low is less than a small epsilon?",
+    "explanation": "Floating-point numbers have only about 15 to 16 significant digits, so near large values neighbouring doubles are far apart; around 10 to the 12 the gap is about 0.0001. If epsilon is 10 to the minus 9, the interval can never become that small, the midpoint ends up equal to low or high, and the loop runs forever. A fixed number of iterations always ends, and each one halves the interval, so 100 iterations shrink it by a factor of 2 to the 100, which reaches full double precision for any range a normal problem uses. Another option is a relative tolerance that scales with the size of the answer. The fixed-count loop is the simplest to get right in an interview."
+  },
+  {
+    "id": 8,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "How would you binary search in a sorted list whose length you do not know, such as a huge stream or an API that only returns the element at a given index?",
+    "explanation": "You cannot pick a middle without an upper bound, so first find one with exponential search. Check index 1, then 2, 4, 8 and so on, doubling until the element there is greater than or equal to the target or the index runs past the end. If the target lies at position p, this takes about log p steps, and the target is now known to lie between the last two indices checked. Then run an ordinary binary search inside that range, which costs another O(log p). So the total is O(log p), which depends on the target's position rather than the full length; this also makes it a good choice when the target is likely to be near the front."
+  },
+  {
+    "id": 9,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "How would you find a peak element in an array, meaning one that is not smaller than its neighbours, in less than linear time?",
+    "explanation": "Use binary search. Look at the middle element; if its right neighbour is larger, a peak must exist to the right, because the values either keep rising to the end of the array or turn down somewhere, and either way there is a peak. Otherwise a peak exists at the middle or to its left. Halving the range each time gives O(log n). It finds some peak, not necessarily the highest one, which is enough for the question as asked."
+  },
+  {
+    "id": 10,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "An ad server must pick an ad at random, but each ad has a weight, so an ad with weight 5 should be shown five times as often as one with weight 1. How would you implement this efficiently?",
+    "explanation": "Build an array of prefix sums of the weights, then draw a random number r from 0 up to the total weight and find the first prefix sum greater than r with binary search. Each ad owns a range of width equal to its weight, so it is picked with the right probability, at O(n) to build and O(log n) per pick. If the weights never change and you make huge numbers of picks, the alias method gives O(1) per pick after O(n) setup. If weights change often, a Fenwick tree holds the prefix sums and allows both updates and picks in O(log n). The naive approach of copying each ad into a list as many times as its weight wastes memory and fails for fractional weights."
+  }
+]

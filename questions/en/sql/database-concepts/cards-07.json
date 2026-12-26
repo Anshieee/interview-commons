@@ -1,0 +1,72 @@
+[
+  {
+    "id": 1,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "An order touches the orders, payments and inventory services, each with its own database. Would you use two-phase commit or a saga?",
+    "explanation": "Two-phase commit makes all databases commit or all roll back together, which gives true atomicity, but it needs every database to support it, holds locks while waiting for the slowest participant and blocks if the coordinator fails at the wrong moment. A saga splits the work into local transactions in each service, and if a later step fails, it runs compensating actions, such as refunding the payment and releasing the reserved stock. Sagas keep the services independent and available, but the data is temporarily inconsistent and every step needs a well-designed undo. Across separately owned services, especially with external systems like a payment gateway that cannot join a two-phase commit at all, a saga is the usual choice. Two-phase commit still fits within one system where a few databases are tightly controlled together."
+  },
+  {
+    "id": 2,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is the three-schema architecture, and what is data independence?",
+    "explanation": "The three-schema architecture describes a database at three levels: the external level, which is the views different users see; the conceptual or logical level, which is the full set of tables, columns and relationships; and the internal or physical level, which is how the data is actually stored on disk with files and indexes. Data independence means you can change one level without rewriting the level above it. Physical data independence lets you add an index or move files to faster storage without changing any query. Logical data independence, which is harder to achieve, lets you add a column or split a table while views keep existing applications working."
+  },
+  {
+    "id": 3,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "When is it reasonable to store JSON in a column of a relational database, and when is it a mistake?",
+    "explanation": "JSON columns are reasonable for data that is genuinely flexible and mostly read and written as a whole, such as user preferences, raw payloads received from a payment gateway, or optional attributes that differ widely between product types. Modern databases like PostgreSQL with JSONB can index paths inside the JSON and query them, so this need not be slow. It becomes a mistake when the JSON holds fields you regularly filter, join, sort or aggregate on, or values that should be protected by constraints, such as a customer id that must reference a real customer. Those belong in proper columns with types, foreign keys and NOT NULL rules. A practical middle path is real columns for the core, frequently used fields and a JSON column for the long tail."
+  },
+  {
+    "id": 4,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "What is SQL injection, and how do you prevent it?",
+    "explanation": "SQL injection is an attack where user input is pasted directly into an SQL statement, so specially crafted input changes the meaning of the query. For example, typing ' OR '1'='1 into a login form could make a badly built query return every user. The main defence is to use parameterised queries (prepared statements), where the query text and the user's values are sent separately and the values are never treated as SQL. Validating input and giving the application's database account only the permissions it needs add further protection."
+  },
+  {
+    "id": 5,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "Inserts into your orders table suddenly fail with an \"out of range\" error on the primary key. What has happened, and how do you fix it?",
+    "explanation": "The primary key is most likely a signed 32-bit integer with auto-increment, and the counter has reached its maximum of about 2.1 billion. This can happen sooner than the row count suggests, because failed inserts, rolled-back transactions and some bulk operations use up IDs without leaving rows. The fix is to change the column, and every foreign key that references it, to a 64-bit bigint type. On a large table that change can lock or rewrite the table for a long time, so it needs careful planning with an online schema change tool. The lesson is to use bigint for IDs of fast-growing tables from the start and to monitor how close counters are to their limit."
+  },
+  {
+    "id": 6,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is a soft delete, and what are its drawbacks?",
+    "explanation": "A soft delete marks a row as deleted, for example by setting a deleted_at timestamp, instead of actually removing it. It makes undo and auditing easy and keeps related records such as old invoices intact. The drawback is that every query must remember to filter out deleted rows, and a single missed filter shows deleted data to users. It also complicates unique constraints, because a deleted user's email still blocks a new account with the same email unless the constraint ignores deleted rows. Tables also keep growing, so you may still need an archiving job, and privacy rules may require some data to be truly removed."
+  },
+  {
+    "id": 7,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "A reporting team needs access to the employees table, but must not see salaries. How would you give them access?",
+    "explanation": "One option is a view that selects every column except salary, with SELECT permission granted on the view and none on the base table. The other is column-level privileges, for example GRANT SELECT (id, name, department) ON employees TO reporting, which most databases support. A view is more flexible: it can also hide rows, rename columns or join other tables, and the reports keep working if the table changes. Column privileges are simpler when you only need to hide a column or two, but SELECT * will then fail for that user, which can confuse tools. For row-level limits, such as each manager seeing only their own department, PostgreSQL also offers row-level security policies."
+  },
+  {
+    "id": 8,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "When would you use a hash index instead of a B-tree index?",
+    "explanation": "A hash index stores keys by their hash value, so it is very fast for exact equality lookups such as finding a session by its ID, usually in constant time. A B-tree index keeps keys in sorted order, so it supports equality as well as range queries, sorting, prefix searches and finding the minimum or maximum. Because hashing destroys order, a hash index cannot help with a condition like price BETWEEN 100 AND 500 or with ORDER BY. In practice B-trees are the default because they handle almost every query pattern well, and a hash index is chosen only when the workload is purely equality lookups on a hot column."
+  },
+  {
+    "id": 9,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is the difference between row-level and table-level locking, and what is lock escalation?",
+    "explanation": "Row-level locking locks only the rows a transaction touches, so many users can work on different rows of the same table at once, at the cost of managing many small locks. Table-level locking locks the whole table, which is cheap to manage but forces other transactions to wait even when they want completely different rows. Lock escalation is when the database converts many row locks held by one transaction into a single table lock to save memory. It helps the database but can suddenly block other users, for example when a bulk update touching a large share of a table escalates and stops every other writer. Breaking large updates into smaller batches is a common way to avoid it."
+  },
+  {
+    "id": 10,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "A script needs to process ten million rows from a query. Would you fetch all rows into memory, use a server-side cursor, or page through them? Explain the trade-offs.",
+    "explanation": "Fetching everything at once is simplest, but ten million rows can easily exceed the script's memory, and the default in many drivers is to download the whole result before giving you the first row. A server-side cursor lets the database keep the result and send rows in batches, say 5,000 at a time, so memory stays flat, but the transaction stays open for the whole run, which holds back cleanup in an MVCC database and ties up a connection. Paging by key, such as WHERE id > last_id ORDER BY id LIMIT 5000, uses short independent queries, so the job can be stopped and resumed, but it does not see a single frozen snapshot of the data. For a long batch job I usually choose key-based paging, and a cursor when I need one consistent snapshot and the run is not too long."
+  }
+]

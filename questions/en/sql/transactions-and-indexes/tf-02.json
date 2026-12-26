@@ -1,0 +1,66 @@
+[
+  {
+    "id": 1,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "In a B+ tree index, pointers to the data records are held only in the leaf nodes, and the leaves are linked together so that a range can be scanned in key order.",
+    "answer": true,
+    "explanation": "Internal nodes of a B+ tree hold only keys that guide the search. All record pointers sit in the leaves, which are chained, so a range query finds its first key and then walks along the leaves."
+  },
+  {
+    "id": 2,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "The C in ACID means that every replica of the data shows the same value at the same moment.",
+    "answer": false,
+    "explanation": "That is the consistency of the CAP theorem. In ACID, consistency means each transaction takes the database from one state that satisfies its integrity constraints to another such state."
+  },
+  {
+    "id": 3,
+    "kind": "tf",
+    "difficulty": 1,
+    "text": "Two transactions can hold a shared lock on the same row at the same time, but an exclusive lock cannot be granted while another transaction holds any lock on that row.",
+    "answer": true,
+    "explanation": "Shared (read) locks are compatible with one another, so many readers can proceed together. An exclusive (write) lock is compatible with nothing, shared or exclusive."
+  },
+  {
+    "id": 4,
+    "kind": "tf",
+    "difficulty": 1,
+    "text": "A table can have at most one clustered index, because its rows can be stored in only one physical order.",
+    "answer": true,
+    "explanation": "A clustered index decides the order in which the rows themselves are stored, and there can be only one such order. Any number of non-clustered indexes can then point into it."
+  },
+  {
+    "id": 5,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "The schedule r1(X), r2(X), w1(Y), w2(Z) is not conflict serializable, because both transactions read X.",
+    "answer": false,
+    "explanation": "Two reads of the same item do not conflict; a conflict needs at least one write on a shared item. Here the writes touch different items, so the precedence graph has no edges and the schedule is conflict serializable."
+  },
+  {
+    "id": 6,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "Two-phase locking guarantees that the transactions using it can never deadlock.",
+    "answer": false,
+    "explanation": "Two-phase locking guarantees conflict serializability, not freedom from deadlock. Two transactions can each hold a lock the other needs, so deadlocks must still be detected or prevented."
+  },
+  {
+    "id": 7,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "A condition such as `WHERE UPPER(name) = 'LI'` generally cannot use an ordinary index on `name`, because the index is ordered by the stored values and not by the function's results.",
+    "answer": true,
+    "explanation": "The DBMS would have to apply the function to every entry before comparing, which means a scan. The cure is to compare the bare column, or to build an index on the expression itself where the system offers that."
+  },
+  {
+    "id": 8,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "The last statement below succeeds: the two matching rows already in the table are left alone, and only later duplicates are refused.\n```sql\nCREATE TABLE Guest (email VARCHAR(60));\nINSERT INTO Guest VALUES ('kim@example.org'), ('kim@example.org');\nCREATE UNIQUE INDEX one_email ON Guest (email);\n```",
+    "answer": false,
+    "explanation": "A unique index must hold for every row, so it cannot be built while duplicates exist. The CREATE UNIQUE INDEX fails until one of the matching rows is removed or changed."
+  }
+]

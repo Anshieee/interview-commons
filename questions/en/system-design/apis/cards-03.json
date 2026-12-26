@@ -1,0 +1,65 @@
+[
+  {
+    "id": 1,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "How should a REST API report errors to the client?",
+    "explanation": "It should use the correct HTTP status code and also return a consistent error body that a program and a person can both read. The status code gives the category, such as 400 for invalid input, 404 for a missing resource, 409 for a conflict and 500 for a server fault. The body, usually JSON, should carry a stable machine-readable error code, a human-readable message and, for validation errors, which fields failed and why. It should never leak stack traces or database details. A frequent mistake is returning 200 OK with an error message inside, which breaks clients, caches and monitoring that rely on status codes."
+  },
+  {
+    "id": 2,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "Your service calls another API that is sometimes slow or fails. How do you call it safely?",
+    "explanation": "First, always set a timeout, because a call that hangs ties up a thread or connection and can bring your own service down. Second, retry only failures that are likely to be temporary, such as timeouts, 503 or 429, and only for requests that are safe to repeat or carry an idempotency key. Retries should use exponential backoff with random jitter, waiting longer each time and spreading clients out, so that thousands of clients do not hit the struggling service at the same moment. If failures continue, a circuit breaker stops calling it for a while and returns a fallback or a clear error. Without these, retries can multiply the load and turn a small outage into a large one."
+  },
+  {
+    "id": 3,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is the difference between offset-based and cursor-based pagination in an API?",
+    "explanation": "Offset pagination asks for a page by position, such as limit 20 and offset 40, which is simple and lets users jump to any page number. Its weaknesses are that the database must skip all the earlier rows, which gets slow deep into a large list, and that items added or deleted between requests make rows repeat or go missing. Cursor pagination returns an opaque cursor, usually based on the last item's sorted key such as its creation time and ID, and the next request asks for items after that cursor. It stays fast and stable while data changes, but you cannot jump straight to page 50. Feeds and infinite scroll usually use cursors, while admin tables with page numbers often use offsets."
+  },
+  {
+    "id": 4,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is an API gateway, and what does it do?",
+    "explanation": "An API gateway is a single entry point that sits in front of many backend services and routes each request to the right one. Because every request passes through it, it is a natural place for cross-cutting work such as authentication, rate limiting, TLS termination, request logging and metrics, and sometimes caching or combining responses from several services. This keeps each service simpler and gives clients one stable address. The cost is an extra network hop and a component that must be highly available, since if the gateway goes down, everything behind it is unreachable."
+  },
+  {
+    "id": 5,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What are the common ways to version a REST API, and what are their trade-offs?",
+    "explanation": "The most common way is a version in the URL path, such as /v1/orders, which is easy to see in logs, easy to test in a browser and easy to route at a gateway. Its downside is that the version is not really part of the resource's identity, and clients must change every URL to upgrade. Another way is a request header or a media type, such as Accept: application/vnd.shop.v2+json, which keeps URLs clean but is harder to test and easy to forget. Some public APIs use date-based versions pinned per account, so old clients keep working while new ones get the latest behaviour. Whatever you choose, the bigger task is to avoid breaking changes in the first place and to announce a clear end-of-life date for old versions."
+  },
+  {
+    "id": 6,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "When a client deletes a record through your API, should the server soft-delete it or hard-delete it?",
+    "explanation": "A hard delete removes the row, which keeps tables small and is required when the law or the user demands that data really be erased. A soft delete sets a field like deleted_at and hides the row from normal queries, so you can restore mistakes, keep history for audits and avoid breaking foreign keys from old orders or invoices. The cost of soft delete is that every query must remember to filter out deleted rows, unique constraints such as one email per account need care, and the table keeps growing. From the client's side both should look the same: DELETE returns 204, and a later GET returns 404. Many systems soft-delete first and permanently purge after a fixed period, such as thirty days."
+  },
+  {
+    "id": 7,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Should you write the OpenAPI specification first and generate code from it, or write the code first and generate the specification?",
+    "explanation": "In a spec-first approach, the team agrees on the OpenAPI file before coding, so frontend and mobile developers can build against a mock server while the backend is written, and design problems are caught while they are cheap to fix. The cost is keeping the code honest to the spec, which usually needs generated server stubs or contract tests. In a code-first approach, the specification is generated from annotations or type hints in the code, as FastAPI does, so it always matches what actually runs. The risk is that the API design is shaped by whatever was easiest to code, and changes reach other teams only after they are built. Public APIs with many consumers often benefit from spec-first, while a small team building its own frontend usually finds code-first faster."
+  },
+  {
+    "id": 8,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "Two users edit the same record through your API at the same time. How can the API stop one from silently overwriting the other's change?",
+    "explanation": "This is the lost update problem, and the standard API answer is optimistic concurrency control using ETags. When a client reads the record, the response includes an ETag that stands for the current version, often a version number from the database. When the client sends its update, it includes that value in an If-Match header. The server performs the update only if the stored version still matches, otherwise it rejects the request with 412 Precondition Failed. The second client then reloads the latest data, merges or shows the conflict to the user and tries again. This avoids holding database locks while a person is editing a form."
+  },
+  {
+    "id": 9,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Should a REST API wrap every response in an envelope such as data and meta, or return the resource directly?",
+    "explanation": "Returning the resource directly, for example a JSON object for one order or an array for a list, is simple and uses HTTP itself for status and headers such as Link for pagination. An envelope puts the result under a data field with siblings like meta for pagination counts or errors, which gives you room to add information later without breaking clients. A bare top-level array is the hardest to extend, because you cannot add a total or a next cursor beside it without changing its shape. A common choice is to return single resources directly and wrap lists in an object with data and paging fields. What matters most is consistency, so clients can write one piece of code that handles every endpoint."
+  }
+]

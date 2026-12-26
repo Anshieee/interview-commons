@@ -1,0 +1,90 @@
+[
+  {
+    "id": 1,
+    "kind": "num",
+    "difficulty": 2,
+    "text": "A subnet's first address is 10.6.32.0 and its last address is 10.6.39.255. What is its prefix length? Type only the number after the slash.",
+    "answer": 21,
+    "explanation": "The third octet runs from 32 to 39, so the subnet holds 8 × 256 = 2,048 = $2^{11}$ addresses. That leaves 32 - 11 = 21 network bits."
+  },
+  {
+    "id": 2,
+    "kind": "num",
+    "difficulty": 2,
+    "text": "A PAT router has one public address and tells connections apart by giving each a different source port from 1,024 to 65,535. How many connections to one and the same server address and port can it carry at once?",
+    "answer": 64512,
+    "unit": "connections",
+    "explanation": "Each connection to that server needs its own source port, and 65,535 - 1,024 + 1 = 64,512 ports are on offer."
+  },
+  {
+    "id": 3,
+    "kind": "num",
+    "difficulty": 2,
+    "text": "A home gets the IPv6 prefix 2001:db8:4:700::/56 from its provider. How many /64 subnets can be made from it?",
+    "answer": 256,
+    "unit": "subnets",
+    "explanation": "64 - 56 = 8 bits are free for numbering subnets, and $2^8 = 256$."
+  },
+  {
+    "id": 4,
+    "kind": "num",
+    "difficulty": 1,
+    "text": "Written in full, an IPv6 address is a row of groups separated by colons, and each group holds 16 bits. How many groups are there?",
+    "answer": 8,
+    "unit": "groups",
+    "explanation": "128 bits ÷ 16 bits per group = 8 groups of four hexadecimal digits."
+  },
+  {
+    "id": 5,
+    "kind": "num",
+    "difficulty": 1,
+    "text": "In the old classful scheme a class B network kept 16 bits for hosts. How many usable host addresses did one class B network have?",
+    "answer": 65534,
+    "unit": "hosts",
+    "explanation": "$2^{16} - 2 = 65534$: all 65,536 combinations of the 16 host bits, less the network and broadcast addresses."
+  },
+  {
+    "id": 6,
+    "kind": "num",
+    "difficulty": 3,
+    "text": "192.168.0.0/16 is cut into /26 subnets, numbered 1, 2, 3 and so on from the lowest. What is the number of the subnet that holds 192.168.5.200?",
+    "answer": 24,
+    "explanation": "192.168.5.200 is 5 × 256 + 200 = 1,480 addresses above the start. Each /26 holds 64 addresses and 1,480 ÷ 64 = 23 remainder 8, so 23 whole subnets lie below it and it is in the 24th."
+  },
+  {
+    "id": 7,
+    "kind": "num",
+    "difficulty": 1,
+    "text": "A provider owns one IPv4 block with a /17 prefix. Counting every address in it, usable or not, how many addresses is that?",
+    "answer": 32768,
+    "unit": "addresses",
+    "explanation": "A /17 leaves 32 - 17 = 15 bits free, and $2^{15} = 32768$."
+  },
+  {
+    "id": 8,
+    "kind": "num",
+    "difficulty": 2,
+    "text": "The address 2001:0db8:0000:0000:0000:0000:0000:0042 is written in its shortest correct form. How many hexadecimal digits does that form contain?",
+    "answer": 9,
+    "unit": "digits",
+    "explanation": "Dropping leading zeros and replacing the run of zero groups with a double colon gives 2001:db8::42, which has 4 + 3 + 2 = 9 digits."
+  },
+  {
+    "id": 9,
+    "kind": "num",
+    "difficulty": 1,
+    "text": "Noor's home router serves the subnet 192.168.4.0/25. Leaving out the network and broadcast addresses, how many host addresses does this subnet have?",
+    "answer": 126,
+    "unit": "hosts",
+    "explanation": "A /25 leaves 7 host bits: $2^7 - 2 = 126$ once the network and broadcast addresses are taken away."
+  },
+  {
+    "id": 10,
+    "kind": "num",
+    "difficulty": 3,
+    "text": "Four subnets must hold 300, 120, 60 and 25 hosts, each in the smallest subnet that fits. Once every host has an address, how many usable host addresses are still free in the four subnets together?",
+    "answer": 223,
+    "unit": "addresses",
+    "explanation": "The subnets are /23, /25, /26 and /27 with 510, 126, 62 and 30 usable addresses. The spare ones are 210 + 6 + 2 + 5 = 223."
+  }
+]

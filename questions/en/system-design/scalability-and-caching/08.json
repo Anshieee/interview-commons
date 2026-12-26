@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A read costs 1 ms on a cache hit and 41 ms on a miss (the cache check plus the database query). What is the lowest hit ratio that keeps the average read at 5 ms or less?",
+    "options": [
+      "80%",
+      "90%",
+      "88%",
+      "95%"
+    ],
+    "answer": 1,
+    "explanation": "With hit ratio h the average is h × 1 + (1 − h) × 41 = 41 − 40h. Setting 41 − 40h = 5 gives h = 0.9, so 90%; at 88% the average is 5.8 ms."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A cache in front of a database has a hit ratio of 96%. After a change to the way keys are built the hit ratio falls to 88%, with the same total number of reads. What happens to the number of reads that reach the database?",
+    "options": [
+      "It doubles",
+      "It rises by about 8%",
+      "It rises by about 9%",
+      "It triples"
+    ],
+    "answer": 3,
+    "explanation": "The database sees the misses, which go from 4% of reads to 12% of reads: three times as many. A small drop in a high hit ratio is a large rise in database load."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A profile cache holds 3 entries. From empty, profiles are requested in the order ana, bo, chen, ana, ana, dev, eli, and each missing profile is stored. Under which eviction policy is `ana` no longer in the cache at the end?",
+    "options": [
+      "FIFO, but not LRU or LFU",
+      "LFU, but not LRU or FIFO",
+      "LRU and FIFO, but not LFU",
+      "LRU, but not FIFO or LFU"
+    ],
+    "answer": 0,
+    "explanation": "FIFO evicts `ana` when `dev` arrives, because `ana` was stored first. Under LRU the two later reads make `ana` the most recently used, and under LFU it has 3 uses against 1 for the others, so both keep it."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Twenty keys have the hash values 0, 1, 2 and so on up to 19. They are placed on servers by `hash mod N`. When N grows from 4 to 5, how many of the twenty keys end up on a different server?",
+    "options": [
+      "10",
+      "5",
+      "16",
+      "4"
+    ],
+    "answer": 2,
+    "explanation": "A key stays only if `hash mod 4` equals `hash mod 5`, which is true for 0, 1, 2 and 3 alone. The other 16 keys move, which is why plain modulo placement suits a cluster that never changes size."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A stateless API server can serve 500 requests per second at full load, but the team keeps each server at no more than 60% of that. The expected peak is 4,200 requests per second. What is the smallest number of servers that meets the rule?",
+    "options": [
+      "9",
+      "7",
+      "14",
+      "15"
+    ],
+    "answer": 2,
+    "explanation": "60% of 500 is 300 requests per second per server, and 4,200 / 300 = 14 exactly. Dividing by the full 500 gives 8.4, which ignores the 60% rule."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A dashboard reads one key exactly every 40 seconds. On a miss it reloads the value and caches it with a TTL of 30 seconds, counted from the reload. After the first read, what share of the reads are cache hits?",
+    "options": [
+      "75%",
+      "100%",
+      "25%",
+      "0%"
+    ],
+    "answer": 3,
+    "explanation": "Each entry expires 30 seconds after it is stored, and the next read comes 40 seconds after, so every read finds the entry gone. A TTL shorter than the gap between reads gives no hits at all."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A service uses cache-aside, deletes the cache key after each database write, and gives entries a TTL of 300 seconds. The steps happen in this order:\n| Step | Action |\n| --- | --- |\n| 1 | A reader misses the cache and reads 10 from the database |\n| 2 | A writer changes the database value to 20 |\n| 3 | The writer deletes the cache key |\n| 4 | The reader stores 10 in the cache |\nWith no further writes, what do later readers get?",
+    "options": [
+      "10, for up to 300 seconds, although the database holds 20",
+      "20, because the writer deleted the out-of-date entry",
+      "A miss on every read, because the key was deleted",
+      "10 for ever, because nothing can remove the entry now"
+    ],
+    "answer": 0,
+    "explanation": "The delete in step 3 came before the reader stored its old value in step 4, so the cache holds 10 while the database holds 20. Nothing corrects it until the TTL removes the entry, up to 300 seconds later."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "With the cache-aside pattern, a read finds nothing in the cache. What happens next?",
+    "options": [
+      "The cache fetches the value from the database by itself and hands it back",
+      "The application reads the database itself and then stores the value in the cache",
+      "The database pushes the value into the cache before it answers",
+      "The application returns an error until some writer fills the cache"
+    ],
+    "answer": 1,
+    "explanation": "In cache-aside the application does the work: on a miss it queries the database and then puts the result in the cache for later reads. A cache that loads the value by itself is the read-through pattern."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Plan X is one large server that is up 99.9% of the time. Plan Y is two smaller servers behind a load balancer; each is up 99% of the time, they fail independently, and either one can carry the whole load alone. Leaving the load balancer out of the sum, which plan is up more of the time?",
+    "options": [
+      "Plan X, at 99.9%, because Plan Y reaches only 98.01%",
+      "Plan Y, at 99.99%",
+      "Plan Y, at 99.5%",
+      "Neither: both are up 99.9% of the time"
+    ],
+    "answer": 1,
+    "explanation": "Plan Y is down only when both servers are down together: 0.01 × 0.01 = 0.0001, so it is up 99.99% of the time. 98.01% would be the chance that both are up, which is not needed here."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A service must carry a peak of 12,000 requests per second even if one of its three zones goes down completely. Servers are split equally over the three zones, and each server handles 1,000 requests per second. What is the smallest total number of servers?",
+    "options": [
+      "24",
+      "36",
+      "12",
+      "18"
+    ],
+    "answer": 3,
+    "explanation": "With one zone lost, the other two must carry 12,000 between them, 6,000 each, which takes 6 servers per zone. Three zones of 6 make 18; 12 servers would leave only 8 running after a zone is lost."
+  }
+]

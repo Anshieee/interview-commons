@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "The sales-tax rate of 20% is written into three functions. Which principle does this break?\n```python\ndef shelf_price(net):\n    return round(net * 1.2, 2)\n\ndef invoice_total(lines):\n    return round(sum(l.net for l in lines) * 1.2, 2)\n\ndef refund_amount(net):\n    return round(net * 1.2, 2)\n```",
+    "options": [
+      "YAGNI",
+      "Keep it simple (KISS)",
+      "Don't repeat yourself (DRY)",
+      "Liskov substitution principle"
+    ],
+    "answer": 2,
+    "explanation": "One piece of knowledge, the tax rate, has three homes. When the rate changes, all three must be found and edited, and missing one gives inconsistent prices."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Module A holds `parse_date`, `format_date` and `days_between`. Module B, named `misc`, holds `resize_image`, `hash_password` and `parse_date`. Which statement is right?",
+    "options": [
+      "A is more cohesive than B",
+      "Both have the same cohesion, because each holds three functions",
+      "B is more cohesive than A",
+      "A is more tightly coupled than B, because its functions are related"
+    ],
+    "answer": 0,
+    "explanation": "Cohesion measures how closely the parts of one module belong together. Everything in A is about dates, while the contents of B have nothing in common."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "`class ReadOnlyCache extends Cache` inherits 12 methods. It uses `get`, and it overrides `put`, `remove`, `clear` and seven others to do nothing or to throw. Which smell is this?",
+    "options": [
+      "Data Clumps",
+      "Speculative Generality",
+      "Refused Bequest",
+      "Feature Envy"
+    ],
+    "answer": 2,
+    "explanation": "A subclass that rejects most of what it inherits has a Refused Bequest: the inheritance is not a true is-a relationship. Holding a `Cache` and exposing only `get` would be a better fit."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "The business layer depends on this interface so that storage can be swapped, and a file-based store is now needed. Which part of the dependency inversion principle does the interface break?\n```java\ninterface ReportStore {\n    void save(Report report, java.sql.Connection conn);\n}\n```",
+    "options": [
+      "Subtypes must be usable wherever their base type is expected",
+      "High-level modules should never call low-level modules at run time",
+      "Abstractions should not depend on details",
+      "Every interface should declare exactly one method"
+    ],
+    "answer": 2,
+    "explanation": "The interface mentions a database connection, a detail of one kind of storage, so a file-based store cannot implement it sensibly. An abstraction must be stated in terms that every implementation can honour."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A subclass overrides `read`. Which override compiles, in keeping with the idea that a subtype must not surprise callers with new kinds of failure? Assume the needed imports.\n```java\nclass Reader {\n    void read() throws IOException { }\n}\n```",
+    "options": [
+      "`int read() throws IOException { return 0; }`",
+      "`void read() throws Exception { }`",
+      "`void read() throws IOException, SQLException { }`",
+      "`void read() throws FileNotFoundException { }`"
+    ],
+    "answer": 3,
+    "explanation": "`FileNotFoundException` is a subclass of `IOException`, so callers that handle `IOException` are still safe. An override may not declare broader or unrelated checked exceptions, and it may not change `void` to `int`."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Each row shows what one module imports.\n| Module | Imports |\n| --- | --- |\n| web | sales, login |\n| sales | store, login |\n| login | store |\n| charts | sales, store |\n| store | nothing |\nInstability is outgoing / (incoming + outgoing), counting modules. Which module has instability 0.5?",
+    "options": [
+      "store",
+      "sales",
+      "web",
+      "login"
+    ],
+    "answer": 1,
+    "explanation": "`sales` imports 2 modules and is imported by 2 (`web` and `charts`), giving $2 / (2 + 2) = 0.5$. `login` gives $1 / 3$, `store` gives 0, and `web` and `charts` give 1."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Which statement about this code is right?\n```java\nclass Shape {\n    Shape copy() { return new Shape(); }\n}\n\nclass Circle extends Shape {\n    @Override\n    Circle copy() { return new Circle(); }\n}\n```",
+    "options": [
+      "It compiles, and it respects Liskov substitution: a caller expecting a `Shape` still gets one",
+      "It compiles, but it breaks Liskov substitution because the return type changed",
+      "It does not compile, because an override must keep exactly the same return type",
+      "It compiles only if `copy` is declared `static`"
+    ],
+    "answer": 0,
+    "explanation": "Java allows an override to return a subtype of the original return type (a covariant return). Every `Circle` is a `Shape`, so the override promises at least as much as the base method did."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Which refactoring fits this method best?\n```python\nclass Invoice:\n    def shipping_label(self):\n        c = self.customer\n        return \", \".join([c.name, c.street, c.city, c.postcode])\n```",
+    "options": [
+      "Extract Superclass for `Invoice` and `Customer`",
+      "Introduce Null Object for `customer`",
+      "Inline Method: copy the body into every caller",
+      "Move Method: build the label in `Customer` and let `Invoice` ask for it"
+    ],
+    "answer": 3,
+    "explanation": "The method uses four fields of `Customer` and none of `Invoice`, which is the Feature Envy smell. Behaviour belongs with the data it works on, so the method moves to `Customer`."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "The same six values travel together through many functions. Which smell is this, and which refactoring answers it?\n```python\ndef book_room(room, start_year, start_month, start_day,\n              end_year, end_month, end_day): ...\n\ndef price_stay(rate, start_year, start_month, start_day,\n               end_year, end_month, end_day): ...\n\ndef overlaps(start_year, start_month, start_day,\n             end_year, end_month, end_day, other): ...\n```",
+    "options": [
+      "Shotgun Surgery; Inline Class",
+      "Data Clumps; Introduce Parameter Object, such as a `DateRange`",
+      "Feature Envy; Move Method",
+      "Refused Bequest; Replace Inheritance with Delegation"
+    ],
+    "answer": 1,
+    "explanation": "Values that always appear together are a Data Clump and deserve to be one object. A `DateRange` shortens every signature and gives behaviour such as `overlaps` a natural home."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "`ProductCatalog` is edited when a new database is adopted, again when a new pricing rule arrives, and again when the export format changes. No other class is touched by those changes. Which smell is this, and which principle does it point to?",
+    "options": [
+      "Shotgun Surgery; the open-closed principle",
+      "Divergent Change; the single responsibility principle",
+      "Divergent Change; the Liskov substitution principle",
+      "Shotgun Surgery; the single responsibility principle"
+    ],
+    "answer": 1,
+    "explanation": "One class changing for several unrelated reasons is Divergent Change, the mirror image of Shotgun Surgery, where one reason touches many classes. It shows the class has more than one responsibility and should be split."
+  }
+]

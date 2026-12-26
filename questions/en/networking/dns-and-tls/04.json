@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Kwame moves his company's email to an outside mail provider. Which DNS record tells other mail servers which hosts accept mail for his domain?",
+    "options": [
+      "PTR",
+      "CNAME",
+      "TXT",
+      "MX"
+    ],
+    "answer": 3,
+    "explanation": "A sending mail server looks up the MX (mail exchanger) records of the recipient's domain to find the hosts that take its mail."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does the server's Certificate message give the client during a TLS handshake?",
+    "options": [
+      "The symmetric session key that will encrypt the page data",
+      "The server's private key, encrypted so that only the client can read it",
+      "A list of the clients that are allowed to connect",
+      "The server's public key, tied to its hostname by a certificate authority's signature"
+    ],
+    "answer": 3,
+    "explanation": "A certificate binds a public key to a name, and the binding is signed by an authority the client can check. This is what lets the client authenticate the server; the private key never leaves the server."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A domain has two MX records: `mx-a.example.net` with preference 20 and `mx-b.example.net` with preference 5. Which server does a sending mail server try first?",
+    "options": [
+      "`mx-a.example.net`, because the higher preference number is tried first",
+      "Whichever of the two names comes first in alphabetical order",
+      "Both at the same time, delivering one copy of the message to each",
+      "`mx-b.example.net`, because the lower preference number is tried first"
+    ],
+    "answer": 3,
+    "explanation": "The MX record with the lowest preference number is the most preferred. The server with preference 20 is a fallback, used when the one with preference 5 cannot be reached."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "An attacker on the network path forges a DNS answer that would send users to a fake server. Which DNS extension lets a validating resolver detect the forgery, and how?",
+    "options": [
+      "A longer TTL, by keeping the true record in the cache",
+      "DNSSEC, by encrypting each query and its answer",
+      "DNSSEC, by checking digital signatures on the records",
+      "Reverse DNS, by looking up the PTR record of the answer"
+    ],
+    "answer": 2,
+    "explanation": "DNSSEC adds signatures to a zone's records, and a validating resolver rejects an answer whose signature does not check out. It proves origin and integrity; it does not encrypt anything."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "The zone `example.com` is delegated to `ns1.example.com` and `ns2.example.com`, but the parent zone holds no address records (glue) for those two names. What goes wrong?",
+    "options": [
+      "Nothing goes wrong, because resolvers ask the root servers for the address of any name server",
+      "Only mail delivery fails, because MX lookups need glue records while A lookups do not",
+      "Resolvers cannot find the name servers' addresses, because finding them needs the very servers they are looking for",
+      "Lookups succeed, but every answer comes back with a TTL of zero and is never cached"
+    ],
+    "answer": 2,
+    "explanation": "The addresses of `ns1.example.com` and `ns2.example.com` are held inside `example.com` itself. Without glue in the parent, a resolver would have to query those servers to learn where they are, which is a loop."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A certificate authority issues an ordinary domain-validated certificate for `example.com`. What exactly has the authority confirmed?",
+    "options": [
+      "That the website's server software is up to date",
+      "That the company behind the website is honest and legally registered",
+      "That whoever asked for the certificate controls the domain `example.com`",
+      "That the website at `example.com` is free of malware"
+    ],
+    "answer": 2,
+    "explanation": "Domain validation checks one thing: control of the domain, for example by asking the applicant to publish a given DNS record. It says nothing about who runs the site or how trustworthy its content is."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A site's private key is stolen eight months before its certificate expires. Which mechanism lets browsers learn that this unexpired certificate must no longer be trusted?",
+    "options": [
+      "Revocation, which the authority publishes through a revocation list (CRL) or OCSP",
+      "A new ClientHello sent by the server to each browser",
+      "A shorter TTL on the site's DNS records",
+      "The `Secure` attribute on the site's cookies"
+    ],
+    "answer": 0,
+    "explanation": "The issuing authority can revoke a certificate before its end date. Clients find out from the authority's certificate revocation list or by asking through OCSP."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Ravi sets the value of his domain's MX record to the address `192.0.2.10`. Why is this a misconfiguration?",
+    "options": [
+      "An MX record must name a host, which then has its own A or AAAA record",
+      "An MX record may hold an IPv6 address but not an IPv4 address",
+      "An MX record must name one of the domain's NS servers",
+      "An MX record must point to a CNAME record, never to an address record"
+    ],
+    "answer": 0,
+    "explanation": "The value of an MX record is a hostname, not an address. The sending server then looks up that hostname's A or AAAA record to find where to connect."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Mei's phone sends a name to the DNS server it was configured with and simply waits for the final answer. Which component does the walking from the root, to the top-level domain, to the domain's own servers?",
+    "options": [
+      "A root name server, which passes the query down the tree",
+      "The recursive resolver that the phone is configured to use",
+      "The stub resolver inside the phone's operating system",
+      "The authoritative server of the domain being looked up"
+    ],
+    "answer": 1,
+    "explanation": "The phone's stub resolver makes one recursive query. The recursive resolver then sends iterative queries to the root, top-level-domain and authoritative servers in turn and returns the result."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A server's certificate is public, so an attacker can copy it. Why can the attacker still not pose as that server in a TLS handshake?",
+    "options": [
+      "Browsers accept a certificate only when it arrives from the IP address written inside it",
+      "The server must also prove that it holds the matching private key, for example by signing handshake data",
+      "The certificate is encrypted, and only the real server is able to read it",
+      "A certificate can be presented only once, after which it stops being valid"
+    ],
+    "answer": 1,
+    "explanation": "A certificate only states which public key belongs to the name. During the handshake the server has to do something that needs the private key, such as signing the handshake messages, and the attacker does not have that key."
+  }
+]

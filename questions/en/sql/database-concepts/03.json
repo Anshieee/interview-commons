@@ -1,0 +1,156 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A transaction runs three UPDATE statements on three different rows and then commits. When are the row locks taken by the first UPDATE given up?",
+    "options": [
+      "When the second UPDATE starts",
+      "When another session asks for the same row",
+      "As soon as the first UPDATE finishes",
+      "When the transaction commits or rolls back"
+    ],
+    "answer": 3,
+    "explanation": "Locks taken by writes are held to the end of the transaction, so that no other session can change a row whose new value might still be rolled back."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Inside one transaction, Yusuf's program reads the price of item 12 and gets 80. Another transaction changes that price to 95 and commits. Yusuf's program, still in the same transaction, reads the same row again and gets 95. What is this called?",
+    "options": [
+      "Deadlock",
+      "Dirty read",
+      "Non-repeatable read",
+      "Phantom read"
+    ],
+    "answer": 2,
+    "explanation": "The same row, read twice in one transaction, gave two different committed values. Nothing uncommitted was read, so it is not a dirty read, and no new row appeared, so it is not a phantom."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "While a transfer between two accounts is half done (the money has left one account and not yet reached the other), a report in another session adds up all balances and gets a total that is 300 units short. Which ACID property was not upheld for the report?",
+    "options": [
+      "Isolation",
+      "Consistency",
+      "Durability",
+      "Atomicity"
+    ],
+    "answer": 0,
+    "explanation": "Isolation means concurrent transactions do not see each other's unfinished work. The transfer itself may still complete correctly; the fault is that the report could look inside it."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "`rentals.car_id` is a foreign key to `cars.id` and has no index; `rentals` holds 50 million rows. Deleting one row from `cars` takes many seconds. Why?",
+    "options": [
+      "To check that no rental refers to the car, the database has to scan `rentals`",
+      "The primary key index of `cars` has to be rebuilt after every delete",
+      "A delete from a parent table always rewrites the whole child table",
+      "Foreign keys make the database store a copy of the car row in every rental"
+    ],
+    "answer": 0,
+    "explanation": "Before removing the parent row the database must look for child rows with that `car_id`. Without an index on the foreign key column that search reads the whole `rentals` table."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Two doctors are on call. Each session lets its doctor go off call only if its own count is 2 or more.\n```sql\nA: BEGIN;\nA: SELECT COUNT(*) FROM shifts WHERE on_call = true;   -- 2\nB: BEGIN;\nB: SELECT COUNT(*) FROM shifts WHERE on_call = true;   -- 2\nA: UPDATE shifts SET on_call = false WHERE doctor = 'Amara';\nB: UPDATE shifts SET on_call = false WHERE doctor = 'Kenji';\nA: COMMIT;\nB: COMMIT;\n```\nIn PostgreSQL, what is the weakest isolation level, set in both sessions, at which this cannot end with nobody on call?",
+    "options": [
+      "READ COMMITTED",
+      "SERIALIZABLE",
+      "READ UNCOMMITTED",
+      "REPEATABLE READ"
+    ],
+    "answer": 1,
+    "explanation": "The sessions update different rows, so under snapshot-based REPEATABLE READ neither blocks nor conflicts with the other and both commit (write skew). Only SERIALIZABLE notices that each transaction read what the other changed, and makes one of them fail."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A dashboard must never show a figure that another transaction later rolls back, but it does not matter if two reads of the same figure differ. By the SQL standard, which is the lowest isolation level that is enough?",
+    "options": [
+      "READ UNCOMMITTED",
+      "READ COMMITTED",
+      "REPEATABLE READ",
+      "SERIALIZABLE"
+    ],
+    "answer": 1,
+    "explanation": "The requirement is only that no uncommitted data is read. READ UNCOMMITTED is the one standard level that may show it; one step up, READ COMMITTED already forbids it."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "`accounts.balance` has the constraint `CHECK (balance >= 0)`. A transaction tries to withdraw 500 units from an account that holds 300, and the database rejects the update. Which ACID property is the database enforcing?",
+    "options": [
+      "Isolation",
+      "Atomicity",
+      "Consistency",
+      "Durability"
+    ],
+    "answer": 2,
+    "explanation": "Consistency means a transaction may only take the database from one state that obeys all its declared rules to another such state. An update that would break the CHECK constraint is refused."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A table has 1,000,000 rows and its `country` column holds 50 different values, spread evenly. About how many rows does `WHERE country = 'X'` match?",
+    "options": [
+      "50,000",
+      "50",
+      "20,000",
+      "2,000"
+    ],
+    "answer": 2,
+    "explanation": "With the values spread evenly each one covers $1{,}000{,}000 / 50 = 20{,}000$ rows, which is 2% of the table for every lookup."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "In a B-tree index every node has room for 100 entries: each leaf node points to 100 rows, and each node above the leaves points to 100 nodes of the level below. What is the smallest number of levels, counting the root level and the leaf level, that can index 1,000,000 rows?",
+    "options": [
+      "6",
+      "2",
+      "4",
+      "3"
+    ],
+    "answer": 3,
+    "explanation": "One level reaches 100 rows, two levels $100^2 = 10{,}000$ and three levels $100^3 = 1{,}000{,}000$. So three levels are enough and two are not."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Inside one transaction, Ingrid's report runs `SELECT * FROM orders WHERE total > 500` and gets 14 rows. Another transaction inserts a new order with a total of 720 and commits. The report runs the same query again in the same transaction and gets 15 rows. What is this called?",
+    "options": [
+      "Lost update",
+      "Phantom read",
+      "Write skew",
+      "Dirty read"
+    ],
+    "answer": 1,
+    "explanation": "A row that newly matches the search condition appeared between two runs of the same query. None of the 14 rows read before was changed, which is what separates a phantom from a non-repeatable read."
+  },
+  {
+    "id": 11,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "In a database that uses multiversion concurrency control (MVCC), session A has updated a row and not yet committed. Session B reads that row. How does the database give B an answer without making it wait?",
+    "options": [
+      "It gives B the new uncommitted value and corrects it later if A rolls back",
+      "It gives B the last committed version of the row, which it has kept beside A's new version",
+      "It copies the whole table for B at the start of every query",
+      "It rolls A's transaction back so that the row is free to read"
+    ],
+    "answer": 1,
+    "explanation": "MVCC keeps older versions of changed rows. A reader is shown the version that was committed as of its snapshot, so readers do not block writers and writers do not block readers."
+  }
+]

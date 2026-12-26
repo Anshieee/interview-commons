@@ -1,0 +1,72 @@
+[
+  {
+    "id": 1,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "What is a buffer overflow in C, and how do you prevent it?",
+    "explanation": "A buffer overflow happens when a program writes past the end of an array, because C does not check array bounds. The extra bytes overwrite neighbouring memory, such as other variables or a function's return address on the stack, which can crash the program or let an attacker run their own code. Strings are a common cause because a C string is a char array ending in a zero byte, so \"hello\" needs six bytes, and functions that copy without a length limit overrun easily; gets was so unsafe that it was removed from the C standard. Prevent it by always passing buffer sizes, using fgets and snprintf instead of unbounded functions, and checking lengths before copying."
+  },
+  {
+    "id": 2,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Why might sizeof a C struct with a char, an int and a char be 12 bytes instead of 6, and how can you reduce it?",
+    "explanation": "Most processors read data fastest, and some can only read it at all, when a value sits at an address that is a multiple of its size, so the compiler inserts padding to align each field. In struct { char a; int b; char c; } it places three padding bytes after a so that b starts on a 4-byte boundary, and three more at the end so that elements of an array of these structs stay aligned, giving 12 bytes. Ordering the fields from largest to smallest, int then char then char, brings it down to 8. This matters when you store millions of structs or write them directly to a file or network packet, because the padding and layout can differ between compilers and platforms. For data exchange it is safer to serialise field by field."
+  },
+  {
+    "id": 3,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "In C, why is -1 < 1u false, and why is signed integer overflow treated differently from unsigned overflow?",
+    "explanation": "When a signed and an unsigned integer of the same rank meet in an expression, the usual arithmetic conversions turn the signed value into unsigned. So -1 becomes UINT_MAX, a huge number, and the comparison with 1u is false. The same rule makes a loop like for (unsigned i = n - 1; i >= 0; i--) run forever, because an unsigned value is never below zero. Unsigned arithmetic is defined to wrap around modulo 2 to the power of the width, but signed overflow is undefined behaviour. That lets the compiler assume it never happens, so it may remove an overflow check such as if (x + 1 < x). Compiling with -Wall -Wextra and using sanitizers catches many of these bugs."
+  },
+  {
+    "id": 4,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is endianness, how can you detect it in C, and when does it matter?",
+    "explanation": "Endianness is the order in which the bytes of a multi-byte value are stored in memory. A little-endian machine, such as x86 or most ARM systems, stores the least significant byte at the lowest address, while a big-endian machine stores the most significant byte first. In C you can check it by setting unsigned int x = 1 and reading the first byte through (unsigned char *)&x: if it is 1, the machine is little-endian. It does not matter inside one program, but it matters as soon as raw bytes leave the machine, in binary files and network packets. Network protocols use big-endian, so code converts with htonl and ntohl, or serialises byte by byte."
+  },
+  {
+    "id": 5,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "A C function receives an int array and uses sizeof(arr) / sizeof(arr[0]) to get its length, but always gets 2 on a 64-bit machine. Why?",
+    "explanation": "When an array is passed to a function, it decays to a pointer to its first element, so inside the function arr is really an int pointer. sizeof then gives the size of the pointer, 8 bytes on a 64-bit system, divided by the 4-byte int, which is 2 whatever the real length is. The sizeof trick only works in the scope where the array itself is declared. The fix is to pass the length as a separate parameter, typically of type size_t, which is the standard C convention. Compilers such as GCC warn about sizeof on an array parameter, so keeping warnings turned on catches this early."
+  },
+  {
+    "id": 6,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "To copy a string into a fixed-size buffer in C, compare strncpy with snprintf. Which is safer, and why?",
+    "explanation": "strncpy(dst, src, n) copies at most n bytes, but if src is n bytes or longer it does not write the terminating zero, so dst is not a valid string and a later printf or strlen reads past the end. It also pads the rest of the buffer with zeros when src is short, which wastes time on large buffers. snprintf(dst, sizeof dst, \"%s\", src) always writes the terminating zero as long as the size is above zero, and it returns the length it wanted to write, so if the result is greater than or equal to the buffer size you know the text was truncated. That makes snprintf the safer general choice. If you must use strncpy, set the last byte to zero yourself after the call."
+  },
+  {
+    "id": 7,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "Why is char c; while ((c = getchar()) != EOF) a bug in C, even though it works on many machines?",
+    "explanation": "getchar returns an int, not a char, so that it can return every possible byte value from 0 to 255 plus one extra value, EOF, which is usually -1. Storing the result in a char throws that distinction away. If char is unsigned, as on many ARM systems, c can never equal -1, so the loop never ends at the end of the file. If char is signed, a real byte of 0xFF in the input becomes -1 and is mistaken for EOF, so reading stops early in the middle of a binary or Latin-1 file. The fix is simply to declare int c, compare it with EOF, and convert to char only after the check."
+  },
+  {
+    "id": 8,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "In C, why does sizeof(arr) / sizeof(arr[0]) give the right length in main but a wrong value inside a function that receives the array?",
+    "explanation": "In the function where an array is declared, sizeof sees the real array type, for example int[10], and returns 40 bytes on a system with 4-byte ints. When an array is passed to a function, it decays to a pointer to its first element, so a parameter written as int arr[] is really int *arr. Inside that function sizeof(arr) returns the size of a pointer, typically 8 bytes on a 64-bit system, and the division gives 2 instead of 10. The function has no way to recover the length, which is why C functions take the length as a separate parameter, as in sum(int *arr, size_t n). Many compilers warn about this when sizeof is used on an array parameter."
+  },
+  {
+    "id": 9,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is the difference between stack and heap memory in a C program?",
+    "explanation": "Local variables live on the stack: their space is reserved automatically when a function is called and released when it returns, which is very fast but limited in size. Heap memory is requested at run time with malloc and stays allocated until the program calls free, so its size can be chosen at run time and it can outlive the function that created it. The cost is that heap allocation is slower and the programmer must manage it, or memory leaks. A classic bug is returning the address of a local variable, which points to stack space that is no longer valid; another is declaring a very large local array and overflowing the stack."
+  },
+  {
+    "id": 10,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "A C server crashes at random, and you suspect a buffer overflow from strcpy into a fixed-size array. Why is this dangerous, and how would you fix and detect it?",
+    "explanation": "strcpy copies until it finds the terminating zero byte and has no idea how large the destination is. If the input is longer than the array, it writes past the end and overwrites nearby stack data, which can include the saved return address. That causes random crashes and is a classic security hole, because an attacker can control what gets written. The fix is to always bound the copy, for example with snprintf, and to check the input length before copying. To detect such bugs I would build with AddressSanitizer, -fsanitize=address, which stops at the first bad write with a clear report, and keep stack protector flags on in production builds."
+  }
+]

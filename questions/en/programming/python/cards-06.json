@@ -1,0 +1,65 @@
+[
+  {
+    "id": 1,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Compare 'ask forgiveness' (try and except) with 'look before you leap' (check first) in Python, using opening a file as the example.",
+    "explanation": "Look before you leap means checking a condition first, such as if os.path.exists(path) and then open(path). Ask forgiveness means simply calling open(path) inside try and handling FileNotFoundError. Python usually prefers the second style, and the file case shows why: between the exists check and the open call another process can delete the file, so the check gives a false sense of safety and you still need the except block. The try version also does one system call instead of two. The cost is that raising and catching an exception is much slower than an if test, so if the failure is the normal case, for example most keys missing from a dict, a check such as dict.get is the better choice."
+  },
+  {
+    "id": 2,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "To group words by their first letter in Python, would you use dict.setdefault, dict.get or collections.defaultdict, and what is the pitfall of each?",
+    "explanation": "With defaultdict(list) you can write groups[word[0]].append(word), and a missing key is created with an empty list automatically, so the code is the shortest and fastest. Its pitfall is that even reading groups['z'] creates an empty entry, so a lookup in a report can quietly add keys and change the length of the dictionary. setdefault works on a normal dict, as groups.setdefault(k, []).append(word), but it builds a new empty list on every call even when the key already exists, which wastes a little time. get only reads and never inserts, so it is perfect for lookups with a fallback, like counts.get(k, 0), but awkward for appending. I use defaultdict while building the groups and then convert it with dict(groups) before handing it to other code."
+  },
+  {
+    "id": 3,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "In Python, why can a is b be True for two small integers but False for two large ones, even when a == b is True in both cases?",
+    "explanation": "The == operator compares values, while is checks whether two names point to the very same object in memory. CPython keeps a cache of small integer objects, from -5 to 256, so every 5 in a program is the same object and is happens to return True. Larger integers are usually created fresh, so two equal values like 1000 can be separate objects and is returns False. This caching is an implementation detail, not a language rule, so code that depends on it can break between versions or interpreters. The safe habit is to use == for values and keep is for identity checks such as x is None."
+  },
+  {
+    "id": 4,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Explain to a junior what happens when two different files in a project both run import config. Is the config file executed twice?",
+    "explanation": "No, it is executed only once. The first import runs the module's top-level code, creates a module object, and stores it in a cache called sys.modules. Every later import of the same name, from any file, just looks it up in that cache and returns the same object. This means module-level variables act like shared state: if one file sets config.debug = True, every other file sees True. It also means slow top-level work, such as loading a big model, happens only once, which is a cheap way to make a singleton. The pitfall is during development, where editing the file does not take effect in a running program until you restart it or call importlib.reload."
+  },
+  {
+    "id": 5,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "A function reads a global counter and then does counter += 1, and it raises UnboundLocalError on the first line that reads counter. Why does reading fail when the variable clearly exists?",
+    "explanation": "Python decides the scope of a name when it compiles the function, not line by line at run time. Because the function assigns to counter anywhere in its body, the compiler treats counter as a local variable for the whole function. So the earlier read looks for a local that has not been assigned yet, and Python raises UnboundLocalError. The fix is to declare global counter at the top of the function, or nonlocal if the variable lives in an enclosing function. A better design is often to pass the value in and return the new value, or to keep the state in an object, so the function does not change module state at all."
+  },
+  {
+    "id": 6,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "Explain to a junior why checking if user_id in allowed_ids is slow when allowed_ids is a list of 100,000 items, and what to use instead.",
+    "explanation": "With a list, the in operator compares the value with each item one by one until it finds a match, so a single check can take 100,000 comparisons, which is O(n). If that check sits inside a loop over another 100,000 records, the total work becomes about ten billion comparisons. A set stores items in a hash table, so in first computes the hash and jumps almost straight to the right slot, which is O(1) on average. The fix is one line: build allowed = set(allowed_ids) once, then test membership against the set. The cost is extra memory for the hash table and the rule that items must be hashable, so you cannot put lists inside a set."
+  },
+  {
+    "id": 7,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "What is the difference between a list and a tuple in Python?",
+    "explanation": "A list is mutable, so you can add, remove and change its items, while a tuple is immutable once it is created. Because a tuple cannot change, it is hashable when all its items are hashable, so it can be used as a dictionary key or stored in a set, and it uses slightly less memory. By convention a list holds many items of the same kind, such as a list of tasks, and a tuple holds a fixed record, such as an (x, y) point. One pitfall is that a tuple containing a list is not deeply frozen: the list inside it can still be changed."
+  },
+  {
+    "id": 8,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "Given t = (1, [2]), what does t[1] += [3] do in Python, and why?",
+    "explanation": "It raises TypeError: 'tuple' object does not support item assignment, but afterwards t is (1, [2, 3]), so the change happened anyway. The augmented assignment works in two steps: first it calls the list's __iadd__, which extends the list in place and returns the same list, and then it tries to store that result back into t[1]. The first step succeeds because the list is mutable, and the second step fails because tuples do not allow item assignment. This shows that a tuple is only shallowly immutable: it cannot change which objects it holds, but those objects can still change. Calling t[1].extend([3]) does the same mutation without the error."
+  },
+  {
+    "id": 9,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Python's heapq module only provides a min-heap. How do you use it as a max-heap, and what goes wrong when you push tuples such as (priority, task)?",
+    "explanation": "For numbers, the usual trick is to push the negative of each priority and negate it again when you pop, so the largest value comes out first; for other keys you can wrap items in a small class whose less-than method is reversed. Tuples are compared element by element, so when two priorities are equal Python compares the tasks themselves. If the tasks are dictionaries or objects without an ordering, that raises a TypeError, and even when it works the order among equal priorities depends on the task values rather than arrival. The standard fix is to push (priority, counter, task), where the counter comes from itertools.count. The counter is unique, so the comparison never reaches the task, and equal priorities come out in insertion order."
+  }
+]

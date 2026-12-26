@@ -1,0 +1,106 @@
+[
+  {
+    "id": 1,
+    "kind": "tf",
+    "difficulty": 3,
+    "text": "Adding the same constant to the weight of every edge of a connected undirected graph does not change which spanning trees are minimum.",
+    "answer": true,
+    "explanation": "Every spanning tree has exactly $V - 1$ edges, so all their totals rise by the same amount, $(V - 1)$ times the constant, and their ranking stays the same."
+  },
+  {
+    "id": 2,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "Kruskal's and Prim's algorithms both still return a minimum spanning tree when some edge weights are negative.",
+    "answer": true,
+    "explanation": "Both only compare edge weights with one another and never rely on a weight being positive, so their correctness proofs go through unchanged."
+  },
+  {
+    "id": 3,
+    "kind": "tf",
+    "difficulty": 1,
+    "text": "With an adjacency list, testing whether a particular edge $(u, v)$ exists takes $O(1)$ time in the worst case.",
+    "answer": false,
+    "explanation": "The list of $u$'s neighbours has to be scanned, which takes time proportional to the degree of $u$. An adjacency matrix is the structure that answers this in $O(1)$."
+  },
+  {
+    "id": 4,
+    "kind": "tf",
+    "difficulty": 3,
+    "text": "Adding the same positive constant to the weight of every edge never changes which path between two vertices is the shortest.",
+    "answer": false,
+    "explanation": "A path with more edges gains more. If one route is three edges of weight 1 and another is one edge of weight 4, adding 2 to each edge turns totals of 3 and 4 into 9 and 6, and the winner changes."
+  },
+  {
+    "id": 5,
+    "kind": "tf",
+    "difficulty": 3,
+    "text": "A connected undirected graph whose edge weights are all different can still have two different minimum spanning trees.",
+    "answer": false,
+    "explanation": "With distinct weights the minimum spanning tree is unique: the lightest edge across any cut is a single edge and must be in every minimum spanning tree. Ties are what allow more than one."
+  },
+  {
+    "id": 6,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "Breadth-first search over a connected graph stored as an adjacency matrix takes $\\Theta(V^2)$ time, even when the graph has only $V - 1$ edges.",
+    "answer": true,
+    "explanation": "To find the neighbours of a vertex the search must read its whole row of $V$ entries, and it does so for each of the $V$ vertices it reaches. The $O(V + E)$ bound belongs to adjacency lists."
+  },
+  {
+    "id": 7,
+    "kind": "tf",
+    "difficulty": 1,
+    "text": "A directed graph with the edges A → B, B → C and C → A has three topological orders, one starting at each vertex.",
+    "answer": false,
+    "explanation": "The three edges form a cycle, so each vertex would have to come before itself. A directed graph with a cycle has no topological order at all."
+  },
+  {
+    "id": 8,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "In a graph where every edge has the same weight 5, breadth-first search from a source finds paths of least total weight to every vertex it reaches.",
+    "answer": true,
+    "explanation": "With equal weights the total weight of a path is 5 times its number of edges, so the path with the fewest edges, which breadth-first search finds, is also the lightest."
+  },
+  {
+    "id": 9,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "In a connected weighted undirected graph, a shortest path between two vertices always uses only edges of a minimum spanning tree.",
+    "answer": false,
+    "explanation": "Take a triangle with A-B of weight 2, B-C of weight 2 and A-C of weight 3. The minimum spanning tree is A-B and B-C, but the shortest path from A to C is the direct edge of weight 3, not the tree route of weight 4."
+  },
+  {
+    "id": 10,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "Dijkstra's algorithm is guaranteed to give correct shortest distances on any directed graph that has some negative edge weights, as long as it has no negative cycle.",
+    "answer": false,
+    "explanation": "Dijkstra fixes a vertex's distance for good when it is taken from the queue, and a negative edge met later can give a shorter route to it. Bellman-Ford is the one that handles negative edges."
+  },
+  {
+    "id": 11,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "On a graph with $V$ vertices and no negative cycle reachable from the source, Bellman-Ford has every shortest distance from the source right after relaxing all the edges $V - 1$ times, even if some edges are negative.",
+    "answer": true,
+    "explanation": "Without a negative cycle a shortest path repeats no vertex, so it has at most $V - 1$ edges, and each full round of relaxations fixes at least one more edge of it."
+  },
+  {
+    "id": 12,
+    "kind": "tf",
+    "difficulty": 1,
+    "text": "In an unweighted graph, depth-first search from a source reaches every vertex by a path with the fewest possible edges.",
+    "answer": false,
+    "explanation": "Depth-first search follows one branch as far as it can, so it may reach a neighbour of the source by a long detour. Breadth-first search, which goes level by level, gives fewest-edge paths."
+  },
+  {
+    "id": 13,
+    "kind": "tf",
+    "difficulty": 1,
+    "text": "A connected undirected graph with 12 vertices and exactly 11 edges contains no cycle.",
+    "answer": true,
+    "explanation": "A connected graph on $n$ vertices needs at least $n - 1$ edges, and one with exactly $n - 1$ is a tree. A cycle would mean an edge could be removed while staying connected, leaving too few edges."
+  }
+]

@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A toolbar button stores an object and calls `execute()` on it when clicked, knowing nothing else about it. That object's `execute()` calls `editor.cut()`. Which Command roles do the button and the editor play?",
+    "options": [
+      "The button is the invoker and the editor is the receiver",
+      "The button is the receiver and the editor is the invoker",
+      "The button is the client and the editor is the command",
+      "The button is the command and the editor is the client"
+    ],
+    "answer": 0,
+    "explanation": "The invoker triggers a command without knowing what it does; the receiver is the object that performs the real work when the command runs."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "The rest of this Python program only knows how to call `read_celsius()`. Which pattern is `CelsiusSensor`?\n```python\nclass LegacyGauge:\n    def read_fahrenheit(self):\n        return 98.6\n\nclass CelsiusSensor:\n    def __init__(self, gauge):\n        self._gauge = gauge\n\n    def read_celsius(self):\n        return (self._gauge.read_fahrenheit() - 32) * 5 / 9\n```",
+    "options": [
+      "Facade",
+      "Proxy",
+      "Decorator",
+      "Adapter"
+    ],
+    "answer": 3,
+    "explanation": "It wraps one object and offers the interface the client expects in place of the one the object has. A decorator or proxy would keep the wrapped object's interface, and a facade simplifies a whole subsystem."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "An `Upload` object can be Queued, Sending, Paused, Failed or Done. Each of its six methods starts with the same five-branch conditional on `status`, and adding the Paused status last month meant editing all six methods. Which pattern removes this repetition?",
+    "options": [
+      "Strategy: one class per method, chosen by the caller before each call",
+      "Iterator: step through the statuses in order inside each method",
+      "State: one class per status, each implementing the six methods for that status",
+      "Singleton: one shared `Upload`, so that `status` is stored only once"
+    ],
+    "answer": 2,
+    "explanation": "State moves each branch of the repeated conditional into a class for that status, and the object delegates to its current state. A new status then becomes a new class."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Priya says this Java class is the Factory Method pattern as the Gang of Four describe it. What is the most accurate correction?\n```java\nclass Shapes {\n    static Shape of(String kind) {\n        switch (kind) {\n            case \"circle\": return new Circle();\n            case \"square\": return new Square();\n            default: throw new IllegalArgumentException(kind);\n        }\n    }\n}\n```",
+    "options": [
+      "It is Builder, because the product is put together step by step inside the `switch`",
+      "It is Prototype, because each call returns a copy of an object stored in the class",
+      "It is Abstract Factory, because the method can return more than one kind of product",
+      "It is a simple static factory: nothing here is overridden by a subclass, as Factory Method requires"
+    ],
+    "answer": 3,
+    "explanation": "The method picks a class with a conditional in one place; a static method cannot even be overridden. Factory Method depends on a creator hierarchy in which subclasses override the creation method."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "What does this Python code print?\n```python\nclass SetPrice:\n    def __init__(self, item, new):\n        self.item, self.new = item, new\n\n    def do(self):\n        self.old = self.item[\"price\"]\n        self.item[\"price\"] = self.new\n\n    def undo(self):\n        self.item[\"price\"] = self.old\n\nitem = {\"price\": 10}\nc = SetPrice(item, 25)\nc.do()\nc.do()\nc.undo()\nprint(item[\"price\"])\n```",
+    "options": [
+      "Nothing: an `AttributeError` is raised",
+      "`25`",
+      "`10`",
+      "`None`"
+    ],
+    "answer": 1,
+    "explanation": "The first `do` saves 10 and sets 25. The second `do` on the same command saves 25 over the 10, so `undo` restores 25. A command object that stores undo data must not be executed twice."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "In the Observer pattern, what does the subject need to know about its observers?",
+    "options": [
+      "Only that each one offers the agreed update method",
+      "The concrete class of each one, so that it can call the right method on each",
+      "Nothing, not even a reference to them: observers must poll the subject on a timer",
+      "How many there will be, fixed when the subject is created"
+    ],
+    "answer": 0,
+    "explanation": "The subject holds a list of references typed by an abstract update interface. That is what lets observers of any class be added and removed at run time without changing the subject."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Which statement correctly separates Abstract Factory from Builder?",
+    "options": [
+      "Abstract Factory makes exactly one object in a whole program; Builder makes as many as are asked for",
+      "Abstract Factory needs subclasses of the client; Builder needs no classes of its own at all",
+      "Abstract Factory returns each product from its own call; Builder returns one product after several calls",
+      "Abstract Factory copies an existing object; Builder creates its product from nothing"
+    ],
+    "answer": 2,
+    "explanation": "An abstract factory has one creation method per product of a family, each returning a finished object. A builder collects settings or parts step by step and returns the single product when asked."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "What does this Python code print?\n```python\nclass Scaler:\n    def __init__(self):\n        self.calls = 0\n\n    def apply(self, x):\n        self.calls += 1\n        return x * self.calls\n\nclass Job:\n    def __init__(self, strategy):\n        self.strategy = strategy\n\n    def run(self, x):\n        return self.strategy.apply(x)\n\ns = Scaler()\nj1, j2 = Job(s), Job(s)\nprint(j1.run(10), j2.run(10), j1.run(10))\n```",
+    "options": [
+      "`10 20 20`",
+      "`10 20 30`",
+      "`10 10 10`",
+      "`10 10 20`"
+    ],
+    "answer": 1,
+    "explanation": "Both jobs hold the same strategy object, so its counter goes 1, 2, 3 across the three calls: 10, 20, 30. A strategy that keeps state must not be shared between contexts unless that is intended."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Which is a real cost of introducing the Strategy pattern?",
+    "options": [
+      "Each strategy class must inherit from the context class",
+      "Whoever configures the context must know how the strategies differ",
+      "A strategy can no longer receive any data from the context",
+      "The algorithm can no longer be changed while the program is running"
+    ],
+    "answer": 1,
+    "explanation": "Someone has to choose, so the differences between strategies are exposed to the client, and the design gains extra objects. Run-time change is a benefit of the pattern, and strategies implement their own interface."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "What does this Python code print?\n```python\nit = iter([1, 2, 3, 4, 5])\npairs = list(zip(it, it))\nprint(pairs, list(it))\n```",
+    "options": [
+      "`[(1, 1), (2, 2), (3, 3), (4, 4), (5, 5)] []`",
+      "`[(1, 2), (3, 4), (5, 5)] []`",
+      "`[(1, 2), (3, 4)] []`",
+      "`[(1, 2), (3, 4)] [5]`"
+    ],
+    "answer": 2,
+    "explanation": "Both arguments of `zip` are the same iterator, so each pair uses up two elements. For the third pair `zip` takes 5, finds nothing left for the partner and stops, so 5 has been consumed and the iterator is empty."
+  }
+]

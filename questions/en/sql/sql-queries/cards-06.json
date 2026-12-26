@@ -1,0 +1,65 @@
+[
+  {
+    "id": 1,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "What is the difference between COUNT(*), COUNT(column) and COUNT(DISTINCT column)?",
+    "explanation": "COUNT(*) counts every row in the group, whatever the values. COUNT(column) counts only the rows where that column is not NULL. COUNT(DISTINCT column) counts the different non-NULL values. For example, in an employees table where some phone numbers are missing, COUNT(*) gives the number of employees and COUNT(phone) gives how many have a phone recorded, while COUNT(DISTINCT dept_id) gives how many departments have at least one employee."
+  },
+  {
+    "id": 2,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "Why is SELECT * discouraged in production code?",
+    "explanation": "SELECT * returns every column, which often means reading and sending much more data than the application needs, especially when tables contain large text or binary columns. It can also prevent the database from answering a query from a covering index alone. It makes the code fragile: when someone adds, removes or reorders columns, code that relies on column positions can break or silently start returning extra data, sometimes sensitive data. Naming the columns explicitly documents what the code depends on. SELECT * is fine for quick exploration at the console, just not inside application queries."
+  },
+  {
+    "id": 3,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "In PostgreSQL, ORDER BY last_login DESC puts users who have never logged in at the top of the list. Why, and how do you change it?",
+    "explanation": "PostgreSQL treats NULL as larger than any value when sorting, so NULLs come last in ascending order and first in descending order. Users who never logged in have last_login as NULL, so a descending sort puts them above the most recent logins. The fix is to state what you want, ORDER BY last_login DESC NULLS LAST. MySQL and SQL Server treat NULL as smaller than any value, so the same query behaves the opposite way there, which is another reason to be explicit, using NULLS LAST or an equivalent CASE expression in databases that lack that syntax. If an index is meant to serve the sort, it should be created with the same direction and NULLS ordering so the database can still read it in order."
+  },
+  {
+    "id": 4,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "You need to delete 50 million old rows from a busy production table. How would you do it safely?",
+    "explanation": "A single DELETE of 50 million rows creates one enormous transaction that generates a huge amount of log, holds locks for a long time, can make replicas fall behind, and takes just as long to roll back if something goes wrong. A safer approach is to delete in batches, for example ten thousand rows at a time selected by primary key range, committing after each batch and pausing briefly so normal traffic and replication can keep up. An index on the column used to find old rows, such as created_at, keeps each batch fast. If this kind of cleanup is routine, partitioning the table by month is even better, because dropping an old partition removes millions of rows almost instantly. After a large delete, PostgreSQL needs vacuum to reclaim the space."
+  },
+  {
+    "id": 5,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is the difference between EXISTS and IN when used with a subquery?",
+    "explanation": "IN checks whether a value appears in the list of values the subquery returns, while EXISTS only checks whether the subquery returns at least one row, so it can stop at the first match. EXISTS is usually written as a correlated subquery, such as SELECT name FROM customers c WHERE EXISTS (SELECT 1 FROM orders o WHERE o.customer_id = c.id). For positive checks, many optimisers produce the same plan for both. As a rule of thumb, IN reads well for a short fixed list or a small subquery result, and EXISTS is the natural choice when the inner query depends on the outer row or when you only care whether a match exists, not what it is."
+  },
+  {
+    "id": 6,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "To check whether a customer has any orders, would you use SELECT COUNT(*) > 0 or EXISTS? Why?",
+    "explanation": "EXISTS is the better choice because it can stop at the first matching row, while COUNT(*) must find and count every matching row before it can compare the result with zero. For a customer with three orders the difference is tiny, but for a customer with 200,000 orders, COUNT reads them all while EXISTS reads one index entry. EXISTS also states the intention more clearly: the question is whether any row exists, not how many. In application code the same idea applies, so avoid fetching a full list just to check whether it is empty. COUNT is only right when you actually need the number, for example to show 'you have 12 orders'."
+  },
+  {
+    "id": 7,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Users scrolling through a product list sometimes see the same product on two pages and never see another one. The query uses ORDER BY price LIMIT 20 OFFSET n. Why?",
+    "explanation": "Many products share the same price, and SQL does not promise any order among rows that are equal on the ORDER BY columns, so tied rows can come back in a different order each time the query runs. When page two is fetched, a product that was on page one may now fall after the cut, and another may be skipped entirely. The fix is to make the sort order total by adding a unique column as a tie-breaker, such as ORDER BY price, id. The same idea is needed for keyset pagination, where the next page starts after the last (price, id) pair seen, and an index on (price, id) serves it efficiently. Rows inserted or deleted between page requests also shift offsets, which is another reason keyset pagination is more stable than OFFSET."
+  },
+  {
+    "id": 8,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Why can a WHERE clause with OR across two different columns be slow, and how might you rewrite it?",
+    "explanation": "Take WHERE email = 'a@b.com' OR phone = '98XXXXXXXX' with a separate index on each column. A single B-tree index can only search on one column, so a simple planner may decide that neither index alone covers the condition and scan the whole table. Some databases can combine the two indexes, for example PostgreSQL with a bitmap OR, but not every engine or version does this well. A reliable rewrite is two queries joined with UNION, one per condition, each of which can use its own index, with UNION removing duplicates where a row matches both. Always confirm the improvement in the execution plan, because on a small table the full scan may genuinely be cheaper."
+  },
+  {
+    "id": 9,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "Explain to a junior why a query without ORDER BY should not be expected to return rows in insertion order.",
+    "explanation": "A relational table is a set of rows with no defined order, and the database returns rows in whatever order is cheapest for the plan it picks. On a small fresh table that often looks like insertion order, which tricks people into relying on it. Later, after updates, deletes, a new index, a parallel scan or a database upgrade, the same query can return rows in a different order. For example, a page that shows 'the first ten students' with LIMIT 10 but no ORDER BY may show different students on different days. If the order matters, always write ORDER BY, and include a unique column such as id as the last sort key so that ties are broken the same way every time."
+  }
+]

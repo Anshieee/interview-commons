@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "The callback of `every` returns the string itself. What is logged?\n```js\nlet trail = \"\";\nconst ok = [\"ab\", \"cd\", \"\", \"ef\"].every((s) => {\n  trail += s.length;\n  return s;\n});\nconsole.log(ok, trail);\n```",
+    "options": [
+      "`false 220`",
+      "`false 2202`",
+      "`false 22`",
+      "`true 2202`"
+    ],
+    "answer": 0,
+    "explanation": "`every` stops at the first falsy result. \"ab\" and \"cd\" are truthy and add \"2\" and \"2\" to `trail`; the empty string adds \"0\" and is falsy, so `every` returns `false` and never reaches \"ef\"."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Two captured groups are used in the replacement text. What is logged?\n```js\nconst author = \"Okafor, Ngozi\";\nconsole.log(author.replace(/(\\w+), (\\w+)/, \"$2 $1\"));\n```",
+    "options": [
+      "`$2 $1`",
+      "`Okafor Ngozi`",
+      "`Ngozi, Okafor`",
+      "`Ngozi Okafor`"
+    ],
+    "answer": 3,
+    "explanation": "In the replacement text `$1` and `$2` stand for the first and second captured groups, here \"Okafor\" and \"Ngozi\". Writing them in the other order, with a space and no comma, gives \"Ngozi Okafor\"."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "File names are sorted twice, once as text and once by the number inside them. What is logged?\n```js\nconst shots = [\"img12.png\", \"img2.png\", \"img101.png\"];\nconst num = (f) => Number(f.match(/\\d+/)[0]);\nconst byName = [...shots].sort();\nconst byNum = [...shots].sort((a, b) => num(a) - num(b));\nconsole.log(byName[0], byNum[0], shots[0]);\n```",
+    "options": [
+      "`img2.png img2.png img12.png`",
+      "`img12.png img2.png img12.png`",
+      "`img101.png img2.png img2.png`",
+      "`img101.png img2.png img12.png`"
+    ],
+    "answer": 3,
+    "explanation": "As text, \"img101\" comes before \"img12\" because \"0\" is before \"2\" at the fifth character, and both come before \"img2\". By number the smallest is 2. Both sorts work on copies, so `shots[0]` is still `img12.png`."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A lookup object is built from a list of parts. What is logged?\n```js\nconst parts = [\n  { code: \"b7\", stock: 4 },\n  { code: \"a2\", stock: 0 },\n  { code: \"b7\", stock: 9 },\n];\nconst lookup = parts.reduce((map, part) => ({ ...map, [part.code]: part.stock }), {});\nconsole.log(Object.keys(lookup).length, lookup.b7, lookup.a2);\n```",
+    "options": [
+      "`3 9 0`",
+      "`2 4 0`",
+      "`2 9 0`",
+      "`2 13 0`"
+    ],
+    "answer": 2,
+    "explanation": "Each step copies the object so far and sets the key named by `part.code`. The second `b7` replaces the first value 4 with 9 instead of adding to it, so there are 2 keys: `b7` is 9 and `a2` is 0."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Which expression gives the flat array `[1, 2, 3]`?",
+    "options": [
+      "`[[1, 2], [3]].concat()`",
+      "`[[1, 2], [3]].flat()`",
+      "`[[1, 2], [3]].flatMap()`",
+      "`[[1, 2], [3]].join()`"
+    ],
+    "answer": 1,
+    "explanation": "`flat()` removes one level of nesting and returns a new array. `join()` gives the string \"1,2,3\", `concat()` with no arguments gives a copy that is still nested, and `flatMap()` throws because it needs a callback."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Dots are replaced in three ways. What is logged?\n```js\nlet out;\ntry {\n  out = \"a.b.c\".replaceAll(/\\./, \"/\");\n} catch (err) {\n  out = err.name;\n}\nconsole.log(out, \"a.b.c\".replaceAll(\".\", \"/\"), \"a.b.c\".replace(/./g, \"/\"));\n```",
+    "options": [
+      "`a/b/c a/b/c a/b/c`",
+      "`TypeError a/b/c /////`",
+      "`a/b.c a/b/c /////`",
+      "`TypeError a/b/c a/b/c`"
+    ],
+    "answer": 1,
+    "explanation": "`replaceAll` throws a `TypeError` when it is given a regular expression without the `g` flag. With the string \".\" it replaces the two real dots, while the unescaped pattern `/./g` matches every one of the 5 characters."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "The value being searched for is 0. What is logged?\n```js\nconst depths = [5, 0, -3];\nconst zero = depths.find((n) => n === 0);\nconst label = zero ? \"found\" : \"missing\";\nconst better = depths.some((n) => n === 0) ? \"found\" : \"missing\";\nconsole.log(zero, label, better);\n```",
+    "options": [
+      "`0 missing missing`",
+      "`0 found found`",
+      "`undefined missing found`",
+      "`0 missing found`"
+    ],
+    "answer": 3,
+    "explanation": "`find` does find the element and returns it, but the element is 0, which is falsy, so the first test picks \"missing\". `some` returns `true` when any element passes, whatever its value, so the second test picks \"found\"."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "What number does this snippet log?\n```js\nconst chapters = [12, 30, 8];\nconsole.log(chapters.reduce((sum, n) => sum + n, 100));\n```",
+    "options": [
+      "`100`",
+      "`138`",
+      "`150`",
+      "`50`"
+    ],
+    "answer": 2,
+    "explanation": "The second argument, 100, is the starting value of `sum`. Every element is then added to it: $100 + 12 + 30 + 8 = 150$."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Each inner array is a zone and a quantity. What is logged?\n```js\nconst shipments = [[\"north\", 5], [\"south\", 2], [\"north\", 7], [\"east\", 1]];\nconst perZone = shipments.reduce((acc, [zone, qty]) => {\n  acc[zone] = (acc[zone] || 0) + qty;\n  return acc;\n}, {});\nconsole.log(Object.entries(perZone).map(([z, q]) => z + q).join(\" \"));\n```",
+    "options": [
+      "`north5 south2 east1`",
+      "`north12 south2 east1`",
+      "`north7 south2 east1`",
+      "`east1 north12 south2`"
+    ],
+    "answer": 1,
+    "explanation": "The two north rows add up to $5 + 7 = 12$, while south and east appear once. `Object.entries` lists the keys in the order they were first added: north, south, east."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "What string does this snippet log?\n```js\nconst box = { w: 2, h: 5 };\nconsole.log(JSON.stringify(Object.entries(box)));\n```",
+    "options": [
+      "`[[\"w\",2],[\"h\",5]]`",
+      "`[{\"w\":2},{\"h\":5}]`",
+      "`[\"w\",\"h\"]`",
+      "`[2,5]`"
+    ],
+    "answer": 0,
+    "explanation": "`Object.entries` returns an array with one `[key, value]` pair for each property of the object. `Object.keys` would give only the names and `Object.values` only the numbers."
+  }
+]

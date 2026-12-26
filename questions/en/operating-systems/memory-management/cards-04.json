@@ -1,0 +1,65 @@
+[
+  {
+    "id": 1,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "In a garbage-collected language like Java, your app has occasional pauses of a few seconds. What could cause this and how would you investigate?",
+    "explanation": "Long pauses in a garbage-collected program are often full garbage collections, where the collector stops all application threads to clean the whole heap. I would turn on GC logging and check whether the pause times line up with collections and how much memory is reclaimed each time. If the heap is nearly full after every collection, there is either a leak or the heap is too small, so the collector runs constantly. If lots of short-lived objects are promoted too early, tuning the young generation or switching to a low-pause collector like G1 or ZGC can help. Reducing allocation in hot code paths is often the most effective fix of all."
+  },
+  {
+    "id": 2,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "What is an inverted page table, and why would a system use one?",
+    "explanation": "An ordinary page table has one entry per virtual page of each process, so with a large 64-bit address space and many processes the tables can use a lot of memory. An inverted page table instead has one entry per physical frame, recording which process and which virtual page currently live in that frame. Its size depends only on the amount of physical memory, not on the number of processes or the size of their address spaces. The drawback is that translating an address now means searching for the matching process and page pair, so it is combined with a hash table to keep lookups fast. It also makes sharing pages between processes awkward, because one frame naturally maps to only one virtual page."
+  },
+  {
+    "id": 3,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Explain the TLB to a junior with numbers that show why it matters.",
+    "explanation": "Every memory access uses a virtual address that must be translated through the page table, and on x86-64 a full page-table walk can need four extra memory reads, each possibly around 100 nanoseconds if it misses the caches. If every access paid that, programs would run several times slower. The translation lookaside buffer is a small, very fast cache inside the CPU that stores recent virtual-page to physical-frame translations, often with only a few dozen to a couple of thousand entries. Because programs touch the same pages again and again, hit rates above 99 percent are normal, so most translations take about one cycle. Code that jumps randomly across a huge amount of memory gets many TLB misses, which is one reason large arrays are faster to scan in order."
+  },
+  {
+    "id": 4,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "How does the clock, or second-chance, page replacement algorithm approximate LRU?",
+    "explanation": "True LRU would need the time of every memory access to be recorded, which is far too expensive, so the clock algorithm uses the reference bit that the hardware sets whenever a page is accessed. The frames are arranged in a circle with a pointer, like the hand of a clock. When a page must be evicted, the hand looks at the current frame: if its reference bit is 1, the bit is cleared and the page gets a second chance, and the hand moves on; if the bit is 0, that page is evicted. Pages that are used often keep getting their bit set again and survive, while untouched pages are removed, which is close to LRU behaviour at almost no cost. If every bit is set, the hand goes all the way around and it behaves like FIFO."
+  },
+  {
+    "id": 5,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "What is the working set of a process, and how is it used?",
+    "explanation": "The working set of a process is the set of pages it has referenced during a recent window of time, which approximates the pages it needs right now to run efficiently. If the operating system keeps every process's working set in memory, page faults stay low; if the total working sets of all running processes exceed the available memory, the system starts thrashing. The working set model therefore guides how many frames to give each process and when to suspend a process entirely rather than letting everyone fault constantly. The difficulty is choosing the window: too small misses pages the process still needs, and too large includes pages it has finished with."
+  },
+  {
+    "id": 6,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "A Java HashMap from Integer to Integer holding 10 million entries uses close to a gigabyte, although the numbers themselves are only 80 MB. Where does the memory go, and what are the alternatives?",
+    "explanation": "Each entry is a separate node object holding the hash, the key, the value and a next pointer, and the key and value are each boxed Integer objects with their own object headers. Together with the slot in the bucket array, that is roughly 60 to 80 bytes per entry instead of 8, and the garbage collector must track tens of millions of small objects. One alternative is a primitive hash map from a library such as fastutil, which stores ints directly in open-addressed arrays and uses only about one and a half to three times the raw size, depending on how full its table is. If the data is built once and only read, two parallel sorted int arrays with binary search use exactly 8 bytes per entry at O(log n) per lookup. The trade-off is less convenience and, for the sorted arrays, slow inserts."
+  },
+  {
+    "id": 7,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "JavaScript uses garbage collection. What are the common ways a web page still leaks memory?",
+    "explanation": "Modern JavaScript engines use mark-and-sweep: they start from roots such as global variables and the current call stack, mark everything reachable, and free the rest, so even reference cycles are collected. A leak therefore means something you forgot about still holds a reference. Common causes are a setInterval that is never cleared and whose callback captures large data, event listeners added on every render but never removed, and detached DOM nodes that were removed from the page but are still stored in an array or a closure. Accidental globals, created by assigning to an undeclared variable in non-strict code, also stay alive forever. In the browser you confirm a leak with heap snapshots in the developer tools, comparing them before and after repeating an action."
+  },
+  {
+    "id": 8,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "What is the difference between a logical address and a physical address?",
+    "explanation": "A logical or virtual address is the address a program uses, as generated by the CPU while running its instructions. A physical address is the actual location in RAM where the data is stored. The memory management unit translates each logical address into a physical one at run time using the page tables set up by the operating system. This lets every process believe it has its own private memory starting from the same addresses, while the operating system places its pages anywhere in RAM and keeps processes isolated from each other."
+  },
+  {
+    "id": 9,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "How can many processes share one copy of a shared library in memory?",
+    "explanation": "A shared library such as the C library is compiled as position-independent code, so its machine instructions work no matter which virtual address it is loaded at. When processes load the library, the operating system maps the same physical pages holding its read-only code into each process's address space, possibly at different virtual addresses. Only the library's writable data, such as its global variables, gets a private copy per process, usually through copy-on-write. So a hundred processes using the C library need only one copy of its code in RAM, which saves a lot of memory and also keeps that code warm in the cache. It also means a security fix in the library reaches every program after they restart, without relinking them."
+  }
+]

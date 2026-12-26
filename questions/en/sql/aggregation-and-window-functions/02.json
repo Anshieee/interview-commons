@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Table `harvest`:\n| farm | tons |\n| --- | --- |\n| elm | 30 |\n| elm | 25 |\n| oak | 60 |\n| ash | 20 |\n| ash | 20 |\n| ash | 15 |\n| fir | 40 |\nWhat is `rk` for the farm `fir` in the result of this query?\n```sql\nSELECT farm,\n       RANK() OVER (ORDER BY SUM(tons) DESC) AS rk\nFROM harvest\nGROUP BY farm;\n```",
+    "options": [
+      "4",
+      "The query fails, because an aggregate cannot be used inside OVER",
+      "2",
+      "3"
+    ],
+    "answer": 0,
+    "explanation": "GROUP BY runs first, giving totals oak 60, elm 55, ash 55 and fir 40; the window function then ranks those four grouped rows. Elm and ash tie at rank 2, rank 3 is skipped, and fir is 4."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Table `takings`:\n| month_no | sales |\n| --- | --- |\n| 1 | 200 |\n| 2 | 260 |\n| 3 | 240 |\nA query adds a column `p` to these rows and shows NULL for month 1, 200 for month 2 and 260 for month 3. Which expression produced `p`?",
+    "options": [
+      "`LEAD(sales) OVER (ORDER BY month_no)`",
+      "`LAG(sales) OVER (ORDER BY month_no)`",
+      "`FIRST_VALUE(sales) OVER (ORDER BY month_no)`",
+      "`LAG(sales) OVER (ORDER BY month_no DESC)`"
+    ],
+    "answer": 1,
+    "explanation": "Each row shows the sales of the month before it, and the first month has nothing before it, which is what LAG over rising months gives. LEAD, or LAG over falling months, would show the following month instead, and FIRST_VALUE would show 200 on every row."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Table `films`:\n| title | genre | score |\n| --- | --- | --- |\n| Tide | drama | 81 |\n| Ash | drama | 77 |\n| Orbit | scifi | 90 |\n| Drift | scifi | 90 |\n| Pulse | scifi | 85 |\n| Loom | drama | 81 |\nWhat is `rk` for the film Pulse in the result of this query?\n```sql\nSELECT title,\n       RANK() OVER (PARTITION BY genre\n                    ORDER BY score DESC) AS rk\nFROM films;\n```",
+    "options": [
+      "3",
+      "2",
+      "1",
+      "5"
+    ],
+    "answer": 0,
+    "explanation": "Ranking is done inside the scifi partition only. Orbit and Drift tie on 90 and share rank 1, so rank 2 is skipped and Pulse (85) gets rank 3."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Table `prices`:\n| wk | closing |\n| --- | --- |\n| 1 | 40 |\n| 2 | 44 |\n| 3 | 39 |\nWhat is `prev` for week 1 in the result of this query?\n```sql\nSELECT wk,\n       LAG(closing) OVER (ORDER BY wk) AS prev\nFROM prices;\n```",
+    "options": [
+      "NULL",
+      "0",
+      "40",
+      "44"
+    ],
+    "answer": 0,
+    "explanation": "LAG looks one row back in the window order. Week 1 is the first row, so there is no earlier row and, with no default given, LAG returns NULL."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Table `archers`:\n| name | squad | pts |\n| --- | --- | --- |\n| Pia | gold | 88 |\n| Quinn | teal | 95 |\n| Ravi | gold | 91 |\n| Sefa | teal | 79 |\n| Thandi | gold | 84 |\n| Umar | teal | 90 |\nWhat is `rn` for Pia in the result of this query?\n```sql\nSELECT name,\n       ROW_NUMBER() OVER (ORDER BY pts DESC) AS rn\nFROM archers\nWHERE squad = 'gold';\n```",
+    "options": [
+      "1",
+      "3",
+      "4",
+      "2"
+    ],
+    "answer": 3,
+    "explanation": "The WHERE clause removes the teal rows before the window function runs, so only gold archers are numbered: Ravi (91) is 1, Pia (88) is 2 and Thandi (84) is 3. Across the whole table Pia would have been fourth."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Table `chores`:\n| seq | mins |\n| --- | --- |\n| 1 | 15 |\n| 2 | 25 |\n| 3 | 10 |\n| 4 | 40 |\n| 5 | 20 |\nWhat is `left_over` for the row with `seq` 3 in the result of this query?\n```sql\nSELECT seq,\n       SUM(mins) OVER (ORDER BY seq\n                       ROWS BETWEEN CURRENT ROW\n                                AND UNBOUNDED FOLLOWING) AS left_over\nFROM chores;\n```",
+    "options": [
+      "50",
+      "60",
+      "110",
+      "70"
+    ],
+    "answer": 3,
+    "explanation": "The frame runs from the current row to the last row, so for `seq` 3 it adds rows 3, 4 and 5: 10 + 40 + 20 = 70."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Table `staff`:\n| name | team | joined |\n| --- | --- | --- |\n| Esi | ops | 2015 |\n| Finn | ops | 2012 |\n| Gita | web | 2019 |\n| Hugo | web | 2017 |\n| Iman | web | 2021 |\n| Jun | data | 2016 |\nWhich names does this query return?\n```sql\nSELECT name\nFROM (SELECT name,\n             ROW_NUMBER() OVER (PARTITION BY team\n                                ORDER BY joined) AS rn\n      FROM staff) AS x\nWHERE rn = 1\nORDER BY name;\n```",
+    "options": [
+      "Finn only",
+      "Esi, Iman and Jun",
+      "Esi, Gita and Jun",
+      "Finn, Hugo and Jun"
+    ],
+    "answer": 3,
+    "explanation": "PARTITION BY restarts the numbering in each team, and ORDER BY `joined` puts the earliest year first. Row 1 is Finn (2012) in ops, Hugo (2017) in web and Jun in data, one name per team."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Table `rides`:\n| id | kind | fare |\n| --- | --- | --- |\n| 1 | bike | 6 |\n| 2 | car | 20 |\n| 3 | bike | 10 |\n| 4 | car | 30 |\n| 5 | bike | 8 |\n| 6 | car | 40 |\nWhat are `a` and `b` in the result of this query?\n```sql\nSELECT AVG(CASE WHEN kind = 'bike' THEN fare END) AS a,\n       AVG(CASE WHEN kind = 'bike' THEN fare ELSE 0 END) AS b\nFROM rides;\n```",
+    "options": [
+      "a = 8, b = 8",
+      "a = 4, b = 4",
+      "a = 8, b = 4",
+      "a = 19, b = 4"
+    ],
+    "answer": 2,
+    "explanation": "For `a` the car rows become NULL and are ignored, so it is (6 + 10 + 8) / 3 = 8. For `b` the car rows become 0 and still count, so it is 24 / 6 = 4."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Table `temps`:\n| hr | deg |\n| --- | --- |\n| 1 | 10 |\n| 2 | 16 |\n| 3 | 13 |\n| 4 | 22 |\n| 5 | 19 |\nWhat is `smooth` for hour 5 in the result of this query?\n```sql\nSELECT hr,\n       AVG(deg) OVER (ORDER BY hr\n                      ROWS BETWEEN 2 PRECEDING\n                               AND CURRENT ROW) AS smooth\nFROM temps;\n```",
+    "options": [
+      "17",
+      "20.5",
+      "18",
+      "16"
+    ],
+    "answer": 2,
+    "explanation": "The frame holds the current row and the two rows before it. For hour 5 those are hours 3, 4 and 5, so the average is (13 + 22 + 19) / 3 = 18."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Table `meter`:\n| day_no | reading |\n| --- | --- |\n| 1 | 120 |\n| 2 | 135 |\n| 3 | 131 |\n| 4 | 150 |\n| 5 | 162 |\nWhat is `used` for day 4 in the result of this query?\n```sql\nSELECT day_no,\n       reading - LAG(reading) OVER (ORDER BY day_no) AS used\nFROM meter;\n```",
+    "options": [
+      "-19",
+      "19",
+      "30",
+      "12"
+    ],
+    "answer": 1,
+    "explanation": "LAG returns the value from the row before in the window order. For day 4 that is day 3's reading, 131, so `used` is 150 - 131 = 19."
+  }
+]

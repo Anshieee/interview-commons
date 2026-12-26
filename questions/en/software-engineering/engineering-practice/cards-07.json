@@ -1,0 +1,65 @@
+[
+  {
+    "id": 1,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "Why do teams use separate development, staging and production environments?",
+    "explanation": "Development is where engineers write and test code on their own machines or shared dev servers, and breaking things there affects no real users. Staging is a copy of production that is as close as possible in configuration, versions and data shape, used for final testing, demos and checking deployments before release. Production is the live system that real users depend on, so changes reach it only after passing the earlier stages. Keeping them separate prevents untested code or test data from harming real users. Each environment should have its own configuration and credentials, and production data should not be copied into lower environments without removing personal information."
+  },
+  {
+    "id": 2,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "Should you modify the input array in place or build a new one during a coding interview? How do you decide?",
+    "explanation": "Modifying in place saves memory, often turning O(n) extra space into O(1), and some problems such as moving zeros or reversing an array expect it. But changing the caller's data is a side effect that can surprise whoever calls your function, especially if they need the original afterwards. So I ask the interviewer whether the input may be modified, because that question shows awareness of the trade-off. If I sort the input in place to solve the problem, I mention that the caller's order is lost and that copying first would cost O(n) memory. Building a new result is usually clearer and safer, and in place is the choice when memory is the stated concern."
+  },
+  {
+    "id": 3,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "Your web application suddenly starts returning 500 errors in production after a deployment. Walk through how you would handle it.",
+    "explanation": "My first goal is to reduce user impact, so if the errors started right after the deployment, I would roll back or turn off the new feature flag before investigating deeply. Then I would look at the error logs and the error tracking tool to find the most common exception and the stack trace. I would compare what changed in that release, such as code, configuration, environment variables and database migrations. Once the cause is clear, I would write a test that reproduces it, fix it, and redeploy through the normal pipeline. Afterwards the team writes a short blameless post-mortem on why tests and monitoring did not catch it earlier."
+  },
+  {
+    "id": 4,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is the difference between logging and monitoring, and what makes logs useful?",
+    "explanation": "Logging records individual events as they happen, such as errors, warnings and important actions, so you can investigate what happened in a specific case. Monitoring collects metrics over time, such as request rate, error rate, response time and CPU use, displays them on dashboards and raises alerts when something crosses a threshold. Useful logs have levels such as debug, info, warning and error, timestamps, and context like a request ID so one request can be traced across services, and they are often written in a structured format such as JSON. They must never contain passwords, tokens or full card numbers. Together, monitoring tells you that something is wrong, and logs help you find out why."
+  },
+  {
+    "id": 5,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Why should a backend service reuse one HTTP client for its outgoing calls instead of creating a new one for every request?",
+    "explanation": "A shared HTTP client keeps a pool of open connections to each host and reuses them for later requests. Creating a new client per request throws that pool away, so every call pays for a new TCP handshake and a new TLS handshake, which can add tens of milliseconds and a lot of CPU. Under load it also leaves thousands of sockets in TIME_WAIT, which can exhaust local ports and cause connection errors that are hard to debug. A shared client lets you set timeouts, connection limits and retries in one place. The usual pattern is to create the client once when the application starts and close it at shutdown."
+  },
+  {
+    "id": 6,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "When a lookup finds nothing, should a method return null, throw an exception or return an optional value?",
+    "explanation": "It depends on whether 'not found' is a normal outcome. If it is expected, such as searching for a user by email who may not have registered, returning an Optional in Java or a value or None in Python makes the absence visible in the type and forces the caller to handle it. Returning a bare null is the weakest choice because the caller can easily forget to check it and get a null pointer error far away. If the item must exist, such as loading an order by an id that the system itself just created, then not finding it means a bug or corrupt data, and throwing an exception is right. A common convention is findX for methods that may return nothing and getX for methods that throw."
+  },
+  {
+    "id": 7,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Would you organise a project's code by technical layer, such as controllers, services and repositories folders, or by feature, such as fees, results and attendance? Compare them.",
+    "explanation": "Layer folders are familiar and make it easy to see all controllers or all repositories at once, which works well for small apps with few features. As the app grows, one change, such as adding a late-fee rule, touches files in four different folders, and nothing stops the results code from using fee internals. Feature folders keep everything for one feature together, so a change stays local, and you can make internals private to that feature and expose only a small interface. The cost is some duplication of patterns between features and less obvious places for shared code. Many teams combine them: features at the top level, and layers inside each feature."
+  },
+  {
+    "id": 8,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is technical debt, and how should a team manage it?",
+    "explanation": "Technical debt is the extra future cost created when a team chooses a quick or easy solution now instead of a better one that would take longer. Like financial debt, it charges interest: every later change in that area is slower and riskier, for example because of duplicated code, missing tests or an outdated design. Some debt is a reasonable trade-off, such as meeting a launch date, as long as it is deliberate and recorded. Teams manage it by tracking debt items in the backlog, reserving some time in each sprint to pay it down, and refactoring code when they touch it. Ignoring it for too long can make the codebase so fragile that even small features take weeks."
+  },
+  {
+    "id": 9,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "When would you use an assertion and when would you throw an exception to check a condition?",
+    "explanation": "An assertion states something that must be true if your own code is correct, such as 'the list is sorted at this point' after you sorted it, so a failure means a bug in this program. Assertions can be turned off in production, as in Java by default or in Python with the -O flag, so they must never contain logic that the program relies on. An exception is for conditions that can really happen even when your code is correct, such as invalid user input, a missing file or a bad argument from another module's caller. Public method arguments should be checked with exceptions, because callers outside your control can pass anything. So assertions document internal assumptions, and exceptions guard against the outside world."
+  }
+]

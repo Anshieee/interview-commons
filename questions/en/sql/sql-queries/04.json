@@ -1,0 +1,128 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A customer table holds the names Sita, Sabin, Asmita, Suman and Samir. How many rows match WHERE name LIKE 'S_m%'?",
+    "options": [
+      "2",
+      "1",
+      "3",
+      "4"
+    ],
+    "answer": 0,
+    "explanation": "The pattern needs S, then any one letter, then m: Suman and Samir fit, while Sita, Sabin and Asmita do not."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Table Emp(id, name, dept, salary) holds five rows: (1, Asha, IT, 50000), (2, Bikash, HR, 40000), (3, Chhiring, IT, 60000), (4, Dawa, Sales, 45000) and (5, Esha, HR, 55000). What does SELECT COUNT(*) FROM Emp WHERE salary > 45000; return?",
+    "options": [
+      "4",
+      "3",
+      "2",
+      "5"
+    ],
+    "answer": 1,
+    "explanation": "Only 50000, 60000 and 55000 are strictly greater than 45000, so the count is 3; Dawa's 45000 is not greater."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Table A has a single column x with values 1, 2, 3 and table B has column x with values 2, 3, 4. How many rows does SELECT x FROM A UNION SELECT x FROM B; return?",
+    "options": [
+      "5",
+      "6",
+      "4",
+      "2"
+    ],
+    "answer": 2,
+    "explanation": "UNION removes duplicates, giving 1, 2, 3, 4 (4 rows); UNION ALL would keep all 6."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Table Product(pname) holds the values Pen, Pencil, Paper, Stapler and Pin. How many rows match WHERE pname LIKE 'P_n%'?",
+    "options": [
+      "4",
+      "3",
+      "1",
+      "2"
+    ],
+    "answer": 1,
+    "explanation": "The pattern means P, then exactly one character, then n, then anything: Pen, Pencil and Pin match, while Paper and Stapler do not."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Column x of table A contains 1, 2 and 3, and column x of table B contains 2, 3 and 4. What does SELECT x FROM A EXCEPT SELECT x FROM B; return (EXCEPT is called MINUS in Oracle)?",
+    "options": [
+      "The single value 4",
+      "The values 2 and 3",
+      "The single value 1",
+      "The values 1 and 4"
+    ],
+    "answer": 2,
+    "explanation": "EXCEPT keeps the rows of the first query that do not appear in the second; only 1 is in A but not in B."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Table Node(id, parent) has rows (1, NULL), (2, 1), (3, 1), (4, 2), (5, 2) and (6, 2). Which id does SELECT b.id FROM Node a JOIN Node b ON a.parent = b.id GROUP BY b.id ORDER BY COUNT(*) DESC LIMIT 1; return?",
+    "options": [
+      "4",
+      "6",
+      "1",
+      "2"
+    ],
+    "answer": 3,
+    "explanation": "The self-join pairs each child with its parent: id 1 has two children (2 and 3) and id 2 has three (4, 5 and 6), so id 2 has the highest count and is returned."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Table Emp(id, name, dept, salary) holds five rows: (1, Asha, IT, 50000), (2, Bikash, HR, 40000), (3, Chhiring, IT, 60000), (4, Dawa, Sales, 45000) and (5, Esha, HR, 55000). After UPDATE Emp SET salary = salary + 5000 WHERE dept = 'HR'; is run, what does SELECT MAX(salary) FROM Emp; return?",
+    "options": [
+      "60000",
+      "65000",
+      "55000",
+      "120000"
+    ],
+    "answer": 0,
+    "explanation": "Only the HR rows change: Bikash becomes 45000 and Esha 60000. The highest salary is now 60000, shared by Chhiring and Esha."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Table Customer has rows C1, C2 and C3. Table Orders has three orders for C1, one for C2 and one for a customer C9 that is not in Customer. How many rows does Customer FULL OUTER JOIN Orders on the customer id return?",
+    "options": [
+      "6",
+      "5",
+      "4",
+      "7"
+    ],
+    "answer": 0,
+    "explanation": "Matches give 3 + 1 = 4 rows; C3 with no order adds 1 and the C9 order with no customer adds 1, so 6."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Table A has 4 rows and table B has 6 rows. How many rows does SELECT * FROM A, B; return when there is no WHERE clause?",
+    "options": [
+      "6",
+      "24",
+      "4",
+      "10"
+    ],
+    "answer": 1,
+    "explanation": "Listing two tables with no join condition gives a cross product: 4 x 6 = 24 rows."
+  }
+]

@@ -1,0 +1,72 @@
+[
+  {
+    "id": 1,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Why does a greedy approach solve the fractional knapsack problem but not the 0/1 knapsack problem?",
+    "explanation": "In fractional knapsack you may take part of an item, so sorting items by value per unit weight and filling the bag with the best ratios first, splitting the last item, is always optimal, in O(n log n). In 0/1 knapsack each item is taken whole or not at all, and the best ratio can waste capacity. For example, with capacity 50 and items of weight 10, 20 and 30 worth 60, 100 and 120, greedy by ratio takes the first two for 160, but the last two give 220. So 0/1 knapsack needs dynamic programming, typically O(n times capacity)."
+  },
+  {
+    "id": 2,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "How would you convince an interviewer that a greedy algorithm is actually correct, rather than just working on a few examples?",
+    "explanation": "The usual tool is an exchange argument. You take any optimal solution that differs from the greedy one and show that swapping its first differing choice for the greedy choice keeps it valid and no worse. Repeating the swap turns the optimal solution into the greedy one without losing quality, so greedy must also be optimal. For interval scheduling, replacing the first chosen interval with the one that ends earliest never causes an overlap with the rest, because it ends no later. Another approach is a 'greedy stays ahead' argument, showing by induction that after each step greedy is at least as good as any other solution. If you cannot find such an argument, try small counterexamples, because greedy often fails quietly."
+  },
+  {
+    "id": 3,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Each element of an array tells you the maximum jump length from that position. How would you decide whether you can reach the last index?",
+    "explanation": "Scan from left to right, keeping the farthest index reachable so far. At each position, if the position is beyond the farthest reach, you are stuck and the answer is no; otherwise update the farthest reach with the position plus its jump length. If the farthest reach ever covers the last index, the answer is yes. This greedy scan is O(n) time and O(1) space, whereas exploring every possible jump with recursion can be exponential."
+  },
+  {
+    "id": 4,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "With coins 1, 3 and 4, show why greedy fails for making 6 and what you would use instead.",
+    "explanation": "Greedy takes the largest coin that fits each time, so for 6 it picks 4, then 1, then 1, which uses three coins. The best answer is 3 plus 3, only two coins, so greedy is wrong for this coin system. Greedy happens to work for some currency systems, but that has to be proven for the specific coins, not assumed. The safe method is dynamic programming: for every amount from 1 to the target, the fewest coins is one plus the minimum over coins c of the answer for amount minus c. That costs O(amount times number of coins) time and O(amount) memory, which is fine for typical limits, and a small counterexample like this one is the quickest way to justify switching."
+  },
+  {
+    "id": 5,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "How do you convince an interviewer that a greedy choice gives the correct answer?",
+    "explanation": "First I try to break the greedy idea with small counterexamples, because many greedy ideas fail. For instance, paying 6 with coins 1, 3 and 4 by always taking the largest coin gives 4, 1, 1, while 3 and 3 uses fewer coins. If I cannot break it, I use an exchange argument: take any optimal solution that differs from the greedy one, and show that swapping in the greedy choice does not make it worse. For example, in choosing the most non-overlapping meetings, picking the meeting that ends earliest never hurts, because it leaves the most time for the rest. Saying this argument aloud shows I understand why the algorithm works, not just that it passed one example."
+  },
+  {
+    "id": 6,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "You use Kruskal's algorithm to plan the cheapest cable network between villages, but some links already exist and must be kept. How would you adapt the algorithm?",
+    "explanation": "Start by putting all the existing links into the union-find structure, joining their endpoints and adding their cost if it counts, before looking at any new edge. Then run Kruskal's algorithm as usual: sort the candidate links by cost and add each one only if it joins two different components. Because the required links are in place first, the result is the cheapest network among all networks that contain them. If the existing links themselves form a cycle, the result will not be a tree, which is fine because they are already built. The cost is the same O(E log E) as plain Kruskal."
+  },
+  {
+    "id": 7,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Given a list of meetings with start and end times, how would you choose the largest number of meetings that do not overlap?",
+    "explanation": "Sort the meetings by end time, then go through them and pick each meeting whose start is no earlier than the end of the last one you picked. Choosing the meeting that finishes earliest always leaves the most room for the rest, and an exchange argument shows this is optimal. The cost is O(n log n) for the sort plus O(n) for the scan. Sorting by start time or by shortest length looks reasonable but fails: the meeting that starts first can be very long and block several shorter ones, and the shortest meeting can overlap two others that would otherwise both fit."
+  },
+  {
+    "id": 8,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "How does Huffman coding compress data?",
+    "explanation": "Huffman coding gives frequent characters short bit codes and rare characters long ones. It puts every character into a min-heap keyed by frequency, then repeatedly removes the two least frequent nodes and joins them under a new node whose frequency is their sum, until one tree remains. Reading left as 0 and right as 1 along the path from the root gives each character's code. No code is a prefix of another, so the bit stream can be decoded without separators. Building the tree costs O(k log k) for k distinct characters, and it is used inside formats such as ZIP and JPEG."
+  },
+  {
+    "id": 9,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "For interval problems, when do you sort by start time and when by end time? Give one problem for each.",
+    "explanation": "To merge overlapping intervals you sort by start, because then any interval that overlaps the current merged block must come right after it, and you only need to compare with the end of the last block. To choose the maximum number of non-overlapping intervals, as in booking a hall for as many events as possible, you sort by end time and always pick the event that finishes earliest. Finishing early leaves the most room for the rest, and an exchange argument shows that choice is never worse than any other. Sorting by start for that second problem fails: one long event starting early could block many short ones. Both approaches cost O(n log n) for the sort plus a linear scan."
+  },
+  {
+    "id": 10,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Given the arrival and departure times of trains, how would you find the minimum number of platforms a station needs?",
+    "explanation": "Sort the arrival times and the departure times separately, then sweep through them in time order with two pointers. Each arrival increases the number of trains present by one and each departure decreases it, and the answer is the highest count reached. If a train arrives at the same moment another leaves, decide the rule in advance; usually the departure is processed first if a platform can be reused immediately. It costs O(n log n) for sorting. The same sweep solves the meeting rooms problem."
+  }
+]

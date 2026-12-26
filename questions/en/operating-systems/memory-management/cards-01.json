@@ -1,0 +1,72 @@
+[
+  {
+    "id": 1,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "What is a memory-mapped file, and why can it be faster than using read() calls?",
+    "explanation": "Memory mapping, for example with mmap on Unix, makes a file appear as a range of the process's virtual memory, so the program reads and writes it with ordinary pointer accesses. The kernel loads pages from the file lazily through page faults and keeps them in the page cache. With read(), data is copied from the page cache into a user buffer on every call, while with a mapping the process uses the cached pages directly, saving a copy and a system call per access. This helps most for large files accessed randomly, and several processes mapping the same file share the same physical pages. The trade-offs are that errors such as a truncated file show up as signals rather than return codes, and for simple sequential reads a plain read loop is often just as fast."
+  },
+  {
+    "id": 2,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "How does a buddy allocator work, and why does it make merging free blocks cheap?",
+    "explanation": "A buddy allocator manages memory in blocks whose sizes are powers of two. To satisfy a request it rounds the size up to the next power of two and, if no block of that size is free, splits a larger block in half repeatedly; the two halves of each split are called buddies. When a block is freed, the allocator checks whether its buddy is also free, and if so merges them into the larger block, repeating upward. Because a buddy's address differs from the block's address in exactly one bit, finding it is a simple XOR, so coalescing is very fast. The cost is internal fragmentation, since a request for 33 KB uses a 64 KB block, which is why Linux uses the buddy allocator for whole pages and a separate allocator for small objects."
+  },
+  {
+    "id": 3,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is a memory leak, and why is it a serious problem in long-running programs?",
+    "explanation": "A memory leak happens when a program allocates memory and then loses every reference to it without freeing it, so that memory can never be reused while the program runs. In a short command-line tool this rarely matters because all memory is returned when the process exits. In a server or background service that runs for weeks, even a small leak on every request adds up until the process uses huge amounts of memory, slows the machine through swapping and is eventually killed. Leaks also happen in garbage-collected languages, for example when objects keep being added to a cache or a list of listeners and are never removed, so the collector still sees them as in use."
+  },
+  {
+    "id": 4,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "When should a value live on the stack and when on the heap? Give the trade-off.",
+    "explanation": "Stack allocation just moves the stack pointer, so it is almost free, and the memory is released automatically when the function returns. It suits small values whose size is known at compile time and that are not needed after the function ends, such as a loop counter or a small local array. The heap is for data whose size is known only at run time, that is large, or that must outlive the function that created it, such as a list returned to the caller. Heap allocation costs more because the allocator must find a free block, and the memory must be freed by the programmer or a garbage collector. Putting a huge array on the stack is a classic mistake, because the stack is small, often 1 to 8 MB, and overflowing it crashes the program."
+  },
+  {
+    "id": 5,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "A script that counts words in a log file works for small files but crashes with an out-of-memory error on a 20 GB file, on a machine with 8 GB of RAM. How would you change it?",
+    "explanation": "The script most likely reads the whole file into memory at once, for example with read() or readlines(), and a 20 GB file cannot fit in 8 GB of RAM. The fix is to stream it: read one line or one block at a time, update the counts, and let each line be thrown away before reading the next. Then memory use depends on the number of distinct words being counted, not on the file size. If even the word table is too big, you can split the work, for example by hashing words into several temporary files and counting each one separately. Streaming also lets the program start producing results right away instead of waiting to load the whole file."
+  },
+  {
+    "id": 6,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "Explain to a junior why two different programs can both use memory address 0x1000 without overwriting each other.",
+    "explanation": "The address a program sees is a virtual address, not a real location in RAM. Each process has its own page table, kept by the operating system, that maps its virtual pages to physical frames. So program A's address 0x1000 might map to physical frame 500, while program B's 0x1000 maps to frame 9000, and the memory management unit does this translation on every access. Neither program can even name the other's memory, which is also how the OS protects processes from each other. A side benefit is that the OS can place pages anywhere in RAM, or even on disk, without the program noticing."
+  },
+  {
+    "id": 7,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is the difference between global and local page replacement?",
+    "explanation": "With global replacement, when a process needs a frame the system may take it from any process, so memory naturally flows to whichever processes need it most. With local replacement, a process can only replace pages from its own allocated set of frames. Global replacement usually gives better overall throughput and is what most general-purpose systems use. Its downside is that one memory-hungry process can steal frames from others and make their performance unpredictable, even push them into thrashing. Local replacement isolates processes from each other but can waste memory when one process has more frames than it needs while another is starved."
+  },
+  {
+    "id": 8,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "How does generational garbage collection in the JVM work, and why does it make short-lived objects cheap?",
+    "explanation": "The JVM splits the heap into a young generation and an old generation, based on the observation that most objects die soon after they are created. New objects are allocated in the young generation by simply bumping a pointer, which is very fast. When it fills up, a minor collection copies only the still-live objects to a survivor space or promotes them to the old generation, and the rest of the space is reclaimed at once. Because the cost depends on the number of live objects, not dead ones, a burst of temporary objects is almost free. The old generation is collected less often with more expensive algorithms, and long pauses there are what tuning and collectors like G1 try to reduce."
+  },
+  {
+    "id": 9,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is locality of reference, and why does it matter?",
+    "explanation": "Locality of reference is the observation that programs tend to access a small set of memory locations repeatedly over short periods. Temporal locality means recently used data is likely to be used again soon, such as a loop counter, and spatial locality means data near recently used data is likely to be used next, such as the next element of an array. Caches, TLBs and paging all depend on this property, because they keep a small fast copy of recently used data and expect most accesses to hit it. A practical example is that walking a two-dimensional array row by row in a row-major language is much faster than walking it column by column."
+  },
+  {
+    "id": 10,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is the difference between a minor page fault and a major page fault?",
+    "explanation": "Both happen when a process touches a page that has no valid mapping in its page table. In a minor fault, the data is already in physical memory, for example in the page cache or shared with another process, so the kernel only has to update the page table, which takes around a microsecond. In a major fault, the data is not in memory and must be read from disk or swap, which can take milliseconds on a hard disk, thousands of times slower. A program starting up normally has many minor faults and that is fine. A steady stream of major faults while running usually means memory pressure or swapping, which is a real performance problem."
+  }
+]

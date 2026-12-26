@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Which of these does each thread of a process have for itself, not shared with the other threads?",
+    "options": [
+      "The global variables",
+      "The heap",
+      "The program code",
+      "Its stack and program counter"
+    ],
+    "answer": 3,
+    "explanation": "Every thread needs its own stack for calls and local variables and its own program counter and registers to record where it is. Code, globals and the heap belong to the process and are seen by all its threads."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "In a C program that uses POSIX threads, a worker thread (not the main thread) calls `exit(0)`. What is the effect?",
+    "options": [
+      "The worker ends, and the main thread learns of it through `pthread_join`",
+      "The whole process ends, including every other thread",
+      "Nothing happens until the main thread returns from `main`",
+      "Only the worker thread ends"
+    ],
+    "answer": 1,
+    "explanation": "`exit` terminates the process, whichever thread calls it. A thread that wants to end only itself returns from its start function or calls `pthread_exit`."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A pool of 3 worker threads receives 7 tasks at the same moment. Each task simply waits 2 seconds for a reply from another machine. About how long is it until all 7 are done?",
+    "options": [
+      "About 4.7 seconds",
+      "2 seconds",
+      "14 seconds",
+      "6 seconds"
+    ],
+    "answer": 3,
+    "explanation": "Three tasks run at a time, so the tasks go through in rounds of 3, 3 and 1, each round lasting 2 seconds: 3 x 2 = 6 seconds. One thread would need 14 seconds, and 2 seconds would need 7 workers."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Two threads are started on `run` and joined.\n```c\n_Thread_local int n = 0;\n\nvoid *run(void *arg) {\n    for (int i = 0; i < 3; i++) {\n        n++;\n    }\n    printf(\"%d\\n\", n);\n    return NULL;\n}\n```\nWhat do the two threads print?",
+    "options": [
+      "3 and 6",
+      "Unpredictable values, because `n++` is not protected by a lock",
+      "6 and 6",
+      "3 and 3"
+    ],
+    "answer": 3,
+    "explanation": "`_Thread_local` gives every thread its own `n`, starting at 0. Each thread increments only its own copy three times, so there is no sharing and no race."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this Java program print?\n```java\npublic class Main {\n    public static void main(String[] args) {\n        Thread t = new Thread(() -> System.out.print(\"A\"));\n        t.run();\n        System.out.print(\"B\");\n    }\n}\n```",
+    "options": [
+      "Always AB",
+      "AB or BA, depending on the scheduler",
+      "Always BA",
+      "Only B, because the thread was never started"
+    ],
+    "answer": 0,
+    "explanation": "`run()` is an ordinary method call: the lambda executes in the main thread and finishes before the next line. Only `start()` creates a new thread of execution."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "What does this Python program print?\n```python\nimport threading\n\nout = []\n\ndef work(tag):\n    out.append(tag)\n\nfor tag in (\"x\", \"y\"):\n    t = threading.Thread(target=work, args=(tag,))\n    t.start()\n    t.join()\nout.append(\"z\")\nprint(\"\".join(out))\n```",
+    "options": [
+      "xyz",
+      "z",
+      "xyz or yxz, depending on the scheduler",
+      "zxy"
+    ],
+    "answer": 0,
+    "explanation": "Each thread is joined before the loop goes on, so the first thread has appended x before the second is even created, and both are finished before z is appended."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "As written, this Java fragment may print AB or BA.\n```java\nThread t = new Thread(() -> System.out.print(\"A\"));\nt.start();\nSystem.out.print(\"B\");\n```\nWhich change makes it always print AB?",
+    "options": [
+      "Give `t` the highest priority before starting it",
+      "Call `Thread.yield()` straight after `t.start()`",
+      "Call `t.join()` straight after `t.start()`",
+      "Call `t.run()` straight after `t.start()`"
+    ],
+    "answer": 2,
+    "explanation": "`join()` blocks the main thread until `t` has finished, so A is printed before the main thread reaches its own print. Yielding and priorities are only hints to the scheduler, and calling `run()` as well would print A a second time."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "The main thread of a process creates 3 worker threads, and each worker creates 2 helper threads. Nothing else creates threads and none has finished. How many threads does the process have?",
+    "options": [
+      "6",
+      "10",
+      "7",
+      "9"
+    ],
+    "answer": 1,
+    "explanation": "1 main + 3 workers + 3 x 2 = 6 helpers = 10. The main thread counts as a thread of the process like any other."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "On a single-core CPU, two threads of a program take turns in short time slices. Which description is accurate?",
+    "options": [
+      "They run concurrently but not in parallel",
+      "They run in parallel but not concurrently",
+      "They run both concurrently and in parallel",
+      "Neither: a single core cannot hold two threads"
+    ],
+    "answer": 0,
+    "explanation": "Concurrency means the two make progress over the same period by interleaving. Parallelism means executing at the same instant, which needs at least two cores."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "With kernel-level threads in a one-to-one model, one thread of a process blocks waiting for disk input. What happens to the process's other threads?",
+    "options": [
+      "They are blocked until the input arrives",
+      "They lose access to the process's open files",
+      "They can still be scheduled and run",
+      "They are suspended and resumed one at a time"
+    ],
+    "answer": 2,
+    "explanation": "The kernel schedules each thread separately, so blocking one does not affect the rest. This is the main advantage over mapping all user threads onto one kernel thread."
+  }
+]

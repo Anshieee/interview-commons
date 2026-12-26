@@ -1,0 +1,65 @@
+[
+  {
+    "id": 1,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "How do you resolve a merge conflict in Git?",
+    "explanation": "A conflict happens when two branches change the same lines of a file, or one deletes a file the other changed, and Git cannot decide which version to keep. Git stops the merge and marks the conflicting parts in the file between the markers showing your version and the incoming version. You open each file, decide the correct result, which may combine both changes, remove the markers, and then stage the file and complete the merge with a commit. After resolving, you should build the project and run the tests, because code can be textually merged yet still broken. Pulling the main branch often and keeping branches short-lived reduces conflicts."
+  },
+  {
+    "id": 2,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "How would you version a public API, and why is it necessary?",
+    "explanation": "Once other people depend on an API, changing it in a breaking way, such as renaming a field or removing an endpoint, can break their applications without warning. Versioning lets you introduce such changes in a new version while the old one keeps working. Common approaches are putting the version in the URL path, such as v1 and v2, sending it in a custom request header, or using the Accept header with a versioned media type; the URL style is the simplest and most visible. Additive changes such as a new optional field usually do not need a new version. When retiring an old version, announce a deprecation period, document the migration, and monitor usage before switching it off."
+  },
+  {
+    "id": 3,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is the bus factor, and how do code reviews and other practices reduce the risk it describes?",
+    "explanation": "The bus factor is the number of team members who would have to suddenly leave before a project stalls because nobody else understands a critical part. A bus factor of one means a single person holds all the knowledge of, say, the billing module. Code reviews help because at least one other person reads and understands every change. Rotating who works on which area, pair programming, and keeping short design notes and runbooks also spread knowledge. Raising the bus factor makes holidays, illness and job changes far less risky for the team."
+  },
+  {
+    "id": 4,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "What is the difference between git merge and git rebase?",
+    "explanation": "Both bring changes from one branch into another, but they record history differently. A merge creates a merge commit that ties the two histories together, keeping the exact record of when branches split and joined. A rebase replays your branch's commits on top of the other branch, creating new commits and giving a straight, linear history. Rebasing makes history cleaner to read, but because it rewrites commits, you should not rebase commits that others have already pulled from a shared branch. A common team practice is to rebase your own feature branch to update it, then merge it into the main branch through a pull request."
+  },
+  {
+    "id": 5,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "An API endpoint has become slow in production but is fast on your laptop. How do you investigate?",
+    "explanation": "I would start with data from production, not guesses, by checking latency metrics to see when it got slow and whether it is all requests or only some. Distributed tracing or detailed timings can show where the time goes, for example in a database query, a call to another service or the application code itself. A very common cause is that production has far more data, so a query that scans a table is fast with a hundred rows locally but slow with a million, which I can confirm with the query plan and fix with an index. Other causes include connection pool exhaustion, a slow external dependency or memory pressure causing garbage collection pauses."
+  },
+  {
+    "id": 6,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is the test pyramid?",
+    "explanation": "The test pyramid is a guideline for balancing automated tests. At the wide base are many unit tests, which are fast, cheap and pinpoint failures exactly. In the middle are fewer integration tests that check that components such as the code and the database work together. At the narrow top are a small number of end-to-end tests that drive the whole system like a user, which give high confidence but are slow and often flaky. An upside-down pyramid with mostly end-to-end tests leads to slow, fragile test runs that developers stop trusting."
+  },
+  {
+    "id": 7,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What does a CODEOWNERS file do, and what problems can it cause?",
+    "explanation": "A CODEOWNERS file maps paths in the repository to the people or teams responsible for them, and the hosting site automatically requests their review on any pull request that touches those paths. With branch protection it can also require an owner's approval before merging, so, for example, the payments folder cannot change without someone from the payments team agreeing. This protects sensitive code and spreads knowledge of who to ask. The problems come when it is too broad or out of date: one team owning a shared config file can block every pull request, and an owner who has left the company makes merges stall. So the file should be reviewed like code, list teams instead of single people, and cover only the areas that really need an expert."
+  },
+  {
+    "id": 8,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Why should pull requests be kept small?",
+    "explanation": "Reviewers find far more problems in a small change than in a large one, because they can hold all of it in their head. A pull request of a few hundred lines gets a careful review within hours, while one of thousands of lines often gets a quick approval without real reading. Small changes are also easier to test, less likely to conflict with others' work, and easier to revert if something breaks in production. If a feature is large, it can be split into a series of steps, such as first the refactoring, then the new model, then the user interface, possibly behind a feature flag."
+  },
+  {
+    "id": 9,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Explain to a junior what a heap dump is and when you would take one.",
+    "explanation": "A heap dump is a snapshot of all the objects in a program's memory at one moment, with their sizes and which objects hold references to which. You take one when memory keeps growing or the program runs out of memory, because the dump lets a tool show which kinds of objects take most of the space and what is keeping them alive. For example, it might show a million session objects held by a static map that never removes old entries. Taking a dump pauses the process briefly and produces a file roughly the size of the heap, so on a busy service you take it from one instance after removing it from the load balancer. The file can also contain passwords and personal data, so it must be handled as sensitive."
+  }
+]

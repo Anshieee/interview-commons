@@ -1,0 +1,65 @@
+[
+  {
+    "id": 1,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "What is a condition variable, and why should the wait on it be inside a loop?",
+    "explanation": "A condition variable lets a thread sleep until some condition on shared data becomes true, such as a queue becoming non-empty. It is always used with a mutex: the thread checks the condition while holding the mutex, and if it is false it calls wait, which releases the mutex and sleeps atomically; another thread that changes the data then calls signal or broadcast. The wait must be in a while loop that rechecks the condition, not a single if, for two reasons. Another thread may have taken the item between the signal and the moment the woken thread reacquires the mutex, and many implementations allow spurious wakeups where a thread returns from wait without any signal at all."
+  },
+  {
+    "id": 2,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "How does acquiring locks in a fixed order prevent deadlock?",
+    "explanation": "Deadlock needs a circular wait, where thread A holds lock 1 and waits for lock 2 while thread B holds lock 2 and waits for lock 1. If every thread must acquire locks in the same global order, for example always lock 1 before lock 2, then no thread can hold a later lock while waiting for an earlier one, so a cycle cannot form. A common way to order locks is by an ID, such as transferring money between two accounts by always locking the account with the smaller account number first. The difficulty is that the rule must be followed everywhere in the code base, and one function that breaks it can bring the deadlock back."
+  },
+  {
+    "id": 3,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "Explain a race condition to a junior developer using a small concrete example.",
+    "explanation": "Imagine two threads that each run count = count + 1 a thousand times on a shared counter that starts at zero. That one line is really three steps: read count, add one, write it back. If thread A reads 5, then thread B also reads 5 before A writes, both write 6, and one increment is lost. Run it for real and you often get a total below 2000, and a different total each run, which is the mark of a race. The fix is to make the read-add-write happen as one unit, either with a lock around it or with an atomic increment."
+  },
+  {
+    "id": 4,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "In a Python asyncio web service, every request suddenly takes several seconds whenever one endpoint is called. That endpoint uses an ordinary blocking HTTP library. Why does one endpoint slow down everything?",
+    "explanation": "An asyncio service runs all coroutines on a single event loop thread, and they only switch at await points. A blocking call, like a normal HTTP request, time.sleep or a heavy calculation, holds that one thread until it finishes, so no other request can make progress in the meantime. That is why one slow endpoint freezes the whole service. The fix is to use an async library, such as an async HTTP client, so the call awaits and the loop keeps serving other requests. If a blocking library must be used, run the call in a thread pool with run_in_executor or asyncio.to_thread, and for CPU-heavy work use a process pool. Turning on asyncio's debug mode helps find such calls, because it logs any step that blocks the loop for too long."
+  },
+  {
+    "id": 5,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Why does disabling interrupts give mutual exclusion on a single-core machine but not on a multicore one?",
+    "explanation": "On a single-core machine a running thread loses the CPU only when an interrupt, usually the timer, lets the kernel switch to something else. So if the kernel disables interrupts before a critical section and enables them after, nothing else can run in between, which gives mutual exclusion very cheaply. On a multicore machine, disabling interrupts affects only the current core, while threads on other cores keep running and can enter the same critical section. Disabling interrupts on all cores would be slow and would hurt responsiveness. So multicore kernels use spinlocks built on atomic instructions, often combined with disabling interrupts locally so an interrupt handler on the same core cannot deadlock on the lock."
+  },
+  {
+    "id": 6,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "What is a futex, and why does it make locks fast in the common case?",
+    "explanation": "A futex, short for fast user-space mutex, is a Linux mechanism that lets a lock be taken and released entirely in user space when there is no contention. The lock is an integer in shared memory, and a thread acquires it with an atomic compare-and-swap, which takes only a few nanoseconds and no system call. Only when the CAS shows that another thread holds the lock does the thread call into the kernel with a futex wait, which puts it to sleep on that address. When the owner releases the lock and sees that there are waiters, it makes a futex wake call. Since most lock operations in real programs are uncontended, this design avoids the expensive kernel entry most of the time, and pthread mutexes on Linux are built on it."
+  },
+  {
+    "id": 7,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "How would you find the cause of a deadlock in a running Java or C program?",
+    "explanation": "The first step is to capture the stack trace of every thread while the program is stuck. In Java, jstack or a thread dump from kill -3 shows each thread, which lock it holds and which it is waiting for, and the JVM even reports detected deadlock cycles at the end. In C or C++, you can attach gdb and run thread apply all bt to see where every thread is blocked. From the traces you look for two or more threads each waiting for a lock the other holds, and then find the code paths that took those locks in opposite orders. The fix is usually to enforce a consistent lock order or reduce the code that runs while holding a lock, and tools like ThreadSanitizer can catch lock-order problems in testing before they hang production."
+  },
+  {
+    "id": 8,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is a reentrant lock? Explain with an example of why a non-reentrant lock could hang a program.",
+    "explanation": "A reentrant lock remembers which thread owns it and how many times that thread has taken it, so the owner can lock it again without blocking and must unlock it the same number of times. Suppose a method deposit locks the account and then calls another method, logBalance, that also locks the same account. With a non-reentrant lock the thread would wait for a lock that it already holds, and it would hang forever, deadlocked with itself. With a reentrant lock the second lock just increases a counter. Java's synchronized and ReentrantLock are reentrant, while a plain POSIX mutex is not by default, which is a common surprise when porting code."
+  },
+  {
+    "id": 9,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "Tasks running in a fixed pool of four threads each submit a smaller subtask to the same pool and then wait for its result. Under load the whole program freezes with CPU at zero. What is going on?",
+    "explanation": "This is a thread-starvation deadlock. When four parent tasks are running, all four threads are blocked waiting for their subtasks, but those subtasks sit in the queue because no free thread is left to run them, so nobody can make progress. It does not show up with light load, which is why it passes tests. A thread dump will show every pool thread waiting on a future. The fixes are to never block a pool thread on work queued to the same pool, to run subtasks in a separate pool, or to use a framework designed for this pattern, such as a fork-join pool where a waiting thread runs queued subtasks itself, or to make the code asynchronous so the parent registers a callback instead of waiting."
+  }
+]

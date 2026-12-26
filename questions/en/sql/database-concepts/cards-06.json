@@ -1,0 +1,72 @@
+[
+  {
+    "id": 1,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "What are gap locks and next-key locks in MySQL InnoDB, and why do they exist?",
+    "explanation": "A record lock locks an existing index entry, while a gap lock locks the space between two index entries so that no other transaction can insert a new row into that range. A next-key lock is a record lock plus the gap before it. InnoDB uses them at repeatable read for locking reads and updates so that a range query, such as SELECT ... WHERE age BETWEEN 20 AND 30 FOR UPDATE, cannot have new matching rows inserted by others, which prevents phantom rows. The side effect is that inserts can block even when they touch no existing row, and deadlocks become more likely, especially when the WHERE condition is not on a well-indexed column and many gaps get locked. Switching to read committed largely disables gap locking, which reduces blocking at the cost of allowing phantoms."
+  },
+  {
+    "id": 2,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Can you over-normalise a database? Give an example and explain the cost.",
+    "explanation": "Yes. Normalisation removes redundancy, but splitting further than the data needs only adds joins without preventing any real anomaly. An example is moving every address into separate street, city, district and province tables with their own ids, when the application only ever displays the address as written and never updates a city name across many rows. Every read of a customer then needs several joins, inserts need several lookups, and the schema becomes harder to understand. Another example is a separate one-to-one table for each optional column. The aim is to remove redundancy that can actually cause inconsistency, usually up to third normal form, and to stop when further splits only make queries slower and more complex."
+  },
+  {
+    "id": 3,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "How would you keep a full history of changes to a row, for example every change to an employee's salary?",
+    "explanation": "One common design is a history table, say salary_history, with the employee id, the value, and valid_from and valid_to dates, where the current salary is the row with no end date. Each change closes the current row by setting its valid_to and inserts a new one, inside one transaction, so you can answer what the salary was on any past date. Another approach is a generic audit table filled by triggers that records who changed which row, when, and the old and new values, which is good for accountability but awkward to query for point-in-time questions. Some databases offer built-in system-versioned temporal tables that do this automatically. Whatever you choose, index the history by entity id and date, and remember that history tables grow forever, so plan for archiving."
+  },
+  {
+    "id": 4,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is a dirty read, and is there ever a good reason to use the READ UNCOMMITTED isolation level?",
+    "explanation": "A dirty read happens when one transaction reads data that another transaction has changed but not yet committed. If that other transaction rolls back, the reader has used a value that never officially existed, for example a balance of 0 shown during a transfer that later failed. READ UNCOMMITTED allows this, in exchange for taking fewer or no read locks in lock-based databases. The only reasonable use is a rough monitoring query on a busy server where an approximate number is fine, such as watching how many rows a long import has written so far. In PostgreSQL it does not even exist in practice, because MVCC makes READ UNCOMMITTED behave like READ COMMITTED, so readers never see dirty data anyway."
+  },
+  {
+    "id": 5,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "How would you safely add a new NOT NULL column or rename a column on a large table in a live production database?",
+    "explanation": "The safe approach is to make the change in small, backward-compatible steps rather than one big migration. To add a NOT NULL column, first add it as nullable or with a default, deploy code that writes it, backfill old rows in small batches, and only then add the NOT NULL constraint. To rename a column, add the new column, have the code write to both, copy the data across, switch reads to the new column, and drop the old one in a later release; this pattern is called expand and contract. Each step keeps the old and new versions of the application working, so you can deploy and roll back without downtime. The pitfall is running a single statement that rewrites or locks the whole table, which can block every query for minutes."
+  },
+  {
+    "id": 6,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What happens inside the database between sending a SQL query and getting the rows back?",
+    "explanation": "First the parser checks the syntax and turns the text into a tree, then the database checks that the tables and columns exist and that you have permission. Next the optimiser considers different plans, such as which index to use, which join order and which join method, and estimates the cost of each using statistics about the data. The cheapest plan is then run by the executor, which reads pages from memory or disk and passes rows up through operators such as filters, joins and sorts. Because the optimiser depends on statistics, out-of-date statistics after a big data load can make it pick a very slow plan, and refreshing them often fixes a sudden slowdown. Some databases also cache plans so that repeated queries skip the planning step."
+  },
+  {
+    "id": 7,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Why are long-running transactions harmful in a database that uses MVCC, such as PostgreSQL?",
+    "explanation": "Under MVCC an update writes a new version of a row and keeps the old one, so that transactions that started earlier can still see it. Old versions can only be cleaned up once no running transaction might need them. A transaction left open for hours, even an idle one from a forgotten console session, stops cleanup across the database, so tables and indexes fill with dead row versions and queries slow down. It may also hold locks that block schema changes and other writers. The usual remedies are keeping transactions short, never holding one open while waiting for a user or a network call, and setting timeouts such as idle_in_transaction_session_timeout to kill stuck sessions."
+  },
+  {
+    "id": 8,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "A reporting query that ran in one second yesterday takes two minutes today, right after a nightly job loaded a million new rows. Nothing in the code changed. What would you suspect?",
+    "explanation": "I would suspect stale statistics. The optimiser estimates how many rows each step returns from statistics collected by ANALYZE, and if those were gathered before the big load, it may still believe a filter returns a hundred rows when it now returns a million. With that wrong estimate it might pick a nested loop join that is fine for a hundred rows and terrible for a million. EXPLAIN ANALYZE would show it clearly, as a large gap between estimated and actual rows. The fix is to run ANALYZE on the table at the end of the load job instead of waiting for the automatic statistics update to notice. For tables that change a lot in one go, having the load job refresh statistics itself is cheap and stops the problem coming back."
+  },
+  {
+    "id": 9,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "A CSV import of 10,000 students fails at row 7,000 because of a bad date, leaving 6,999 rows saved. Users then re-upload the file and get duplicates. How would you redesign the import?",
+    "explanation": "The problem is that each row is saved on its own, so a failure leaves a half-finished import, and a retry has no way to know what was already saved. One option is to run the whole import in one transaction, so it either fully succeeds or leaves nothing, which is fine for 10,000 rows. A friendlier design loads the file first into a staging table with loose text columns, validates every row there and shows the user all the errors at once, and only then moves the valid data into the real table in one statement. Adding a unique key on a natural identifier, such as the student registration number, and using an upsert makes a re-upload update rows instead of duplicating them. For very large files I would commit in batches and record progress, so a retry can resume where it stopped."
+  },
+  {
+    "id": 10,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is table partitioning, and how is it different from sharding?",
+    "explanation": "Partitioning splits one large table into smaller pieces, such as one partition per month of order data, while it still looks like a single table to queries. Queries that filter on the partition key can skip partitions they do not need, which is called partition pruning, and old data can be removed by dropping a whole partition instead of deleting millions of rows. Partitioning happens inside one database server, whereas sharding spreads the data across several servers, each holding part of it. Sharding adds capacity but brings cross-server queries and transactions; partitioning mainly improves manageability and query speed. A pitfall is choosing a partition key that queries rarely filter on, so every query still touches all partitions."
+  }
+]

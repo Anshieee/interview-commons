@@ -1,0 +1,98 @@
+[
+  {
+    "id": 1,
+    "kind": "tf",
+    "difficulty": 3,
+    "text": "The call `power(2, 100)` below makes 8 calls to `power` in all, counting the first one.\n```python\ndef power(x, n):\n    if n == 0:\n        return 1\n    half = power(x, n // 2)\n    return half * half * (x if n % 2 else 1)\n```",
+    "answer": true,
+    "explanation": "Each call halves the exponent: 100, 50, 25, 12, 6, 3, 1, 0. That is 8 calls, far fewer than the 100 a one-step-at-a-time recursion would make."
+  },
+  {
+    "id": 2,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "Any recursive function can be rewritten without recursion by using a loop and an explicit stack.",
+    "answer": true,
+    "explanation": "The call stack is itself just a stack of saved arguments and return points, and a program can keep that stack in its own data structure and drive it with a loop."
+  },
+  {
+    "id": 3,
+    "kind": "tf",
+    "difficulty": 1,
+    "text": "A recursive binary search on a sorted array of $n$ items can reach a recursion depth of $\\Theta(n)$.",
+    "answer": false,
+    "explanation": "Each call passes on at most half of its range, so the calls nest at most about $\\log_2 n$ deep. The depth is $\\Theta(\\log n)$ in the worst case."
+  },
+  {
+    "id": 4,
+    "kind": "tf",
+    "difficulty": 1,
+    "text": "This Python code prints `20`.\n```python\ndef f(n):\n    if n == 0:\n        return 0\n    return n % 10 + f(n // 10)\n\nprint(f(4079))\n```",
+    "answer": true,
+    "explanation": "Each call peels off the last digit and adds it to the result for the rest: $9 + 7 + 0 + 4 = 20$."
+  },
+  {
+    "id": 5,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "Because the recursive call below is the last thing the function does, Python reuses the stack frame, and `count(100000)` returns 100000 under the default settings.\n```python\ndef count(n, acc=0):\n    if n == 0:\n        return acc\n    return count(n - 1, acc + 1)\n```",
+    "answer": false,
+    "explanation": "Python does not remove tail calls: every call gets its own frame, and the default recursion limit of 1000 is passed long before 100000, raising `RecursionError`. A loop is needed for that depth."
+  },
+  {
+    "id": 6,
+    "kind": "tf",
+    "difficulty": 3,
+    "text": "If quicksort always recurses on the smaller part and handles the larger part in a loop, its stack depth is $O(\\log n)$ even on inputs where its running time is $\\Theta(n^2)$.",
+    "answer": true,
+    "explanation": "Each recursive call gets at most half of the current range, so calls nest at most about $\\log_2 n$ deep. The bad splits still cost time, but the large side never adds a stack frame."
+  },
+  {
+    "id": 7,
+    "kind": "tf",
+    "difficulty": 3,
+    "text": "Evaluating `h(10)` with the function below makes 2047 calls to `h` in all, counting the first one.\n```python\ndef h(n):\n    if n == 0:\n        return 1\n    return h(n - 1) + h(n - 1)\n```",
+    "answer": true,
+    "explanation": "Every call above the base case makes two more, so there are $2^k$ calls with argument $10 - k$: $1 + 2 + 4 + \\dots + 2^{10} = 2^{11} - 1 = 2047$."
+  },
+  {
+    "id": 8,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "For the function below, `g(5)` returns 5, the fifth Fibonacci number.\n```python\ndef g(n):\n    if n <= 1:\n        return 1\n    return g(n - 1) + g(n - 2)\n```",
+    "answer": false,
+    "explanation": "The base case returns 1 for `g(0)` as well as `g(1)`, so the values run 1, 1, 2, 3, 5, 8 and `g(5)` is 8."
+  },
+  {
+    "id": 9,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "The call `gcd(48, 18)` below returns 6 after exactly 4 calls to `gcd`, counting the first one.\n```python\ndef gcd(a, b):\n    if b == 0:\n        return a\n    return gcd(b, a % b)\n```",
+    "answer": true,
+    "explanation": "The calls are `gcd(48, 18)`, `gcd(18, 12)`, `gcd(12, 6)` and `gcd(6, 0)`, and the last one returns 6."
+  },
+  {
+    "id": 10,
+    "kind": "tf",
+    "difficulty": 1,
+    "text": "This Python code prints `3 2 1`.\n```python\ndef p(n):\n    if n == 0:\n        return\n    p(n - 1)\n    print(n, end=\" \")\n\np(3)\n```",
+    "answer": false,
+    "explanation": "It prints `1 2 3`. Each call prints only after its recursive call has returned, so the deepest call that prints, `p(1)`, goes first."
+  },
+  {
+    "id": 11,
+    "kind": "tf",
+    "difficulty": 1,
+    "text": "A recursive function with no base case behaves like an endless `while True` loop: it runs for ever without using any more memory.",
+    "answer": false,
+    "explanation": "Every call that has not returned keeps a frame on the call stack, so the stack grows until it overflows, or in Python until `RecursionError` is raised. A plain loop uses no extra memory per round."
+  },
+  {
+    "id": 12,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "The Tower of Hanoi with 10 discs needs exactly twice as many moves as with 9 discs.",
+    "answer": false,
+    "explanation": "Moving $n$ discs takes $2^n - 1$ moves: 511 for 9 discs and 1023 for 10. That is $2 \\times 511 + 1$, the extra move being the largest disc itself."
+  }
+]

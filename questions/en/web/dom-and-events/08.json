@@ -1,0 +1,128 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Pedro leaves the field empty and clicks Join. What is logged?\n```html\n<form id=\"join\" action=\"/join\">\n  <input type=\"email\" name=\"mail\" required>\n  <button id=\"go\">Join</button>\n</form>\n```\n```js\nconst join = document.getElementById('join');\nconst go = document.getElementById('go');\ngo.addEventListener('click', () => console.log('click'));\njoin.addEventListener('submit', () => console.log('submit'));\n```",
+    "options": [
+      "`submit` only",
+      "`click` only",
+      "`click`, then `submit`",
+      "Nothing"
+    ],
+    "answer": 1,
+    "explanation": "The click itself always reaches the button's listener. The browser then validates the form, and because the required field is empty it cancels the submission before any `submit` event is fired."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Each variable holds the element whose id is its name. What is the state of the page after three clicks on the button?\n```html\n<button id=\"tog\" aria-expanded=\"false\">Menu</button>\n<ul id=\"menu\" hidden>\n  <li>Home</li>\n</ul>\n```\n```js\ntog.addEventListener('click', () => {\n  const open = tog.getAttribute('aria-expanded') === 'true';\n  tog.setAttribute('aria-expanded', !open);\n  menu.hidden = open;\n});\n```",
+    "options": [
+      "`aria-expanded` is `true`, and the list is hidden",
+      "`aria-expanded` is `false`, and the list is hidden",
+      "`aria-expanded` is `false`, and the list is shown",
+      "`aria-expanded` is `true`, and the list is shown"
+    ],
+    "answer": 3,
+    "explanation": "Each click flips both values together: the attribute becomes the opposite of what it was, and the list is hidden exactly when it was open before. After an odd number of clicks the menu is open: `true`, and shown."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A script has to send a form exactly as a press of its submit button would: the fields are validated first, and the `submit` event is fired. Which call does that?",
+    "options": [
+      "`form.submit()`",
+      "`form.dispatchEvent(new Event('submit'))`",
+      "`form.reset()`",
+      "`form.requestSubmit()`"
+    ],
+    "answer": 3,
+    "explanation": "`requestSubmit()` behaves like the submit button. `submit()` sends the form at once, without validation and without a `submit` event, and dispatching an event by hand runs the listeners but sends nothing."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Ewa has scrolled far down a long page and clicks this link. Besides showing the menu, what happens?\n```html\n<a id=\"opener\" href=\"#\">Open menu</a>\n```\n```js\ndocument.getElementById('opener').addEventListener('click', () => {\n  menu.hidden = false;\n});\n```",
+    "options": [
+      "Nothing else: a link with a `click` listener no longer navigates",
+      "The page jumps back to the top and `#` is added to the address, because the link's default action still runs",
+      "The page is requested from the server again",
+      "An empty page opens, because `#` is not a real address"
+    ],
+    "answer": 1,
+    "explanation": "The handler does not call `preventDefault()`, so the browser also follows `href=\"#\"`, which leads to the top of the same document. A `<button type=\"button\">` avoids the problem."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Luis clicks the word 'Jam', and then the x beside 'Tea'. What does the total show?\n```html\n<ul id=\"cart\">\n  <li data-price=\"4\">Tea <button class=\"del\">x</button></li>\n  <li data-price=\"6\">Jam <button class=\"del\">x</button></li>\n  <li data-price=\"9\">Oil <button class=\"del\">x</button></li>\n</ul>\n<p id=\"total\">19</p>\n```\n```js\nconst cart = document.getElementById('cart');\nconst total = document.getElementById('total');\ncart.addEventListener('click', (e) => {\n  if (!e.target.matches('.del')) return;\n  e.target.closest('li').remove();\n  let sum = 0;\n  for (const li of cart.children) sum += Number(li.dataset.price);\n  total.textContent = sum;\n});\n```",
+    "options": [
+      "15",
+      "13",
+      "9",
+      "19"
+    ],
+    "answer": 0,
+    "explanation": "The click on 'Jam' lands on the `<li>`, which does not match `.del`, so the handler returns at once. The click on the x beside 'Tea' removes that item, and the prices left are 6 + 9 = 15."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Each variable holds the element whose id is its name. What does the field show after one click on the button?\n```html\n<input id=\"qty\" type=\"number\" value=\"5\">\n<button id=\"plus\">+1</button>\n```\n```js\nplus.addEventListener('click', () => {\n  qty.value = qty.value + 1;\n});\n```",
+    "options": [
+      "51",
+      "Nothing: the field is emptied",
+      "5",
+      "6"
+    ],
+    "answer": 0,
+    "explanation": "`value` is a string even on a number input, so `'5' + 1` joins the two into `'51'`. `qty.valueAsNumber + 1` or `Number(qty.value) + 1` gives 6."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What is logged when the button is clicked?\n```html\n<button id=\"add\" data-item-id=\"42\" data-qty=\"3\">Add</button>\n```\n```js\nconst add = document.getElementById('add');\nadd.addEventListener('click', (e) => {\n  const d = e.currentTarget.dataset;\n  console.log(d.itemId + d.qty);\n});\n```",
+    "options": [
+      "`NaN`",
+      "`423`",
+      "`undefined3`",
+      "`45`"
+    ],
+    "answer": 1,
+    "explanation": "`data-item-id` is read as `dataset.itemId`, and every `dataset` value is a string. Adding the strings `'42'` and `'3'` joins them into `423`."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "One listener on a `<form>` should run whenever any field inside it receives focus, by mouse or by keyboard. Which line does that?",
+    "options": [
+      "`form.addEventListener('change', show)`",
+      "`form.addEventListener('focus', show)`",
+      "`form.addEventListener('focusin', show)`",
+      "`form.onfocus = show`"
+    ],
+    "answer": 2,
+    "explanation": "`focus` does not bubble, so a listener on the form never hears it from a field. `focusin` is the version that bubbles; `change` fires only after a value has been edited."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "`form` is a sign-up form whose fields are all valid, and `note` is an empty paragraph. What happens when Olga presses the form's submit button?\n```js\nform.addEventListener('submit', (e) => {\n  e.preventDefault();\n  note.textContent = 'Thanks!';\n});\n```",
+    "options": [
+      "Nothing: `preventDefault()` stops the rest of the handler from running",
+      "The form is sent, the page reloads, and then 'Thanks!' is shown",
+      "'Thanks!' is shown, and the form is not sent, so the page does not reload",
+      "'Thanks!' is shown, and the form is also sent in the background"
+    ],
+    "answer": 2,
+    "explanation": "`preventDefault()` cancels the default action of the `submit` event, which is sending the form and loading the response. The rest of the handler runs as usual."
+  }
+]

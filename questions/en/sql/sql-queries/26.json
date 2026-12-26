@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Table `tickets(id, price)`. Which query returns the tickets priced above 20 and below 50, leaving out the tickets priced exactly 20 or exactly 50?",
+    "options": [
+      "`SELECT id FROM tickets WHERE price BETWEEN 20 AND 50`",
+      "`SELECT id FROM tickets WHERE price > 20 AND price < 50`",
+      "`SELECT id FROM tickets WHERE price NOT BETWEEN 20 AND 50`",
+      "`SELECT id FROM tickets WHERE price > 20 OR price < 50`"
+    ],
+    "answer": 1,
+    "explanation": "`BETWEEN 20 AND 50` includes both 20 and 50, so two strict comparisons joined by `AND` are needed. With `OR` every price passes, because any price is above 20 or below 50."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Table `crates(id, kg)`. A crate of 20 kg or more is 'heavy', one of 5 kg or more but under 20 kg is 'medium', and any lighter crate is 'light'. Which expression labels every crate correctly?",
+    "options": [
+      "`CASE WHEN kg > 20 THEN 'heavy' WHEN kg > 5 THEN 'medium' ELSE 'light' END`",
+      "`CASE WHEN kg >= 5 THEN 'medium' WHEN kg >= 20 THEN 'heavy' ELSE 'light' END`",
+      "`CASE WHEN kg >= 20 THEN 'heavy' WHEN kg < 20 THEN 'medium' ELSE 'light' END`",
+      "`CASE WHEN kg >= 20 THEN 'heavy' WHEN kg >= 5 THEN 'medium' ELSE 'light' END`"
+    ],
+    "answer": 3,
+    "explanation": "`CASE` returns the first branch that is true, so the test `kg >= 20` must come before `kg >= 5`. Testing `kg >= 5` first labels a 25 kg crate 'medium', `>` in place of `>=` mislabels crates of exactly 20 kg and 5 kg, and `kg < 20` leaves no crate to be 'light'."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Tables `pool_pass(member)` and `gym_pass(member)` each list a member at most once. Which query returns the members who hold exactly one of the two passes?",
+    "options": [
+      "`SELECT member FROM (SELECT member FROM pool_pass UNION ALL SELECT member FROM gym_pass) t GROUP BY member HAVING COUNT(*) = 1`",
+      "`SELECT member FROM (SELECT member FROM pool_pass UNION SELECT member FROM gym_pass) t GROUP BY member HAVING COUNT(*) = 1`",
+      "`SELECT member FROM pool_pass UNION SELECT member FROM gym_pass`",
+      "`SELECT member FROM pool_pass EXCEPT SELECT member FROM gym_pass`"
+    ],
+    "answer": 0,
+    "explanation": "`UNION ALL` keeps a member twice if they hold both passes, so after grouping `COUNT(*) = 1` picks those who hold only one. `UNION` removes the repeats first, so every member counts once and all are returned; `EXCEPT` finds the pool-only members and misses the gym-only ones."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Table `order_lines(order_id, qty, unit_price)` has one row per line of an order. Which query returns the lines whose own value, quantity times unit price, is more than 100?",
+    "options": [
+      "`SELECT * FROM order_lines WHERE qty > 100 OR unit_price > 100`",
+      "`SELECT * FROM order_lines WHERE qty * unit_price > 100`",
+      "`SELECT * FROM order_lines WHERE qty + unit_price > 100`",
+      "`SELECT order_id FROM order_lines GROUP BY order_id HAVING SUM(qty * unit_price) > 100`"
+    ],
+    "answer": 1,
+    "explanation": "A condition on each row's own columns belongs in `WHERE`, and the value of a line is `qty * unit_price`. Testing the two columns separately, or adding them, is a different condition, and grouping by `order_id` tests whole orders, not lines."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Table `guests(id, surname)` stores every surname in the plain letters A to Z, with a capital first letter and small letters after it, and text is compared letter by letter. Which query returns the guests whose surname begins with any letter from A to M?",
+    "options": [
+      "`SELECT surname FROM guests WHERE surname IN ('A', 'M')`",
+      "`SELECT surname FROM guests WHERE surname BETWEEN 'A' AND 'M'`",
+      "`SELECT surname FROM guests WHERE surname >= 'A' AND surname < 'N'`",
+      "`SELECT surname FROM guests WHERE surname LIKE 'A%' OR surname LIKE 'M%'`"
+    ],
+    "answer": 2,
+    "explanation": "Every surname that begins with A to M sorts at or after 'A' and before 'N'. `BETWEEN 'A' AND 'M'` stops at the single letter 'M', so a surname such as Mbeki, which sorts after 'M', is lost; the `LIKE` version finds only A and M, and `IN` matches only surnames that are one letter long."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Table `jobs(id, state)` uses the states 'new', 'packed', 'queued', 'sent' and 'void'. Which query returns the jobs whose state is 'packed' or 'sent'?",
+    "options": [
+      "`SELECT id FROM jobs WHERE state BETWEEN 'packed' AND 'sent'`",
+      "`SELECT id FROM jobs WHERE state IN ('packed', 'sent')`",
+      "`SELECT id FROM jobs WHERE state = 'packed' AND state = 'sent'`",
+      "`SELECT id FROM jobs WHERE state NOT IN ('packed', 'sent')`"
+    ],
+    "answer": 1,
+    "explanation": "`IN ('packed', 'sent')` is true when the state equals either value. A state cannot equal both at once, so the `AND` version returns nothing, and `BETWEEN` on text also lets in 'queued', which sorts between the two."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "In table `exams(student, mark)` a mark of 50 or more is a pass, a lower mark is a fail, and `mark` is NULL for a student who did not sit the exam. Which expression gives 'pass', 'fail' or 'absent' correctly for every row?",
+    "options": [
+      "`CASE WHEN mark IS NULL THEN 'absent' WHEN mark >= 50 THEN 'pass' ELSE 'fail' END`",
+      "`CASE WHEN mark IS NULL THEN 'absent' WHEN mark > 50 THEN 'pass' ELSE 'fail' END`",
+      "`CASE WHEN mark >= 50 THEN 'pass' WHEN mark < 50 THEN 'fail' END`",
+      "`CASE WHEN mark >= 50 THEN 'pass' WHEN mark = NULL THEN 'absent' ELSE 'fail' END`"
+    ],
+    "answer": 0,
+    "explanation": "The missing mark must be caught with `IS NULL`, and `>= 50` makes a mark of exactly 50 a pass. `mark = NULL` is never true, so an absent student falls through to 'fail'; with no branch for NULL the result is NULL, and `> 50` fails a mark of 50."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "In table `items(id, name, discount)` the column `discount` is a percentage, and NULL means that the item has no discount. Which query returns the items whose discount is under 10 percent, counting an item with no discount as 0 percent?",
+    "options": [
+      "`SELECT name FROM items WHERE COALESCE(discount, 10) < 10`",
+      "`SELECT name FROM items WHERE discount < 10`",
+      "`SELECT name FROM items WHERE COALESCE(discount, 0) < 10`",
+      "`SELECT name FROM items WHERE discount < 10 AND discount IS NULL`"
+    ],
+    "answer": 2,
+    "explanation": "`COALESCE(discount, 0)` turns a missing discount into 0 before the comparison, so those items pass the test. `discount < 10` alone is unknown for NULL and drops them, and replacing NULL by 10 makes them fail."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "In table `invoices(id, net, tax)` the column `tax` is NULL on a tax-exempt invoice and `net` is never NULL. Which expression gives the amount to pay, the net amount plus any tax, on every invoice?",
+    "options": [
+      "`COALESCE(net + tax, 0)`",
+      "`COALESCE(net, 0) + tax`",
+      "`net + tax`",
+      "`net + COALESCE(tax, 0)`"
+    ],
+    "answer": 3,
+    "explanation": "A sum that includes NULL is NULL, so `tax` has to be replaced by 0 before the addition: `net + COALESCE(tax, 0)`. `net + tax` gives NULL on an exempt invoice, and wrapping the whole sum turns that NULL into 0 instead of the net amount."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Table `issues(id, priority)` stores the priority as the text 'high', 'medium' or 'low'. Which query lists the issues with the high ones at the top, then the medium ones, then the low ones?",
+    "options": [
+      "`SELECT id FROM issues ORDER BY priority`",
+      "`SELECT id FROM issues ORDER BY CASE priority WHEN 'high' THEN 3 WHEN 'medium' THEN 2 ELSE 1 END`",
+      "`SELECT id FROM issues ORDER BY CASE priority WHEN 'high' THEN 1 WHEN 'medium' THEN 2 ELSE 3 END`",
+      "`SELECT id FROM issues ORDER BY priority DESC`"
+    ],
+    "answer": 2,
+    "explanation": "Sorting the text itself gives alphabetical order, high, low, medium, so the `CASE` turns each priority into a number that sorts the way wanted. Descending text order gives medium, low, high, and numbering 'high' as 3 puts the low issues at the top."
+  }
+]

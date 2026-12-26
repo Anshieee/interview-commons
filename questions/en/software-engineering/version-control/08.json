@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Yusuf made a bad commit X on his local `main` and has not pushed it. A colleague says that `git reset --hard HEAD~1` is fine here but would be wrong once X has been pushed and pulled by others. Why?",
+    "options": [
+      "A pushed commit is locked on the server and can never be removed, even by force",
+      "`git reset` only works on the newest commit, and a pushed commit is no longer the newest",
+      "While X exists only in his clone, removing it changes nobody else's history; once others have X, their branches still contain it and it would come back or clash",
+      "`git reset` cannot run on a branch that has an upstream"
+    ],
+    "answer": 2,
+    "explanation": "Reset rewrites the branch. That is harmless for commits nobody else has, but for shared commits it leaves every other clone holding history that the branch no longer has, which is why a revert is used there."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "The local branch `invoice` was never pushed and has three commits that are not on `main`. On `main`, Lucas runs:\n```bash\ngit merge --squash invoice\ngit commit -m \"Add invoices\"\ngit branch -d invoice\n```\nWhat happens at the last command?",
+    "options": [
+      "Git refuses, because no branch can be deleted while another branch is checked out",
+      "Git refuses to delete `invoice`, because its three commits cannot be reached from `main`: the squash made one new commit with a single parent",
+      "Git deletes `invoice` and takes the squashed commit off `main` with it",
+      "Git deletes `invoice`, because a squash merge records the tip of `invoice` as the second parent of the new commit"
+    ],
+    "answer": 1,
+    "explanation": "A squash merge copies the combined changes into one ordinary commit and records no link to `invoice`. To Git the branch is therefore not merged, and `-d` refuses; `-D` would force the deletion."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Sione runs `git stash pop`, but the stashed change conflicts with a commit made since he stashed. What state is he left in?",
+    "options": [
+      "The files contain conflict markers and the stash entry is still in the list",
+      "The stashed version has silently replaced the committed lines",
+      "The files contain conflict markers and the stash entry has been removed",
+      "Nothing was applied and the stash entry has been removed"
+    ],
+    "answer": 0,
+    "explanation": "When `pop` runs into a conflict, Git keeps the entry so that the work cannot be lost. After resolving, the entry is removed by hand with `git stash drop`."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "With nothing staged, Rahim runs `git commit --amend -m \"Fix typo in title\"`, which changes only the message of the last commit. Does the hash of the commit change?",
+    "options": [
+      "No: the hash depends only on the files, and they are the same",
+      "No: the hash changes only when the parent changes",
+      "Yes, but only if the commit had already been pushed",
+      "Yes: the message is part of the commit, so a new commit with a new hash is made"
+    ],
+    "answer": 3,
+    "explanation": "A commit's hash is computed from all of its content: the snapshot, the parent, the author and committer details, and the message. Changing any of them gives a different commit."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Ingrid ran `git stash` three times, with the messages \"one\", \"two\" and \"three\", in that order. Which entry is `stash@{0}`?",
+    "options": [
+      "\"two\", the middle one",
+      "There is no such entry: numbering starts at `stash@{1}`",
+      "\"three\", the newest",
+      "\"one\", the oldest"
+    ],
+    "answer": 2,
+    "explanation": "The stash works as a stack: the most recent entry is always `stash@{0}`, and older entries are pushed down to higher numbers."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "`git branch -vv` shows `main` with `[origin/main: ahead 2, behind 3]`. Nour runs `git pull --rebase`, which finishes without conflicts, and nobody pushes in the meantime. What does `git branch -vv` show for `main` now?",
+    "options": [
+      "`[origin/main: behind 3]`",
+      "`[origin/main]`, with no ahead or behind count",
+      "`[origin/main: ahead 5]`",
+      "`[origin/main: ahead 2]`"
+    ],
+    "answer": 3,
+    "explanation": "The rebase replays her 2 local commits on top of the 3 from the server. Nothing on `origin/main` is missing locally any more, and her 2 commits are still unpushed: ahead 2."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "On `main`, `git merge billing` stops, and `settings.ini` contains:\n```text\n<<<<<<< HEAD\ntimeout = 30\n=======\ntimeout = 60\n>>>>>>> billing\n```\nWhich line is the version from `main`?",
+    "options": [
+      "Neither: the two lines show the common ancestor and the finished result",
+      "`timeout = 30`, the part above the `=======` line",
+      "`timeout = 60`, the part below the `=======` line",
+      "Neither: both lines come from `billing`"
+    ],
+    "answer": 1,
+    "explanation": "The part between `<<<<<<< HEAD` and `=======` is the current branch, here `main`. The part down to `>>>>>>> billing` is the branch being merged in."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A repository's committed `.gitignore` is:\n```text\n*.log\n!audit.log\n```\nThree new files are created in the root folder: `debug.log`, `audit.log` and `notes.txt`. Which of them does `git status` list as untracked?",
+    "options": [
+      "`audit.log` and `notes.txt`",
+      "`debug.log` and `notes.txt`",
+      "`debug.log`, `audit.log` and `notes.txt`",
+      "`notes.txt` only"
+    ],
+    "answer": 0,
+    "explanation": "`*.log` ignores both log files, and the later line starting with `!` takes `audit.log` out of that rule again. `notes.txt` matches no pattern."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "`.gitignore` contains `*.log`. Hassan really does want to commit the new file `sample.log`. What must he do?",
+    "options": [
+      "Run `git add sample.log`; naming the file is enough",
+      "Run `git commit -a`",
+      "Nothing can be done while the pattern is in `.gitignore`",
+      "Run `git add -f sample.log`"
+    ],
+    "answer": 3,
+    "explanation": "`git add` refuses a path that is ignored, even when it is named, and says so. `-f` (`--force`) adds it anyway, and from then on the file is tracked."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Omar saved work to the stash on three occasions; call the entries first, second and third, in the order he made them. With a clean working tree he runs:\n```bash\ngit stash drop stash@{1}\ngit stash pop\n```\nBoth commands succeed. Which entries remain?",
+    "options": [
+      "Only the third",
+      "The first and the second",
+      "Only the first",
+      "Only the second"
+    ],
+    "answer": 2,
+    "explanation": "The list is newest first: `stash@{0}` is the third, `stash@{1}` the second, `stash@{2}` the first. The drop removes the second; `pop` then applies and removes the newest, the third, leaving the first."
+  }
+]

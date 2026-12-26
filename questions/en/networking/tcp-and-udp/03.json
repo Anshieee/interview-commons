@@ -1,0 +1,128 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "TCP's 4-bit data offset field gives the header length in 32-bit words, and the fixed part of the header is 20 bytes. What is the most space the options can take?",
+    "options": [
+      "44 bytes",
+      "15 bytes",
+      "40 bytes",
+      "60 bytes"
+    ],
+    "answer": 2,
+    "explanation": "Four bits count up to 15 words, a header of 15 × 4 = 60 bytes. Taking away the fixed 20 bytes leaves 40 bytes for options."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A receiver uses delayed ACKs and acknowledges every second full segment. The sender transmits 1,000-byte segments in order, the first starting at sequence number 1, and none is lost. Which acknowledgement number does the third ACK carry?",
+    "options": [
+      "5,001",
+      "3,001",
+      "6,000",
+      "6,001"
+    ],
+    "answer": 3,
+    "explanation": "The third ACK is sent after the sixth segment, when bytes 1 to 6,000 have arrived. It names the next byte expected, 6,001."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A client's initial sequence number is 300 and the server's is 900. Straight after the handshake the client sends a 120-byte request. The server answers with one segment that carries 500 bytes and also acknowledges the request. Which numbers does that server segment carry?",
+    "options": [
+      "Sequence 901, acknowledgement 420",
+      "Sequence 1,401, acknowledgement 421",
+      "Sequence 901, acknowledgement 421",
+      "Sequence 900, acknowledgement 420"
+    ],
+    "answer": 2,
+    "explanation": "Each SYN takes one number, so the client's request covers bytes 301 to 420 and the server's first data byte is 901. The server acknowledges with the next byte it expects, 421."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A TCP sender in congestion avoidance has a congestion window of 24 MSS when its retransmission timer expires. Under the classic rules, what are the slow-start threshold and the congestion window straight afterwards?",
+    "options": [
+      "Threshold 12 MSS, window 1 MSS",
+      "Threshold 12 MSS, window 12 MSS",
+      "Threshold 24 MSS, window 1 MSS",
+      "Threshold 23 MSS, window 23 MSS"
+    ],
+    "answer": 0,
+    "explanation": "A timeout is the strongest loss signal: the threshold becomes half the window, 24 / 2 = 12 MSS, and the window falls to 1 MSS to begin slow start again."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A sender transmits three TCP segments back to back carrying 500, 700 and 300 bytes of data. The first segment's sequence number is 10,000 and all three arrive in order. Which acknowledgement number confirms all three?",
+    "options": [
+      "11,500",
+      "11,499",
+      "11,200",
+      "10,003"
+    ],
+    "answer": 0,
+    "explanation": "500 + 700 + 300 = 1,500 bytes, so the segments cover bytes 10,000 to 11,499. An ACK names the next byte expected, which is 11,500."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A TCP sender updates its round-trip estimate with EstimatedRTT = 0.875 × EstimatedRTT + 0.125 × SampleRTT. The estimate is 200 ms and a new sample of 280 ms arrives. What is the new estimate?",
+    "options": [
+      "210 ms",
+      "240 ms",
+      "280 ms",
+      "270 ms"
+    ],
+    "answer": 0,
+    "explanation": "0.875 × 200 + 0.125 × 280 = 175 + 35 = 210 ms. The estimate moves one eighth of the way towards the new sample."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Which value is set by the TCP receiver, and carried in every segment it sends, to stop a fast sender from overflowing the receiver's buffer?",
+    "options": [
+      "The congestion window",
+      "The maximum segment size",
+      "The advertised receive window",
+      "The slow-start threshold"
+    ],
+    "answer": 2,
+    "explanation": "Flow control works through the receive window, the free buffer space the receiver announces. The congestion window and threshold are kept privately by the sender."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A sender's window is 4,000 bytes and covers bytes 10,001 to 14,000, all of which have been sent. An ACK arrives with acknowledgement number 12,001 and the same advertised window of 4,000 bytes; the congestion window is larger. Which bytes may the sender transmit now that it could not before?",
+    "options": [
+      "12,001 to 16,000",
+      "14,001 to 16,000",
+      "14,001 to 18,000",
+      "12,001 to 14,000"
+    ],
+    "answer": 1,
+    "explanation": "The window slides to start at 12,001 and so covers 12,001 to 16,000. Bytes up to 14,000 were sent already, so the newly allowed bytes are 14,001 to 16,000."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Ivan's server has sent bytes up to and including 31,000. An ACK arrives with acknowledgement number 30,001 and an advertised window of 2,500 bytes; the congestion window is far larger. How many more bytes may the server send before the next ACK arrives?",
+    "options": [
+      "3,500",
+      "1,000",
+      "2,500",
+      "1,500"
+    ],
+    "answer": 3,
+    "explanation": "The window covers bytes 30,001 to 32,500. Bytes up to 31,000 are already sent, so 32,500 - 31,000 = 1,500 more may go."
+  }
+]

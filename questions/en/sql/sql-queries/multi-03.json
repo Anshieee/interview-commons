@@ -1,0 +1,195 @@
+[
+  {
+    "id": 1,
+    "kind": "multi",
+    "difficulty": 1,
+    "text": "Column `pay` of a table holds whole numbers and no NULLs. Which of these conditions keep exactly the same rows as `WHERE pay BETWEEN 30 AND 50`, whatever the data?",
+    "options": [
+      "`WHERE pay > 29 AND pay < 51`",
+      "`WHERE pay >= 30 AND pay <= 50`",
+      "`WHERE NOT (pay < 30 OR pay > 50)`",
+      "`WHERE pay IN (30, 50)`",
+      "`WHERE pay > 30 AND pay < 50`"
+    ],
+    "answer": [
+      0,
+      1,
+      2
+    ],
+    "explanation": "BETWEEN includes both ends, so it means `pay >= 30 AND pay <= 50`. Negating \"below 30 or above 50\" says the same thing, and for whole numbers so does \"above 29 and below 51\". Strict comparisons lose 30 and 50, and IN keeps only those two values."
+  },
+  {
+    "id": 2,
+    "kind": "multi",
+    "difficulty": 1,
+    "text": "The table `product` holds these rows.\n| id | name | price | stock |\n| --- | --- | --- | --- |\n| 1 | lamp | 40 | 3 |\n| 2 | desk | NULL | 0 |\n| 3 | chair | 25 | 8 |\n| 4 | shelf | 55 | NULL |\n| 5 | stool | 40 | 5 |\nWhich of these statements are true?",
+    "options": [
+      "`SELECT COUNT(price) FROM product` returns 5",
+      "`SELECT SUM(stock) FROM product` returns NULL",
+      "`SELECT COUNT(*) FROM product` returns 5",
+      "`SELECT MIN(stock) FROM product` returns 0",
+      "`SELECT AVG(price) FROM product` returns 40",
+      "`SELECT COUNT(DISTINCT price) FROM product` returns 3"
+    ],
+    "answer": [
+      2,
+      3,
+      4,
+      5
+    ],
+    "explanation": "Aggregates other than `COUNT(*)` skip NULL. So `COUNT(price)` is 4, the average price is $(40 + 25 + 55 + 40) / 4 = 40$, the distinct prices are 40, 25 and 55, the stock adds up to 16 rather than NULL, and the smallest stock is 0."
+  },
+  {
+    "id": 3,
+    "kind": "multi",
+    "difficulty": 1,
+    "text": "Which of these SQL expressions give NULL as their result?",
+    "options": [
+      "`NULL = NULL`",
+      "`NULL + 3`",
+      "`NULLIF(7, 7)`",
+      "`NULLIF(7, 8)`",
+      "`COALESCE(NULL, 0)`",
+      "`COALESCE(NULL, NULL)`"
+    ],
+    "answer": [
+      0,
+      1,
+      2,
+      5
+    ],
+    "explanation": "NULLIF returns NULL when its two arguments are equal, COALESCE returns its first non-NULL argument (NULL if there is none), and arithmetic or a comparison with NULL gives NULL. `COALESCE(NULL, 0)` is 0 and `NULLIF(7, 8)` is 7."
+  },
+  {
+    "id": 4,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "Which statements about this query are true?\n```sql\nWITH RECURSIVE n(x) AS (\n  SELECT 1\n  UNION ALL\n  SELECT x + 3 FROM n WHERE x < 12\n)\nSELECT x FROM n\n```",
+    "options": [
+      "It returns 4 rows",
+      "It returns 5 rows",
+      "The largest value returned is 13",
+      "The largest value returned is 10, because of `WHERE x < 12`"
+    ],
+    "answer": [
+      1,
+      2
+    ],
+    "explanation": "The first row is 1, and each row below 12 produces the next one: 1, 4, 7, 10, 13. The test is made on the row being extended, so 10 still produces 13; 13 fails it and the recursion stops. That makes five rows."
+  },
+  {
+    "id": 5,
+    "kind": "multi",
+    "difficulty": 3,
+    "text": "The table `bill` holds these rows.\n| id | status | total |\n| --- | --- | --- |\n| 1 | paid | 120 |\n| 2 | open | 100 |\n| 3 | open | 140 |\n| 4 | NULL | 60 |\n| 5 | void | NULL |\n| 6 | void | 80 |\n| 7 | paid | 40 |\n| 8 | NULL | 150 |\nLook at this query.\n```sql\nSELECT id FROM bill WHERE NOT (status = 'paid' OR total > 100)\n```\nWhich of these queries return exactly the same rows as it on this data? The order of the rows does not matter.",
+    "options": [
+      "`SELECT id FROM bill WHERE status <> 'paid' AND total <= 100`",
+      "`SELECT id FROM bill WHERE NOT status = 'paid' AND NOT total > 100`",
+      "`SELECT id FROM bill WHERE status <> 'paid' AND total < 100`",
+      "`SELECT id FROM bill WHERE status <> 'paid' OR total <= 100`",
+      "`SELECT id FROM bill EXCEPT SELECT id FROM bill WHERE status = 'paid' OR total > 100`"
+    ],
+    "answer": [
+      0,
+      1
+    ],
+    "explanation": "By De Morgan's rule the condition is `status <> 'paid' AND total <= 100`, and this holds with NULLs too: only bills 2 and 6 make it true. Using OR lets in far more rows and `total < 100` loses bill 2. The EXCEPT query also returns bills 4 and 5, whose condition is unknown rather than true, so they are not removed."
+  },
+  {
+    "id": 6,
+    "kind": "multi",
+    "difficulty": 3,
+    "text": "A library has the tables `member` and `loan`. One loan has no member recorded.\nTable `member`:\n| id | name |\n| --- | --- |\n| 1 | Noor |\n| 2 | Pavel |\n| 3 | Chidi |\n| 4 | Yuki |\nTable `loan`:\n| id | member_id | book |\n| --- | --- | --- |\n| 10 | 2 | Atlas |\n| 11 | NULL | Fables |\n| 12 | 4 | Maps |\n| 13 | 2 | Poems |\nLook at this query.\n```sql\nSELECT name FROM member m WHERE NOT EXISTS (SELECT 1 FROM loan l WHERE l.member_id = m.id)\n```\nWhich of these queries return exactly the same rows as it on this data? The order of the rows does not matter.",
+    "options": [
+      "`SELECT name FROM member WHERE id NOT IN (SELECT member_id FROM loan WHERE member_id IS NOT NULL)`",
+      "`SELECT m.name FROM member m LEFT JOIN loan l ON l.member_id = m.id AND l.id IS NULL`",
+      "`SELECT name FROM member EXCEPT SELECT m.name FROM member m JOIN loan l ON l.member_id = m.id`",
+      "`SELECT name FROM member WHERE id NOT IN (SELECT member_id FROM loan)`",
+      "`SELECT m.name FROM member m LEFT JOIN loan l ON l.member_id = m.id WHERE l.id IS NULL`"
+    ],
+    "answer": [
+      0,
+      2,
+      4
+    ],
+    "explanation": "The query returns the members with no loan, Noor and Chidi. NOT IN over a list that contains NULL is never true, so that query returns nothing until the NULL is filtered out. The LEFT JOIN works as an anti-join only when `l.id IS NULL` is tested in WHERE; inside ON it just stops every loan from matching, so all four members come back."
+  },
+  {
+    "id": 7,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "The tables `book` and `author` hold these rows.\nTable `book`:\n| id | title | author_id |\n| --- | --- | --- |\n| 1 | Tides | 10 |\n| 2 | Embers | 11 |\n| 3 | Orbit | NULL |\n| 4 | Dunes | 10 |\n| 5 | Quartz | 14 |\nTable `author`:\n| id | name |\n| --- | --- |\n| 10 | Nadia |\n| 11 | Kofi |\n| 12 | Elena |\nLook at this query.\n```sql\nSELECT b.title, a.name FROM book b JOIN author a ON b.author_id = a.id\n```\nWhich of these queries return exactly the same rows as it on this data? The order of the rows does not matter.",
+    "options": [
+      "`SELECT b.title, a.name FROM author a JOIN book b ON a.id = b.author_id`",
+      "`SELECT b.title, a.name FROM book b, author a WHERE b.author_id = a.id`",
+      "`SELECT b.title, a.name FROM book b CROSS JOIN author a`",
+      "`SELECT b.title, a.name FROM author a LEFT JOIN book b ON a.id = b.author_id`",
+      "`SELECT b.title, a.name FROM book b LEFT JOIN author a ON b.author_id = a.id`",
+      "`SELECT b.title, a.name FROM book b LEFT JOIN author a ON b.author_id = a.id WHERE a.id IS NOT NULL`"
+    ],
+    "answer": [
+      0,
+      1,
+      5
+    ],
+    "explanation": "The inner join returns the three books whose author exists: Tides, Embers and Dunes. A comma join with the test in WHERE, a LEFT JOIN that then discards the unmatched rows, and the same inner join written the other way round are all the same join. The LEFT JOIN from `book` adds Orbit and Quartz, the one from `author` adds Elena with no title, and CROSS JOIN pairs every book with every author."
+  },
+  {
+    "id": 8,
+    "kind": "multi",
+    "difficulty": 3,
+    "text": "The table `pay_in` holds these rows; two of them are for day 2.\n| day | amt |\n| --- | --- |\n| 1 | 10 |\n| 2 | 20 |\n| 2 | 5 |\n| 3 | 15 |\n| 4 | 30 |\nWhich statements about the result of this query are true?\n```sql\nSELECT day, amt, SUM(amt) OVER (ORDER BY day) AS run\nFROM pay_in\n```",
+    "options": [
+      "The row for day 4 shows run = 80",
+      "The row for day 3 shows run = 50",
+      "Both rows for day 2 show run = 35",
+      "Adding `ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW` to the window would leave every run value as it is",
+      "The row with day 2 and amt 20 shows run = 30"
+    ],
+    "answer": [
+      0,
+      1,
+      2
+    ],
+    "explanation": "With ORDER BY and no frame clause, the window runs from the start to the current row and all rows that tie with it. The two day-2 rows are peers, so both show $10 + 20 + 5 = 35$; day 3 shows 50 and day 4 shows 80. A ROWS frame stops at the current row itself, so one of the day-2 rows would show a smaller total."
+  },
+  {
+    "id": 9,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "The table `ticket` holds these rows.\n| id | queue | hours |\n| --- | --- | --- |\n| 1 | billing | 4 |\n| 2 | login | 2 |\n| 3 | billing | 6 |\n| 4 | search | 9 |\n| 5 | login | 8 |\n| 6 | search | 3 |\nLook at this query.\n```sql\nSELECT queue, AVG(hours) FROM ticket WHERE queue <> 'login' GROUP BY queue\n```\nWhich of these queries return exactly the same rows as it on this data? The order of the rows does not matter.",
+    "options": [
+      "`SELECT queue, AVG(hours) FROM ticket GROUP BY queue`",
+      "`SELECT queue, AVG(hours) FROM ticket GROUP BY queue HAVING AVG(hours) <> 5`",
+      "`SELECT queue, AVG(hours) FROM ticket GROUP BY queue HAVING queue <> 'login'`",
+      "`SELECT queue, AVG(hours) FROM ticket WHERE queue NOT IN ('login') GROUP BY queue`",
+      "`SELECT queue, AVG(hours) FROM (SELECT * FROM ticket WHERE queue <> 'login') AS t GROUP BY queue`"
+    ],
+    "answer": [
+      2,
+      3,
+      4
+    ],
+    "explanation": "The query returns billing with 5 and search with 6. A test on the grouping column gives the same groups whether it runs before grouping (WHERE, or a filtered subquery) or after it (HAVING). Leaving the test out adds login, and `HAVING AVG(hours) <> 5` removes billing as well as login, since both average 5."
+  },
+  {
+    "id": 10,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "The tables `pet` and `owner` hold these rows.\nTable `pet`:\n| id | name | owner_id |\n| --- | --- | --- |\n| 1 | Miso | 10 |\n| 2 | Rex | 11 |\n| 3 | Luna | 10 |\n| 4 | Pip | NULL |\nTable `owner`:\n| id | name |\n| --- | --- |\n| 10 | Hugo |\n| 11 | Asha |\n| 12 | Wei |\nThe query is `SELECT * FROM pet p ... owner o ON p.owner_id = o.id`, with a kind of join in place of the dots. Which of these statements are true?",
+    "options": [
+      "With INNER JOIN the query returns 3 rows",
+      "With CROSS JOIN and no ON clause the query returns 7 rows",
+      "With LEFT JOIN the query returns 4 rows",
+      "With FULL JOIN the query returns 5 rows",
+      "With RIGHT JOIN the query returns 4 rows"
+    ],
+    "answer": [
+      0,
+      2,
+      3,
+      4
+    ],
+    "explanation": "Miso, Rex and Luna match an owner: 3 rows. LEFT JOIN adds Pip, who has no owner (4); RIGHT JOIN adds Wei, who has no pet (also 4); FULL JOIN adds both (5). A cross join pairs every pet with every owner: $4 \\times 3 = 12$."
+  }
+]

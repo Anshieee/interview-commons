@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "The site `https://bank.example` sets a cookie with `SameSite=Lax`. Rahim is reading `https://news.example` and clicks an ordinary link to `https://bank.example/account`. Is the cookie sent with that request?",
+    "options": [
+      "No: `Lax` never sends the cookie on a request that starts on another site",
+      "No: the cookie would also have to be marked `HttpOnly`",
+      "Yes: `SameSite` applies only to requests made by scripts",
+      "Yes: `Lax` sends the cookie on a top-level navigation that uses GET"
+    ],
+    "answer": 3,
+    "explanation": "`Lax` holds the cookie back on cross-site subrequests such as images, frames and form POSTs, but sends it when the user navigates to the site with a GET. `Strict` would hold it back here as well."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Two external scripts marked `async` are requested at the same moment. `charts.js` arrives after 400 ms and `tiny.js` after 30 ms; the HTML itself finishes parsing after 900 ms. When do the scripts run?",
+    "options": [
+      "`charts.js` at about 400 ms, and `tiny.js` straight after it",
+      "`tiny.js` at about 30 ms and `charts.js` at about 400 ms",
+      "Both at about 900 ms, `charts.js` before `tiny.js`",
+      "Both at about 900 ms, `tiny.js` before `charts.js`"
+    ],
+    "answer": 1,
+    "explanation": "An `async` script runs as soon as it has arrived, without waiting for the parser or for scripts written before it. Waiting until 900 ms, in document order, would be `defer`."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "The HTML parser meets `<script src=\"lib.js\"></script>` with no `async` or `defer`. What happens to parsing?",
+    "options": [
+      "It starts again from the top of the document once the script has run",
+      "It pauses until the script has been downloaded and run",
+      "It goes on, and the script runs as soon as it arrives",
+      "It goes on, and the script runs when parsing ends"
+    ],
+    "answer": 1,
+    "explanation": "A classic script without attributes is parser-blocking: the script might write to the document, so the parser waits for it to download and run before it continues."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "What does the `defer` attribute on `<script src=\"app.js\" defer></script>` tell the browser?",
+    "options": [
+      "Download the file while parsing goes on, and run it the moment it arrives",
+      "Stop parsing until the file has been downloaded and run",
+      "Download and run the file only when the user first interacts with the page",
+      "Download the file while parsing goes on, and run it after the document has been parsed"
+    ],
+    "answer": 3,
+    "explanation": "A deferred script is fetched in parallel with parsing and runs once parsing is complete, just before `DOMContentLoaded`. Running on arrival is what `async` does."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A page is loaded from `https://app.example.com/a/page.html`. Which of these URLs has the same origin?",
+    "options": [
+      "`https://app.example.com:443/b/other.html`",
+      "`https://example.com/a/page.html`",
+      "`http://app.example.com/a/page.html`",
+      "`https://app.example.com:8443/a/page.html`"
+    ],
+    "answer": 0,
+    "explanation": "443 is the default port for `https`, so naming it changes nothing, and the path does not count. The others differ in scheme, host or port."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A cookie is set with neither an `Expires` nor a `Max-Age` attribute. How long does it last?",
+    "options": [
+      "Until a script deletes it, however long that takes",
+      "It is rejected and never stored",
+      "Exactly one day",
+      "Until the browser session ends"
+    ],
+    "answer": 3,
+    "explanation": "A cookie with no expiry is a session cookie, which the browser drops when the session ends. `Expires` or `Max-Age` is what makes a cookie persistent."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Which of these changes can a browser usually apply in the compositor alone, with no layout and no paint?",
+    "options": [
+      "Changing `left` on an absolutely positioned element",
+      "Changing `background-color` on a block",
+      "Changing `transform` on an element that has its own layer",
+      "Changing `margin-left` on a block"
+    ],
+    "answer": 2,
+    "explanation": "A transform moves an already painted layer, so the compositor can do it by itself. `left` and `margin-left` change geometry and need layout, and a new background colour needs paint."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "An element has `visibility: hidden`, and a script changes it to `visibility: visible`. What work does the browser need to do?",
+    "options": [
+      "Layout and paint: room has to be made for the element",
+      "Repaint only: the element's box was already part of the layout",
+      "Parse the HTML again, then layout and paint",
+      "Nothing until the next page load"
+    ],
+    "answer": 1,
+    "explanation": "A hidden element with `visibility: hidden` keeps its box, so no geometry changes when it is shown. Only the pixels inside that box have to be painted."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "How do `display: none` and `visibility: hidden` differ?",
+    "options": [
+      "Both keep the element's space, but only `display: none` also hides its children",
+      "Both take the element out of layout, but only `visibility: hidden` can be undone by script",
+      "`display: none` takes the element out of layout; `visibility: hidden` keeps its space but does not draw it",
+      "`visibility: hidden` takes the element out of layout; `display: none` keeps its space but does not draw it"
+    ],
+    "answer": 2,
+    "explanation": "An element with `display: none` generates no box at all, so nothing is reserved for it. With `visibility: hidden` the box is laid out as usual and simply not painted."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A page loads `setup.js` with `defer`, `ads.js` with `async`, and a large image. When the parser reaches the end of the HTML, `setup.js` has been downloaded, but `ads.js` and the image are still on their way. When does `DOMContentLoaded` fire?",
+    "options": [
+      "At once, before `setup.js` runs",
+      "After `setup.js` and `ads.js` have both run, without waiting for the image",
+      "After `setup.js` has run, without waiting for `ads.js` or the image",
+      "Only after `setup.js`, `ads.js` and the image have all finished"
+    ],
+    "answer": 2,
+    "explanation": "`DOMContentLoaded` fires when the document is parsed and the deferred scripts have run. It does not wait for `async` scripts or images; the `load` event is the one that waits for everything."
+  }
+]

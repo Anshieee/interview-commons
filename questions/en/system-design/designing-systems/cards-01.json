@@ -1,0 +1,72 @@
+[
+  {
+    "id": 1,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What does it mean for a service to be stateless, and why does it help with scaling?",
+    "explanation": "A stateless service keeps no client-specific data in its own memory between requests; each request carries what is needed, such as a token, or the state lives in a shared store like a database or cache. Then any server can handle any request, so you can add or remove servers freely and the load balancer needs no sticky sessions. If a server crashes, no user loses their session, because nothing important was stored on it. For example, keeping login sessions in one server's memory breaks as soon as the load balancer sends the user's next request to a different server."
+  },
+  {
+    "id": 2,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "Your cache expired for a very popular item, and the database was suddenly flooded with identical queries. What is this problem and how do you prevent it?",
+    "explanation": "This is called a cache stampede or thundering herd: when a hot key expires, every request misses the cache at the same moment and all of them go to the database to rebuild the same value. One fix is to let only one request rebuild the value, using a lock or a single-flight mechanism, while the others wait briefly or get the old value. Another is to refresh popular keys in the background shortly before they expire. Adding a small random amount to expiry times prevents many keys from expiring together. Serving slightly stale data for a few seconds is usually a good trade for keeping the database alive."
+  },
+  {
+    "id": 3,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "A user's request passes through five microservices and fails somewhere. How do you trace that single request through all the logs?",
+    "explanation": "The usual answer is a correlation ID, also called a request or trace ID, created at the edge when the request arrives. Each service reads it from an incoming header, writes it in every log line, and passes it on in the headers of every call it makes. Then searching the central log system for that one ID shows the full path of the request, in order, across all services. Distributed tracing tools such as OpenTelemetry formalise this and also record how long each step took. It only works if every service passes the ID along, so it is best built into a shared library or middleware."
+  },
+  {
+    "id": 4,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "A cache hit takes 1 ms and a miss takes 50 ms more to fetch from the database. What is the average latency at a 90 percent hit rate, and what changes at 99 percent?",
+    "explanation": "Every request checks the cache, costing 1 millisecond, and a miss adds 50 more, so a miss costs 51 milliseconds in total. At a 90 percent hit rate the average is 0.9 times 1 plus 0.1 times 51, which is 0.9 plus 5.1, about 6 milliseconds. At 99 percent it becomes 0.99 plus 0.51, about 1.5 milliseconds. So going from 90 to 99 percent cuts the average latency to a quarter, and more importantly it cuts database load from 10 percent of requests to 1 percent, a tenfold drop. This is why small improvements in hit rate matter much more than they look."
+  },
+  {
+    "id": 5,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "After users update their profile picture, they keep seeing the old one for several minutes. The app uses a cache in front of the database. What went wrong, and what are your options?",
+    "explanation": "The update was written to the database, but the cached copy was not removed or updated, so reads keep returning the stale value until it expires. The common fix is to delete the cache entry right after the database write, so the next read loads fresh data. Deleting is usually safer than writing the new value into the cache, because two updates racing each other can leave the older value in the cache. For images served by a CDN, it is often easier to give the new picture a new file name or version number, so the old URL is never reused. Whatever the method, a sensible expiry time is a safety net for any invalidation that gets missed."
+  },
+  {
+    "id": 6,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "What is consistent hashing, and why is it used?",
+    "explanation": "If keys are spread over servers with hash(key) mod N, changing N by adding or removing one server remaps almost every key, which empties caches or forces huge data moves. Consistent hashing places both servers and keys on a ring of hash values, and each key belongs to the first server found going clockwise from it. When a server joins or leaves, only the keys in its neighbouring segment move, roughly one N-th of them. Each server is usually given many virtual positions on the ring so the load is spread evenly, and the technique is used in distributed caches and partitioned databases."
+  },
+  {
+    "id": 7,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "What is cache penetration, where requests keep asking for keys that do not exist, and how do you handle it?",
+    "explanation": "If clients ask for IDs that do not exist, every request misses the cache and goes to the database, and the database also finds nothing, so nothing is ever cached. A bug or an attacker sending random IDs can then hit the database at full rate and bypass the cache completely. One fix is to cache the empty result too, for a short TTL such as a minute, so repeated lookups for the same missing key stop at the cache. Another is to keep a Bloom filter of all valid keys in front of the cache, which can say for certain that a key does not exist. Validating input formats and rate limiting clients also help."
+  },
+  {
+    "id": 8,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "Product prices are cached in Redis. After an admin changes a price, the site sometimes keeps showing the old price until the cache expires. What causes this, and how would you fix it?",
+    "explanation": "With the cache-aside pattern there is a race: a reader misses the cache and reads the old price from the database, then the admin's update writes the new price and clears the cache, and finally the slow reader puts the old price back into the cache, where it stays until the TTL ends. The same happens if the code updates the cache before the database commit, or if clearing the cache fails silently. The usual practice is to update the database first, then delete the key rather than writing a new value, which avoids most stale writes, and to keep a reasonable TTL as a safety net. Because the slow-reader race can still happen, some teams delete the key a second time after a short delay, or publish change events from the database so every cache is invalidated reliably. For prices shown at checkout, the final amount should always be read from the database."
+  },
+  {
+    "id": 9,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "A request passes through two services that are each available 99.9 percent of the time. What is the combined availability, and how does redundancy change it?",
+    "explanation": "When a request needs both services in series, it works only if both work, so the availabilities multiply: 0.999 times 0.999 is about 0.998, or 99.8 percent, roughly twice the downtime of either one alone. Every extra service in the chain lowers the total, which is why long call chains are fragile. If instead you run two independent copies in parallel and either can serve, the system fails only when both fail together, which is 0.001 times 0.001, so availability becomes 99.9999 percent. This assumes the copies fail independently, which is not true if they share a power supply, a zone or a bad deployment. So you shorten chains, add redundancy at each step, and spread copies across failure domains."
+  },
+  {
+    "id": 10,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "Asked to design an LRU cache in an interview, would you use a library ordered dictionary or build it from a hash map and a doubly linked list?",
+    "explanation": "An LRU cache needs O(1) lookup and O(1) moving of an entry to the most recently used position, plus O(1) removal of the least recently used one. A hash map from key to node gives fast lookup, and a doubly linked list lets you unlink a node and move it to the front in constant time. A library structure like Python's OrderedDict or Java's LinkedHashMap already combines both, so the solution becomes a few lines. Interviewers usually want to see that you understand the underlying structure, so I would mention the library option, ask whether it is allowed, and be ready to build the hash map and linked list version, using dummy head and tail nodes to avoid edge cases."
+  }
+]

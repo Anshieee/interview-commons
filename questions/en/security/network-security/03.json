@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A site's TLS certificate is public: every visitor receives a copy. Why can an attacker in the middle not simply present that same certificate and pose as the site?",
+    "options": [
+      "The certificate lists the IP address of every client that is allowed to connect",
+      "The certificate is itself encrypted, so the attacker is unable to make a copy of it",
+      "The handshake also requires proof of the matching private key, which the attacker does not have",
+      "A certificate can be sent only once, after which it stops being valid"
+    ],
+    "answer": 2,
+    "explanation": "A certificate only binds a name to a public key. During the handshake the server must use the private key, for example to sign handshake data, and without it the attacker cannot complete a session under that certificate."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A company's proxy decrypts and inspects staff HTTPS traffic to outside sites, and the staff browsers show no certificate warnings. What must be true for this to work?",
+    "options": [
+      "The company's own certificate authority is trusted on the staff devices, so the proxy can issue a certificate for any site",
+      "The browsers switch to plain HTTP whenever a proxy has been configured",
+      "The proxy holds a copy of the private key of every outside site that the staff visit",
+      "The outside sites hand their session keys to the proxy whenever it asks for them"
+    ],
+    "answer": 0,
+    "explanation": "The proxy is a deliberate man in the middle: it ends the browser's TLS session using a certificate it creates for the site's name, signed by a company authority installed as trusted on the devices. It has no access to the real sites' private keys."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A site-to-site VPN in tunnel mode joins gateway 198.51.100.1 and gateway 203.0.113.1. Host 10.1.0.5 behind the first sends a packet to host 10.2.0.9 behind the second. Which source and destination addresses does an internet router between the gateways see on the packet?",
+    "options": [
+      "198.51.100.1 and 10.2.0.9",
+      "198.51.100.1 and 203.0.113.1",
+      "10.1.0.5 and 10.2.0.9",
+      "10.1.0.5 and 203.0.113.1"
+    ],
+    "answer": 1,
+    "explanation": "In tunnel mode the whole original packet, with its private addresses, is encrypted and placed inside a new packet from one gateway to the other. Routers in between see only the gateways' addresses."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "An attacker in the middle answers a victim's plain-HTTP request and keeps the victim on HTTP, while talking HTTPS to the real site himself. Which defence makes a browser that has visited the site before refuse to use plain HTTP for it at all?",
+    "options": [
+      "A longer key in the site's certificate",
+      "The HttpOnly flag on the session cookie",
+      "Certificate revocation checking",
+      "HTTP Strict Transport Security (HSTS)"
+    ],
+    "answer": 3,
+    "explanation": "HSTS tells the browser to use only HTTPS for the site for a set time, so the browser itself upgrades the request and the attacker gets no plain-HTTP request to hijack. The other measures do not stop the first request from going out unencrypted."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A web server's own firewall is stateful and drops anything it has no rule for.\n| Direction | Action | Protocol | Other end | Port |\n| --- | --- | --- | --- | --- |\n| in | allow | TCP | any | 443 |\n| in | allow | TCP | 10.9.0.0/24 | 22 |\n| out | allow | TCP | 10.9.1.20 | 5432 |\n| out | allow | UDP | 10.9.0.2 | 53 |\nMalware on the server tries to open a new TCP connection to 203.0.113.50 on port 443. What happens?",
+    "options": [
+      "It is dropped, because the server's own port 443 is already in use",
+      "It is dropped, because it is a new outbound connection that no 'out' rule allows",
+      "It is allowed, because port 443 appears in one of the 'allow' rules",
+      "It is allowed, because a stateful firewall passes all outbound traffic"
+    ],
+    "answer": 1,
+    "explanation": "The rule for port 443 covers connections coming in to the server; replies to those are allowed by the connection table. A connection the server itself starts must match an 'out' rule, and 203.0.113.50 port 443 matches neither of them."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Wanjiru runs this on her laptop, and the login to the bastion host succeeds:\n```bash\nssh -L 8080:10.0.0.5:80 wanjiru@bastion.example.com\n```\nShe then opens `http://localhost:8080` in her browser. Where does the request end up?",
+    "options": [
+      "At port 8080 of the bastion host, served by the bastion host itself",
+      "At port 8080 of 10.0.0.5, reached from her laptop without using the bastion host",
+      "At port 80 of her own laptop, since `localhost` never leaves the machine",
+      "At port 80 of 10.0.0.5, reached from the bastion host through the SSH connection"
+    ],
+    "answer": 3,
+    "explanation": "`-L 8080:10.0.0.5:80` makes the SSH client listen on local port 8080 and pass each connection through the encrypted session to the bastion host, which connects on to 10.0.0.5 port 80. This is local port forwarding."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "An attacker takes over a receptionist's PC. In one company that PC can open connections to every server; in another, the office PCs, the servers and the payment systems sit in separate network segments with filtering between them. What does the segmentation mainly limit?",
+    "options": [
+      "The attacker's ability to take over the first machine",
+      "The number of passwords the receptionist must remember",
+      "The speed of the receptionist's internet connection",
+      "The attacker's movement from the first machine to other systems"
+    ],
+    "answer": 3,
+    "explanation": "Segmentation does not prevent the first compromise; it restricts lateral movement, so one infected machine cannot reach everything else."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Yuki connects to a new server over SSH for the first time. The client shows the server's key fingerprint and asks whether to continue. She answers yes without comparing the fingerprint with one from the administrator. What is the risk?",
+    "options": [
+      "If an attacker is in the middle now, the client saves the attacker's key and the interception goes unnoticed",
+      "Her private key is sent to the server in clear text on the first connection",
+      "The session falls back to Telnet until the fingerprint has been confirmed",
+      "The server will reject her password, because the fingerprint was never confirmed"
+    ],
+    "answer": 0,
+    "explanation": "SSH trusts a host key on first use: whatever key is accepted is stored as the server's identity. Checking the fingerprint through another channel is what rules out an impostor on that first connection."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "An attacker copies a customer database out of a network, and the intrusion detection system raises no alert. What is this outcome called?",
+    "options": [
+      "A false negative",
+      "A false positive",
+      "A true negative",
+      "A true positive"
+    ],
+    "answer": 0,
+    "explanation": "A false negative is a real attack that the detector misses. A false positive is the reverse: an alert on harmless activity."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "What does a stateful firewall keep that a stateless packet filter does not?",
+    "options": [
+      "A set of rules matching on addresses, protocols and ports",
+      "A list of user names and passwords for each connection",
+      "A table of the connections now open, used to judge later packets",
+      "A copy of every packet's payload for later review"
+    ],
+    "answer": 2,
+    "explanation": "Both kinds have rules on addresses and ports; the stateful one also remembers each open connection so it can tell whether a packet belongs to one."
+  }
+]

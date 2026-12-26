@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Nadia's feed service creates posts on 64 servers. Post ids must be unique without the servers talking to each other, must sort roughly by creation time, and must fit in 64 bits. Which scheme fits?",
+    "options": [
+      "An auto-increment column in one central database that all 64 servers insert through",
+      "A timestamp in the high bits, then a server number, then a per-millisecond counter",
+      "The creation time in milliseconds, which already sorts by age, with nothing added",
+      "A random UUID made on each server and cut down to its first 64 bits"
+    ],
+    "answer": 1,
+    "explanation": "Time in the high bits makes ids sort by age, the server number keeps two servers apart, and the counter separates ids made in the same millisecond. A central column makes every insert depend on one machine, a random value carries no time order, and a bare timestamp repeats across servers."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Ximena's booking site sells numbered seats. Two buyers click seat 14C within 50 ms; each request reads the seat as free and then inserts a booking, so the seat is sold twice. Which change prevents this for certain?",
+    "options": [
+      "A check in each buyer's browser that the seat is still free, made just before sending",
+      "A cache of seat status in front of the database, so that the check is much faster",
+      "A second read of the seat's status, 10 ms after the first, before the insert is made",
+      "A unique constraint on (event, seat) in the bookings table"
+    ],
+    "answer": 3,
+    "explanation": "The database is the one place both requests meet, and a unique constraint lets it refuse the second booking whatever the timing. Checks made before the insert, in a browser, in a cache or twice in the server, can all pass for both buyers."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Yosef's site sells unnumbered standing tickets, tracked as one `remaining` count per event. With 3 left, one buyer asks for 2 and another asks for 4 at the same moment. Which statement makes overselling impossible, if the code then checks that exactly one row was changed?",
+    "options": [
+      "`UPDATE events SET remaining = remaining - :n WHERE id = :id`",
+      "`UPDATE events SET remaining = 0 WHERE id = :id AND remaining < :n`",
+      "`UPDATE events SET remaining = remaining - :n WHERE id = :id AND remaining >= :n`",
+      "`UPDATE events SET remaining = :new WHERE id = :id`, with `:new` worked out by the application from an earlier read"
+    ],
+    "answer": 2,
+    "explanation": "The condition and the subtraction happen in one atomic statement, so the request for 2 changes one row and leaves 1, and the request for 4 changes no row and is refused. Writing back a value computed from an old read loses updates, and subtracting with no condition can leave 3 − 2 − 4 = −3."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Daniela's link shortener stores 12 billion rows, each one a short code and its long address. Almost every query is 'give me the address for this code'. Which storage model fits this access pattern best?",
+    "options": [
+      "A key-value store keyed by the code and partitioned by a hash of the code",
+      "A full-text search index built over the words of the long addresses",
+      "A relational table sorted by creation date, with its only index on that date",
+      "A graph database with a node for each link and edges between links to the same site"
+    ],
+    "answer": 0,
+    "explanation": "Every lookup is one read by one key, which is exactly what a partitioned key-value store does, and it grows by adding partitions. The data has no relationships to walk, no text search by address, and an index on the date does not help a lookup by code."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Thandi's notification service has one pool of 50 worker threads for SMS, email and push, with no timeout on its calls. The SMS provider normally answers in 200 ms; today it takes 30 seconds. SMS is only 20% of the traffic, yet email and push have almost stopped too. Which change best protects email and push?",
+    "options": [
+      "Give each channel its own queue and worker pool, with a short timeout on calls",
+      "Send each slow SMS call again at once on another thread of the shared pool",
+      "Move the SMS jobs to the front of the shared queue, so that they clear out first",
+      "Double the shared pool to 100 threads, so that 50 are always free for email and push"
+    ],
+    "answer": 0,
+    "explanation": "Each SMS job now holds a thread 30 ÷ 0.2 = 150 times longer than usual, so before long all 50 threads are waiting on SMS. Separate pools confine the damage to SMS; a bigger shared pool fills up the same way, and the other two changes give SMS even more of the threads."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Chidi's link shortener numbers its links 1, 2, 3 and so on, and shows each number in base 62. Customers now use it for unlisted documents, and someone has found other people's documents by adding 1 to a code. Which change fixes this best?",
+    "options": [
+      "Keep the counter but write the characters of each code in reverse order to disguise it",
+      "Keep the counter but start it at 1,000,000,000, so that the codes look long and random",
+      "Use 10 or more random characters per code, with a unique index to refuse repeats",
+      "Shorten the codes to 4 characters, so that fewer of them exist to be stumbled upon"
+    ],
+    "answer": 2,
+    "explanation": "Long random codes leave almost all of the code space empty, so a neighbour cannot be guessed. A counter in any disguise still puts links one step apart, and 4 characters give only 62^4, about 14.8 million codes, which is quick to scan in full."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Rania's limiter allows each client 100 requests a minute. Every API server reads the client's counter from a shared store, checks that it is below 100, and then writes back the value plus one. Under load some clients get 103 or 104 requests accepted. What is the right fix?",
+    "options": [
+      "Read the counter twice, a few milliseconds apart, and accept only if both reads agree",
+      "Use the store's atomic increment, and compare the number it returns with the limit",
+      "Lower the limit to 96, so that the overshoot of 3 or 4 still stays within 100",
+      "Let each server keep the counter in its own memory and write it back once a second"
+    ],
+    "answer": 1,
+    "explanation": "Two servers can both read 99 and both accept, because reading, checking and writing are three separate steps. An atomic increment makes them one step, so every request gets its own number; reading twice leaves the same gap, local copies widen it, and a lower limit only moves it."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Mateo's feed service copies each new post into followers' stored feeds through a queue that can run up to 30 seconds behind; some authors have 1 million followers. Authors complain that their own post is missing from their own feed just after posting. Which fix is best?",
+    "options": [
+      "Make the app wait 30 seconds after a post before it reloads the author's feed",
+      "Do the whole copy to all followers inside the posting request, before replying to the author",
+      "Add the post to the author's own feed inside the posting request, and queue the rest",
+      "Cut the cache lifetime of every stored feed to 1 second, so that feeds reload sooner"
+    ],
+    "answer": 2,
+    "explanation": "Only the author needs to see the post at once, and that is one extra write. Copying to everyone inside the request makes an author with 1 million followers wait for a million writes, the delay is in the queue and not in a cache lifetime, and a forced 30-second wait only hides the problem."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Ulises's service sends login codes that must arrive within 10 seconds. They share one first-in, first-out queue with marketing messages, and the workers send 2,000 messages per second in all. A campaign puts 3 million marketing messages on the queue at once. What happens to a login code queued just afterwards, and what is the fix?",
+    "options": [
+      "It waits about 25 minutes; let the shared queue hold more messages",
+      "It is sent at once, because workers always pick the most urgent message; nothing needs fixing",
+      "It waits about 25 seconds; pause the campaign whenever a code is late",
+      "It waits about 25 minutes; give login codes a separate queue with its own workers"
+    ],
+    "answer": 3,
+    "explanation": "The code is behind 3,000,000 messages, which take 3,000,000 ÷ 2,000 = 1,500 seconds, or 25 minutes. A first-in, first-out queue has no idea of urgency and its size does not change the wait, so urgent traffic needs its own queue and workers."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Bao's booking flow must reserve a seat and charge a card through an outside payment provider. Which order of steps is safest?",
+    "options": [
+      "Run the seat update and the card charge in one database transaction, so that both roll back together",
+      "Charge the card first, then look for a seat that is still free, and refund the card if none is found",
+      "Mark the seat as sold first, then charge all the day's cards together in a nightly batch",
+      "Hold the seat, charge the card, then confirm the seat; a repair job settles any half-finished booking"
+    ],
+    "answer": 3,
+    "explanation": "Holding first means nobody pays for a seat that is gone, and the repair job covers a crash between charge and confirmation. Charging first takes money for seats that may be gone and then has to give it back, charging later sells seats to cards that fail, and a database transaction cannot roll back a charge made at an outside provider."
+  }
+]

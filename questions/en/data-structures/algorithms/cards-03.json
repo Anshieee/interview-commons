@@ -1,0 +1,72 @@
+[
+  {
+    "id": 1,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is a loop invariant, and how can stating one help you convince the interviewer that your code is correct?",
+    "explanation": "A loop invariant is a statement that is true before the loop starts and stays true after every iteration. For example, in a running maximum, the invariant is that best holds the largest value among the elements processed so far. If I show it holds at the start and that each iteration keeps it true, then when the loop ends it tells me the result is correct. Saying the invariant aloud gives the interviewer a precise claim to check instead of asking them to trust my code. It also helps me while writing, because the invariant tells me how to initialise variables and what to update in each step."
+  },
+  {
+    "id": 2,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "The interviewer gives you a hint, but you do not understand how it helps. What should you do?",
+    "explanation": "I should say honestly that I am not yet sure how to use the hint, and then think about it aloud rather than nodding and carrying on with my old idea. I can repeat the hint in my own words and ask a short question, such as whether they mean I should sort the input first. Then I try the hint on a small example, because seeing it work on real numbers often makes the idea clear. Interviewers give hints to see how I take feedback, and ignoring one looks worse than asking about it. Once it clicks, I explain how the hint changes my approach and what the new complexity will be."
+  },
+  {
+    "id": 3,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "How would you find the k largest numbers in a large array without sorting the whole array?",
+    "explanation": "Keep a min-heap of size k. Walk through the array, push each number, and whenever the heap grows past k elements, pop its smallest. At the end the heap holds the k largest numbers. This takes O(n log k) time and O(k) extra memory, which beats a full O(n log n) sort when k is much smaller than n."
+  },
+  {
+    "id": 4,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is the difference between breadth-first search and depth-first search?",
+    "explanation": "Breadth-first search visits all neighbours of the start node first, then their neighbours, level by level, using a queue. Depth-first search follows one path as far as possible before backtracking, using a stack or recursion. Both take O(V + E) time on a graph with V vertices and E edges. BFS finds the shortest path in an unweighted graph, while DFS is handy for tasks such as detecting cycles, topological sorting and exploring all possibilities."
+  },
+  {
+    "id": 5,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "You are asked to find the duplicate values in an array. What clarifying questions would you ask before solving it?",
+    "explanation": "I would ask how large the array can be, because that tells me whether a quadratic solution is acceptable. I would ask what range the values have, since numbers between 1 and n allow tricks that general integers do not. I would ask whether I may modify or sort the array in place, and whether extra memory is allowed. I would also ask what to return: each duplicate once, every repeated occurrence, or just true or false, and whether the order of the output matters. Each answer can change the best approach, for example a hash set when extra memory is fine, or sorting when it is not."
+  },
+  {
+    "id": 6,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "What is topological sorting, and where is it used?",
+    "explanation": "A topological sort orders the vertices of a directed acyclic graph so that every edge goes from an earlier vertex to a later one. It is used wherever tasks have dependencies, such as course prerequisites, build systems or job scheduling. Kahn's algorithm repeatedly removes a vertex with no incoming edges; a DFS-based method adds each vertex to the front of the order once all its descendants are finished. Both run in O(V + E), and if not every vertex can be ordered, the graph contains a cycle."
+  },
+  {
+    "id": 7,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "How would you check whether two strings are anagrams of each other?",
+    "explanation": "Two strings are anagrams if they contain the same characters with the same counts. One way is to sort both strings and compare them, which takes O(n log n) time. A faster way is to count the characters of the first string in a hash map or an array, subtract the counts for the second string, and check that every count ends at zero. That runs in O(n) time, and a quick length comparison first rules out many pairs."
+  },
+  {
+    "id": 8,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "What is the difference between best-case, average-case and worst-case time complexity?",
+    "explanation": "They describe how long an algorithm takes on the most favourable input, on a typical input, and on the least favourable input of a given size. For example, linear search finds the item at the first position in the best case, O(1), but needs O(n) in the average and worst cases. Interviewers usually care most about the worst case because it is a guarantee. Quick sort is a known example where the average, O(n log n), differs from the worst case, O(n^2)."
+  },
+  {
+    "id": 9,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "What is recursion, and why does a recursive function need a base case?",
+    "explanation": "Recursion is when a function solves a problem by calling itself on a smaller version of the same problem, such as factorial(n) = n * factorial(n - 1). The base case is the smallest input that is answered directly without another call, such as factorial(0) = 1. Without a base case, or if the input never shrinks towards it, the calls never stop. Each call uses memory on the call stack, so the program eventually fails with a stack overflow."
+  },
+  {
+    "id": 10,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "You must test a million numbers below ten million for primality. Would you check each one by trial division or use the Sieve of Eratosthenes?",
+    "explanation": "Trial division checks divisors up to the square root, which is about 3,000 divisions for a number near ten million, so a million checks can approach billions of operations. The sieve marks the multiples of each prime, starting from the prime's square, across an array of ten million flags in O(N log log N) time, after which each query is a single array lookup in O(1). The array costs about 10 MB as bytes or about 1.25 MB as bits, which is easily affordable here. Trial division is still the better choice for a handful of checks, or for numbers too large to fit an array, since checking one number near 10 to the 12 needs only about a million divisions. For many very large numbers, a probabilistic test such as Miller-Rabin is the usual tool."
+  }
+]

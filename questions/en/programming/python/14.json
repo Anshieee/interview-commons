@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What happens when the last line runs?\n```python\nclass Circle:\n    def __init__(self, r):\n        self._r = r\n    @property\n    def radius(self):\n        return self._r\n\nc = Circle(2)\nc.radius = 5\n```",
+    "options": [
+      "It sets `c._r` to 5 through the property",
+      "It stores 5 in a new instance attribute, and `c._r` stays 2",
+      "It raises `TypeError`, because a method cannot be assigned to",
+      "It raises `AttributeError`, because the property has no setter"
+    ],
+    "answer": 3,
+    "explanation": "A property defined with only a getter is read-only. Assigning to it goes to the property, finds no setter and raises `AttributeError`; it does not create an instance attribute."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this print?\n```python\nfrom contextlib import contextmanager\n\n@contextmanager\ndef section(name):\n    print(f\"<{name}>\", end=\" \")\n    yield name * 2\n    print(f\"</{name}>\", end=\" \")\n\nwith section(\"p\") as tag:\n    print(tag, end=\" \")\nprint(\"done\")\n```",
+    "options": [
+      "`<p> pp done`",
+      "`<p> p </p> done`",
+      "`<p> pp </p> done`",
+      "`<p> </p> pp done`"
+    ],
+    "answer": 2,
+    "explanation": "With `@contextmanager`, the code before `yield` is the entry step, the yielded value is bound by `as`, and the code after `yield` runs when the block is left."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "What does this print?\n```python\nregistry = {}\n\ndef register(fn):\n    registry[fn.__name__] = fn\n    return fn\n\n@register\ndef ping():\n    return \"pong\"\n\n@register\ndef echo():\n    return \"echo\"\n\nprint(sorted(registry), registry[\"ping\"]())\n```",
+    "options": [
+      "`['echo', 'ping'] None`",
+      "`['echo', 'ping'] pong`",
+      "`['echo', 'ping'] ping`",
+      "`['ping', 'echo'] pong`"
+    ],
+    "answer": 1,
+    "explanation": "The decorator stores each function under its name and returns it unchanged. `sorted` gives the two keys in alphabetical order, and calling the function stored under \"ping\" returns \"pong\"."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "What does this print?\n```python\ndef gen():\n    yield 1\n    yield 2\n    yield 3\n\ng = gen()\nnext(g)\nprint(next(g), list(g))\n```",
+    "options": [
+      "`2 [3]`",
+      "`1 [2, 3]`",
+      "`2 [1, 2, 3]`",
+      "`2 [2, 3]`"
+    ],
+    "answer": 0,
+    "explanation": "A generator moves forward only. The first `next` uses up 1, the second gives 2, and `list` collects what is left, which is just 3."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "What does this print?\n```python\nclass Tag:\n    def __init__(self, name):\n        self.name = name\n    def __repr__(self):\n        return f\"Tag<{self.name}>\"\n\nt = Tag(\"new\")\nprint(t, str(t) == repr(t))\n```",
+    "options": [
+      "`Tag<new> False`",
+      "`new True`",
+      "`Tag<new> True`",
+      "`new False`"
+    ],
+    "answer": 2,
+    "explanation": "When a class defines `__repr__` but not `__str__`, `str()` and `print` fall back to `__repr__`. Both therefore give `Tag<new>`."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this print?\n```python\ndef fetch():\n    try:\n        return \"try\"\n    finally:\n        print(\"cleanup\", end=\" \")\n\nprint(fetch())\n```",
+    "options": [
+      "`cleanup None`",
+      "`try cleanup`",
+      "`cleanup try`",
+      "`try`"
+    ],
+    "answer": 2,
+    "explanation": "The `finally` block runs before the function actually hands back its value, so `cleanup` is printed first. The return value \"try\" is then printed by the caller."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this print?\n```python\ndef outer():\n    n = 1\n    def inner():\n        n = 2\n        return n\n    return inner() + n\n\nprint(outer())\n```",
+    "options": [
+      "`4`",
+      "`1`",
+      "`2`",
+      "`3`"
+    ],
+    "answer": 3,
+    "explanation": "Without `nonlocal`, the assignment in `inner` makes a new local `n` and leaves the `n` of `outer` at 1. So the sum is 2 + 1 = 3."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this print?\n```python\ndef check(fn):\n    def guarded(x):\n        if x < 0:\n            return \"negative\"\n        fn(x)\n    return guarded\n\n@check\ndef root(x):\n    return x ** 0.5\n\nprint(root(-4), root(9))\n```",
+    "options": [
+      "`negative None`",
+      "`None 3.0`",
+      "`negative 3.0`",
+      "`negative 9`"
+    ],
+    "answer": 0,
+    "explanation": "For 9 the wrapper calls `fn(x)` but does not return its result, so the call falls off the end of `guarded` and gives `None`. The line should be `return fn(x)`."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "What does this print?\n```python\nclass Lazy:\n    def __init__(self):\n        self.known = 1\n    def __getattr__(self, name):\n        return \"no \" + name\n\nobj = Lazy()\nprint(obj.known, obj.other)\n```",
+    "options": [
+      "`1 no other`",
+      "`1 None`",
+      "`1`, then an `AttributeError`",
+      "`no known no other`"
+    ],
+    "answer": 0,
+    "explanation": "`__getattr__` is called only when the normal lookup fails. `known` is found on the instance, so its value 1 is returned directly; `other` is missing, so `__getattr__` runs and returns \"no other\"."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this print?\n```python\nrate = 2\n\ndef scale(x):\n    return x * rate\n\nrate = 5\nprint(scale(3))\n```",
+    "options": [
+      "`6`",
+      "`15`",
+      "`10`",
+      "`8`"
+    ],
+    "answer": 1,
+    "explanation": "A global name used inside a function is looked up each time the function runs, not when it is defined. At the call `rate` is 5, so the result is 3 * 5 = 15."
+  }
+]

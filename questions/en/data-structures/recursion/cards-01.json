@@ -1,0 +1,100 @@
+[
+  {
+    "id": 1,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "How do you decide whether to write a recursive or an iterative solution in an interview?",
+    "explanation": "I choose recursion when the problem is naturally recursive, such as walking a tree, generating subsets or divide and conquer, because the code is shorter and easier to check. I choose iteration when the recursion would be very deep, since each call uses stack memory and a depth of a million can overflow the stack, especially in Python with its default limit of about a thousand. Iteration is also better when the recursion is just a simple loop in disguise, such as walking a linked list. If I write it recursively first, I mention how it could be turned into a loop with an explicit stack. Stating this reasoning shows I think about limits, not only about elegance."
+  },
+  {
+    "id": 2,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "Explain pruning in backtracking to a junior using the combination sum problem.",
+    "explanation": "In combination sum you pick numbers, with repetition allowed, so that they add up to a target, and backtracking tries every choice in a tree. Pruning means cutting off a branch as soon as you can prove it cannot lead to an answer. If you sort the candidates first, then once the next candidate is larger than the remaining target, every later one is too, so you can break out of the loop instead of trying them. With candidates 2, 3, 6, 7 and target 7, after choosing 2 and 2 the remaining target is 3, so you try 2 and 3 but never 6 or 7. Pruning does not change the worst-case exponential bound, but it often shrinks the real search a lot, and you should say that honestly when giving the complexity."
+  },
+  {
+    "id": 3,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is tail recursion, and why does it matter?",
+    "explanation": "A function is tail recursive when the recursive call is the very last thing it does, so nothing is left to compute after the call returns. For example, factorial written as n times factorial of n - 1 is not tail recursive, because the multiplication happens after the call; passing a running product as an extra argument makes it tail recursive. Some compilers apply tail-call optimisation and reuse the same stack frame, so the recursion runs in O(1) stack space like a loop. Python and Java do not perform this optimisation, so in those languages deep tail recursion can still overflow the stack and a loop is the safer choice."
+  },
+  {
+    "id": 4,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "A problem asks you to list all possible combinations that meet a condition. How do you approach it and explain its complexity?",
+    "explanation": "When every solution must be listed, the output itself can be exponential, so I say early that no algorithm can be faster than the size of its output. I use backtracking: build a partial answer one choice at a time, recurse, then undo the choice before trying the next. I explain the choice made at each level and the base case where a complete answer is recorded. To make it faster in practice, I prune branches that can no longer succeed, such as stopping when a running sum already exceeds the target in a sorted list. For complexity I bound the number of nodes in the recursion tree, for example 2 to the power n subsets, times the work per node, such as copying an answer of length n."
+  },
+  {
+    "id": 5,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "How does the recursive solution to the Tower of Hanoi work, and how many moves does it need?",
+    "explanation": "To move n discs from the source peg to the target peg, first move the top n - 1 discs to the spare peg, then move the largest disc to the target, then move the n - 1 discs from the spare peg onto it. Each of the two smaller moves is the same problem with one disc fewer. The number of moves satisfies T(n) = 2T(n - 1) + 1, which gives 2 to the power n, minus 1. So ten discs need 1023 moves, and the count doubles with every extra disc."
+  },
+  {
+    "id": 6,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "What happens on the call stack when a recursive function runs, and what causes a stack overflow?",
+    "explanation": "Every call pushes a new frame onto the call stack holding its parameters, local variables and the place to return to. A recursive function keeps pushing frames until it reaches the base case, then the frames are popped one by one as each call returns its result to the caller. So recursion uses O(depth) memory even if it creates no data structures. If the depth grows too large, such as when the base case is missing or the input is huge, the stack runs out of space and the program crashes with a stack overflow. Python, for example, stops deep recursion at a default limit of about 1000 calls."
+  },
+  {
+    "id": 7,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "How would you generate all permutations of a string with distinct characters, and how many are there?",
+    "explanation": "Use recursion with backtracking: for each position, try every character not yet used, mark it used, recurse to fill the rest, then unmark it. When all positions are filled, record the permutation. A string of n distinct characters has n factorial permutations, and writing each one costs O(n), so the total is O(n times n factorial), which grows very fast. If characters can repeat, sort them first and skip a character equal to the previous unused one at the same level to avoid duplicates."
+  },
+  {
+    "id": 8,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "On a very large grid, should you do flood fill with recursive DFS or with an explicit stack or queue?",
+    "explanation": "Recursive DFS is short and natural, but each cell visited adds a frame to the call stack, so on a 1000 by 1000 grid filled with one region the depth can reach a million. That overflows the stack in most languages, and Python's default recursion limit is about a thousand. An iterative version with your own stack, or a BFS with a queue, keeps the same O(rows times columns) time but stores pending cells on the heap, which can grow much larger safely. So for small grids recursion is fine and easy to read, but when the grid can be large I would say the depth risk aloud and write the iterative version."
+  },
+  {
+    "id": 9,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "How do you explain a recursive solution clearly to an interviewer?",
+    "explanation": "I start with the base case, the smallest input whose answer I know directly, such as an empty list or a null node. Then I state what the function returns for a general input, assuming it already works correctly on smaller inputs, and show how I combine those smaller answers. I make sure every recursive call really moves toward the base case, otherwise it will never stop. For the cost, I count the number of calls times the work per call, and I mention that the call stack uses space equal to the depth of the recursion. For deep inputs, such as a linked list of a million nodes, I would warn that the stack could overflow and offer an iterative version."
+  },
+  {
+    "id": 10,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "How would you generate all subsets of a set of n elements, and how many are there?",
+    "explanation": "Each element is either in a subset or not, so there are 2^n subsets, counting the empty set and the full set. Recursively, you process the elements one at a time and branch twice at each step: once including the current element and once leaving it out, recording the subset when all elements have been decided. An iterative alternative counts from 0 to 2^n - 1 and uses the bits of each number to choose elements. Producing all of them takes O(n times 2^n) time, so this is only practical for small n, around 20 or fewer."
+  },
+  {
+    "id": 11,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "In a backtracking solution, compare copying the current path into each recursive call with appending and then undoing the choice.",
+    "explanation": "If you pass a fresh copy of the current path into every call, each call costs O(length of path) just for copying, and memory use grows with the number of active calls times the path length. With the choose, explore, unchoose pattern you keep one shared list: append the choice, recurse, then pop it after the call returns, so each step is O(1). The catch is that when you record a complete answer you must copy the path at that moment, otherwise all stored answers point to the same list that later becomes empty. That bug is very common, so I say it aloud when I add an answer. The undo style is the standard choice; copying is acceptable only for very small inputs where clarity matters more."
+  },
+  {
+    "id": 12,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "A recursive depth-first traversal works on small inputs but crashes on a very deep tree or a large grid. Why, and how would you fix it?",
+    "explanation": "Each recursive call adds a frame to the call stack, and the stack is limited, often around 1 to 8 MB, or about 1000 frames by default in Python. A skewed tree with 100,000 nodes in a line, or a flood fill across a 1000 by 1000 grid, can need that many nested calls and overflow the stack. The fix is to make the traversal iterative with an explicit stack stored on the heap, pushing children instead of calling the function on them. The algorithm and its O(n) time stay the same, only the memory moves to a place that can grow. Raising the recursion limit is a quick patch, but it can crash the process if the real thread stack runs out."
+  },
+  {
+    "id": 13,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "A backtracking Sudoku solver takes minutes on hard puzzles. How would you make it much faster?",
+    "explanation": "Plain backtracking fills cells in fixed order and tries the digits 1 to 9 in each, so it wastes time going deep into branches that were doomed early. The biggest win is to always pick the empty cell with the fewest legal digits next, because a cell with one option needs no guessing and a cell with zero options shows at once that the branch is dead. Keeping a bitmask of used digits for each row, column and box makes checking legal digits a few bit operations instead of scanning 27 cells. You can also propagate constraints after each placement, filling any cell or digit that has only one possible place. With these changes, hard puzzles usually solve in milliseconds, even though the worst case is still exponential."
+  },
+  {
+    "id": 14,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "A memoized recursive Fibonacci function with lru_cache is fast, but calling it for n = 5000 in Python raises RecursionError. Why does memoization not help here, and what is the fix?",
+    "explanation": "Memoization removes repeated work, but it does not change the depth of the first call: fib(5000) still calls fib(4999), which calls fib(4998), and so on before any value is cached. That needs about 5,000 nested frames, while Python's default recursion limit is about 1,000. Raising the limit is fragile, because a real C stack overflow can crash the interpreter. The better fix is to compute bottom-up in a loop with two variables, which takes O(n) time and O(1) memory. If you want to keep the recursive version, you can warm the cache by calling it for increasing n, so each call only goes one level deep."
+  }
+]

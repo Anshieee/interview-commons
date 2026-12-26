@@ -1,0 +1,90 @@
+[
+  {
+    "id": 1,
+    "kind": "num",
+    "difficulty": 1,
+    "text": "`True` counts as 1 when booleans are added. What number does this print?\n```python\nmarks = [48, 75, 62, 39, 90, 55]\nprint(sum(m >= 55 for m in marks))\n```",
+    "answer": 4,
+    "explanation": "The test is true for 75, 62, 90 and 55 and false for 48 and 39. Adding four `True` values gives 4."
+  },
+  {
+    "id": 2,
+    "kind": "num",
+    "difficulty": 3,
+    "text": "The class has an attribute named `total`, and each object gets its own attribute of the same name. What does the program print?\n```python\nclass Counter:\n    total = 0\n\n    def __init__(self):\n        Counter.total += 1\n        self.total = Counter.total * 10\n\na = Counter()\nb = Counter()\nCounter.total += 5\nprint(a.total + b.total + Counter.total)\n```",
+    "answer": 37,
+    "explanation": "Making `a` sets the class total to 1 and `a.total` to 10; making `b` sets them to 2 and 20. The instance attributes hide the class one and do not change when 5 is added to it, so the sum is 10 + 20 + 7 = 37."
+  },
+  {
+    "id": 3,
+    "kind": "num",
+    "difficulty": 3,
+    "text": "`all` and `any` are applied to four rows, one of them empty. What number is printed?\n```python\nrows = [[2, 4, 6], [1, 3, 5], [2, 3, 4], []]\nevery = sum(all(v % 2 == 0 for v in r) for r in rows)\nsome = sum(any(v % 2 == 0 for v in r) for r in rows)\nprint(every * 10 + some)\n```",
+    "answer": 22,
+    "explanation": "`all` is true for [2, 4, 6] and also for the empty row, so `every` is 2. `any` is true for [2, 4, 6] and [2, 3, 4] but false for the empty row, so `some` is 2. The program prints 22."
+  },
+  {
+    "id": 4,
+    "kind": "num",
+    "difficulty": 2,
+    "text": "A generator hands out values one at a time. What is printed?\n```python\ndef gen():\n    n = 1\n    while True:\n        yield n\n        n *= 3\n\ng = gen()\nnext(g)\nnext(g)\nprint(next(g) + next(g))\n```",
+    "answer": 36,
+    "explanation": "The generator yields 1, 3, 9, 27, ... and remembers its place between calls. The first two values are thrown away, so the line prints 9 + 27 = 36."
+  },
+  {
+    "id": 5,
+    "kind": "num",
+    "difficulty": 2,
+    "text": "Three names are bound to lists, and then each list is extended. What total length is printed?\n```python\na = [1, 2, 3]\nb = a\nc = a[:]\nb.append(4)\nc.append(5)\na += [6]\nprint(len(a) + len(b) + len(c))\n```",
+    "answer": 14,
+    "explanation": "`b` is the same list as `a`, while `c` is a copy. The shared list gets 4 and 6 and ends with 5 items; the copy gets 5 and ends with 4. So 5 + 5 + 4 = 14."
+  },
+  {
+    "id": 6,
+    "kind": "num",
+    "difficulty": 2,
+    "text": "Fruit names are sorted by a key that is a tuple. What number is printed?\n```python\nwords = [\"pear\", \"fig\", \"banana\", \"kiwi\", \"plum\"]\nordered = sorted(words, key=lambda w: (len(w), w))\nprint(ordered.index(\"pear\") + len(ordered[-1]))\n```",
+    "answer": 8,
+    "explanation": "Sorting by length and then by alphabet gives fig, kiwi, pear, plum, banana. \"pear\" is at index 2 and the last word has 6 letters, so 2 + 6 = 8."
+  },
+  {
+    "id": 7,
+    "kind": "num",
+    "difficulty": 1,
+    "text": "A sentence is split into words and the words are put in a set. What number is printed?\n```python\nwords = \"to be or not to be\".split()\nprint(len(set(words)))\n```",
+    "answer": 4,
+    "explanation": "The six words hold only four different ones: to, be, or, not. A set keeps each value once, so its length is 4."
+  },
+  {
+    "id": 8,
+    "kind": "num",
+    "difficulty": 2,
+    "text": "A slice with a negative end and a step picks a few items. What sum is printed?\n```python\nnums = list(range(10, 100, 10))\nprint(sum(nums[2:-2:2]))\n```",
+    "answer": 150,
+    "explanation": "`nums` is 10, 20, ..., 90. The slice starts at index 2, stops before index 7 and takes every second item: 30, 50, 70. Their sum is 150."
+  },
+  {
+    "id": 9,
+    "kind": "num",
+    "difficulty": 1,
+    "text": "The power operator `**` groups from right to left. What does this line print?\n```python\nprint(2 ** 3 ** 2)\n```",
+    "answer": 512,
+    "explanation": "`3 ** 2` is done first, giving 9, and then 2 ** 9 = 512. Grouping from the left would give 64, which is wrong."
+  },
+  {
+    "id": 10,
+    "kind": "num",
+    "difficulty": 3,
+    "text": "Items are removed from a list while a `for` loop is walking over it. What sum is printed?\n```python\nnums = [2, 4, 6, 7, 8, 10]\nfor n in nums:\n    if n % 2 == 0:\n        nums.remove(n)\nprint(sum(nums))\n```",
+    "answer": 21,
+    "explanation": "The loop steps by index, and each removal shifts the rest left, so the item after a removed one is skipped. It removes 2, 6 and 8 and never looks at 4, 7 or 10. The list left is [4, 7, 10], with sum 21."
+  },
+  {
+    "id": 11,
+    "kind": "num",
+    "difficulty": 1,
+    "text": "A starred name collects the middle of a list while it is unpacked. What is printed?\n```python\nfirst, *mid, last = [8, 3, 5, 1, 9]\nprint(first * len(mid) + last)\n```",
+    "answer": 33,
+    "explanation": "`first` is 8, `last` is 9 and `mid` is the list [3, 5, 1] of length 3. So 8 * 3 + 9 = 33."
+  }
+]

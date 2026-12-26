@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "The LCS table for X = STONE (rows) and Y = NOTES (columns) starts every row with a 0 for the empty prefix of Y. The row for the prefix STO reads 0 0 1 1 1 1. What does the next row, for STON, read?",
+    "options": [
+      "0 1 2 2 2 2",
+      "0 1 1 1 1 1",
+      "0 1 1 2 2 2",
+      "0 0 1 1 1 1"
+    ],
+    "answer": 1,
+    "explanation": "N matches the first letter of NOTES, so that cell is the diagonal 0 plus 1. No later letter of NOTES is an N, so each remaining cell takes the larger of the cell above and the cell to its left, which is 1 every time."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "The table fewest[a] holds the smallest number of coins that make amount a, using coins of 1, 5, 6 and 9 units. What is fewest[13]?",
+    "options": [
+      "3",
+      "4",
+      "2",
+      "5"
+    ],
+    "answer": 0,
+    "explanation": "13 = 6 + 6 + 1 uses 3 coins, and no two of the coins add up to 13. Taking the largest coin first gives 9 + 1 + 1 + 1 + 1, which is 5 coins."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "For the array 4, 10, 3, 8, 9, 5, 12, let len[i] be the length of the longest strictly increasing subsequence that ends exactly at position i. What are the seven values of len, in order?",
+    "options": [
+      "1 2 1 3 4 2 5",
+      "1 2 1 2 3 3 4",
+      "1 2 2 3 4 4 5",
+      "1 2 1 2 3 2 4"
+    ],
+    "answer": 3,
+    "explanation": "10 can follow 4 (2); 3 starts afresh (1); 8 follows 4 or 3 (2); 9 follows 8 (3); 5 follows 4 or 3 (2); 12 follows 9 (4)."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "The fast method for the longest increasing subsequence keeps an array `tails`: each new number replaces the first entry that is greater than or equal to it, or is appended when there is no such entry. After the numbers 7, 2, 9, 3, 4, 8, 1, 6 have been processed in that order, what does `tails` hold?",
+    "options": [
+      "1 3 4 6",
+      "2 3 4 8",
+      "2 3 4 6",
+      "1 2 3 4"
+    ],
+    "answer": 0,
+    "explanation": "The array goes 7; 2; 2 9; 2 3; 2 3 4; 2 3 4 8; 1 3 4 8; 1 3 4 6. Its length, 4, is the length of the answer, but 1 3 4 6 is not itself a subsequence of the input, because 1 comes after 3 and 4."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "What does this coin-counting program print?\n```python\ncoins = [1, 3, 4]\ntarget = 6\nways = [1] + [0] * target\nfor amount in range(1, target + 1):\n    for coin in coins:\n        if coin <= amount:\n            ways[amount] += ways[amount - coin]\nprint(ways[target])\n```",
+    "options": [
+      "6",
+      "9",
+      "4",
+      "13"
+    ],
+    "answer": 1,
+    "explanation": "With the amount loop on the outside, every order of the same coins is counted separately: the list becomes 1, 1, 1, 2, 4, 6, 9 for amounts 0 to 6. Putting the coin loop on the outside would count each set of coins once and give 4."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A rod may be cut into pieces of whole-number length, and pieces sell at these prices.\n| Length | Price |\n| --- | --- |\n| 1 | 2 |\n| 2 | 5 |\n| 3 | 9 |\n| 4 | 10 |\n| 5 | 13 |\nIn the rod-cutting table, revenue[n] is the highest total price obtainable from a rod of length n. What is revenue[8]?",
+    "options": [
+      "24",
+      "20",
+      "22",
+      "23"
+    ],
+    "answer": 3,
+    "explanation": "Two pieces of length 3 and one of length 2 bring 9 + 9 + 5 = 23. Length 3 earns the most per unit (3), but 8 is not a multiple of 3, so 24 is out of reach; a 5 and a 3 bring only 22."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Only coins of 3 and 7 units exist. In the fewest-coins table a cell stays at infinity when its amount cannot be made at all. What is the largest amount whose cell stays at infinity?",
+    "options": [
+      "13",
+      "8",
+      "11",
+      "10"
+    ],
+    "answer": 2,
+    "explanation": "12 = 3 + 3 + 3 + 3, 13 = 7 + 3 + 3 and 14 = 7 + 7 can be made, and adding 3s to these reaches every larger amount. 11 cannot be made: neither 11 nor 11 - 7 = 4 is a multiple of 3."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "With coins of 2 and 5 units, a fewest-coins table already holds fewest[6] = 3 and fewest[9] = 3. Which value does the rule fewest[a] = 1 + min(fewest[a - 2], fewest[a - 5]) give for fewest[11]?",
+    "options": [
+      "3",
+      "7",
+      "5",
+      "4"
+    ],
+    "answer": 3,
+    "explanation": "fewest[11] = 1 + min(fewest[9], fewest[6]) = 1 + 3 = 4, for example 5 + 2 + 2 + 2."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Mei wrote this for the 0/1 knapsack, in which each item may be used at most once. What does it print?\n```python\nitems = [(3, 5), (4, 6), (2, 3)]   # (weight, value)\ncap = 6\nbest = [0] * (cap + 1)\nfor w, v in items:\n    for c in range(w, cap + 1):\n        best[c] = max(best[c], best[c - w] + v)\nprint(best[cap])\n```",
+    "options": [
+      "9",
+      "8",
+      "10",
+      "11"
+    ],
+    "answer": 2,
+    "explanation": "Because the capacity loop runs upward, `best[c - w]` may already contain the same item, so the item of weight 3 is counted twice: 5 + 5 = 10. Looping the capacity downward gives the true 0/1 answer, 9, from the items of weight 4 and 2."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A 0/1 knapsack table has one row for each number of items considered, from 0 to 6, and one column for each capacity from 0 to 15. How many cells does the table have?",
+    "options": [
+      "90",
+      "112",
+      "105",
+      "96"
+    ],
+    "answer": 1,
+    "explanation": "There are 6 + 1 = 7 rows and 15 + 1 = 16 columns, so 7 × 16 = 112 cells."
+  }
+]

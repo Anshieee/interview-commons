@@ -1,0 +1,72 @@
+[
+  {
+    "id": 1,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "An app expects one million daily active users, each making about 20 requests a day. Roughly how many requests per second should the servers handle?",
+    "explanation": "One million users times 20 requests is 20 million requests a day. A day has 86,400 seconds, so the average is about 20 million divided by roughly 86,000, which is around 230 requests per second. Traffic is never flat, though; most of it comes in a few busy hours, so I would plan for a peak of two to three times the average, about 500 to 700 requests per second. I would also note how many of those are reads and how many are writes, because reads can be served from a cache and replicas while writes must reach the primary database. Rounding numbers this way is fine in an interview, because the goal is the order of magnitude, not the exact figure."
+  },
+  {
+    "id": 2,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Why does every network call need a timeout, and how would you choose its value?",
+    "explanation": "Without a timeout, a call to a hung service can wait forever, holding a thread, a connection and memory. Under load these waiting calls pile up until the caller itself runs out of resources and fails, so one slow service brings down others in a chain. I would choose the timeout from measured latency, for example a little above the dependency's p99, rather than a round number like 30 seconds. The timeouts must also fit inside the caller's own budget: if a page must respond in one second, its internal calls cannot each wait two seconds. A connect timeout is usually much shorter than a read timeout."
+  },
+  {
+    "id": 3,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is rate limiting, and how would you implement it?",
+    "explanation": "Rate limiting caps how many requests a client may make in a period of time, to protect a service from abuse and overload; extra requests usually get the HTTP status 429 Too Many Requests. A popular method is the token bucket: each client has a bucket holding up to a fixed number of tokens, refilled at a steady rate, and each request spends one token or is rejected if the bucket is empty. This allows short bursts while keeping the average rate under control. A simpler fixed-window counter can let through twice the limit around a window boundary, and when there are many servers the counters must live in a shared store so every server sees the same count."
+  },
+  {
+    "id": 4,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "Your company split the monolith into services, each with its own database, and now the orders service cannot join to the users table or keep a foreign key to it. How do you keep data correct and still build reports?",
+    "explanation": "Once data lives in different databases, no database can enforce referential integrity across them, so the services must do it through messages. Typically the users service publishes events such as user created or user deleted, and the orders service keeps a small local copy of the user fields it needs, such as name and status, updated from those events. That copy is eventually consistent, so the orders service must accept that a user's change arrives a moment later, and must decide what to do with orders of a deleted user. For reports that need data from several services, I would not query the service databases directly; instead each service streams its changes into a data warehouse, where joins are allowed. The cost is more moving parts and brief inconsistency, which is the price of independent services."
+  },
+  {
+    "id": 5,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Why can round robin load balancing overload one server when requests have very different costs, and what would you use instead?",
+    "explanation": "Round robin gives each server the next request in turn and assumes all requests cost about the same. If some requests take 10 milliseconds and others, such as report generation, take 10 seconds, one server can by chance collect several slow requests and build up a long queue while others sit idle. Least connections fixes much of this by sending each new request to the server with the fewest requests in progress, which naturally reflects how busy each one is. Another good option is power of two choices: pick two servers at random and send the request to the less loaded one, which is cheap and works well at large scale. Weighted versions also help when servers have different sizes."
+  },
+  {
+    "id": 6,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "What is the difference between batch processing and stream processing, and when would you choose each?",
+    "explanation": "Batch processing collects data over a period and processes it all at once, for example a nightly job that calculates each day's sales report. It is simple, efficient and easy to rerun, but results are only as fresh as the last run. Stream processing handles each event shortly after it arrives, so results are available within seconds, as in fraud detection on payments or live dashboards. Streaming is harder to build because it must deal with late or out-of-order events, state kept over time windows and failures without losing data. I choose batch when hours of delay are fine and streaming when the value of the result drops quickly with time."
+  },
+  {
+    "id": 7,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "How would you let users upload large files, such as 500 MB videos, without overloading your application servers?",
+    "explanation": "Passing the file through the application server ties up a worker and memory for the whole upload and uses its bandwidth twice. A better design is for the server to create a short-lived presigned URL for object storage and give it to the client, which then uploads the file directly to the storage service. For large files, multipart upload splits the file into chunks that are uploaded in parallel, and a failed chunk can be retried without starting over. When the upload completes, the storage service or the client notifies the backend, which records the file and puts processing such as video conversion onto a queue. The server also checks size and type limits when creating the URL."
+  },
+  {
+    "id": 8,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Your web application on a single server has become slow. What would you check and try before adding more servers?",
+    "explanation": "First I would measure instead of guessing: look at CPU, memory, disk and network on the server, and find which endpoints are slow using logs or a profiler. Very often the database is the bottleneck, so I would check the slow query log for missing indexes, N plus 1 query patterns and queries that fetch far more rows than needed. Next I would add caching for data that is read often and changes rarely, and move slow work such as sending emails or resizing images out of the request into a background job. Only if one resource is genuinely saturated after these fixes would I scale, first vertically because it is simple, and then horizontally. This order matters because adding servers does not help if they all wait on the same slow query."
+  },
+  {
+    "id": 9,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "Explain at-most-once, at-least-once and exactly-once message delivery.",
+    "explanation": "At-most-once means a message is delivered once or not at all; the sender does not retry, so nothing is duplicated but messages can be lost, which is acceptable for things like metrics samples. At-least-once means the sender retries until it gets an acknowledgement, so nothing is lost but duplicates are possible, and this is the most common choice. Exactly-once delivery over a network is impossible in general, because a lost acknowledgement looks the same as a lost message. What systems really offer is exactly-once processing, which is at-least-once delivery combined with deduplication or idempotent handling in the consumer. So in practice I design for at-least-once and make consumers idempotent."
+  },
+  {
+    "id": 10,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "Every few minutes the database CPU jumps to 100 percent for a moment, exactly when a popular cached item expires. What is happening, and how do you prevent it?",
+    "explanation": "This is a cache stampede: when the hot key expires, hundreds of requests miss the cache at the same moment and all run the same expensive query together. One fix is request coalescing, where only the first request recomputes the value while the others wait for it or briefly get the old value, for example by taking a short lock on the key. Another is to refresh the value in the background a little before it expires, or to serve stale data while one request revalidates. Adding a random jitter to the expiry times also stops many keys from expiring at the same second. The cost is a little extra code and the chance of serving slightly old data for a few seconds, which is usually far better than overloading the database."
+  }
+]

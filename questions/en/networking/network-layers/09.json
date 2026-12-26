@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What can a layer-3 switch do that a layer-2 switch cannot?",
+    "options": [
+      "Flood a frame whose destination MAC address is unknown",
+      "Forward packets between VLANs by reading their IP addresses",
+      "Give every port a collision domain of its own",
+      "Forward frames within a VLAN by reading their MAC addresses"
+    ],
+    "answer": 1,
+    "explanation": "A layer-3 switch has a routing function built in, so it can move traffic from one VLAN's subnet to another using network-layer addresses. The other three things are done by any layer-2 switch."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A router has two interfaces. The first goes to a switch whose other ports hold 5 PCs and one hub; the hub has 4 PCs. The second interface goes straight to a hub with 3 PCs. Counting each switch port in use as one collision domain, how many collision domains and broadcast domains are there?",
+    "options": [
+      "14 and 2",
+      "7 and 2",
+      "8 and 3",
+      "8 and 2"
+    ],
+    "answer": 3,
+    "explanation": "The switch uses 7 ports (5 PCs, the hub and the router), giving 7 collision domains; the hub and its 4 PCs all share one of them. The second hub with its 3 PCs and the router interface is 1 more, so 8. Each router interface is one broadcast domain, so 2."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A switch has 18 PCs, one per port, and its ports are divided among three VLANs. There is no hub. How many collision domains and broadcast domains are there?",
+    "options": [
+      "18 collision domains and 1 broadcast domain",
+      "3 collision domains and 3 broadcast domains",
+      "3 collision domains and 18 broadcast domains",
+      "18 collision domains and 3 broadcast domains"
+    ],
+    "answer": 3,
+    "explanation": "Every switch port is its own collision domain, so 18. Each VLAN is a separate broadcast domain, so 3."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A packet travels from a host through three routers to a server. Every link is Ethernet and there is no NAT. Over the whole journey, how many different source MAC addresses do the frames carrying it have?",
+    "options": [
+      "4",
+      "5",
+      "3",
+      "1"
+    ],
+    "answer": 0,
+    "explanation": "The frame is rebuilt on each of the 4 links, and its source MAC is that of whichever device sends it on that link: the host, then each of the three routers. So there are 4."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A router joins LAN 1 to LAN 2. A host on LAN 1 broadcasts an ARP request. Do the hosts on LAN 2 receive it?",
+    "options": [
+      "No, because ARP requests are sent only to the switch",
+      "Yes, but only the hosts whose IP address matches the request",
+      "No, because a router does not pass on data-link broadcasts",
+      "Yes, because broadcasts reach every host in the building"
+    ],
+    "answer": 2,
+    "explanation": "An ARP request is a broadcast frame and stays inside one broadcast domain. A router ends that domain, which is why a host asks for the router's MAC when the destination is on another network."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "DNS, SMTP and HTTP all belong to the same layer of the TCP/IP model. Which one?",
+    "options": [
+      "Transport layer",
+      "Link layer",
+      "Internet layer",
+      "Application layer"
+    ],
+    "answer": 3,
+    "explanation": "All three are protocols that programs use directly, for name lookup, mail and the web. They run on top of TCP or UDP, which belong to the transport layer below."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Lucía draws up this table for her notes.\n| Protocol | OSI layer |\n| --- | --- |\n| Ethernet | Data link |\n| IPv4 | Network |\n| UDP | Transport |\n| HTTP | Session |\nWhich protocol has been given the wrong layer?",
+    "options": [
+      "Ethernet",
+      "HTTP",
+      "IPv4",
+      "UDP"
+    ],
+    "answer": 1,
+    "explanation": "HTTP is an application-layer protocol. Ethernet at the data link layer, IPv4 at the network layer and UDP at the transport layer are all placed correctly."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A router forwards an IPv4 packet with no NAT and no fragmentation. Which two fields of the IP header does it change?",
+    "options": [
+      "Source address and destination address",
+      "Time to Live and the destination address",
+      "Total length and the header checksum",
+      "Time to Live and the header checksum"
+    ],
+    "answer": 3,
+    "explanation": "Every router lowers the TTL by one. The header checksum covers the TTL, so it has to be worked out again; the addresses and the length stay as they were."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Host A sends its first packet to host B along the path A, router R1, router R2, B. Every link is Ethernet and every ARP cache is empty. How many ARP requests are sent before the packet reaches B?",
+    "options": [
+      "4",
+      "2",
+      "3",
+      "1"
+    ],
+    "answer": 2,
+    "explanation": "ARP is needed once on each link: A asks for R1's MAC, R1 asks for R2's MAC, and R2 asks for B's MAC. That is 3 requests."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "The type of cable, the shape of the connector and the voltage that stands for a 1 bit are all fixed by which OSI layer?",
+    "options": [
+      "Physical layer",
+      "Network layer",
+      "Presentation layer",
+      "Data link layer"
+    ],
+    "answer": 0,
+    "explanation": "The physical layer covers the mechanical and electrical details of putting raw bits on the medium. Framing and addresses begin at the layer above."
+  }
+]

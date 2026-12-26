@@ -1,0 +1,72 @@
+[
+  {
+    "id": 1,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "Why can you not put a CNAME record at the root of a domain, such as example.com itself?",
+    "explanation": "A CNAME says that this name is just an alias for another name, so the DNS rules forbid any other record from existing at the same name. The root of a zone, called the apex, must always have SOA and NS records that describe the zone itself, and usually MX records for email. Putting a CNAME there would conflict with those required records, so standard DNS does not allow it. This becomes a real problem when a hosting platform or CDN tells you to point your site at their hostname. DNS providers solve it with a non-standard ALIAS or flattened CNAME, where the provider looks up the target itself and returns ordinary A records, or you simply use www with a CNAME and redirect the bare domain."
+  },
+  {
+    "id": 2,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "How is a TCP connection closed, and what is the TIME_WAIT state?",
+    "explanation": "A TCP connection is normally closed with a four-step exchange because each direction is closed separately. One side sends FIN, the other acknowledges it, then later sends its own FIN, and the first side acknowledges that. The side that closed first then enters TIME_WAIT and waits for twice the maximum segment lifetime before fully releasing the connection. This makes sure its final acknowledgement can be resent if lost and that delayed old segments do not get mixed into a new connection on the same ports. Busy servers that open and close many short connections can pile up sockets in TIME_WAIT, which is one reason connection reuse with keep-alive helps."
+  },
+  {
+    "id": 3,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "What is bufferbloat, and why can a fast internet connection still feel slow during a large download?",
+    "explanation": "Bufferbloat is the large extra delay caused by oversized packet queues in routers and modems. TCP keeps increasing its sending rate until it sees loss, and if the device in front of the slow link has a huge buffer, the queue keeps filling for a long time before any packet is dropped. Every packet, including a small video-call or game packet, must then wait behind seconds of queued download data. So the bandwidth looks fine in a speed test, but latency jumps from twenty milliseconds to several hundred while someone uploads a video. The fixes are smarter queue management in the router, such as CoDel or fq_codel, which drop or mark packets early and separate flows, and congestion control like BBR that tries to avoid filling the queue."
+  },
+  {
+    "id": 4,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "As a packet travels from your laptop to a web server through several routers, which addresses in it change and which stay the same?",
+    "explanation": "The IP source and destination addresses normally stay the same for the whole journey, because they name the two end hosts. The Ethernet or Wi-Fi MAC addresses change at every hop: each router strips the old frame, looks up the next hop in its routing table, and builds a new frame addressed from its own interface MAC to the next device's MAC, found with ARP. The router also lowers the TTL by one and recomputes the IP header checksum. The exception is NAT, for example on your home router, which rewrites the source IP and often the source port to its public address and remembers the mapping so replies can be sent back. So MAC addresses are local to one link, while IP addresses are end to end unless NAT intervenes."
+  },
+  {
+    "id": 5,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is TCP keepalive, and why do many applications still send their own heartbeat messages?",
+    "explanation": "TCP keepalive is an optional feature where the operating system sends an empty probe on a connection that has been idle for a long time, and closes it if the other side never answers. It exists because a TCP connection can sit silent forever, and without probes neither side would notice that the other machine crashed or the cable was pulled. The trouble is that the default idle time on many systems is two hours, far too long for most applications. Home routers, mobile networks and NAT devices also often forget idle connections after a few minutes, silently breaking them. So chat apps, WebSocket servers and database pools send their own small heartbeat every thirty seconds or so, which keeps NAT entries alive and detects a dead peer quickly."
+  },
+  {
+    "id": 6,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "How does a router decide where to forward a packet when several routes match its destination?",
+    "explanation": "The router compares the destination IP address with every entry in its routing table and picks the most specific match, the route with the longest prefix. For example, if the table holds 10.0.0.0/8 and 10.1.2.0/24, a packet for 10.1.2.5 follows the /24 route, while a packet for 10.9.9.9 follows the /8 route. The default route, 0.0.0.0/0, matches everything and is used only when nothing more specific exists. If two routes have the same prefix length, the router breaks the tie using administrative distance, which ranks the source of the route, and then the routing protocol's metric."
+  },
+  {
+    "id": 7,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "Name some well-known port numbers and the services that use them.",
+    "explanation": "FTP uses ports 20 and 21, SSH uses 22, Telnet uses 23 and SMTP uses 25. DNS uses 53, mostly over UDP, DHCP uses 67 for the server and 68 for the client, HTTP uses 80 and HTTPS uses 443. POP3 uses 110 and IMAP uses 143. For databases, MySQL listens on 3306 by default and PostgreSQL on 5432, and RDP uses 3389. Ports below 1024 are called well-known ports, and on Unix a program usually needs special privileges to listen on them."
+  },
+  {
+    "id": 8,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What are the common network topologies, and what are their trade-offs?",
+    "explanation": "In a bus topology all devices share one cable, which is cheap but one cable fault can take the whole network down. In a star topology every device connects to a central switch, which makes it easy to manage, and a single cable fault affects only one device, but the central switch becomes a single point of failure. In a ring each device connects to two neighbours, and a break can stop traffic unless the ring is doubled. A mesh connects devices to many others, which gives great redundancy at a high cost in cabling, so full meshes are usually limited to core network links. Most office LANs today use a star or a tree of stars built from switches."
+  },
+  {
+    "id": 9,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "A packet capture of a slow file transfer shows many retransmissions and duplicate ACKs. How would you find where the packets are being lost?",
+    "explanation": "Duplicate ACKs and retransmissions mean segments are being lost or reordered somewhere between the two hosts, and TCP is cutting its sending rate each time, which explains the slowness. I would run mtr or a repeated traceroute to see at which hop the loss begins, remembering that a router that only rate-limits its own ICMP replies can show fake loss in the middle of the path. I would also capture on both ends if possible: a segment that appears in the sender's capture but never in the receiver's was lost on the path, not inside either host. Common real causes are a weak or crowded Wi-Fi link, a faulty cable or a speed and duplex mismatch on a switch port, which shows up as error counters on the interface. Fixing the lossy link helps much more than tuning TCP settings."
+  },
+  {
+    "id": 10,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "Your mobile app works on Wi-Fi but fails to connect on one mobile network, while other apps work there. What could be different about that network?",
+    "explanation": "Some mobile networks give phones only an IPv6 address and reach IPv4 sites through NAT64 and DNS64, which translate between the two. Apps that use host names work, because DNS64 hands back a synthetic IPv6 address. An app that has a hard-coded IPv4 literal such as 203.0.113.10 in its code, or that uses an old IPv4-only socket call, has no way to reach that address and fails. I would test on such a network or a simulator mode for it, then replace literals with host names and use the platform's normal connection APIs that handle both address families. It is also worth checking whether the carrier blocks an unusual port the app relies on, since mobile networks sometimes filter non-standard ports."
+  }
+]

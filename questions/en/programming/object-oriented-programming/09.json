@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "What does this Python code print?\n```python\nclass Shape:\n    sides = 0\n\n    @classmethod\n    def make(cls):\n        return cls()\n\n    @staticmethod\n    def label():\n        return \"shape\"\n\n    def info(self):\n        return f\"{self.label()}{self.sides}\"\n\nclass Tri(Shape):\n    sides = 3\n\n    @staticmethod\n    def label():\n        return \"tri\"\n\nprint(Tri.make().info(), Shape.make().info())\n```",
+    "options": [
+      "`shape3 shape0`",
+      "`shape0 shape0`",
+      "`tri3 tri3`",
+      "`tri3 shape0`"
+    ],
+    "answer": 3,
+    "explanation": "A class method receives the class it was called on, so `Tri.make()` builds a `Tri` and `Shape.make()` a `Shape`. `self.label()` and `self.sides` are then looked up starting from each object's own class."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "What does this Python code print?\n```python\nimport copy\n\nclass Team:\n    def __init__(self, members):\n        self.members = members\n\nt1 = Team([\"Aiko\", \"Bram\"])\nt2 = copy.copy(t1)\nt3 = copy.deepcopy(t1)\nt1.members.append(\"Chidi\")\nprint(len(t2.members), len(t3.members), t2 is t1)\n```",
+    "options": [
+      "`3 3 False`",
+      "`3 2 True`",
+      "`2 2 False`",
+      "`3 2 False`"
+    ],
+    "answer": 3,
+    "explanation": "`copy.copy` makes a new `Team` whose `members` is the same list as the original's, so it sees the append. `copy.deepcopy` also copies the list, which keeps 2 names. Both copies are new objects."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "An `Order` is composed of its `OrderLine`s and has a plain association to a `Customer` who is shared by many orders. Kofi writes `copy()` so that a duplicate order can be edited freely without affecting the original. What should the duplicate contain?",
+    "options": [
+      "New copies of the lines, and a reference to the same `Customer` object",
+      "References to the same line objects, and a new copy of the `Customer`",
+      "References to the same line objects, and a reference to the same `Customer` object",
+      "New copies of the lines, and a new copy of the `Customer`"
+    ],
+    "answer": 0,
+    "explanation": "Parts held by composition belong to one whole, so the duplicate needs its own lines; shared lines would let an edit to one order change the other. The customer is not a part, and copying it would invent a second customer."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Elena finds this line in `OrderService`: `order.customer.wallet.card.charge(total)`. What is the main design objection to it?",
+    "options": [
+      "`OrderService` is coupled to the inner structure of `Customer` and `Wallet`, so a change in how a customer pays breaks it",
+      "The line has low cohesion, because it mentions four different names",
+      "A chain of this length runs more slowly than four separate statements",
+      "`charge` ought to be static, since it is reached through several objects"
+    ],
+    "answer": 0,
+    "explanation": "The service knows that a customer has a wallet and that a wallet has a card: three classes' internals. Asking the customer to pay, as in `order.customer.pay(total)`, leaves that knowledge inside `Customer`."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A Python class defines `add` twice with different parameter lists. What does this code do?\n```python\nclass Calc:\n    def add(self, a, b):\n        return a + b\n\n    def add(self, a, b, c):\n        return a + b + c\n\nprint(Calc().add(1, 2))\n```",
+    "options": [
+      "It raises `SyntaxError`, because a class cannot define one method name twice",
+      "It raises `TypeError`: the second `add` replaced the first, and it needs three numbers",
+      "It prints `3`",
+      "It prints `None`"
+    ],
+    "answer": 1,
+    "explanation": "Python does not overload methods by parameter list: a class body is run from top to bottom, and the second `def add` rebinds the name. The call with two numbers then lacks the argument `c`."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this Python code print?\n```python\nfrom dataclasses import dataclass\n\n@dataclass(frozen=True)\nclass Order:\n    number: int\n    items: list\n\no = Order(7, [\"tea\"])\no.items.append(\"milk\")\nprint(len(o.items))\n```",
+    "options": [
+      "Nothing: a `FrozenInstanceError` is raised by the `append`",
+      "Nothing: a `TypeError` is raised, because a frozen dataclass cannot have a list field",
+      "`1`",
+      "`2`"
+    ],
+    "answer": 3,
+    "explanation": "`frozen=True` stops assignment to the fields, such as `o.items = []`. It does not freeze the objects the fields refer to, so the list can still grow: the order is only shallowly immutable."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Callers of this Java class work only in degrees Fahrenheit.\n```java\nclass Temperature {\n    private double celsius;\n\n    public double getFahrenheit() {\n        return celsius * 9 / 5 + 32;\n    }\n    public void setFahrenheit(double f) {\n        celsius = (f - 32) * 5 / 9;\n    }\n}\n```\nWhich fact about the class do the two methods hide from callers?",
+    "options": [
+      "That the temperature can be changed after the object is created",
+      "Nothing: a getter and a setter always expose the field they are built on",
+      "That the value is stored in degrees Celsius",
+      "That a Fahrenheit reading has the type `double`"
+    ],
+    "answer": 2,
+    "explanation": "Callers pass Fahrenheit in and get Fahrenheit out; the private `celsius` field never shows. The class could store Fahrenheit or kelvin instead and no caller would have to change."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "`moreThan` reads the private field of a different `Money` object. What happens?\n```java\nclass Money {\n    private int cents;\n    Money(int cents) { this.cents = cents; }\n\n    boolean moreThan(Money other) {\n        return cents > other.cents;\n    }\n}\n```",
+    "options": [
+      "It compiles, but throws `IllegalAccessException` when the method runs",
+      "It compiles: `private` limits access to code of the same class, not to the same object",
+      "It fails to compile: a private field can be read only through `this`",
+      "It compiles only if the parameter is declared `final`"
+    ],
+    "answer": 1,
+    "explanation": "Java access control works per class. Any code written inside `Money` may use the private members of every `Money` object it can reach, which is what lets methods such as `equals` compare two objects."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A drawing library has five shape classes, each implementing the three methods of its `Shape` interface. A fourth operation, `outline()`, is now needed, and it works differently for every shape. Compared with a design that keeps each operation in one function with a branch per shape, what does the class design cost for this change?",
+    "options": [
+      "Only the interface is edited, since the five classes inherit a working `outline()` from it",
+      "Nothing: adding an operation never touches existing classes",
+      "All 5 existing classes must be edited, where the function design would only add 1 new function",
+      "1 new class must be written, where the function design would need 5 new functions"
+    ],
+    "answer": 2,
+    "explanation": "Each class has to gain its own `outline()`, so all 5 change; the function design would add one function with five branches and edit nothing. Classes make new kinds cheap and new operations dear; branching functions do the opposite."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does the last line print?\n```java\nabstract class Discount {\n    abstract double rate();\n    double apply(double price) { return price * (1 - rate()); }\n}\nclass Member extends Discount {\n    double rate() { return 0.25; }\n}\nclass Staff extends Member {\n    double rate() { return 0.5; }\n}\n\nDiscount d = new Staff();\nSystem.out.println(d.apply(80));\n```",
+    "options": [
+      "`80.0`",
+      "`40.0`",
+      "Nothing: the code does not compile, because `Discount` is abstract",
+      "`60.0`"
+    ],
+    "answer": 1,
+    "explanation": "`apply` is inherited from `Discount`, but its call to `rate()` is dispatched on the actual object, a `Staff`, giving 0.5. So the result is $80 \\times (1 - 0.5) = 40.0$. A variable may have an abstract type; only `new Discount()` is forbidden."
+  }
+]

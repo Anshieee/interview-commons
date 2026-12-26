@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What is the order of the numbers logged?\n```js\nconsole.log(1);\nnew Promise((resolve) => {\n  console.log(2);\n  resolve();\n  console.log(3);\n}).then(() => console.log(4));\nconsole.log(5);\n```",
+    "options": [
+      "1, 2, 3, 4, 5",
+      "1, 2, 5, 4",
+      "1, 2, 3, 5, 4",
+      "1, 5, 2, 3, 4"
+    ],
+    "answer": 2,
+    "explanation": "The function passed to `new Promise` runs at once and to its end, and calling `resolve()` does not stop it, so 1, 2, 3 print. The `then` callback is a microtask, so 5 prints before 4."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this print?\n```js\nconst order = { customer: { name: 'Priya' } };\nconsole.log(order.customer?.name, order.shipping?.city, order.shipping?.city.length);\n```",
+    "options": [
+      "Priya undefined undefined",
+      "Priya undefined 0",
+      "Nothing: a TypeError is thrown",
+      "Priya null undefined"
+    ],
+    "answer": 0,
+    "explanation": "`?.` gives `undefined` when the value on its left is `null` or `undefined`, and it then skips the rest of that chain. So `.city.length` is never evaluated and no error is thrown."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Both combinators are given an empty list. What is logged, in order?\n```js\nPromise.all([]).then((v) => console.log('all', v.length));\nPromise.race([]).then(() => console.log('race'));\nsetTimeout(() => console.log('timer'), 10);\n```",
+    "options": [
+      "race, all 0, timer",
+      "all 0, race, timer",
+      "all 0, timer",
+      "timer"
+    ],
+    "answer": 2,
+    "explanation": "`Promise.all([])` fulfils straight away with an empty array. `Promise.race([])` has no input that could ever settle it, so it stays pending for ever and `race` is never logged."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Which animal is logged?\n```js\nconst t = (v, ms) => new Promise((r) => setTimeout(() => r(v), ms));\nPromise.race([t('hare', 40), t('fox', 10), t('snail', 80)]).then((w) => console.log(w));\n```",
+    "options": [
+      "undefined",
+      "fox",
+      "snail",
+      "hare"
+    ],
+    "answer": 1,
+    "explanation": "`Promise.race` settles with the first input to settle. `fox` is ready after 10 ms, before the other two."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Which line is printed?\n```js\nPromise.resolve('go')\n  .then(\n    (v) => {\n      throw new Error('handler broke');\n    },\n    (e) => console.log('second arg: ' + e.message)\n  )\n  .catch((e) => console.log('catch: ' + e.message));\n```",
+    "options": [
+      "Nothing is printed",
+      "second arg: handler broke",
+      "catch: handler broke",
+      "second arg: handler broke, catch: handler broke"
+    ],
+    "answer": 2,
+    "explanation": "The second argument of `then` handles only a rejection of the promise `then` was called on, not an error thrown by the first argument of the same call. That error rejects the promise `then` returns, which the following `catch` handles."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this print?\n```js\nPromise.allSettled([\n  Promise.resolve(1),\n  Promise.reject(new Error('x')),\n  Promise.resolve(3),\n]).then((results) => console.log(results.map((r) => r.status).join(' ')));\n```",
+    "options": [
+      "resolved rejected resolved",
+      "Nothing is printed, because the rejection skips `then`",
+      "fulfilled rejected pending",
+      "fulfilled rejected fulfilled"
+    ],
+    "answer": 3,
+    "explanation": "`Promise.allSettled` waits for every input and always fulfils, with one object per input. Each object's `status` is the string `fulfilled` or `rejected`."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What two lines does this print?\n```js\nconst double = async (n) => n * 2;\nconst out = [1, 2, 3].map(double);\nconsole.log(out[0] instanceof Promise);\nPromise.all(out).then((v) => console.log(v.join('-')));\n```",
+    "options": [
+      "false, NaN-NaN-NaN",
+      "true, 2-4-6",
+      "false, 2-4-6",
+      "true, NaN-NaN-NaN"
+    ],
+    "answer": 1,
+    "explanation": "An async function always returns a promise, so `map` gives an array of three promises, not numbers. `Promise.all` turns them into the array of their values, 2, 4 and 6."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A property is assigned on a Map with square brackets. What does this print?\n```js\nconst cache = new Map();\ncache['hits'] = 5;\ncache.set('misses', 2);\nconsole.log(cache.size, cache.get('hits'), cache.hits);\n```",
+    "options": [
+      "1 5 5",
+      "2 5 5",
+      "2 undefined 5",
+      "1 undefined 5"
+    ],
+    "answer": 3,
+    "explanation": "Bracket assignment adds an ordinary property to the Map object; it does not create a Map entry. Only `set` adds entries, so the size is 1 and `get('hits')` finds nothing."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "What does this print?\n```js\nconst id = setTimeout(() => console.log('late'), 10);\nsetTimeout(() => console.log('kept'), 20);\nclearTimeout(id);\nconsole.log('now');\n```",
+    "options": [
+      "now, kept, late",
+      "now, kept",
+      "now, late, kept",
+      "now, late"
+    ],
+    "answer": 1,
+    "explanation": "`clearTimeout(id)` cancels the first timer before it can fire, so `late` is never logged. `now` is synchronous and `kept` follows after 20 ms."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this print?\n```js\nconst m = new Map();\nconst key = { id: 1 };\nm.set(key, 'first');\nm.set({ id: 1 }, 'second');\nconsole.log(m.size, m.get(key), m.get({ id: 1 }));\n```",
+    "options": [
+      "2 first undefined",
+      "1 first first",
+      "1 second second",
+      "2 first second"
+    ],
+    "answer": 0,
+    "explanation": "A Map compares object keys by identity, not by content. The three `{ id: 1 }` objects are different objects, so there are two entries and a brand-new object finds neither."
+  }
+]

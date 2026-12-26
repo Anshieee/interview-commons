@@ -1,0 +1,179 @@
+[
+  {
+    "id": 1,
+    "kind": "multi",
+    "difficulty": 3,
+    "text": "Mei's local `main` holds C1, C2, L1. Meanwhile a teammate pushed R1, so `origin/main` on the server holds C1, C2, R1. Mei runs `git push`. Which statements are right?",
+    "options": [
+      "`git pull --rebase` and then `git push` gives the history C1, C2, R1 and a new copy of L1",
+      "`git push --force` would take R1 off the server's `main`",
+      "`git pull --rebase` gives R1 a new commit ID",
+      "The rejection means that L1 has been lost",
+      "The push is rejected because it is not a fast-forward",
+      "`git pull` with a merge and then `git push` gives a merge commit whose parents are L1 and R1"
+    ],
+    "answer": [
+      0,
+      1,
+      4,
+      5
+    ],
+    "explanation": "The server's branch has a commit that Mei lacks, so Git refuses to overwrite it. Rebasing replays her L1 on top of R1; merging joins the two tips. A forced push would replace the server's history with hers, dropping R1. L1 stays safely in her local branch."
+  },
+  {
+    "id": 2,
+    "kind": "multi",
+    "difficulty": 3,
+    "text": "`main` holds P, Q, R, S. A branch `login` was started at Q and has the commits X, Y, Z. Ahmed checks out `login` and runs `git rebase main`, with no conflicts. Which statements are right?",
+    "options": [
+      "The commit ID of S changes",
+      "A later `git merge login` on `main` can be a fast-forward",
+      "The copies have different commit IDs from the original X, Y and Z",
+      "`login` now reads P, Q, R, S followed by new copies of X, Y and Z",
+      "If `login` had been pushed before, a plain `git push` of the rebased branch is accepted",
+      "`main` still points at S"
+    ],
+    "answer": [
+      1,
+      2,
+      3,
+      5
+    ],
+    "explanation": "Rebase replays X, Y and Z on top of S as new commits, so their IDs change while `main` and its commits stay untouched. `main` is then an ancestor of `login`, which allows a fast-forward. The remote still has the old X, Y, Z, so a plain push is rejected."
+  },
+  {
+    "id": 3,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "The newest commit on a branch added one line to `app.py`, and the working tree is clean. Which statements about undoing it with `git reset` are right?",
+    "options": [
+      "After `git reset --hard HEAD~1` the old commit cannot be found again, even with `git reflog`",
+      "`git reset --soft HEAD~1` moves the branch back and leaves the change staged",
+      "All three forms leave the branch pointing at the same commit as before",
+      "`git reset HEAD~1` (mixed, the default) leaves the change in the working file but unstaged",
+      "`git reset --hard HEAD~1` removes the change from the index and from the working file"
+    ],
+    "answer": [
+      1,
+      3,
+      4
+    ],
+    "explanation": "All three move the branch back one commit; they differ in what happens to the index and the working tree. The dropped commit is still in the object store and listed in the reflog for some time."
+  },
+  {
+    "id": 4,
+    "kind": "multi",
+    "difficulty": 1,
+    "text": "Yuki pushed a bad commit to the shared `main` branch, and teammates have already pulled it. Which ways of undoing it are safe for the team?",
+    "options": [
+      "Run `git commit --amend` and then `git push --force`",
+      "Drop the commit in an interactive rebase and force-push the result",
+      "Run `git reset --hard HEAD~1` and then `git push --force`",
+      "Run `git revert` on the bad commit and push the new commit",
+      "Fix the problem by hand in a new commit and push it"
+    ],
+    "answer": [
+      3,
+      4
+    ],
+    "explanation": "A revert or a follow-up fix only adds history, so everyone's copies stay consistent. The three force-push routes rewrite commits that others already have, which breaks their branches."
+  },
+  {
+    "id": 5,
+    "kind": "multi",
+    "difficulty": 3,
+    "text": "A feature branch with five commits is brought into `main` by a squash merge. Which statements are right?",
+    "options": [
+      "The new commit has one parent: the previous tip of `main`",
+      "`main` gains exactly one new commit that holds the combined changes",
+      "The new commit has two parents, like any merge commit",
+      "The new commit carries no parent link to the feature branch's commits",
+      "`git log` on `main` lists the five original commits one by one"
+    ],
+    "answer": [
+      0,
+      1,
+      3
+    ],
+    "explanation": "A squash merge applies the branch's total change as one ordinary commit on `main`. Because it has only the old tip of `main` as its parent, the five original commits are not part of `main`'s history."
+  },
+  {
+    "id": 6,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "Which of these Git commands can replace or remove commits that were already on the current branch?",
+    "options": [
+      "`git fetch origin`",
+      "`git revert HEAD`",
+      "`git stash`",
+      "`git commit --amend`",
+      "`git rebase -i HEAD~3`",
+      "`git reset --hard HEAD~2`"
+    ],
+    "answer": [
+      3,
+      4,
+      5
+    ],
+    "explanation": "Amending and rebasing create replacement commits with new IDs, and a hard reset moves the branch back so its last commits drop off. `git revert` only adds a new commit, `git fetch` only downloads, and `git stash` shelves uncommitted work."
+  },
+  {
+    "id": 7,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "Local `main` is at commit C3 and tracks `origin/main`. Sanjay has no local commits. He runs `git fetch`, after which `origin/main` is at C5, two commits ahead (C4 and C5). Which statements are right?",
+    "options": [
+      "`git push` would now upload C4 and C5",
+      "`git status` reports that his branch is behind by 2 commits",
+      "`git merge origin/main` moves `main` to C5 by a fast-forward",
+      "The fetch did not move his local `main`",
+      "`git pull` would have to create a merge commit here"
+    ],
+    "answer": [
+      1,
+      2,
+      3
+    ],
+    "explanation": "`git fetch` updates only the remote-tracking branch. With no local commits, `main` is a direct ancestor of `origin/main`, so merging or pulling is a fast-forward. C4 and C5 are already on the remote, so there is nothing to push."
+  },
+  {
+    "id": 8,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "Which of these are stored inside a Git commit object?",
+    "options": [
+      "The name of the branch the commit was made on",
+      "A reference to the tree that holds the snapshot of the files",
+      "The URL of the remote repository",
+      "The commit message",
+      "The author's name and email",
+      "A reference to the parent commit or commits"
+    ],
+    "answer": [
+      1,
+      3,
+      4,
+      5
+    ],
+    "explanation": "A commit records a tree, its parents, the author and committer with times, and the message. Branch names are separate references that point at commits, and remote URLs live in the repository's configuration."
+  },
+  {
+    "id": 9,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "Amara has uncommitted edits in tracked files when an urgent bug arrives. She runs `git stash`, switches branch, fixes the bug, switches back and runs `git stash pop`. Which statements are right?",
+    "options": [
+      "New files that were never added are stashed by default too",
+      "`git stash apply` would put the edits back but keep the entry in the list",
+      "`git stash pop` puts the edits back and, if that works cleanly, removes the entry from the stash list",
+      "Her stash entries are sent to the remote by `git push`",
+      "Right after `git stash`, her tracked files match the last commit"
+    ],
+    "answer": [
+      1,
+      2,
+      4
+    ],
+    "explanation": "A stash saves the changes to tracked files and resets them to the last commit; `pop` applies and drops, `apply` only applies. Untracked files need `git stash -u`, and the stash is local only."
+  }
+]

@@ -1,0 +1,72 @@
+[
+  {
+    "id": 1,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What does the stale-while-revalidate directive do, and why does it improve perceived speed?",
+    "explanation": "stale-while-revalidate lets a cache serve a response that has just expired while it fetches a fresh copy from the server in the background. For example, Cache-Control: max-age=60, stale-while-revalidate=300 means the response is fresh for one minute, and for the next five minutes a request still gets the old copy instantly while the cache refreshes it. The user never waits for the origin server, and the next visitor gets the updated version. The trade-off is that someone may see data up to a few minutes old, so it suits things like news lists or product pages, not account balances."
+  },
+  {
+    "id": 2,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "Your API sends no Cache-Control header, yet some users keep seeing an old version of a JSON response after it has changed. How can that happen?",
+    "explanation": "When a response has no explicit freshness information but does have a Last-Modified header, browsers and proxies are allowed to guess a freshness lifetime, typically about ten percent of the time since the resource was last modified. So a response last changed ten days ago may be treated as fresh for about a day and served from cache without asking the server. The fix is to always state the caching policy explicitly: no-cache for data that must be checked every time, or a specific max-age for data that can be stale for a while. Adding an ETag lets revalidation stay cheap with 304 responses. Leaving the decision to heuristics makes the behaviour differ between browsers and proxies, which is hard to debug."
+  },
+  {
+    "id": 3,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "After a deploy, some users still see the old version of your web page or a broken mix of old and new files. What is the cause and how do you prevent it?",
+    "explanation": "The browser or a CDN cached the old HTML, JavaScript or CSS files, so some users get a mix of old and new files that do not work together. To prevent it, static files should have a hash of their content in their name, such as app.3f9a.js, and be cached for a long time, because a new version gets a new name. The HTML page that refers to them should be served with a short cache time or no-cache, so the browser always checks for the newest list of files. After a deploy, I would also purge the HTML from the CDN. Keeping the old hashed files available for a while helps users who already have the old page open."
+  },
+  {
+    "id": 4,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "Explain to a junior developer the difference between minification and compression of a JavaScript file.",
+    "explanation": "Minification changes the file itself at build time by removing spaces, comments and line breaks and shortening local variable names, so the code still runs but is smaller. Compression, such as gzip or Brotli, is applied when the file is sent over the network and is undone by the browser before it reads the file, so the browser still gets the minified text. They work together, not instead of each other: a 400 KB file might become 150 KB after minification and then 45 KB after Brotli. Minification also helps after the download, because the browser has less text to parse, while compression only saves network time. The cost of minification is that errors in production point to unreadable code, which is why teams upload source maps to their error tracker."
+  },
+  {
+    "id": 5,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "What is head-of-line blocking, and how does HTTP/3 deal with it?",
+    "explanation": "Head-of-line blocking happens when one slow or lost item holds up everything queued behind it. In HTTP/1.1 a connection handles one response at a time, so a slow response blocks the next; HTTP/2 fixed that at the HTTP level with multiplexing, but TCP delivers bytes strictly in order, so one lost packet still stalls every stream on the connection until it is resent. HTTP/3 runs over QUIC, which is built on UDP and handles each stream separately, so a lost packet only delays the stream it belongs to. QUIC also combines the transport and TLS handshakes, which cuts connection setup time. The benefit is largest on lossy networks such as mobile data."
+  },
+  {
+    "id": 6,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is the difference between max-age and s-maxage in Cache-Control, and when would you set them to different values?",
+    "explanation": "max-age tells every cache, including the browser, how many seconds the response stays fresh, while s-maxage applies only to shared caches such as a CDN or a reverse proxy and overrides max-age there. Setting them differently lets you keep a long copy at the CDN, which you can purge yourself, and a short copy in browsers, which you cannot reach once the response is sent. For example, a news home page could use max-age=60 and s-maxage=600, and when an article changes you purge the CDN so everyone sees it within a minute. The cost is that you now depend on a working purge process, because without it the CDN would serve the old page for ten minutes. If the response is personal, neither should be used for shared caching, and private should be set instead."
+  },
+  {
+    "id": 7,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is the difference between the 301 and 302 redirect status codes, and where do 307 and 308 fit in?",
+    "explanation": "Both tell the client to go to the URL in the Location header, but 301 means the move is permanent and 302 means it is temporary. Browsers and search engines may cache a 301 and update their links, while a 302 is checked again each time. Historically, clients often changed a POST into a GET when following 301 or 302, so 307 (temporary) and 308 (permanent) were added to say that the method and body must be kept. For example, moving a site from http to https or to a new domain suits 301 or 308, while sending a user to a login page suits 302 or 307."
+  },
+  {
+    "id": 8,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is the difference between the status codes 500, 502, 503 and 504?",
+    "explanation": "All four are server-side errors, but they point to different places. 500 Internal Server Error means the application itself failed, for example an unhandled exception. 502 Bad Gateway and 504 Gateway Timeout come from a proxy or load balancer: 502 means the server behind it sent an invalid response or none it could use, and 504 means that server did not answer in time. 503 Service Unavailable means the server is temporarily unable to serve, for example during maintenance or overload, and it may send a Retry-After header. Knowing the difference speeds up debugging, since a 502 often means the application process has crashed or is not running."
+  },
+  {
+    "id": 9,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is HTTP compression, and how do the browser and server agree to use it?",
+    "explanation": "HTTP compression shrinks text responses such as HTML, CSS, JavaScript and JSON before sending them, which saves bandwidth and speeds up loading. The browser lists the algorithms it supports in the Accept-Encoding header, for example gzip and br, and the server compresses the body and names the algorithm in the Content-Encoding header. Text often shrinks to a fraction of its size, but already-compressed files such as JPEG images, videos or zip files gain almost nothing and only waste CPU. Servers therefore compress only suitable types, and often cache the compressed version of static files."
+  },
+  {
+    "id": 10,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "What is the difference between the Expires header and Cache-Control max-age, and which should you use?",
+    "explanation": "Expires gives an absolute date and time after which the response is stale, while max-age gives a number of seconds counted from when the response was generated. Expires depends on the client's clock agreeing with the server's, so a phone with the wrong date can treat a fresh file as stale or a stale file as fresh. max-age avoids that because it is relative, and when both are present, max-age wins in any modern cache. For example, Cache-Control: max-age=3600 means one hour from now, wherever the user is and whatever their clock says. Today you should use Cache-Control, and add Expires only if you must support very old HTTP/1.0 caches."
+  }
+]

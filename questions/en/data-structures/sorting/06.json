@@ -1,0 +1,128 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A quicksort picks its pivot by the median-of-three rule: the middle value among the first, middle and last elements. Which pivot does it pick for [48, 13, 77, 25, 62, 9, 36, 31, 54]?",
+    "options": [
+      "48",
+      "62",
+      "54",
+      "36"
+    ],
+    "answer": 2,
+    "explanation": "The first, middle (index 4) and last elements are 48, 62 and 54. Their median is 54. The rule does not find the true median of the whole array, which is 36."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "While inserting a key, insertion sort moves each larger element of the sorted prefix one place to the right. How many such moves happen in sorting [23, 51, 14, 62, 37]?",
+    "options": [
+      "10",
+      "2",
+      "5",
+      "4"
+    ],
+    "answer": 3,
+    "explanation": "Inserting 14 moves 51 and 23 (2 moves); inserting 37 moves 62 and 51 (2 moves); 51 and 62 need none. The total, 4, equals the number of inversions in the array."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A file of 100,000 records is in ascending order except for the newest record, which was appended at the end and belongs near the front. Which of these sorts finishes with the fewest comparisons?",
+    "options": [
+      "Selection sort",
+      "Insertion sort",
+      "Bubble sort with left-to-right passes",
+      "Top-down merge sort"
+    ],
+    "answer": 1,
+    "explanation": "Insertion sort makes one comparison for each record already in place and then walks the last record down to its spot: about 200,000 comparisons at most. Merge sort needs several hundred thousand, and selection sort and bubble sort (whose small value creeps left one place per pass) need billions."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Top-down merge sort splits [38, 27, 43, 16, 9, 82, 10, 55] in half again and again until single elements remain, then merges back up. Which two lists are joined by the very last merge?",
+    "options": [
+      "[27, 38] and [16, 43]",
+      "[16, 27, 38, 43] and [9, 10, 55, 82]",
+      "[9, 10, 16, 27] and [38, 43, 55, 82]",
+      "[38, 27, 43, 16] and [9, 82, 10, 55]"
+    ],
+    "answer": 1,
+    "explanation": "The last merge joins the two halves of the original array, each already sorted by itself: the first four values in order and the last four values in order."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Insertion sort is run on 12 values that are already in ascending order. How many comparisons between elements does it make?",
+    "options": [
+      "66",
+      "11",
+      "12",
+      "0"
+    ],
+    "answer": 1,
+    "explanation": "Each of the 11 insertions compares the new key once with the element on its left, finds it is not smaller, and stops. This is insertion sort's best case."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Lucía sorts [41, 17, 33, 25, 12] into ascending order with bubble sort, which only ever swaps two neighbours. How many swaps are made in total?",
+    "options": [
+      "10",
+      "4",
+      "8",
+      "7"
+    ],
+    "answer": 2,
+    "explanation": "Each swap of neighbours removes exactly one inversion, so the total is the number of out-of-order pairs: 41 is ahead of 4 smaller values, 17 of 1, 33 of 2 and 25 of 1, giving 4 + 1 + 2 + 1 = 8."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Python's `list.sort` is stable. What does this print?\n```python\nrows = [(\"Ines\", 3), (\"Tariq\", 1), (\"Mele\", 3), (\"Sven\", 2), (\"Priya\", 1)]\nrows.sort(key=lambda r: r[0])\nrows.sort(key=lambda r: r[1], reverse=True)\nprint(\" \".join(name for name, n in rows))\n```",
+    "options": [
+      "Ines Mele Sven Tariq Priya",
+      "Mele Ines Sven Tariq Priya",
+      "Tariq Priya Sven Mele Ines",
+      "Ines Mele Sven Priya Tariq"
+    ],
+    "answer": 3,
+    "explanation": "The first sort puts the names in alphabetical order. The second orders by number from high to low and, being stable even with `reverse=True`, keeps tied rows alphabetical: Ines and Mele (3), Sven (2), Priya and Tariq (1)."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "The standard merge compares the front elements of two sorted lists, takes the smaller, and copies whatever is left once one list is empty. How many comparisons does it make when merging [12, 25, 40, 58] with [18, 22, 61, 70]?",
+    "options": [
+      "6",
+      "4",
+      "7",
+      "8"
+    ],
+    "answer": 0,
+    "explanation": "The comparisons are 12 with 18, 25 with 18, 25 with 22, 25 with 61, 40 with 61 and 58 with 61. The first list is then empty, so 61 and 70 are copied without comparing: 6 comparisons."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A quicksort partition step uses 52 as the pivot on [52, 17, 88, 34, 61, 9, 73, 45] and leaves the pivot in its final sorted position. At which index, counting from 0, does 52 end up?",
+    "options": [
+      "4",
+      "3",
+      "0",
+      "5"
+    ],
+    "answer": 0,
+    "explanation": "The pivot's final index equals the number of values smaller than it. Here 17, 34, 9 and 45 are smaller, so 52 lands at index 4."
+  }
+]

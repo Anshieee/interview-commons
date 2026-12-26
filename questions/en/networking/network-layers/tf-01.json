@@ -1,0 +1,66 @@
+[
+  {
+    "id": 1,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "TLS works at the network layer, which is why it hides the IP addresses of the two ends from anyone watching.",
+    "answer": false,
+    "explanation": "TLS runs above TCP and encrypts only the bytes the application hands to it. The IP and TCP headers stay readable, so the addresses and ports are visible."
+  },
+  {
+    "id": 2,
+    "kind": "tf",
+    "difficulty": 3,
+    "text": "When an IPv4 packet is fragmented on its way, the fragments are put back together by the destination host, not by the routers further along the path.",
+    "answer": true,
+    "explanation": "Fragments travel as separate packets and may even take different routes. Only the destination is sure to see them all, so reassembly is done there."
+  },
+  {
+    "id": 3,
+    "kind": "tf",
+    "difficulty": 1,
+    "text": "As data passes down the sender's protocol stack, each layer strips off the header that the layer above added.",
+    "answer": false,
+    "explanation": "On the way down each layer adds its own header in front of what it was given; this is encapsulation. Headers are stripped on the way up the receiver's stack."
+  },
+  {
+    "id": 4,
+    "kind": "tf",
+    "difficulty": 3,
+    "text": "On a link with a 1500-byte MTU, a TCP segment with a 20-byte IPv4 header and a 20-byte TCP header can carry at most 1460 bytes of application data.",
+    "answer": true,
+    "explanation": "The MTU limits the whole IP packet, so the data gets 1500 - 20 - 20 = 1460 bytes. This is the usual maximum segment size on Ethernet."
+  },
+  {
+    "id": 5,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "A layer-2 switch needs an IP address on each of its ports before it can forward frames between them.",
+    "answer": false,
+    "explanation": "A switch forwards by MAC address and its ports have no IP addresses. A managed switch may hold one IP address, but only so that an administrator can reach it."
+  },
+  {
+    "id": 6,
+    "kind": "tf",
+    "difficulty": 1,
+    "text": "The unit of data at the transport layer is called a frame, and the unit at the data link layer is called a segment.",
+    "answer": false,
+    "explanation": "It is the other way round. TCP sends segments at the transport layer, IP sends packets at the network layer, and the data link layer sends frames."
+  },
+  {
+    "id": 7,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "A router can forward TCP segments without running TCP for them, because TCP's work is done only by the two end hosts.",
+    "answer": true,
+    "explanation": "Sequence numbers, acknowledgements and retransmission are handled end to end. Routers in between just forward the IP packets that carry the segments."
+  },
+  {
+    "id": 8,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "Ethernet's frame check sequence lets a receiver detect a damaged frame and drop it, but Ethernet does not send the frame again; recovery is left to a higher layer such as TCP.",
+    "answer": true,
+    "explanation": "The check sequence is a CRC used only for detection. Wired Ethernet has no acknowledgements, so a dropped frame is noticed and resent by the transport layer, if at all."
+  }
+]

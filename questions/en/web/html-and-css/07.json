@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A page has a single paragraph and these two rules. What colour is the paragraph, and why?\n```css\np { color: blue; }\n* { color: red; }\n```",
+    "options": [
+      "black: rules that conflict cancel out",
+      "red: the later rule wins",
+      "red: `*` matches every element, so it overrides every other rule",
+      "blue: the type selector `p` outranks `*`"
+    ],
+    "answer": 3,
+    "explanation": "The universal selector has specificity (0,0,0) and `p` has (0,0,1). The later position of `*` would matter only if the two were equal."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "`box-sizing` is left at its default. By how much does `.fill` stick out past the right edge of `.frame`?\n```html\n<div class=\"frame\"><div class=\"fill\">Text</div></div>\n```\n```css\n.frame { width: 500px; }\n.fill { width: 100%; padding: 0 20px; }\n```",
+    "options": [
+      "0",
+      "540px",
+      "40px",
+      "20px"
+    ],
+    "answer": 2,
+    "explanation": "`width: 100%` makes the content 500px wide, and the padding is added outside it: 500 + 20 + 20 = 540px, which is 40px more than the frame."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "How wide is `.b`?\n```html\n<div class=\"row\">\n  <div class=\"a\"></div><div class=\"b\"></div><div class=\"c\"></div>\n</div>\n```\n```css\n.row { display: flex; width: 600px; }\n.row div { flex-basis: 100px; }\n.a, .c { flex-grow: 1; }\n.b { flex-grow: 2; }\n```",
+    "options": [
+      "150px",
+      "300px",
+      "200px",
+      "250px"
+    ],
+    "answer": 3,
+    "explanation": "The three bases use 300px, leaving 300px to share in the ratio 1 : 2 : 1. `.b` gets 2/4 of it, 150px, on top of its 100px basis: 250px."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A list has eight items. Which of them become bold?\n```css\nli:nth-child(-n + 3) { font-weight: bold; }\n```",
+    "options": [
+      "The first three",
+      "The last three",
+      "Every third item",
+      "All but the first three"
+    ],
+    "answer": 0,
+    "explanation": "For n = 0, 1, 2 the formula −n + 3 gives 3, 2 and 1, and larger n gives nothing above zero. So items 1 to 3 match."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Ngozi wants paddings that follow the font size set in the user's browser, but that do not grow again each time one component is nested inside another. Which unit fits?",
+    "options": [
+      "`px`",
+      "`em`",
+      "`rem`",
+      "`%`"
+    ],
+    "answer": 2,
+    "explanation": "`rem` is always measured against the root element's font size, so it scales with the user's setting and never compounds. `em` compounds when font sizes nest, and `px` ignores the setting."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "`.page` is a block inside a container whose content area is 1000px wide. How wide is the empty space on its left?\n```css\n.page { width: 600px; margin: 0 auto; }\n```",
+    "options": [
+      "200px",
+      "0",
+      "400px",
+      "100px"
+    ],
+    "answer": 0,
+    "explanation": "The `auto` left and right margins share the free space equally: (1000 − 600) ÷ 2 = 200px on each side."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Where does the '!' appear?\n```html\n<p class=\"note\">Done</p>\n```\n```css\n.note { border: 1px solid black; }\n.note::after { content: \"!\"; }\n```",
+    "options": [
+      "Outside the border, after the paragraph",
+      "Inside the border, straight after 'Done'",
+      "Nowhere, because `::after` needs `display: block`",
+      "On a line of its own under the paragraph"
+    ],
+    "answer": 1,
+    "explanation": "`::after` creates a box inside the element, as its last child, not after the element. So the mark sits within the paragraph's border, on the same line."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A stylesheet has `@media (max-width: 480px)` rules for phones, yet on a real phone the page shows its desktop layout, zoomed out. What is most likely missing from the `<head>`?",
+    "options": [
+      "`<meta name=\"mobile\" content=\"yes\">`",
+      "`<meta charset=\"utf-8\">`",
+      "`<link rel=\"stylesheet\" media=\"handheld\" href=\"phone.css\">`",
+      "`<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">`"
+    ],
+    "answer": 3,
+    "explanation": "Without the viewport meta tag a phone lays the page out on a wide virtual viewport and shrinks the result, so narrow-width media queries never match. `width=device-width` makes the layout width the device's own."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "What does this row look like?\n```html\n<span class=\"a\">A</span><span class=\"b\">B</span><span class=\"c\">C</span>\n```\n```css\nspan { display: inline-block; width: 100px; }\n.b { visibility: hidden; }\n```",
+    "options": [
+      "A and C side by side with no space between them",
+      "A, B and C, with B drawn faintly",
+      "A, then an empty space 100px wide, then C",
+      "Only A: everything after a hidden element is hidden too"
+    ],
+    "answer": 2,
+    "explanation": "`visibility: hidden` makes the box invisible but keeps its place in the layout. `display: none` would have removed the box and closed the gap."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Against which box is `.c` placed?\n```html\n<div class=\"a\">\n  <div class=\"b\">\n    <div class=\"c\">Tip</div>\n  </div>\n</div>\n```\n```css\n.a { position: relative; }\n.b { position: static; }\n.c { position: absolute; top: 0; left: 0; }\n```",
+    "options": [
+      "`.b`, because it is the parent",
+      "`.a`, its nearest positioned ancestor",
+      "Its own normal place in the flow",
+      "The browser viewport"
+    ],
+    "answer": 1,
+    "explanation": "An absolutely positioned element is placed against the nearest ancestor whose `position` is not `static`. `.b` is static, so the search goes on to `.a`."
+  }
+]

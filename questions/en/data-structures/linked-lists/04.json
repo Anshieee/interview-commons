@@ -1,0 +1,128 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Two numbers are stored as linked lists with the ones digit first: 9 -> 9 -> 1 and 5 -> 2. Adding them digit by digit with a carry gives which list, also ones digit first?",
+    "options": [
+      "4 -> 2 -> 2",
+      "1 -> 0 -> 4 -> 3",
+      "4 -> 1 -> 1",
+      "2 -> 2 -> 4"
+    ],
+    "answer": 0,
+    "explanation": "The lists stand for 199 and 25. 9 + 5 = 14: write 4, carry 1. 9 + 2 + 1 = 12: write 2, carry 1. 1 + 1 = 2. The sum 224 is stored as 4 -> 2 -> 2."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Farrukh holds a pointer to a node somewhere in the middle of a doubly linked list of n nodes. How long does unlinking that node take?",
+    "options": [
+      "O(n), because every later node shifts one place",
+      "O(n), because the node before it must be found from the head",
+      "O(1), because the node's own `prev` and `next` lead to both neighbours",
+      "O(log n), by halving the list at each step"
+    ],
+    "answer": 2,
+    "explanation": "The neighbours are reached through the node's own two pointers, and joining them to each other is a fixed number of assignments. A search from the head is needed only in a singly linked list."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Every value that occurs more than once is removed entirely from the sorted list 1 -> 1 -> 2 -> 3 -> 3 -> 4 -> 5 -> 5 -> 5. What remains?",
+    "options": [
+      "2 -> 4",
+      "1 -> 3 -> 5",
+      "2 -> 4 -> 5",
+      "1 -> 2 -> 3 -> 4 -> 5"
+    ],
+    "answer": 0,
+    "explanation": "1, 3 and 5 each occur more than once, so all their nodes go. Only 2 and 4 occur exactly once."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A singly linked list of n nodes keeps only a pointer to its head. Which of these operations needs O(n) time?",
+    "options": [
+      "Adding a node before the first node",
+      "Reading the value in the first node",
+      "Adding a node after the last node",
+      "Removing the first node"
+    ],
+    "answer": 2,
+    "explanation": "With only a head pointer, the last node is found by walking past all n nodes. The other three operations touch only the head and are O(1)."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "In the list 11 -> 22 -> 33 -> 44 -> 55 -> 66 -> 77, the part from the 2nd node to the 5th node, both included, is reversed in place. Which list results?",
+    "options": [
+      "11 -> 66 -> 55 -> 44 -> 33 -> 22 -> 77",
+      "55 -> 44 -> 33 -> 22 -> 11 -> 66 -> 77",
+      "11 -> 22 -> 55 -> 44 -> 33 -> 66 -> 77",
+      "11 -> 55 -> 44 -> 33 -> 22 -> 66 -> 77"
+    ],
+    "answer": 3,
+    "explanation": "Nodes 2 to 5 hold 22, 33, 44, 55. Reversing only that stretch gives 55, 44, 33, 22, with 11 still in front and 66 -> 77 still behind."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A singly linked list has no tail pointer, so each append first walks from the head to the last node; reaching the last node of a list with m nodes follows m - 1 links (none if the list is empty). How many links are followed in all while 6 nodes are appended, one at a time, to an empty list?",
+    "options": [
+      "6",
+      "21",
+      "15",
+      "10"
+    ],
+    "answer": 3,
+    "explanation": "The appends happen when the list has 0, 1, 2, 3, 4 and 5 nodes, costing 0, 0, 1, 2, 3 and 4 links: 10 in all. The total grows with the square of the length, which is why a tail pointer helps."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A circular singly linked list has five nodes A, B, C, D, E in that order, with E pointing back to A. Starting at A, a pointer follows `next` 12 times. Where does it end?",
+    "options": [
+      "Node E",
+      "Node A",
+      "Node B",
+      "Node C"
+    ],
+    "answer": 3,
+    "explanation": "Every 5 steps return to A, so 12 steps act like 12 mod 5 = 2 steps: A to B to C."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A list is reordered to run: first node, last node, second node, second-last node, and so on inward. What does 1 -> 2 -> 3 -> 4 -> 5 -> 6 become?",
+    "options": [
+      "6 -> 1 -> 5 -> 2 -> 4 -> 3",
+      "1 -> 6 -> 2 -> 5 -> 3 -> 4",
+      "1 -> 3 -> 5 -> 6 -> 4 -> 2",
+      "1 -> 6 -> 2 -> 5 -> 4 -> 3"
+    ],
+    "answer": 1,
+    "explanation": "Taking nodes alternately from the front and from the back gives 1, 6, then 2, 5, then 3, 4."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A sorted list 1 -> 3 -> 5 -> 7 -> 9 hangs after a dummy node, and `cur` starts at the dummy. The loop `while cur.next and cur.next.val < 6: cur = cur.next` looks for the place to insert 6. On which node does `cur` stop?",
+    "options": [
+      "The dummy node",
+      "The node holding 5",
+      "The node holding 3",
+      "The node holding 7"
+    ],
+    "answer": 1,
+    "explanation": "`cur` advances while the next value is below 6, passing 1 and 3 and reaching 5. The node after 5 holds 7, which is not below 6, so the loop stops and 6 is linked in after 5."
+  }
+]

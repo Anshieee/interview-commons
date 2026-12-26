@@ -1,0 +1,128 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A link has an MTU of 1,500 bytes. Segments travel over IPv6, whose header is 40 bytes, with a 20-byte TCP header and no options. What is the largest MSS that avoids fragmentation?",
+    "options": [
+      "1,480 bytes",
+      "1,460 bytes",
+      "1,440 bytes",
+      "1,500 bytes"
+    ],
+    "answer": 2,
+    "explanation": "MSS = MTU - IP header - TCP header = 1,500 - 40 - 20 = 1,440 bytes."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Mei's phone sends a 3,000-byte message as three TCP segments of 1,000 bytes each. The first byte of the message has sequence number 7,001. What sequence number is written in the header of the third segment?",
+    "options": [
+      "9,000",
+      "10,001",
+      "9,001",
+      "7,003"
+    ],
+    "answer": 2,
+    "explanation": "A segment's sequence number is the number of its first data byte. The third segment starts 2,000 bytes after 7,001, at 9,001."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A client has sent data bytes up to and including sequence number 5,499 and now closes by sending a FIN that carries no data. Which acknowledgement number does the server use to acknowledge the FIN?",
+    "options": [
+      "5,500",
+      "5,499",
+      "5,502",
+      "5,501"
+    ],
+    "answer": 3,
+    "explanation": "The FIN is given sequence number 5,500 and uses up that one number, so the server acknowledges it with 5,501."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "An application sends 10,000 bytes over TCP with an MSS of 1,460 bytes. Each segment travels in its own IPv4 packet with a 20-byte IP header and a 20-byte TCP header, and nothing is retransmitted. How many bytes of IP packets carry the data in total?",
+    "options": [
+      "10,140",
+      "10,500",
+      "10,240",
+      "10,280"
+    ],
+    "answer": 3,
+    "explanation": "Six full segments hold 8,760 bytes and a seventh holds the last 1,240. Seven packets add 7 × 40 = 280 bytes of headers: 10,000 + 280 = 10,280."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "In a three-way handshake the client's final ACK is lost. The client, believing the connection open, then sends its first data segment, which arrives. What happens at the server?",
+    "options": [
+      "The server accepts the data, but the connection stays half-open until it times out",
+      "The data segment itself carries the needed acknowledgement, so the server completes the handshake and accepts the data",
+      "The server rejects the data with a RST, because the handshake never finished",
+      "The server discards the data and waits for the client to send a new SYN"
+    ],
+    "answer": 1,
+    "explanation": "Every segment after the SYN has the ACK flag set and repeats the acknowledgement number. The data segment therefore acknowledges the server's SYN just as the lost ACK would have."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "After a normal close, the side that sent the first FIN waits in one last state before its connection is fully gone. Which state, and for how long?",
+    "options": [
+      "TIME_WAIT, for twice the maximum segment lifetime",
+      "CLOSE_WAIT, for one maximum segment lifetime",
+      "LAST_ACK, for twice the round-trip time",
+      "FIN_WAIT_1, for one retransmission timeout"
+    ],
+    "answer": 0,
+    "explanation": "The active closer stays in TIME_WAIT for 2 × MSL, so it can re-send the final ACK if the other side's FIN is repeated and so that stray old segments die out."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A client opens a TCP connection with the usual three-way handshake, sends one request segment, receives one response segment that also acknowledges the request, and acknowledges the response with a pure ACK. The connection is then closed with four separate segments. How many segments were exchanged in all?",
+    "options": [
+      "9",
+      "11",
+      "7",
+      "10"
+    ],
+    "answer": 3,
+    "explanation": "3 for the handshake, 1 request, 1 response, 1 ACK and 4 for the close: 3 + 1 + 1 + 1 + 4 = 10."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A TCP receiver has a 16,000-byte receive buffer. It has received and acknowledged 9,000 bytes in order, and its application has read 4,000 of them. Which window does it advertise?",
+    "options": [
+      "5,000 bytes",
+      "11,000 bytes",
+      "7,000 bytes",
+      "12,000 bytes"
+    ],
+    "answer": 1,
+    "explanation": "9,000 - 4,000 = 5,000 bytes are still waiting in the buffer, so the free space advertised is 16,000 - 5,000 = 11,000 bytes."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "In steady state a TCP Reno connection's congestion window climbs evenly from 12 MSS to 24 MSS, loses a segment, drops back to 12 MSS and repeats. The MSS is 1,000 bytes and the round-trip time is 100 ms. About what average throughput does the connection get?",
+    "options": [
+      "1.44 Mbit/s",
+      "0.18 Mbit/s",
+      "0.96 Mbit/s",
+      "1.92 Mbit/s"
+    ],
+    "answer": 0,
+    "explanation": "The average window is (12 + 24) / 2 = 18 MSS = 18,000 bytes per 0.1 s round trip, which is 180,000 bytes/s or 1,440,000 bit/s."
+  }
+]

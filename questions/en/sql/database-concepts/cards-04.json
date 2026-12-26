@@ -1,0 +1,72 @@
+[
+  {
+    "id": 1,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Why should an order_items table store the unit price at the time of purchase instead of just referencing the product's current price?",
+    "explanation": "The product's price in the products table is the current price, and it will change with sales, inflation or corrections. An order is a historical fact: the customer paid what the price was on that day. If order items only point to the product and read its price, last year's invoices will quietly change whenever someone edits a price, breaking accounting and refunds. Copying the unit price, and often the product name and tax rate, into the order item is not a normalisation mistake, because it is a different fact, namely the price agreed in this sale. The same reasoning applies to shipping addresses on orders and to salary on payslips."
+  },
+  {
+    "id": 2,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is the difference between a clustered index, as in MySQL InnoDB, and a heap table with separate indexes, as in PostgreSQL? When does it matter?",
+    "explanation": "In InnoDB the table itself is stored as a B-tree ordered by the primary key, so the full row sits in the leaf of that index, and every secondary index stores the primary key value as its pointer. In PostgreSQL rows live in an unordered heap, and every index, including the primary key, points to a physical row location. The clustered layout makes range scans on the primary key very fast, for example reading all orders of one customer when the key starts with customer_id. The cost is that a secondary index lookup needs two B-tree searches, and a wide or random primary key makes every secondary index bigger and inserts slower. In a heap, inserts are cheap and all indexes are equal, but rows with nearby keys can be scattered across many pages."
+  },
+  {
+    "id": 3,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is a functional dependency in a relational table?",
+    "explanation": "A functional dependency X -> Y means that whenever two rows have the same value of X, they must also have the same value of Y; in other words, X determines Y. It is a rule about the meaning of the data, not something you can prove from a few sample rows. Keys are defined through functional dependencies: a super key is a set of columns that determines every other column, and a candidate key is a minimal super key, one from which no column can be removed. Normalisation works by finding dependencies whose left side is not a super key and splitting the table so that each one does start from a key. For example, in a table of (student_id, course_id, student_name), student_id -> student_name holds, which is why the name is repeated for every course the student takes."
+  },
+  {
+    "id": 4,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "At 3:10 pm someone ran DELETE FROM orders without a WHERE clause on production. Last night's backup exists. How would you recover with as little data loss as possible?",
+    "explanation": "Restoring only last night's backup would lose every order placed today, so the goal is point-in-time recovery. If WAL archiving in PostgreSQL, or the binary log in MySQL, has been kept, I would restore the base backup to a separate server and replay the log up to a moment just before 3:10 pm, or up to the transaction before the bad one. Then I would copy the missing orders from that restored copy back into production, instead of replacing production, because orders placed after 3:10 pm must be kept. While doing this I would pause the features that write to orders, or at least note what changed, to avoid conflicts. Afterwards I would look at prevention: least-privilege accounts for people, running manual statements inside a transaction, and perhaps a replica that deliberately lags an hour behind as a quick undo."
+  },
+  {
+    "id": 5,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "When building a covering index, what is the difference between adding extra columns to the index key and adding them with INCLUDE?",
+    "explanation": "Columns in the key are part of the sort order, so the database can search on them, use them for ORDER BY and enforce uniqueness across them. Columns added with INCLUDE, available in PostgreSQL and SQL Server, are stored only in the leaf entries; they are not sorted and cannot be searched, but they let the query be answered from the index without visiting the table. For example, an index on (customer_id) INCLUDE (total) serves SELECT total FROM orders WHERE customer_id = 7 as an index-only scan. Putting total in the key would also work, but it makes the upper levels of the tree bigger and, on a unique index, would change what counts as a duplicate. So search and sort columns go in the key, and columns that are only returned go in INCLUDE."
+  },
+  {
+    "id": 6,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "Explain to a junior what happens in PostgreSQL when one statement in a transaction fails, for example with a duplicate-key error, and how to handle it.",
+    "explanation": "In PostgreSQL, once any statement inside a transaction fails, the whole transaction is marked as aborted, and every later statement is rejected with the message that the current transaction is aborted until you roll back. So if your code catches the duplicate-key error and simply continues with the next insert, all the following work fails too, and nothing is saved. If you want to ignore one failure and keep going, set a SAVEPOINT before the risky statement and ROLLBACK TO that savepoint when it fails, or avoid the error with INSERT ... ON CONFLICT DO NOTHING. For example, importing 1,000 students where a few already exist works with ON CONFLICT and fails entirely with a plain INSERT in one transaction. MySQL behaves differently, rolling back only the failed statement, which surprises people moving between the two."
+  },
+  {
+    "id": 7,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "How can you use a database table as a job queue that several workers read from at once without picking the same job twice?",
+    "explanation": "Each worker runs a transaction that selects one pending job with SELECT ... FOR UPDATE SKIP LOCKED, ordered by creation time and limited to one row, then marks it as running and commits. FOR UPDATE locks the chosen row, and SKIP LOCKED tells other workers to ignore rows that are already locked instead of waiting for them, so each worker immediately gets a different job. Without SKIP LOCKED all workers would queue up behind the first locked row, and without any locking two workers could take the same job. You also need a timeout or heartbeat so that jobs claimed by a worker that crashed go back to pending. This works well for moderate volumes, and an index on status and creation time keeps the lookup fast; for very high throughput a dedicated message queue is a better fit."
+  },
+  {
+    "id": 8,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "For a junction table such as student_courses, would you use a composite primary key (student_id, course_id) or a separate surrogate id column?",
+    "explanation": "A composite primary key on (student_id, course_id) is natural: it prevents the same student from being enrolled twice in the same course, and the table needs no extra column or extra index. A surrogate id makes the row easy to reference from other tables, such as an attendance table, and some ORMs and APIs handle a single id column more easily. If you add a surrogate id, you must still add a unique constraint on (student_id, course_id), otherwise duplicate enrolments slip in. So I use the composite key for a pure link table, and add a surrogate id only when the row itself becomes an entity with its own children or history. Either way, also index the second column on its own if you look up all students of a course."
+  },
+  {
+    "id": 9,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is database connection pooling, and why is it needed?",
+    "explanation": "Opening a database connection is expensive: it involves a network handshake, authentication and, in many databases, a new server process or thread. A connection pool keeps a set of open connections ready and lends one to each request, which returns it when finished instead of closing it. This makes requests faster and also limits how many connections hit the database at once, because a database can handle only a limited number of connections before it slows down or runs out of memory. A common pitfall is forgetting to return a connection, for example on an error path, which leaks it until the pool is empty and every new request waits."
+  },
+  {
+    "id": 10,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is database replication, and what problem can replication lag cause?",
+    "explanation": "Replication keeps copies of the same data on more than one server. In the common primary-replica setup, all writes go to the primary, which sends its changes to one or more replicas that can serve read queries and take over if the primary fails. This spreads read load and improves availability. When replication is asynchronous, a replica may be a little behind the primary, so a user who saves a profile and is immediately sent to a replica may not see the change. A common fix is to read a user's own recent writes from the primary."
+  }
+]

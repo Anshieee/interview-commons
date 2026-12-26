@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Two editors load document 4 while its ETag is `\"v3\"`. Olga saves first, and the ETag becomes `\"v4\"`. Then Kwame sends `PUT /docs/4` with the header `If-Match: \"v3\"`. What should the server answer?",
+    "options": [
+      "304 Not Modified, leaving Olga's version in place",
+      "201 Created, storing Kwame's text as a second document",
+      "200 OK, replacing Olga's version",
+      "412 Precondition Failed, leaving Olga's version in place"
+    ],
+    "answer": 3,
+    "explanation": "`If-Match` makes the write conditional on the ETag still being `\"v3\"`. It is now `\"v4\"`, so the precondition fails and the server answers 412 without writing; Kwame must reload and merge."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A client sends `POST /payments` for 40 units with the header `Idempotency-Key: k-771`, and the payment succeeds. Later a bug makes the client send `POST /payments` for 90 units with the same key. What is the safe design for the server?",
+    "options": [
+      "Charge 90 units, because the body is different",
+      "Return the stored success reply for 40 units, as if nothing differed",
+      "Refuse the second request with an error, because the key was already used with a different body",
+      "Charge the difference of 50 units"
+    ],
+    "answer": 2,
+    "explanation": "A key stands for one specific operation. Replaying the stored reply would let the client believe 90 units were paid, and charging again would break the no-double-charge guarantee, so a key reused with a different payload is reported as an error."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Each attempt of a call fails independently with probability 0.1. A client makes up to 3 attempts in all. What is the probability that the call still fails after the last attempt?",
+    "options": [
+      "0.027",
+      "0.001",
+      "0.3",
+      "0.1"
+    ],
+    "answer": 1,
+    "explanation": "The call fails overall only if all three attempts fail: 0.1 × 0.1 × 0.1 = 0.001."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A client sends `DELETE /sessions/55` three times. The first reply is 204 and the next two are 404. Does this show that DELETE is not idempotent here?",
+    "options": [
+      "Yes: only safe methods can be idempotent, and DELETE is not safe",
+      "Yes: an idempotent method must return the same status code every time",
+      "No: DELETE counts as idempotent only when the server ignores every call after the first",
+      "No: the server ends in the same state after one call or three, and idempotence is about that state, not the status code"
+    ],
+    "answer": 3,
+    "explanation": "Idempotent means that repeating the request has the same effect on the server as sending it once. Session 55 is gone after the first call and stays gone, even though the replies differ."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A token bucket has capacity 5 and refills at 2 tokens per second. It is full when a burst of 8 requests arrives in the same instant, each needing one token. How many requests of the burst are rejected?",
+    "options": [
+      "5",
+      "0",
+      "6",
+      "3"
+    ],
+    "answer": 3,
+    "explanation": "Only the 5 tokens in the bucket can be spent at that instant, so 8 − 5 = 3 requests are rejected. The refill rate matters only as time passes."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A payment provider offers webhooks. When a payment settles, who starts the HTTP request, and where does it go?",
+    "options": [
+      "The provider sends a request to a URL that the merchant's system registered earlier",
+      "The merchant's system sends a request to the provider every few seconds",
+      "The merchant's system opens a request and the provider answers it days later",
+      "The customer's browser sends a request to both systems"
+    ],
+    "answer": 0,
+    "explanation": "A webhook reverses the usual direction: the system where the event happens calls the consumer's registered URL as soon as it happens, so the consumer does not have to keep asking."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A page must answer within 2,000 ms. Its backend call has an 800 ms timeout per attempt, and the client waits 200 ms before the first retry and 400 ms before the second. If every attempt times out, how many attempts finish inside the 2,000 ms budget?",
+    "options": [
+      "4",
+      "2",
+      "3",
+      "1"
+    ],
+    "answer": 1,
+    "explanation": "Attempt 1 runs from 0 to 800 ms; after a 200 ms wait, attempt 2 runs from 1,000 to 1,800 ms. After the 400 ms wait a third attempt would start at 2,200 ms, already past the budget, so only 2 fit."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "For a request to a protected endpoint, which order of checks makes sense, and why?",
+    "options": [
+      "Either order: the two checks are the same thing under two names",
+      "Authorisation, then authentication: permissions are checked before identity to save time",
+      "Authentication, then authorisation: the service must know who is calling before deciding what they may do",
+      "Authorisation only: identity is not needed once permissions exist"
+    ],
+    "answer": 2,
+    "explanation": "Permissions are attached to an identity, so the identity has to be established first. Authentication answers 'who are you?' and authorisation answers 'may you do this?'."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "When an order is placed, billing, shipping and analytics must each receive the event and work at their own pace. Which messaging arrangement fits?",
+    "options": [
+      "Publish the event to a topic on which each of the three services has its own subscription",
+      "Put the event on one queue and let whichever service is least busy take it",
+      "Put the event on one queue that the three services read as competing consumers",
+      "Send the event to billing only, and let shipping and analytics read billing's database"
+    ],
+    "answer": 0,
+    "explanation": "Publish/subscribe gives every subscriber its own copy of each event. On a single shared queue each message goes to just one of the readers, so two of the three services would miss it."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A client sends `GET /users/918`. The request is well formed, but no user with id 918 exists. Which status code should the API return?",
+    "options": [
+      "500 Internal Server Error",
+      "404 Not Found",
+      "204 No Content",
+      "400 Bad Request"
+    ],
+    "answer": 1,
+    "explanation": "The request itself is fine and the server is working; the resource named by the URL simply does not exist, which is what 404 says."
+  }
+]

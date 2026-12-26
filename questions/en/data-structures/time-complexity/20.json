@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A list of 11 values is reversed in place. What is printed?\n```python\nxs = list(range(11))\ni, j, swaps = 0, len(xs) - 1, 0\nwhile i < j:\n    xs[i], xs[j] = xs[j], xs[i]\n    i += 1\n    j -= 1\n    swaps += 1\nprint(swaps)\n```",
+    "options": [
+      "10",
+      "11",
+      "6",
+      "5"
+    ],
+    "answer": 3,
+    "explanation": "Each swap fixes two positions, and the middle one of the 11 stays where it is, so 5 swaps are enough: `i` and `j` meet at index 5."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Let $T(n)$ be the running time of `largest` on a list of n numbers. Which statement is false?\n```python\ndef largest(xs):\n    best = xs[0]\n    for x in xs:\n        if x > best:\n            best = x\n    return best\n```",
+    "options": [
+      "$T(n)$ is $\\Theta(n)$",
+      "$T(n)$ is $\\Omega(n \\log n)$",
+      "$T(n)$ is $O(n^2)$",
+      "$T(n)$ is $\\Omega(1)$"
+    ],
+    "answer": 1,
+    "explanation": "The loop always runs n times, so $T(n)$ is $\\Theta(n)$. $O(n^2)$ and $\\Omega(1)$ are loose but true; $\\Omega(n \\log n)$ would mean it needs at least about $n \\log n$ steps, which it does not."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "`grid_paths` fills a table with r rows and c columns. What are its running time and its extra memory?\n```python\ndef grid_paths(r, c):\n    t = [[1] * c for _ in range(r)]\n    for i in range(1, r):\n        for j in range(1, c):\n            t[i][j] = t[i - 1][j] + t[i][j - 1]\n    return t[-1][-1]\n```",
+    "options": [
+      "Time $\\Theta(2^{r+c})$, memory $\\Theta(r + c)$",
+      "Time $\\Theta(r + c)$, memory $\\Theta(rc)$",
+      "Time $\\Theta(rc)$, memory $\\Theta(rc)$",
+      "Time $\\Theta(rc)$, memory $\\Theta(c)$"
+    ],
+    "answer": 2,
+    "explanation": "The table has $r \\times c$ cells, all of them stored, and each is filled once in constant time."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Which of $n^{0.01}$ and $(\\log_2 n)^5$ grows faster as n tends to infinity?",
+    "options": [
+      "Neither: each is within a constant factor of the other",
+      "$(\\log_2 n)^5$, because a logarithm outgrows any root of n",
+      "$(\\log_2 n)^5$, because its exponent 5 is larger than 0.01",
+      "$n^{0.01}$, because any positive power of n eventually outgrows any power of $\\log n$"
+    ],
+    "answer": 3,
+    "explanation": "Write $n = 2^m$: the two become $2^{0.01m}$ and $m^5$, an exponential against a polynomial in m. The exponential wins in the end, although only for extremely large n."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Treat each number as taking one unit of memory. How much extra memory does this loop version of Fibonacci use?\n```python\ndef fib(n):\n    a, b = 0, 1\n    for _ in range(n):\n        a, b = b, a + b\n    return a\n```",
+    "options": [
+      "$\\Theta(\\log n)$",
+      "$\\Theta(1)$",
+      "$\\Theta(n)$",
+      "$\\Theta(2^n)$"
+    ],
+    "answer": 1,
+    "explanation": "Only the two variables `a` and `b` are kept, however large n is, so the extra memory is constant."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "`words` holds n short words, and a dictionary lookup or update takes constant expected time. What is the expected running time of `tally`?\n```python\ndef tally(words):\n    counts = {}\n    for w in words:\n        counts[w] = counts.get(w, 0) + 1\n    return counts\n```",
+    "options": [
+      "$\\Theta(1)$",
+      "$\\Theta(n)$",
+      "$\\Theta(n^2)$",
+      "$\\Theta(n \\log n)$"
+    ],
+    "answer": 1,
+    "explanation": "Each word costs one lookup and one update, both constant on average, so n words take time proportional to n."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "This insertion sort counts every element it moves one place to the right. What is printed?\n```python\nxs = [5, 2, 4, 6, 1, 3]\nshifts = 0\nfor i in range(1, len(xs)):\n    key = xs[i]\n    j = i - 1\n    while j >= 0 and xs[j] > key:\n        xs[j + 1] = xs[j]\n        j -= 1\n        shifts += 1\n    xs[j + 1] = key\nprint(shifts)\n```",
+    "options": [
+      "15",
+      "6",
+      "5",
+      "9"
+    ],
+    "answer": 3,
+    "explanation": "Each shift removes one out-of-order pair. The keys 2, 4, 6, 1 and 3 are moved past 1, 1, 0, 4 and 3 larger elements: 1 + 1 + 0 + 4 + 3 = 9."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "The step grows by 1 on every pass. How does the value returned by `strides(n)` grow?\n```python\ndef strides(n):\n    i, step, passes = 0, 1, 0\n    while i < n:\n        i += step\n        step += 1\n        passes += 1\n    return passes\n```",
+    "options": [
+      "$\\Theta(n)$",
+      "$\\Theta(\\log^2 n)$",
+      "$\\Theta(\\sqrt{n})$",
+      "$\\Theta(\\log n)$"
+    ],
+    "answer": 2,
+    "explanation": "After k passes `i` equals $1 + 2 + \\dots + k = k(k+1)/2$. That reaches n when k is about $\\sqrt{2n}$."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "This program imitates a dynamic array that starts with room for 1 item and triples its capacity whenever an append finds it full, copying the stored items across. What is printed after 30 appends?\n```python\ncapacity, used, copied = 1, 0, 0\nfor _ in range(30):\n    if used == capacity:\n        copied += used\n        capacity *= 3\n    used += 1\nprint(copied, capacity)\n```",
+    "options": [
+      "40 81",
+      "13 27",
+      "30 81",
+      "40 27"
+    ],
+    "answer": 0,
+    "explanation": "The array is full when it holds 1, 3, 9 and 27 items, so 1 + 3 + 9 + 27 = 40 items are copied, and the last growth takes the capacity from 27 to 81."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Sana's hash table resolves collisions by chaining, and her hash function returns 7 for every key. She inserts n different keys, and each insertion first walks the whole chain to make sure the key is not there already. How does the total time grow?",
+    "options": [
+      "$\\Theta(n^2)$",
+      "$\\Theta(n)$",
+      "$\\Theta(n \\log n)$",
+      "$\\Theta(n^3)$"
+    ],
+    "answer": 0,
+    "explanation": "All the keys land in one chain. The insertion that finds k keys in it compares against all k, so the total is $0 + 1 + \\dots + (n-1) = n(n-1)/2$ comparisons."
+  }
+]

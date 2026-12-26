@@ -1,0 +1,65 @@
+[
+  {
+    "id": 1,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "A feature must ship in two days and you cannot test everything. How do you decide what to test?",
+    "explanation": "I would rank parts of the feature by risk, which is how likely they are to break times how bad a failure would be. Code that handles money, permissions or data that cannot be recovered comes first, along with complex logic that has many branches. Simple glue code and display text can get lighter checks. For each high-risk part I would cover the main path and the most likely edge cases, and add one end-to-end check of the full user flow. I would also state clearly to the team what was not tested, so the decision is shared and monitoring after release can watch those areas."
+  },
+  {
+    "id": 2,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is the difference between integration tests and contract tests for microservices?",
+    "explanation": "An integration test runs two or more real components together, such as a service with a real database or another service, to check that they work together. With many microservices this becomes slow and fragile because you need the whole system running. A contract test instead records what a consumer expects from a provider's API, such as the fields and types in a response, and checks each side separately against that shared contract. The provider's build then fails if it changes the API in a way that would break a consumer. This catches breaking changes early without starting every service."
+  },
+  {
+    "id": 3,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "A late-fee rule applies only after the 15th of the month, and its test passes or fails depending on the day it is run. How would you change the design?",
+    "explanation": "The code reads the current date directly from the system, a hidden dependency that the test cannot control. I would pass the time in from outside, either as a clock object injected through the constructor or simply as a today parameter to the method. In production the real system clock is used, and in tests a fixed clock set to, say, the 14th and the 16th checks both sides of the rule every time. The same idea applies to other hidden inputs such as random numbers, environment variables and the current user. The change costs one extra parameter, and it makes the rule deterministic and easy to test, including edge cases like month ends and leap years."
+  },
+  {
+    "id": 4,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "After a release, a key endpoint became 30 percent slower, and nobody noticed until users complained. How could your pipeline catch performance regressions?",
+    "explanation": "Functional tests do not notice slowness, so you need a separate performance check. One way is to run a small benchmark of the critical paths in CI on a dedicated machine with fixed hardware and compare the result with the main branch, failing only on a clear margin such as 15 percent to avoid noise. Repeating each measurement several times and comparing medians makes the result stable enough to trust. In production, track the latency percentiles per endpoint and alert or block a canary when p95 rises after a deploy. Shared CI runners are noisy, so their timings should be treated as a warning, not a hard gate."
+  },
+  {
+    "id": 5,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "What is the difference between black-box and white-box testing?",
+    "explanation": "In black-box testing the tester checks the system only through its inputs and outputs, without looking at the code, based on the requirements. In white-box testing the tester uses knowledge of the internal code to design tests that cover particular paths, branches and conditions. Black-box testing finds missing or wrong behaviour from the user's point of view, while white-box testing finds untested paths and logic errors. For example, testing a login form with valid and invalid passwords is black-box, while writing a test to reach the 'account locked' branch is white-box."
+  },
+  {
+    "id": 6,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "While tracing your code, you discover a bug. How should you handle it in front of the interviewer?",
+    "explanation": "I say clearly that I have found a problem and describe what is going wrong, for example that the last element is never processed. Then I find the cause rather than patching the symptom, such as a loop condition using less than where it should use less than or equal. I fix it in place and re-run the same example that exposed the bug, and then one more case to make sure the fix did not break something else. Interviewers expect bugs, and calmly finding and fixing one shows exactly the debugging skill they are looking for. Hiding a bug or hoping it goes unnoticed looks much worse than catching it yourself."
+  },
+  {
+    "id": 7,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "How can your brute-force solution help you test your optimised one?",
+    "explanation": "The brute force is slow but simple, so it is much more likely to be correct, which makes it a good reference. I can write a small test that generates many random small inputs, runs both versions and reports the first input where they disagree. This is often called stress testing, and it catches edge cases I would never think of, such as duplicates in a particular order. Keeping the random inputs small means the brute force finishes quickly and any failing case is easy to trace by hand. In an interview I may not have time to run it, but mentioning it shows how I would test the code in real work."
+  },
+  {
+    "id": 8,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is the difference between load testing and stress testing?",
+    "explanation": "Load testing checks how the system behaves under the amount of traffic it is expected to handle, for example 500 users at once, and measures response times and error rates. Stress testing pushes the load beyond the expected limit to find where the system breaks and how it fails. Load testing answers 'do we meet our performance targets', while stress testing answers 'what breaks first, and does the system recover gracefully'. Both should run against an environment that resembles production, because results on a developer laptop say little about real capacity."
+  },
+  {
+    "id": 9,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is code coverage, and is 100 percent coverage a good goal?",
+    "explanation": "Code coverage measures what share of the lines or branches of the code are run by the test suite. It is useful for finding parts of the code that no test touches at all. But high coverage does not mean good tests, because a test can run a line without checking that its result is correct. Chasing 100 percent often produces shallow tests for trivial code, so most teams set a sensible target and focus on testing the important logic and edge cases well."
+  }
+]

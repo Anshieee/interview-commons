@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "An app imports 2 functions by name from a library that exports 40, all free of side effects. What does tree shaking do at build time?",
+    "options": [
+      "Delays loading the 38 unused functions until they are first called",
+      "Shortens the names of all 40 functions but keeps every one",
+      "Leaves the 38 unused functions out of the bundle",
+      "Splits the 40 functions into 40 separate files"
+    ],
+    "answer": 2,
+    "explanation": "Tree shaking follows the static imports, finds exports that nothing uses, and drops them from the output. Renaming is minification, and loading on demand is code splitting."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "When is data in `sessionStorage` removed?",
+    "options": [
+      "After 24 hours",
+      "When the tab or window it belongs to is closed",
+      "Only when the user clears site data or a script deletes it",
+      "Whenever the page is reloaded"
+    ],
+    "answer": 1,
+    "explanation": "`sessionStorage` lasts for one tab's session: it survives reloads and navigation inside the tab and is dropped when the tab closes. Data that lasts until it is cleared describes `localStorage`."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A reading-progress bar must keep moving while a user scrolls without stopping for ten seconds, yet updating on every scroll event costs too much. Why is a throttle the right tool here and not a debounce?",
+    "options": [
+      "A throttle runs at a steady rate during the scroll, while a debounce would wait until the scrolling stops",
+      "A throttle cancels the scroll events, while a debounce only delays them",
+      "A throttle runs once after the scrolling stops, while a debounce would run on every event",
+      "A debounce cannot be attached to scroll events"
+    ],
+    "answer": 0,
+    "explanation": "A throttle lets one call through per interval, so the bar keeps updating. A debounce restarts its timer on every event, so during ten seconds of unbroken scrolling it would not run at all."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Sofia opens a site in one tab, where the page saves a draft in `sessionStorage` and a theme choice in `localStorage`. She then opens the same site in a new tab by typing its address. What can the new tab read?",
+    "options": [
+      "The theme and the draft",
+      "The draft, but not the theme",
+      "The theme, but not the draft",
+      "Nothing that the first tab saved"
+    ],
+    "answer": 2,
+    "explanation": "`localStorage` is shared by every tab of the same origin. `sessionStorage` belongs to one tab, so a tab opened afresh starts with an empty one."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A key is pressed every 150 ms from 0 ms to 1,500 ms inclusive. One handler is debounced with a 250 ms wait: it runs once 250 ms pass with no keypress. Another is throttled to 250 ms: it runs on the first key, then on the first key at least 250 ms after its last run. How many times does each run?",
+    "options": [
+      "Debounced 11, throttled 6",
+      "Debounced 6, throttled 1",
+      "Debounced 1, throttled 7",
+      "Debounced 1, throttled 6"
+    ],
+    "answer": 3,
+    "explanation": "The gaps of 150 ms never reach 250 ms, so the debounced handler runs once, at 1,750 ms. The throttled one runs at 0, 300, 600, 900, 1,200 and 1,500 ms, since the key 150 ms after each run is too early."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "About how much data can a single cookie hold in common browsers?",
+    "options": [
+      "About 40 bytes",
+      "About 1 GB",
+      "About 4 KB",
+      "About 5 MB"
+    ],
+    "answer": 2,
+    "explanation": "Browsers allow roughly 4,096 bytes for one cookie's name, value and attributes. Megabytes of data belong in web storage or IndexedDB."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Calls to `track()` are made 0, 90, 180, 270, 360 and 450 ms after the page starts. How many times is `track` printed?\n```js\nfunction throttle(fn, wait) {\n  let last = -Infinity;\n  return (...args) => {\n    const now = Date.now();\n    if (now - last >= wait) {\n      last = now;\n      fn(...args);\n    }\n  };\n}\nconst track = throttle(() => console.log('track'), 200);\n```",
+    "options": [
+      "1",
+      "2",
+      "6",
+      "3"
+    ],
+    "answer": 1,
+    "explanation": "The call at 0 ms runs. Those at 90 and 180 ms come too soon; the one at 270 ms runs and resets the clock, so 360 and 450 ms (90 and 180 ms later) are skipped. The windows are measured from the last run, not from fixed 200 ms marks."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A service worker needs to keep data between runs. Which pair of browser stores can it use?",
+    "options": [
+      "The Cache API and IndexedDB",
+      "`sessionStorage` and IndexedDB",
+      "`localStorage` and `sessionStorage`",
+      "`localStorage` and the Cache API"
+    ],
+    "answer": 0,
+    "explanation": "`localStorage` and `sessionStorage` are synchronous and are not available inside workers. The Cache API and IndexedDB are asynchronous and work there."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Oluwaseun wants a search box to send one request only after the user has paused typing. Which technique fits?",
+    "options": [
+      "Debouncing the input handler",
+      "Preloading the input handler",
+      "Throttling the input handler",
+      "Lazy loading the input handler"
+    ],
+    "answer": 0,
+    "explanation": "A debounce waits until events stop for a set time and then runs once, which is exactly a pause in typing. A throttle would still send requests at intervals while the user types."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A photo 2,400 pixels wide is displayed 600 CSS pixels wide on a screen with a device pixel ratio of 1, keeping its shape. How many times more pixels does the file hold than the screen can show?",
+    "options": [
+      "2",
+      "8",
+      "4",
+      "16"
+    ],
+    "answer": 3,
+    "explanation": "The file is 2400 / 600 = 4 times too wide and, with the same shape, 4 times too tall, so it holds 4 x 4 = 16 times the pixels needed."
+  }
+]

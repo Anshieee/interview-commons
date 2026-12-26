@@ -1,0 +1,72 @@
+[
+  {
+    "id": 1,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "What does DHCP do?",
+    "explanation": "DHCP (Dynamic Host Configuration Protocol) automatically gives a device the network settings it needs when it joins a network: an IP address, subnet mask, default gateway and DNS servers. The address is leased for a period and can be renewed. Without DHCP, every device would need to be configured by hand, which is slow and leads to duplicate addresses."
+  },
+  {
+    "id": 2,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "What happens when you type a URL into a browser and press Enter?",
+    "explanation": "First the browser needs the IP address of the server, so it checks its caches and, if necessary, asks a DNS resolver to translate the domain name. It then opens a connection to that address, normally over TCP, and for an HTTPS site it also performs a TLS handshake to verify the server's certificate and set up encryption. Next the browser sends an HTTP request, typically a GET for the page, and the server replies with a status code, headers and the HTML document. The browser parses the HTML and sends further requests for the resources it refers to, such as CSS, JavaScript and images. Finally it builds the DOM, applies the styles, runs the scripts and renders the page on the screen."
+  },
+  {
+    "id": 3,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "What is split-horizon DNS, and when would you use it?",
+    "explanation": "Split-horizon DNS means the same name gives different answers depending on who asks, usually one answer for clients inside the company network and another for the internet. For example, git.company.com could resolve to a private address like 10.0.5.20 for staff in the office and to a public load balancer address for everyone else, so internal traffic stays inside the network. It is also used to keep internal-only names, such as database or admin hosts, invisible to the public. The cost is that two sets of records must be kept in step, and confusing bugs appear when a laptop on the VPN uses the wrong resolver and gets the other view. It is a convenience and a small privacy measure, not a security control, so internal services still need their own access control."
+  },
+  {
+    "id": 4,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "Ping to a server fails with a timeout, yet its website loads normally. Is the server unreachable?",
+    "explanation": "No, a failed ping only shows that ICMP echo is not getting answered; it says nothing about TCP traffic to port 80 or 443. Many servers and cloud firewalls drop ICMP echo requests on purpose, so the host looks dead to ping while the web service works fine. To test the real service you should test the real port, for example with curl -v, a TCP connect using nc, or a TCP-based traceroute. The reverse is also true: a ping reply proves the host is up, but not that the application is listening. So for troubleshooting I always check the exact protocol and port the application uses."
+  },
+  {
+    "id": 5,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "Why is it a bad idea for a firewall to block all ICMP traffic?",
+    "explanation": "Many admins block ICMP because ping can be used for scanning, but ICMP carries important error messages, not only ping. The most important one is the message that says a packet is too big for the next link and needs fragmentation, which path MTU discovery depends on. If that message is blocked, small packets such as the TCP handshake go through, but large data packets silently vanish, creating a black hole where a connection opens and then hangs when the page or file starts to transfer. This often shows up over VPNs or tunnels with a smaller MTU. The better practice is to rate-limit echo requests if needed but allow the unreachable and time-exceeded types, which traceroute also needs."
+  },
+  {
+    "id": 6,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "How would you explain the hosts file to a junior, and when is it useful compared to DNS?",
+    "explanation": "The hosts file, /etc/hosts on Linux and Mac or a file under System32 on Windows, is a small local list that maps names to IP addresses, and the computer checks it before asking DNS. So if you add a line mapping example.com to 203.0.113.10, that one machine will go to that address for example.com, no matter what DNS says. It is very useful for testing a new server before changing the real DNS record, or for pointing a name at your own machine during development. The downside is that it affects only that one computer and is easy to forget, so a stale entry can make one person see an old site while everyone else sees the new one. Malware also edits the hosts file to redirect banking sites, so it is worth checking when a single machine behaves strangely."
+  },
+  {
+    "id": 7,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "A website opens when you type its IP address into the browser, but not when you type its name. How would you find the cause?",
+    "explanation": "If the IP address works, the network path and the web server are fine, so the problem is almost certainly name resolution. I would first run nslookup or dig on the name to see whether it resolves at all and to which address. If it fails, I would query a different resolver, such as a public one, to tell apart a broken local resolver from a missing or wrong record at the domain's own name servers. I would also check the hosts file, because an old entry there overrides DNS silently. Finally, if the name resolves to a different address than the one that works, the record is stale or wrong, or a cached answer has not expired yet."
+  },
+  {
+    "id": 8,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "What are the seven layers of the OSI model?",
+    "explanation": "From bottom to top they are Physical, Data Link, Network, Transport, Session, Presentation and Application. Each layer provides services to the one above it: for example, the Network layer handles routing with IP, and the Transport layer handles end-to-end delivery with TCP or UDP. The model is a reference for understanding and troubleshooting; the TCP/IP model used in practice combines these into four layers."
+  },
+  {
+    "id": 9,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "A client wants to exchange files with your server. How do FTP, FTPS and SFTP differ, and which would you recommend?",
+    "explanation": "Plain FTP sends the username, password and files without any encryption, so anyone on the path can read them, and it should not be used over the internet. FTPS is FTP with TLS added, so it is encrypted, but it keeps FTP's design of a separate data connection on changing ports, which makes it awkward with firewalls and NAT. SFTP is a completely different protocol that runs inside an SSH connection on a single port, usually 22, so it is encrypted, simple to firewall and can use SSH keys instead of passwords. For most new setups I would recommend SFTP. FTPS can be the right choice only when the other side's software or a compliance rule specifically needs it."
+  },
+  {
+    "id": 10,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is encapsulation in networking, and what is the data unit called at each layer?",
+    "explanation": "Encapsulation means each layer wraps the data from the layer above with its own header, and sometimes a trailer, before passing it down. At the transport layer the unit is a segment for TCP or a datagram for UDP, at the network layer it is a packet, at the data link layer it is a frame, and at the physical layer it is bits. For example, an HTTP request is placed in a TCP segment, which goes inside an IP packet, which goes inside an Ethernet frame. The receiver strips the headers off in reverse order, which is called decapsulation. Each header carries the information that layer needs, such as ports, IP addresses or MAC addresses."
+  }
+]

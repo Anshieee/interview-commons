@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "What does this Java program print?\n```java\npublic class Orchard {\n    public static void main(String[] args) {\n        int apples = 47;\n        int perCrate = 6;\n        int fullCrates = apples / perCrate;\n        int loose = apples % perCrate;\n        System.out.println(fullCrates + \" \" + loose + \" \" + apples / perCrate * perCrate);\n    }\n}\n```",
+    "options": [
+      "`7 5 47`",
+      "`7 5 7`",
+      "`7 5 42`",
+      "`8 5 48`"
+    ],
+    "answer": 2,
+    "explanation": "47 / 6 is 7 with the fraction dropped, and the remainder is 47 - 42 = 5. `apples / perCrate * perCrate` works left to right: 7 x 6 = 42, not 47."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "What does this Java program print?\n```java\npublic class Zigzag {\n    public static void main(String[] args) {\n        int altitude = 0;\n        for (int stride = 1; stride <= 6; stride++) {\n            altitude += stride % 2 == 0 ? stride : -stride;\n        }\n        System.out.println(altitude);\n    }\n}\n```",
+    "options": [
+      "`3`",
+      "`21`",
+      "`12`",
+      "`-3`"
+    ],
+    "answer": 0,
+    "explanation": "Odd values are subtracted and even values added: -1 + 2 - 3 + 4 - 5 + 6 = 3."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this Java program print?\n```java\npublic class Keys {\n    public static void main(String[] args) {\n        StringBuilder one = new StringBuilder(\"key\");\n        StringBuilder two = new StringBuilder(\"key\");\n        System.out.println(one.equals(two) + \" \"\n                + one.toString().equals(two.toString()));\n    }\n}\n```",
+    "options": [
+      "`true true`",
+      "`true false`",
+      "`false false`",
+      "`false true`"
+    ],
+    "answer": 3,
+    "explanation": "`StringBuilder` does not override `equals`, so it compares references, and these are two objects. The `String` values made by `toString` are compared by their characters, which match."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "What does this Java program print?\n```java\npublic class Meter {\n    static int reads = 0;\n\n    static void tick() { reads++; }\n    public static void main(String[] args) {\n        Meter unplugged = null;\n        unplugged.tick();\n        unplugged.tick();\n        System.out.println(reads);\n    }\n}\n```",
+    "options": [
+      "`2`",
+      "It throws `NullPointerException`",
+      "`0`",
+      "It does not compile"
+    ],
+    "answer": 0,
+    "explanation": "`tick` is static, so the call uses only the declared type `Meter`; the null reference is never followed. Both calls run and raise `reads` to 2."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "The code of `'B'` is 66. What does this Java program print?\n```java\npublic class Grade {\n    public static void main(String[] args) {\n        char grade = 'B';\n        int bonus = 1;\n        System.out.println(true ? grade : bonus);\n    }\n}\n```",
+    "options": [
+      "`67`",
+      "`66`",
+      "`1`",
+      "`B`"
+    ],
+    "answer": 1,
+    "explanation": "The two branches are a `char` variable and an `int` variable, so the whole conditional expression has type `int`. The value of `grade` is therefore printed as its code, 66, not as a letter."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this Java program print?\n```java\nclass Lamp {\n    static int watts = 40;\n    int hours = 1;\n}\npublic class Room {\n    public static void main(String[] args) {\n        Lamp desk = new Lamp();\n        Lamp hall = new Lamp();\n        desk.watts = 60;\n        desk.hours = 5;\n        System.out.println(hall.watts + \" \" + hall.hours);\n    }\n}\n```",
+    "options": [
+      "`60 1`",
+      "`40 1`",
+      "`40 5`",
+      "`60 5`"
+    ],
+    "answer": 0,
+    "explanation": "`watts` is static: `desk.watts` and `hall.watts` are the same single variable, so the change to 60 shows through `hall`. `hours` belongs to each object, so `hall.hours` is still 1."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this Java program print?\n```java\npublic class Bells {\n    public static void main(String[] args) {\n        int rings = 0;\n        boolean lazy = (++rings > 0) || (++rings > 0);\n        boolean eager = (++rings > 0) | (++rings > 0);\n        System.out.println(rings);\n    }\n}\n```",
+    "options": [
+      "`1`",
+      "`4`",
+      "`2`",
+      "`3`"
+    ],
+    "answer": 3,
+    "explanation": "`||` skips its right side once the left is true, so the first line raises `rings` once. `|` always evaluates both sides, so the second line raises it twice: 1 + 2 = 3."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this Java program print?\n```java\npublic class Keypad {\n    public static void main(String[] args) {\n        char keyPressed = '7';\n        int dialled = keyPressed - '0';\n        int doubled = dialled * 2;\n        int next = keyPressed + 1 - '0';\n        System.out.println(doubled + \" \" + next);\n    }\n}\n```",
+    "options": [
+      "`110 8`",
+      "`14 8`",
+      "`14 56`",
+      "`77 8`"
+    ],
+    "answer": 1,
+    "explanation": "The digit characters have consecutive codes, so `'7' - '0'` is the number 7 and twice that is 14. In the same way `keyPressed + 1 - '0'` is 7 + 1 = 8."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this Java program print?\n```java\npublic class Painter {\n    static void repaint(int[] colours) {\n        colours[0] = 9;\n        colours = new int[] {5, 5};\n        colours[1] = 7;\n    }\n    public static void main(String[] args) {\n        int[] palette = {1, 2};\n        repaint(palette);\n        System.out.println(palette[0] + \" \" + palette[1]);\n    }\n}\n```",
+    "options": [
+      "`9 7`",
+      "`1 2`",
+      "`9 2`",
+      "`5 7`"
+    ],
+    "answer": 2,
+    "explanation": "`colours` starts as a copy of the reference, so `colours[0] = 9` changes the caller's array. After `colours` is pointed at a new array, the write of 7 goes to that new array, which the caller never sees."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this Java program print?\n```java\npublic class Stadium {\n    public static void main(String[] args) {\n        int[][] benches = {{1, 2, 3}, {4, 5}, {6}};\n        int endSeats = 0;\n        for (int[] bench : benches) {\n            endSeats += bench[bench.length - 1];\n        }\n        System.out.println(endSeats);\n    }\n}\n```",
+    "options": [
+      "`6`",
+      "`21`",
+      "`11`",
+      "`14`"
+    ],
+    "answer": 3,
+    "explanation": "Each pass takes one inner array and adds its last element: 3 from the first, 5 from the second and 6 from the third, which is 14."
+  }
+]

@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A Java `StringBuilder` is changed in place by three chained calls. What is printed?\n```java\nStringBuilder sb = new StringBuilder(\"stack\");\nsb.insert(2, \"r\").reverse().deleteCharAt(0);\nSystem.out.println(sb);\n```",
+    "options": [
+      "`kcarts`",
+      "`kcart`",
+      "`crats`",
+      "`carts`"
+    ],
+    "answer": 3,
+    "explanation": "`insert(2, \"r\")` puts r at index 2, making `strack`; `reverse()` turns it into `kcarts`; `deleteCharAt(0)` removes the leading k. All three calls work on the same builder object."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "The code searches `s` for the shortest piece that contains every letter of `t`. What is printed?\n```python\nfrom collections import Counter\n\ns, t = \"xyazbxcbay\", \"abc\"\nneed, missing = Counter(t), len(t)\nlo, best = 0, None\nfor hi, ch in enumerate(s):\n    if need[ch] > 0:\n        missing -= 1\n    need[ch] -= 1\n    while missing == 0:\n        if best is None or hi - lo < best[1] - best[0]:\n            best = (lo, hi)\n        need[s[lo]] += 1\n        if need[s[lo]] > 0:\n            missing += 1\n        lo += 1\nprint(s[best[0]:best[1] + 1])\n```",
+    "options": [
+      "`bxcba`",
+      "`cba`",
+      "`cbay`",
+      "`azbxc`"
+    ],
+    "answer": 1,
+    "explanation": "The first window that covers a, b and c is `azbxc`. As the scan goes on, the left edge is pulled in each time all three letters are still covered, and the shortest window found is `cba` at indices 6 to 8. Three letters is the least possible."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A substring is an unbroken piece of a string, fixed by where it starts and where it ends. Counting by position, how many non-empty substrings does a string of 9 characters have?",
+    "options": [
+      "81",
+      "45",
+      "36",
+      "511"
+    ],
+    "answer": 1,
+    "explanation": "There are 9 substrings of length 1, 8 of length 2, and so on down to 1 of length 9: 9 + 8 + ... + 1 = 9 × 10 / 2 = 45."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "The loop extends a shared prefix one character at a time. What does it print?\n```python\nwords = [\"interview\", \"internet\", \"interval\", \"into\"]\ni = 0\nwhile all(i < len(w) and w[i] == words[0][i] for w in words):\n    i += 1\nprint(words[0][:i])\n```",
+    "options": [
+      "`i`",
+      "`in`",
+      "`int`",
+      "`inter`"
+    ],
+    "answer": 2,
+    "explanation": "All four words begin with i, n, t. At index 3 `into` has an o where the others have an e, so the loop stops with `i = 3` and prints `int`."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "`grow` widens a window around a centre for as long as its two ends match. What does the call print?\n```python\ns = \"bananas\"\n\ndef grow(i, j):\n    while i >= 0 and j < len(s) and s[i] == s[j]:\n        i, j = i - 1, j + 1\n    return s[i + 1:j]\n\nprint(grow(3, 3))\n```",
+    "options": [
+      "`anana`",
+      "`nan`",
+      "`bananas`",
+      "`ana`"
+    ],
+    "answer": 0,
+    "explanation": "Starting from the a at index 3, the ends n and n match, then a and a match, giving `anana`. The next pair is b and s, which differ, so the growth stops."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Every window of three characters is compared, as a bag of letters, with the pattern. How many windows match?\n```python\nfrom collections import Counter\n\nt, p = \"topotpoptx\", \"opt\"\nwant, hits = Counter(p), []\nfor i in range(len(t) - len(p) + 1):\n    if Counter(t[i:i + len(p)]) == want:\n        hits.append(i)\nprint(len(hits))\n```",
+    "options": [
+      "3",
+      "6",
+      "5",
+      "4"
+    ],
+    "answer": 2,
+    "explanation": "The eight windows are top, opo, pot, otp, tpo, pop, opt, ptx. Five of them (top, pot, otp, tpo, opt) are rearrangements of o, p, t; `opo` and `pop` repeat a letter and `ptx` has an x."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "The letters are dealt onto three lines, moving down and then back up, and the lines are then joined. What is printed?\n```python\ns, rows = \"interviewing\", 3\nlines, r, step = [\"\"] * rows, 0, 1\nfor ch in s:\n    lines[r] += ch\n    if r == 0:\n        step = 1\n    elif r == rows - 1:\n        step = -1\n    r += step\nprint(\"\".join(lines))\n```",
+    "options": [
+      "`itriwnneveig`",
+      "`irwtinneveig`",
+      "`irwneveigtin`",
+      "`iinvegtrwnei`"
+    ],
+    "answer": 2,
+    "explanation": "The row numbers run 0, 1, 2, 1, 0, 1, 2, 1, ... so line 0 gets the letters at indices 0, 4, 8 (`irw`), line 1 gets every odd index (`neveig`), and line 2 gets indices 2, 6, 10 (`tin`)."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Each word is summarised by a list of 26 letter counts. How many of the six words have the same summary as `listen`?\n```python\ndef sig(w):\n    c = [0] * 26\n    for ch in w:\n        c[ord(ch) - ord(\"a\")] += 1\n    return tuple(c)\n\nwords = [\"listen\", \"silent\", \"enlist\", \"tinsel\", \"listed\", \"inlets\"]\nprint(sum(sig(w) == sig(\"listen\") for w in words))\n```",
+    "options": [
+      "6",
+      "4",
+      "3",
+      "5"
+    ],
+    "answer": 3,
+    "explanation": "Five of the words use each of e, i, l, n, s, t exactly once, including `listen` itself. `listed` has a d where the others have an n, so its counts differ."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Two binary numbers held as text are added digit by digit from the right. What does the code print?\n```python\na, b = \"1011\", \"110\"\ni, j, carry, out = len(a) - 1, len(b) - 1, 0, []\nwhile i >= 0 or j >= 0 or carry:\n    total = carry\n    if i >= 0:\n        total += int(a[i])\n    if j >= 0:\n        total += int(b[j])\n    out.append(str(total % 2))\n    carry = total // 2\n    i, j = i - 1, j - 1\nprint(\"\".join(reversed(out)))\n```",
+    "options": [
+      "`1001`",
+      "`10001`",
+      "`10010`",
+      "`1121`"
+    ],
+    "answer": 1,
+    "explanation": "1011 is 11 and 110 is 6; their sum 17 is 10001 in binary. The carry out of the leftmost column makes the loop run once more and adds a fifth digit."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "To count the letters of a lowercase word, a program keeps 26 counters and adds 1 to counter number `ord(ch) - ord('a')` for each character `ch`. Which counter does the letter k increase?",
+    "options": [
+      "10",
+      "11",
+      "9",
+      "107"
+    ],
+    "answer": 0,
+    "explanation": "The letter a maps to 0, b to 1, and so on. k is the eleventh letter of the alphabet, so it maps to 10."
+  }
+]

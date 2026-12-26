@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "An array of eight disks is set up as RAID 10: four mirrored pairs with data striped across the pairs. How many disk failures is it certain to survive, and how many can it survive at best?",
+    "options": [
+      "Certain: 1; at best: 4",
+      "Certain: 1; at best: 2",
+      "Certain: 2; at best: 4",
+      "Certain: 4; at best: 7"
+    ],
+    "answer": 0,
+    "explanation": "Two failures in the same pair destroy the array, so only one failure is guaranteed safe. With luck one disk from each of the four pairs can fail, which is four failures, and the array still works."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A disk with cylinders 0 to 149 uses C-SCAN: the head serves requests only while moving upward, runs on to cylinder 149, flies back to cylinder 0 and continues upward. The return trip is counted as head movement. From cylinder 40, with requests 9, 61, 28, 115, 47 and 86, what is the total movement?",
+    "options": [
+      "286",
+      "249",
+      "137",
+      "200"
+    ],
+    "answer": 0,
+    "explanation": "Up from 40 to 149 is 109 cylinders, the return to 0 is 149, and the head then climbs to 28, the last request left: 109 + 149 + 28 = 286."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "One stripe of a four-disk RAID 5 array holds data blocks D1 = 10110010 and D3 = 01101100 and the parity block P = 00010111, where P is the XOR of the three data blocks. The disk holding D2 has failed. What was D2?",
+    "options": [
+      "00110110",
+      "10100101",
+      "11011110",
+      "11001001"
+    ],
+    "answer": 3,
+    "explanation": "XOR-ing the survivors gives the missing block: 10110010 XOR 01101100 = 11011110, and 11011110 XOR 00010111 = 11001001."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Why do head-movement policies such as SSTF and SCAN bring little benefit on a solid-state drive?",
+    "options": [
+      "An SSD stores every file in one contiguous run, so the head never has to move far",
+      "An SSD has no moving head, so the time to reach a block does not depend on where the previous block was",
+      "An SSD can serve only one request at a time, so the order of requests cannot be changed",
+      "An SSD spins far faster than a hard disk, so its seek time is already close to zero"
+    ],
+    "answer": 1,
+    "explanation": "These policies exist to shorten the travel of a mechanical arm. Flash storage has no arm and no spinning platter, so there is no seek distance to minimise."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Tariq compares two policies for a head at cylinder 90 and the request queue 150, 30, 110, 75, 185, 60 (in arrival order). How many fewer cylinders does the head travel under SSTF than under FCFS?",
+    "options": [
+      "215",
+      "280",
+      "315",
+      "255"
+    ],
+    "answer": 2,
+    "explanation": "FCFS: 60 + 120 + 80 + 35 + 110 + 125 = 530. SSTF serves 90 → 75 → 60 → 30 → 110 → 150 → 185: 15 + 15 + 30 + 80 + 40 + 35 = 215. The saving is 530 − 215 = 315 cylinders."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "The head of a disk (cylinders 0 to 199) is at cylinder 110 and is moving toward lower-numbered cylinders. Requests wait at 140, 35, 92, 168, 71 and 20. With LOOK, what total distance does the head move?",
+    "options": [
+      "238 cylinders",
+      "148 cylinders",
+      "206 cylinders",
+      "278 cylinders"
+    ],
+    "answer": 0,
+    "explanation": "The head drops from 110 to the lowest request, 20 (90 cylinders), then rises to the highest, 168 (148 cylinders): 90 + 148 = 238."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Two disks of 500 GB and 1,000 GB are striped as RAID 0. The array uses only as much of each disk as the smaller one holds. What usable capacity results?",
+    "options": [
+      "1,000 GB",
+      "750 GB",
+      "500 GB",
+      "1,500 GB"
+    ],
+    "answer": 0,
+    "explanation": "Each disk contributes 500 GB and RAID 0 keeps no redundancy, so the capacity is 2 × 500 GB = 1,000 GB."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A RAID 5 array is built from three disks of 2 TB, 3 TB and 4 TB. The array uses only as much of each disk as the smallest one holds. What is its usable capacity?",
+    "options": [
+      "6 TB",
+      "7 TB",
+      "5 TB",
+      "4 TB"
+    ],
+    "answer": 3,
+    "explanation": "Each disk contributes 2 TB, and one disk's worth goes to parity: (3 − 1) × 2 TB = 4 TB."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "In a RAID 5 array, one data block is overwritten using the read-modify-write method: the new parity is worked out from the old data and the old parity. How many disk operations does this one small write cost?",
+    "options": [
+      "3: one read and two writes",
+      "2: one read and one write",
+      "4: two reads and two writes",
+      "2: two writes and no reads"
+    ],
+    "answer": 2,
+    "explanation": "The array reads the old data block and the old parity block, computes new parity = old parity XOR old data XOR new data, then writes the new data block and the new parity block."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Twelve 1 TB disks must give exactly 10 TB of usable space. Which RAID level does that?",
+    "options": [
+      "RAID 0",
+      "RAID 5",
+      "RAID 10",
+      "RAID 6"
+    ],
+    "answer": 3,
+    "explanation": "RAID 6 uses two disks' worth for parity: 12 − 2 = 10 TB. RAID 5 would give 11 TB, RAID 10 would give 6 TB and RAID 0 would give 12 TB."
+  }
+]

@@ -1,0 +1,128 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Table `Trainee`:\n| id | name |\n| --- | --- |\n| 1 | Nilo |\n| 2 | Oona |\n| 3 | Pax |\nTable `Tool`:\n| id | name |\n| --- | --- |\n| 1 | saw |\n| 2 | drill |\n| 3 | plane |\nTable `Cert`:\n| trainee_id | tool_id |\n| --- | --- |\n| 1 | 1 |\n| 1 | 2 |\n| 1 | 3 |\n| 2 | 1 |\n| 2 | 3 |\n| 3 | 2 |\nWhich names does this query return?\n```sql\nSELECT t.name\nFROM Trainee t\nWHERE NOT EXISTS (SELECT 1\n                  FROM Tool k\n                  WHERE NOT EXISTS (SELECT 1\n                                    FROM Cert c\n                                    WHERE c.trainee_id = t.id\n                                      AND c.tool_id = k.id));\n```",
+    "options": [
+      "Pax only",
+      "Nilo only",
+      "Nilo and Oona",
+      "Nilo, Oona and Pax"
+    ],
+    "answer": 1,
+    "explanation": "The query keeps a trainee when there is no tool for which that trainee lacks a certificate, that is, a trainee certified on every tool. Nilo holds all three; Oona lacks the drill and Pax lacks the saw and the plane."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Table `Tier`:\n| n | title |\n| --- | --- |\n| 1 | novice |\n| 2 | adept |\n| 3 | master |\nTable `Gamer`:\n| name | lvl |\n| --- | --- |\n| Sora | 1 |\n| Timo | 3 |\n| Ursa | 2 |\n| Vik | 3 |\nIn the result of this query, what does `title` hold in the row for Ursa?\n```sql\nSELECT g.name, t.title\nFROM Gamer g\nJOIN Tier t ON t.n = g.lvl + 1;\n```",
+    "options": [
+      "novice",
+      "master",
+      "There is no row for Ursa",
+      "adept"
+    ],
+    "answer": 1,
+    "explanation": "The join matches each gamer with the tier one above their level. Ursa is on level 2, so the match is tier 3, master. Timo and Vik would need tier 4, which does not exist, so they have no row."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Table `Lot`:\n| id | name |\n| --- | --- |\n| 1 | alpha |\n| 2 | beta |\n| 3 | gamma |\n| 4 | delta |\nTable `Test`:\n| id | lot_id | outcome |\n| --- | --- | --- |\n| 1 | 1 | pass |\n| 2 | 1 | fail |\n| 3 | 2 | fail |\n| 4 | 4 | pass |\nWhich names does this query return?\n```sql\nSELECT l.name\nFROM Lot l\nLEFT JOIN Test t ON t.lot_id = l.id AND t.outcome = 'pass'\nWHERE t.id IS NULL;\n```",
+    "options": [
+      "beta, gamma and delta",
+      "alpha and beta",
+      "gamma only",
+      "beta and gamma"
+    ],
+    "answer": 3,
+    "explanation": "Only passing tests can match, because of the condition in ON. Alpha and delta each have a pass; beta has only a fail and gamma has no test, so both get a NULL row, and `t.id IS NULL` keeps exactly those two."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Table `Tenant`:\n| id | name | storey |\n| --- | --- | --- |\n| 1 | Tess | 1 |\n| 2 | Ugo | 2 |\n| 3 | Viljo | 2 |\n| 4 | Wim | 3 |\nTable `Bike`:\n| id | tenant_id |\n| --- | --- |\n| 1 | 2 |\n| 2 | 2 |\n| 3 | 4 |\nHow many rows does this query return?\n```sql\nSELECT t.name, b.id\nFROM Tenant t\nLEFT JOIN Bike b ON b.tenant_id = t.id\nWHERE t.storey = 2;\n```",
+    "options": [
+      "3",
+      "2",
+      "5",
+      "4"
+    ],
+    "answer": 0,
+    "explanation": "The WHERE clause tests a column of the left-hand table, so it removes tenants but does not undo the outer join. Ugo has 2 bikes and Viljo has none and is kept with NULL: 2 + 1 = 3 rows."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Table `Bracket`:\n| name | floor_pts |\n| --- | --- |\n| bronze | 0 |\n| silver | 50 |\n| gold | 80 |\nTable `Runner`:\n| name | pts |\n| --- | --- |\n| Noor | 45 |\n| Oskar | 80 |\n| Paulo | 95 |\n| Reza | 60 |\nHow many rows does this query return?\n```sql\nSELECT r.name, b.name\nFROM Runner r\nJOIN Bracket b ON r.pts >= b.floor_pts;\n```",
+    "options": [
+      "4",
+      "7",
+      "12",
+      "9"
+    ],
+    "answer": 3,
+    "explanation": "A join condition need not be an equality: each runner pairs with every bracket whose floor is at or below their points. Noor matches 1, Oskar 3, Paulo 3 and Reza 2, so 1 + 3 + 3 + 2 = 9 rows."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Table `Device`:\n| id | label |\n| --- | --- |\n| 1 | scanner |\n| 2 | router |\n| 3 | printer |\n| 4 | camera |\nTable `Repair`:\n| id | device_id |\n| --- | --- |\n| 1 | 2 |\n| 2 | NULL |\n| 3 | 4 |\nHow many rows does this query return?\n```sql\nSELECT label\nFROM Device\nWHERE id NOT IN (SELECT device_id FROM Repair);\n```",
+    "options": [
+      "1",
+      "2",
+      "0",
+      "4"
+    ],
+    "answer": 2,
+    "explanation": "The list holds 2, NULL and 4. For ids 1 and 3 the test `id NOT IN (2, NULL, 4)` is unknown, because the comparison with NULL is unknown, and for ids 2 and 4 it is false. No row passes, so 0 rows."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Table `Plant`:\n| id | name |\n| --- | --- |\n| 1 | aloe |\n| 2 | basil |\n| 3 | clover |\nTable `Watering`:\n| id | plant_id |\n| --- | --- |\n| 1 | 1 |\n| 2 | 1 |\n| 3 | 3 |\nHow many rows does this query return?\n```sql\nSELECT p.name\nFROM Plant p\nWHERE EXISTS (SELECT COUNT(*)\n              FROM Watering w\n              WHERE w.plant_id = p.id);\n```",
+    "options": [
+      "1",
+      "3",
+      "0",
+      "2"
+    ],
+    "answer": 1,
+    "explanation": "An aggregate query with no GROUP BY always returns exactly one row, here a count that may be 0. EXISTS only checks that a row comes back, not what it holds, so it is true for every plant: 3 rows."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Table `Fleet`:\n| id | name |\n| --- | --- |\n| 1 | red |\n| 2 | blue |\n| 3 | gold |\nTable `Boat`:\n| id | fleet_id | name |\n| --- | --- | --- |\n| 1 | 1 | Skua |\n| 2 | 1 | Tern |\n| 3 | 2 | Gull |\nTable `Trip`:\n| id | boat_id |\n| --- | --- |\n| 1 | 1 |\n| 2 | 1 |\n| 3 | 3 |\n| 4 | 3 |\n| 5 | 3 |\nHow many rows does this query return?\n```sql\nSELECT f.name, b.name, t.id\nFROM Fleet f\nLEFT JOIN Boat b ON b.fleet_id = f.id\nLEFT JOIN Trip t ON t.boat_id = b.id;\n```",
+    "options": [
+      "7",
+      "8",
+      "6",
+      "5"
+    ],
+    "answer": 0,
+    "explanation": "Skua has 2 trips and Gull has 3, which is 5 rows. Tern has no trip and the gold fleet has no boat, and each is kept once with NULL by the left joins: 5 + 1 + 1 = 7 rows."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Table `Crew`:\n| id | name | chief_id |\n| --- | --- | --- |\n| 1 | Farid | NULL |\n| 2 | Gwen | 1 |\n| 3 | Hoang | 1 |\n| 4 | Imani | 2 |\n| 5 | Joon | 4 |\n| 6 | Kira | 3 |\nHow many rows does this query return?\n```sql\nSELECT c.name, g.name\nFROM Crew c\nJOIN Crew m ON c.chief_id = m.id\nJOIN Crew g ON m.chief_id = g.id;\n```",
+    "options": [
+      "2",
+      "5",
+      "3",
+      "4"
+    ],
+    "answer": 2,
+    "explanation": "`g` is the chief of the person's chief. Imani and Kira reach Farid through Gwen and Hoang, and Joon reaches Gwen through Imani. Gwen and Hoang report to Farid, whose own chief_id is NULL, and Farid has no chief, so those three drop out: 3 rows."
+  }
+]

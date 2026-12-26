@@ -1,0 +1,72 @@
+[
+  {
+    "id": 1,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Your function is correct, but the interviewer says it will be called millions of times on the same data. How would you change your approach?",
+    "explanation": "This changes the problem from one query to many, so it becomes worth doing expensive work once to make each query cheap. For example, if each call searches an unsorted list, I would sort it once in O(n log n) and answer each query by binary search in O(log n), or build a hash set for O(1) average lookups. If the same inputs repeat, I can cache results keyed by the input. I would explain the trade: a one-time build cost and extra memory in exchange for faster queries. I would also ask whether the data ever changes, because updates make precomputed structures harder to keep correct."
+  },
+  {
+    "id": 2,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Why is it worth stating a brute-force solution first, even when you already suspect it is too slow?",
+    "explanation": "The brute force proves that I understand the problem completely, because it simply follows the definition. It gives the interviewer and me a correct baseline whose complexity we can name, so any improvement can be measured against it. It often shows where the wasted work is, for example the inner loop that searches for something we could have remembered in a hash map. It is also a safety net: if time runs short, a working slow solution scores better than an unfinished clever one. I keep it brief, give its time and space cost, and then say I will try to improve it."
+  },
+  {
+    "id": 3,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "You must report the 100 most common search terms from a stream of billions of searches, but you cannot keep a counter for every distinct term. What approach would you use?",
+    "explanation": "An exact hash map of counts needs memory for every distinct term, which may be hundreds of millions. The Misra-Gries algorithm keeps only a fixed number of counters, say a few thousand: a known term increments its counter, a new term takes a free counter, and if none is free all counters are decreased by one. Any term that appears more than a fixed share of the stream is guaranteed to survive, so the true heavy hitters are among the kept terms. Another choice is a Count-Min sketch, a small grid of counters indexed by several hashes that overestimates counts slightly, together with a min-heap of the current top 100. Both give approximate counts, so if exact numbers matter you do a second pass to count only the candidate terms."
+  },
+  {
+    "id": 4,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "How does binary search work, and what is its time complexity?",
+    "explanation": "Binary search finds a target value in a sorted array by repeatedly halving the range that could contain it. It compares the target with the middle element: if they are equal the search is over, if the target is smaller it continues in the left half, and if it is larger it continues in the right half. Because each comparison discards half of the remaining elements, the worst-case time complexity is $O(\\log n)$, compared with $O(n)$ for linear search. The best case is $O(1)$, when the middle element is the target on the first comparison. The important precondition is that the data must already be sorted."
+  },
+  {
+    "id": 5,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "In a coding interview, what should you do in the first few minutes before you write any code?",
+    "explanation": "I first repeat the problem in my own words so the interviewer can correct me early if I have misunderstood it. Then I ask about the input: its size, its type, whether it can be empty, and whether values can be negative or repeated. I also confirm the expected output for one small example by working it out by hand. After that I say a simple brute-force idea and its cost, and only then discuss how to improve it. These few minutes save much more time later, because the most expensive mistake in an interview is writing a correct solution to the wrong problem."
+  },
+  {
+    "id": 6,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "The interviewer follows up: what if the input is too large to fit in memory? How would you adapt your solution?",
+    "explanation": "I would first ask whether the data arrives as a stream or sits in a file, and how much memory I do have. If one pass is enough, as with a running sum, a maximum or a top-k heap of size k, I can process the data as a stream and keep only small state. If I need sorted data, I use external sorting: sort chunks that fit in memory, write them to disk, then merge the sorted chunks with a heap. For counting or finding duplicates, I can hash each item into one of many bucket files so equal items land in the same file, then process each file separately. I would also mention that disk reads are slow, so the number of passes over the data matters more than small CPU costs."
+  },
+  {
+    "id": 7,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "What is dynamic programming, and when can it be used?",
+    "explanation": "Dynamic programming solves a problem by breaking it into smaller subproblems, solving each subproblem once and storing the result for reuse. It works when the problem has overlapping subproblems (the same smaller problem appears many times) and optimal substructure (the best answer is built from best answers to subproblems). It can be written top-down with memoisation or bottom-up by filling a table. For example, computing Fibonacci numbers naively takes exponential time, but storing earlier values brings it down to O(n)."
+  },
+  {
+    "id": 8,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "In the three-sum problem, why is it common to sort first, and how do you avoid returning duplicate triplets?",
+    "explanation": "Sorting costs O(n log n), which is small next to the O(n squared) of the main loop, and it lets you fix one number and solve the remaining pair with two pointers moving inward. It also places equal values next to each other, which makes duplicates easy to skip. After fixing index i you skip it if it equals the previous value, and after finding a triplet you move both pointers past any repeated values. For -1, -1, 0, 1 the triplet -1, 0, 1 is reported once, not twice. The alternative of putting triplets in a set also works but costs extra memory and hides the logic, so skipping during the scan is the cleaner answer."
+  },
+  {
+    "id": 9,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "What is the difference between backtracking and branch and bound?",
+    "explanation": "Both explore a tree of partial solutions and cut off branches that cannot help, but they cut for different reasons. Backtracking abandons a partial solution as soon as it breaks a constraint, and it is used to find one or all valid solutions, as in N-queens or Sudoku. Branch and bound is for optimisation: for each partial solution it computes a bound on the best result any completion could reach, and if that bound is no better than the best solution found so far, the branch is dropped. For example, in 0/1 knapsack the bound can come from greedily filling the remaining capacity with fractions of items; if the current value plus that bound cannot beat the best known value, the branch is skipped. It works well only with a tight bound and a good solution found early, for instance from a greedy start, and the worst case is still exponential."
+  },
+  {
+    "id": 10,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "You must pick one random line from a log file so large that you do not know how many lines it has, reading it only once. How would you make every line equally likely?",
+    "explanation": "This is reservoir sampling. Keep the first line as the current choice, and when you read the i-th line, replace the current choice with it with probability 1 divided by i. A line is kept if it is chosen when read and then never replaced, and those probabilities multiply out to exactly 1 divided by n for every line, where n is the final count. It needs one pass and O(1) memory, whatever the file size. To pick k lines, keep the first k, and replace a random kept line with the i-th line with probability k divided by i."
+  }
+]

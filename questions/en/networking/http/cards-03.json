@@ -1,0 +1,65 @@
+[
+  {
+    "id": 1,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "What is HSTS, and what attack does it prevent?",
+    "explanation": "HTTP Strict Transport Security is a response header, Strict-Transport-Security, that tells the browser to use only HTTPS for that site for a stated period, given by max-age. Without it, a user who types the bare domain name first makes a plain http request, and an attacker on the same network can intercept it and keep the user on an unencrypted connection, an attack known as SSL stripping. Once the browser has seen the header, it upgrades every request to HTTPS on its own and refuses to let the user click through certificate errors. The weakness is the very first visit, which is why sites can ask to be put on browsers' built-in preload lists."
+  },
+  {
+    "id": 2,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "What is the Expect: 100-continue header for, and when is it worth using?",
+    "explanation": "With Expect: 100-continue, a client that wants to send a large body first sends only the headers and waits for the server to reply with 100 Continue before sending the body. This lets the server reject the request early, for example with 401 because the token is wrong or 413 because the file is too large, without the client wasting bandwidth uploading hundreds of megabytes for nothing. The cost is an extra wait of up to one round trip before the upload starts, and some servers and proxies handle it badly, so clients usually wait only a short time before sending anyway. It is worth using for big uploads where rejection is likely or expensive, and not worth it for ordinary small JSON requests. Some HTTP libraries add it automatically above a size limit, which can explain a mysterious one-second delay on uploads."
+  },
+  {
+    "id": 3,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Users can upload small files, but uploads above about 1 MB fail with HTTP 413 even though your application allows 50 MB. What is going on, and how would you handle large uploads properly?",
+    "explanation": "413 means Payload Too Large, and when the application allows larger files the limit usually comes from something in front of it, such as Nginx, whose client_max_body_size defaults to 1 MB, a load balancer or an API gateway. So I would raise the limit at every layer to the same agreed size, and make sure timeouts are long enough for slow connections. For really large files, sending them through the application servers is wasteful, since it ties up workers and memory. A better design is to let the client upload directly to object storage using a short-lived pre-signed URL, ideally in chunks that can be resumed after a network drop, and then tell the application when the upload is complete."
+  },
+  {
+    "id": 4,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "When should a server validate cached responses with an ETag and when is Last-Modified enough?",
+    "explanation": "Last-Modified gives the time the resource last changed, and the browser sends it back in If-Modified-Since, so it costs almost nothing when you already store an updated time, as with a file on disk or a row with an updated_at column. Its weakness is that it has one-second resolution and is tied to time, so two changes within one second, or a file that is restored with an old date, can be missed. An ETag is an identifier the server chooses, often a hash or a version number, sent back in If-None-Match, so it changes exactly when the content changes. The cost is that the server must compute or store it, and hashing a large response on every request can be expensive. So for static files Last-Modified is usually fine, and for API responses built from several rows a version-based ETag is the safer choice."
+  },
+  {
+    "id": 5,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "You enable HTTP/3 on your site, and most users get faster loads, but people on some office networks see no change at all. Why?",
+    "explanation": "HTTP/3 runs over QUIC, which uses UDP on port 443, and many corporate firewalls and proxies block or do not handle UDP on that port. Browsers learn that a site supports HTTP/3 from an Alt-Svc header sent over a normal TCP connection, or from an HTTPS record in DNS, and if their QUIC attempt fails, they quietly fall back to HTTP/2 over TCP. So those users still get a working site, just without HTTP/3's gains. This is why HTTP/3 must always be deployed alongside HTTP/2 and HTTP/1.1, never as the only option. You can confirm it by checking the protocol column in the browser's developer tools on such a network."
+  },
+  {
+    "id": 6,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "How is a file upload sent over HTTP, and how does multipart/form-data differ from a JSON body?",
+    "explanation": "A browser form that uploads files uses a POST request with Content-Type multipart/form-data, where the body is split into parts separated by a boundary string. Each part has its own small headers, such as the field name, the file name and its content type, followed by the raw bytes, so binary files travel without extra encoding. A JSON body, by contrast, is text, so a file would have to be encoded, for example in Base64, which makes it about a third larger. The server must check the file's size and real type rather than trust the name, and large files are often sent straight to object storage instead of through the application."
+  },
+  {
+    "id": 7,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "When would you send a response with Content-Length and when with chunked transfer encoding?",
+    "explanation": "Content-Length tells the client exactly how many bytes the body has, so the server must know the full size before it starts sending. That is easy for a file or a small JSON body that is already built in memory, and it lets the client show a progress bar and detect a cut-off download. Chunked transfer encoding in HTTP/1.1 sends the body in pieces, each with its own size, and ends with a zero-size chunk, so the server can start sending before it knows the total. You choose it for streamed output, such as a large CSV export generated row by row, so the server never holds the whole file in memory. The cost is that the client cannot know the total size in advance, and in HTTP/2 and HTTP/3 chunked encoding is not used because the framing layer already handles streaming."
+  },
+  {
+    "id": 8,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "You are moving an old site from HTTP/1.1 to HTTP/2. Should you keep tricks like domain sharding, image sprites and one giant bundled script?",
+    "explanation": "Those tricks were workarounds for HTTP/1.1, where a browser opened only about six connections per host and each connection carried one request at a time. HTTP/2 multiplexes many requests over a single connection, so splitting assets across several domains now hurts, because each extra domain needs its own DNS lookup, TCP and TLS handshake and cannot share the connection. Sprites and giant bundles are no longer needed for request count, and smaller files cache better, since changing one image or module does not invalidate everything. Some bundling is still useful, because thousands of tiny files have their own overhead and compress worse. So I would remove sharding, stop using sprites, and split bundles into a moderate number of cacheable chunks."
+  },
+  {
+    "id": 9,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Should you compress API responses with gzip or Brotli, and are there responses you should not compress at all?",
+    "explanation": "Both reduce the size of text such as HTML, CSS, JavaScript and JSON, and the browser lists what it supports in Accept-Encoding. Brotli usually makes text files around fifteen to twenty percent smaller than gzip, but its highest levels are slow, so the common pattern is to pre-compress static files with high Brotli at build time and use a fast level of Brotli or gzip for dynamic responses. You should not compress files that are already compressed, such as JPEG, PNG, MP4 or ZIP, because it costs CPU and saves almost nothing. Very small responses of a few hundred bytes are also not worth it, because the header overhead can cancel the gain. Finally, compressing a response that mixes secrets with text an attacker can influence can leak the secret through size changes, which is the idea behind the BREACH attack."
+  }
+]

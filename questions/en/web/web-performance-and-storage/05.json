@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A 4,000 by 3,000 pixel photo is shown in a 400 by 300 box. Decoded at 4 bytes per pixel, about how much memory does the full photo take (1 MB = 1,000,000 bytes)?",
+    "options": [
+      "12 MB",
+      "36 MB",
+      "0.48 MB",
+      "48 MB"
+    ],
+    "answer": 3,
+    "explanation": "The whole file is decoded whatever the box size: 4000 x 3000 = 12,000,000 pixels, times 4 bytes = 48,000,000 bytes = 48 MB."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A scroll handler is throttled to run at most once every 200 ms, and it runs at once on the first event. Scroll events arrive every 50 ms from 0 ms to 1,000 ms inclusive. How many times does the handler run?",
+    "options": [
+      "1",
+      "5",
+      "6",
+      "21"
+    ],
+    "answer": 2,
+    "explanation": "It runs at 0 ms and then on the first event at least 200 ms after each run: 0, 200, 400, 600, 800 and 1,000 ms, which is 6 runs out of 21 events."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A sports app should show the newest scores whenever the network works, and the last scores seen when it does not. Which service worker caching strategy fits?",
+    "options": [
+      "Network only",
+      "Network first, falling back to the cache",
+      "Cache only",
+      "Cache first, falling back to the network"
+    ],
+    "answer": 1,
+    "explanation": "Trying the network first gives the newest data when online, and the cached copy of the last good response covers the offline case. Cache first would keep showing old scores while online."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Yuki adds `loading=\"lazy\"` to every image on a landing page, including the large hero photo at the top. Which metric is most likely to get worse, and why?",
+    "options": [
+      "Cumulative Layout Shift, because a lazy image cannot be given a width and height",
+      "Time to First Byte, because the server must wait for the images",
+      "Largest Contentful Paint, because the hero photo starts downloading later",
+      "Interaction to Next Paint, because lazy images block clicks until they load"
+    ],
+    "answer": 2,
+    "explanation": "The hero photo is usually the largest element in the first viewport, and lazy loading holds its request back until layout shows it is visible. Lazy loading suits images below the fold only."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Which request header tells a server which compression formats the browser can decode?",
+    "options": [
+      "`Accept-Encoding`",
+      "`Accept`",
+      "`Transfer-Encoding`",
+      "`Content-Encoding`"
+    ],
+    "answer": 0,
+    "explanation": "The browser lists formats such as gzip and br in `Accept-Encoding`. The server names the one it used in the response header `Content-Encoding`."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "The page `/guide.html` is in the cache. The file is then changed on the server, and nothing else updates the cache. What does an online user get when opening `/guide.html`?\n```js\nself.addEventListener('fetch', (event) => {\n  event.respondWith(\n    caches.match(event.request).then((hit) => hit || fetch(event.request))\n  );\n});\n```",
+    "options": [
+      "The old copy at once, while the cache is updated in the background for next time",
+      "A network error, because the cached copy no longer matches the server",
+      "The new copy, because `fetch` runs whenever the device is online",
+      "The old cached copy, and the network is not contacted for it"
+    ],
+    "answer": 3,
+    "explanation": "This is cache first: `fetch` runs only when `caches.match` finds nothing. A hit is returned as it is, and no code here writes a newer copy into the cache."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A page registers a service worker on a user's very first visit, and the worker does not call `clients.claim()`. Do the later requests of that first page load pass through the worker's `fetch` handler?",
+    "options": [
+      "No; the page is controlled by the worker only from its next load",
+      "No; a worker controls pages only after the browser has been restarted",
+      "Yes, but only requests for images and scripts",
+      "Yes; every request made after registration passes through the worker"
+    ],
+    "answer": 0,
+    "explanation": "A page that loaded without a service worker stays uncontrolled for its whole life unless the worker claims it. The worker starts handling fetches from the next navigation."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Which statement about minifying and compressing a script is right?",
+    "options": [
+      "They do the same job, so applying both gains nothing over applying one",
+      "Compression shortens variable names, while minification packs the bytes for transfer",
+      "A minified file must be turned back into its original source before the browser can run it",
+      "Minified code runs as it is, while a compressed file must be decoded by the browser before it is parsed"
+    ],
+    "answer": 3,
+    "explanation": "Minification rewrites the source into shorter code that means the same and runs directly. Compression such as gzip encodes the bytes for the journey and is undone on arrival, so the two savings combine."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "An image has `sizes=\"(max-width: 600px) 100vw, 50vw\"` and candidates of 480w, 960w, 1280w and 1920w. The viewport is 1,000 CSS pixels wide and the device pixel ratio is 2. Which candidate is the smallest that supplies one image pixel per device pixel?",
+    "options": [
+      "The 960w file",
+      "The 1280w file",
+      "The 1920w file",
+      "The 480w file"
+    ],
+    "answer": 1,
+    "explanation": "The viewport is wider than 600 px, so the slot is 50vw = 500 CSS pixels, which is 500 x 2 = 1,000 device pixels. The 960w file falls just short, so 1280w is the smallest that is enough."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A `<picture>` element holds an AVIF `<source>`, then a WebP `<source>`, each with its `type`, and last an `<img>` pointing to a JPEG. A browser supports WebP and JPEG but not AVIF. What does it download?",
+    "options": [
+      "The WebP file and the JPEG file",
+      "Only the WebP file",
+      "Only the JPEG file",
+      "The AVIF file, which then fails to display"
+    ],
+    "answer": 1,
+    "explanation": "The browser takes the first source whose type it supports and skips the rest. It passes over AVIF, picks WebP, and never requests the JPEG fallback."
+  }
+]

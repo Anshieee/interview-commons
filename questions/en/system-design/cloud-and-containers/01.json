@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Consider this Dockerfile.\n```dockerfile\nFROM maven:3-eclipse-temurin-17\nWORKDIR /build\nCOPY pom.xml .\nRUN mvn dependency:go-offline\nCOPY src ./src\nRUN mvn package\n```\nThe table shows how long each line takes when it really runs; lines 1 and 2 and any step taken from the cache take no time.\n| Line | Time |\n| --- | --- |\n| 3 | 1 s |\n| 4 | 90 s |\n| 5 | 2 s |\n| 6 | 40 s |\nAfter one full build, Sofia changes one Java file under `src` and nothing else, then builds again on the same machine. How long does the second build take?",
+    "options": [
+      "133 s",
+      "132 s",
+      "42 s",
+      "40 s"
+    ],
+    "answer": 2,
+    "explanation": "`pom.xml` is unchanged, so lines 3 and 4 come from the cache. Line 5 sees new content, so it and line 6 run: 2 + 40 = 42 s."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A shop runs three replicas, and each keeps shopping carts only in its own memory. The load balancer picks a replica at random for every request. Mei adds an item, which is stored on one replica. What is the chance that her next two requests both reach the replica that holds her cart?",
+    "options": [
+      "1 in 3",
+      "1 in 9",
+      "1 in 6",
+      "2 in 3"
+    ],
+    "answer": 1,
+    "explanation": "Each request reaches the right replica with chance 1/3, independently. Both do so with chance 1/3 x 1/3 = 1/9, which is why such state belongs in a shared store."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "What is a container registry?",
+    "options": [
+      "A service that stores images so that machines can push and pull them",
+      "A database holding the log lines of every container",
+      "The file that lists the steps for building an image",
+      "The list of containers that are running on a host"
+    ],
+    "answer": 0,
+    "explanation": "A registry is the store and distribution point for images: build machines push images to it and servers pull them from it."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A service runs 4 replicas at an average CPU use of 90%. Its autoscaler aims for an average of 60% and picks the smallest replica count that brings the average to 60% or below, assuming that the total work stays the same and is shared evenly. How many replicas does it choose?",
+    "options": [
+      "8",
+      "6",
+      "5",
+      "7"
+    ],
+    "answer": 1,
+    "explanation": "The total work is 4 x 90 = 360 percent-of-a-replica. 360 / 60 = 6 replicas; with 5 the average would still be 72%."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A one-off task, such as a database migration, must be run against production. How does the twelve-factor method say to run it?",
+    "options": [
+      "As a one-off process that uses the same release, with the same code and configuration, as the running application",
+      "From a developer's laptop, with whichever version of the code is checked out there",
+      "Inside a web request, triggered by opening a hidden address",
+      "By typing the changes into the database by hand"
+    ],
+    "answer": 0,
+    "explanation": "Admin tasks should run in the same environment as the app's regular processes and against the same release. That way the task and the application cannot disagree about code or settings."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "An autoscaler keeps a service between 2 and 6 replicas and aims for 200 requests per second per replica. Traffic settles at 1,500 requests per second, shared evenly. Once scaling has finished, how many replicas run, and how many requests per second does each handle?",
+    "options": [
+      "7 replicas, about 214 each",
+      "8 replicas, 187.5 each",
+      "6 replicas, 200 each",
+      "6 replicas, 250 each"
+    ],
+    "answer": 3,
+    "explanation": "1,500 / 200 = 7.5, so 8 replicas would be wanted, but the maximum is 6. Six replicas share the traffic at 1,500 / 6 = 250 requests per second each, above the target."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Consider this Dockerfile.\n```dockerfile\nFROM node:20-slim\nWORKDIR /app\nCOPY . .\nRUN npm install\nCMD [\"node\", \"server.js\"]\n```\nWhenever Kwame changes a single line in `server.js`, the rebuild spends two minutes in `npm install`, although the list of packages has not changed. Why?",
+    "options": [
+      "`COPY . .` comes before it and its files changed, so that step misses the cache and every later step runs again",
+      "The `CMD` line names `server.js`, so an edit to that file reruns the Dockerfile from `FROM`",
+      "The base image is downloaded again on every build, which empties the cache",
+      "`RUN` steps are never cached; only `COPY` steps are"
+    ],
+    "answer": 0,
+    "explanation": "Once one step misses the cache, all the steps after it are rebuilt. Copying the whole project before installing packages ties the install to every source change."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Which kind of telemetry records one request's journey through several services as a tree of timed spans?",
+    "options": [
+      "A health check",
+      "A log line",
+      "A metric",
+      "A distributed trace"
+    ],
+    "answer": 3,
+    "explanation": "A trace follows a single request across services, with one span for each piece of work and its duration. Metrics are numbers summed up over many requests, and logs are separate event records."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A service is deployed in two availability zones and works as long as at least one zone is up. Each zone is up 99.9% of the time, and the zones fail independently. Counting zone failures only, what is the service's availability?",
+    "options": [
+      "99.99%",
+      "99.95%",
+      "99.9999%",
+      "99.8%"
+    ],
+    "answer": 2,
+    "explanation": "The service is down only when both zones are down: 0.001 x 0.001 = 0.000001. So it is up 1 - 0.000001 = 99.9999% of the time."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A load balancer spreads requests evenly over all healthy replicas. A service runs 19 replicas of version 1. Jamal wants a canary release: about 5% of requests should reach version 2. How many version 2 replicas should he add?",
+    "options": [
+      "5",
+      "10",
+      "1",
+      "2"
+    ],
+    "answer": 2,
+    "explanation": "With 1 new replica there are 20 in all, and it receives 1 / 20 = 5% of the requests. Adding 5 would give 5 / 24, about 21%."
+  }
+]

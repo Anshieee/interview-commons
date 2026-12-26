@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Carlos clicks \"Forgot password\" on a site, and the site emails him his existing password. What does this show about the site?",
+    "options": [
+      "It uses multi-factor authentication for account recovery",
+      "It keeps passwords in a form it can read, not as one-way hashes",
+      "It keeps passwords only in his browser and never on its servers",
+      "It hashes passwords with a salt and reversed the hash for him"
+    ],
+    "answer": 1,
+    "explanation": "A site that stores proper hashes cannot know the password, so it could only offer a reset. Being able to send the password back means the site, and anyone who breaks into it, can read every password."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "An attacker who knows Arjun's password triggers login approval prompts on his phone again and again at night, hoping he taps \"Approve\" to make them stop. Which change best counters this?",
+    "options": [
+      "Send the prompts by text message instead of through the app",
+      "Show each prompt for longer before it lapses",
+      "Require him to choose a longer password",
+      "Make him enter in the app a number shown on the login screen"
+    ],
+    "answer": 3,
+    "explanation": "With number matching, approving requires seeing the real login screen, which only the person logging in can see. A bare Approve button can be tapped by mistake or out of tiredness."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A team of 12 people uses symmetric encryption only, and every pair of people needs its own secret key that nobody else knows. How many keys does the team need in all?",
+    "options": [
+      "132",
+      "24",
+      "12",
+      "66"
+    ],
+    "answer": 3,
+    "explanation": "Each pair needs one key, and 12 people form 12 × 11 / 2 = 66 pairs. This fast growth is the key-distribution problem that public-key methods ease."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "An OAuth client puts a random `state` value in its authorization request and, when the browser comes back, checks that the same value is returned. What does this check defend against?",
+    "options": [
+      "A forged return that ties the attacker's authorization to the victim's session",
+      "The user approving the request with a weak password",
+      "An eavesdropper reading the access token on the network",
+      "The authorization server issuing a token with too many scopes"
+    ],
+    "answer": 0,
+    "explanation": "Without the check, an attacker can make a victim's browser open the client's return address with the attacker's own code, which is request forgery against the flow. A value tied to the user's session shows that the return answers a request this browser really started."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Why is a deliberately slow function such as bcrypt or Argon2 preferred to one fast SHA-256 for storing passwords?",
+    "options": [
+      "Its output is longer, so two passwords can never give the same hash",
+      "Its output can be turned back into the password when a user forgets it",
+      "Each guess costs an attacker far more, while one login stays quick enough",
+      "A fast hash gives a different output each time for the same password"
+    ],
+    "answer": 2,
+    "explanation": "After a leak, attackers guess passwords offline, and their speed is set by the cost of one hash. A tunable slow function cuts that speed by orders of magnitude, while a real login pays the cost only once."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Besides a per-user salt, a design mixes one extra secret value into every password before hashing. That value is kept in the application server's configuration, not in the database. What does it add?",
+    "options": [
+      "A stolen copy of the database alone is not enough to test guesses",
+      "The hash function no longer needs to be slow",
+      "Two users with the same password now receive different hashes",
+      "Forgotten passwords can now be recovered by the server"
+    ],
+    "answer": 0,
+    "explanation": "The extra secret, often called a pepper, is not in the database, so a database dump alone is not enough to start guessing. Making equal passwords hash differently is already the salt's job."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "In a properly built OAuth authorization code flow, where does the user enter their password when asked to sign in?",
+    "options": [
+      "Only on the authorization server's own login page",
+      "In the redirect address that returns the browser to the client",
+      "On the resource server, along with each API call",
+      "In the client application, which forwards it to the authorization server"
+    ],
+    "answer": 0,
+    "explanation": "The point of the flow is that the client never sees the password. The user signs in to the authorization server directly, and the client receives only a code and then tokens."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Hana pastes a signed (not encrypted) JSON Web Token into a decoder. She does not know the signing key. What can she read?",
+    "options": [
+      "Only the header",
+      "The header, the payload and the signing key",
+      "The header and the payload in full",
+      "Nothing at all"
+    ],
+    "answer": 2,
+    "explanation": "The header and payload are only Base64url-encoded, which needs no key to reverse. The signature protects them from change, not from being read, and the key is not in the token."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A login service signs tokens with HS256, an HMAC, and gives the key to twenty other services so that they can check tokens. One of the twenty is broken into. What is the consequence?",
+    "options": [
+      "Nothing, since a key used for checking cannot produce signatures",
+      "The intruder can create valid tokens for any user",
+      "Only tokens meant for the broken service can be forged",
+      "The intruder can read tokens but cannot create valid ones"
+    ],
+    "answer": 1,
+    "explanation": "With an HMAC the key that verifies is the key that signs. Every service holding it can forge tokens, so one breach compromises the whole system; an asymmetric algorithm avoids this."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A site stores every user's password encrypted with AES under one key that sits on the application server. Why is this worse than a salted, slow hash?",
+    "options": [
+      "Encrypted passwords cannot be compared at login",
+      "Encryption makes all users' passwords look identical in storage",
+      "Whoever obtains that key recovers every password at once",
+      "AES ciphertext is easier to guess than a hash"
+    ],
+    "answer": 2,
+    "explanation": "Encryption is reversible by design, so the passwords are only as safe as one key that the server must keep at hand. With salted slow hashes even a full breach forces the attacker to guess each password separately."
+  }
+]

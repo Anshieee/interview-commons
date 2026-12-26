@@ -1,0 +1,65 @@
+[
+  {
+    "id": 1,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "In a Python interview, should you use collections.Counter or count with a plain dictionary?",
+    "explanation": "Counter counts all items in one line, is well tested, and offers useful extras like most_common and subtraction of counts. A plain dictionary with a loop takes a few more lines but shows the interviewer exactly how counting works, including the get with a default of zero. Both are O(n) time and O(k) memory for k distinct items, so the choice is not about speed. Many interviewers are happy with Counter if you can explain what it does inside; some want the manual version to see basic skill. I would use Counter, say in one sentence that it is a hash map from item to count, and switch to a manual loop if asked."
+  },
+  {
+    "id": 2,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "What do *args and **kwargs mean in a Python function definition?",
+    "explanation": "The single star collects any extra positional arguments into a tuple, and the double star collects any extra keyword arguments into a dictionary. The names args and kwargs are only a convention; it is the stars that matter. They let a function accept a flexible number of arguments, and they are essential in wrappers and decorators that must pass arguments through unchanged. The same stars work in the other direction at a call site: f(*values, **options) unpacks a list and a dictionary into separate arguments."
+  },
+  {
+    "id": 3,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "A Python service that does heavy number crunching in eight threads runs no faster than with one thread. What is the likely cause, and what would you change?",
+    "explanation": "In CPython the Global Interpreter Lock allows only one thread to run Python bytecode at a time, so pure Python CPU work in threads takes turns on one core instead of running in parallel. Threads still help for I/O-bound work because the lock is released while a thread waits on a socket or a file. For CPU-bound work the usual fix is multiprocessing or a ProcessPoolExecutor, which runs separate interpreters on separate cores at the cost of extra memory and of pickling data between processes. Another option is to push the hot loop into NumPy or a C extension, which releases the lock while it works. I would first confirm the cause with a profiler and by watching that only one core is busy."
+  },
+  {
+    "id": 4,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "You are storing ten million small records in Python and memory use is far higher than you expected. Why are Python objects so large, and what design would you choose to reduce memory?",
+    "explanation": "Every Python object carries a header with a reference count and a type pointer, and each int or float is a separate object of around 24 to 28 bytes on a 64-bit build. A normal class instance also has a per-instance __dict__, which is a hash table that can take a hundred bytes or more on its own. Defining __slots__ removes that dict and stores the fields in fixed places, often cutting memory per instance by half or more. For many records of the same shape, a columnar store such as NumPy arrays or the array module keeps raw numbers packed in one block, which is far smaller and faster to scan. The cost of __slots__ is that you cannot add new attributes on the fly, and columnar arrays make single-record updates less convenient."
+  },
+  {
+    "id": 5,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "A junior writes grid = [[0] * 3] * 3, sets grid[0][0] = 1, and finds that the first element of every row became 1. Explain what happened and the correct way to build the grid.",
+    "explanation": "Multiplying a list repeats references, not copies, so the outer list holds three references to the very same inner list. Changing grid[0][0] changes that single inner list, and all three rows show it because they are one object. The inner [0] * 3 is fine because integers are immutable, so sharing them is harmless. The correct form is a comprehension, [[0] * 3 for _ in range(3)], which runs the inner expression three times and creates three separate lists. You can check it quickly with id(grid[0]) == id(grid[1]), which is True in the broken version."
+  },
+  {
+    "id": 6,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is a context manager in Python, and why do we use the with statement?",
+    "explanation": "A context manager is an object that defines what happens on entering and leaving a block, through the __enter__ and __exit__ methods. The with statement guarantees that the exit step runs even if the block raises an exception, so resources are always released. The common example is with open(path) as f, which closes the file automatically; the same idea is used for locks, database transactions and network connections. Without it you would need try and finally blocks everywhere, and forgetting one leaks files or leaves locks held."
+  },
+  {
+    "id": 7,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What does grid = [[0] * 3] * 3 create in Python, and why does changing grid[0][0] change the other rows too?",
+    "explanation": "The inner expression creates one list of three zeros, and the outer * 3 copies the reference to that same list three times rather than making three new lists. So grid holds three pointers to a single row, and writing grid[0][0] = 1 shows up as 1 in every row. Multiplying a list of integers is safe because integers are immutable, but multiplying a list of lists only copies references. The correct way is a comprehension such as [[0] * 3 for _ in range(3)], which runs the inner expression three times and builds three independent rows."
+  },
+  {
+    "id": 8,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is the difference between a shallow copy and a deep copy in Python, and when does a shallow copy surprise you?",
+    "explanation": "A shallow copy, made with list(x), x[:], x.copy() or copy.copy, builds a new outer container but fills it with references to the same inner objects. A deep copy, made with copy.deepcopy, walks the whole structure recursively and copies every nested object as well. The surprise comes with nested mutable data: if you shallow-copy a list of lists and then append to an inner list, the change appears in both copies because they share that inner list. A deep copy avoids this but costs more time and memory, since it visits every object and keeps a memo table to handle shared and cyclic references."
+  },
+  {
+    "id": 9,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "In Python, which of these are not O(1): list.append, list.pop(0), x in a list, x in a set, and len of a list? Why does it matter?",
+    "explanation": "list.append is amortized O(1) and len is O(1) because the length is stored. list.pop(0) is O(n), because every remaining element shifts one place left, and x in a list is O(n), because it scans the list. x in a set is O(1) on average thanks to hashing. This matters because code that looks linear can quietly become quadratic: using a list as a queue with pop(0), or checking membership in a list inside a loop, gives O(n squared) on large inputs. The fixes are collections.deque for queues, with O(1) popleft, and a set for membership tests."
+  }
+]

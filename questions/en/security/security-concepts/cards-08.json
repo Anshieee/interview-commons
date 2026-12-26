@@ -1,0 +1,72 @@
+[
+  {
+    "id": 1,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "A small office uses one shared Wi-Fi password for all staff. An employee leaves on bad terms. What is the risk, and what would a better setup look like?",
+    "explanation": "With WPA2-Personal everyone shares the same key, so the former employee can still join the network until the password is changed on every device, which few offices actually do. Anyone who knows the shared password and captures a device's handshake can also decrypt that device's traffic, so it offers little protection between staff. A better setup is WPA2- or WPA3-Enterprise with 802.1X, where each person logs in with their own account through a RADIUS server, so access is removed by disabling one account. If that is too heavy for a small office, the minimum is to change the shared password whenever someone leaves, use WPA3 where devices support it, and put guests on a separate network."
+  },
+  {
+    "id": 2,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "What is the difference between a virus, a worm and a trojan?",
+    "explanation": "A virus attaches itself to a legitimate file or program and spreads when that file is run or shared, so it needs human action. A worm is a standalone program that spreads by itself across a network, usually by exploiting a vulnerability, and can infect many machines very quickly. A trojan disguises itself as useful software, such as a free tool or a cracked game, and tricks the user into installing it, after which it carries out its hidden purpose. These categories describe how the malware spreads, and one piece of malware can combine them."
+  },
+  {
+    "id": 3,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "Both AES-GCM and ChaCha20-Poly1305 are offered by modern TLS. Why do both exist, and which is better on a cheap phone?",
+    "explanation": "Both are authenticated encryption schemes, meaning they encrypt the data and also detect any tampering, so security-wise either is a good choice. AES-GCM is extremely fast on processors that have AES hardware instructions, which nearly all modern laptops, servers and recent phones do. On a cheap or old phone without those instructions, software AES is slow and harder to write without timing leaks, while ChaCha20 uses only additions, rotations and XORs, so it runs fast and in constant time in plain software. That is why servers usually prefer AES-GCM but let a client that signals it has no AES hardware choose ChaCha20-Poly1305. Both share one rule: never reuse a nonce with the same key."
+  },
+  {
+    "id": 4,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "What is a Slowloris attack, and how do you defend against it?",
+    "explanation": "Slowloris is a low-bandwidth denial-of-service attack against web servers. The attacker opens many connections and sends HTTP request headers extremely slowly, for example one header line every ten seconds, so each request is never complete. A server that dedicates a thread or process to each connection keeps all of them waiting, and once its connection limit is used up, real users cannot get in, even though the attacker sends very little traffic. Defences include strict timeouts for receiving headers and body, limiting connections per IP, and using event-driven servers or a reverse proxy like Nginx in front, which can hold many idle connections cheaply and only pass complete requests to the application."
+  },
+  {
+    "id": 5,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "A security researcher reports that they could take over shop.yourcompany.com, a subdomain you stopped using months ago. How is that possible, and how do you prevent it?",
+    "explanation": "This is a subdomain takeover. The DNS record still points, usually through a CNAME, to a cloud resource such as a storage bucket, hosting app or CDN endpoint that was deleted. On many platforms anyone can create a new resource with that same name, and then the abandoned subdomain serves the attacker's content under the company's trusted name, which helps phishing and can even steal cookies scoped to the parent domain. The immediate fix is to delete the dangling DNS record. To prevent it, remove DNS records before or together with the resource they point to, keep an inventory of all subdomains, and run a regular scan that flags records pointing at services that no longer exist."
+  },
+  {
+    "id": 6,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "JWTs are stateless, so how do you log a user out or block a stolen token before it expires?",
+    "explanation": "A server that only checks a JWT's signature and expiry has no way to know that a token was cancelled, which is the main weakness of stateless tokens. The usual answer is to keep access tokens short-lived, for example ten to fifteen minutes, and to keep the long-lived refresh token in a server-side store where it can be deleted on logout. For immediate blocking you can keep a deny list of token IDs, the jti claim, in a fast store like Redis until their natural expiry. Another approach is to store a token version number on the user record and reject tokens carrying an older version, which logs the user out of every device at once. All of these bring back a small lookup, so the honest answer is that real revocation always needs some server state."
+  },
+  {
+    "id": 7,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "What is the difference between a DoS and a DDoS attack?",
+    "explanation": "A denial-of-service attack tries to make a service unavailable to real users by exhausting its bandwidth, memory, connections or processing. In a DoS attack the traffic comes from one source, so blocking that source often stops it. In a distributed DoS, the traffic comes from thousands of machines at once, usually a botnet of infected computers and devices, so blocking single addresses does not work. Defences include rate limiting, filtering by the internet provider, spreading load across a CDN, and specialised traffic-scrubbing services."
+  },
+  {
+    "id": 8,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is the difference between a vulnerability assessment and a penetration test?",
+    "explanation": "A vulnerability assessment scans systems, usually with automated tools, to find and list as many known weaknesses as possible and rank them by severity. A penetration test goes further: a tester actively tries to exploit weaknesses, often chaining several together, to show what a real attacker could achieve, such as reaching sensitive data. An assessment is broad and repeatable, while a penetration test is deeper and shows real impact. Both must be done only with written permission and an agreed scope, because testing systems without authorisation is illegal."
+  },
+  {
+    "id": 9,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "What is the principle of least privilege?",
+    "explanation": "The principle of least privilege says every user, program and service should have only the permissions it needs to do its job, and nothing more. If an account or component is compromised, the damage is limited to what it was allowed to do. For example, a web application should connect to its database with an account that can read and write its own tables but cannot drop tables or create users. Permissions should also be reviewed and removed when people change roles, because unused access tends to pile up over time."
+  },
+  {
+    "id": 10,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is an insecure direct object reference, and how do you prevent it?",
+    "explanation": "An insecure direct object reference is a broken access control flaw where an application uses an identifier from the request, such as an invoice number in a URL, without checking that the current user may access that object. An attacker simply changes the number and reads or edits other people's data. The fix is to check authorisation on the server for every request, confirming that the requested object belongs to, or is shared with, the logged-in user. Using random identifiers makes guessing harder, but it is not a replacement for the access check."
+  }
+]

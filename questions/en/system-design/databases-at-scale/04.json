@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A school system has students, courses and teachers linked by many-to-many relationships, and its reports join all three. The team moves it from a relational database to a document store \"for scale\", though the data fits easily on one server. What problem should they expect?",
+    "options": [
+      "The document store refuses writes that lack a fixed schema",
+      "Joins move into application code, or data is duplicated across documents",
+      "Documents cannot hold lists, so enrolments cannot be stored",
+      "Reading one student's own record becomes much slower"
+    ],
+    "answer": 1,
+    "explanation": "Document stores suit data that forms self-contained trees. Many-to-many data either has to be joined by the application, one query after another, or copied into several documents that must then be kept in step."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A table has one composite index on `(tenant_id, created_at)`. Which query can NOT use that index to narrow its search efficiently?",
+    "options": [
+      "`WHERE tenant_id = 7 ORDER BY created_at`",
+      "`WHERE created_at >= '2024-01-01'`",
+      "`WHERE tenant_id = 7 AND created_at >= '2024-01-01'`",
+      "`WHERE tenant_id = 7`"
+    ],
+    "answer": 1,
+    "explanation": "A composite index is sorted by its first column, then by the second within each first value. A filter on `created_at` alone matches entries scattered through the whole index, so there is no single range to seek to; the other three all start from `tenant_id`."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A business software service shards by `tenant_id`. One tenant alone holds 40% of all rows, so its shard is far larger and busier than the rest. What is the usual remedy?",
+    "options": [
+      "Switch every tenant to sharding by the row's creation date",
+      "Move that tenant to its own shard and keep `tenant_id` for the rest",
+      "Add the same number of read replicas to every shard",
+      "Send each new row to a shard chosen at random"
+    ],
+    "answer": 1,
+    "explanation": "The key is fine for the many small tenants; the trouble is one oversized key. Isolating that tenant on dedicated hardware (and splitting its data further if needed) removes the skew without scattering every other tenant's rows."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Each key is stored on N = 5 replicas and writes wait for W = 2 acknowledgements. What is the smallest R for which every read is sure to contact a replica holding the latest acknowledged write?",
+    "options": [
+      "5",
+      "3",
+      "4",
+      "2"
+    ],
+    "answer": 2,
+    "explanation": "The read and write sets must overlap, so W + R > N: 2 + R > 5 gives R of at least 4. With R = 3 a read could hit exactly the three replicas the write missed."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A service creates an order row and commits; then, in a second, separate transaction, it stores the request's idempotency key. It crashes between the two commits, and the client retries with the same key. What happens, and what is the fix?",
+    "options": [
+      "A second order is created; write the order and the key in one transaction",
+      "The retry is rejected; store the key before the order in its own transaction",
+      "The first order is rolled back; nothing needs fixing",
+      "The retry returns the first order; nothing needs fixing"
+    ],
+    "answer": 0,
+    "explanation": "After the crash the order exists but its key was never stored, so the retry finds no key and creates another order. Writing the business change and the key in the same transaction means they commit or fail together."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "To avoid a join, a forum stores `author_name` in every post row as well as in the `users` table. Dara, who has written 40,000 posts, changes her name. What does the denormalised design now require?",
+    "options": [
+      "Deleting her posts and inserting them again under a new id",
+      "Nothing: a post row takes the name from `users` when it is read",
+      "Rebuilding the primary-key index of the `users` table",
+      "Updating her user row and 40,000 post rows, or old names remain"
+    ],
+    "answer": 3,
+    "explanation": "The name now exists in 40,001 places. One logical change becomes 40,000 extra row updates, and until they finish (or if they are skipped) some posts show the old name."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Hiro keeps orders in a plain key-value store, with `order_id` as the key and the order as an opaque value. A new screen needs \"all orders whose status is late\". What is the difficulty?",
+    "options": [
+      "A key-value store cannot hold two orders with the same status",
+      "Lookups by key become slower once the values contain a status",
+      "The store finds data only by key, so he must scan it all or keep his own index",
+      "The values must first be converted into relational rows"
+    ],
+    "answer": 2,
+    "explanation": "A plain key-value store knows nothing about what is inside a value. Any question other than \"give me the value for this key\" means reading every value, or maintaining a second structure such as a list of late order ids."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Four tables each join to some reference data. Which is the best candidate for copying the joined data into the table itself?\n| Table | Reads per write | Joined data changes |\n| --- | --- | --- |\n| W | 1,000 | about once a year |\n| X | 1,000 | many times a second |\n| Y | 2 | about once a year |\n| Z | 1 | many times a second |",
+    "options": [
+      "Y",
+      "Z",
+      "X",
+      "W"
+    ],
+    "answer": 3,
+    "explanation": "Denormalising pays when reads far outnumber writes, so the saved joins matter, and when the copied data rarely changes, so there is little to keep in step. Only W has both."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "An app reads from the leader for 1 second after a user's own write and from followers after that. Replication lag is usually 200 ms but reaches 2.5 seconds during backups. Elena saves a change during a backup and reloads 1.5 seconds later. What can she see?",
+    "options": [
+      "Possibly her old data, since a follower may still be up to 2.5 seconds behind",
+      "An error, since the follower detects that the leader window has passed",
+      "Always her new data, since the 1-second window has covered the write",
+      "Always her old data, until the backup has finished"
+    ],
+    "answer": 0,
+    "explanation": "At 1.5 seconds the read goes to a follower, which may be as much as 2.5 seconds behind and so may not have the change. The leader window must be longer than the worst lag, or the read must check the follower's position."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A strict-quorum store keeps one replica of each key in each of zones A, B and C (N = 3), with W = 2 and R = 2. Zone C is cut off from A and B. Nadia's client can reach only zone C; Hugo's can reach A and B. What happens to their writes?",
+    "options": [
+      "Nadia's succeed; Hugo's fail, because zone C holds the newest data",
+      "Both fail until all three zones can talk to each other again",
+      "Hugo's succeed; Nadia's fail, because she can reach only one replica",
+      "Both succeed, and the replicas are reconciled after the partition heals"
+    ],
+    "answer": 2,
+    "explanation": "A write needs 2 acknowledgements. Hugo reaches two replicas, so his writes succeed; Nadia reaches one, so hers are refused. The store stays consistent and is unavailable only on the minority side."
+  }
+]

@@ -1,0 +1,194 @@
+[
+  {
+    "id": 1,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "A JavaScript class guards its balance behind a private field.\n```js\nclass Account {\n  #balance = 0;\n  deposit(n) {\n    if (n <= 0) throw new RangeError(\"bad amount\");\n    this.#balance += n;\n    return this;\n  }\n  get balance() {\n    return this.#balance;\n  }\n}\nconst acc = new Account();\n```\nWhich of these are true?",
+    "options": [
+      "`Object.keys(acc)` includes `\"balance\"`",
+      "`acc.deposit(5).deposit(10).balance` is 15",
+      "`acc.deposit(-1)` throws a `RangeError`",
+      "`\"balance\" in acc` is `true`",
+      "After `acc.balance = 100;` in non-strict code, `acc.balance` is 100",
+      "`acc.deposit(3) === acc` is `true`"
+    ],
+    "answer": [
+      1,
+      2,
+      3,
+      5
+    ],
+    "explanation": "`deposit` returns `this`, so calls can be chained, and it is the only way to change the private field. `balance` is a getter on the prototype with no setter: `in` finds it, `Object.keys` does not list it, and assigning to it changes nothing."
+  },
+  {
+    "id": 2,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "A Python class stores one attribute with two leading underscores and one with a single underscore.\n```python\nclass Vault:\n    def __init__(self):\n        self.__code = 42\n        self._hint = \"x\"\n\nv = Vault()\n```\nThe lines below are run outside the class. Which of these are true?",
+    "options": [
+      "After `v.__code = 1`, `v._Vault__code` is still 42",
+      "`\"_Vault__code\" in v.__dict__` is `True`",
+      "`v._hint` raises `AttributeError`",
+      "`v.__code` raises `AttributeError`",
+      "`v._Vault__code` is 42",
+      "`v.__code = 1` raises `AttributeError`"
+    ],
+    "answer": [
+      0,
+      1,
+      3,
+      4
+    ],
+    "explanation": "Inside the class body `__code` is rewritten to `_Vault__code`, so that is the name the object really holds. Outside the class no rewriting happens: reading `v.__code` fails, and assigning it just creates a separate attribute. A single underscore is only a convention."
+  },
+  {
+    "id": 3,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "A Python abstract base class has two subclasses.\n```python\nfrom abc import ABC, abstractmethod\n\nclass Exporter(ABC):\n    @abstractmethod\n    def export(self, rows): ...\n\n    def name(self):\n        return type(self).__name__\n\nclass Csv(Exporter):\n    def export(self, rows):\n        return \",\".join(rows)\n\nclass Broken(Exporter):\n    pass\n```\nWhich of these are true?",
+    "options": [
+      "`Exporter()` raises `TypeError`",
+      "`Csv().name()` returns `\"Csv\"`",
+      "`isinstance(Csv(), Exporter)` is `False`",
+      "The `class Broken` statement itself raises `TypeError`",
+      "`Broken()` raises `TypeError`",
+      "`Csv().export([\"a\", \"b\"])` returns `\"a,b\"`"
+    ],
+    "answer": [
+      0,
+      1,
+      4,
+      5
+    ],
+    "explanation": "A class with an abstract method left unimplemented can be defined but not instantiated, which rules out both `Exporter()` and `Broken()`. `Csv` supplies `export`, so it can be created, and it inherits the ordinary method `name`."
+  },
+  {
+    "id": 4,
+    "kind": "multi",
+    "difficulty": 1,
+    "text": "A `Car` is given an `Engine` when it is created.\n```python\nclass Engine:\n    def start(self):\n        return \"vroom\"\n\nclass Car:\n    def __init__(self, engine):\n        self.engine = engine\n\n    def start(self):\n        return self.engine.start()\n```\nWhich of these are true of this design?",
+    "options": [
+      "`isinstance(Car(Engine()), Engine)` is `True`",
+      "`Car(Engine()).start()` returns `\"vroom\"`",
+      "`Car` holds an `Engine` (composition) and passes the call on to it",
+      "Any object with a `start()` method can be passed as `engine` without changing `Car`",
+      "`Car` gets its `start` method by inheriting from `Engine`"
+    ],
+    "answer": [
+      1,
+      2,
+      3
+    ],
+    "explanation": "`Car` does not inherit from `Engine`; it keeps one in an attribute and delegates `start` to it, which is composition. Because it relies only on the object having a `start()` method, any such object will do."
+  },
+  {
+    "id": 5,
+    "kind": "multi",
+    "difficulty": 1,
+    "text": "A Python class has one class attribute and one instance attribute.\n```python\nclass Dog:\n    legs = 4\n\n    def __init__(self, name):\n        self.name = name\n\n    def speak(self):\n        return self.name + \" barks\"\n\nd = Dog(\"Rex\")\n```\nWhich of these are true?",
+    "options": [
+      "`Dog()` creates a dog whose name is `None`",
+      "`Dog.name` raises `AttributeError`",
+      "`d.speak()` and `Dog.speak(d)` return the same string",
+      "`d.speak`, with no brackets, evaluates to `\"Rex barks\"`"
+    ],
+    "answer": [
+      1,
+      2
+    ],
+    "explanation": "Calling a method on an instance passes that instance as `self`, which is the same as calling it on the class with the instance as argument. `name` exists only on instances, never on the class, `__init__` requires a name, and `d.speak` without brackets is the method object itself."
+  },
+  {
+    "id": 6,
+    "kind": "multi",
+    "difficulty": 1,
+    "text": "A Python class defines `__repr__` but not `__str__`.\n```python\nclass Tag:\n    def __init__(self, n):\n        self.n = n\n\n    def __repr__(self):\n        return f\"Tag({self.n})\"\n\nt = Tag(3)\n```\nWhich of these are true?",
+    "options": [
+      "`print(t)` shows the default text that starts with `<` and gives a memory address",
+      "`str(t)` is `\"Tag(3)\"`",
+      "`t == Tag(3)` is `True`",
+      "`str([t])` is `\"[Tag(3)]\"`"
+    ],
+    "answer": [
+      1,
+      3
+    ],
+    "explanation": "When a class has no `__str__`, `str` and `print` fall back to `__repr__`, and containers always show their items with `__repr__`. Equality is a separate matter: without `__eq__`, two different objects are not equal."
+  },
+  {
+    "id": 7,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "A Python subclass extends its parent's constructor.\n```python\nclass Base:\n    def __init__(self):\n        self.tags = [\"base\"]\n\n    def describe(self):\n        return \"/\".join(self.tags)\n\nclass Child(Base):\n    def __init__(self):\n        super().__init__()\n        self.tags.append(\"child\")\n```\nWhich of these are true?",
+    "options": [
+      "Without the `super().__init__()` line, `Child()` would raise `AttributeError`",
+      "`issubclass(Base, Child)` is `True`",
+      "`Child().describe()` returns `\"base/child\"`",
+      "`Child` overrides `describe`"
+    ],
+    "answer": [
+      0,
+      2
+    ],
+    "explanation": "`Child` inherits `describe` unchanged and only extends `__init__`, calling the parent's version first so that `tags` exists before it appends. Leave that call out and `self.tags` is missing. A child is a kind of its base, not the other way round."
+  },
+  {
+    "id": 8,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "A `Signup` object is handed the object that sends its mail.\n```js\nclass Mailer {\n  send(to, body) {\n    return \"sent:\" + to;\n  }\n}\nclass Signup {\n  constructor(mailer) {\n    this.mailer = mailer;\n  }\n  register(email) {\n    return this.mailer.send(email, \"Welcome\");\n  }\n}\nconst fake = { send: (to) => \"fake:\" + to };\n```\nWhich of these are true?",
+    "options": [
+      "`Signup` receives its collaborator through the constructor, which is dependency injection",
+      "`new Signup(fake).register(\"a@b.c\")` returns `\"fake:a@b.c\"`",
+      "`register` works only if the object passed in is an instance of `Mailer`",
+      "`new Signup(new Mailer()).register(\"a@b.c\")` returns `\"sent:a@b.c\"`",
+      "To use a different mailer, the code of `Signup` has to be edited"
+    ],
+    "answer": [
+      0,
+      1,
+      3
+    ],
+    "explanation": "`Signup` does not create its mailer; it is passed one and only calls `send` on it, so any object with a `send` method will do. That is dependency injection, and it lets a test pass in a fake with no change to `Signup`."
+  },
+  {
+    "id": 9,
+    "kind": "multi",
+    "difficulty": 3,
+    "text": "A JavaScript class has a static factory method, and a subclass calls `super`.\n```js\nclass A {\n  greet() {\n    return \"A\";\n  }\n  static make() {\n    return new this();\n  }\n}\nclass B extends A {\n  greet() {\n    return \"B\" + super.greet();\n  }\n}\n```\nWhich of these are true?",
+    "options": [
+      "`new B().make` is `undefined`",
+      "`A.make().greet()` returns `\"BA\"`",
+      "`Object.getPrototypeOf(B) === A` is `true`",
+      "`B.make() instanceof B` is `true`",
+      "`B.make().greet()` returns `\"BA\"`",
+      "`Object.hasOwn(B, \"make\")` is `true`"
+    ],
+    "answer": [
+      0,
+      2,
+      3,
+      4
+    ],
+    "explanation": "Static methods are inherited by the subclass itself, through its prototype chain, and are not available on instances. Called as `B.make()`, `this` is `B`, so `new this()` builds a `B`, whose `greet` adds `B` in front of the parent's `A`."
+  },
+  {
+    "id": 10,
+    "kind": "multi",
+    "difficulty": 3,
+    "text": "Four Python classes form a diamond, and two of them call `super()`.\n```python\nclass A:\n    def who(self):\n        return \"A\"\n\nclass B(A):\n    def who(self):\n        return \"B\" + super().who()\n\nclass C(A):\n    def who(self):\n        return \"C\" + super().who()\n\nclass D(B, C):\n    pass\n```\nWhich of these are true?",
+    "options": [
+      "`D().who()` runs `A.who` twice",
+      "`D().who()` returns `\"BCA\"`",
+      "`D().who()` returns `\"BA\"`",
+      "`[c.__name__ for c in D.__mro__]` is `[\"D\", \"B\", \"C\", \"A\", \"object\"]`",
+      "`B().who()` returns `\"BA\"`"
+    ],
+    "answer": [
+      1,
+      3,
+      4
+    ],
+    "explanation": "`super()` follows the method resolution order of the object's own class, not of the class the method is written in. For a `D` that order is D, B, C, A, so `super()` inside `B.who` reaches `C.who`, and `A.who` runs once at the end; for a plain `B` it goes straight to `A`."
+  }
+]

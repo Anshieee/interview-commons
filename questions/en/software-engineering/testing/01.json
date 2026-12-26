@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Dmitri and Sofia both test `place_order()`, which asks an inventory object whether an item is in stock. Dmitri makes `in_stock()` return true and asserts that the returned order has the status `CONFIRMED`. Sofia asserts that `in_stock` was called exactly once. Later the code is changed to check stock a second time just before saving, so `in_stock` is now called twice; orders come out exactly as before. Which test fails after the change?",
+    "options": [
+      "Both, because the inventory object is used differently",
+      "Only Sofia's, because it checks how the work is done rather than what comes out",
+      "Neither, because the result seen from outside is unchanged",
+      "Only Dmitri's, because his stand-in is now called twice"
+    ],
+    "answer": 1,
+    "explanation": "Dmitri's stand-in answers true however often it is asked, and the order is still confirmed. Sofia's test fixed the number of calls, a detail of the implementation, so it breaks although nothing a user sees has changed."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A PIN must be exactly 6 characters, all of them digits. A tester already has tests for PINs that are too short and too long. Which input covers an invalid partition that is still untested?",
+    "options": [
+      "`1234567`",
+      "`000000`",
+      "`12345`",
+      "`12a456`"
+    ],
+    "answer": 3,
+    "explanation": "`12a456` has the right length but holds a character that is not a digit, a separate reason for rejection. The 5- and 7-character inputs repeat the length partitions, and `000000` is valid."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "The rule is: 1 to 9 items earn no discount, 10 to 49 items earn 5 percent, and 50 or more earn 10 percent.\n```python\ndef discount(qty):\n    if qty < 10:\n        return 0\n    if qty <= 50:\n        return 5\n    return 10\n```\nWhich quantity makes the code disagree with the rule?",
+    "options": [
+      "49",
+      "51",
+      "50",
+      "10"
+    ],
+    "answer": 2,
+    "explanation": "For 50 the rule gives 10 percent, but `50 <= 50` is true, so the code returns 5. At 10, 49 and 51 the code and the rule agree."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "```python\ndef test_sum():\n    assert round(0.1 + 0.2, 2) == 0.3   # check 1\n    assert 0.1 + 0.2 == 0.3             # check 2\n```\nWhat happens when this test runs?",
+    "options": [
+      "Check 1 fails, because `round` returns a string",
+      "Both checks pass",
+      "Check 1 fails and check 2 is never run",
+      "Check 1 passes and check 2 fails, because the binary sum is slightly more than 0.3"
+    ],
+    "answer": 3,
+    "explanation": "In binary floating point `0.1 + 0.2` is `0.30000000000000004`, which is not equal to `0.3`. Rounding to two places first gives `0.3`, so only the exact comparison fails."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "The code under test reads and writes a key-value cache many times within one test, and later reads must see earlier writes. Which test double fits best?",
+    "options": [
+      "A mock with a strict expectation written for every single call",
+      "A fake: a small in-memory cache that really stores and returns values",
+      "A dummy that is passed in but never used",
+      "A stub whose `get` always returns the same fixed value"
+    ],
+    "answer": 1,
+    "explanation": "The code needs a collaborator that behaves like a cache, and a fake does exactly that with little effort. A fixed-answer stub cannot reflect earlier writes, and expectations for every call tie the test to the exact sequence of calls."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A function takes a `logger` argument, but the path Freya is testing never touches it. She passes an empty object only so that the call has the right number of arguments. Which kind of test double is that object?",
+    "options": [
+      "Dummy",
+      "Stub",
+      "Fake",
+      "Mock"
+    ],
+    "answer": 0,
+    "explanation": "A dummy is passed around but never used; it only fills a parameter. It supplies no answers (as a stub does), has no working logic (as a fake has) and checks nothing (as a mock does)."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "```python\ndef grade(score):\n    if score >= 90:\n        return \"A\"\n    if score >= 75:\n        return \"B\"\n    if score >= 60:\n        return \"C\"\n    return \"F\"\n```\nThe tests call `grade(95)` and `grade(80)`. Each `if` has two outcomes, true and false, so there are six in all. What is the branch coverage?",
+    "options": [
+      "50%",
+      "100%",
+      "33%",
+      "67%"
+    ],
+    "answer": 0,
+    "explanation": "`grade(95)` makes the first condition true. `grade(80)` makes the first false and the second true. That is 3 of the 6 outcomes, or 50%; the third condition is never reached."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Bao replaces the database repository in his tests with a class that keeps records in a dictionary in memory. It really saves, finds and deletes records, but it would never be used in production. Which kind of test double is this?",
+    "options": [
+      "Fake",
+      "Dummy",
+      "Mock",
+      "Stub"
+    ],
+    "answer": 0,
+    "explanation": "A fake is a working but simplified implementation, such as an in-memory store. A stub would only return fixed answers, and a dummy would do nothing at all."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "```python\nimport unittest\n\nclass TestParse(unittest.TestCase):\n    def test_bad_input(self):\n        with self.assertRaises(ValueError):\n            int(\"12\")\n```\nWhat is the result of this test, and what does it show?",
+    "options": [
+      "It passes, because no error happened inside the block",
+      "It is skipped, because the block contains no assertion",
+      "It fails with `AssertionError: ValueError not raised`: the code ran without the expected error",
+      "It ends with an uncaught `ValueError`"
+    ],
+    "answer": 2,
+    "explanation": "`int(\"12\")` is valid and returns 12. `assertRaises` requires the block to raise `ValueError`, so finishing normally is the failure."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A Python test function has three plain `assert` statements in a row, and the first one fails. What do you know about the other two?",
+    "options": [
+      "Nothing: the test stops at the first failure, so they were not run",
+      "They passed, or they would have been reported as well",
+      "They failed too",
+      "They ran, but their results were thrown away"
+    ],
+    "answer": 0,
+    "explanation": "A failed `assert` raises an exception, which ends the test function at that line. The later assertions are not executed, so they may pass or fail once the first is fixed."
+  }
+]

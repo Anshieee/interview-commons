@@ -1,0 +1,65 @@
+[
+  {
+    "id": 1,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "How would you design an LRU (least recently used) cache with O(1) get and put?",
+    "explanation": "Combine a hash map with a doubly linked list. The hash map takes a key straight to its node, and the list keeps the nodes in order of use, with the most recently used at the front. On every get or put, move the node to the front; when the cache is full, remove the node at the back and delete its key from the map. Both structures support these steps in constant time, so get and put are O(1)."
+  },
+  {
+    "id": 2,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "When would you store a graph as an adjacency list rather than an adjacency matrix?",
+    "explanation": "An adjacency matrix uses V x V space and answers \"is there an edge between u and v?\" in O(1), which suits small or dense graphs. An adjacency list stores only the neighbours of each vertex, so it needs O(V + E) space and lets you visit a vertex's neighbours quickly. Most real graphs, such as road maps or social networks, are sparse, so the adjacency list is the usual choice. Use the matrix when the graph is dense or you check individual edges very often."
+  },
+  {
+    "id": 3,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "How can a dynamic array (such as a Python list) add items in O(1) time when it sometimes has to copy everything?",
+    "explanation": "A dynamic array keeps spare capacity, so most appends just write into the next free slot in O(1) time. When it is full it allocates a larger block, usually a constant factor bigger such as double, and copies all items across, which costs O(n). Because the capacity grows geometrically, these expensive copies become rarer as the array grows, and the total copying over n appends is O(n). Spread over all appends, the amortised cost per append is therefore O(1)."
+  },
+  {
+    "id": 4,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "You need to answer many membership queries on a fixed list of numbers. Compare putting them in a hash set with sorting them and using binary search.",
+    "explanation": "A hash set gives average O(1) per lookup after O(n) building time, so for pure membership it is usually the fastest. Sorting costs O(n log n) once and then each lookup is O(log n) with binary search, which is slower per query but uses less memory because it is just the array itself with no table overhead. The sorted array also answers questions a hash set cannot, such as the nearest value below x or how many values lie in a range. Hash sets also have a rare worst case of O(n) per lookup when many keys collide. So I would pick the hash set when the only question is whether x is present, and the sorted array when memory is tight or order-based questions will follow."
+  },
+  {
+    "id": 5,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Support staff search a few hundred gigabytes of logs with grep, and each search takes many minutes. What structure would make keyword searches fast, and what does it cost?",
+    "explanation": "grep has to read all the data on every search, so the cost grows with the total size of the logs, no matter how rare the word is. An inverted index maps every word to a sorted list of the log lines or files that contain it, so a search reads only the lists for the words asked for, and a query with two words is an intersection of two sorted lists. That is how search engines and tools like Elasticsearch answer quickly. The costs are the time to build the index, extra disk space, and work on every new log line to keep the index current. For one-off searches grep is still fine, but for repeated searches the index pays for itself quickly."
+  },
+  {
+    "id": 6,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is the height of a binary tree, and how would you compute it?",
+    "explanation": "The height is the number of edges (or, by another common convention, nodes) on the longest path from the root down to a leaf. It is computed recursively: an empty tree has height -1 when counting edges (or 0 when counting nodes), and the height of any other tree is one plus the larger of the heights of its left and right subtrees. Each node is visited once, so the cost is O(n). Height matters because search, insert and delete in a binary search tree take time proportional to it."
+  },
+  {
+    "id": 7,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is a circular queue, and why use it instead of a simple array-based queue?",
+    "explanation": "A circular queue stores its items in a fixed-size array and lets the front and rear indexes wrap around to the start when they reach the end. In a simple array queue, removing items from the front leaves empty slots that cannot be reused unless everything is shifted, which costs O(n). The circular version reuses those slots, so both enqueue and dequeue stay O(1). It is common in buffers such as keyboard input or network packet queues."
+  },
+  {
+    "id": 8,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "When would you pick a tree-based map, such as Java's TreeMap, over a hash map, even though the hash map is faster on average?",
+    "explanation": "A hash map gives average O(1) lookups but keeps keys in no useful order, while a tree map built on a balanced search tree costs O(log n) per operation and keeps keys sorted. So I would choose the tree map when I need ordered operations, such as walking keys in sorted order, finding the smallest key greater than x, or listing every key in a range. With a hash map those queries mean scanning or sorting everything, which is O(n) or O(n log n) each time. A tree map also has a guaranteed O(log n) worst case, whereas a hash map can degrade badly with many collisions. For plain lookups by exact key with no ordering needs, the hash map is still the better choice."
+  },
+  {
+    "id": 9,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is a trie, and what problem does it solve well?",
+    "explanation": "A trie is a tree in which each edge stands for one character, so every path from the root spells a prefix of the stored words. Looking up a word or checking whether any word starts with a given prefix takes time proportional to the length of the word, not the number of words stored. This makes it a good fit for autocomplete, spell checkers and prefix searches. Its drawback is memory use, since each node may hold many child pointers."
+  }
+]

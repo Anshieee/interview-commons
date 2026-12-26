@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "On a disk with cylinders 0 to 199 the head is at 150, moving upward, with requests 30, 170, 95, 185, 60 and 120. C-SCAN runs on to 199, returns to 0 and counts the return; C-LOOK jumps from the highest request to the lowest and counts the jump. How many cylinders of head movement does C-LOOK save over C-SCAN here?",
+    "options": [
+      "74",
+      "58",
+      "44",
+      "88"
+    ],
+    "answer": 3,
+    "explanation": "C-SCAN: (199 − 150) + 199 + 120 = 49 + 199 + 120 = 368. C-LOOK: (185 − 150) + (185 − 30) + (120 − 30) = 35 + 155 + 90 = 280. The saving is 368 − 280 = 88."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Six 4 TB disks form a RAID 10 array: three mirrored pairs, with data striped across the pairs. Two disks fail at the same moment. In which case is data lost?",
+    "options": [
+      "In no case, because parity can rebuild any two missing disks",
+      "In every case, because RAID 10 can tolerate one failure only",
+      "Only if the two failed disks belong to different mirrored pairs",
+      "Only if the two failed disks are the two halves of the same mirrored pair"
+    ],
+    "answer": 3,
+    "explanation": "Each pair holds two copies of its share of the data. If the failures hit different pairs, each pair still has one good copy; if both copies of one pair are gone, that part of every stripe is lost."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Under FCFS a head at cylinder 50 serves requests in the order 80, 30, 45, 120, 100, 10, 60. How many times does the head reverse its direction of travel?",
+    "options": [
+      "4",
+      "3",
+      "6",
+      "5"
+    ],
+    "answer": 0,
+    "explanation": "The moves are up (to 80), down (30), up (45), up (120), down (100), down (10), up (60). The direction changes at 80, at 30, at 120 and at 10: four reversals."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Eight 2 TB disks can be set up as RAID 6 or as RAID 10. Which statement is correct?",
+    "options": [
+      "Both give 8 TB, but only RAID 10 survives any two failures",
+      "RAID 6 gives 12 TB and survives any one failure; RAID 10 gives 8 TB and survives any four",
+      "RAID 6 gives 14 TB and survives any one failure; RAID 10 gives 8 TB and survives any two",
+      "RAID 6 gives 12 TB and survives any two failures; RAID 10 gives 8 TB and is sure to survive only one"
+    ],
+    "answer": 3,
+    "explanation": "RAID 6: (8 − 2) × 2 = 12 TB with two parities, so any two disks may fail. RAID 10: half of 16 TB = 8 TB, and two failures in the same mirrored pair lose data, so only one failure is guaranteed safe."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A RAID 5 stripe holds three data blocks, shown here as 4-bit values: 1011, 0110 and 1100. Parity is the bitwise XOR of the data blocks. What is the parity block?",
+    "options": [
+      "0000",
+      "1111",
+      "1110",
+      "0001"
+    ],
+    "answer": 3,
+    "explanation": "1011 XOR 0110 = 1101, and 1101 XOR 1100 = 0001. Each parity bit is 1 when its column holds an odd number of 1s."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Elena deletes a project folder by mistake on a two-disk RAID 1 mirror. Why can the mirror not bring the folder back?",
+    "options": [
+      "The second disk holds parity only, and parity cannot rebuild a whole folder",
+      "The deletion was applied to both disks at once; mirroring guards against a disk failing, not against changes made by users or software",
+      "RAID 1 stripes each file across the two disks, so neither disk has a complete copy",
+      "RAID 1 keeps the second copy only until the next restart of the machine"
+    ],
+    "answer": 1,
+    "explanation": "Both disks of a mirror are kept identical at every moment, so a deletion is mirrored too. Recovering from mistakes needs a separate backup or snapshot."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What is the main reason to choose C-SCAN over plain SCAN?",
+    "options": [
+      "Waiting times are more even across the cylinders, because every sweep serves in the same direction",
+      "The total head movement is smaller for every possible queue",
+      "Requests are served strictly in the order in which they arrived",
+      "The head never has to visit the outermost and innermost cylinders"
+    ],
+    "answer": 0,
+    "explanation": "When SCAN reverses at an edge it immediately re-serves the cylinders it has just covered, while the far edge has waited longest. C-SCAN returns to the start and sweeps one way only, so every cylinder waits about the same time."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "How does the LOOK disk-scheduling policy differ from SCAN?",
+    "options": [
+      "The head serves requests in arrival order but skips those behind it",
+      "The head always moves to whichever request is nearest, in either direction",
+      "The head reverses at the last request in its direction instead of travelling on to the edge of the disk",
+      "The head serves requests in one direction only and returns without serving any"
+    ],
+    "answer": 2,
+    "explanation": "LOOK 'looks' ahead: if no request lies further on, it turns round at once, saving the trip to the last cylinder that SCAN would make."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "The head of a disk rests at cylinder 100. The pending requests are 55, 142, 18, 90, 175, 121 and 66. Under shortest-seek-time-first (SSTF), what is the total head movement in cylinders?",
+    "options": [
+      "304",
+      "239",
+      "232",
+      "522"
+    ],
+    "answer": 1,
+    "explanation": "SSTF always goes to the nearest waiting request: 100 → 90 → 66 → 55 → 18 → 121 → 142 → 175. The moves are 10 + 24 + 11 + 37 + 103 + 21 + 33 = 239."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A disk arm needs 0.2 ms to cross one cylinder. The head is at cylinder 20, and requests for cylinders 35, 10, 50 and 15 are served in exactly that order. How much time is spent seeking?",
+    "options": [
+      "23 ms",
+      "11.5 ms",
+      "20 ms",
+      "10 ms"
+    ],
+    "answer": 0,
+    "explanation": "The moves are 15 + 25 + 40 + 35 = 115 cylinders, and 115 × 0.2 ms = 23 ms."
+  }
+]

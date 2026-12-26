@@ -1,0 +1,62 @@
+[
+  {
+    "id": 1,
+    "kind": "num",
+    "difficulty": 1,
+    "text": "A hash function sends every key to one of 50 buckets. What is the smallest number of different keys that is certain to put two keys in the same bucket, whatever the hash function is?",
+    "answer": 51,
+    "unit": "keys",
+    "explanation": "50 keys could still land in 50 different buckets, but a 51st key must share a bucket with an earlier one. This is the pigeonhole principle."
+  },
+  {
+    "id": 2,
+    "kind": "num",
+    "difficulty": 2,
+    "text": "Keys 16, 29, 41, 55, 68, 23, 37, 80 and 12 are inserted in this order into a chained hash table of 7 buckets with h(k) = k mod 7. How many of the nine insertions land in a bucket that already holds a key?",
+    "answer": 4,
+    "unit": "insertions",
+    "explanation": "The buckets are 2, 1, 6, 6, 5, 2, 2, 3, 5 in order of arrival. The keys 55, 23, 37 and 12 arrive at a bucket already in use, so 4 insertions collide."
+  },
+  {
+    "id": 3,
+    "kind": "num",
+    "difficulty": 1,
+    "text": "A folding hash cuts the nine-digit key 482617359 into three 3-digit parts from the left, adds the parts, and keeps the last three digits of the total as the table address. What address does it give?",
+    "answer": 458,
+    "explanation": "482 + 617 + 359 = 1458, and the last three digits of 1458 are 458."
+  },
+  {
+    "id": 4,
+    "kind": "num",
+    "difficulty": 1,
+    "text": "A dictionary is used to tally colours. How many entries does it end with, as printed?\n```python\nwords = \"red blue red green blue red pink grey blue\".split()\ntally = {}\nfor w in words:\n    tally[w] = tally.get(w, 0) + 1\nprint(len(tally))\n```",
+    "answer": 5,
+    "unit": "entries",
+    "explanation": "A dictionary keeps one entry for each different key. The nine words contain only five different ones (red, blue, green, pink, grey), so the length is 5."
+  },
+  {
+    "id": 5,
+    "kind": "num",
+    "difficulty": 2,
+    "text": "`ord('a')` is 97, so `ord(ch) - 96` is a small letter's place in the alphabet. Which bucket number does this string hash print?\n```python\ndef bucket(s):\n    v = 0\n    for ch in s:\n        v = (v * 5 + ord(ch) - 96) % 23\n    return v\n\nprint(bucket(\"hash\"))\n```",
+    "answer": 1,
+    "explanation": "The letters h, a, s, h have places 8, 1, 19, 8. The value goes 8, then (40 + 1) mod 23 = 18, then (90 + 19) mod 23 = 17, then (85 + 8) mod 23 = 93 - 92 = 1."
+  },
+  {
+    "id": 6,
+    "kind": "num",
+    "difficulty": 2,
+    "text": "A chained hash table has 6 buckets and h(k) = k mod 6. After the keys 14, 27, 39, 52, 61, 75, 33 and 48 have been inserted, how many keys are in the longest chain?",
+    "answer": 4,
+    "unit": "keys",
+    "explanation": "27, 39, 75 and 33 all leave remainder 3 when divided by 6, so bucket 3 holds 4 keys. The other four keys go to buckets 2, 4, 1 and 0, one each."
+  },
+  {
+    "id": 7,
+    "kind": "num",
+    "difficulty": 2,
+    "text": "A table of 11 slots uses h(k) = k mod 11 and resolves collisions by quadratic probing: after the home slot h it tries h + 1, h + 4, h + 9 and so on, each taken mod 11, until a slot is free. The keys 12, 23, 34, 45 and 16 are inserted in this order into the empty table. In which slot is 45 stored?",
+    "answer": 10,
+    "explanation": "12, 23, 34 and 45 all have home slot 1. 12 takes slot 1, 23 takes 1 + 1 = 2, 34 takes 1 + 4 = 5, and 45 finds 1, 2 and 5 taken and settles in 1 + 9 = 10."
+  }
+]

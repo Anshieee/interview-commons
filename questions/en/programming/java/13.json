@@ -1,0 +1,128 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A generic `Box<String>` is filled, and its content is then assigned to an `Integer`. What is the result?\n```java\nclass Box<T> {\n    private T item;\n    void put(T item) { this.item = item; }\n    T get() { return item; }\n}\n\nBox<String> box = new Box<>();\nbox.put(\"tea\");\nInteger n = box.get();\n```",
+    "options": [
+      "A `ClassCastException` at run time",
+      "A compile error at `box.put(\"tea\");`",
+      "It runs, and `n` becomes `null`",
+      "A compile error at `Integer n = box.get();`"
+    ],
+    "answer": 3,
+    "explanation": "For a `Box<String>` the compiler knows that `get()` returns a `String`, which cannot be assigned to an `Integer`. Catching such mistakes at compile time is the purpose of generics."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "The method `price()` returns from inside `try`, and its `finally` block prints a word.\n```java\nstatic int price() {\n    try {\n        return 7;\n    } finally {\n        System.out.print(\"tidy \");\n    }\n}\n```\nWhat does `System.out.println(price());` print?",
+    "options": [
+      "`7 tidy`",
+      "`tidy`",
+      "`tidy 7`",
+      "`7`"
+    ],
+    "answer": 2,
+    "explanation": "The `finally` block runs after the `return` expression is evaluated but before the method hands the value back. So \"tidy\" is printed first, and then the caller prints the returned 7."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Three `Coord` records, two of them with the same components, are added to a hash set. What is printed? (`java.util.*` is imported.)\n```java\nrecord Coord(int row, int col) { }\n\nSet<Coord> seen = new HashSet<>();\nseen.add(new Coord(1, 2));\nseen.add(new Coord(2, 1));\nseen.add(new Coord(1, 2));\nSystem.out.println(seen.size());\n```",
+    "options": [
+      "Nothing: a record cannot be stored in a `HashSet`",
+      "`1`",
+      "`3`",
+      "`2`"
+    ],
+    "answer": 3,
+    "explanation": "A record gets `equals` and `hashCode` generated from its components. The two `Coord(1, 2)` values are therefore equal and stored once, while `Coord(2, 1)` is different."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "An array of length 2 is written at index 2 inside a `try` with two handlers. What does this fragment print?\n```java\ntry {\n    int[] slots = new int[2];\n    slots[2] = 7;\n    System.out.print(\"A \");\n} catch (ArrayIndexOutOfBoundsException e) {\n    System.out.print(\"B \");\n} catch (RuntimeException e) {\n    System.out.print(\"C \");\n} finally {\n    System.out.print(\"D \");\n}\nSystem.out.print(\"E\");\n```",
+    "options": [
+      "`B D E`",
+      "`B D`",
+      "`A B D E`",
+      "`B C D E`"
+    ],
+    "answer": 0,
+    "explanation": "Index 2 is outside an array of length 2, so the assignment throws and \"A\" is skipped. Only the first matching `catch` runs, then `finally`, and execution continues after the statement."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A static initialiser of `Rates` divides by a variable that holds zero, and `Rates` is first used inside this `try`. What is the result?\n```java\nclass Rates {\n    static int zero = 0;\n    static int base = 10 / zero;\n}\n\ntry {\n    System.out.print(Rates.base);\n} catch (ArithmeticException e) {\n    System.out.print(\"math\");\n}\n```",
+    "options": [
+      "It does not compile, because of the division by `zero`",
+      "It ends with an `ExceptionInInitializerError`, and nothing is printed",
+      "It prints \"math\"",
+      "It prints 0"
+    ],
+    "answer": 1,
+    "explanation": "The division fails while the class `Rates` is being initialised. An exception thrown by a static initialiser is wrapped in `ExceptionInInitializerError`, an `Error`, so the `ArithmeticException` handler does not catch it."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "`Runner` is ordered by finishing time only, and three runners are added to a `TreeSet`. What is printed? (`java.util.*` is imported.)\n```java\nclass Runner implements Comparable<Runner> {\n    final String name;\n    final int time;\n    Runner(String name, int time) { this.name = name; this.time = time; }\n    @Override\n    public int compareTo(Runner o) { return Integer.compare(time, o.time); }\n}\n\nSet<Runner> board = new TreeSet<>();\nboard.add(new Runner(\"Aiko\", 52));\nboard.add(new Runner(\"Luis\", 49));\nboard.add(new Runner(\"Zane\", 52));\nSystem.out.println(board.size());\n```",
+    "options": [
+      "`2`",
+      "Nothing: a `ClassCastException` is thrown",
+      "`3`",
+      "`1`"
+    ],
+    "answer": 0,
+    "explanation": "A `TreeSet` decides whether two elements are the same with `compareTo`, not `equals`. Aiko and Zane both have time 52, so `compareTo` returns 0 and the third `add` is treated as a duplicate."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A hash map whose keys are `Integer` objects is searched with a `long` literal. What is printed? (`java.util.*` is imported.)\n```java\nMap<Integer, String> names = new HashMap<>();\nnames.put(1, \"one\");\nSystem.out.println(names.get(1L) + \" \" + names.containsKey(1));\n```",
+    "options": [
+      "Nothing: `names.get(1L)` does not compile",
+      "`null true`",
+      "`null false`",
+      "`one true`"
+    ],
+    "answer": 1,
+    "explanation": "`get` takes any `Object`, so the call compiles and `1L` is boxed to a `Long`. A `Long` is never equal to an `Integer`, even with the same numeric value, so no entry matches; the `int` 1 boxes to an `Integer` and is found."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A `TreeMap` maps the lowest mark of each grade band to its letter. What does this fragment print for a mark of 85? (`java.util.*` is imported.)\n```java\nTreeMap<Integer, String> bands = new TreeMap<>();\nbands.put(50, \"C\");\nbands.put(70, \"B\");\nbands.put(90, \"A\");\nSystem.out.println(bands.floorEntry(85).getValue() + bands.ceilingKey(85));\n```",
+    "options": [
+      "`A70`",
+      "`A90`",
+      "`B90`",
+      "`B70`"
+    ],
+    "answer": 2,
+    "explanation": "`floorEntry(85)` is the entry with the greatest key not above 85, which is 70 with value \"B\". `ceilingKey(85)` is the least key not below 85, which is 90."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Three people's ages are stored in a `TreeMap`. In what order does this fragment print the names? (`java.util.*` is imported.)\n```java\nMap<String, Integer> ages = new TreeMap<>();\nages.put(\"Mira\", 31);\nages.put(\"Chen\", 45);\nages.put(\"Omar\", 28);\nSystem.out.println(ages.keySet());\n```",
+    "options": [
+      "`[Mira, Chen, Omar]`",
+      "`[Omar, Mira, Chen]`",
+      "`[Chen, Mira, Omar]`",
+      "An order that can differ from run to run"
+    ],
+    "answer": 2,
+    "explanation": "A `TreeMap` keeps its entries sorted by key, here in the natural alphabetical order of the strings. Neither the order of insertion nor the values matter."
+  }
+]

@@ -1,0 +1,124 @@
+[
+  {
+    "id": 1,
+    "kind": "order",
+    "difficulty": 2,
+    "text": "Four empty tables are made, and each foreign key is checked as soon as a row is inserted.\n```sql\nCREATE TABLE regions (id INT PRIMARY KEY);\nCREATE TABLE depots  (id INT PRIMARY KEY, region_id INT NOT NULL REFERENCES regions (id));\nCREATE TABLE vans    (id INT PRIMARY KEY, depot_id  INT NOT NULL REFERENCES depots (id));\nCREATE TABLE trips   (id INT PRIMARY KEY, van_id    INT NOT NULL REFERENCES vans (id));\n```\nPut the four inserts in the one order in which all of them succeed.",
+    "options": [
+      "`INSERT INTO regions VALUES (41)`",
+      "`INSERT INTO depots VALUES (3, 41)`",
+      "`INSERT INTO vans VALUES (900, 3)`",
+      "`INSERT INTO trips VALUES (20, 900)`"
+    ],
+    "explanation": "A row can be inserted only when the row it refers to exists. Region 41 must be there before depot 3, depot 3 before van 900, and van 900 before trip 20."
+  },
+  {
+    "id": 2,
+    "kind": "order",
+    "difficulty": 1,
+    "text": "A primary database sends its changes to a replica asynchronously. A row is inserted on the primary. Put the events in order.",
+    "options": [
+      "The primary commits the insert and records it in its log",
+      "The log record is sent to the replica",
+      "The replica applies the insert to its own copy",
+      "A query on the replica returns the new row"
+    ],
+    "explanation": "With asynchronous replication the primary commits without waiting. The change travels to the replica afterwards, and a reader on the replica sees the row only once it has been applied there."
+  },
+  {
+    "id": 3,
+    "kind": "order",
+    "difficulty": 1,
+    "text": "Put these from the smallest unit to the largest, where each one is held inside the next.",
+    "options": [
+      "A column value",
+      "A row",
+      "A page (block)",
+      "A table",
+      "A database"
+    ],
+    "explanation": "A row is made of column values, a page holds rows, a table is stored as a set of pages, and a database holds tables."
+  },
+  {
+    "id": 4,
+    "kind": "order",
+    "difficulty": 3,
+    "text": "In a table R(A, B, C), column A alone identifies a row and so does column B alone; column C alone does not. A is chosen as the primary key. Put these in order of how many of them R has, fewest first.",
+    "options": [
+      "Primary keys",
+      "Candidate keys",
+      "Columns",
+      "Superkeys"
+    ],
+    "explanation": "R has 1 primary key, 2 candidate keys (A and B) and 3 columns. A superkey is any set of columns that contains A or B: 8 subsets less the two without either (the empty set and C) gives 6."
+  },
+  {
+    "id": 5,
+    "kind": "order",
+    "difficulty": 1,
+    "text": "Put these normal forms in order from the weakest (fewest conditions) to the strongest.",
+    "options": [
+      "First normal form (1NF)",
+      "Second normal form (2NF)",
+      "Third normal form (3NF)",
+      "Boyce-Codd normal form (BCNF)",
+      "Fourth normal form (4NF)",
+      "Fifth normal form (5NF)"
+    ],
+    "explanation": "Each form includes all the conditions of the one before it and adds its own, so a table in 5NF is also in 4NF, BCNF, 3NF, 2NF and 1NF."
+  },
+  {
+    "id": 6,
+    "kind": "order",
+    "difficulty": 2,
+    "text": "A database has a full backup every week, a differential backup every night and a log backup every hour. After a failure it must be brought back to its state at 15:00 on a Thursday. Put the restore steps in order.",
+    "options": [
+      "Restore the most recent full backup",
+      "Restore the last differential backup taken before Thursday 15:00",
+      "Replay the log backups taken after that differential, oldest first, stopping at 15:00",
+      "Open the database to users"
+    ],
+    "explanation": "A differential holds the changes since the full backup, so the full backup goes in first. The logs carry the database forward from the differential to the chosen moment, and only then is it opened."
+  },
+  {
+    "id": 7,
+    "kind": "order",
+    "difficulty": 1,
+    "text": "A database checks the table named in a view when the view is created, and refuses to drop a table while a view depends on it. Put these five statements in the one order in which every one of them succeeds.",
+    "options": [
+      "`CREATE TABLE prices (item VARCHAR(20), cost INT)`",
+      "`CREATE VIEW cheap AS SELECT item FROM prices WHERE cost < 10`",
+      "`SELECT item FROM cheap`",
+      "`DROP VIEW cheap`",
+      "`DROP TABLE prices`"
+    ],
+    "explanation": "The table must exist before a view can be defined on it, and the view before it can be queried. The view is dropped before the table, because the table cannot go while the view depends on it."
+  },
+  {
+    "id": 8,
+    "kind": "order",
+    "difficulty": 2,
+    "text": "Each of these faults is removed by a different normal form. Put the faults in the order in which they are dealt with as a table is taken from first normal form up to fourth.",
+    "options": [
+      "A column that holds a list of values in one cell",
+      "A non-key column that depends on only part of a composite key",
+      "A non-key column that depends on another non-key column",
+      "A key column that depends on a column which is not a candidate key",
+      "Two unrelated many-valued facts about the same key kept in one table"
+    ],
+    "explanation": "1NF asks for single values, 2NF removes partial dependencies, 3NF removes transitive ones, BCNF requires every determinant to be a candidate key, and 4NF removes independent multivalued dependencies."
+  },
+  {
+    "id": 9,
+    "kind": "order",
+    "difficulty": 3,
+    "text": "In PostgreSQL 12 or later, the column `email` of a huge live table holds no NULL any more. It is to be made NOT NULL without a full scan under an exclusive lock. Put the four statements in order.",
+    "options": [
+      "`ALTER TABLE users ADD CONSTRAINT email_set CHECK (email IS NOT NULL) NOT VALID`",
+      "`ALTER TABLE users VALIDATE CONSTRAINT email_set`",
+      "`ALTER TABLE users ALTER COLUMN email SET NOT NULL`",
+      "`ALTER TABLE users DROP CONSTRAINT email_set`"
+    ],
+    "explanation": "NOT VALID adds the check at once, for new rows only. VALIDATE then scans the old rows while reads and writes go on. SET NOT NULL sees the valid check and skips its own scan, after which the check is no longer needed."
+  }
+]

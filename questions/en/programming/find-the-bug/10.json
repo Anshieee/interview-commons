@@ -1,0 +1,156 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "`lookup` should return the index of `want` in a sorted list, or -1. As written, `lookup([1, 4, 6, 9, 12, 15, 20], 15)` never returns.\n```python\ndef lookup(data, want):\n    low, high = 0, len(data) - 1\n    while low <= high:\n        mid = (high - low) // 2\n        if data[mid] == want:\n            return mid\n        if data[mid] < want:\n            low = mid + 1\n        else:\n            high = mid - 1\n    return -1\n```\nWhich single change makes it correct for every sorted list?",
+    "options": [
+      "Compute `mid = low + (high - low) // 2`",
+      "Change `low = mid + 1` to `low = mid`",
+      "Change the loop test to `low < high`",
+      "Change `high = mid - 1` to `high = mid`"
+    ],
+    "answer": 0,
+    "explanation": "`(high - low) // 2` is half the width of the range, not a position inside it: once `low` is 4 it gives index 1, which lies outside the range, and `low` jumps back. Adding `low` puts the midpoint between the two bounds; the other changes leave the midpoint wrong."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Amara's function returns the mean of a list of sensor readings.\n```python\ndef mean(readings):\n    total = 0\n    for r in readings:\n        total += r\n    return total / len(readings)\n```\nWhich call raises a `ZeroDivisionError`?",
+    "options": [
+      "`mean([0])`",
+      "`mean([0, 0])`",
+      "`mean([])`",
+      "`mean([-3, 3])`"
+    ],
+    "answer": 2,
+    "explanation": "Only the empty list has `len(readings)` equal to 0, so only there is the total divided by zero. A total of 0 is harmless: 0 divided by 1 or 2 is just 0.0."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "This pseudocode is meant to print the sum of every number in a table. The table has three rows: (1, 2), (3, 4) and (5, 6).\n```text\nfor each row in table\n    total ← 0\n    for each v in row\n        total ← total + v\nprint total\n```\nWhat does it print?",
+    "options": [
+      "21",
+      "6",
+      "3",
+      "11"
+    ],
+    "answer": 3,
+    "explanation": "`total ← 0` is inside the outer loop, so the total starts again at every row and only the last row survives: 5 + 6 = 11. The reset belongs before the outer loop, which would give 21."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Fatima expected this Python program to print 10. Python floats are 64-bit binary floating-point numbers.\n```python\nx = 0.0\nsteps = 0\nwhile x != 1.0:\n    x += 0.1\n    steps += 1\nprint(steps)\n```\nWhy does the loop never end?",
+    "options": [
+      "`x` starts as a float, and no float can ever be equal to 1.0",
+      "`x += 0.1` is rounded down to 0.0 each time, so `x` never grows",
+      "`steps` is never tested, so the loop has no way out",
+      "Ten additions of 0.1 give 0.9999999999999999, not exactly 1.0, so `x != 1.0` stays true"
+    ],
+    "answer": 3,
+    "explanation": "0.1 has no exact binary form, and the small errors add up: after ten additions `x` is 0.9999999999999999 and after eleven it is already past 1.0. A loop like this should count with whole numbers instead of testing floats for equality."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "To save time, this test tries divisors only up to the square root of `n`.\n```python\ndef prime(n):\n    if n < 2:\n        return False\n    d = 2\n    while d * d < n:\n        if n % d == 0:\n            return False\n        d += 1\n    return True\n```\nWhich of these numbers, none of them prime, does it report as prime?",
+    "options": [
+      "91",
+      "49",
+      "51",
+      "35"
+    ],
+    "answer": 1,
+    "explanation": "The loop stops when `d * d` reaches `n`, so a divisor equal to the square root is never tried: for 49 it tests 2 to 6 and never 7. The others have a divisor below the square root (5, 3 and 7); the test should be `d * d <= n`."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "The median of a sorted list is its middle value; with an even number of values it is the mean of the two middle values.\n```python\ndef median(sorted_xs):\n    return sorted_xs[len(sorted_xs) // 2]\n```\nWhich call returns the wrong value?",
+    "options": [
+      "`median([1, 3, 5, 7])`",
+      "`median([8])`",
+      "`median([2, 2, 2, 2])`",
+      "`median([1, 3, 5])`"
+    ],
+    "answer": 0,
+    "explanation": "With four values the code returns index 2, the upper middle value 5, where the median is (3 + 5) / 2 = 4. In `[2, 2, 2, 2]` the two middle values are equal, so the same slip happens to give the right number."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "`longest_run` should return the length of the longest block of 1s that stand next to each other.\n```python\ndef longest_run(bits):\n    best = 0\n    run = 0\n    for b in bits:\n        if b == 1:\n            run += 1\n        if run > best:\n            best = run\n    return best\n```\nWhat does `longest_run([1, 1, 0, 1, 0, 1])` return?",
+    "options": [
+      "6",
+      "4",
+      "2",
+      "3"
+    ],
+    "answer": 1,
+    "explanation": "`run` is never set back to 0 when a 0 is met, so it simply counts all the 1s in the list: 4. With a reset in an `else` branch the answer would be 2."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "`fib(n)` should give 0, 1, 1, 2, 3, 5, ... for n = 0, 1, 2, ..., but `fib(1)` already ends in a `RecursionError`.\n```python\ndef fib(n):\n    if n == 0:\n        return 0\n    return fib(n - 1) + fib(n - 2)\n```\nWhich smallest change repairs it?",
+    "options": [
+      "Make the base case `if n <= 1: return 1`",
+      "Make the base case `if n <= 1: return n`",
+      "Make the last line `return fib(n - 1) + fib(n - 1)`",
+      "Make the base case `if n <= 0: return 0`"
+    ],
+    "answer": 1,
+    "explanation": "`fib(1)` calls `fib(-1)`, which never meets `n == 0`. Two starting values are needed, 0 for n = 0 and 1 for n = 1, and `if n <= 1: return n` supplies both; the other changes stop the recursion but give wrong numbers."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "`argmin` should return the index of the smallest value, and the FIRST such index when the smallest value appears more than once.\n```python\ndef argmin(vals):\n    pos = 0\n    for i in range(1, len(vals)):\n        if vals[i] <= vals[pos]:\n            pos = i\n    return pos\n```\nWhich call returns the wrong index?",
+    "options": [
+      "`argmin([2, 4, 7, 9])`",
+      "`argmin([5, 5, 1, 8])`",
+      "`argmin([4, 2, 7, 2])`",
+      "`argmin([9, 6, 3, 1])`"
+    ],
+    "answer": 2,
+    "explanation": "With `<=` a later value equal to the current smallest takes its place, so `[4, 2, 7, 2]` gives 3 instead of 1. In the other lists the smallest value appears once, so the result is right; the test should be `<`."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "`range_sum(xs, i, j)` should return `xs[i] + ... + xs[j]` with both ends included.\n```python\ndef range_sum(xs, i, j):\n    pre = [0]\n    for v in xs:\n        pre.append(pre[-1] + v)\n    return pre[j] - pre[i]\n```\nWhat does `range_sum([3, 1, 4, 1, 5], 1, 3)` return?",
+    "options": [
+      "8",
+      "5",
+      "6",
+      "9"
+    ],
+    "answer": 1,
+    "explanation": "`pre` is `[0, 3, 4, 8, 9, 14]`, where `pre[k]` is the sum of the first k values. `pre[3] - pre[1] = 8 - 3 = 5` leaves out `xs[3]`; the inclusive sum 1 + 4 + 1 = 6 needs `pre[j + 1] - pre[i]`."
+  },
+  {
+    "id": 11,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A recursive factorial is written like this.\n```text\nfunction fact(n)\n    if n = 1 then return 1\n    return n * fact(n - 1)\n```\nWhich call never reaches the base case?",
+    "options": [
+      "`fact(5)`",
+      "`fact(1)`",
+      "`fact(0)`",
+      "`fact(2)`"
+    ],
+    "answer": 2,
+    "explanation": "`fact(0)` calls `fact(-1)`, then `fact(-2)`, and so on: the argument moves away from 1 and the recursion never stops. The base case should cover 0 as well, for example `if n ≤ 1 then return 1`."
+  }
+]

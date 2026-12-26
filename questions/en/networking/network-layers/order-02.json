@@ -1,0 +1,125 @@
+[
+  {
+    "id": 1,
+    "kind": "order",
+    "difficulty": 1,
+    "text": "Put the four layers of the TCP/IP model in order from the bottom (nearest the cable) to the top.",
+    "options": [
+      "Link (network access)",
+      "Internet",
+      "Transport",
+      "Application"
+    ],
+    "explanation": "The TCP/IP model has the link layer at the bottom, then the internet layer (IP), the transport layer (TCP and UDP) and the application layer on top."
+  },
+  {
+    "id": 2,
+    "kind": "order",
+    "difficulty": 2,
+    "text": "A sending host prepares one outgoing web request. Put these jobs in the order they are done to it, first to last.",
+    "options": [
+      "Source and destination port numbers are added",
+      "Source and destination IP addresses are added",
+      "Source and destination MAC addresses are added",
+      "The bits are turned into electrical or light signals"
+    ],
+    "explanation": "Ports are added by the transport layer, IP addresses by the network layer below it, MAC addresses by the data link layer below that, and signalling is the physical layer's job."
+  },
+  {
+    "id": 3,
+    "kind": "order",
+    "difficulty": 3,
+    "text": "A router receives an Ethernet frame carrying an IPv4 packet for a host on a distant network. Put the router's steps in order, first to last.",
+    "options": [
+      "It checks the frame check sequence and that the frame is addressed to its own MAC address",
+      "It removes the Ethernet header and reads the destination IP address",
+      "It finds the longest matching prefix in its routing table, which gives the next hop and the outgoing interface",
+      "It wraps the packet in a new frame with its own MAC address as the source and the next hop's as the destination",
+      "It transmits the new frame on the outgoing interface"
+    ],
+    "explanation": "A router accepts the frame at layer 2, makes its decision at layer 3 from the destination IP address, and then builds a fresh frame for the next link, since MAC addresses only have meaning on one link."
+  },
+  {
+    "id": 4,
+    "kind": "order",
+    "difficulty": 1,
+    "text": "A signal arrives at the network card of a receiving host. Put these OSI layers in the order the incoming data climbs through them, first to last.",
+    "options": [
+      "Physical",
+      "Data link",
+      "Network",
+      "Transport"
+    ],
+    "explanation": "Incoming data enters at layer 1 and moves up: physical, then data link, then network, then transport."
+  },
+  {
+    "id": 5,
+    "kind": "order",
+    "difficulty": 2,
+    "text": "Two machines on the same LAN have never talked before. Lars's PC is about to send its first packet to the printer at 10.0.0.9. Put the steps in order, first to last.",
+    "options": [
+      "The PC finds no entry for 10.0.0.9 in its ARP cache",
+      "The PC broadcasts an ARP request asking who has 10.0.0.9",
+      "The printer answers with a unicast ARP reply giving its MAC address",
+      "The PC stores the printer's MAC address in its ARP cache",
+      "The PC sends the waiting packet in a frame addressed to the printer's MAC address"
+    ],
+    "explanation": "A frame cannot be built without the destination MAC address, so the packet waits while ARP finds it: a broadcast request, a unicast reply, a cache entry, and then the frame."
+  },
+  {
+    "id": 6,
+    "kind": "order",
+    "difficulty": 1,
+    "text": "A web server sends a page over TCP. Each layer wraps the data in a unit with its own name. Put the names of those units in order, from the application's unit to what the cable carries.",
+    "options": [
+      "Data (the message)",
+      "Segment",
+      "Packet",
+      "Frame",
+      "Bits"
+    ],
+    "explanation": "The application's data becomes a segment at the transport layer, a packet at the network layer and a frame at the data link layer, and the physical layer sends it as bits."
+  },
+  {
+    "id": 7,
+    "kind": "order",
+    "difficulty": 2,
+    "text": "Put these identifiers in order of size in bits, from shortest to longest.",
+    "options": [
+      "TCP port number",
+      "IPv4 address",
+      "MAC address",
+      "IPv6 address"
+    ],
+    "explanation": "A port number has 16 bits, an IPv4 address 32, a MAC address 48 and an IPv6 address 128."
+  },
+  {
+    "id": 8,
+    "kind": "order",
+    "difficulty": 2,
+    "text": "Two stations on an old shared, half-duplex Ethernet segment start sending at the same moment. Put what one of them does under CSMA/CD in order, first to last.",
+    "options": [
+      "It listens, finds the cable idle and starts to transmit",
+      "It detects a collision while it is still transmitting",
+      "It stops and sends a short jam signal",
+      "It waits for a random backoff time",
+      "It listens again and retransmits the frame"
+    ],
+    "explanation": "CSMA/CD means listen before sending, keep listening while sending, and on a collision jam, back off for a random time and try again."
+  },
+  {
+    "id": 9,
+    "kind": "order",
+    "difficulty": 2,
+    "text": "Put the fields of an Ethernet II frame in the order they are transmitted, first to last.",
+    "options": [
+      "Preamble and start-of-frame delimiter",
+      "Destination MAC address",
+      "Source MAC address",
+      "EtherType",
+      "Payload",
+      "Frame check sequence"
+    ],
+    "explanation": "After the preamble the destination address comes first, so a switch can start deciding early; then the source address, the EtherType that names the payload's protocol, the payload, and the checksum at the end."
+  }
+]

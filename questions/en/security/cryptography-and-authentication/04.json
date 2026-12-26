@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Farid wants to send Chloe a message that only Chloe can read and that Chloe can check really came from Farid. Which keys does Farid use?",
+    "options": [
+      "His own public key to sign, and Chloe's public key to encrypt",
+      "His own private key to sign, and Chloe's public key to encrypt",
+      "Chloe's public key to sign, and his own private key to encrypt",
+      "His own private key to sign, and his own public key to encrypt"
+    ],
+    "answer": 1,
+    "explanation": "A signature is made with the signer's private key, so that anyone with his public key can check it. Secrecy comes from encrypting to the reader's public key, which only her private key can undo."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Dmitri downloads an installer and, from the same web page, its SHA-256 checksum. He computes the checksum of his copy and it matches. What has he established?",
+    "options": [
+      "That the installer contains no malicious code of any kind",
+      "That nobody on the network could observe the download in transit",
+      "That the installer was built by the genuine publisher and by nobody else",
+      "Only that his copy matches the checksum shown on that page"
+    ],
+    "answer": 3,
+    "explanation": "A matching checksum shows the copy was not damaged or changed after the checksum was written. It says nothing about who wrote the checksum, so an attacker controlling the page can replace the file and the checksum together; a signature is needed for origin."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Aiko and Bruno share an HMAC key. Bruno shows an arbitrator a message with a valid tag and says Aiko wrote it. Why does the tag not prove this?",
+    "options": [
+      "A tag proves authorship only when the message was also encrypted",
+      "Bruno knows the same key, so he could have made the tag himself",
+      "HMAC tags lapse with time and cannot be checked later",
+      "An HMAC tag can be made by anyone who knows the hash function"
+    ],
+    "answer": 1,
+    "explanation": "Everyone who can verify a MAC can also create one, so a tag shows only that some key holder made it. Proof to a third party needs a signature, which only the private-key holder can produce."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A server signs JSON Web Tokens with HS256, an HMAC. Which item is kept on the server and never placed in the token?",
+    "options": [
+      "The expiry time of the token",
+      "The identifier of the user",
+      "The secret key used to compute the signature",
+      "The name of the signing algorithm"
+    ],
+    "answer": 2,
+    "explanation": "The algorithm name is in the header and the expiry and user ID are claims in the payload, all readable by the holder. The only secret is the key, which stays with the parties that sign and verify."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Which of these transformations can be undone by anyone, with no key or secret at all?",
+    "options": [
+      "Encryption with a symmetric cipher",
+      "Hashing with SHA-256",
+      "Encryption with a public key",
+      "Base64 encoding"
+    ],
+    "answer": 3,
+    "explanation": "Base64 is an encoding: a public, keyless way to write bytes as text, reversed by the same public rules. Encryption needs a key to undo, and a hash is not meant to be undone at all."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "After logging in, Mei sees that her session ID is 10431. She logs in again from another browser and gets 10432. What is the danger?",
+    "options": [
+      "Her password can be worked out from the two numbers",
+      "Her two sessions will overwrite each other's data",
+      "The server will run out of session IDs much sooner",
+      "Other users' IDs can be guessed and their sessions taken over"
+    ],
+    "answer": 3,
+    "explanation": "A session ID is a bearer secret: whoever presents it is treated as that user. Sequential values let an attacker simply try nearby numbers, so IDs must be long and come from a secure random source."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A 2 GB file is digitally signed, yet the signature is only a few hundred bytes. How is that possible?",
+    "options": [
+      "The signer's private key is applied to a hash of the file, not to the whole file",
+      "Only the first block of the file is covered by the signature",
+      "The signature is the whole file, compressed and then encrypted",
+      "The signature holds the signer's public key and nothing derived from the file"
+    ],
+    "answer": 0,
+    "explanation": "Signing schemes hash the data first and sign the short, fixed-length hash. Any change to the file changes the hash, so the signature still covers every byte."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Thandi opens `https://pay.example.org`. The server presents a certificate that is in date and chains to a trusted root, but lists only the name `shop.example.org`. What should her browser do?",
+    "options": [
+      "Warn her, because such a certificate must have been revoked",
+      "Warn her, because the certificate does not cover that host name",
+      "Accept it, because both names end in the same domain",
+      "Accept it, because the chain of signatures is valid"
+    ],
+    "answer": 1,
+    "explanation": "A valid chain only shows that the key belongs to the names listed in the certificate. The browser must also check that the name it is visiting is one of them, and here it is not."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A leaked database holds 1,000,000 password hashes, each with its own random salt. An attacker has a list of 50,000 likely passwords. How many hash computations are needed to try the whole list against every account?",
+    "options": [
+      "50 billion",
+      "50 thousand",
+      "1 million",
+      "1.05 million"
+    ],
+    "answer": 0,
+    "explanation": "With a unique salt, each guess must be hashed again for each account: 50,000 × 1,000,000 = 50,000,000,000. Without salts, 50,000 hashes would have covered every account at once."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A payment API signs only the `amount` field of each request, not the `recipient` field. What can an attacker who intercepts a request do?",
+    "options": [
+      "Change the amount and leave a signature that still verifies",
+      "Recover the signing key from the unsigned field",
+      "Change the recipient and leave a signature that still verifies",
+      "Forge a signature on a completely new request"
+    ],
+    "answer": 2,
+    "explanation": "A signature protects exactly the bytes it covers. The recipient is outside it, so it can be changed freely; every field that matters must be included in what is signed."
+  }
+]

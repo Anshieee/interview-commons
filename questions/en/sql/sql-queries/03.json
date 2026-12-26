@@ -1,0 +1,128 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Table Emp(id, name, dept, salary) holds five rows: (1, Asha, IT, 50000), (2, Bikash, HR, 40000), (3, Chhiring, IT, 60000), (4, Dawa, Sales, 45000) and (5, Esha, HR, 55000). Using MySQL or PostgreSQL syntax, which name does SELECT name FROM Emp ORDER BY salary DESC LIMIT 1 OFFSET 1; return?",
+    "options": [
+      "Asha",
+      "Esha",
+      "Chhiring",
+      "Bikash"
+    ],
+    "answer": 1,
+    "explanation": "Sorted from the highest salary: Chhiring 60000, Esha 55000, Asha 50000, ...; OFFSET 1 skips the first row and LIMIT 1 returns Esha."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Table Emp(id, name, dept, salary) holds five rows: (1, Asha, IT, 50000), (2, Bikash, HR, 40000), (3, Chhiring, IT, 60000), (4, Dawa, Sales, 45000) and (5, Esha, HR, 55000). How many rows does SELECT dept, COUNT(*) FROM Emp GROUP BY dept HAVING COUNT(*) > 1; return?",
+    "options": [
+      "1",
+      "2",
+      "3",
+      "5"
+    ],
+    "answer": 1,
+    "explanation": "Grouping gives IT (2), HR (2) and Sales (1); HAVING keeps only the groups with more than one row, so 2 rows come back."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "An account starts with balance 5000. The statements run are: BEGIN; add 2000; SAVEPOINT s; subtract 3000; ROLLBACK TO s; subtract 500; COMMIT. What is the balance after COMMIT?",
+    "options": [
+      "3500",
+      "6500",
+      "4500",
+      "7000"
+    ],
+    "answer": 1,
+    "explanation": "ROLLBACK TO s undoes only the subtraction of 3000 made after the savepoint, so the balance is 5000 + 2000 - 500 = 6500."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Which LIKE pattern matches every name that ends with the letters 'ta', such as Sita and Gita?",
+    "options": [
+      "'ta%'",
+      "'%ta'",
+      "'%ta_'",
+      "'_ta'"
+    ],
+    "answer": 1,
+    "explanation": "% stands for any number of characters, so '%ta' means anything followed by 'ta' at the end; '_ta' would allow exactly one character before 'ta'."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What happens with SELECT dept, name, COUNT(*) FROM Emp GROUP BY dept; in standard SQL?",
+    "options": [
+      "It is an error, because name is neither grouped nor inside an aggregate",
+      "It returns one row per employee",
+      "It returns one row per department with all names joined together",
+      "It returns one row per department with the first name in each"
+    ],
+    "answer": 0,
+    "explanation": "Every column in the SELECT list of a grouped query must be in GROUP BY or inside an aggregate function, and name is neither."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Table Orders(id, customer, amount) holds six rows: (1, Anil, 500), (2, Binita, 300), (3, Anil, 200), (4, Chandra, NULL), (5, Binita, 700) and (6, Deepa, 300). What does SELECT COUNT(DISTINCT customer) FROM Orders; return?",
+    "options": [
+      "4",
+      "5",
+      "3",
+      "6"
+    ],
+    "answer": 0,
+    "explanation": "The different customers are Anil, Binita, Chandra and Deepa: 4."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A table T(n) holds the whole numbers 1 to 20, one per row. How many rows does SELECT n FROM T WHERE MOD(n, 3) = 0 AND MOD(n, 2) = 1; return?",
+    "options": [
+      "10",
+      "9",
+      "6",
+      "3"
+    ],
+    "answer": 3,
+    "explanation": "The rows must be multiples of 3 that are also odd: 3, 9 and 15, so 3 rows come back."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Table Orders(id, customer, amount) holds six rows: (1, Anil, 500), (2, Binita, 300), (3, Anil, 200), (4, Chandra, NULL), (5, Binita, 700) and (6, Deepa, 300). How many rows does SELECT * FROM Orders WHERE amount NOT IN (300, 700); return?",
+    "options": [
+      "2",
+      "4",
+      "3",
+      "1"
+    ],
+    "answer": 0,
+    "explanation": "500 and 200 pass; for the NULL row the test is UNKNOWN, which WHERE treats as false, so only 2 rows come back."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Table Orders(id, customer, amount) holds six rows: (1, Anil, 500), (2, Binita, 300), (3, Anil, 200), (4, Chandra, NULL), (5, Binita, 700) and (6, Deepa, 300). What does SELECT COUNT(DISTINCT amount) FROM Orders; return?",
+    "options": [
+      "5",
+      "6",
+      "4",
+      "3"
+    ],
+    "answer": 2,
+    "explanation": "The different non-NULL amounts are 500, 300, 200 and 700; the second 300 is a repeat and the NULL is not counted, so 4."
+  }
+]

@@ -1,0 +1,72 @@
+[
+  {
+    "id": 1,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Should an order total be stored in the orders table or computed from the order items every time? Discuss the trade-offs.",
+    "explanation": "Computing the total from the items each time keeps a single source of truth, so it can never disagree with the items, but it costs a join and a sum on every read, which adds up on list pages and reports. Storing the total makes reads cheap and also records what the customer was actually charged, including discounts and taxes that might be calculated by rules that change later. The risk is inconsistency if items are edited without updating the total. Many systems store it, because once an order is placed it is effectively a fixed record, and they protect consistency by updating the total in the same transaction as the items, or by forbidding item changes after checkout. The key point is to make the choice deliberately and enforce it in one place."
+  },
+  {
+    "id": 2,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is a star schema in a data warehouse?",
+    "explanation": "A star schema has one central fact table surrounded by dimension tables, which is where the star shape comes from. The fact table records measurable events, such as each sale with its quantity and amount, plus foreign keys to the dimensions. Dimension tables describe the context of those events, such as date, product, store and customer, with descriptive columns used for filtering and grouping. Dimensions are deliberately denormalised so that reports need only one join from the fact table to each dimension. A typical query is total sales amount grouped by product category and month, which joins the fact table to the product and date dimensions."
+  },
+  {
+    "id": 3,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "How would you store an inheritance hierarchy, such as a Vehicle with Car and Truck subtypes, in relational tables?",
+    "explanation": "There are three common approaches, each with a trade-off. Single-table inheritance puts all subtypes in one table with a type column, which makes queries simple and fast but leaves many columns NULL and makes NOT NULL rules for subtype fields hard to enforce. Table-per-subtype, also called joined tables, keeps the shared columns in a vehicles table and the extra columns in cars and trucks tables that share the same primary key, which is well normalised but needs a join for every full read. Table-per-concrete-class gives cars and trucks their own complete tables, which avoids joins but makes a query across all vehicles need a UNION and makes a shared unique ID harder to guarantee. Choose based on how different the subtypes are and whether most queries ask about one subtype or all of them."
+  },
+  {
+    "id": 4,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is a trigger in a database?",
+    "explanation": "A trigger is a block of code that the database runs automatically when a certain event happens on a table, such as an INSERT, UPDATE or DELETE, either before or after the change. Triggers are used to keep audit logs, enforce rules that constraints cannot express, or keep related tables in step. Their drawback is that the logic is hidden from the application code, which can make bugs and performance problems harder to find."
+  },
+  {
+    "id": 5,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Why might a database not use an index on a column even though the query filters on that column?",
+    "explanation": "The most common reason is that the column is wrapped in a function or expression, such as WHERE YEAR(created_at) = 2024 or WHERE LOWER(email) = 'x', so the stored sorted values cannot be searched directly. Rewriting the condition as a range, or creating an index on the expression where supported, fixes this. A pattern with a leading wildcard such as LIKE '%son' also cannot use a normal index, and a type mismatch, like comparing a text column to a number, can force a conversion on every row. Finally, the optimiser may decide on purpose that a full scan is cheaper, for example when the condition matches a large share of the rows or the table is very small."
+  },
+  {
+    "id": 6,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is the difference between adding a UNIQUE constraint and creating a unique index on a column?",
+    "explanation": "In most databases a UNIQUE constraint is enforced by building a unique index behind the scenes, so the speed of lookups and the duplicate check are the same. The difference is in meaning and features. A constraint is part of the logical schema, it shows up in the table definition, and a foreign key in another table can reference it. A unique index is a physical object, and it can do things a plain constraint cannot, such as be partial, like unique email only where deleted_at is null, or be on an expression such as lower(email). So I declare a constraint when the rule is a plain business rule, and use a unique index when I need a condition or an expression."
+  },
+  {
+    "id": 7,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "You need to add an index to a busy production table with 40 million rows, and the last time someone ran CREATE INDEX the site's writes froze. What happened, and how would you do it now?",
+    "explanation": "A plain CREATE INDEX in PostgreSQL takes a lock that blocks inserts, updates and deletes on the table for the whole time it reads the rows and builds the tree, which on 40 million rows can take many minutes. Reads still work, but every write queues behind the lock, so the application looks frozen. In PostgreSQL I would use CREATE INDEX CONCURRENTLY, which builds the index in several passes while writes continue; in MySQL InnoDB an online ALTER with ALGORITHM=INPLACE and LOCK=NONE does the same job. The cost is that the concurrent build takes longer, uses more CPU and disk, and cannot run inside a transaction block. If it fails halfway it leaves an invalid index behind, so I would check for that afterwards and drop and rebuild it. I would also run it in a quiet hour and watch replication lag while it runs."
+  },
+  {
+    "id": 8,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Your users table has a unique constraint on email, yet you found two accounts, Ram@Gmail.com and ram@gmail.com. Why did the constraint allow it, and how would you fix it?",
+    "explanation": "A unique constraint compares values exactly as stored, and under PostgreSQL's default collation those two strings are different, so both rows are legal. The user now has two accounts and may be locked out of one depending on how they type their email. One fix is a unique index on lower(email), which rejects a second address that differs only in case; the login query must then also search on lower(email) to use that index. Another is to convert emails to lower case in the application before saving and add a CHECK that email = lower(email), so no other code path can slip past. Before adding either, I would find the existing duplicates with GROUP BY lower(email) HAVING COUNT(*) > 1 and merge them, because the unique index cannot be created while duplicates exist. MySQL's default collations are already case-insensitive, so this exact problem shows up less there."
+  },
+  {
+    "id": 9,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is the difference between a shared lock and an exclusive lock?",
+    "explanation": "A shared lock is taken for reading: many transactions can hold shared locks on the same row at once, but none of them may change it while the locks are held. An exclusive lock is taken for writing: only one transaction can hold it, and no other transaction can take a shared or exclusive lock on that row until it is released. So readers do not block other readers, but a writer blocks both readers and writers. Many databases reduce this blocking with multiversion concurrency control, where readers see an older committed version of the row instead of waiting for the writer."
+  },
+  {
+    "id": 10,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is the difference between a logical backup like pg_dump and a physical backup of the data files, and when would you use each?",
+    "explanation": "A logical backup writes the data out as SQL statements or a portable archive, so it can be restored on a different database version or machine, and you can restore a single table. A physical backup copies the actual data files, usually together with the write-ahead log, so it is much faster to take and restore for a large database and supports point-in-time recovery to any moment. The weakness of a logical dump is speed: dumping and reloading hundreds of gigabytes, including rebuilding every index, can take many hours. A physical backup can only be restored on the same major version and platform. In practice large systems rely on physical backups for disaster recovery and use logical dumps for migrations, upgrades and copying a few tables."
+  }
+]

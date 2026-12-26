@@ -1,0 +1,72 @@
+[
+  {
+    "id": 1,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "When would you trade extra memory for faster running time, and when would you not?",
+    "explanation": "A classic trade is using a hash set to remember what I have seen, which turns a nested O(n squared) search into one O(n) pass at the cost of O(n) extra memory. Memoization in recursion and precomputed prefix sums are the same idea of storing work to avoid repeating it. I would avoid the trade when memory is the real limit, for example on an embedded device or when the data is far larger than RAM. I would also avoid it when the interviewer explicitly asks for constant extra space, in which case sorting in place or two pointers may be the answer. In the interview I name the trade aloud so the interviewer can say which side matters to them."
+  },
+  {
+    "id": 2,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "When you quote the complexity of a hash-map-based solution, should you give the average case or the worst case?",
+    "explanation": "I normally quote the average case, O(1) per operation and O(n) overall, because that is how hash maps behave with a good hash function, and it is what interviewers expect. But I add a short note that in the worst case, when many keys collide, a lookup can degrade to O(n), making the whole solution O(n squared). This can matter when an attacker can choose the keys, which is why some languages randomise their hash functions. If the interviewer wants a guaranteed bound, I can offer a balanced tree map with O(log n) per operation instead. Being precise about which case I am quoting is the main point."
+  },
+  {
+    "id": 3,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "Your problem turns out to be NP-hard, for example finding the shortest delivery route through 500 stops. What options do you have?",
+    "explanation": "An exact search over all routes is hopeless at that size, so the first step is to check whether the real instance has special structure, such as a small number of stops, where dynamic programming over subsets in O(2 to the n times n squared) works up to about 20 stops. Next are approximation algorithms with a proven guarantee; for routes where distances obey the triangle inequality, doubling a minimum spanning tree gives a tour at most twice the optimum, and Christofides' algorithm at most 1.5 times. In practice heuristics are common: build a route with nearest neighbour and then improve it with local search such as 2-opt or simulated annealing, which gives good routes quickly without a guarantee. Integer programming solvers using branch and bound can often solve medium instances exactly, and you can give them a time limit and keep the best route found. I would tell the interviewer that the requirement usually changes from the best route to a provably good or simply good enough route."
+  },
+  {
+    "id": 4,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "A script removes duplicates from a list of 100,000 emails by appending each email to a result list only if it is not already in that list. It takes minutes. Why, and how do you fix it?",
+    "explanation": "The check whether an item is in a list scans the list from the start, so it is O(n), and doing it once per email makes the whole script O(n squared), around five billion comparisons in the worst case. The fix is to keep a set of emails already seen, because checking membership in a set takes O(1) on average, which makes the whole pass O(n). You still append to the result list, so the original order is kept. In Python, list(dict.fromkeys(emails)) does the same thing in one line and also keeps the first-seen order. The cost is extra memory for the set, which is usually small compared to the time saved."
+  },
+  {
+    "id": 5,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "The interviewer tells you the input can hold up to 100,000 elements. How does that help you choose an approach?",
+    "explanation": "A common rough rule is that a typical judge or server does around one hundred million simple operations per second. With n equal to 100,000, an O(n squared) solution needs about ten billion steps, which is far too slow, while O(n log n) needs only about 1.7 million and is comfortable. So the input size tells me to aim for sorting, a heap, binary search or a hash map rather than nested loops. In the same way, n around 20 suggests that exponential search over subsets may be acceptable, and n around 1,000 allows quadratic work. I say this reasoning aloud because it shows I pick the algorithm from the constraints, not by habit."
+  },
+  {
+    "id": 6,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "You have two working approaches with different trade-offs, for example a hash set and sorting to find duplicates. How do you present the choice?",
+    "explanation": "I describe both in a sentence each with their costs: the hash set gives O(n) average time but needs O(n) extra memory, while sorting needs O(n log n) time but little extra memory if done in place. Then I name what would make each one better, such as memory being tight, the array being allowed to change, or needing the output in sorted order anyway. I ask the interviewer which constraint matters more for them instead of guessing. If they leave it to me, I pick one, give a short reason and start coding. Presenting the choice like this shows I understand that there is rarely a single best answer, only a best answer for given limits."
+  },
+  {
+    "id": 7,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Appending to a dynamic array is sometimes slow because the array must be copied. How do you explain its cost in an interview?",
+    "explanation": "Most appends just write into spare capacity and take constant time. When the array is full, it allocates a new block, usually twice the size, and copies every element, which costs O(n) for that one append. Because the capacity doubles, the copies cost 1, 2, 4, 8 and so on, and their total over n appends is less than 2n. So the average cost per append over any long sequence is O(1), which is what amortised O(1) means. I would add that a single append can still be slow, which matters in real-time code, and that reserving capacity in advance avoids the copies when the final size is known."
+  },
+  {
+    "id": 8,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "A recursive function processes a string by handling s[0] and then calling itself on s[1:]. Why might it be O(n squared) instead of O(n)?",
+    "explanation": "In languages like Python, slicing creates a new string or list by copying the elements, so s[1:] costs O(n) on its own. The function makes n calls, and the copies have lengths n minus 1, n minus 2 and so on, which add up to about n squared over 2 character copies. Memory also suffers, because all these copies can be alive at once on the call stack. The fix is to pass the original string together with a start index, so each call does O(1) work and the total is O(n). The same hidden cost appears when recursion slices arrays, for example in a naive binary search or merge sort written with slices."
+  },
+  {
+    "id": 9,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Why might you choose a simpler O(n log n) solution over a complicated O(n) one in an interview?",
+    "explanation": "For realistic input sizes the difference between n log n and n is small, about a factor of seventeen for a hundred thousand elements, and constant factors can hide much of it. A simpler solution is faster to write, easier to explain and much less likely to contain bugs in the limited time. I would say aloud that a linear solution exists, outline the idea, and ask whether the interviewer wants me to write it. If they say the simpler one is fine, I finish it cleanly and leave time for testing. If they insist on the optimal one, I already have a working fallback and a plan."
+  },
+  {
+    "id": 10,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "Code that finds the IDs common to two lists of 100,000 items each uses two nested loops and takes minutes. What would you do instead, and what are the trade-offs?",
+    "explanation": "Nested loops compare every pair, which is ten billion comparisons. Putting one list into a hash set and checking each item of the other list against it costs O(n + m) on average, so it finishes almost instantly, at the cost of extra memory for the set. If memory is tight, you can sort both lists and walk through them with two pointers, which costs O(n log n) time and very little extra space. If the lists are already sorted, for example coming from a database ordered by ID, the two-pointer walk alone is O(n + m) with no extra memory. You should also make clear whether duplicates should appear once or as many times as they occur in both lists."
+  }
+]

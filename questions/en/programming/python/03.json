@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "What does this print?\n```python\nseen = set()\nfor n in [3, 1, 3, 2, 1, 3]:\n    seen.add(n)\nhas_two = 2 in seen\nprint(len(seen), sorted(seen), has_two)\n```",
+    "options": [
+      "`6 [1, 1, 2, 3, 3, 3] True`",
+      "`3 [1, 2, 3] True`",
+      "`3 [1, 2, 3] False`",
+      "`3 [3, 1, 2] True`"
+    ],
+    "answer": 1,
+    "explanation": "A set keeps one copy of each value, so adding 3 and 1 again changes nothing and three values remain. `sorted` returns them as an ascending list."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "What does this program print?\n```python\nchecks = [\n    1 == 1.0,\n    1 == \"1\",\n    [1, 2] == (1, 2),\n    True == 1,\n    {1: \"a\"} == {1.0: \"a\"},\n]\nprint(checks.count(True), checks[2], checks[4])\n```",
+    "options": [
+      "`3 False True`",
+      "`3 True False`",
+      "`2 False False`",
+      "`4 True True`"
+    ],
+    "answer": 0,
+    "explanation": "Numbers compare by value across `int`, `float` and `bool`, so `1 == 1.0` and `True == 1` hold, and the keys 1 and 1.0 count as the same dict key. A number never equals a string, and a list never equals a tuple, even with the same items."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What is printed when this code runs?\n```python\nrequired = {\"sql\", \"git\"}\nskills = {\"git\", \"python\", \"sql\", \"linux\"}\ncovered = required <= skills\nothers = skills ^ required\nprint(covered, sorted(others), required < required, len(skills - required))\n```",
+    "options": [
+      "`False ['linux', 'python'] False 2`",
+      "`True ['git', 'sql'] False 2`",
+      "`True ['linux', 'python'] False 2`",
+      "`True ['linux', 'python'] True 2`"
+    ],
+    "answer": 2,
+    "explanation": "`<=` tests for a subset, and every required skill is present. `^` keeps what is in exactly one of the two sets. `<` means a proper subset, and no set is a proper subset of itself."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What is printed when this code runs?\n```python\nprice = 3.14159\ncount = 7\nhalf = count / 2\nlabel = f\"{count:03d} {price:.2f} {half} {count // 2}\"\nprint(label)\n```",
+    "options": [
+      "`007 3.14 3.5 3`",
+      "`7 3.14 3.5 3`",
+      "`007 3.14 3 3`",
+      "`007 3.142 3.5 3`"
+    ],
+    "answer": 0,
+    "explanation": "`03d` pads the integer with zeros to three digits and `.2f` rounds to two decimal places. `/` always gives a float (3.5), while `//` floors to the integer 3."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What is the output of this program?\n```python\nimport copy\n\npoint = {\"x\": 1, \"tags\": [\"a\"]}\nsame = point\nclone = copy.deepcopy(point)\nprint(clone == point, clone is point, clone[\"tags\"] is point[\"tags\"], same is point)\n```",
+    "options": [
+      "`True False False True`",
+      "`True False True True`",
+      "`True True True True`",
+      "`False False False True`"
+    ],
+    "answer": 0,
+    "explanation": "A deep copy has equal contents, so `==` is true, but it is a different object and so is the list inside it. Plain assignment copies nothing: `same` is the original dict under another name."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "What does this print?\n```python\nemail = \"Priya@Example.org\"\nuser, domain = email.lower().split(\"@\")\nhas_at = \"@\" in user\ndots = domain.count(\".\")\nprint(user, len(domain), has_at, dots)\n```",
+    "options": [
+      "`priya 11 True 1`",
+      "`priya 12 False 1`",
+      "`priya 7 False 1`",
+      "`priya 11 False 1`"
+    ],
+    "answer": 3,
+    "explanation": "After `lower()` the address is split at the `@` into `priya` and `example.org`. The separator itself is in neither piece, `example.org` has 11 characters, and it holds one dot."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "What is printed when this code runs?\n```python\norder = [\"c\", \"a\", \"b\"]\norder[0], order[2] = order[2], order[0]\nfirst, second, third = order\nword = third + second + first\nprint(word)\n```",
+    "options": [
+      "`bac`",
+      "`abc`",
+      "`cab`",
+      "`cba`"
+    ],
+    "answer": 2,
+    "explanation": "The swap makes the list `['b', 'a', 'c']`. Unpacking gives `first = 'b'`, `second = 'a'`, `third = 'c'`, and joining them in the order third, second, first gives `cab`."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this print?\n```python\nreadings = [-8, 3, -1, 5, -3]\nby_size = sorted(readings, key=abs)\nclosest = min(readings, key=abs)\nlargest = max(readings, key=abs)\nprint(by_size, closest, largest)\n```",
+    "options": [
+      "`[-8, -3, -1, 3, 5] -8 5`",
+      "`[1, 3, 3, 5, 8] 1 8`",
+      "`[-1, -3, 3, 5, -8] -1 -8`",
+      "`[-1, 3, -3, 5, -8] -1 -8`"
+    ],
+    "answer": 3,
+    "explanation": "The key decides the order but the original values are what is returned. By absolute value the order is 1, 3, 3, 5, 8; the tie between 3 and -3 keeps their original order, 3 first. `min` and `max` with `key=abs` return -1 and -8 themselves."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What is printed when this code runs?\n```python\ndef page_size(requested=None):\n    return requested or 20\n\ndef page_size_strict(requested=None):\n    return 20 if requested is None else requested\n\nprint(page_size(0), page_size_strict(0), page_size(50), page_size_strict())\n```",
+    "options": [
+      "`20 20 50 20`",
+      "`20 0 50 None`",
+      "`20 0 50 20`",
+      "`0 0 50 20`"
+    ],
+    "answer": 2,
+    "explanation": "`requested or 20` falls back to 20 for every falsy value, including a real 0. Testing `is None` replaces only a missing value, so the strict version keeps 0."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "What is the output of this program?\n```python\ngreeting = \"hello\"\nsaved = greeting\ngreeting += \" world\"\nshout = saved.upper()\nprint(saved, shout, len(greeting))\n```",
+    "options": [
+      "`hello HELLO 5`",
+      "`hello HELLO 11`",
+      "`hello world HELLO WORLD 11`",
+      "`hello HELLO 10`"
+    ],
+    "answer": 1,
+    "explanation": "Strings cannot be changed in place: `+=` makes a new string for `greeting` and leaves the one `saved` refers to as `hello`. `upper()` also returns a new string, and `hello world` has 11 characters."
+  }
+]

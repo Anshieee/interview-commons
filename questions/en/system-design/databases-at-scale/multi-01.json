@@ -1,0 +1,234 @@
+[
+  {
+    "id": 1,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "A database has one primary and two replicas that copy it asynchronously. The application writes to the primary and sends each read to a replica picked at random. Which statements are true?",
+    "options": [
+      "The primary runs none of the application's read queries",
+      "A user may fail to see a change they saved a moment ago",
+      "If the primary dies before sending its last commits, promoting a replica loses writes that were already confirmed",
+      "Two reads in a row may show a newer value and then an older one",
+      "Every read returns the latest committed value",
+      "If writes stop, the replicas end up equal to the primary"
+    ],
+    "answer": [
+      0,
+      1,
+      2,
+      3,
+      5
+    ],
+    "explanation": "Asynchronous replicas lag by different amounts, so reads can miss a fresh write or go back in time, and a commit not yet shipped dies with the primary. The setup takes all reads off the primary but is only eventually consistent."
+  },
+  {
+    "id": 2,
+    "kind": "multi",
+    "difficulty": 1,
+    "text": "Which statements about adding a secondary index to a large table are true?",
+    "options": [
+      "Every query on the table becomes faster",
+      "Lookups by the indexed column can avoid scanning the whole table",
+      "Each insert has more work to do, because the index must be updated too",
+      "The index takes extra storage",
+      "Queries start returning different rows"
+    ],
+    "answer": [
+      1,
+      2,
+      3
+    ],
+    "explanation": "An index trades storage and write cost for faster lookups on its columns. Queries that do not use those columns gain nothing, and an index never changes a query's result."
+  },
+  {
+    "id": 3,
+    "kind": "multi",
+    "difficulty": 1,
+    "text": "A transfer debits account A by 100 and credits account B by 100 inside one transaction. Which final states does atomicity rule out?",
+    "options": [
+      "Neither account changed",
+      "A debited, B not credited",
+      "A debited and B credited",
+      "B credited, A not debited"
+    ],
+    "answer": [
+      1,
+      3
+    ],
+    "explanation": "Atomicity means all of a transaction's changes happen or none do. Both changes (commit) and no change (rollback) are allowed; half a transfer is not."
+  },
+  {
+    "id": 4,
+    "kind": "multi",
+    "difficulty": 1,
+    "text": "Which of these are families of non-relational (NoSQL) databases?",
+    "options": [
+      "Graph databases",
+      "Databases of tables related by foreign keys and queried with SQL joins",
+      "Document stores",
+      "Wide-column stores",
+      "Key-value stores"
+    ],
+    "answer": [
+      0,
+      2,
+      3,
+      4
+    ],
+    "explanation": "Key-value, document, wide-column and graph are the four usual NoSQL families. Tables linked by foreign keys and joined in SQL describe a relational database."
+  },
+  {
+    "id": 5,
+    "kind": "multi",
+    "difficulty": 3,
+    "text": "Farida runs a quorum database with N = 5, W = 3 and R = 3: each key has five replicas, a write succeeds once three replicas accept it, and a read gathers answers from three. Which statements are true?",
+    "options": [
+      "Any three replicas chosen for a read are sure to include at least one that took the latest successful write",
+      "Lowering R to 1 keeps that overlap",
+      "Any three replicas chosen for a read are sure to include at least two that took the latest successful write",
+      "Reads still succeed with two replicas down",
+      "Writes still succeed with two replicas down",
+      "With three replicas down, neither a read nor a write can finish"
+    ],
+    "answer": [
+      0,
+      3,
+      4,
+      5
+    ],
+    "explanation": "Three of five replicas are enough for either operation, so two may be down but not three. Two groups of three out of five must share $3 + 3 - 5 = 1$ replica, no more is promised, and with R = 1 the sum 3 + 1 is no longer above 5."
+  },
+  {
+    "id": 6,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "A dashboard runs a `GROUP BY` query over 2 billion rows on every page load, and its numbers only need to be fresh to within ten minutes. Which changes reduce the work the database does per page load?",
+    "options": [
+      "Run the query inside a SERIALIZABLE transaction",
+      "Open a new database connection for each page load",
+      "Read from a materialized view that is refreshed on a schedule",
+      "Cache the query's result in memory for ten minutes",
+      "Keep the totals in a summary table that a job refreshes every ten minutes"
+    ],
+    "answer": [
+      2,
+      3,
+      4
+    ],
+    "explanation": "A summary table, a cached result and a materialized view all compute the totals once and reuse them for many page loads. A stricter isolation level or a fresh connection only adds work to the same scan."
+  },
+  {
+    "id": 7,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "A service runs 200 instances, each with a pool of up to 50 database connections. The database accepts at most 2,000 connections. Which statements are true?",
+    "options": [
+      "An idle connection uses no memory on the database server",
+      "Running more instances lowers the number of connections the database sees",
+      "Cutting each pool to 10 keeps the total within the limit",
+      "A connection pooler placed in front of the database lets many client connections share fewer database connections",
+      "With full pools the instances would ask for 10,000 connections, five times the limit"
+    ],
+    "answer": [
+      2,
+      3,
+      4
+    ],
+    "explanation": "200 × 50 = 10,000, against a limit of 2,000; 200 × 10 = 2,000 just fits. A pooler multiplexes clients over a small set of server connections, each of which costs the server memory even when idle."
+  },
+  {
+    "id": 8,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "A store keeps 5 copies of each key. A write waits for W copies to confirm and a read asks R copies. For which settings does every read reach at least one copy that holds the latest confirmed write?",
+    "options": [
+      "W = 3, R = 2",
+      "W = 4, R = 2",
+      "W = 1, R = 4",
+      "W = 3, R = 3",
+      "W = 2, R = 3",
+      "W = 5, R = 1"
+    ],
+    "answer": [
+      1,
+      3,
+      5
+    ],
+    "explanation": "The read set and the write set must overlap, which needs W + R > 5. The sums 6, 6 and 6 pass; 5, 5 and 5 do not."
+  },
+  {
+    "id": 9,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "An `invoices` table is partitioned by range on `created_at`, one partition per month, and each row is inserted with the current time. Which statements are true?",
+    "options": [
+      "A whole old month can be removed by dropping its partition instead of deleting row by row",
+      "Every partition holds the same number of rows however traffic varies",
+      "New rows all go into the current month's partition",
+      "A query that filters only on `customer_id` can skip partitions",
+      "A query for one week of dates can skip the partitions of other months"
+    ],
+    "answer": [
+      0,
+      2,
+      4
+    ],
+    "explanation": "Partitions can be pruned only by a condition on the partition key, here the date, and dropped as a unit. A filter on another column must look in every partition, and a busy month simply has a bigger partition."
+  },
+  {
+    "id": 10,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "During a rolling deployment the old and the new version of an application run side by side on one database. The old version names every column it reads or writes. Which schema changes can be applied before the roll-out without breaking the old version?",
+    "options": [
+      "Adding a column that allows NULL",
+      "Dropping a column the old version reads",
+      "Adding a non-unique index",
+      "Renaming a column the old version writes",
+      "Adding a new table"
+    ],
+    "answer": [
+      0,
+      2,
+      4
+    ],
+    "explanation": "Additions that the old code never mentions are invisible to it. Dropping or renaming a column it still uses makes its statements fail."
+  },
+  {
+    "id": 11,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "A primary confirms a commit only after one standby, replicated synchronously, has stored it too. Which statements are true?",
+    "options": [
+      "Write throughput doubles, because two machines now accept writes",
+      "The time to commit includes a round trip to the standby",
+      "Every confirmed transaction is stored on at least two machines",
+      "If the standby cannot be reached and the rule is kept, commits wait",
+      "Promoting the standby after the primary dies loses confirmed transactions"
+    ],
+    "answer": [
+      1,
+      2,
+      3
+    ],
+    "explanation": "Waiting for the standby puts every confirmed commit on two machines, at the price of a round trip and of stalling when the standby is away. The standby only copies, so it adds safety, not write capacity."
+  },
+  {
+    "id": 12,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "After saving a new profile photo, Sven sometimes sees the old one, because reads go to replicas that lag behind the primary. Which changes guarantee that users see their own saved changes?",
+    "options": [
+      "Read a user's own profile from the primary",
+      "Remember the log position of each user's last write and read only from a replica that has reached it",
+      "Send each read to a replica chosen at random",
+      "Add two more asynchronous replicas",
+      "Give each replica a larger memory cache"
+    ],
+    "answer": [
+      0,
+      1
+    ],
+    "explanation": "The primary always has the write, and a replica that has reached the write's log position has it too. More replicas, more memory or a random choice leave the lag where it was."
+  }
+]

@@ -1,0 +1,106 @@
+[
+  {
+    "id": 1,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "The edit distance between `ladder` and `adders`, with insertions, deletions and substitutions costing 1 each, is 5, because the words differ in five positions.",
+    "answer": false,
+    "explanation": "The distance is 2: delete the leading `l` and add `s` at the end. Edit distance lets letters shift along, so counting mismatched positions overstates it."
+  },
+  {
+    "id": 2,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "With coin values 1, 3 and 4, always taking the largest coin that still fits pays the amount 6 with the fewest possible coins.",
+    "answer": false,
+    "explanation": "The greedy choice gives $4 + 1 + 1$, three coins, but $3 + 3$ needs only two. For coin sets like this one a dynamic programming table over the amounts is needed."
+  },
+  {
+    "id": 3,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "The standard dynamic programming table for the longest common subsequence of strings of lengths $m$ and $n$ takes $\\Theta(mn)$ time to fill, and the length alone can be found while keeping only two rows of it.",
+    "answer": true,
+    "explanation": "Each of the $mn$ cells is filled in constant time from its upper, left and upper-left neighbours, so only the previous row and the current one are ever read."
+  },
+  {
+    "id": 4,
+    "kind": "tf",
+    "difficulty": 3,
+    "text": "The function below returns the best total value for the 0/1 knapsack problem, in which each `(weight, value)` item may be used at most once.\n```python\ndef best(items, cap):\n    dp = [0] * (cap + 1)\n    for w, v in items:\n        for c in range(w, cap + 1):\n            dp[c] = max(dp[c], dp[c - w] + v)\n    return dp[cap]\n```",
+    "answer": false,
+    "explanation": "`best([(2, 3)], 6)` returns 9, using the single item three times. Going up through the capacities lets `dp[c - w]` already contain the current item, which solves the unbounded knapsack; for 0/1 the inner loop must run from `cap` down to `w`."
+  },
+  {
+    "id": 5,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "With the cache in place, computing `fib(30)` below runs the body of `fib` exactly 31 times.\n```python\nfrom functools import lru_cache\n\n@lru_cache(maxsize=None)\ndef fib(n):\n    return n if n < 2 else fib(n - 1) + fib(n - 2)\n```",
+    "answer": true,
+    "explanation": "The body runs once for each distinct argument, 0 to 30, which is 31 times; every other call is answered from the cache. Without the cache there would be more than a million calls."
+  },
+  {
+    "id": 6,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "The longest strictly increasing subsequence of 7, 3, 5, 4, 9, 6, 8 has length 4.",
+    "answer": true,
+    "explanation": "3, 5, 6, 8 is increasing and has four terms. Five is impossible: the pairs 7, 3 and 5, 4 and 9, 6 each stand in falling order, so an increasing subsequence takes at most one number from each pair, plus the 8."
+  },
+  {
+    "id": 7,
+    "kind": "tf",
+    "difficulty": 1,
+    "text": "A bottom-up computation of the $n$-th Fibonacci number needs to keep only the last two values, not a table of $n$ entries.",
+    "answer": true,
+    "explanation": "Each Fibonacci number depends only on the two before it, so older entries are never read again and two variables are enough."
+  },
+  {
+    "id": 8,
+    "kind": "tf",
+    "difficulty": 3,
+    "text": "The $O(nW)$ dynamic programming solution to the 0/1 knapsack problem with $n$ items and capacity $W$ is not polynomial in the size of the input, because $W$ is written with only about $\\log_2 W$ bits.",
+    "answer": true,
+    "explanation": "Adding one bit to $W$ doubles the table. A running time that is polynomial in a number's value but exponential in its length is called pseudo-polynomial."
+  },
+  {
+    "id": 9,
+    "kind": "tf",
+    "difficulty": 1,
+    "text": "Merge sort is a dynamic programming algorithm, because it builds its answer from the answers to smaller subproblems.",
+    "answer": false,
+    "explanation": "Merge sort's two halves share nothing, so no subproblem is ever met twice and there is nothing to store. That is divide and conquer; dynamic programming pays off only when subproblems overlap."
+  },
+  {
+    "id": 10,
+    "kind": "tf",
+    "difficulty": 3,
+    "text": "There are 8 ways to make the amount 5 from coins of value 1 and 2 when the order of the coins does not matter.",
+    "answer": false,
+    "explanation": "Without order there are 3 ways: no 2s, one 2 or two 2s, with 1s for the rest. The figure 8 counts ordered sequences, which is what a table gives if the amounts are looped over outside the coins."
+  },
+  {
+    "id": 11,
+    "kind": "tf",
+    "difficulty": 1,
+    "text": "Top-down memoisation and bottom-up tabulation rest on the same idea: each distinct subproblem is solved once and its result is stored for reuse.",
+    "answer": true,
+    "explanation": "They differ only in the order of the work. Memoisation solves subproblems as the recursion asks for them; tabulation fills a table from the smallest subproblems upwards."
+  },
+  {
+    "id": 12,
+    "kind": "tf",
+    "difficulty": 3,
+    "text": "Like shortest paths, the longest simple path problem in a general graph has optimal substructure: every part of a longest simple path is itself a longest simple path between its two ends.",
+    "answer": false,
+    "explanation": "A piece of a longest simple path need not be longest between its ends: a longer route between them may reuse vertices that the rest of the path needs. The subproblems are not independent, so the usual dynamic programming argument fails."
+  },
+  {
+    "id": 13,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "The longest common subsequence of `MARBLE` and `AMBLER` has length 4.",
+    "answer": true,
+    "explanation": "`ABLE` appears in order in both words, and so does `MBLE`. A common subsequence of 5 letters would leave out just one letter, but two separate pairs, M with A and R with B, stand in opposite orders in the two words."
+  }
+]

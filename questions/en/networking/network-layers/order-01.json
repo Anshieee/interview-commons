@@ -1,0 +1,125 @@
+[
+  {
+    "id": 1,
+    "kind": "order",
+    "difficulty": 2,
+    "text": "An HTTP request travels over TCP, IPv4 and Ethernet. Put the parts of the finished Ethernet frame in the order they go onto the wire, first to last.",
+    "options": [
+      "Ethernet header",
+      "IP header",
+      "TCP header",
+      "HTTP request",
+      "Ethernet trailer (frame check sequence)"
+    ],
+    "explanation": "Each lower layer puts its header in front of what it was given, so the outermost header goes first; only Ethernet also adds a trailer, which goes last."
+  },
+  {
+    "id": 2,
+    "kind": "order",
+    "difficulty": 2,
+    "text": "A switch with an empty MAC address table receives a frame from PC 1 on port 3, addressed to PC 2. Put the switch's actions in order, first to last.",
+    "options": [
+      "It receives the frame on port 3",
+      "It records PC 1's MAC address against port 3",
+      "It looks up PC 2's MAC address in its table and finds nothing",
+      "It floods the frame out of every port except port 3",
+      "It sees PC 2's reply and records PC 2's MAC address against the port the reply came in on"
+    ],
+    "explanation": "A switch learns from the source address of every frame before it forwards, and floods a frame whose destination it does not know. It learns where PC 2 is only when PC 2 sends something."
+  },
+  {
+    "id": 3,
+    "kind": "order",
+    "difficulty": 2,
+    "text": "A frame holding part of a web page reaches Kwame's laptop. Put the steps of unwrapping it in order, first to last.",
+    "options": [
+      "The network card checks the frame check sequence and strips the Ethernet header and trailer",
+      "The IP layer checks the destination address and strips the IP header",
+      "TCP uses the port number to find the right socket and strips the TCP header",
+      "The browser reads the HTTP data"
+    ],
+    "explanation": "A receiver undoes encapsulation from the outside in: data link first, then network, then transport, and the application gets what is left."
+  },
+  {
+    "id": 4,
+    "kind": "order",
+    "difficulty": 3,
+    "text": "Put these headers in order of length in bytes, from shortest to longest. Take the IPv4 header without options.",
+    "options": [
+      "UDP header",
+      "Ethernet II header (two MAC addresses and the EtherType)",
+      "IPv4 header",
+      "IPv6 fixed header"
+    ],
+    "explanation": "The UDP header is 8 bytes, the Ethernet II header is 6 + 6 + 2 = 14 bytes, the IPv4 header without options is 20 bytes and the IPv6 fixed header is 40 bytes."
+  },
+  {
+    "id": 5,
+    "kind": "order",
+    "difficulty": 1,
+    "text": "Put these protocols in order by the OSI layer at which each works, from the lowest layer to the highest.",
+    "options": [
+      "Ethernet",
+      "IPv4",
+      "UDP",
+      "DNS"
+    ],
+    "explanation": "Ethernet is a data link protocol (layer 2), IPv4 a network protocol (layer 3), UDP a transport protocol (layer 4) and DNS an application protocol (layer 7)."
+  },
+  {
+    "id": 6,
+    "kind": "order",
+    "difficulty": 1,
+    "text": "Mei's chat app hands a message to the network stack of her phone. Put these OSI layers in the order the message passes through them on its way down, first to last.",
+    "options": [
+      "Application",
+      "Presentation",
+      "Session",
+      "Transport",
+      "Network",
+      "Data link"
+    ],
+    "explanation": "Outgoing data starts at layer 7 and moves down one layer at a time: application, presentation, session, transport, network and data link, before the physical layer sends the bits."
+  },
+  {
+    "id": 7,
+    "kind": "order",
+    "difficulty": 3,
+    "text": "Host A (192.168.1.10/24) wants to send its first packet to host B (192.168.5.20), and A's ARP cache is empty. Put what happens on A's network in order, first to last.",
+    "options": [
+      "A applies its subnet mask and sees that B is on a different network",
+      "A broadcasts an ARP request for the IP address of its default gateway",
+      "The gateway replies with its own MAC address",
+      "A sends a frame addressed to the gateway's MAC address, holding a packet addressed to B's IP address"
+    ],
+    "explanation": "192.168.5.20 is outside 192.168.1.0/24, so A must go through its gateway. A needs the gateway's MAC address for the frame, while the packet inside keeps B's IP address as its destination."
+  },
+  {
+    "id": 8,
+    "kind": "order",
+    "difficulty": 3,
+    "text": "Put these fields of the IPv4 header in the order they appear in the header, first to last.",
+    "options": [
+      "Version",
+      "Total length",
+      "Identification",
+      "Time to live",
+      "Source address",
+      "Destination address"
+    ],
+    "explanation": "The IPv4 header runs: version, header length, service type, total length, identification, flags and fragment offset, time to live, protocol, header checksum, source address, destination address."
+  },
+  {
+    "id": 9,
+    "kind": "order",
+    "difficulty": 2,
+    "text": "Put these devices in order by the highest OSI layer each one examines when it handles traffic, from the lowest layer to the highest.",
+    "options": [
+      "Hub",
+      "Layer 2 switch",
+      "Router",
+      "Web proxy"
+    ],
+    "explanation": "A hub only repeats bits (layer 1), a switch reads MAC addresses (layer 2), a router reads IP addresses (layer 3) and a web proxy reads the HTTP message itself (layer 7)."
+  }
+]

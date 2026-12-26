@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Python keeps every unfinished call on its call stack. How much stack space does `halvings(n)` use?\n```python\ndef halvings(n):\n    if n <= 1:\n        return 0\n    return 1 + halvings(n // 2)\n```",
+    "options": [
+      "$\\Theta(1)$",
+      "$\\Theta(n \\log n)$",
+      "$\\Theta(\\log n)$",
+      "$\\Theta(n)$"
+    ],
+    "answer": 2,
+    "explanation": "Each call must wait for the call on `n // 2` before it can add 1, and n can be halved about $\\log_2 n$ times, so that many frames are stacked up together."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Farah expected this halving version of exponentiation to make $\\Theta(\\log n)$ calls. How many calls does `power(x, n)` really make?\n```python\ndef power(x, n):\n    if n == 0:\n        return 1\n    if n % 2 == 0:\n        return power(x, n // 2) * power(x, n // 2)\n    return x * power(x, n // 2) * power(x, n // 2)\n```",
+    "options": [
+      "$\\Theta(n)$",
+      "$\\Theta(n^2)$",
+      "$\\Theta(n \\log n)$",
+      "$\\Theta(\\log n)$"
+    ],
+    "answer": 0,
+    "explanation": "Every call makes two calls on `n // 2`, so $T(n) = 2T(n/2) + 1$, which is $\\Theta(n)$. Computing `power(x, n // 2)` once and reusing it would give $\\Theta(\\log n)$."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Here the inner loop doubles `j` until it reaches `2 ** n`, that is $2^n$. How does the value returned by `climb(n)` grow?\n```python\ndef climb(n):\n    doublings = 0\n    for i in range(n):\n        j = 1\n        while j < 2 ** n:\n            j *= 2\n            doublings += 1\n    return doublings\n```",
+    "options": [
+      "$\\Theta(n^2)$",
+      "$\\Theta(n \\cdot 2^n)$",
+      "$\\Theta(n \\log n)$",
+      "$\\Theta(2^n)$"
+    ],
+    "answer": 0,
+    "explanation": "Starting from 1, `j` reaches $2^n$ after exactly n doublings. The outer loop repeats that n times, so the function returns exactly $n^2$."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "`work()` takes constant time. How many times does this C fragment call it, as a function of `n`?\n```c\nfor (int i = n; i >= 1; i /= 2) {\n    for (int j = 1; j <= n; j *= 2) {\n        work();\n    }\n}\n```",
+    "options": [
+      "$\\Theta(n \\log n)$",
+      "$\\Theta(n)$",
+      "$\\Theta(\\log^2 n)$",
+      "$\\Theta(\\log n)$"
+    ],
+    "answer": 2,
+    "explanation": "The outer loop halves `i` about $\\log_2 n$ times, and each time the inner loop doubles `j` about $\\log_2 n$ times. The product is $\\log^2 n$."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "The loop in `explode` makes one recursive call per pass. How does the total number of calls made by `explode(n)` grow?\n```python\ndef explode(n):\n    if n == 0:\n        return 1\n    total = 0\n    for i in range(n):\n        total += explode(n - 1)\n    return total\n```",
+    "options": [
+      "$\\Theta(2^n)$",
+      "$\\Theta(n!)$",
+      "$\\Theta(n^n)$",
+      "$\\Theta(n^2)$"
+    ],
+    "answer": 1,
+    "explanation": "A call with argument n makes n calls with n - 1, each of which makes n - 1 calls with n - 2, and so on: $n \\times (n-1) \\times \\dots \\times 1$. The total is about $2.72 \\times n!$."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Program A takes $n \\log_2 n$ steps and program B takes $n\\sqrt{n}$ steps. For n = 65,536, how many times as many steps does B take as A?",
+    "options": [
+      "256",
+      "4,096",
+      "2",
+      "16"
+    ],
+    "answer": 3,
+    "explanation": "$65{,}536 = 2^{16}$, so $\\log_2 n = 16$ and $\\sqrt{n} = 256$. The common factor n cancels, leaving 256 / 16 = 16."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A volume renderer cuts a cube of side n into eight cubes of half the side, processes each one recursively and then visits every one of the $n^3$ cells once: $T(n) = 8T(n/2) + n^3$. What is its running time?",
+    "options": [
+      "$\\Theta(n^2 \\log n)$",
+      "$\\Theta(n^3)$",
+      "$\\Theta(n^3 \\log n)$",
+      "$\\Theta(n^4)$"
+    ],
+    "answer": 2,
+    "explanation": "$n^{\\log_2 8} = n^3$ is of the same order as the extra work $n^3$. Every one of the $\\log_2 n$ levels then costs about $n^3$, giving $\\Theta(n^3 \\log n)$."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "How many times is the test `i + j + k === 6` evaluated when this JavaScript runs?\n```js\nlet found = 0;\nfor (let i = 0; i < 6; i++) {\n  for (let j = 0; j < 6; j++) {\n    for (let k = 0; k < 6; k++) {\n      if (i + j + k === 6) found++;\n    }\n  }\n}\n```",
+    "options": [
+      "18",
+      "36",
+      "25",
+      "216"
+    ],
+    "answer": 3,
+    "explanation": "The test is made once for every combination of i, j and k: $6 \\times 6 \\times 6 = 216$ times. Only 25 of those tests succeed, which is the final value of `found`."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "`sorted` uses a comparison sort that takes $\\Theta(n \\log n)$ time in the worst case. What is the worst-case running time of `has_repeat` on n values?\n```python\ndef has_repeat(xs):\n    ys = sorted(xs)\n    for i in range(1, len(ys)):\n        if ys[i] == ys[i - 1]:\n            return True\n    return False\n```",
+    "options": [
+      "$\\Theta(n^2)$",
+      "$\\Theta(n \\log n)$",
+      "$\\Theta(\\log n)$",
+      "$\\Theta(n)$"
+    ],
+    "answer": 1,
+    "explanation": "Sorting costs $\\Theta(n \\log n)$ and the scan afterwards only $\\Theta(n)$. The larger term decides the order of growth."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A routine splits a problem of size n into 9 subproblems of size n/3 and needs a linear amount of extra work to join their results: $T(n) = 9T(n/3) + n$. What does this solve to?",
+    "options": [
+      "$\\Theta(n^2)$",
+      "$\\Theta(n \\log n)$",
+      "$\\Theta(n^2 \\log n)$",
+      "$\\Theta(n^3)$"
+    ],
+    "answer": 0,
+    "explanation": "$n^{\\log_3 9} = n^2$ grows faster than the extra work n, so the leaves of the recursion dominate and $T(n) = \\Theta(n^2)$."
+  }
+]

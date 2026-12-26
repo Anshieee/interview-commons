@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Which certificates come already installed in the trust store of a browser or operating system?",
+    "options": [
+      "The certificate of the user's internet provider only",
+      "The root certificates of certificate authorities",
+      "The private keys of the most popular websites",
+      "The leaf certificate of every HTTPS website"
+    ],
+    "answer": 1,
+    "explanation": "A trust store holds the root certificates of the authorities the vendor has decided to trust. A site's certificate is accepted when a chain of signatures leads from it to one of those roots."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "An A record has a TTL of 3600 seconds. A resolver caches it at 09:40, and the zone's owner changes the address at 10:00. Until what time can that resolver go on handing out the old address?",
+    "options": [
+      "11:00",
+      "10:20",
+      "10:00",
+      "10:40"
+    ],
+    "answer": 3,
+    "explanation": "The TTL runs from the moment the resolver cached the record: 09:40 plus 3600 seconds (60 minutes) is 10:40. The change at 10:00 is not pushed to caches."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A resolver sends a query over UDP, and the reply comes back with the truncated (TC) flag set because the full answer did not fit. What does the resolver normally do next?",
+    "options": [
+      "Repeat the query over UDP with a shorter name",
+      "Use the partial answer and ignore the missing records",
+      "Repeat the query over TCP",
+      "Ask a root server for the rest of the answer"
+    ],
+    "answer": 2,
+    "explanation": "The TC flag tells the client that the answer was cut short. The client then asks again over TCP, which has no such size limit."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Elif installs her site's certificate but not the intermediate certificate that issued it. Some clients connect without trouble and others report an untrusted certificate. What should the server be sending?",
+    "options": [
+      "Its own certificate followed by the intermediate certificate or certificates; the root can be left out",
+      "Only the root certificate, because clients trust nothing else",
+      "Only its own certificate, reissued with a longer validity period",
+      "Its own certificate together with its private key, so that clients can check the signature"
+    ],
+    "answer": 0,
+    "explanation": "A client needs every link between the site's certificate and a root it already holds. The server must supply the intermediates, since a client that has not seen them before cannot build the chain; the root is already in the trust store."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "`www.example.com` is a CNAME for `web.host.example.net`, which has the A record 198.51.100.7. A browser asks its resolver for the A record of `www.example.com`. What happens?",
+    "options": [
+      "The resolver sends the browser an HTTP redirect to `web.host.example.net`",
+      "The resolver follows the alias and returns the CNAME together with 198.51.100.7",
+      "The resolver says the name does not exist, since it has no A record of its own",
+      "The resolver returns only the CNAME, and the browser shows an error page"
+    ],
+    "answer": 1,
+    "explanation": "A recursive resolver chases a CNAME to its target and returns both the alias and the target's address records. All of this happens inside DNS; no HTTP redirect is involved."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "An attacker records a company's encrypted HTTPS traffic for a year and then steals the server's long-term private key. The recorded sessions still cannot be decrypted. Which feature of the handshake made this so?",
+    "options": [
+      "The client encrypted each session secret with the server's public RSA key before sending it",
+      "The certificate was signed by an intermediate authority instead of by a root authority",
+      "The server's certificate had already expired by the time the private key was stolen",
+      "The session keys came from an ephemeral Diffie-Hellman exchange, whose secrets were thrown away after each session"
+    ],
+    "answer": 3,
+    "explanation": "With ephemeral Diffie-Hellman the long-term key only signs the handshake; the session keys come from one-time secrets that are deleted afterwards. This is forward secrecy. Had the client encrypted the secret with the server's RSA key, the stolen key would unlock every recorded session."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A browser's ClientHello includes a list of cipher suites. What is this list for?",
+    "options": [
+      "It tells the server which algorithms the client supports, so the server can choose one they share",
+      "It lists the websites the client plans to visit over this connection",
+      "It tells the server which certificate authorities the client is willing to trust",
+      "It carries the session keys, each encrypted in a different way"
+    ],
+    "answer": 0,
+    "explanation": "The two sides must use the same algorithms. The client offers the cipher suites it supports and the server answers with the one it has picked from that list."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Sofia looks up `new.example.com` a minute before the record is created and is told there is no such name. The record is then added, yet her resolver keeps saying the name does not exist for several more minutes. Why?",
+    "options": [
+      "Her browser cached a TLS session for the missing name",
+      "The root servers have not yet been told about the new record",
+      "The resolver cached the negative answer, for a time set by the zone's SOA record",
+      "New records become visible only after the zone's NS records expire"
+    ],
+    "answer": 2,
+    "explanation": "Resolvers cache 'no such name' answers too. How long they keep one is taken from the zone's SOA record, so a name that was asked for too early stays missing until that time runs out."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A site's leaf certificate was issued by an intermediate certificate authority. Which key does the browser use to verify the signature on the leaf certificate?",
+    "options": [
+      "The session key agreed in the handshake",
+      "The public key in the leaf certificate itself",
+      "The private key of the root authority",
+      "The public key in the intermediate authority's certificate"
+    ],
+    "answer": 3,
+    "explanation": "A certificate is signed with its issuer's private key and verified with the issuer's public key. The intermediate's certificate is checked in the same way against the root."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Yuki changes her site's A record. Asking the authoritative server directly shows the new address, but her laptop still gets the old one. Where is the old address most likely coming from?",
+    "options": [
+      "The root servers, which keep a copy of every A record",
+      "The site's TLS certificate, which stores the old address",
+      "A cached copy in her recursive resolver or operating system that has not yet reached its TTL",
+      "The top-level-domain servers, which have to be updated by hand"
+    ],
+    "answer": 2,
+    "explanation": "Resolvers and operating systems keep an answer until its TTL runs out, so they can serve the old address for a while after a change. Root and top-level-domain servers hold only delegations, not a site's A records."
+  }
+]

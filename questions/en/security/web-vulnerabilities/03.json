@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Tariq is logged in and views his invoice at `/invoices/1041`. He changes the number to `1042` and sees another customer's invoice. What is this flaw called?\n```python\n@app.get(\"/invoices/<int:invoice_id>\")\n@login_required\ndef invoice(invoice_id):\n    return jsonify(db.get_invoice(invoice_id))\n```",
+    "options": [
+      "Insecure direct object reference",
+      "Cross-site request forgery",
+      "Reflected cross-site scripting",
+      "Open redirect"
+    ],
+    "answer": 0,
+    "explanation": "The code checks that someone is logged in, but not that the invoice belongs to them. A record id taken from the request must be checked against the current user."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "The `sqlite3` driver uses `?` as its placeholder. Which replacement for this line removes the SQL injection?\n```python\ncur.execute(\"SELECT * FROM orders WHERE customer = '%s'\" % customer)\n```",
+    "options": [
+      "`cur.execute(\"SELECT * FROM orders WHERE customer = ?\", (customer,))`",
+      "`cur.execute(\"SELECT * FROM orders WHERE customer = '\" + customer.strip() + \"'\")`",
+      "`cur.execute(\"SELECT * FROM orders WHERE customer = '{}'\".format(customer))`",
+      "`cur.execute(f\"SELECT * FROM orders WHERE customer = '{customer}'\")`"
+    ],
+    "answer": 0,
+    "explanation": "Only the placeholder form sends the value apart from the SQL text. `format`, an f-string and concatenation all build the same injectable string as the `%` operator did."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A service reads configuration snippets uploaded by users, using PyYAML. Which replacement for the second line is safe for untrusted input?\n```python\nimport yaml\nconfig = yaml.load(upload, Loader=yaml.Loader)\n```",
+    "options": [
+      "`config = yaml.safe_load(upload)`",
+      "`config = yaml.load(upload, Loader=yaml.UnsafeLoader)`",
+      "`config = yaml.load(upload.strip(), Loader=yaml.Loader)`",
+      "`config = yaml.load(str(upload), Loader=yaml.Loader)`"
+    ],
+    "answer": 0,
+    "explanation": "`safe_load` builds only plain types such as dictionaries, lists, strings and numbers. The full loaders can construct arbitrary Python objects from tags in the document, which an attacker can use to run code."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Which vulnerability does this search page have?\n```python\n@app.route(\"/search\")\ndef search():\n    q = request.args.get(\"q\", \"\")\n    return \"<h1>Results for \" + q + \"</h1>\"\n```",
+    "options": [
+      "SQL injection",
+      "Cross-site request forgery",
+      "Reflected cross-site scripting",
+      "Server-side request forgery"
+    ],
+    "answer": 2,
+    "explanation": "The query-string value is echoed into the HTML response without encoding, so markup in a crafted link runs in the visitor's browser. HTML-encoding `q` on output fixes it."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "On a public blog, visitors post comments, which are saved and later shown by this handler. Which vulnerability does it have?\n```js\napp.get(\"/post/:id\", async (req, res) => {\n  const found = await db.all(\n    \"SELECT body FROM comments WHERE post_id = ?\", [req.params.id]);\n  res.send(found.map(c => \"<p>\" + c.body + \"</p>\").join(\"\"));\n});\n```",
+    "options": [
+      "SQL injection",
+      "Reflected cross-site scripting",
+      "Cross-site request forgery",
+      "Stored cross-site scripting"
+    ],
+    "answer": 3,
+    "explanation": "The query is parameterised, but each saved comment body is written into the page without HTML encoding. A script saved once then runs for every later visitor, which is what makes it stored and not reflected."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A template engine HTML-encodes `<`, `>`, `&` and both quote characters in `name`. The template below still allows script injection. Why?\n```html\n<input type=text value={{ name }}>\n```",
+    "options": [
+      "The `input` element runs any text placed in `value` as script",
+      "The attribute value is not quoted, so a space in `name` begins a new attribute such as an event handler",
+      "HTML encoding has no effect on text placed inside a tag",
+      "The browser decodes the entities before it parses the tag, undoing the encoding"
+    ],
+    "answer": 1,
+    "explanation": "An unquoted attribute value ends at the first space, so a value such as `x autofocus onfocus=...` adds attributes without using any encoded character. Writing `value=\"{{ name }}\"` keeps the whole value inside the quotes."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A link-preview feature fetches whatever address the user supplies. Which vulnerability is this?\n```python\n@app.get(\"/preview\")\ndef preview():\n    url = request.args[\"url\"]\n    return requests.get(url, timeout=5).text\n```",
+    "options": [
+      "Insecure deserialisation",
+      "Server-side request forgery",
+      "SQL injection",
+      "Cross-site request forgery"
+    ],
+    "answer": 1,
+    "explanation": "The server makes a request to a destination chosen by the user, from its own position in the network. That lets a caller reach hosts that only the server can see."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A reviewer checks the session cookie below. Which weakness does it have?\n```http\nSet-Cookie: sid=9c1e44; Path=/; Secure; SameSite=Lax\n```",
+    "options": [
+      "It is sent with cross-site form posts, because `Lax` allows them",
+      "It is sent over plain HTTP, because `Path=/` overrides `Secure`",
+      "Page scripts can read it, because `HttpOnly` is missing",
+      "It is shared with every other website, because `Path=/` is set"
+    ],
+    "answer": 2,
+    "explanation": "Without `HttpOnly`, `document.cookie` exposes the session id to any injected script. `Secure` keeps it to HTTPS, `Lax` withholds it from cross-site POSTs, and `Path` only narrows which URLs of the same site receive it."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "The saved state in the code below is only ever a dictionary of numbers and strings. Which change removes the risk of code running while it is loaded?\n```python\nstate = pickle.loads(request.get_data())\n```",
+    "options": [
+      "Wrap the call in `try` and `except Exception`",
+      "Call `pickle.loads` twice and compare the two results",
+      "Compress the data with `zlib` before it is sent",
+      "Use a data-only format, `json.loads(request.get_data())`, and then validate the fields"
+    ],
+    "answer": 3,
+    "explanation": "JSON can describe only plain data such as dictionaries, lists, strings and numbers, so parsing it runs none of the sender's code. Catching exceptions or compressing does not change what `pickle.loads` is willing to execute."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "This route parses a JSON upload. What is the flaw, and what is the fix?\n```js\napp.post(\"/import\", express.text(), (req, res) => {\n  const data = eval(\"(\" + req.body + \")\");\n  save(data);\n  res.sendStatus(204);\n});\n```",
+    "options": [
+      "`eval` cannot read request bodies; read `req.query` instead",
+      "`eval` returns a string; call `JSON.stringify` on its result",
+      "`eval` runs the upload as code on the server; use `JSON.parse(req.body)`",
+      "`eval` is slow for large uploads; split the body into chunks first"
+    ],
+    "answer": 2,
+    "explanation": "`eval` executes whatever JavaScript the body contains, with the server's privileges. `JSON.parse` accepts only JSON data and throws on anything else."
+  }
+]

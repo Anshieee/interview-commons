@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "The script below is an ordinary script, not a module. What happens when the button is clicked?\n```html\n<button id=\"pay\">Pay</button>\n<script>\n  const pay = document.getElementById('pay');\n  pay.addEventListener('click', () => {\n    this.disabled = true;\n  });\n</script>\n```",
+    "options": [
+      "A TypeError is thrown, because `this` is `undefined` inside a listener",
+      "The button is disabled, but only from the second click on",
+      "The button stays enabled: in an arrow function `this` is not the button but the `this` of the surrounding script, here `window`",
+      "The button is disabled, because `this` is the element the listener was added to"
+    ],
+    "answer": 2,
+    "explanation": "An arrow function has no `this` of its own and uses the one around it, which at the top level of an ordinary script is `window`. The click only creates `window.disabled`; `function () { ... }` or `pay.disabled = true` would disable the button."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "The page `https://example.com/guide` runs this script and contains `<a href=\"#faq\">FAQ</a>` as well as an element with the id `faq`. What happens when Mateus clicks the link?\n```js\nwindow.addEventListener('hashchange', () => console.log(location.hash));\n```",
+    "options": [
+      "The page scrolls to the element, is not reloaded, and `faq` is logged without the `#`",
+      "The page scrolls to the element, is not reloaded, and `#faq` is logged",
+      "The page scrolls to the element, but nothing is logged: `hashchange` fires only for the Back button",
+      "The page is loaded again from the server, and nothing is logged"
+    ],
+    "answer": 1,
+    "explanation": "Changing only the fragment keeps the same document and fires `hashchange` on `window`. `location.hash` includes the leading `#`."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this code log?\n```html\n<input id=\"age\" type=\"number\" min=\"18\" max=\"65\" value=\"16\">\n```\n```js\nconst age = document.getElementById('age');\nconst v = age.validity;\nconsole.log(age.checkValidity(), v.rangeUnderflow, v.valueMissing);\n```",
+    "options": [
+      "`true false false`",
+      "`false true false`",
+      "`false false true`",
+      "`false true true`"
+    ],
+    "answer": 1,
+    "explanation": "16 is below `min`, so the field is invalid and `rangeUnderflow` is `true`. `valueMissing` is about an empty `required` field, and this field has a value."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "`btn` is a button. How many times is `saved` logged when it is clicked once?\n```js\nfunction save() { console.log('saved'); }\nbtn.addEventListener('click', save);\nbtn.addEventListener('click', save);\nbtn.addEventListener('click', () => save());\n```",
+    "options": [
+      "1",
+      "3",
+      "0",
+      "2"
+    ],
+    "answer": 3,
+    "explanation": "Adding the same function again for the same event is ignored, so `save` is registered once. The arrow function is a different function, so it is registered too and calls `save` a second time."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "The user clicks the Buy button. What is logged?\n```html\n<button id=\"buy\" disabled>Buy</button>\n```\n```js\nconst buy = document.getElementById('buy');\nbuy.addEventListener('click', () => console.log('bought'));\n```",
+    "options": [
+      "`bought`, twice",
+      "Nothing: a disabled button does not fire `click`",
+      "`bought`",
+      "An error: a listener cannot be added to a disabled button"
+    ],
+    "answer": 1,
+    "explanation": "A disabled form control ignores clicks, so no `click` event is fired and the listener never runs. The listener itself is added without any error."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "`searchForm` holds one text field and the submit button `searchBtn`. Yara types `tea` into the field and presses Enter, without touching the button. What is logged?\n```js\nsearchBtn.addEventListener('click', () => console.log('button'));\nsearchForm.addEventListener('submit', (e) => {\n  e.preventDefault();\n  console.log('form');\n});\n```",
+    "options": [
+      "`button`, then `form`",
+      "`button` only",
+      "Nothing: Enter submits a form only while the button has focus",
+      "`form` only"
+    ],
+    "answer": 0,
+    "explanation": "Pressing Enter in a text field submits the form through its default button: the browser fires a `click` on that button, and the submission that follows fires `submit` on the form."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "`save` is a `<button>` that has a `click` listener and no keyboard listeners. Kofi reaches it with the Tab key and presses Space. Does the listener run?",
+    "options": [
+      "Only if the button also has `tabindex=\"0\"`",
+      "No: Space scrolls the page and does nothing else",
+      "Yes: activating a button from the keyboard fires a `click` event",
+      "No: `click` is fired only by a mouse or a touch screen"
+    ],
+    "answer": 2,
+    "explanation": "A real `<button>` can take focus, and pressing Space or Enter on it fires `click`. This is why a `<button>` needs no extra key handling, unlike a clickable `<div>`."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Two visitors try to run their own code on this page. Visitor A types `<script>alert(1)</script>` as the name, and visitor B types `<img src=\"x\" onerror=\"alert(1)\">`. Each then clicks `show`. Whose alert appears?\n```js\nshow.addEventListener('click', () => {\n  out.innerHTML = 'Hello, ' + nameField.value;\n});\n```",
+    "options": [
+      "Only B's: a `<script>` inserted through `innerHTML` is not run, but the `onerror` handler of the broken image is",
+      "Neither: `innerHTML` escapes `<` and `>` before inserting text",
+      "Both: `innerHTML` runs any code in the markup it is given",
+      "Only A's: `innerHTML` runs scripts but strips event-handler attributes"
+    ],
+    "answer": 0,
+    "explanation": "`innerHTML` parses the string as markup. Script elements created that way are never executed, but the image is created, fails to load and runs its `onerror` code. Setting `out.textContent` shows the typed text and runs nothing."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "After a save, a script sets the paragraph's text to 'Changes saved'. Sighted users see the message, but a screen reader stays silent. Which change to the paragraph fixes that?\n```html\n<p id=\"status\"></p>\n```",
+    "options": [
+      "Add `tabindex=\"0\"`",
+      "Add `aria-hidden=\"false\"`",
+      "Add `title=\"Changes saved\"`",
+      "Add `role=\"status\"`"
+    ],
+    "answer": 3,
+    "explanation": "`role=\"status\"` makes the paragraph a polite live region, so assistive technology announces text that is put into it later. Without a live region, a change away from the user's focus is not read out."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A user presses and releases the mouse button once over a `<button>`. In which order do these three events fire?",
+    "options": [
+      "`mousedown`, `mouseup`, `click`",
+      "`mouseup`, `mousedown`, `click`",
+      "`mousedown`, `click`, `mouseup`",
+      "`click`, `mousedown`, `mouseup`"
+    ],
+    "answer": 0,
+    "explanation": "`mousedown` fires when the button goes down and `mouseup` when it is released. `click` comes last, once a press and a release have both happened on the same element."
+  }
+]

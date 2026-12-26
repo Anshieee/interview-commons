@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "At least how many host bits does a subnet need to hold 200 hosts?",
+    "options": [
+      "6",
+      "8",
+      "7",
+      "9"
+    ],
+    "answer": 1,
+    "explanation": "7 host bits give $2^7 - 2 = 126$ usable addresses, too few, and 8 give $2^8 - 2 = 254$. So 8 host bits are needed."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A link between two routers needs just two host addresses, in a subnet that still has its own network and broadcast addresses. What is the longest prefix that fits?",
+    "options": [
+      "/28",
+      "/30",
+      "/29",
+      "/32"
+    ],
+    "answer": 1,
+    "explanation": "Two hosts plus the network and broadcast addresses make four addresses, which is 2 host bits. 32 − 2 = 30, so the prefix is /30."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "One subnet must hold 5000 hosts. Which is the mask of the smallest subnet that fits them?",
+    "options": [
+      "255.255.192.0",
+      "255.255.224.0",
+      "255.255.248.0",
+      "255.255.240.0"
+    ],
+    "answer": 1,
+    "explanation": "A /20 has 4094 usable addresses, too few, and a /19 has $2^{13} - 2 = 8190$. The mask of a /19 is 255.255.224.0."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Which pair of addresses lies in the same /28 subnet?",
+    "options": [
+      "10.2.2.17 and 10.2.2.30",
+      "10.2.2.31 and 10.2.2.33",
+      "10.2.2.14 and 10.2.2.17",
+      "10.2.2.47 and 10.2.2.49"
+    ],
+    "answer": 0,
+    "explanation": "/28 subnets cover 0 to 15, 16 to 31, 32 to 47 and 48 to 63. Only 17 and 30 fall in the same block (16 to 31); each other pair straddles a boundary."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "The four subnets 192.168.1.0/26, 192.168.1.64/26, 192.168.1.128/26 and 192.168.1.192/26 are joined back into one block that holds no other address. Which block?",
+    "options": [
+      "192.168.1.0/22",
+      "192.168.1.0/25",
+      "192.168.0.0/23",
+      "192.168.1.0/24"
+    ],
+    "answer": 3,
+    "explanation": "Four /26 blocks of 64 addresses cover 0 to 255 of the last octet. Four is $2^2$, so the prefix shortens by 2 bits to /24: 192.168.1.0/24."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A firewall rule allows sources in 192.168.96.0/20. Which of these source addresses falls outside the rule?",
+    "options": [
+      "192.168.96.255",
+      "192.168.111.200",
+      "192.168.112.1",
+      "192.168.104.77"
+    ],
+    "answer": 2,
+    "explanation": "A /20 spans 16 values of the third octet, here 96 to 111. 192.168.112.1 is the first address past that range."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A host is at 10.9.7.33/27. In which address of its subnet are all the host bits set to one?",
+    "options": [
+      "10.9.7.255",
+      "10.9.7.62",
+      "10.9.7.47",
+      "10.9.7.63"
+    ],
+    "answer": 3,
+    "explanation": "/27 subnets step by 32, so 33 is in the block 32 to 63. All five host bits are one in the last address, 10.9.7.63, the broadcast."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "172.16.0.0/22 is shared out to four sites needing 400, 200, 100 and 50 hosts, largest first, each in the smallest block that fits and placed straight after the one before. Which block does the 50-host site receive?",
+    "options": [
+      "172.16.3.128/26",
+      "172.16.3.0/26",
+      "172.16.3.192/26",
+      "172.16.3.128/25"
+    ],
+    "answer": 0,
+    "explanation": "400 hosts take 172.16.0.0/23, 200 take 172.16.2.0/24 and 100 take 172.16.3.0/25. The 50-host site needs a /26, and the next free address is 172.16.3.128, so it receives 172.16.3.128/26."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A bitwise AND of 192.168.201.94 with the mask 255.255.255.240 gives which address?",
+    "options": [
+      "192.168.201.64",
+      "192.168.201.95",
+      "192.168.201.80",
+      "192.168.201.88"
+    ],
+    "answer": 2,
+    "explanation": "94 is 01011110 and 240 is 11110000, so the AND keeps 01010000 = 80. The result is the network address 192.168.201.80."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "The first usable host of a /20 subnet is 192.168.160.1. What is that subnet's broadcast address?",
+    "options": [
+      "192.168.160.255",
+      "192.168.191.255",
+      "192.168.167.255",
+      "192.168.175.255"
+    ],
+    "answer": 3,
+    "explanation": "The network is 192.168.160.0, and a /20 spans 16 values of the third octet, 160 to 175. The broadcast is therefore 192.168.175.255."
+  }
+]

@@ -1,0 +1,79 @@
+[
+  {
+    "id": 1,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "What does the volatile keyword do in Java, and what does it not do?",
+    "explanation": "Marking a field volatile guarantees visibility: a write by one thread is seen by every later read from other threads, and the compiler and processor may not reorder accesses around it. Without it, a thread looping while a stop flag is false may keep using a cached value and never notice that another thread set the flag. What volatile does not give is atomicity of compound actions, so count++ on a volatile int is still a read, an add and a write that two threads can interleave and lose updates. For that you need synchronized, a lock, or a class such as AtomicInteger."
+  },
+  {
+    "id": 2,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "Why is a Java enum better than a set of int constants such as STATUS_NEW = 0 and STATUS_PAID = 1?",
+    "explanation": "With int constants, a method that takes an int status will accept any number, so passing 7 or a constant from a completely different group compiles without complaint. An enum is a real type, so a method that takes OrderStatus can only receive one of its declared values, and the compiler catches mistakes. Enums also print as their names in logs, can carry fields and methods, such as a label for display, and work with switch, EnumSet and EnumMap, which are very fast. A pitfall to remember is storing ordinal() in a database, because inserting a new value in the middle of the enum shifts all the numbers; store the name or an explicit code field instead. The only real cost is a little more memory than a plain int, which almost never matters."
+  },
+  {
+    "id": 3,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "When would you write a Java stream pipeline and when a plain for loop?",
+    "explanation": "A stream such as orders.stream().filter(o -> o.isPaid()).mapToDouble(Order::getAmount).sum() reads like a description of the result, which makes filter, map and group operations short and clear. Streams are lazy, so nothing runs until the final operation, and a stream can be used only once. A plain loop is better when you need to break early in complex ways, update several local variables, or throw checked exceptions, because lambdas cannot assign to local variables and checked exceptions inside them are awkward. Streams also add a little overhead for small collections and make stack traces longer to read while debugging. Calling parallel() is not a free speed-up either: it pays off only for large, CPU-heavy work without shared state. I choose a stream for clean data transformations and a loop when the logic is stateful or performance-critical."
+  },
+  {
+    "id": 4,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "A method builds a large report by doing result = result + line inside a loop of 100,000 lines, and it is very slow. Why, and what is the fix?",
+    "explanation": "Java strings are immutable, so every + creates a new String and copies all the characters built so far into it. Over n lines this copies roughly n squared over two characters in total, so the time grows quadratically and the garbage collector works hard on all the discarded strings. The fix is a StringBuilder: append each line and call toString once at the end, which gives amortized linear time. The compiler already turns a single expression like a + b + c into efficient code, so the problem appears specifically inside loops. For joining a collection, String.join or a Collectors.joining stream is clean and equally efficient."
+  },
+  {
+    "id": 5,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "In Java, a loop removes expired sessions from a list while iterating over it with a for-each loop, and it throws ConcurrentModificationException, even though only one thread is running. Why?",
+    "explanation": "The exception is not about threads here; it comes from the list's iterator, which detects that the list was changed by something other than the iterator itself. A for-each loop uses an iterator behind the scenes, and calling list.remove inside it changes the list's internal modification count, so the next step of the iterator fails fast. The fixes are to remove through the iterator with iterator.remove(), or to use list.removeIf(session -> session.isExpired()), which does it safely and clearly. Another option is to collect the items to remove first and remove them after the loop. This fail-fast check is helpful, because silently skipping or repeating elements would be a much harder bug to find."
+  },
+  {
+    "id": 6,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "When would you use a TreeMap instead of a HashMap in Java?",
+    "explanation": "A HashMap gives average O(1) lookups and inserts but keeps its keys in no particular order. A TreeMap is built on a balanced red-black tree, so its operations cost O(log n), but its keys are always kept in sorted order. That makes it the right choice when you need ordered iteration or range questions, such as the smallest key, the nearest key below a value, or all bookings between two times. Its keys must be comparable or you must supply a comparator, and if you only need insertion order rather than sorted order, a LinkedHashMap is the cheaper option."
+  },
+  {
+    "id": 7,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Payment status is a fixed set of five values, and each needs a little behaviour, such as whether a refund is allowed. Would you use a class hierarchy or an enum, and why?",
+    "explanation": "For a small, fixed set of values I would use an enum, because it gives exactly one instance per value, safe equality with ==, and a built-in list of all values for menus and validation. In Java an enum can still carry fields and methods, and each constant can even override a method, so isRefundable can live right on the status. A full class hierarchy suits cases where new kinds are added often, possibly by other teams, or where each kind needs very different data. With an enum, a switch expression over it without a default branch is checked for completeness by the compiler in Java 14 and later, so adding a sixth status shows every place to update. The cost of an enum is that it is closed: new values mean changing and redeploying that code."
+  },
+  {
+    "id": 8,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "A class has a static SimpleDateFormat shared by request threads, and it sometimes returns wrong dates under load. What is the bug and the fix?",
+    "explanation": "SimpleDateFormat keeps internal mutable state, such as a Calendar object, while it parses or formats, so it is not thread-safe. When two threads use the shared instance at once, one can overwrite the other's state midway, giving wrong dates or strange exceptions that only appear under load. The cleanest fix is to use java.time.format.DateTimeFormatter, which is immutable and safe to share. If the old class must stay, give each thread its own copy with ThreadLocal or create a new instance per call. This is a general lesson: a static field shared by threads must be either immutable or properly synchronized."
+  },
+  {
+    "id": 9,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "A worker thread loops while (!stopped), and another thread sets stopped = true, but the worker never stops. What is the cause in the Java memory model, and how would you fix it?",
+    "explanation": "Without synchronization, the Java memory model does not promise that a write in one thread ever becomes visible to another. The JIT compiler may hoist the read of stopped out of the loop, or the value may stay in a core's cache, so the worker keeps seeing false forever. Declaring the field volatile fixes it, because every volatile write happens-before later volatile reads of that field, so the worker sees the change. An AtomicBoolean works as well, and is the better choice if you also need operations like compareAndSet. Volatile only gives visibility and ordering, so it is not enough for compound actions like count++, which need a lock or an atomic class."
+  },
+  {
+    "id": 10,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "When would you choose LinkedList over ArrayList in Java, and why is the answer 'almost never'?",
+    "explanation": "ArrayList keeps elements in one contiguous array, so get(i) is O(1), adding at the end is amortised O(1), and inserting in the middle costs O(n) because later elements shift. LinkedList stores each element in a separate node with two extra pointers, so it uses several times more memory and its nodes are scattered, which makes the CPU cache much less effective. Its famous O(1) insertion is only true when you already hold an iterator at the right place; finding that place is O(n). Worse, calling list.get(i) inside a for loop over a LinkedList makes the loop O(n squared). In real benchmarks ArrayList wins for nearly every workload, and if you need fast adds and removes at both ends, ArrayDeque beats LinkedList too."
+  },
+  {
+    "id": 11,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Why are strings immutable in Java, and what is the string pool?",
+    "explanation": "A String object can never change; methods such as toUpperCase or concat return a new string and leave the original untouched. Because of that, the JVM can keep string literals in a shared string pool, so two literals with the same text refer to the same object and memory is saved. Immutability also makes strings safe to share between threads, lets their hash code be cached, and keeps them reliable as HashMap keys and for values such as file names. The pitfall is that comparing with == may seem to work for literals but fails for strings built at run time, so always use equals; and for many repeated changes use a StringBuilder."
+  }
+]

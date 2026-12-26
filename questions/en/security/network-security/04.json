@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Reflection attacks depend on packets that carry the victim's address as a forged source. Which measure, taken by the networks where such packets start, removes that basis?",
+    "options": [
+      "Limiting every customer of the network to one open TCP connection at a time",
+      "Dropping incoming packets whose destination address belongs to the network they are entering",
+      "Encrypting every outgoing packet with a key that belongs to the network it is leaving",
+      "Dropping outgoing packets whose source address does not belong to the network they are leaving"
+    ],
+    "answer": 3,
+    "explanation": "If every network refused to send packets with source addresses that are not its own, a forged-source query could never leave, and servers could not be tricked into answering a victim. This is source address validation at the network edge."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A site's network firewall allows only TCP port 443 to the web server. Attackers still send SQL injection strings through the login form. Why does the firewall not stop them?",
+    "options": [
+      "The attack travels inside allowed HTTPS traffic, and the firewall filters on addresses and ports, not on what a request says",
+      "The attackers' packets carry a forged source address that the firewall has been told to trust",
+      "The firewall allows port 443, whereas SQL injection strings always arrive on the database's own port, 3306",
+      "The firewall is stateless, and only a stateful firewall is able to read the fields of a login form"
+    ],
+    "answer": 0,
+    "explanation": "A packet-filtering firewall decides by address, protocol and port, and these requests go to the one port that must stay open. Stopping them takes a fix in the application, with a filter that understands HTTP requests as a further layer."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A monitoring server at 10.8.0.9 must fetch figures over TCP port 9100 from every server in 10.8.4.0/24. The servers' firewall drops everything by default. Which added inbound rule does the job and opens the least?",
+    "options": [
+      "Allow TCP from any source to 10.8.4.0/24 port 9100",
+      "Allow TCP from 10.8.0.9 to 10.8.4.0/24 port 9100",
+      "Allow all protocols from 10.8.0.9 to 10.8.4.0/24, all ports",
+      "Allow TCP from 10.8.0.0/16 to 10.8.4.0/24 port 9100"
+    ],
+    "answer": 1,
+    "explanation": "The need is one source, one protocol and one port, and the rule naming 10.8.0.9, TCP and port 9100 is exactly that. Each of the others also works but admits extra sources or extra ports that nothing requires."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A company places its public web server in a DMZ, a separate network between the internet and its internal network. Which firewall policy matches the purpose of a DMZ?",
+    "options": [
+      "The web server may open any connection to the internal network; internal hosts may not reach the internet at all",
+      "The internet may reach internal hosts directly, as long as the packets first pass through the DMZ's address range",
+      "The internet may reach the web server's service port; the web server may open only the few connections it needs to the internal network",
+      "The DMZ and the internal network share one address range, so that nothing has to be filtered between the two"
+    ],
+    "answer": 2,
+    "explanation": "The DMZ holds the machines that must face the internet so that, if one is taken over, the firewall still stands between it and the internal network. Only specific, needed connections from the DMZ inwards are allowed."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A hospital decides that if its in-line IPS crashes, staff must still be able to reach patient records. Which failure setting does it choose, and what does it give up?",
+    "options": [
+      "Fail closed: traffic keeps flowing, but is not inspected while the device is down",
+      "Fail closed: traffic stops, but nothing uninspected gets through",
+      "Fail open: traffic stops, but nothing uninspected gets through",
+      "Fail open: traffic keeps flowing, but is not inspected while the device is down"
+    ],
+    "answer": 3,
+    "explanation": "Fail open means the device passes traffic when it fails, which keeps the service available but leaves it uninspected for that time. Fail closed would block everything, the opposite of what the hospital needs."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A detector wrongly flags a normal software update as an attack. Why is this mistake more costly on an in-line IPS than on an IDS?",
+    "options": [
+      "The IPS blocks the update, so real work is interrupted, while the IDS only raises a needless alert",
+      "The IPS lets the next real attack through, while the IDS blocks it",
+      "The IPS deletes its signature database, while the IDS keeps its own",
+      "The IPS must be restarted after every alert, while the IDS need not be"
+    ],
+    "answer": 0,
+    "explanation": "A false positive on an IDS wastes an analyst's time; on an IPS it stops legitimate traffic. That is why IPS rules are tuned carefully and often run in alert-only mode first."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A firewall applies the first matching rule from the top.\n| Rule | Action | Protocol | Source | Destination port |\n| --- | --- | --- | --- | --- |\n| 1 | allow | TCP | 10.0.0.0/8 | 80 |\n| 2 | deny | TCP | 10.3.0.0/16 | 80 |\n| 3 | allow | TCP | 10.3.0.0/16 | 443 |\n| 4 | deny | any | any | any |\nWhich rule can never be the one applied to any packet?",
+    "options": [
+      "Rule 1",
+      "Rule 4",
+      "Rule 3",
+      "Rule 2"
+    ],
+    "answer": 3,
+    "explanation": "Every packet that rule 2 describes (TCP from 10.3.0.0/16 to port 80) also fits rule 1, because 10.3.0.0/16 lies inside 10.0.0.0/8, and rule 1 comes first. Rules 3 and 4 still catch packets that no earlier rule matches."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A firewall in front of a name server applies the first matching rule; unmatched packets are dropped.\n| Rule | Action | Protocol | Source | Destination | Port |\n| --- | --- | --- | --- | --- | --- |\n| 1 | allow | TCP | any | 198.51.100.10 | 80, 443 |\n| 2 | allow | UDP | any | 198.51.100.53 | 53 |\nSmall DNS answers work, but clients that retry a large answer over TCP, as DNS does when an answer does not fit in a UDP reply, get nothing. Which added rule fixes this and opens nothing more than is needed?",
+    "options": [
+      "Allow TCP from any source to 198.51.100.53 on all ports",
+      "Allow UDP from any source to 198.51.100.10 port 53",
+      "Allow TCP from any source to 198.51.100.53 port 53",
+      "Allow UDP from any source to 198.51.100.53 on all ports"
+    ],
+    "answer": 2,
+    "explanation": "The retry is a TCP connection to port 53 of the name server, which no rule matches, so it is dropped. Allowing exactly TCP port 53 to 198.51.100.53 fixes it; the UDP rules do not match TCP, and opening all ports is wider than needed."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A security sensor receives a copy of all traffic from a switch's mirror port and raises alerts on suspicious patterns. Why is it an intrusion detection system and not an intrusion prevention system?",
+    "options": [
+      "It uses signatures, and a prevention system never uses signatures",
+      "It sits beside the traffic path, so it can report an attack but cannot drop the packets",
+      "It watches a whole network, and a prevention system runs only on single hosts",
+      "It keeps logs, and a prevention system keeps no record of what it sees"
+    ],
+    "answer": 1,
+    "explanation": "Detection against prevention is about position and power: an IDS watches a copy and alerts, while an IPS sits in line so that it can block. Both may use signatures, protect networks or hosts, and keep logs."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A network IDS watches traffic in front of a load balancer that ends TLS and passes plain HTTP to the web servers. It never alerts on the injection attempts that the servers' own logs show. What is the most likely reason?",
+    "options": [
+      "At that point the requests are still encrypted, so the IDS cannot read them",
+      "An IDS can inspect UDP traffic only, and HTTPS runs over TCP",
+      "The load balancer removes attack strings before the IDS sees them",
+      "The injection attempts go to a port that a mirror port cannot copy"
+    ],
+    "answer": 0,
+    "explanation": "Before TLS is ended the sensor sees only ciphertext and cannot match patterns in the requests. Placing the inspection after the load balancer, where the traffic is plain, lets it see them."
+  }
+]

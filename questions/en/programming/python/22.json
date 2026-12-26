@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "What does this print?\n```python\nfrom itertools import chain\n\na = [1, 2]\nb = \"xy\"\nc = (9,)\nprint(list(chain(a, b, c)))\n```",
+    "options": [
+      "`[[1, 2], 'xy', (9,)]`",
+      "`[(1, 'x', 9)]`",
+      "`[1, 2, 'xy', 9]`",
+      "`[1, 2, 'x', 'y', 9]`"
+    ],
+    "answer": 3,
+    "explanation": "`chain` yields the items of each iterable in turn, so the string gives its characters one by one and the tuple gives its single item."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "What does this program print?\n```python\nfrom collections import deque\n\nline = deque([1, 2, 3])\nline.appendleft(0)\nline.append(4)\nfirst = line.popleft()\nlast = line.pop()\nprint(first, last, list(line))\n```",
+    "options": [
+      "`0 4 [1, 2, 3]`",
+      "`4 0 [1, 2, 3]`",
+      "`1 3 [0, 2, 4]`",
+      "`0 4 [0, 1, 2, 3, 4]`"
+    ],
+    "answer": 0,
+    "explanation": "`appendleft(0)` and `append(4)` make the deque 0, 1, 2, 3, 4. `popleft` removes 0 from the left end and `pop` removes 4 from the right end, leaving 1, 2, 3."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this print?\n```python\nbase = {1, 2, 3}\nmerged = base.union([3, 4], (5,))\ntry:\n    merged = base | [3, 4]\nexcept TypeError:\n    merged.discard(9)\n    merged.remove(1)\nprint(sorted(merged))\n```",
+    "options": [
+      "`[1, 2, 3, 4]`",
+      "`[1, 2, 3, 4, 5]`",
+      "`[2, 3, 4, 5]`",
+      "Nothing: it raises `KeyError`, because 9 is not in the set"
+    ],
+    "answer": 2,
+    "explanation": "Set methods such as `union` accept any iterables, so `merged` becomes 1 to 5. The `|` operator needs a set on both sides and raises `TypeError` for a list; the handler then discards 9, which is absent and causes no error, and removes 1."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "What does this print?\n```python\nslots = dict.fromkeys([\"mon\", \"tue\"], [])\nslots[\"mon\"].append(\"gym\")\nslots[\"tue\"] = slots[\"tue\"] + [\"swim\"]\nslots[\"mon\"].append(\"run\")\nprint(slots)\n```",
+    "options": [
+      "`{'mon': ['gym', 'swim', 'run'], 'tue': ['gym', 'swim', 'run']}`",
+      "`{'mon': ['gym', 'run'], 'tue': ['swim']}`",
+      "`{'mon': ['gym', 'run'], 'tue': ['gym', 'swim']}`",
+      "`{'mon': ['gym', 'run'], 'tue': ['gym', 'swim', 'run']}`"
+    ],
+    "answer": 2,
+    "explanation": "`fromkeys` gives every key the same list object, so `gym` shows under both days. `slots[\"tue\"] + [\"swim\"]` builds a new list for `tue`, so the later `run` reaches only the list that `mon` still holds."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this print?\n```python\nfrom itertools import permutations\n\nperms = list(permutations(\"abc\", 2))\nprint(len(perms), perms[2], (\"a\", \"a\") in perms)\n```",
+    "options": [
+      "`6 ('b', 'a') False`",
+      "`9 ('a', 'c') True`",
+      "`6 ('b', 'a') True`",
+      "`3 ('b', 'c') False`"
+    ],
+    "answer": 0,
+    "explanation": "There are 3 × 2 = 6 ordered pairs taken from different positions: ab, ac, ba, bc, ca, cb, so index 2 is `('b', 'a')`. `permutations` never uses one position twice, so `('a', 'a')` does not appear."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "What is printed when this code runs?\n```python\nfrom collections import defaultdict\n\ngroups = defaultdict(list)\nfor word in [\"kiwi\", \"fig\", \"plum\", \"pear\", \"yam\"]:\n    groups[len(word)].append(word)\nprint(dict(groups))\n```",
+    "options": [
+      "`{3: ['fig', 'yam'], 4: ['kiwi', 'plum', 'pear']}`",
+      "`{4: ['pear'], 3: ['yam']}`",
+      "`{4: ['kiwi', 'plum', 'pear'], 3: ['fig', 'yam']}`",
+      "Nothing: it raises `KeyError` at the first word"
+    ],
+    "answer": 2,
+    "explanation": "Reading a missing key of a `defaultdict(list)` creates an empty list for it, so each word is appended under its length. Keys stay in the order in which they were first inserted: 4 (from `kiwi`) and then 3."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "What does this program print?\n```python\nn = 45\nprint(f\"{n:b} {n:o} {n:x} {n:#X} {n:08b}\")\n```",
+    "options": [
+      "`101101 55 2d 0X2D 10110100`",
+      "`101101 55 2d 2D 00101101`",
+      "`101101 55 2d 0X2D 0b101101`",
+      "`101101 55 2d 0X2D 00101101`"
+    ],
+    "answer": 3,
+    "explanation": "45 is 101101 in binary, 55 in octal and 2d in hexadecimal. `#X` adds the prefix and uses capital letters, and `08b` pads the binary form with zeros on the left to eight digits."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What is printed when this code runs?\n```python\nfrom collections import namedtuple\n\nJob = namedtuple(\"Job\", [\"name\", \"retries\", \"queue\"], defaults=[3, \"main\"])\nj = Job(\"backup\", queue=\"slow\")\nprint(j._asdict(), Job._fields[1])\n```",
+    "options": [
+      "`{'name': 'backup', 'retries': 3, 'queue': 'slow'} retries`",
+      "`{'name': 'backup', 'queue': 'slow', 'retries': 3} retries`",
+      "Nothing: it raises `TypeError`, because `retries` was not given",
+      "`{'name': 'backup', 'retries': 'main', 'queue': 'slow'} retries`"
+    ],
+    "answer": 0,
+    "explanation": "`defaults` apply to the rightmost fields, so `retries` defaults to 3 and `queue` to `main`; the call overrides `queue` only. `_asdict` lists the fields in the order they were declared, and `_fields[1]` is `retries`."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "What is the output of this program?\n```python\nfrom collections import Counter\n\nvotes = Counter([\"lime\", \"plum\", \"fig\", \"plum\", \"lime\", \"kiwi\"])\nprint(votes.most_common(2))\n```",
+    "options": [
+      "`[('lime', 2), ('plum', 2), ('fig', 1), ('kiwi', 1)]`",
+      "`[('lime', 2), ('plum', 2)]`",
+      "`[('plum', 2), ('lime', 2)]`",
+      "`['lime', 'plum']`"
+    ],
+    "answer": 1,
+    "explanation": "`most_common(2)` returns the two highest counts as `(item, count)` pairs. `lime` and `plum` both have 2, and items with equal counts keep the order in which they were first seen, so `lime` comes first."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "What does this print?\n```python\nfrom collections import Counter\n\ntally = Counter(\"mississippi\")\nprint(tally[\"s\"], tally[\"z\"], len(tally))\n```",
+    "options": [
+      "`4 0 5`",
+      "`4 0 4`",
+      "`4 0 11`",
+      "`4`, and then it raises `KeyError` for the missing letter"
+    ],
+    "answer": 1,
+    "explanation": "A `Counter` returns 0 for a key it has never seen and does not store that key. `s` occurs 4 times, and the distinct letters are m, i, s and p, so the length stays 4."
+  }
+]

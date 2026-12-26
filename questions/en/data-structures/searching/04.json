@@ -1,0 +1,114 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Interpolation search probes `lo + (x - a[lo]) * (hi - lo) // (a[hi] - a[lo])`. With lo = 0 and hi = 9, which index does it probe first when looking for x = 68 in a = [12, 18, 25, 37, 44, 59, 68, 80, 91, 100]?",
+    "options": [
+      "6",
+      "4",
+      "5",
+      "7"
+    ],
+    "answer": 2,
+    "explanation": "$(68 - 12) \\times (9 - 0) = 504$ and a[9] - a[0] = 88. Dividing 504 by 88 and rounding down gives 5, so the first probe is at index 5, where the value is 59."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Exponential search checks indices 1, 2, 4, 8, ... of a sorted array until it meets a value greater than or equal to the target, then runs a binary search between the last two indices it checked. The target sits at index 11 of an array of 40 distinct values. Between which two indices does the binary search run?",
+    "options": [
+      "8 and 16",
+      "0 and 11",
+      "16 and 32",
+      "4 and 8"
+    ],
+    "answer": 0,
+    "explanation": "The values at indices 1, 2, 4 and 8 are all smaller than the target. Index 16 is the first checked index holding a larger value, so the target lies between indices 8 and 16."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A sorted array holds 12 distinct values. Binary search uses `mid = (lo + hi) // 2` with inclusive bounds. For how many of the 12 values does a successful search take exactly 4 probes?",
+    "options": [
+      "8",
+      "6",
+      "5",
+      "4"
+    ],
+    "answer": 2,
+    "explanation": "One value is found on the first probe, 2 on the second and 4 on the third. That accounts for 7 values, and the remaining 12 - 7 = 5 are found on the fourth probe."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "This loop searches for the smallest whole number whose square is at least 200. What does it print?\n```python\nlo, hi = 0, 200\nsteps = 0\nwhile lo < hi:\n    mid = (lo + hi) // 2\n    steps += 1\n    if mid * mid >= 200:\n        hi = mid\n    else:\n        lo = mid + 1\nprint(lo, steps)\n```",
+    "options": [
+      "14 8",
+      "14 7",
+      "15 7",
+      "15 8"
+    ],
+    "answer": 3,
+    "explanation": "The midpoints tried are 100, 50, 25, 12, 19, 16, 14 and 15: eight steps. $14^2 = 196$ is too small and $15^2 = 225$ is enough, so lo ends at 15."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "What is the largest number of elements binary search may have to examine in a sorted array of 5,000 elements?",
+    "options": [
+      "12",
+      "14",
+      "13",
+      "2500"
+    ],
+    "answer": 2,
+    "explanation": "Each probe at least halves the range, so the worst case is $\\lfloor \\log_2 5000 \\rfloor + 1 = 12 + 1 = 13$ probes, because $2^{12} = 4096 \\le 5000 < 8192 = 2^{13}$."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Every row and every column of this grid is in ascending order.\n| Col 0 | Col 1 | Col 2 | Col 3 |\n| --- | --- | --- | --- |\n| 3 | 9 | 14 | 20 |\n| 6 | 11 | 17 | 24 |\n| 8 | 15 | 21 | 29 |\n| 13 | 18 | 26 | 33 |\nA search for 15 starts at the top-right cell. It moves one cell left when the cell is larger than the target and one cell down when it is smaller. How many cells does it examine, counting the one that holds 15?",
+    "options": [
+      "5",
+      "16",
+      "7",
+      "4"
+    ],
+    "answer": 0,
+    "explanation": "The cells examined are 20 (move left), 14 (move down), 17 (move left), 11 (move down) and 15, which is the target: 5 cells."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "What happens when `find([10, 20, 30, 40], 25)` is called?\n```python\ndef find(items, x):\n    left, right = 0, len(items) - 1\n    while left <= right:\n        middle = (left + right) // 2\n        if items[middle] == x:\n            return middle\n        if items[middle] < x:\n            left = middle + 1\n        else:\n            right = middle\n    return -1\n```",
+    "options": [
+      "It raises an IndexError",
+      "It never returns: `left` and `right` both stay at 2",
+      "It returns 2",
+      "It returns -1"
+    ],
+    "answer": 1,
+    "explanation": "The probe at index 1 (20) sets left to 2, and the probe at index 2 (30) sets right to 2. From then on middle is 2 and `right = middle` changes nothing, so the loop repeats for ever. With `left <= right` the update must be `right = middle - 1`."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Which sequence of `mid` values does this print?\n```python\ndef lower(a, x):\n    lo, hi = 0, len(a)\n    while lo < hi:\n        mid = (lo + hi) // 2\n        print(mid, end=\" \")\n        if a[mid] < x:\n            lo = mid + 1\n        else:\n            hi = mid\n    return lo\n\nlower([2, 9, 9, 14, 21, 21, 21, 30, 38], 21)\n```",
+    "options": [
+      "4 1 2 3",
+      "4 6 5",
+      "4 2 3 4",
+      "4 2 3"
+    ],
+    "answer": 3,
+    "explanation": "With lo = 0 and hi = 9, mid = 4 holds 21, so hi becomes 4. Then mid = 2 holds 9, so lo becomes 3; mid = 3 holds 14, so lo becomes 4. Now lo equals hi and the loop ends with the answer 4."
+  }
+]

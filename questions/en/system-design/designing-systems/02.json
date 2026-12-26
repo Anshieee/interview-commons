@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Wei's game has a weekly leaderboard of 20 million players in one sorted set. At the end of each week everyone must start again from zero. What is the cleanest way to reset it?",
+    "options": [
+      "At midnight, loop over all 20 million members and set each score back to zero",
+      "Name the set after its week, write to the new week's set, and expire the old one",
+      "At midnight, delete the set and rebuild it from the scores table in the database",
+      "Keep one set, and subtract last week's total from each score whenever it is read"
+    ],
+    "answer": 1,
+    "explanation": "A new key per week makes the reset instant and keeps last week's final table for prizes. A loop leaves the board half reset while it runs, a rebuild leaves it empty, and subtracting on read keeps the set sorted by the wrong numbers."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Each of Emre's 20 link-shortener servers asks a coordinator for a block of 1,000 counter values and hands them out from memory. One server crashes after using 300 values of its block, and it starts again with a fresh block. What is the result?",
+    "options": [
+      "700 numbers are never used, which is harmless: codes must be unique, not consecutive",
+      "The other 19 servers must pause until the crashed server's block has been recovered",
+      "The 300 links already created lose their codes, because their block was never finished",
+      "The 700 unused numbers go to the next server that asks, so some codes are issued twice"
+    ],
+    "answer": 0,
+    "explanation": "The coordinator never hands the same block out twice, so the 1,000 − 300 = 700 unused values are simply skipped. A gap in the numbering does no harm, and it is the price of not asking the coordinator for every single code."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "On Leila's social app a typical user has 150 followers, posts twice a week and opens the feed 20 times a day. The feed must load in under 200 ms. When should each user's feed be put together?",
+    "options": [
+      "At posting time: each new post is added to the stored feed of every follower",
+      "At reading time: every open fetches the recent posts of all followed accounts and merges them",
+      "On the phone: the app downloads all recent posts on the platform and filters them",
+      "Once a night: a batch job rebuilds the stored feed of every user from scratch"
+    ],
+    "answer": 0,
+    "explanation": "A user opens the feed 20 × 7 = 140 times a week and posts twice, so reads outnumber posts 70 to 1 and the work belongs on the rarer side, the post. Merging at every read is slow, a nightly build is a day stale, and downloading everything cannot scale."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Ama is designing a link shortener that will create 100 million links a month and keep every link for 10 years. Codes are built from 62 characters (a to z, A to Z and 0 to 9). What is the shortest code length that gives every link its own code?",
+    "options": [
+      "5 characters",
+      "8 characters",
+      "6 characters",
+      "7 characters"
+    ],
+    "answer": 2,
+    "explanation": "The service needs 100 million × 120 months = 12 billion codes. Five characters give 62^5, about 0.9 billion, which is too few; six give 62^6, about 56.8 billion, which is enough."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Bashir's link shortener runs on 12 application servers that all create codes at once. Which way of making codes guarantees that no two links ever get the same code, without looking in the database before each insert?",
+    "options": [
+      "Write the creation time in milliseconds, which is always moving forward, in base 62",
+      "Give each server its own block of numbers from a shared counter, in base 62",
+      "Pick 7 characters at random for every new link, using a secure random source",
+      "Keep the first 7 characters of a strong cryptographic hash of the long address"
+    ],
+    "answer": 1,
+    "explanation": "A counter never hands out the same number twice, and separate blocks keep the servers from clashing. A cut-down hash and a random code can both repeat, and two servers can create links in the same millisecond."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Jun wants a green 'online' dot in a chat app with 5 million users. Phones often lose signal, or have the app closed, without any warning. Which design keeps the dot right to within about 30 seconds?",
+    "options": [
+      "A job works out who is online from the sign-in log, and runs every night at midnight",
+      "The server records 'online' at sign-in and 'offline' when the user taps 'sign out'",
+      "Each viewer's app contacts the other user's phone directly every 10 seconds",
+      "Each app sends a heartbeat every 10 seconds, stored with an expiry of 30 seconds"
+    ],
+    "answer": 3,
+    "explanation": "An entry that expires unless it is refreshed turns silence into 'offline' by itself, which covers lost signal and closed apps. A phone that drops off never signs out, a nightly job is hours late, and one phone cannot normally reach another directly."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Anders's site puts 20,000 tickets on sale at 10:00, and 500,000 buyers arrive in the first minute. The booking database can complete 400 checkouts per second; beyond that it slows down for everyone. Which design is best?",
+    "options": [
+      "Open doors, with browsers told to try again at once whenever a request fails",
+      "Open doors, with more web servers added automatically as the load on them grows",
+      "Open doors, with every timeout raised from 5 seconds to 60 seconds for the sale",
+      "A waiting room that admits buyers in order, at about 400 per second"
+    ],
+    "answer": 3,
+    "explanation": "The limit is the database, so the fix is to control how fast buyers reach it and to give the rest a fair place in line. More web servers only push more load at the same database, instant retries multiply the traffic, and long timeouts let slow requests pile up."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Dmitri's service A has 200 worker threads and receives 400 requests per second. Every request calls service B with a 2-second timeout. B stops answering, so each call lasts the full 2 seconds. What happens to A, and what helps?",
+    "options": [
+      "Only 100 requests per second can finish, so a backlog grows; a circuit breaker that fails calls to B at once frees the threads",
+      "All 400 requests per second still finish, each with an error after 2 seconds; nothing needs to change",
+      "Only 100 requests per second can finish, so a backlog grows; a 10-second timeout gives B more time to answer",
+      "Only 200 requests per second can finish, one per thread; doubling the threads to 400 restores full service"
+    ],
+    "answer": 0,
+    "explanation": "Each thread is held for 2 seconds, so 200 threads complete 200 ÷ 2 = 100 requests per second while 400 arrive. A circuit breaker stops waiting on a dependency that is known to be down; a longer timeout cuts the rate to 20 per second, and 400 threads would still finish only 200."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Quang's public, read-only product catalogue API checks every request against rate-limit counters in a shared in-memory store. The store becomes unreachable. What should the API servers do?",
+    "options": [
+      "Reject every request with an error until the store is back",
+      "Keep retrying the store for each request until it answers",
+      "Let requests through without the check, and raise an alarm",
+      "Hold every request in memory until the store is back"
+    ],
+    "answer": 2,
+    "explanation": "The limiter is a guard on a harmless read-only service, so losing it for a while costs little, while refusing everything turns the loss of a helper into a full outage. Holding or endlessly retrying requests fills memory and ties up threads until the API fails anyway."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "After a video is uploaded, Petra's service makes thumbnails in 5 sizes and converts the video, which takes about 3 minutes. How should this work be started?",
+    "options": [
+      "Start a background thread inside the web server process, and reply at once",
+      "Do nothing until someone first opens the video, and convert it at that moment",
+      "Reply once the file is stored, and put a job on a durable queue for workers",
+      "Do all of it inside the upload request, and reply only when everything is ready"
+    ],
+    "answer": 2,
+    "explanation": "A durable queue lets the request return quickly and keeps the job safe until a worker completes it. A 3-minute request times out and gets retried, a thread inside the web process dies with a restart or deploy, and converting on first view makes that viewer wait 3 minutes."
+  }
+]

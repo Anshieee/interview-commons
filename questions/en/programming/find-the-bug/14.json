@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Naledi wrote this binary search over a sorted list.\n```python\ndef position(items, key):\n    left, right = 0, len(items) - 1\n    while left <= right:\n        middle = (left + right) // 2\n        if items[middle] == key:\n            return middle\n        if items[middle] < key:\n            left = middle\n        else:\n            right = middle - 1\n    return -1\n```\nWhich call never returns?",
+    "options": [
+      "`position([10, 20, 30, 40], 5)`",
+      "`position([10, 20, 30, 40], 40)`",
+      "`position([10, 20, 30, 40], 20)`",
+      "`position([10, 20, 30, 40], 10)`"
+    ],
+    "answer": 1,
+    "explanation": "`left = middle` does not move past the element just rejected. For 40 the range shrinks to `left = 2, right = 3`, where `middle` is 2 again and again, so the loop repeats for ever; it should be `left = middle + 1`."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "This binary search should return the index of `target` in a sorted list, or -1 when it is absent.\n```python\ndef find(xs, target):\n    first, last = 0, len(xs)\n    while first <= last:\n        mid = (first + last) // 2\n        if xs[mid] == target:\n            return mid\n        if xs[mid] < target:\n            first = mid + 1\n        else:\n            last = mid - 1\n    return -1\n```\nWhich call raises an `IndexError` instead of returning?",
+    "options": [
+      "`find([2, 5, 8], 1)`",
+      "`find([2, 5, 8], 9)`",
+      "`find([2, 5, 8], 6)`",
+      "`find([2, 5, 8], 8)`"
+    ],
+    "answer": 1,
+    "explanation": "`last` starts at `len(xs)`, one past the final index. Searching for 9 keeps moving right until `first = last = 3`, and `xs[3]` does not exist; the other three calls finish before `mid` reaches 3."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "`diagonals` should add up the cells that lie on either diagonal of a square grid, counting each cell once.\n```python\ndef diagonals(m):\n    n = len(m)\n    total = 0\n    for i in range(n):\n        total += m[i][i]\n        total += m[i][n - 1 - i]\n    return total\n```\nWhat does it return for the grid `[[1, 2, 3], [4, 5, 6], [7, 8, 9]]`?",
+    "options": [
+      "25",
+      "20",
+      "30",
+      "15"
+    ],
+    "answer": 2,
+    "explanation": "With an odd side the two diagonals cross at the centre, and the loop adds that cell twice: (1 + 5 + 9) + (3 + 5 + 7) = 30. Counting the 5 once gives the intended 25."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "`two_sum` should return two DIFFERENT positions whose values add up to `target`, or `None` when there are none.\n```python\ndef two_sum(nums, target):\n    seen = {}\n    for i, x in enumerate(nums):\n        seen[x] = i\n        if target - x in seen:\n            return (seen[target - x], i)\n    return None\n```\nWhich call returns the same position twice?",
+    "options": [
+      "`two_sum([1, 5], 6)`",
+      "`two_sum([3, 4], 6)`",
+      "`two_sum([3, 4], 7)`",
+      "`two_sum([2, 4], 6)`"
+    ],
+    "answer": 1,
+    "explanation": "Each value is stored in `seen` before the lookup, so a value equal to half the target finds itself: for target 6 the 3 at position 0 matches 6 - 3 = 3 and `(0, 0)` is returned. The lookup must come before `seen[x] = i`."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "`widest_gap` returns the largest step from one value to the next.\n```python\ndef widest_gap(xs):\n    best = xs[1] - xs[0]\n    for i in range(2, len(xs)):\n        gap = xs[i] - xs[i - 1]\n        if gap > best:\n            best = gap\n    return best\n```\nWhich call raises an `IndexError`?",
+    "options": [
+      "`widest_gap([5, 5])`",
+      "`widest_gap([1, 2, 3])`",
+      "`widest_gap([9, 1])`",
+      "`widest_gap([5])`"
+    ],
+    "answer": 3,
+    "explanation": "The first line reads `xs[1]`, which a list of one element does not have. Two equal values, or a falling pair, simply give a gap of 0 or a negative gap."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "`runner_up` should return the second-highest DISTINCT score in a list that holds at least two different scores.\n```python\ndef runner_up(scores):\n    ordered = sorted(scores)\n    return ordered[-2]\n```\nWhich call returns the wrong value?",
+    "options": [
+      "`runner_up([7, 3, 3, 9])`",
+      "`runner_up([5, 5, 9])`",
+      "`runner_up([1, 9, 5])`",
+      "`runner_up([5, 9, 9])`"
+    ],
+    "answer": 3,
+    "explanation": "When the top score appears twice, the element before the end of the sorted list is the top score again: `[5, 9, 9]` gives 9 instead of 5. Repeats lower down do no harm."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Diego's bubble sort should return the list in ascending order, but the outer loop that repeats the pass was left out, so only one pass is made.\n```python\ndef bubble(a):\n    n = len(a)\n    for j in range(n - 1):\n        if a[j] > a[j + 1]:\n            a[j], a[j + 1] = a[j + 1], a[j]\n    return a\n```\nWhich call still returns a fully sorted list?",
+    "options": [
+      "`bubble([2, 1, 3, 4])`",
+      "`bubble([4, 1, 3, 2])`",
+      "`bubble([2, 3, 1])`",
+      "`bubble([3, 2, 1])`"
+    ],
+    "answer": 0,
+    "explanation": "One pass carries the largest value to the end and fixes neighbours that were only one swap apart. `[2, 1, 3, 4]` needs a single swap; the others come back as `[2, 1, 3]`, `[1, 3, 2, 4]` and `[2, 1, 3]`."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "`slot` should return the index at which `v` must be inserted to keep the list sorted, which is the number of elements smaller than `v`.\n```python\ndef slot(sorted_xs, v):\n    i, j = 0, len(sorted_xs) - 1\n    while i < j:\n        k = (i + j) // 2\n        if sorted_xs[k] < v:\n            i = k + 1\n        else:\n            j = k\n    return i\n```\nWhich call returns the wrong index?",
+    "options": [
+      "`slot([1, 3, 5], 4)`",
+      "`slot([1, 3, 5], 0)`",
+      "`slot([1, 3, 5], 9)`",
+      "`slot([1, 3, 5], 5)`"
+    ],
+    "answer": 2,
+    "explanation": "Because `j` starts at `len(sorted_xs) - 1`, the answer can never be `len(sorted_xs)`. For 9, larger than every element, the function returns 2 where 3 is needed; `j` must start at `len(sorted_xs)`."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A loop counts how many times 2 can be taken away from `n`.\n```text\nsteps ← 0\nwhile n ≠ 0\n    n ← n - 2\n    steps ← steps + 1\nprint steps\n```\nFor which starting value of `n` does the loop never end?",
+    "options": [
+      "0",
+      "9",
+      "6",
+      "14"
+    ],
+    "answer": 1,
+    "explanation": "From 9 the values run 7, 5, 3, 1, -1, -3, ... and step over 0 without ever being equal to it. The test `n ≠ 0` only stops an even start; `n > 0` would stop every start."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Kofi's function halves `n` while it is even and then checks what is left.\n```python\ndef is_power_of_two(n):\n    while n % 2 == 0:\n        n = n // 2\n    return n == 1\n```\nWhich call never returns?",
+    "options": [
+      "`is_power_of_two(6)`",
+      "`is_power_of_two(64)`",
+      "`is_power_of_two(0)`",
+      "`is_power_of_two(1)`"
+    ],
+    "answer": 2,
+    "explanation": "0 is even and half of 0 is 0, so the loop condition stays true for ever. Every other number loses a factor of 2 on each pass and soon becomes odd."
+  }
+]

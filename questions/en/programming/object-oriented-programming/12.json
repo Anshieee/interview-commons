@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "`Dialog.close()` hides the window and releases a file handle. A subclass `HelpDialog` overrides `close()` to play a sound and hide the window, and does not call the parent's version. What is the consequence?",
+    "options": [
+      "The parent's `close()` runs instead whenever the variable is declared as `Dialog`",
+      "The code does not compile, because an override must call the parent's version",
+      "For `HelpDialog` objects the file handle is never released, because the parent's `close()` no longer runs",
+      "The parent's `close()` still runs automatically after the subclass's version"
+    ],
+    "answer": 2,
+    "explanation": "An override replaces the inherited method completely; the parent's code runs only if the override calls it, for example with `super.close()`. Which version runs depends on the object, not on the declared type of the variable."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "`Printer` has a method `print(Document d)`. The method reads the document, sends it to paper and returns; `Printer` has no field of type `Document`. What is the relationship from `Printer` to `Document`?",
+    "options": [
+      "An aggregation: `Printer` has documents as shared parts",
+      "A composition: `Printer` owns the lifetime of the document",
+      "An inheritance: `Printer` is a special kind of `Document`",
+      "A dependency: `Printer` uses a `Document` briefly but does not hold one"
+    ],
+    "answer": 3,
+    "explanation": "Using a class only as a parameter, a local variable or a return type is a dependency, the weakest link between classes. Aggregation and composition both need the whole to keep a reference to its parts."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A subsystem has six worker classes. In design X every worker class calls every other worker class directly. In design Y a seventh class, `Hub`, is added: each worker talks only to `Hub`, and `Hub` talks to each worker. Counting a pair of classes once if either calls the other, how many connected pairs do X and Y have?",
+    "options": [
+      "15 in X, 7 in Y",
+      "36 in X, 12 in Y",
+      "30 in X, 6 in Y",
+      "15 in X, 6 in Y"
+    ],
+    "answer": 3,
+    "explanation": "X connects every pair of the six workers: $6 \\times 5 / 2 = 15$. In Y each of the six workers is paired only with `Hub`, which gives 6 pairs."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Which of these methods is the best candidate to be declared static?",
+    "options": [
+      "`isEmpty()`, which reports whether one queue holds any items",
+      "`isLeapYear(year)`, which uses nothing but its argument",
+      "`deposit(amount)`, which adds to the balance of one account",
+      "`fullName()`, which joins the first and last name of one person"
+    ],
+    "answer": 1,
+    "explanation": "A method that neither reads nor changes the state of an object does not need one to be called on. The other three work on the data of one particular object, so they must be instance methods."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A drawing program keeps shapes in a list and adds up `s.area()` for each shape `s`. `Circle` keeps its `radius` in a private field. Which sentence matches each idea with what it does here?",
+    "options": [
+      "Abstraction lets the loop ignore which kind of shape `s` is; encapsulation stops the loop from changing `radius` directly",
+      "Encapsulation stores the shapes in one list; abstraction makes every shape report the same area",
+      "Abstraction and encapsulation are two names for the fact that `radius` is private",
+      "Encapsulation lets the loop ignore which kind of shape `s` is; abstraction stops the loop from changing `radius` directly"
+    ],
+    "answer": 0,
+    "explanation": "Abstraction is about the outside view: every shape is simply something with an area. Encapsulation is about protecting the inside: the private `radius` can be reached only through the methods of `Circle`."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "In a staff system a person can be an engineer this year and a manager next year, and must remain the same record with the same history. Why are the subclasses `Engineer extends Employee` and `Manager extends Employee` a poor fit?",
+    "options": [
+      "A superclass may have only one subclass, so the two classes cannot both extend `Employee`",
+      "Inheritance is permitted only when the superclass is abstract",
+      "Engineers and managers share no data, so they have nothing to inherit from `Employee`",
+      "An object cannot change its class, so a promotion would need a new object; a replaceable `role` object held by `Employee` would not"
+    ],
+    "answer": 3,
+    "explanation": "The class of an object is fixed when it is created. Modelling the role as an object that the employee holds lets the role be replaced while the employee record, and everything that refers to it, stays the same."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this Python code print?\n```python\na = [3, 4]\nb = [3, 4]\nc = a\nc.append(5)\nprint(a == b, a is c, len(a))\n```",
+    "options": [
+      "`True True 2`",
+      "`True False 3`",
+      "`False True 3`",
+      "`False False 2`"
+    ],
+    "answer": 2,
+    "explanation": "`c = a` makes a second name for the same list, so the append is seen through `a` as well: `a is c` is true and `a` has 3 items. `b` is a different list that still holds two items, so `a == b` is false."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "In Java, `Shape` declares `draw(Pen p)` and `draw(Brush b)`, and every subclass of `Shape` overrides both. For the call `s.draw(tool)` two choices are made: which of the two parameter lists is meant, and which class's version of that method runs. When is each choice made?",
+    "options": [
+      "The parameter list at run time, from the actual class of `tool`; the class's version at compile time, from the declared type of `s`",
+      "Both at run time, from the actual classes of the two objects",
+      "The parameter list at compile time, from the declared type of `tool`; the class's version at run time, from the actual class of the object `s` refers to",
+      "Both at compile time, from the declared types of `s` and `tool`"
+    ],
+    "answer": 2,
+    "explanation": "Overloads are resolved by the compiler using the declared types of the arguments. Overrides are resolved while the program runs, using the class of the object the call is made on."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "`order_total` uses nothing that belongs to `InvoicePrinter`.\n```python\nclass Order:\n    def __init__(self, lines):\n        self.lines = lines      # each line has .price and .qty\n\nclass InvoicePrinter:\n    def order_total(self, order):\n        return sum(line.price * line.qty for line in order.lines)\n\n    def print_invoice(self, order):\n        ...\n```\nWhere should the calculation live to improve cohesion and reduce coupling?",
+    "options": [
+      "In `Order`, as a method `total()`, because it works only on the order's own data",
+      "Where it is, but declared as a static method of `InvoicePrinter`",
+      "In a new subclass of `InvoicePrinter`",
+      "In the class of a single line, because `price` and `qty` are defined there"
+    ],
+    "answer": 0,
+    "explanation": "A method that uses only another class's data belongs with that data. With `order.total()`, the printer no longer needs to know how an order stores its lines; a single line cannot compute a sum over all lines."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A class declares one static field `created` and one instance field `serial`. After 40 objects of the class have been made, how many separate `created` values and how many separate `serial` values exist?",
+    "options": [
+      "40 and 1",
+      "1 and 40",
+      "1 and 1",
+      "40 and 40"
+    ],
+    "answer": 1,
+    "explanation": "A static field is stored once, with the class, however many objects there are. An instance field is stored once in every object, so 40 objects hold 40 values."
+  }
+]

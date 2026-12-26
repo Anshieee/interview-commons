@@ -1,0 +1,90 @@
+[
+  {
+    "id": 1,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "This Java code prints `30`.\n```java\nabstract class Task {\n    abstract int cost();\n    int twice() { return 2 * cost(); }\n}\n\nclass Paint extends Task {\n    int cost() { return 15; }\n}\n\n// inside main:\nTask t = new Paint();\nSystem.out.println(t.twice());\n```",
+    "answer": true,
+    "explanation": "An abstract class may hold ordinary methods that call its abstract ones. `twice` is inherited, and its call to `cost()` runs the version in `Paint`: 2 * 15 = 30."
+  },
+  {
+    "id": 2,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "This Java code prints `CE`.\n```java\nclass Engine {\n    Engine() { System.out.print(\"E\"); }\n}\n\nclass Car extends Engine {\n    Car() { System.out.print(\"C\"); }\n}\n\n// inside main:\nnew Car();\n```",
+    "answer": false,
+    "explanation": "A constructor first calls its superclass constructor, here through the `super()` the compiler adds, and only then runs its own body. The output is `EC`."
+  },
+  {
+    "id": 3,
+    "kind": "tf",
+    "difficulty": 1,
+    "text": "This JavaScript code prints `Woof ...`.\n```js\nclass Animal {\n  speak() {\n    return \"...\";\n  }\n}\n\nclass Dog extends Animal {\n  speak() {\n    return \"Woof \" + super.speak();\n  }\n}\n\nconsole.log(new Dog().speak());\n```",
+    "answer": true,
+    "explanation": "`Dog` overrides `speak`, and `super.speak()` calls the parent's version, whose result is joined on after `Woof `."
+  },
+  {
+    "id": 4,
+    "kind": "tf",
+    "difficulty": 1,
+    "text": "This Java code prints `shape`.\n```java\nclass Shape {\n    String name() { return \"shape\"; }\n}\n\nclass Circle extends Shape {\n    @Override\n    String name() { return \"circle\"; }\n}\n\n// inside main:\nShape s = new Circle();\nSystem.out.println(s.name());\n```",
+    "answer": false,
+    "explanation": "An overridden instance method is chosen at run time from the object's real class, not from the variable's declared type. The object is a `Circle`, so the code prints `circle`."
+  },
+  {
+    "id": 5,
+    "kind": "tf",
+    "difficulty": 3,
+    "text": "This Java code prints `string`.\n```java\nclass Printer {\n    void show(Object o) { System.out.print(\"object\"); }\n    void show(String s) { System.out.print(\"string\"); }\n}\n\n// inside main:\nObject item = \"ink\";\nnew Printer().show(item);\n```",
+    "answer": false,
+    "explanation": "Which overload to call is settled at compile time from the declared type of the argument. `item` is declared as `Object`, so `show(Object)` runs and the code prints `object`."
+  },
+  {
+    "id": 6,
+    "kind": "tf",
+    "difficulty": 3,
+    "text": "The last line of this Python code raises a `TypeError`.\n```python\nclass Coin:\n    def __init__(self, value):\n        self.value = value\n\n    def __eq__(self, other):\n        return self.value == other.value\n\npurse = {Coin(5)}\n```",
+    "answer": true,
+    "explanation": "A class that defines `__eq__` without `__hash__` has its `__hash__` set to `None`, so its instances are unhashable and cannot be put in a set."
+  },
+  {
+    "id": 7,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "The last line of this Java code compiles.\n```java\nclass Book {\n    String title;\n    Book(String title) { this.title = title; }\n}\n\n// inside main:\nBook b = new Book();\n```",
+    "answer": false,
+    "explanation": "The compiler supplies a no-argument constructor only for a class that declares no constructor at all. `Book` declares one that takes a `String`, so `new Book()` is a compile error."
+  },
+  {
+    "id": 8,
+    "kind": "tf",
+    "difficulty": 3,
+    "text": "This Java code prints `1 1`.\n```java\nclass Base {\n    int level = 1;\n    int get() { return level; }\n}\n\nclass Derived extends Base {\n    int level = 2;\n}\n\n// inside main:\nBase b = new Derived();\nSystem.out.println(b.level + \" \" + b.get());\n```",
+    "answer": true,
+    "explanation": "Fields are not overridden, only hidden. `b.level` is picked by the declared type `Base`, and `get` is defined only in `Base`, where `level` means the field of `Base`. Both give 1."
+  },
+  {
+    "id": 9,
+    "kind": "tf",
+    "difficulty": 3,
+    "text": "The last line of this JavaScript code throws a `ReferenceError`.\n```js\nclass Base {\n  constructor() {\n    this.id = 1;\n  }\n}\n\nclass Child extends Base {\n  constructor() {\n    this.tag = \"x\";\n    super();\n  }\n}\n\nnew Child();\n```",
+    "answer": true,
+    "explanation": "In the constructor of a derived class, `this` does not exist until `super()` has been called. Using it first throws a `ReferenceError`."
+  },
+  {
+    "id": 10,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "This Python code raises an `AttributeError`.\n```python\nclass Animal:\n    def __init__(self):\n        self.legs = 4\n\nclass Bird(Animal):\n    def __init__(self):\n        self.wings = 2\n\nprint(Bird().legs)\n```",
+    "answer": true,
+    "explanation": "`Bird.__init__` replaces the parent's and never calls `super().__init__()`, so `legs` is never set on the new object."
+  },
+  {
+    "id": 11,
+    "kind": "tf",
+    "difficulty": 3,
+    "text": "This Python code prints `BA`.\n```python\nclass A:\n    def who(self):\n        return \"A\"\n\nclass B(A):\n    def who(self):\n        return \"B\" + super().who()\n\nclass C(A):\n    def who(self):\n        return \"C\" + super().who()\n\nclass D(B, C):\n    pass\n\nprint(D().who())\n```",
+    "answer": false,
+    "explanation": "`super()` follows the method resolution order of the object's class, which for `D` is D, B, C, A. So `super()` inside `B` leads to `C`, not straight to `A`, and the output is `BCA`."
+  }
+]

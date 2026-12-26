@@ -1,0 +1,65 @@
+[
+  {
+    "id": 1,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "Why does WHERE phone = NULL return no rows, and what should you write instead?",
+    "explanation": "NULL means a missing or unknown value, so comparing anything with NULL using = or <> gives UNKNOWN rather than TRUE, and WHERE keeps only rows where the condition is TRUE. That is why WHERE phone = NULL returns nothing, even for rows where phone really is NULL. The correct tests are IS NULL and IS NOT NULL, as in SELECT name FROM customers WHERE phone IS NULL. The same rule explains why two NULLs are not considered equal to each other in an ordinary comparison."
+  },
+  {
+    "id": 2,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "How would you find all employees who earn more than their own manager?",
+    "explanation": "The manager is also a row in the employees table, so you join the table to itself, giving it two aliases: one for the employee and one for the manager. The join condition links the employee's manager_id to the manager's id, and the WHERE clause compares the two salaries: SELECT e.name FROM employees e JOIN employees m ON e.manager_id = m.id WHERE e.salary > m.salary. An inner join is right here because employees without a manager, such as the CEO, have nothing to compare against and should be left out."
+  },
+  {
+    "id": 3,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Why is inserting 100,000 rows one INSERT at a time much slower than a bulk insert, and how would you load them faster?",
+    "explanation": "Each separate INSERT has fixed overhead: a network round trip from the application, parsing and planning, and, in autocommit mode, a commit that forces the log to be flushed to disk. With 100,000 rows that overhead is paid 100,000 times and usually dominates the real work. Wrapping all the inserts in one transaction removes most of the commit cost, multi-row INSERT statements cut round trips, and bulk loading commands such as COPY in PostgreSQL or LOAD DATA in MySQL are faster still. For very large loads you can also drop or disable non-essential indexes and recreate them afterwards, because building an index once is cheaper than updating it row by row. The trade-off is that one huge transaction holds locks longer and must be rolled back completely if it fails, so loads are often done in batches of a few thousand rows."
+  },
+  {
+    "id": 4,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Explain to a junior developer why WHERE YEAR(created_at) = 2025 can be slow, and how to rewrite it.",
+    "explanation": "An index on created_at stores the raw timestamps in sorted order, but the query asks about the result of a function applied to each value. The database cannot know which part of the index holds rows where YEAR gives 2025 without computing it for every row, so it usually falls back to a full scan. If you rewrite the condition as a range, created_at >= '2025-01-01' AND created_at < '2026-01-01', the database can jump to the first matching entry and read forward until the end of the range. The same idea applies to LOWER(email) or amount * 100: keep the column bare on one side of the comparison, or else build an expression index that matches the function exactly."
+  },
+  {
+    "id": 5,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "A query computes pass_count / total_count to show each school's pass rate, and every school shows 0. What is wrong?",
+    "explanation": "In PostgreSQL and SQL Server, dividing an integer by an integer is integer division, so 45 / 60 gives 0 and the fraction is thrown away. MySQL behaves differently because its / operator always returns a decimal, which is why this bug often appears after moving a query from one database to another. The fix is to make one side non-integer before dividing, for example pass_count * 100.0 / total_count, or to cast one value to numeric. I would also guard against total_count being zero, which raises a division error, by writing NULLIF(total_count, 0) so the result becomes NULL instead. Rounding should happen only when displaying the value, so later calculations do not lose precision."
+  },
+  {
+    "id": 6,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "How do aggregate functions such as SUM, AVG and COUNT treat NULL values?",
+    "explanation": "Aggregate functions other than COUNT(*) simply ignore NULLs. SUM adds only the non-NULL values, and AVG divides the sum of non-NULL values by the count of non-NULL values, so a NULL mark is not treated as zero and does not pull the average down. If every value in the group is NULL, SUM and AVG return NULL rather than zero, and COUNT(column) returns zero. This matters when NULL actually means zero in your data, such as a missing bonus: then you should write AVG(COALESCE(bonus, 0)) to get the result you intend. The opposite mistake, storing zero for an unknown value, distorts averages in the other direction."
+  },
+  {
+    "id": 7,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "In a LEFT JOIN, what difference does it make whether a condition is written in the ON clause or in the WHERE clause?",
+    "explanation": "A condition in the ON clause decides which right-side rows match, but every left-side row is still kept, with NULLs when nothing matches. A condition in the WHERE clause is applied after the join, so it filters the final rows. If the WHERE condition is on a right-table column, such as orders.status = 'paid', the rows that got NULLs from the left join fail it and are removed, which silently turns the LEFT JOIN into an INNER JOIN. So to list all customers along with only their paid orders, put the status check in the ON clause. For an INNER JOIN the two placements give the same result."
+  },
+  {
+    "id": 8,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "An endpoint that shows the number of pending orders loads all orders through the ORM and counts them in Python. Memory spikes and the endpoint times out. What is wrong?",
+    "explanation": "The code moves every row across the network and builds an object for each one, only to throw them away after counting, so time and memory grow with the size of the table instead of the size of the answer. The database can filter and count by itself and return a single number, so I would write SELECT COUNT(*) FROM orders WHERE status = 'pending', or use the ORM's count with a filter, which runs that query. An index on status, or a partial index on pending orders only, lets it read just the relevant rows. The general rule is to push filtering, aggregation, sorting and limits down to the database, which is built and indexed for them. When an application really must process every row, it should stream them in batches instead of loading them all at once."
+  },
+  {
+    "id": 9,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "An ORM query loads posts together with their comments and their tags using two joins, and a page of 20 posts returns 30,000 rows and is slow. Why?",
+    "explanation": "Comments and tags are both one-to-many from a post but unrelated to each other, so joining both in one query returns every combination of a post's comments with its tags. A post with 100 comments and 15 tags produces 1,500 rows, and 20 such posts give 30,000, mostly repeated data that the ORM must then de-duplicate in memory. This is often called a cartesian explosion. The fix is to load each collection with its own query: one for the posts, one for all their comments with WHERE post_id IN the list, and one for the tags, which many ORMs offer as select-in or split-query loading. Three queries returning about 2,300 rows in total are much faster than one returning 30,000. Joining is still right for many-to-one relations, such as a post's author, because those do not multiply rows."
+  }
+]

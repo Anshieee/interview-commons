@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "What does this print?\n```python\nclass Shape:\n    def describe(self):\n        return \"shape\"\n\nclass Circle(Shape):\n    def describe(self):\n        return \"round \" + super().describe()\n\nprint(Circle().describe())\n```",
+    "options": [
+      "`shape`",
+      "`round`",
+      "`round shape`",
+      "`shape round`"
+    ],
+    "answer": 2,
+    "explanation": "The method in `Circle` overrides the one in `Shape`, and `super().describe()` calls the parent version, whose result is added after \"round \"."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "What does this print?\n```python\ndef run_now(fn):\n    return fn()\n\n@run_now\ndef settings():\n    return {\"debug\": True}\n\nprint(type(settings).__name__, settings[\"debug\"])\n```",
+    "options": [
+      "`function True`",
+      "`dict {'debug': True}`",
+      "Nothing: it raises `TypeError`, as a function cannot be indexed",
+      "`dict True`"
+    ],
+    "answer": 3,
+    "explanation": "`@run_now` means `settings = run_now(settings)`. The decorator calls the function and returns its result, so the name `settings` is bound to the dictionary, not to a function."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this print?\n```python\ndoublers = []\nfor m in (1, 2, 3):\n    doublers.append(lambda: m * 2)\nm = 50\nprint(doublers[0](), doublers[2]())\n```",
+    "options": [
+      "`100 100`",
+      "`2 6`",
+      "`6 6`",
+      "`2 100`"
+    ],
+    "answer": 0,
+    "explanation": "A lambda looks `m` up when it is called, not when it is made. All three share the one module-level `m`, which is 50 by the time they run, so each returns 50 * 2 = 100."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this print?\n```python\ni = \"start\"\nsquares = [i * i for i in range(4)]\nfor j in range(3):\n    pass\nprint(i, j)\n```",
+    "options": [
+      "`start 2`",
+      "`start 3`",
+      "`3 2`",
+      "`3 3`"
+    ],
+    "answer": 0,
+    "explanation": "A comprehension has its own scope, so its loop variable `i` does not touch the outer `i`. A `for` statement has no scope of its own: `j` stays bound to its last value, 2."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "What does this print?\n```python\ndef step():\n    try:\n        raise KeyError(\"k\")\n    except KeyError:\n        print(\"caught\", end=\" \")\n        raise ValueError(\"v\")\n    finally:\n        print(\"finally\", end=\" \")\n\ntry:\n    step()\nexcept ValueError as err:\n    print(\"outer\", err)\n```",
+    "options": [
+      "`caught finally outer 'k'`",
+      "`caught finally outer v`",
+      "`finally caught outer v`",
+      "`caught outer v finally`"
+    ],
+    "answer": 1,
+    "explanation": "The handler prints `caught` and raises a new `ValueError`. Before that exception leaves `step`, the `finally` block runs. The outer handler then catches the `ValueError`, whose message is `v`."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this print?\n```python\nfrom functools import wraps\n\ndef logged(fn):\n    @wraps(fn)\n    def inner(*args, **kwargs):\n        return fn(*args, **kwargs)\n    return inner\n\n@logged\ndef total(*nums):\n    \"Add them up.\"\n    return sum(nums)\n\nprint(total.__name__, total.__doc__)\n```",
+    "options": [
+      "`inner Add them up.`",
+      "`total None`",
+      "`inner None`",
+      "`total Add them up.`"
+    ],
+    "answer": 3,
+    "explanation": "`functools.wraps(fn)` copies the wrapped function's name and docstring (among other things) onto the wrapper, so the decorated function still reports `total` and its own docstring."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this print?\n```python\nclass Base: pass\nclass Left(Base): pass\nclass Right(Base): pass\nclass Leaf(Left, Right): pass\n\nprint([k.__name__ for k in Leaf.__mro__])\n```",
+    "options": [
+      "`['Leaf', 'Right', 'Left', 'Base', 'object']`",
+      "`['Leaf', 'Left', 'Base', 'Right', 'object']`",
+      "`['Leaf', 'Left', 'Right', 'Base']`",
+      "`['Leaf', 'Left', 'Right', 'Base', 'object']`"
+    ],
+    "answer": 3,
+    "explanation": "The method resolution order lists the class, then its parents from left to right, and places a shared base after all the classes that inherit from it. `object` always comes last."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this print?\n```python\ndef recorder():\n    seen = []\n    def note(item):\n        seen.append(item)\n        return len(seen)\n    return note\n\nnote = recorder()\nnote(\"a\")\nnote(\"b\")\nprint(note(\"c\"), recorder()(\"z\"))\n```",
+    "options": [
+      "`1 1`",
+      "`3 1`",
+      "`3 4`",
+      "Nothing: `note` raises `UnboundLocalError`"
+    ],
+    "answer": 1,
+    "explanation": "`seen.append` changes the list in place and never rebinds the name, so no `nonlocal` is needed and the list keeps growing: the third call returns 3. `recorder()` starts a new empty list, so its first call returns 1."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "What does this print?\n```python\ndef inner():\n    yield 1\n    yield 2\n    return 99\n\ndef outer():\n    got = yield from inner()\n    yield got\n\nprint(list(outer()))\n```",
+    "options": [
+      "`[99]`",
+      "`[1, 2, 99]`",
+      "`[1, 2]`",
+      "`[1, 2, None]`"
+    ],
+    "answer": 1,
+    "explanation": "`yield from` passes on every value `inner` yields (1 and 2), and the expression itself evaluates to the value `inner` returns, 99. `outer` then yields that as a third item."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "What does this print?\n```python\ndef grow(*items):\n    items = items + (99,)\n    return len(items)\n\nbox = [1, 2, 3]\nprint(grow(*box), grow(box), len(box))\n```",
+    "options": [
+      "`4 4 4`",
+      "`4 4 3`",
+      "`4 2 3`",
+      "`4 2 4`"
+    ],
+    "answer": 2,
+    "explanation": "`grow(*box)` receives three items and adds one: 4. `grow(box)` receives a single item, the whole list, and adds one: 2. `items` is the function's own tuple, so `box` keeps its 3 elements."
+  }
+]

@@ -1,0 +1,158 @@
+[
+  {
+    "id": 1,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "This Python function is called with no caching of results.\n```python\ndef fib(n):\n    if n < 2:\n        return n\n    return fib(n - 1) + fib(n - 2)\n```\nWhich statements are true?",
+    "options": [
+      "The longest chain of calls waiting at one moment grows exponentially with n",
+      "Storing each result the first time it is computed cuts the work to O(n) calls",
+      "The number of calls grows exponentially with n",
+      "`fib(6)` makes exactly twice as many calls as `fib(5)`",
+      "`fib(5)` leads to 15 calls of `fib` in all, counting the first"
+    ],
+    "answer": [
+      1,
+      2,
+      4
+    ],
+    "explanation": "The call counts obey c(n) = 1 + c(n - 1) + c(n - 2) with c(0) = c(1) = 1: 1, 1, 3, 5, 9, 15, 25, so `fib(5)` makes 15 and `fib(6)` makes 25. They grow like the Fibonacci numbers, exponentially, but the call stack is never deeper than n, and caching leaves each of the n values computed once."
+  },
+  {
+    "id": 2,
+    "kind": "multi",
+    "difficulty": 1,
+    "text": "Which of these tasks have a worst-case running time of Θ(n)?",
+    "options": [
+      "Finding the largest of n unsorted numbers",
+      "Heapsort on n keys",
+      "Building a binary heap from n keys by sifting down from the last parent to the root",
+      "Merging two sorted arrays that hold n items in total",
+      "Binary search among n sorted keys"
+    ],
+    "answer": [
+      0,
+      2,
+      3
+    ],
+    "explanation": "Finding the maximum and merging each look at every item once. Bottom-up heap building is Θ(n) as well, because most nodes are near the bottom and sink only a level or two. Binary search is Θ(log n) and heapsort Θ(n log n)."
+  },
+  {
+    "id": 3,
+    "kind": "multi",
+    "difficulty": 3,
+    "text": "A recurrence is defined by T(1) = 1 and T(n) = 2T(n/2) + n when n is a power of 2. Which statements are true?",
+    "options": [
+      "T(8) = 24",
+      "T(4) = 12",
+      "T(n) = n log2 n + n",
+      "T(8) = 32",
+      "T(n) grows as Θ(n^2)",
+      "T(16) = 80"
+    ],
+    "answer": [
+      1,
+      2,
+      3,
+      5
+    ],
+    "explanation": "T(2) = 2 + 2 = 4, T(4) = 8 + 4 = 12, T(8) = 24 + 8 = 32, T(16) = 64 + 16 = 80. These match n log2 n + n (for example 16 × 4 + 16 = 80), which is Θ(n log n)."
+  },
+  {
+    "id": 4,
+    "kind": "multi",
+    "difficulty": 1,
+    "text": "An algorithm takes exactly 3n^2 steps on n items, so its running time is Θ(n^2). Which statements about it are true?",
+    "options": [
+      "Its running time is also O(n^3)",
+      "It takes more steps than any Θ(n log n) algorithm at every input size",
+      "Its running time is also O(n log n)",
+      "Doubling n multiplies its number of steps by 4",
+      "Its running time is also Ω(n)"
+    ],
+    "answer": [
+      0,
+      3,
+      4
+    ],
+    "explanation": "Doubling n gives 3(2n)^2 = 12n^2 steps, four times 3n^2. Any faster-growing function such as n^3 is an upper bound and any slower-growing one such as n is a lower bound, so O(n^3) and Ω(n) both hold. n log n grows too slowly to be an upper bound. Constant factors can make the quadratic algorithm the faster one on small inputs: at n = 2 it takes 12 steps, while a Θ(n log n) algorithm that takes 1000 n log2 n steps takes 2000."
+  },
+  {
+    "id": 5,
+    "kind": "multi",
+    "difficulty": 1,
+    "text": "A dynamic array (such as a Python `list`) holds n items. Counting amortised time where the array has to grow, which operations take O(1) time?",
+    "options": [
+      "Inserting an item at the front",
+      "Testing whether a given value is present",
+      "Appending an item at the end",
+      "Removing the last item",
+      "Reading the item at a given index"
+    ],
+    "answer": [
+      2,
+      3,
+      4
+    ],
+    "explanation": "Index access is one address calculation, and appending or removing at the end touches one cell (growth is paid for by doubling). Inserting at the front shifts all n items, and a membership test may have to look at all n."
+  },
+  {
+    "id": 6,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "Binary search looks for a key in a sorted array of 1,000 different keys, examining the middle key of the remaining range at each step. Which statements are true?",
+    "options": [
+      "With 2,000 keys instead, it never examines more than 11",
+      "On average a successful search examines about 500 keys",
+      "A search for a key that is absent examines at least 9 keys",
+      "Every successful search examines at least 5 keys",
+      "It never examines more than 10 keys"
+    ],
+    "answer": [
+      0,
+      2,
+      4
+    ],
+    "explanation": "Each step halves the range, and 1,000 can be halved only 10 times before nothing is left (2^10 = 1,024), or 11 times for 2,000. An absent key is noticed only when the range is empty, after 9 or 10 steps; a lucky search finds its key at the very first middle, and the average is about 9, not 500."
+  },
+  {
+    "id": 7,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "For which of these algorithms on n items is the best-case running time of a lower order than the worst-case running time?",
+    "options": [
+      "Quicksort with the first item as pivot",
+      "Binary search in a sorted array",
+      "Merge sort",
+      "Selection sort",
+      "Linear search for a value",
+      "Insertion sort"
+    ],
+    "answer": [
+      0,
+      1,
+      4,
+      5
+    ],
+    "explanation": "Linear and binary search can hit the value at once (O(1)) or need n or log n steps. Insertion sort ranges from n to n^2 and that quicksort from n log n to n^2. Selection sort always makes about n^2 / 2 comparisons and merge sort always does n log n work."
+  },
+  {
+    "id": 8,
+    "kind": "multi",
+    "difficulty": 3,
+    "text": "Each recurrence below has T(1) = 1. Which of them solve to Θ(n log n)?",
+    "options": [
+      "T(n) = T(n - 1) + log n",
+      "T(n) = 2T(n/2) + n",
+      "T(n) = 3T(n/3) + n",
+      "T(n) = 2T(n/2) + n^2",
+      "T(n) = 4T(n/2) + n"
+    ],
+    "answer": [
+      0,
+      1,
+      2
+    ],
+    "explanation": "2T(n/2) + n and 3T(n/3) + n do n work on each of about log n levels. T(n - 1) + log n sums log 1 + log 2 + ... + log n = log(n!), which is Θ(n log n). 4T(n/2) + n has n^2 leaves and is Θ(n^2); in 2T(n/2) + n^2 the top level dominates, also Θ(n^2)."
+  }
+]

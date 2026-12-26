@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Which statement about the C library function `free` is correct?",
+    "options": [
+      "`free` may be called twice on the same block as long as the pointer was not changed",
+      "`free(NULL)` is allowed and does nothing",
+      "`free` can release an array that was declared as a local variable",
+      "`free` sets the pointer it is given to NULL"
+    ],
+    "answer": 1,
+    "explanation": "The standard says that `free` with a null pointer does nothing. It cannot change the caller's pointer, a block may be freed only once, and only memory that came from an allocation function such as `malloc` may be passed to it."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A function moves the pointer it was given and then writes through it. What is printed?\n```c\n#include <stdio.h>\n\nvoid advance(int *cursor) {\n    cursor++;\n    *cursor += 1;\n}\n\nint main(void) {\n    int track[] = {4, 8, 12};\n    int *mark = track;\n    advance(mark);\n    printf(\"%d %d\\n\", *mark, track[1]);\n    return 0;\n}\n```",
+    "options": [
+      "`9 9`",
+      "`5 8`",
+      "`4 9`",
+      "`4 8`"
+    ],
+    "answer": 2,
+    "explanation": "The pointer itself is passed by value: `cursor++` moves only the function's copy, so `mark` still points at `track[0]` (4). The write through the moved copy does reach the array and makes `track[1]` 9."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A classic copy loop writes into the middle of a buffer. What is printed?\n```c\n#include <stdio.h>\n\nint main(void) {\n    char board[] = \"------\";\n    char *dest = board + 1;\n    const char *from = \"ok\";\n    while ((*dest++ = *from++))\n        ;\n    printf(\"%s\\n\", board);\n    return 0;\n}\n```",
+    "options": [
+      "`------`",
+      "`-ok`",
+      "`ok`",
+      "`-ok---`"
+    ],
+    "answer": 1,
+    "explanation": "The loop copies `o`, `k` and then the null terminator, and stops only after copying the terminator. That terminator lands in `board[3]`, so the string now ends there: `-ok`."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "After the declaration `int *left, right;`, what are the types of `left` and `right`?",
+    "options": [
+      "`left` is `int *` and `right` is `int`",
+      "Both are `int *`",
+      "`left` is `int` and `right` is `int *`",
+      "Both are `int`"
+    ],
+    "answer": 0,
+    "explanation": "The `*` belongs to the declarator it stands next to, not to the type name. Only `left` is a pointer; two pointers would need `int *left, *right;`."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "What does this C program print?\n```c\n#include <stdio.h>\n\nint main(void) {\n    int readings[] = {10, 20, 30, 40, 50};\n    int *probe = readings + 1;\n    printf(\"%d\\n\", *(probe + 2));\n    return 0;\n}\n```",
+    "options": [
+      "22",
+      "30",
+      "50",
+      "40"
+    ],
+    "answer": 3,
+    "explanation": "`probe` points at `readings[1]`, so `probe + 2` points at `readings[3]`, which holds 40. Adding to a pointer moves it by whole elements, not by bytes or by value."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Two arrays hold the same text and are compared with `==`. What does the program print?\n```c\n#include <stdio.h>\n\nint main(void) {\n    char typed[] = \"yes\";\n    char wanted[] = \"yes\";\n    if (typed == wanted)\n        printf(\"same\\n\");\n    else\n        printf(\"different\\n\");\n    return 0;\n}\n```",
+    "options": [
+      "Nothing: comparing arrays with `==` is a compile error",
+      "`different`, because `==` compares the addresses of the two arrays",
+      "`same`, because both arrays hold the same characters",
+      "`same` or `different`, depending on the compiler"
+    ],
+    "answer": 1,
+    "explanation": "Both names decay to pointers, and two separate arrays never share an address, so the comparison is false. Text is compared with `strcmp`."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "`row` is a pointer to a whole row of a two-dimensional array. What does this program print?\n```c\n#include <stdio.h>\n\nint main(void) {\n    int layout[3][2] = {{1, 2}, {3, 4}, {5, 6}};\n    int (*row)[2] = layout;\n    row += 2;\n    printf(\"%d %d\\n\", (*row)[0], *(*(row - 1) + 1));\n    return 0;\n}\n```",
+    "options": [
+      "`3 4`",
+      "`5 6`",
+      "`3 2`",
+      "`5 4`"
+    ],
+    "answer": 3,
+    "explanation": "`row` has type `int (*)[2]`, so `row += 2` skips two whole rows and points at `{5, 6}`: `(*row)[0]` is 5. `row - 1` is the row `{3, 4}`, and its element at offset 1 is 4."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Which statement about this C code (part of `main`) is correct?\n```c\nint *score = malloc(sizeof *score);\nif (score == NULL)\n    return 1;\n*score = 42;\nfree(score);\nprintf(\"%d\\n\", *score);\n```",
+    "options": [
+      "Reading `*score` after `free(score)` is undefined behaviour: a use after free",
+      "It always prints 42, because `free` does not erase memory",
+      "It prints 0, because `free` sets `score` to NULL",
+      "It leaks memory, because `score` is still in scope when `main` ends"
+    ],
+    "answer": 0,
+    "explanation": "After `free`, the pointer still holds the old address but the block no longer belongs to the program. Using it is undefined, even if the old value often seems to be there."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Only one member is named in the initializer. What does the program print?\n```c\n#include <stdio.h>\n\nstruct Config { int port; int retries; int verbose; };\n\nint main(void) {\n    struct Config setup = {.retries = 3};\n    printf(\"%d %d %d\\n\", setup.port, setup.retries, setup.verbose);\n    return 0;\n}\n```",
+    "options": [
+      "Nothing: a member cannot be named in an initializer in C",
+      "The first and last numbers are unpredictable, because those members are uninitialised",
+      "`0 3 0`",
+      "`3 0 0`"
+    ],
+    "answer": 2,
+    "explanation": "A designated initializer sets the named member, and every member that is not mentioned is set to zero. So `port` and `verbose` are 0, not garbage."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A name is declared again inside an inner block. What does the program print?\n```c\n#include <stdio.h>\n\nint main(void) {\n    int scale = 1;\n    {\n        int scale = 2;\n        scale += 5;\n    }\n    scale += 10;\n    printf(\"%d\\n\", scale);\n    return 0;\n}\n```",
+    "options": [
+      "Nothing: declaring `scale` twice is a compile error",
+      "7",
+      "17",
+      "11"
+    ],
+    "answer": 3,
+    "explanation": "The inner `scale` is a separate variable that hides the outer one until the closing brace, and it is 7 when it disappears. The outer `scale` is still 1, so adding 10 gives 11."
+  }
+]

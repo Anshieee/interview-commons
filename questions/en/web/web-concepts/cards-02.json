@@ -1,0 +1,79 @@
+[
+  {
+    "id": 1,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "What is the difference between a static website and a dynamic website?",
+    "explanation": "A static website serves files that are already written, such as HTML, CSS and images, and every visitor gets the same content until someone changes the files. A dynamic website builds pages when they are requested, usually with server code that reads a database, so content can depend on the user, such as a dashboard after login. Static sites are fast, cheap and secure because there is no server code or database to attack, and they cache well on a CDN. Dynamic sites are needed for logins, shopping carts and anything personalised. Many sites mix the two, serving static pages that fetch dynamic data from an API."
+  },
+  {
+    "id": 2,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "How do HTTP caching headers such as Cache-Control and ETag work?",
+    "explanation": "Cache-Control tells browsers and proxies whether and how long they may reuse a response, for example max-age set to a number of seconds, no-cache to force revalidation, or no-store to forbid storing it at all. An ETag is an identifier for a particular version of a resource that the server sends with the response. When the cached copy needs checking, the browser sends the ETag back in an If-None-Match header, and if nothing has changed the server replies 304 Not Modified with no body, saving bandwidth. A common strategy is to give static files a content hash in their names and a long max-age, while HTML gets short caching or revalidation. Mistakes here can lead either to users seeing stale pages or to no caching at all."
+  },
+  {
+    "id": 3,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Why do build tools put a content hash in the names of static files, such as app.3f9a1c.js, and serve them with a very long cache time?",
+    "explanation": "A long max-age, often one year with the immutable flag, lets browsers and CDNs reuse the file without even asking the server, which makes repeat visits very fast. The problem with long caching is that users would never see a new version of the file. Putting a hash of the file's contents in its name solves this, because any change to the code produces a new name, and the HTML simply points to the new URL. Old and new versions can live side by side, so there is no need to purge caches on every deployment. The HTML page itself is served with a short cache or no-cache, because it is the one file whose name cannot change."
+  },
+  {
+    "id": 4,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "How do WebSockets differ from polling for real-time updates?",
+    "explanation": "With polling, the client asks the server for updates at regular intervals, which is simple but wastes requests when nothing has changed and adds delay up to the polling interval. Long polling improves this by having the server hold the request open until there is news, but it still needs a new request after each reply. A WebSocket starts as an HTTP request that is upgraded to a persistent, two-way connection, so either side can send messages at any time with very little overhead. That suits chat, live scores, multiplayer games and collaborative editing. The trade-off is that the server must keep many long-lived connections open, which affects scaling and load balancing."
+  },
+  {
+    "id": 5,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is the DOM?",
+    "explanation": "The Document Object Model is the browser's tree-shaped representation of a web page, where each element, attribute and piece of text is a node. JavaScript uses the DOM to read and change the page, for example with document.getElementById or by adding event listeners. When the DOM changes, the browser updates what is shown on screen. Frequent changes to it can be slow, which is one reason frameworks batch updates."
+  },
+  {
+    "id": 6,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Should an online shop keep a guest's shopping cart in a cookie or on the server?",
+    "explanation": "Keeping the cart in a cookie needs no database and no server session, so it is simple and cheap for guests. But cookies are limited to about 4 KB each, they are sent with every request to the site, including image requests, which wastes bandwidth, and the user can edit them, so prices and stock must never be trusted from the cookie. Keeping the cart on the server, keyed by a random cart ID in the cookie, removes the size limit, lets the cart follow the user to another device after login, and lets the business see abandoned carts. The cost is storage for many carts that are never bought, so they need an expiry and cleanup job. A common design is a small cart ID cookie with the cart itself stored in the database or Redis."
+  },
+  {
+    "id": 7,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "For your session cookie, would you choose SameSite=Lax or SameSite=Strict, and what is the trade-off?",
+    "explanation": "With Strict, the browser never sends the cookie on any request that starts from another site, which gives the strongest protection against cross-site request forgery. The drawback is usability: if a user clicks a link to your site from an email or from Facebook, the first page loads as if they were logged out. Lax sends the cookie on top-level navigation using safe methods like a normal link click, but not on cross-site form posts, image loads or background requests, so it blocks most CSRF while keeping links working. That is why Chrome and Edge apply Lax to cookies that set no SameSite attribute, and it is a good choice for the main session cookie. A common pattern is a Lax session cookie plus a separate Strict cookie that is required for sensitive actions such as changing a password or transferring money."
+  },
+  {
+    "id": 8,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What does it mean that an HTTP method is idempotent? Which common methods are?",
+    "explanation": "A method is idempotent if sending the same request once or many times leaves the server in the same state. GET, PUT and DELETE are idempotent: putting the same data twice or deleting the same item twice has the same final effect as doing it once. POST is not, because sending a create request twice usually creates two records. This matters when retrying requests after a network failure."
+  },
+  {
+    "id": 9,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "What is the difference between the PUT and PATCH methods in HTTP?",
+    "explanation": "PUT replaces the whole resource with the body sent in the request, so any field left out is expected to be cleared or reset. PATCH applies a partial update and changes only the fields sent. For example, to change just a user's phone number, PATCH can send only that field, while PUT should send the complete user record. PUT is idempotent by definition; PATCH is not guaranteed to be."
+  },
+  {
+    "id": 10,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "Your website loads slowly on mobile phones. What are the first things you would check?",
+    "explanation": "I would start with a tool like Lighthouse or the browser's network panel on a throttled mobile connection to see where the time goes. Very often the biggest cost is images that are much larger than they appear on screen, so resizing them, using modern formats like WebP and lazy-loading those below the fold helps a lot. Next I would look at the size of JavaScript bundles, since phones are slower to download and run them, and remove unused code or split it per page. I would also check that text files are compressed with gzip or Brotli and that static files are cached. Measuring before and after each change shows which fix actually helped."
+  },
+  {
+    "id": 11,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "What are some basic practices for making a website accessible?",
+    "explanation": "Web accessibility means people with disabilities, such as blind users with screen readers or users who cannot use a mouse, can use the site. Use semantic HTML elements such as button, nav, header and proper heading levels, because assistive technology relies on them. Give every meaningful image alternative text, label every form field, and make sure everything can be reached and used with the keyboard with a visible focus outline. Keep enough colour contrast and never use colour alone to carry meaning, such as marking errors only in red. The WCAG guidelines are the usual standard to follow and test against."
+  }
+]

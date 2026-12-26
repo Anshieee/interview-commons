@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "`countdown(start)` should list the whole numbers from `start` down to 1.\n```python\ndef countdown(start):\n    return list(range(start, 0))\n```\nWhat does `countdown(3)` return?",
+    "options": [
+      "`[3, 2, 1, 0]`",
+      "`[0, 1, 2]`",
+      "`[]`",
+      "`[3, 2, 1]`"
+    ],
+    "answer": 2,
+    "explanation": "With the default step of +1, a range that starts at 3 and must stop before 0 is empty. A step of -1 is needed: `range(start, 0, -1)` gives `[3, 2, 1]`."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "`count_vowels` should count the vowels in a text, whether they are capital or small letters.\n```python\ndef count_vowels(text):\n    count = 0\n    for ch in text:\n        if ch in 'aeiou':\n            count += 1\n    return count\n```\nWhat does `count_vowels('Open Area')` return?",
+    "options": [
+      "`3`",
+      "`2`",
+      "`4`",
+      "`5`"
+    ],
+    "answer": 0,
+    "explanation": "The test matches lowercase letters only, so the capitals `O` and `A` are missed and just e, e, a are counted: 3. Testing `ch.lower()` counts all five."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "`inner` should return a text without its first and its final character.\n```python\ndef inner(text):\n    return text[1:-2]\n```\nWhat does `inner('python')` return?",
+    "options": [
+      "`'yth'`",
+      "`'ytho'`",
+      "`'pyth'`",
+      "`'ython'`"
+    ],
+    "answer": 0,
+    "explanation": "A slice stops before its end index, so `[1:-2]` also cuts off the letter just before the final one: `'yth'`. `text[1:-1]` gives `'ytho'`."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "`count_ab` should count how many characters of a text are `a` or `b`.\n```python\ndef count_ab(text):\n    count = 0\n    for ch in text:\n        if ch == 'a' or 'b':\n            count += 1\n    return count\n```\nWhat does `count_ab('cabin')` return?",
+    "options": [
+      "`2`",
+      "`0`",
+      "`5`",
+      "`1`"
+    ],
+    "answer": 2,
+    "explanation": "`ch == 'a' or 'b'` is read as `(ch == 'a') or 'b'`, and the non-empty string `'b'` always counts as true, so all five characters are counted. `ch == 'a' or ch == 'b'` gives 2."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Called without a second argument, `add_tag` should start from an empty list every time.\n```python\ndef add_tag(tag, tags=[]):\n    tags.append(tag)\n    return tags\n\nadd_tag('red')\nprint(add_tag('blue'))\n```\nWhat does this print?",
+    "options": [
+      "`['red']`",
+      "`['blue']`",
+      "`['blue', 'red']`",
+      "`['red', 'blue']`"
+    ],
+    "answer": 3,
+    "explanation": "The default list is created once, when the function is defined, and is shared by every call, so `'red'` is still in it on the second call. A default of `None`, with a new list made inside the function, gives `['blue']`."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "`all_positive` should return `True` only when every value in the list is above zero.\n```python\ndef all_positive(values):\n    for v in values:\n        if v > 0:\n            return True\n    return False\n```\nWhat does the code really do?",
+    "options": [
+      "It returns `True` only when the final value is above zero",
+      "It returns `False` for every list",
+      "It returns `True` as soon as it meets one value above zero",
+      "It returns `True` only when no value is above zero"
+    ],
+    "answer": 2,
+    "explanation": "The loop returns `True` at the first value above zero without looking at the rest, so `[4, -1, 6]` gives `True`. It should return `False` on meeting a value that is not above zero, and `True` only after the loop has finished."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "`triple` should return a new array with every number multiplied by 3.\n```js\nfunction triple(nums) {\n  return nums.map((n) => { n * 3; });\n}\n```\nWhat does `triple([1, 2])` return?",
+    "options": [
+      "`[3, 6]`",
+      "`[undefined, undefined]`",
+      "`[1, 2]`",
+      "`[]`"
+    ],
+    "answer": 1,
+    "explanation": "An arrow function whose body is in braces needs an explicit `return`; without one each call gives `undefined`. `(n) => n * 3` returns `[3, 6]`."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "`is_sorted` should return `True` when the values are in non-decreasing order.\n```python\ndef is_sorted(values):\n    for i in range(len(values)):\n        if values[i] > values[i + 1]:\n            return False\n    return True\n```\nWhat happens when `is_sorted([2, 5, 9])` is called?",
+    "options": [
+      "It raises `IndexError`",
+      "It returns `True`",
+      "It returns `None`",
+      "It returns `False`"
+    ],
+    "answer": 0,
+    "explanation": "On the final pass `i` is the last index, so `values[i + 1]` is past the end and raises `IndexError`; a sorted list always gets that far. Looping over `range(len(values) - 1)` returns `True`."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "`greet` should return `'blocked'` for a banned name and a welcome message for everyone else.\n```js\nasync function isBanned(name) {\n  return name === 'spam-bot';\n}\n\nasync function greet(name) {\n  if (isBanned(name)) {\n    return 'blocked';\n  }\n  return 'welcome, ' + name;\n}\n```\nWhat does `await greet('Kofi')` produce?",
+    "options": [
+      "`'welcome, Kofi'`",
+      "`undefined`",
+      "Nothing: it throws a `TypeError`",
+      "`'blocked'`"
+    ],
+    "answer": 3,
+    "explanation": "`isBanned(name)` without `await` is a Promise, and every Promise object is truthy, so the `if` branch always runs. `if (await isBanned(name))` tests the real `false` and returns `'welcome, Kofi'`."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "`positives` should return only the numbers above zero.\n```js\nfunction positives(nums) {\n  nums.filter((n) => n > 0);\n  return nums;\n}\n```\nWhat does `positives([4, -2, 7])` return?",
+    "options": [
+      "`[]`",
+      "`[4, -2, 7]`",
+      "`[-2]`",
+      "`[4, 7]`"
+    ],
+    "answer": 1,
+    "explanation": "`filter` returns a new array and leaves the original alone; here that result is discarded and the unchanged `nums` is returned. `return nums.filter((n) => n > 0);` gives `[4, 7]`."
+  }
+]

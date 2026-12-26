@@ -1,0 +1,58 @@
+[
+  {
+    "id": 1,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "Linked allocation, in which each block stores a pointer to the next, gives fast direct access to a block in the middle of a file.",
+    "answer": false,
+    "explanation": "To reach block $k$ the file system must follow the pointers through all the blocks before it. Linked allocation suits sequential access; indexed allocation gives direct access."
+  },
+  {
+    "id": 2,
+    "kind": "tf",
+    "difficulty": 1,
+    "text": "On a Unix-style file system, a directory is stored as a special file whose contents map file names to inode numbers.",
+    "answer": true,
+    "explanation": "A directory has its own inode and data blocks like any file. Its data is a list of entries, each pairing a name with the inode number of the file it names."
+  },
+  {
+    "id": 3,
+    "kind": "tf",
+    "difficulty": 3,
+    "text": "On Unix-like systems, a file whose last name is removed while a process has it open stays readable by that process, and its blocks are freed only when the last descriptor is closed.",
+    "answer": true,
+    "explanation": "Removing the name only drops the link count to zero. The inode and data stay until no process has the file open, so the open descriptor keeps working."
+  },
+  {
+    "id": 4,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "If the file a symbolic link points to is deleted, the link still gives access to the file's contents.",
+    "answer": false,
+    "explanation": "A symbolic link stores only a path. Once the target is gone the link dangles, and opening it fails because the path no longer leads to a file."
+  },
+  {
+    "id": 5,
+    "kind": "tf",
+    "difficulty": 3,
+    "text": "On a Unix-style file system, permission bits are kept in the directory entry, so two hard links to one file can carry different permissions.",
+    "answer": false,
+    "explanation": "Permissions are stored in the inode. All hard links to a file name the same inode, so they always show the same owner and permissions."
+  },
+  {
+    "id": 6,
+    "kind": "tf",
+    "difficulty": 1,
+    "text": "On a Unix-style file system, an inode records a file's size, permissions and block locations, but not its name.",
+    "answer": true,
+    "explanation": "Names live in directories, which map each name to an inode number. That is why one file can have several names."
+  },
+  {
+    "id": 7,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "The FAT file system keeps each file's list of block pointers in an inode.",
+    "answer": false,
+    "explanation": "FAT has no inodes. The directory entry holds the file's first cluster, and the file allocation table links each cluster to the next one in the file."
+  }
+]

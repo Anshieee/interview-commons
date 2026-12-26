@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "What does this snippet log?\n```js\nconst queue = [\"ann\", \"bo\", \"cy\"];\nconsole.log(queue.at(-1), queue[-1], queue[queue.length - 1]);\n```",
+    "options": [
+      "`cy undefined cy`",
+      "`cy cy cy`",
+      "`ann undefined cy`",
+      "`undefined undefined cy`"
+    ],
+    "answer": 0,
+    "explanation": "`at(-1)` counts from the end and gives the last item. Square brackets do not: `queue[-1]` looks for a property named `\"-1\"`, which does not exist."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this program log?\n```js\nconst gauges = [NaN, 2, 2];\nconsole.log(\n  gauges.indexOf(NaN),\n  gauges.includes(NaN),\n  gauges.indexOf(2),\n  gauges.lastIndexOf(2)\n);\n```",
+    "options": [
+      "`0 true 1 2`",
+      "`-1 false 1 2`",
+      "`-1 true 1 2`",
+      "`-1 true 1 1`"
+    ],
+    "answer": 2,
+    "explanation": "`indexOf` compares with `===`, and `NaN === NaN` is false, so it reports -1. `includes` treats `NaN` as equal to itself. The value 2 is first at index 1 and last at index 2."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What number does this program log?\n```js\nlet tally = 0;\nif (\"false\") tally += 1;\nif ([]) tally += 10;\nif (-0) tally += 100;\nif (\"0\" * 1) tally += 1000;\nconsole.log(tally);\n```",
+    "options": [
+      "`1`",
+      "`111`",
+      "`10`",
+      "`11`"
+    ],
+    "answer": 3,
+    "explanation": "Any non-empty string is truthy, even `\"false\"`, and so is an empty array: 1 + 10 = 11. `-0` is falsy, and `\"0\" * 1` is the number 0, which is falsy too."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this snippet log?\n```js\nconst roster = [\"Imani\"];\nroster.push(\"Kenji\");\ntry {\n  roster = [];\n} catch (err) {\n  roster.push(err.name);\n}\nconsole.log(roster.length, roster[2]);\n```",
+    "options": [
+      "`2 undefined`",
+      "`3 TypeError`",
+      "`0 undefined`",
+      "`3 SyntaxError`"
+    ],
+    "answer": 1,
+    "explanation": "`const` forbids giving the name a new value, which throws a `TypeError` when the line runs, but the array itself can still change. The array ends with three items, the third being the error name."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this snippet log?\n```js\nconst votes = \"10\";\nconst limit = \"9\";\nconsole.log(votes > limit, votes > 9, Number(votes) > Number(limit));\n```",
+    "options": [
+      "`false false true`",
+      "`true true true`",
+      "`false true true`",
+      "`true false true`"
+    ],
+    "answer": 2,
+    "explanation": "Two strings are compared character by character, and `\"1\"` comes before `\"9\"`, so `\"10\" > \"9\"` is false. When one side is a number the string is converted, so `10 > 9` is true."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What is logged?\n```js\nlet score = \"5\";\nscore++;\nlet level = \"5\";\nlevel += 1;\nconsole.log(score, level, typeof score, typeof level);\n```",
+    "options": [
+      "`51 51 string string`",
+      "`6 6 number number`",
+      "`6 51 number string`",
+      "`6 51 string string`"
+    ],
+    "answer": 2,
+    "explanation": "`++` always converts to a number, so `score` becomes 6. `level += 1` means `\"5\" + 1`, which joins text into the string `\"51\"`."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "What does this program log?\n```js\nlet left = \"L\";\nlet right = \"R\";\nlet spare = \"S\";\n[left, right, spare] = [right, spare, left];\nconsole.log(left + right + spare);\n```",
+    "options": [
+      "`LRS`",
+      "`SLR`",
+      "`RSR`",
+      "`RSL`"
+    ],
+    "answer": 3,
+    "explanation": "The array on the right is built first from the old values, `[\"R\", \"S\", \"L\"]`, and only then are the three variables assigned from it."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "What does this code log?\n```js\nconst seats = 0;\nconst backup = 12;\nconsole.log(seats || backup, seats && backup, backup && \"full\");\n```",
+    "options": [
+      "`true false true`",
+      "`12 0 full`",
+      "`0 12 full`",
+      "`12 false full`"
+    ],
+    "answer": 1,
+    "explanation": "`||` returns the first truthy operand (12). `&&` returns the first falsy operand (0), or the last operand when all are truthy (`\"full\"`). Neither turns its result into a boolean."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What is logged?\n```js\nconst plan = { owner: \"Tavita\", days: [\"mon\"] };\nconst draft = { ...plan };\ndraft.owner = \"Sven\";\ndraft.days.push(\"tue\");\nconsole.log(plan.owner, plan.days.length);\n```",
+    "options": [
+      "`Tavita 2`",
+      "`Tavita 1`",
+      "`Sven 2`",
+      "`Sven 1`"
+    ],
+    "answer": 0,
+    "explanation": "Spread copies only the top level. `owner` is a separate string in the copy, but `days` in both objects is the same array, so the push shows in `plan`."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "What is logged?\n```js\nfunction makeBadge() {\n  return {\n    title: \"badge\",\n    viaArrow: () => this.title,\n    viaMethod() {\n      return this.title;\n    },\n  };\n}\nconst badge = makeBadge.call({ title: \"maker\" });\nconsole.log(badge.viaArrow(), badge.viaMethod());\n```",
+    "options": [
+      "`maker badge`",
+      "`maker maker`",
+      "`undefined badge`",
+      "`badge badge`"
+    ],
+    "answer": 0,
+    "explanation": "The arrow function takes `this` from `makeBadge`, which was called with `{ title: \"maker\" }`; an object literal does not create a new `this`. The ordinary method gets the object it is called on, `badge`."
+  }
+]

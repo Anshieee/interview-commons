@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Column x of table P holds 1, 2, 2 and 3, and column x of table Q holds 2, 3 and 4. How many rows does SELECT x FROM P UNION SELECT x FROM Q; return?",
+    "options": [
+      "4",
+      "7",
+      "5",
+      "3"
+    ],
+    "answer": 0,
+    "explanation": "UNION removes repeats, leaving 1, 2, 3 and 4; UNION ALL would keep all 7 rows."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "An IT firm no longer needs its table OldLogs at all, including its structure. Which statement removes the table completely?",
+    "options": [
+      "DROP TABLE OldLogs;",
+      "DELETE FROM OldLogs;",
+      "TRUNCATE TABLE OldLogs;",
+      "ALTER TABLE OldLogs;"
+    ],
+    "answer": 0,
+    "explanation": "DROP TABLE removes the rows and the table definition; DELETE and TRUNCATE only empty it and leave the structure."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Table Orders(id, customer, amount) holds six rows: (1, Anil, 500), (2, Binita, 300), (3, Anil, 200), (4, Chandra, NULL), (5, Binita, 700) and (6, Deepa, 300). How many rows does SELECT * FROM Orders WHERE customer LIKE '_i%'; return?",
+    "options": [
+      "1",
+      "2",
+      "4",
+      "0"
+    ],
+    "answer": 1,
+    "explanation": "The pattern needs i as the second letter; only Binita fits, and she has two orders, so 2 rows (Anil has an i, but not in second place)."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A table Bill(units) has four rows with units 15, 40, 120 and 75. What does SELECT SUM(CASE WHEN units > 50 THEN 1 ELSE 0 END) FROM Bill; return?",
+    "options": [
+      "195",
+      "3",
+      "2",
+      "1"
+    ],
+    "answer": 2,
+    "explanation": "The CASE gives 1 only for 120 and 75 and 0 for the others, so the sum counts the rows above 50: 0 + 0 + 1 + 1 = 2."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A results website shows 15 rows a page using LIMIT 15 OFFSET k, with page 1 at OFFSET 0. What value of k shows page 7?",
+    "options": [
+      "105",
+      "90",
+      "7",
+      "75"
+    ],
+    "answer": 1,
+    "explanation": "Pages 1 to 6 take up 6 × 15 = 90 rows, so page 7 starts after skipping 90 rows: OFFSET 90."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A bus-ticket counter wants every row of table Bus whose seats value is from 30 to 40, both ends included. Which condition does this?",
+    "options": [
+      "seats LIKE '3%'",
+      "seats BETWEEN 30 AND 40",
+      "seats > 30 AND seats < 40",
+      "seats IN (30, 40)"
+    ],
+    "answer": 1,
+    "explanation": "BETWEEN includes both end values, so it keeps 30, 40 and everything in between; the strict comparisons would drop 30 and 40."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "In an SQL query, which clause filters groups after the aggregate values have been computed?",
+    "options": [
+      "ORDER BY",
+      "GROUP BY",
+      "WHERE",
+      "HAVING"
+    ],
+    "answer": 3,
+    "explanation": "WHERE filters individual rows before grouping; HAVING filters the groups made by GROUP BY, so it can test aggregates such as COUNT(*) > 1."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Table Emp(id, name, dept, salary) holds five rows: (1, Asha, IT, 50000), (2, Bikash, HR, 40000), (3, Chhiring, IT, 60000), (4, Dawa, Sales, 45000) and (5, Esha, HR, 55000). After DELETE FROM Emp WHERE salary < 50000; how many rows remain in Emp?",
+    "options": [
+      "2",
+      "1",
+      "4",
+      "3"
+    ],
+    "answer": 3,
+    "explanation": "The rows with 40000 (Bikash) and 45000 (Dawa) are deleted, leaving 5 - 2 = 3 rows."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A school wants to add a new column email to its existing Student table without losing any data. Which statement does this?",
+    "options": [
+      "ALTER TABLE",
+      "CREATE INDEX",
+      "INSERT INTO",
+      "UPDATE"
+    ],
+    "answer": 0,
+    "explanation": "ALTER TABLE changes the structure of an existing table, for example ALTER TABLE Student ADD email VARCHAR(100); UPDATE and INSERT only change rows."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Table Dept(dept_id, dname) has rows (10, IT), (20, HR) and (30, Finance). Table Worker(wid, wname, dept_id) has rows (1, Ram, 10), (2, Sita, 20), (3, Hari, 10), (4, Gita, NULL) and (5, Kiran, 40). How many rows does Worker INNER JOIN Dept ON Worker.dept_id = Dept.dept_id produce?",
+    "options": [
+      "3",
+      "6",
+      "5",
+      "4"
+    ],
+    "answer": 0,
+    "explanation": "Only Ram, Sita and Hari have a dept_id that exists in Dept; Gita (NULL) and Kiran (40) find no match, so 3 rows."
+  }
+]

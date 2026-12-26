@@ -1,0 +1,156 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Jobs K1 to K4 join a round-robin queue at time 0 in that order. The quantum is 4 ms.\n| Job | CPU time needed (ms) |\n| --- | --- |\n| K1 | 10 |\n| K2 | 4 |\n| K3 | 7 |\n| K4 | 5 |\nIn what order do the jobs complete?",
+    "options": [
+      "K1, K2, K3, K4",
+      "K2, K4, K1, K3",
+      "K2, K3, K4, K1",
+      "K2, K4, K3, K1"
+    ],
+    "answer": 2,
+    "explanation": "Gantt chart: K1 0-4, K2 4-8, K3 8-12, K4 12-16, K1 16-20, K3 20-23, K4 23-24, K1 24-26. K2 finishes inside its first quantum; K3 (3 ms left) is ahead of K4 (1 ms left) in the second round, and K1 needs a third turn."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Priority 1 is the highest in the table below, and the scheduler preempts the running process whenever a higher-priority one arrives.\n| Process | Arrival time (ms) | Burst time (ms) | Priority |\n| --- | --- | --- | --- |\n| P1 | 0 | 4 | 5 |\n| P2 | 1 | 3 | 2 |\n| P3 | 5 | 2 | 1 |\n| P4 | 6 | 1 | 4 |\nFor how long in total does P1 wait in the ready queue?",
+    "options": [
+      "5 ms",
+      "6 ms",
+      "0 ms",
+      "10 ms"
+    ],
+    "answer": 1,
+    "explanation": "Gantt chart: P1 0-1, P2 1-4, P1 4-5, P3 5-7, P4 7-8, P1 8-10. P1 has the lowest priority, so it runs only when nothing else is ready. It completes at 10 after 4 ms of CPU, so it waited 10 - 0 - 4 = 6 ms."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Six jobs reach a CPU that runs non-preemptive shortest job first.\n| Job | Arrival time (ms) | Burst time (ms) |\n| --- | --- | --- |\n| J1 | 0 | 3 |\n| J2 | 1 | 9 |\n| J3 | 2 | 4 |\n| J4 | 6 | 2 |\n| J5 | 8 | 5 |\n| J6 | 12 | 1 |\nHow long does J2 wait in the ready queue before it first gets the CPU?",
+    "options": [
+      "14 ms",
+      "23 ms",
+      "2 ms",
+      "15 ms"
+    ],
+    "answer": 0,
+    "explanation": "Each time the CPU becomes free a shorter job is waiting, so J2 keeps being passed over: J1 0-3, J3 3-7, J4 7-9, J5 9-14, J6 14-15, J2 15-24. J2 starts at 15 and arrived at 1, so it waits 14 ms."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Processes A, B and C were all ready at time 0 and ran round robin, giving this Gantt chart: A 0-4, B 4-7, C 7-11, A 11-15, C 15-17, A 17-18. What was the time quantum?",
+    "options": [
+      "4 ms",
+      "1 ms",
+      "3 ms",
+      "2 ms"
+    ],
+    "answer": 0,
+    "explanation": "A and C are each cut off after exactly 4 ms while still unfinished, so the quantum is 4 ms. The shorter runs (B's 3 ms, C's 2 ms and A's last 1 ms) are processes finishing before their quantum is used up."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Each process below has a priority number, and a smaller number means a higher priority. All four are ready at time 0 and the scheduler is non-preemptive.\n| Process | Burst time (ms) | Priority number |\n| --- | --- | --- |\n| P1 | 5 | 3 |\n| P2 | 2 | 1 |\n| P3 | 8 | 4 |\n| P4 | 3 | 2 |\nWhat is the average waiting time?",
+    "options": [
+      "6.75 ms",
+      "8.75 ms",
+      "9.25 ms",
+      "4.25 ms"
+    ],
+    "answer": 3,
+    "explanation": "The run order is P2, P4, P1, P3 (priority numbers 1, 2, 3, 4), with start times 0, 2, 5 and 10 ms. The average wait is 17 / 4 = 4.25 ms."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Five processes compete for one CPU, which always runs the process with the least CPU time still to go and preempts when a shorter one arrives.\n| Process | Arrival time (ms) | Burst time (ms) |\n| --- | --- | --- |\n| P1 | 0 | 8 |\n| P2 | 2 | 5 |\n| P3 | 3 | 1 |\n| P4 | 5 | 2 |\n| P5 | 7 | 2 |\nWhat is the average waiting time?",
+    "options": [
+      "6.8 ms",
+      "3 ms",
+      "6.6 ms",
+      "3.75 ms"
+    ],
+    "answer": 1,
+    "explanation": "Gantt chart: P1 0-2, P2 2-3, P3 3-4, P2 4-5, P4 5-7, P5 7-9, P2 9-12, P1 12-18. The waits are 10, 5, 0, 0 and 0 ms, and 15 / 5 = 3 ms."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A CPU runs four processes back to back with no idle time. Their bursts are 30, 50, 20 and 100 ms. What is the throughput over this period?",
+    "options": [
+      "0.02 processes per second",
+      "5 processes per second",
+      "50 processes per second",
+      "20 processes per second"
+    ],
+    "answer": 3,
+    "explanation": "Four processes complete in 30 + 50 + 20 + 100 = 200 ms = 0.2 s. Throughput is 4 / 0.2 = 20 processes per second."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A round-robin scheduler has a 2 ms quantum. Its rule for ties is: a process that arrives at the very instant a quantum expires goes into the ready queue ahead of the process that has just been preempted.\n| Process | Arrival time (ms) | Burst time (ms) |\n| --- | --- | --- |\n| P1 | 0 | 4 |\n| P2 | 2 | 3 |\n| P3 | 4 | 2 |\nAt what time does P1 complete?",
+    "options": [
+      "4 ms",
+      "9 ms",
+      "8 ms",
+      "6 ms"
+    ],
+    "answer": 3,
+    "explanation": "At t = 2, P2 arrives just as P1's quantum ends, so the queue is P2, P1. At t = 4, P3 arrives as P2 is preempted, so the queue is P1, P3, P2. Gantt chart: P1 0-2, P2 2-4, P1 4-6, P3 6-8, P2 8-9."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Five jobs with run times of 9, 2, 4, 1 and 6 seconds are all waiting at time 0. Under non-preemptive shortest job first, how many of them have finished by time 8 s?",
+    "options": [
+      "4",
+      "2",
+      "3",
+      "0"
+    ],
+    "answer": 2,
+    "explanation": "The jobs run in the order 1, 2, 4, 6, 9 s and finish at 1, 3, 7, 13 and 22 s. Three of those times are no later than 8 s."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A build machine runs one task at a time, first come, first served.\n| Task | Arrives at (min) | Needs (min) |\n| --- | --- | --- |\n| compile | 0 | 7 |\n| test | 1 | 3 |\n| deploy | 2 | 2 |\nFor how long does the deploy task sit in the queue before it starts?",
+    "options": [
+      "12 min",
+      "8 min",
+      "5 min",
+      "10 min"
+    ],
+    "answer": 1,
+    "explanation": "compile runs 0-7 and test runs 7-10, so deploy starts at minute 10. It arrived at minute 2, so it waited 10 - 2 = 8 min."
+  },
+  {
+    "id": 11,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Six processes share a CPU under round robin with a 20 ms quantum, and each uses its whole quantum. Ignoring switching time, how long does a process wait between the end of one of its turns and the start of its next?",
+    "options": [
+      "100 ms",
+      "80 ms",
+      "120 ms",
+      "20 ms"
+    ],
+    "answer": 0,
+    "explanation": "The other five processes each take one 20 ms quantum before its turn comes round again: 5 × 20 = 100 ms."
+  }
+]

@@ -1,0 +1,128 @@
+[
+  {
+    "id": 1,
+    "kind": "order",
+    "difficulty": 2,
+    "text": "A shop uses blue-green deployment. The blue environment is live and serves all users. Put the steps of the next release in order, first to last.",
+    "options": [
+      "Deploy the new version to the idle green environment",
+      "Run smoke tests against green",
+      "Switch the load balancer so that all traffic goes to green",
+      "Keep blue running unchanged for a while in case a rollback is needed",
+      "Reuse blue as the idle environment for the following release"
+    ],
+    "explanation": "The new version is installed and checked on the idle side before any user reaches it. After the switch, the old side is kept as an instant rollback and later becomes the idle side."
+  },
+  {
+    "id": 2,
+    "kind": "order",
+    "difficulty": 2,
+    "text": "A team practises pull-based GitOps: an agent inside the cluster keeps it in line with a Git repository. Put the steps of one change in order, first to last.",
+    "options": [
+      "A developer opens a pull request that changes a manifest in the repository",
+      "The pull request is reviewed and merged",
+      "The agent notices that the cluster differs from the repository",
+      "The agent applies the change to the cluster",
+      "The cluster's actual state matches the repository again"
+    ],
+    "explanation": "In GitOps the repository is the source of truth: a change is merged there first, the agent detects the difference and reconciles the cluster until the two agree."
+  },
+  {
+    "id": 3,
+    "kind": "order",
+    "difficulty": 2,
+    "text": "During a rolling deployment, each server is updated in turn. Put the steps for ONE server in order, first to last.",
+    "options": [
+      "Take the server out of the load balancer's rotation",
+      "Wait for its in-flight requests to finish",
+      "Replace the old version with the new one and start it",
+      "Wait until its health check passes",
+      "Put the server back into rotation"
+    ],
+    "explanation": "New requests are stopped first and the running ones are drained, so nothing is cut off by the update. The server takes traffic again only after the new version reports healthy."
+  },
+  {
+    "id": 4,
+    "kind": "order",
+    "difficulty": 1,
+    "text": "A pipeline for a compiled web service runs these stages on every commit to the main branch. Put them in order, first to last.",
+    "options": [
+      "Check out the commit",
+      "Compile the code",
+      "Run the unit tests",
+      "Publish the build artifact",
+      "Deploy the artifact to staging",
+      "Deploy the artifact to production"
+    ],
+    "explanation": "The source must be fetched before it is compiled, and compiled before its tests run. Only a tested build is published, and the artifact is proven in staging before production."
+  },
+  {
+    "id": 5,
+    "kind": "order",
+    "difficulty": 3,
+    "text": "A Dockerfile for a Python app should let Docker reuse the cached dependency layer whenever only the application's source code changes. Put its instructions in order, top to bottom.",
+    "options": [
+      "`FROM python:3.12-slim`",
+      "`COPY requirements.txt .`",
+      "`RUN pip install -r requirements.txt`",
+      "`COPY . .`",
+      "`CMD [\"python\", \"app.py\"]`"
+    ],
+    "explanation": "Layers are cached from the top down until one changes. Copying only `requirements.txt` before `pip install` keeps the install layer valid when source files change; the full source is copied afterwards and `CMD` comes last."
+  },
+  {
+    "id": 6,
+    "kind": "order",
+    "difficulty": 3,
+    "text": "A CI job caches downloaded dependencies between runs, and it is set up to save a new cache entry only once the build and tests have passed. Put the steps of the job in order, first to last.",
+    "options": [
+      "Compute a cache key from the hash of the lock file",
+      "Restore the cached dependencies if an entry with that key exists",
+      "Run the install command, which downloads only what is missing",
+      "Build and test the project",
+      "Save the dependency folder under the key if no entry existed"
+    ],
+    "explanation": "The key is needed to look the cache up, and the restore must precede the install for it to save any time. This job saves a new entry only after the build and tests have passed, so the save comes last."
+  },
+  {
+    "id": 7,
+    "kind": "order",
+    "difficulty": 3,
+    "text": "A busy `users` table has a column `fullname` that must be renamed to `display_name` with no downtime, using the expand-and-contract pattern. Put the steps in order, first to last.",
+    "options": [
+      "Add the new `display_name` column, leaving `fullname` in place",
+      "Deploy code that writes to both columns but still reads `fullname`",
+      "Backfill `display_name` for the rows written before the dual writes began",
+      "Deploy code that reads and writes only `display_name`",
+      "Drop the `fullname` column"
+    ],
+    "explanation": "Dual writes must start before the backfill, or rows changed in between would be missed. Reads move over only when the new column is complete, and the old column goes last, when no running code uses it."
+  },
+  {
+    "id": 8,
+    "kind": "order",
+    "difficulty": 2,
+    "text": "Version 5 of a payments API is rolled out as a canary release. Put the steps in order, first to last.",
+    "options": [
+      "Deploy version 5 to a small group of servers beside version 4",
+      "Send about 5 percent of live traffic to version 5",
+      "Compare version 5's error rate and latency with version 4's",
+      "Raise version 5's share of traffic step by step to 100 percent",
+      "Shut down the version 4 servers"
+    ],
+    "explanation": "A canary takes a small share of real traffic first and is compared with the old version. Its share grows only if it looks healthy, and the old version is removed once it serves nothing."
+  },
+  {
+    "id": 9,
+    "kind": "order",
+    "difficulty": 3,
+    "text": "A team 'shifts security left' by running each scan at the earliest point where it can work. Put the scans in the order a change meets them, first to last.",
+    "options": [
+      "A secret scanner in a pre-commit hook on the developer's machine",
+      "Static analysis (SAST) of the source code when the pull request is opened",
+      "A vulnerability scan of the container image once the image is built",
+      "Dynamic testing (DAST) against the application running in staging"
+    ],
+    "explanation": "A pre-commit hook runs before the code even leaves the laptop, static analysis needs only the source, an image scan needs the built image, and dynamic testing needs a running application."
+  }
+]

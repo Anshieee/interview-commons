@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Table `Courier`:\n| id | name |\n| --- | --- |\n| 1 | Faye |\n| 2 | Gus |\n| 3 | Hemi |\nTable `Parcel`:\n| id | courier_id | kg |\n| --- | --- | --- |\n| 1 | 1 | 12 |\n| 2 | 1 | 8 |\n| 3 | 2 | 15 |\n| 4 | 2 | 20 |\n| 5 | 3 | 5 |\nHow many rows does this query return?\n```sql\nWITH big AS (SELECT * FROM Parcel WHERE kg > 10)\nSELECT c.name, COUNT(*) AS n\nFROM Courier c\nJOIN big b ON b.courier_id = c.id\nGROUP BY c.name;\n```",
+    "options": [
+      "3",
+      "5",
+      "1",
+      "2"
+    ],
+    "answer": 3,
+    "explanation": "`big` holds the parcels above 10 kg: one of Faye's and two of Gus's. Hemi's only parcel weighs 5, so the inner join leaves Hemi out and there are 2 groups, one for Faye and one for Gus."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Table `Editor`:\n| id | name |\n| --- | --- |\n| 1 | Nadia |\n| 2 | Olu |\n| 3 | Pavel |\nTable `Article`:\n| id | editor_id |\n| --- | --- |\n| 1 | 1 |\n| 2 | 1 |\n| 3 | 3 |\nIn the result of this query, what does `n` hold in the row for Olu?\n```sql\nSELECT e.name, COUNT(a.id) AS n\nFROM Editor e\nLEFT JOIN Article a ON a.editor_id = e.id\nGROUP BY e.name;\n```",
+    "options": [
+      "NULL",
+      "There is no row for Olu",
+      "0",
+      "1"
+    ],
+    "answer": 2,
+    "explanation": "The left join keeps Olu with one row whose `a.id` is NULL. COUNT(a.id) counts only values that are not NULL, so it gives 0."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Table `Tutor`:\n| name | rate |\n| --- | --- |\n| Halima | 30 |\n| Ibrahim | 45 |\n| Jana | 40 |\n| Kenji | 55 |\nTable `Quote`:\n| id | rate |\n| --- | --- |\n| 1 | 35 |\n| 2 | 45 |\n| 3 | 40 |\nWhich names does this query return?\n```sql\nSELECT name\nFROM Tutor\nWHERE rate > (SELECT AVG(rate) FROM Quote);\n```",
+    "options": [
+      "Halima and Jana",
+      "Ibrahim, Jana and Kenji",
+      "Kenji only",
+      "Ibrahim and Kenji"
+    ],
+    "answer": 3,
+    "explanation": "The subquery gives $(35 + 45 + 40) / 3 = 40$. Ibrahim (45) and Kenji (55) are above 40; Jana's rate is exactly 40, which is not greater."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Table `Patron`:\n| id | name |\n| --- | --- |\n| 1 | Efua |\n| 2 | Fritz |\n| 3 | Gopal |\n| 4 | Hedda |\nTable `Stamp`:\n| id | patron_id | cafe |\n| --- | --- | --- |\n| 1 | 1 | Brew |\n| 2 | 1 | Brew |\n| 3 | 2 | Brew |\n| 4 | 2 | Roast |\n| 5 | 4 | Roast |\n| 6 | 1 | Roast |\nWhat value does this query return?\n```sql\nSELECT COUNT(DISTINCT p.id)\nFROM Patron p\nJOIN Stamp s ON s.patron_id = p.id\nWHERE s.cafe = 'Brew';\n```",
+    "options": [
+      "3",
+      "1",
+      "2",
+      "4"
+    ],
+    "answer": 2,
+    "explanation": "Three stamps are from Brew: two of Efua's and one of Fritz's. COUNT(DISTINCT p.id) counts each patron once, so the answer is 2, not 3."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Table `Chef`:\n| id | name |\n| --- | --- |\n| 1 | Valentina |\n| 2 | Wen |\n| 3 | Ximena |\n| 4 | Yusuf |\nTable `Dish`:\n| id | chef_id | course |\n| --- | --- | --- |\n| 1 | 1 | starter |\n| 2 | 1 | main |\n| 3 | 2 | main |\n| 4 | 2 | main |\n| 5 | 4 | dessert |\nHow many rows does this query return?\n```sql\nSELECT DISTINCT c.name, d.course\nFROM Chef c\nJOIN Dish d ON d.chef_id = c.id;\n```",
+    "options": [
+      "5",
+      "4",
+      "3",
+      "2"
+    ],
+    "answer": 1,
+    "explanation": "The join gives 5 rows, but Wen with main appears twice and DISTINCT keeps one copy. The different pairs are Valentina starter, Valentina main, Wen main and Yusuf dessert: 4 rows."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Table `Product`:\n| id | name | price |\n| --- | --- | --- |\n| 1 | lamp | 30 |\n| 2 | desk | 120 |\n| 3 | chair | 75 |\n| 4 | rug | 50 |\nTable `Budget`:\n| dept | cap |\n| --- | --- |\n| office | 80 |\n| home | 40 |\n| garden | 60 |\nHow many rows does this query return?\n```sql\nSELECT name\nFROM Product\nWHERE price < (SELECT cap FROM Budget WHERE dept = 'office');\n```",
+    "options": [
+      "4",
+      "3",
+      "2",
+      "1"
+    ],
+    "answer": 1,
+    "explanation": "The subquery returns the single value 80. The prices below 80 are 30, 75 and 50 (lamp, chair and rug), so 3 rows."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Table `Project`:\n| id | name |\n| --- | --- |\n| 1 | atlas |\n| 2 | comet |\n| 3 | ember |\nTable `Task`:\n| id | project_id |\n| --- | --- |\n| 1 | 1 |\n| 2 | 1 |\n| 3 | 1 |\n| 4 | 2 |\n| 5 | 3 |\nTable `Note`:\n| id | project_id |\n| --- | --- |\n| 1 | 1 |\n| 2 | 1 |\n| 3 | 2 |\n| 4 | 2 |\nIn the result of this query, what does `pairs` hold in the row for atlas?\n```sql\nSELECT p.name, COUNT(*) AS pairs\nFROM Project p\nJOIN Task t ON t.project_id = p.id\nJOIN Note x ON x.project_id = p.id\nGROUP BY p.name;\n```",
+    "options": [
+      "6",
+      "3",
+      "2",
+      "5"
+    ],
+    "answer": 0,
+    "explanation": "Tasks and notes are not related to each other, so every task of atlas is paired with every note of atlas: $3 \\times 2 = 6$ rows in that group."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Table `Album`:\n| id | title |\n| --- | --- |\n| 1 | Drift |\n| 2 | Halo |\n| 3 | Mist |\nTable `Track`:\n| id | album_id |\n| --- | --- |\n| 1 | 1 |\n| 2 | 1 |\n| 3 | 2 |\n| 4 | 2 |\n| 5 | 2 |\nTable `Review`:\n| id | album_id |\n| --- | --- |\n| 1 | 1 |\n| 2 | 1 |\n| 3 | 1 |\n| 4 | 2 |\nIn the result of this query, what do `tracks` and `reviews` hold in the row for Drift?\n```sql\nSELECT a.title,\n       COUNT(DISTINCT t.id) AS tracks,\n       COUNT(r.id) AS reviews\nFROM Album a\nJOIN Track t ON t.album_id = a.id\nJOIN Review r ON r.album_id = a.id\nGROUP BY a.title;\n```",
+    "options": [
+      "2 and 6",
+      "6 and 6",
+      "2 and 3",
+      "6 and 3"
+    ],
+    "answer": 0,
+    "explanation": "Drift's 2 tracks are each paired with its 3 reviews, so its group has 6 rows. COUNT(DISTINCT t.id) still sees only 2 different tracks, but COUNT(r.id) counts every row and gives 6 where the true number of reviews is 3."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Table `Maker`:\n| id | name |\n| --- | --- |\n| 1 | Orbit |\n| 2 | Pylon |\n| 3 | Quill |\nTable `Model`:\n| id | maker_id | label | made |\n| --- | --- | --- | --- |\n| 1 | 1 | K2 | 2011 |\n| 2 | 2 | M5 | 2008 |\n| 3 | 1 | K9 | 2015 |\n| 4 | 3 | Q1 | 2004 |\n| 5 | 2 | M7 | 2019 |\nWhich label is in the first row of this query's result?\n```sql\nSELECT m.name, x.label\nFROM Maker m\nJOIN Model x ON x.maker_id = m.id\nWHERE x.made > 2005\nORDER BY x.made;\n```",
+    "options": [
+      "K2",
+      "Q1",
+      "M7",
+      "M5"
+    ],
+    "answer": 3,
+    "explanation": "The filter removes Q1, made in 2004. Of the four models left, the smallest value of `made` is 2008, which is M5, and ORDER BY sorts upward by default."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Table `Keeper`:\n| id | name |\n| --- | --- |\n| 1 | Lev |\n| 2 | Mio |\n| 3 | Nell |\n| 4 | Otis |\nTable `Hive`:\n| id | keeper_id | frames |\n| --- | --- | --- |\n| 1 | 1 | 8 |\n| 2 | 1 | 10 |\n| 3 | 2 | 6 |\n| 4 | 4 | 9 |\n| 5 | 4 | 7 |\n| 6 | 4 | 12 |\nWhich names does this query return?\n```sql\nSELECT k.name\nFROM Keeper k\nWHERE (SELECT COUNT(*)\n       FROM Hive h\n       WHERE h.keeper_id = k.id AND h.frames >= 8) >= 2;\n```",
+    "options": [
+      "Lev, Mio and Otis",
+      "Lev and Otis",
+      "Otis only",
+      "Lev only"
+    ],
+    "answer": 1,
+    "explanation": "The subquery counts each keeper's hives with 8 or more frames: Lev has 2 (8 and 10), Mio 0, Nell 0 and Otis 2 (9 and 12; the hive with 7 does not count). Lev and Otis reach 2."
+  }
+]

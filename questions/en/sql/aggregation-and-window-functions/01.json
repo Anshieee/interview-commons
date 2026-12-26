@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Table `bookings`:\n| id | room |\n| --- | --- |\n| 1 | A1 |\n| 2 | B2 |\n| 3 | A1 |\n| 4 | NULL |\n| 5 | C3 |\n| 6 | B2 |\n| 7 | NULL |\nWhat does this query return?\n```sql\nSELECT COUNT(DISTINCT room) FROM bookings;\n```",
+    "options": [
+      "7",
+      "3",
+      "4",
+      "5"
+    ],
+    "answer": 1,
+    "explanation": "`COUNT(DISTINCT room)` drops the NULLs and then counts each different value once: A1, B2 and C3, which is 3. NULL is not counted as a fourth value."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Table `surveys`:\n| id | rating |\n| --- | --- |\n| 1 | 4 |\n| 2 | NULL |\n| 3 | 5 |\n| 4 | 4 |\n| 5 | NULL |\n| 6 | 3 |\n| 7 | 5 |\n| 8 | 4 |\nWhich three numbers does this query return, in order?\n```sql\nSELECT COUNT(*), COUNT(rating), COUNT(DISTINCT rating)\nFROM surveys;\n```",
+    "options": [
+      "8, 8, 4",
+      "6, 6, 3",
+      "8, 6, 4",
+      "8, 6, 3"
+    ],
+    "answer": 3,
+    "explanation": "`COUNT(*)` counts all 8 rows. `COUNT(rating)` skips the two NULLs and gives 6. `COUNT(DISTINCT rating)` counts the different non-NULL values 3, 4 and 5, which is 3."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Table `logins`:\n| user_name | device |\n| --- | --- |\n| Aiko | phone |\n| Aiko | laptop |\n| Aiko | phone |\n| Bruno | NULL |\n| Bruno | tablet |\n| Bruno | tablet |\n| Chidi | NULL |\n| Chidi | NULL |\nWhich rows does this query return?\n```sql\nSELECT user_name, COUNT(DISTINCT device) AS n\nFROM logins\nGROUP BY user_name\nHAVING COUNT(DISTINCT device) < 2\nORDER BY user_name;\n```",
+    "options": [
+      "Bruno with 1 and Chidi with 0",
+      "Bruno with 1 only",
+      "Chidi with 0 only",
+      "Bruno with 2 and Chidi with 1"
+    ],
+    "answer": 0,
+    "explanation": "Aiko has two different devices and is filtered out. Bruno has one distinct non-NULL device (tablet), so n is 1. Chidi has only NULLs, which `COUNT(DISTINCT ...)` ignores, so n is 0, and 0 is also less than 2."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Table `quiz`:\n| player | score |\n| --- | --- |\n| Anders | 15 |\n| Bongani | NULL |\n| Citlali | 25 |\n| Darius | 50 |\n| Eun-ji | NULL |\nWhat are `a` and `b` in the result of this query?\n```sql\nSELECT AVG(score) AS a,\n       SUM(score) / COUNT(*) AS b\nFROM quiz;\n```",
+    "options": [
+      "a = NULL, b = NULL",
+      "a = 18, b = 18",
+      "a = 30, b = 30",
+      "a = 30, b = 18"
+    ],
+    "answer": 3,
+    "explanation": "`AVG` ignores NULLs, so it divides the sum 90 by the 3 scores that exist: 30. `COUNT(*)` counts all 5 rows, so `b` is 90 / 5 = 18."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Table `pantry`:\n| item | jars |\n| --- | --- |\n| jam | 6 |\n| honey | 4 |\n| pickle | 10 |\nWhat does column `all_jars` hold in the result of this query?\n```sql\nSELECT item,\n       SUM(jars) OVER () AS all_jars\nFROM pantry;\n```",
+    "options": [
+      "20 on every row",
+      "20 on the last row and NULL on the others",
+      "6, 4 and 10, the same as `jars`",
+      "6, 10 and 20 down the rows"
+    ],
+    "answer": 0,
+    "explanation": "An empty `OVER ()` makes the window the whole result, with no partitions and no ordering. The SUM is therefore the grand total 6 + 4 + 10 = 20, repeated on each of the three rows."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Table `darts`:\n| id | pts |\n| --- | --- |\n| 1 | 90 |\n| 2 | 90 |\n| 3 | 70 |\n| 4 | 70 |\n| 5 | 70 |\n| 6 | 40 |\nWhat does this query return?\n```sql\nSELECT MAX(r), MAX(d)\nFROM (SELECT RANK() OVER (ORDER BY pts DESC) AS r,\n             DENSE_RANK() OVER (ORDER BY pts DESC) AS d\n      FROM darts) AS x;\n```",
+    "options": [
+      "4 and 3",
+      "6 and 3",
+      "6 and 6",
+      "3 and 3"
+    ],
+    "answer": 1,
+    "explanation": "RANK gives 1, 1, 3, 3, 3, 6: the last row is rank 6 because five rows are ahead of it. DENSE_RANK leaves no gaps and gives 1, 1, 2, 2, 2, 3, so its largest value is the number of different scores, 3."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Table `bids`:\n| bidder | offer |\n| --- | --- |\n| Anouk | 300 |\n| Bilal | 450 |\n| Carmen | 500 |\n| Dae | 450 |\n| Elif | 450 |\nWhich values does column `rk` hold, read from the top of the result?\n```sql\nSELECT offer,\n       RANK() OVER (ORDER BY offer DESC) AS rk\nFROM bids\nORDER BY rk;\n```",
+    "options": [
+      "1, 2, 2, 2, 4",
+      "1, 2, 2, 2, 5",
+      "1, 2, 2, 2, 3",
+      "1, 2, 3, 4, 5"
+    ],
+    "answer": 1,
+    "explanation": "RANK gives tied rows the same number and then skips as many numbers as there were ties. 500 is rank 1, the three offers of 450 share rank 2, and ranks 3 and 4 are skipped, so 300 gets rank 5."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Table `cafe`:\n| day_no | cups |\n| --- | --- |\n| 1 | 30 |\n| 2 | 45 |\n| 3 | 20 |\nA query adds a column `t` to these rows and shows 30 for day 1, 75 for day 2 and 95 for day 3. Which expression produced `t`?",
+    "options": [
+      "`COUNT(cups) OVER (ORDER BY day_no)`",
+      "`SUM(cups) OVER ()`",
+      "`SUM(cups) OVER (PARTITION BY day_no)`",
+      "`SUM(cups) OVER (ORDER BY day_no)`"
+    ],
+    "answer": 3,
+    "explanation": "The column is a running total: 30, then 30 + 45 = 75, then 75 + 20 = 95, which is what SUM with ORDER BY in the window gives. An empty OVER would show 95 on every row, partitioning by day would show 30, 45 and 20, and COUNT would show 1, 2 and 3."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Table `pitches`:\n| id | speed |\n| --- | --- |\n| 1 | 150 |\n| 2 | 150 |\n| 3 | 140 |\n| 4 | 132 |\nWhat does this query return?\n```sql\nSELECT COUNT(*)\nFROM (SELECT RANK() OVER (ORDER BY speed DESC) AS rk\n      FROM pitches) AS t\nWHERE rk = 2;\n```",
+    "options": [
+      "0",
+      "2",
+      "4",
+      "1"
+    ],
+    "answer": 0,
+    "explanation": "The two pitches of 150 share rank 1, so RANK skips 2 and gives 140 rank 3 and 132 rank 4. No row has rank 2, so the count is 0; DENSE_RANK would be needed to find the second-fastest speed."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Table `beds`:\n| ward | free_beds |\n| --- | --- |\n| w1 | 2 |\n| w2 | 0 |\n| w3 | 4 |\n| w4 | 1 |\n| w5 | 3 |\nWhat does this query return?\n```sql\nSELECT COUNT(*)\nFROM beds\nHAVING COUNT(*) > 5;\n```",
+    "options": [
+      "One row holding NULL",
+      "One row holding 5",
+      "No rows",
+      "One row holding 0"
+    ],
+    "answer": 2,
+    "explanation": "With an aggregate and no GROUP BY, the whole table is one group, and HAVING filters that group. Its count is 5, which is not greater than 5, so the single group is removed and nothing is returned."
+  }
+]

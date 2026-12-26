@@ -1,0 +1,216 @@
+[
+  {
+    "id": 1,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "Orders get ids from a counter that only goes up, and the table is split by id range: shard 1 holds ids 1 to 10,000,000, shard 2 the next 10,000,000, and so on. Which statements are true?",
+    "options": [
+      "New orders all land on the last shard",
+      "Splitting by a hash of the id would still keep ids 5,000,000 to 5,000,100 together on one shard",
+      "Reading ids 5,000,000 to 5,000,100 touches one shard",
+      "The present design spreads new orders evenly over all the shards",
+      "Splitting by a hash of the id instead would spread new orders over the shards"
+    ],
+    "answer": [
+      0,
+      2,
+      4
+    ],
+    "explanation": "With a rising key and range shards, every new id is in the newest range, a hot spot, while neighbouring ids stay together. Hashing spreads the writes but scatters neighbouring ids over the shards."
+  },
+  {
+    "id": 2,
+    "kind": "multi",
+    "difficulty": 3,
+    "text": "Which statements about two-phase commit across several databases are true?",
+    "options": [
+      "If the coordinator fails after the votes are in, participants that voted yes can be left waiting",
+      "The coordinator first asks every participant to prepare, and commits only if all of them vote yes",
+      "A participant that has voted yes must keep its locks until it learns the decision",
+      "One 'no' vote makes the coordinator abort the transaction everywhere",
+      "A participant that has voted yes may still abort by its own choice",
+      "The protocol finishes without delay even when the coordinator is down"
+    ],
+    "answer": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "explanation": "Phase one collects votes and phase two sends the single decision, commit only if all voted yes. A yes vote is a promise: the participant can no longer decide alone, so it holds its locks and blocks if the coordinator disappears."
+  },
+  {
+    "id": 3,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "A job may run each of these statements once or three times in a row, with nothing else touching the tables; the rows they name exist. Which statements leave the same final data either way?",
+    "options": [
+      "`DELETE FROM sessions WHERE user_id = 9`",
+      "`UPDATE users SET active = FALSE WHERE id = 9`",
+      "`UPDATE accounts SET balance = 500 WHERE id = 9`",
+      "`UPDATE accounts SET balance = balance + 50 WHERE id = 9`",
+      "`INSERT INTO audit_log (message) VALUES ('checked')`, where the id is generated and no column is unique"
+    ],
+    "answer": [
+      0,
+      1,
+      2
+    ],
+    "explanation": "Setting a fixed value or deleting matching rows gives the same result however often it runs. Adding 50 three times adds 150, and three inserts leave three rows."
+  },
+  {
+    "id": 4,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "Five nodes form a cluster that accepts a write only when a majority of the nodes store it. A network fault splits them into a group of three and a group of two that cannot reach each other. Which statements are true?",
+    "options": [
+      "The group of two must refuse writes",
+      "The group of three can go on accepting writes",
+      "The group of two picks its own leader and accepts writes",
+      "Both groups accept writes and merge them afterwards",
+      "When the fault is repaired, the two nodes catch up from the other three"
+    ],
+    "answer": [
+      0,
+      1,
+      4
+    ],
+    "explanation": "A majority of five is three, so only the larger group can commit; the smaller one gives up availability to stay consistent and copies what it missed once it is reconnected."
+  },
+  {
+    "id": 5,
+    "kind": "multi",
+    "difficulty": 3,
+    "text": "An `events` table with the columns `id`, `user_id`, `created_at` and `type` holds events of many users on many dates. It has a B-tree index on `(user_id, created_at)`: entries are sorted by `user_id`, and within one user by `created_at`. For which conditions do the matching entries form one unbroken run of that index?",
+    "options": [
+      "`type = 'login'`",
+      "`user_id = 42`",
+      "`created_at >= '2024-01-01'`",
+      "`user_id > 42 AND created_at = '2024-01-01'`",
+      "`user_id = 42 AND created_at BETWEEN '2024-01-01' AND '2024-01-31'`",
+      "`user_id = 42 AND created_at >= '2024-01-01'`"
+    ],
+    "answer": [
+      1,
+      4,
+      5
+    ],
+    "explanation": "One user's entries sit together, sorted by date, so an equality on `user_id`, alone or with a date range, is one run. A date condition without a single user matches a few entries inside each user's block, and `type` is not in the index at all."
+  },
+  {
+    "id": 6,
+    "kind": "multi",
+    "difficulty": 3,
+    "text": "During a 10-minute burst a primary commits 4,000 writes per second, but its replica can apply only 3,000 per second. After the burst the primary commits 1,000 per second. The replica was fully caught up when the burst began. Which statements are true?",
+    "options": [
+      "The replica is caught up at the moment the burst ends",
+      "When the burst ends the replica shows the primary's data as it was 150 seconds earlier",
+      "When the burst ends the replica is 60,000 writes behind",
+      "The replica catches up 5 minutes after the burst ends",
+      "During the burst the replica falls 1,000 writes further behind every second",
+      "When the burst ends the replica is 600,000 writes behind"
+    ],
+    "answer": [
+      1,
+      3,
+      4,
+      5
+    ],
+    "explanation": "The gap grows by 4,000 − 3,000 = 1,000 a second for 600 seconds: 600,000 writes, which the primary took 600,000 ÷ 4,000 = 150 seconds to produce. Afterwards it shrinks by 3,000 − 1,000 = 2,000 a second, so it closes in 300 seconds."
+  },
+  {
+    "id": 7,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "A chat application splits its `messages` table over 16 shards by a hash of `conversation_id`. Which statements are true?",
+    "options": [
+      "All the messages of one conversation are on one shard",
+      "Loading the latest messages of a conversation asks one shard",
+      "One enormous conversation can make its shard busier than the rest",
+      "With no other index, finding every message a given user has sent means asking all 16 shards",
+      "The messages of one conversation are spread evenly over the 16 shards"
+    ],
+    "answer": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "explanation": "Rows with the same shard key hash to the same shard, so a conversation stays together and is read from one place, but may also overload it. A question that does not name the shard key has to go to every shard."
+  },
+  {
+    "id": 8,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "Tariq's orders database has one primary whose CPU is at 90%. Most of that comes from a nightly report that scans the whole `orders` table, and the rest from `SELECT * FROM orders WHERE customer_id = ?`, which has no index to use. Which changes reduce the load on the primary?",
+    "options": [
+      "Raise the limit on the number of connections",
+      "Run the report on a read replica",
+      "Add `ORDER BY created_at` to the customer query",
+      "Run the report twice a night instead of once",
+      "Add an index on `customer_id`"
+    ],
+    "answer": [
+      1,
+      4
+    ],
+    "explanation": "Moving the scan to a replica takes it off the primary, and the index turns each customer query from a full scan into a short lookup. More connections, a sort or a second run add work or leave it unchanged."
+  },
+  {
+    "id": 9,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "In PostgreSQL, under READ COMMITTED, transaction T1 runs `SELECT balance FROM accounts WHERE id = 7` twice. The balance starts at 100. Between the two reads, transaction T2 runs `UPDATE accounts SET balance = 90 WHERE id = 7`. Which statements are true?",
+    "options": [
+      "T1 can read 90 while T2 is still uncommitted",
+      "Under SERIALIZABLE, T1 could also read 100 and then 90",
+      "T1 reading 100 and then 90 is called a non-repeatable read",
+      "If T2 commits before T1's second read, that read returns 90",
+      "If T2 has not committed by T1's second read, that read returns 100"
+    ],
+    "answer": [
+      2,
+      3,
+      4
+    ],
+    "explanation": "READ COMMITTED shows each statement the data committed so far: never an uncommitted 90, but a committed 90 on the second read, which is a non-repeatable read. PostgreSQL keeps row versions, so a read does not wait for T2: until T2 commits it still returns 100. SERIALIZABLE does not allow that anomaly."
+  },
+  {
+    "id": 10,
+    "kind": "multi",
+    "difficulty": 3,
+    "text": "A primary and a standby fail over automatically. A network fault cuts the primary off from the standby and from the monitor, though the primary is still running and some clients can still reach it. The standby is promoted. Which statements are true?",
+    "options": [
+      "Replicating asynchronously instead of synchronously prevents the problem",
+      "Letting a node act as primary only while it can reach a majority of three voters prevents two primaries",
+      "The two nodes' diverging writes are merged automatically, with nothing lost",
+      "Unless the old primary is stopped from taking writes, two nodes may accept writes at once",
+      "Fencing the old primary, for example by cutting its power or its access to storage, prevents that"
+    ],
+    "answer": [
+      1,
+      3,
+      4
+    ],
+    "explanation": "This is split brain: both nodes believe they are the primary. It is prevented by fencing the old primary or by a majority rule, since only one side of a split can hold two of three votes; a single-leader database has no way to merge two histories."
+  },
+  {
+    "id": 11,
+    "kind": "multi",
+    "difficulty": 1,
+    "text": "A cluster keeps working as long as a majority of its nodes are up. Which statements are true?",
+    "options": [
+      "6 nodes survive the loss of 3",
+      "3 nodes survive the loss of 1",
+      "4 nodes survive the loss of 1 but not of 2",
+      "5 nodes survive the loss of 2",
+      "2 nodes survive the loss of 1"
+    ],
+    "answer": [
+      1,
+      2,
+      3
+    ],
+    "explanation": "A majority is more than half: 2 of 2, 2 of 3, 3 of 4, 3 of 5 and 4 of 6. So the losses that can be survived are 0, 1, 1, 2 and 2."
+  }
+]

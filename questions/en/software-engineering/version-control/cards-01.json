@@ -1,0 +1,72 @@
+[
+  {
+    "id": 1,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "How does git bisect help you find the commit that introduced a bug?",
+    "explanation": "git bisect performs a binary search through the commit history. You mark one commit as good, where the bug did not exist, and one as bad, where it does, and Git checks out a commit halfway between them for you to test. Each time you mark the result good or bad, the range is halved, so among 1,000 commits you find the culprit in about ten steps. If you have a script that exits with success or failure, bisect can run it automatically, which makes it fast and reliable."
+  },
+  {
+    "id": 2,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "What does signing commits with a GPG or SSH key prove, and what does it not protect against?",
+    "explanation": "A signed commit carries a cryptographic signature made with the author's private key, so the hosting site can show it as verified when the signature matches a public key on that person's account. This proves that the commit really came from someone holding that key, because the author name and email in a plain commit are just text anyone can type. It does not prove that the code is safe or reviewed, and it does not help if the developer's laptop and key are stolen. It also does not stop someone with push access from pushing unsigned commits unless the branch is protected to require signatures. So signing is about identity, and it works best together with branch protection, required reviews and short-lived keys."
+  },
+  {
+    "id": 3,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What does git cherry-pick do, and when is it useful?",
+    "explanation": "git cherry-pick takes the changes introduced by one specific commit and applies them as a new commit on your current branch. It is useful when you need just one fix from another branch, for example applying a security fix from main onto an older release branch without bringing all of main's other changes. The new commit has a different identifier even though the content is the same, so the same change now exists twice in history. Overusing it to move many commits around makes history confusing; for bringing over a whole line of work, merging is better."
+  },
+  {
+    "id": 4,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "Every git pull you run creates a commit saying \"Merge branch main of origin\", and the history is full of them. Why does this happen and what would you change?",
+    "explanation": "A plain git pull is a fetch followed by a merge, so whenever both you and the remote have new commits, Git makes a merge commit to join them. These merges carry no real information and make the history harder to read and bisect. Running git pull --rebase instead replays your local commits on top of the fetched ones, giving a straight line. You can make it the default with the pull.rebase setting. This is safe because the commits being rebased are only your local unpushed ones."
+  },
+  {
+    "id": 5,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "What is Git? What are a commit and a branch?",
+    "explanation": "Git is a distributed version control system that records the history of changes to the files of a project, so that developers can return to earlier versions and work together without overwriting each other's work. Every developer has a full copy of the repository, including its history, on their own machine. A commit is a saved snapshot of the project at a point in time, with a message, an author and a unique hash, and it points to the commit or commits that came before it. A branch is a movable pointer to a commit that represents an independent line of development; a new feature can be built on its own branch and merged into the main branch when it is ready."
+  },
+  {
+    "id": 6,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "You reverted a merged feature branch because it caused a bug. After fixing the branch you merge it again, but most of its changes do not come back. Why, and what is the fix?",
+    "explanation": "Reverting a merge creates a new commit that undoes the changes, but the original commits of the branch are still part of main's history. When you merge the branch again, Git sees that those commits are already ancestors of main and only brings in the new commits made after the revert. So the old changes stay undone by the revert commit. The fix is to revert the revert commit first, which puts the original changes back, and then merge the new fix commits. Knowing this in advance, many teams prefer to roll forward with a fix instead of reverting a large merge."
+  },
+  {
+    "id": 7,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "What is the difference between a lightweight tag and an annotated tag, and which should mark a release?",
+    "explanation": "A tag gives a permanent name to a specific commit, unlike a branch which moves forward. A lightweight tag is just a name pointing to a commit, with no extra information. An annotated tag is a full Git object that stores the tagger's name, the date, a message, and can be signed. Releases should use annotated tags, such as v1.2.0, because they record who released what and when, and tools like git describe use them by default. Tags are not pushed by default, so you must push them explicitly with git push origin followed by the tag name, or with --tags."
+  },
+  {
+    "id": 8,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Someone committed a 600 MB video file to the repository months ago and deleted it later, yet every clone is still huge. Why, and how do you fix it?",
+    "explanation": "Deleting a file in a new commit does not shrink the repository, because the old commits still point to the blob and every clone downloads the whole history. To really remove it you must rewrite history with a tool such as git filter-repo, which rebuilds every commit without that file and gives them new hashes. After that the team has to force-push the rewritten branches and everyone must re-clone or hard-reset, since their old copies still carry the big object. That rewrite is disruptive, so it is worth agreeing a time with the team first. To stop it happening again, add the file types to .gitignore, store large media with Git LFS or in object storage, and add a CI or server-side check that rejects files above a size limit."
+  },
+  {
+    "id": 9,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "What makes a good commit and a good commit message?",
+    "explanation": "A good commit contains one logical change, small enough that a reviewer can understand it and that it can be reverted on its own if needed. The message starts with a short summary line in the imperative mood, such as 'Fix rounding error in invoice total', followed if necessary by a body explaining why the change was made. The code already shows what changed, so the message is most valuable when it records the reason. Messages like 'fixes' or 'update' make history useless when someone later tries to understand a bug."
+  },
+  {
+    "id": 10,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "What is the difference between git fetch and git pull?",
+    "explanation": "git fetch downloads new commits and branches from the remote repository but does not change your working files or your current branch. git pull does a fetch and then immediately merges, or rebases if configured, the remote branch into your current branch. Fetch is the safer choice when you want to see what others have changed before deciding how to combine it. Pull is convenient, but if you have local work it can produce an unexpected merge commit or conflicts at that moment."
+  }
+]

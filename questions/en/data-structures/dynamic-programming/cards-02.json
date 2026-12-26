@@ -1,0 +1,72 @@
+[
+  {
+    "id": 1,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Houses stand in a row, each with some money, and you cannot rob two adjacent houses. How would you find the most money you can take?",
+    "explanation": "At each house you choose: rob it and add its money to the best total from two houses back, or skip it and keep the best total from the previous house. So best[i] is the maximum of best[i - 1] and best[i - 2] plus money[i]. Only the last two values are needed, so it runs in O(n) time and O(1) space. A greedy rule such as taking every other house fails, for example on 2, 1, 1, 9, where the best is 2 plus 9."
+  },
+  {
+    "id": 2,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "A DP table for two strings of length 100,000 would need 10 billion cells. How can you cut the memory when you only need the final value?",
+    "explanation": "In many table DPs, such as longest common subsequence or edit distance, each row depends only on the row just above it. So instead of keeping the whole table, you keep two rows, the previous and the current, and swap them after each step. This reduces memory from O(n times m) to O(min of n and m) if you make the shorter string the row dimension. Some problems, like 0/1 knapsack, can even use a single row by filling it from right to left so that old values are not overwritten too early. The catch is that you lose the full table needed to trace back the actual answer; Hirschberg's divide-and-conquer method can recover it in linear space at about twice the time."
+  },
+  {
+    "id": 3,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "A robot starts at the top-left of an m by n grid and can only move right or down. How many different paths reach the bottom-right corner?",
+    "explanation": "The number of ways to reach a cell is the number of ways to reach the cell above it plus the number of ways to reach the cell to its left, and every cell in the first row or column has exactly one way. Filling the grid with this rule takes O(m times n) time and can be done with a single row of memory. There is also a direct formula: every path is m - 1 down moves and n - 1 right moves in some order, so the count is the binomial coefficient of m + n - 2 choose m - 1. If some cells are blocked, the table method still works by giving blocked cells zero ways."
+  },
+  {
+    "id": 4,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "How would you find the length of the longest strictly increasing subsequence of an array?",
+    "explanation": "The simple dynamic programming solution stores, for each index, the length of the longest increasing subsequence ending there, computed from all earlier smaller elements, which is O(n squared). A faster method keeps an array tails, where tails[k] is the smallest possible last element of an increasing subsequence of length k + 1. For each number, binary search tails for the first value not smaller than it and replace that value, or append the number if it is larger than all of them. The length of tails is the answer, in O(n log n) time; note that tails itself is not necessarily a valid subsequence."
+  },
+  {
+    "id": 5,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "Explain how you would find the length of the longest common subsequence of two strings.",
+    "explanation": "A subsequence keeps the order of characters but need not be contiguous. Build a table where entry (i, j) is the LCS length of the first i characters of one string and the first j of the other. If those last characters match, the entry is one more than the entry for (i - 1, j - 1); otherwise it is the larger of the entries for (i - 1, j) and (i, j - 1). Filling the table takes O(mn) time and space, and the subsequence itself can be recovered by tracing back from the bottom-right corner. For \"ABCBDAB\" and \"BDCABA\" the answer is 4, for example \"BCBA\"; if only the length is needed, keeping two rows reduces the space to O(min(m, n))."
+  },
+  {
+    "id": 6,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "You can climb a staircase one or two steps at a time. How many ways are there to reach step n?",
+    "explanation": "To arrive at step n, your last move came either from step n - 1 or from step n - 2, so the number of ways is ways(n - 1) + ways(n - 2), with one way to reach step 1 and two ways to reach step 2. That is the Fibonacci pattern; for five steps the answer is 8. Computing it with plain recursion repeats the same subproblems and grows exponentially, but filling the values from the bottom up takes O(n) time. Since each value only needs the previous two, two variables are enough, giving O(1) space."
+  },
+  {
+    "id": 7,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "How do you recognise that a problem needs dynamic programming, and how do you move from recursion to a table?",
+    "explanation": "Two signs point to dynamic programming: the answer can be built from answers to smaller versions of the same problem, and those smaller problems repeat. Counting ways to climb n stairs taking one or two steps at a time is a good example, since ways of n equals ways of n minus 1 plus ways of n minus 2. Written as plain recursion it is exponential, because the same values are recomputed many times. Adding a memo that stores each result once makes it O(n). Turning it into a bottom-up loop that fills values from small to large removes the recursion stack, and I explain the state, the transition and the base cases at each step."
+  },
+  {
+    "id": 8,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "How would you compute the edit distance between two strings?",
+    "explanation": "Edit distance is the fewest insertions, deletions and substitutions that turn one string into the other. Let d[i][j] be the distance between the first i characters of one string and the first j of the other. If the characters at those positions match, d[i][j] equals d[i - 1][j - 1]; otherwise it is one plus the minimum of the three neighbours, standing for delete, insert and substitute. The first row and column are just 0, 1, 2 and so on, and the whole table costs O(m times n). It is used in spell checkers and in comparing sequences."
+  },
+  {
+    "id": 9,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Given coin denominations and an amount, how would you find the fewest coins that make the amount?",
+    "explanation": "Use dynamic programming: let best[a] be the fewest coins for amount a, with best[0] = 0. For each amount from 1 up to the target, best[a] is one plus the minimum of best[a - c] over every coin c not larger than a, or infinity if none of those can be made. This costs O(amount times number of coins) time and O(amount) space. Picking the largest coin first is not always correct: with coins 1, 3 and 4 and amount 6, the greedy choice gives 4 + 1 + 1, three coins, while the best answer is 3 + 3, two coins."
+  },
+  {
+    "id": 10,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "A minimum-coins DP fills the table with Integer.MAX_VALUE for 'unreachable', but for some amounts it returns a large negative answer. What is the bug?",
+    "explanation": "The recurrence computes dp[amount minus coin] plus 1, and when that cell holds Integer.MAX_VALUE, adding one overflows to the most negative int. The minimum then picks this negative number as the best answer, and the error spreads to larger amounts. One fix is to skip a cell that is unreachable before adding one. Another is to use a safe sentinel that cannot overflow, such as amount plus 1, since no real answer can need more coins than the amount itself, and to report 'impossible' if the final cell still holds it. The same trap appears in shortest-path code that uses the maximum int as infinity."
+  }
+]

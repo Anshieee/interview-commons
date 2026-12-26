@@ -1,0 +1,211 @@
+[
+  {
+    "id": 1,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "A method uses a `switch` in which some cases have no `break`.\n```java\nstatic String grade(int n) {\n    String out = \"\";\n    switch (n) {\n        case 1: out += \"a\";\n        case 2: out += \"b\"; break;\n        case 3: out += \"c\";\n        default: out += \"d\";\n    }\n    return out;\n}\n```\nWhich of these are true?",
+    "options": [
+      "`grade(4)` returns `\"d\"`",
+      "`grade(3)` returns `\"c\"`",
+      "`grade(1)` returns `\"abcd\"`",
+      "`grade(1)` returns `\"ab\"`"
+    ],
+    "answer": [
+      0,
+      3
+    ],
+    "explanation": "Execution starts at the matching label and runs on through later cases until a `break`. From case 1 it adds `a` and `b` and stops; from case 3 it adds `c` and falls into `default`, giving `\"cd\"`; 4 matches only `default`."
+  },
+  {
+    "id": 2,
+    "kind": "multi",
+    "difficulty": 3,
+    "text": "An interface with a default method is implemented through an abstract class.\n```java\ninterface Shape {\n    double area();\n    default String label() { return \"shape\"; }\n}\nabstract class Base implements Shape {\n    public String label() { return \"base\"; }\n}\nclass Sq extends Base {\n    public double area() { return 4; }\n}\n```\nWhich of these are true?",
+    "options": [
+      "`Base` compiles although it has no `area()` method",
+      "`Shape s = () -> 2.0;` compiles",
+      "`new Sq().label()` returns `\"base\"`",
+      "`new Base()` compiles",
+      "`Sq` must also override `label()` to compile",
+      "After `Shape s = new Sq();`, `s.label()` returns `\"shape\"`"
+    ],
+    "answer": [
+      0,
+      1,
+      2
+    ],
+    "explanation": "An abstract class may leave interface methods unimplemented but cannot be instantiated, and its `label()` overrides the default for every subclass, whatever the type of the variable. `Shape` has exactly one abstract method, so a lambda can implement it."
+  },
+  {
+    "id": 3,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "An array is given a second name and is also cloned.\n```java\nint[] a = {1, 2, 3};\nint[] b = a;\nint[] c = a.clone();\nb[0] = 9;\n```\nWhich of these are true afterwards?",
+    "options": [
+      "`a.equals(c)` is `true`",
+      "`a[0]` is 9",
+      "`a == b` is `true`",
+      "`c[0]` is 9"
+    ],
+    "answer": [
+      1,
+      2
+    ],
+    "explanation": "`b` refers to the same array as `a`, so the write shows through both; the clone is a separate array that still starts with 1. Arrays inherit `equals` from `Object`, which compares references, and `a` and `c` are different objects."
+  },
+  {
+    "id": 4,
+    "kind": "multi",
+    "difficulty": 3,
+    "text": "Wrapper objects and a primitive hold the value 100.\n```java\nInteger a = 100, b = 100;\nLong c = 100L;\nint d = 100;\n```\nWhich of these are true?",
+    "options": [
+      "`c.equals(100)` is `true`",
+      "`a == d` is `true`",
+      "`a.equals(c)` is `true`",
+      "`a == b` is `true`",
+      "`c == d` is `true`"
+    ],
+    "answer": [
+      1,
+      3,
+      4
+    ],
+    "explanation": "Boxing a value from -128 to 127 always gives the same cached `Integer`, so `a == b` holds; comparing a wrapper with a primitive unboxes it and compares numbers. `equals` on a wrapper is `false` for an object of another wrapper class, and `100` boxes to an `Integer`, not a `Long`."
+  },
+  {
+    "id": 5,
+    "kind": "multi",
+    "difficulty": 1,
+    "text": "Two variables are declared in a Java method.\n```java\nint x = 10;\nlong y = x;\n```\nWhich of these further declarations fail to compile?",
+    "options": [
+      "`char c = 65;`",
+      "`float f = 3.14;`",
+      "`double d = 3.14f;`",
+      "`long big = x * 2;`",
+      "`int z = y;`",
+      "`byte b = 200;`"
+    ],
+    "answer": [
+      1,
+      4,
+      5
+    ],
+    "explanation": "A `long` cannot be put into an `int`, nor a `double` literal into a `float`, without a cast, and 200 is outside the range of `byte` (-128 to 127). Widening to `double` or `long` is automatic, and the constant 65 fits in a `char`."
+  },
+  {
+    "id": 6,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "The character `'a'` has the code 97.\n```java\nchar c = 'a';\nint n = c + 1;\nchar d = (char) (c + 1);\nc++;\nString s = \"\" + c + 1;\n```\nWhich of these are true afterwards?",
+    "options": [
+      "`s` is `\"99\"`",
+      "`c` is `'b'`",
+      "`d` is `'b'`",
+      "The declaration `char e = c + 1;` compiles",
+      "`s` is `\"b1\"`",
+      "`n` is 98"
+    ],
+    "answer": [
+      1,
+      2,
+      4,
+      5
+    ],
+    "explanation": "`c + 1` is an `int`, 98, which needs a cast to go back into a `char`, while `c++` does that conversion itself and leaves `c` as `'b'`. Starting from an empty string, `+` joins text, so the result is `b` followed by `1`."
+  },
+  {
+    "id": 7,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "Four `String` variables are set in Java.\n```java\nString s1 = \"java\";\nString s2 = \"java\";\nString s3 = new String(\"java\");\nString s4 = s3.intern();\n```\nWhich of these are true?",
+    "options": [
+      "`s1 == s3` is `true`",
+      "`s3 == s4` is `true`",
+      "`s1 == s4` is `true`",
+      "`s1 == s2` is `true`"
+    ],
+    "answer": [
+      2,
+      3
+    ],
+    "explanation": "Equal string literals share one pooled object, and `intern()` returns that pooled object, so `s1`, `s2` and `s4` are the same reference. `new String` always makes a separate object, which is not the same reference as either."
+  },
+  {
+    "id": 8,
+    "kind": "multi",
+    "difficulty": 1,
+    "text": "Which of these Java array declarations compile?",
+    "options": [
+      "`var a = {1, 2};`",
+      "`int[3] a;`",
+      "`int[] a = new int[2] {1, 2};`",
+      "`int[] a = new int[] {1, 2};`",
+      "`int a[] = {1, 2};`",
+      "`int[] a = new int[3];`"
+    ],
+    "answer": [
+      3,
+      4,
+      5
+    ],
+    "explanation": "The brackets may follow the type or the name, and an array is created either with a length or with a list of values, never both. A length cannot be written in the declared type, and `var` cannot work out a type from a bare `{1, 2}`."
+  },
+  {
+    "id": 9,
+    "kind": "multi",
+    "difficulty": 1,
+    "text": "Three variables are declared in a Java method.\n```java\nint a = 7, b = 2;\ndouble c = 7;\n```\nWhich of these expressions evaluate to `3.5`?",
+    "options": [
+      "`a / b`",
+      "`(double) a / b`",
+      "`(double) (a / b)`",
+      "`c / b`",
+      "`a / b * 1.0`"
+    ],
+    "answer": [
+      1,
+      3
+    ],
+    "explanation": "Division is done in floating point as soon as one operand is a `double`, and the cast in `(double) a / b` applies to `a` before the division. `a / b` on two `int` values is 3, and converting that 3 afterwards gives only `3.0`."
+  },
+  {
+    "id": 10,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "Three lists hold the same two strings.\n```java\nList<String> a = List.of(\"x\", \"y\");\nList<String> b = new ArrayList<>(a);\nList<String> c = Collections.unmodifiableList(b);\n```\nEach statement below is run on its own after them. Which of them throw an exception at run time?",
+    "options": [
+      "`c.add(\"z\");`",
+      "`a.add(\"z\");`",
+      "`c.get(0);`",
+      "`b.add(\"z\");`",
+      "`b.set(0, \"q\");`",
+      "`a.get(2);`"
+    ],
+    "answer": [
+      0,
+      1,
+      5
+    ],
+    "explanation": "`List.of` gives an immutable list and `unmodifiableList` gives a read-only view, so `add` on either throws `UnsupportedOperationException`; index 2 does not exist in a two-item list. The `ArrayList` copy can be changed freely, and reading through the view is allowed."
+  },
+  {
+    "id": 11,
+    "kind": "multi",
+    "difficulty": 3,
+    "text": "A class declares two overloads of `area`.\n```java\nstatic int area(int w, int h) { return w * h; }\nstatic double area(double r) { return 3 * r * r; }\n```\nWhich of these calls compile?",
+    "options": [
+      "`area(2, 3)`",
+      "`area(\"2\")`",
+      "`area(2)`",
+      "`area(2L, 3L)`",
+      "`area(2.0, 3)`",
+      "`area('a')`"
+    ],
+    "answer": [
+      0,
+      2,
+      5
+    ],
+    "explanation": "An `int` or a `char` argument is widened to `double` automatically, so the one-argument overload accepts both. A `double` or a `long` is never narrowed to `int` without a cast, and a `String` is not converted to a number at all."
+  }
+]

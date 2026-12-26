@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "`.shelf` has five child `div` elements. How many of them sit on the last line?\n```css\n.shelf { display: flex; flex-wrap: wrap; width: 600px; }\n.shelf div { width: 180px; }\n```",
+    "options": [
+      "5",
+      "3",
+      "1",
+      "2"
+    ],
+    "answer": 3,
+    "explanation": "Three items fit on a line (3 × 180 = 540px) but a fourth does not (720px). With wrapping on, the first line takes three and the second line the other two."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "How wide is `.box`?\n```html\n<div class=\"wrap\"><div class=\"box\"></div></div>\n```\n```css\n.wrap { font-size: 16px; }\n.box { font-size: 2em; width: 10em; }\n```",
+    "options": [
+      "20px",
+      "640px",
+      "320px",
+      "160px"
+    ],
+    "answer": 2,
+    "explanation": "In `font-size`, `em` refers to the parent's size, so `.box` has 32px text. In every other property `em` refers to the element's own font size: 10 × 32 = 320px."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "`.gallery` has seven child elements and no other grid properties. How many rows does the grid have?\n```css\n.gallery { display: grid; grid-template-columns: repeat(3, 1fr); }\n```",
+    "options": [
+      "1",
+      "7",
+      "3",
+      "2"
+    ],
+    "answer": 2,
+    "explanation": "Items fill the three columns row by row: three, three, then one. The browser adds rows as they are needed, so there are 3."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Tomasz wants the header cells of a long table to scroll with the page until they reach the top of the viewport, and then stay there while the rows pass under them. Which declarations on the header cells do this?",
+    "options": [
+      "`position: absolute; top: 0;`",
+      "`position: relative; top: 0;`",
+      "`position: sticky; top: 0;`",
+      "`position: fixed; top: 0;`"
+    ],
+    "answer": 2,
+    "explanation": "A sticky element stays in the normal flow until scrolling would carry it past the given offset, then holds there. `fixed` would pin it to the viewport from the start and take it out of the table's layout."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "`.bar` has no `width`. How wide is it?\n```html\n<div class=\"stage\"><div class=\"bar\"></div></div>\n```\n```css\n.stage { position: relative; width: 500px; height: 200px; }\n.bar { position: absolute; left: 50px; right: 100px; height: 20px; }\n```",
+    "options": [
+      "450px",
+      "0",
+      "400px",
+      "350px"
+    ],
+    "answer": 3,
+    "explanation": "When an absolutely positioned box has both `left` and `right` and an automatic width, it stretches between them: 500 − 50 − 100 = 350px."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "How many columns does the grid make, and how wide is each?\n```css\n.tiles {\n  display: grid;\n  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));\n  width: 900px;\n}\n```",
+    "options": [
+      "4 columns of 200px",
+      "4 columns of 225px",
+      "3 columns of 300px",
+      "5 columns of 180px"
+    ],
+    "answer": 1,
+    "explanation": "`auto-fill` makes as many columns as fit at the 200px minimum: four, since five would need 1000px. The `1fr` maximum then shares the whole 900px among them: 225px each."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "How large is the yellow area?\n```html\n<p>Order <span class=\"num\">#1042</span> has shipped.</p>\n```\n```css\n.num { width: 300px; height: 100px; background: yellow; }\n```",
+    "options": [
+      "There is none: an inline element cannot have a background",
+      "Only as large as the text '#1042'",
+      "300px wide and 100px tall",
+      "300px wide and one line tall"
+    ],
+    "answer": 1,
+    "explanation": "A `span` is an inline element, and `width` and `height` do not apply to inline boxes. It would need `display: inline-block` or `block` for them to take effect."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Which of these properties is set on a flex item, not on the flex container?",
+    "options": [
+      "`align-self`",
+      "`justify-content`",
+      "`flex-wrap`",
+      "`align-items`"
+    ],
+    "answer": 0,
+    "explanation": "`align-self` lets one item override the container's `align-items`. The other three all describe how the container lays out its items."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Which colour does the heading get, and why?\n```html\n<h1 id=\"title\" style=\"color: crimson;\">Menu</h1>\n```\n```css\n#title { color: navy; }\n```",
+    "options": [
+      "crimson: a normal inline style beats any selector in a stylesheet",
+      "black: the two declarations conflict, so both are dropped",
+      "navy: stylesheets are applied after the HTML has been read",
+      "navy: an ID selector beats an inline style"
+    ],
+    "answer": 0,
+    "explanation": "A declaration in the `style` attribute outranks every selector, IDs included. Only `!important` in the stylesheet could override it."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "What is the largest number of these radio buttons that can be selected at the same time?\n```html\n<input type=\"radio\" name=\"size\" value=\"s\"> S\n<input type=\"radio\" name=\"size\" value=\"m\"> M\n<input type=\"radio\" name=\"size\" value=\"l\"> L\n<input type=\"radio\" name=\"tint\" value=\"red\"> Red\n<input type=\"radio\" name=\"tint\" value=\"blue\"> Blue\n```",
+    "options": [
+      "5",
+      "3",
+      "1",
+      "2"
+    ],
+    "answer": 3,
+    "explanation": "Radio buttons that share a `name` form one group, and only one in a group can be selected. There are two groups, `size` and `tint`, so at most two."
+  }
+]

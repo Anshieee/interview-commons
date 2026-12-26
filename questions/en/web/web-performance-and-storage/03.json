@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A site keeps 3 KB of interface settings in cookies, and each page view makes 50 requests to that site. How much cookie data does the browser upload per page view, and how much if the settings were kept in `localStorage`?",
+    "options": [
+      "150 KB with cookies, nothing with `localStorage`",
+      "150 KB with cookies, 150 KB with `localStorage`",
+      "3 KB with cookies, nothing with `localStorage`",
+      "3 KB with cookies, 3 KB with `localStorage`"
+    ],
+    "answer": 0,
+    "explanation": "Cookies are attached to every matching request: 50 x 3 = 150 KB per page view. `localStorage` stays in the browser and is never sent by itself."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "During installation the request for `/logo.png` returns 404. What happens to this service worker?\n```js\nself.addEventListener('install', (event) => {\n  event.waitUntil(\n    caches.open('v2').then((cache) => cache.addAll(['/', '/app.js', '/logo.png']))\n  );\n});\n```",
+    "options": [
+      "It installs and stores the 404 response under `/logo.png`",
+      "It installs with `/` and `/app.js` cached and `/logo.png` left out",
+      "It installs, and tries `/logo.png` again on each later fetch event",
+      "Installation fails and the worker is discarded; any earlier worker stays in control"
+    ],
+    "answer": 3,
+    "explanation": "`addAll` rejects if any one of its requests fails or returns an error status, and stores nothing. The rejected promise passed to `waitUntil` makes the install fail, so the new worker never activates."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A search box's handler is debounced with a 300 ms wait: it runs only once 300 ms pass with no new keypress. Keys are pressed at 0, 100, 250, 700 and 900 ms. How many times does the handler run?",
+    "options": [
+      "5",
+      "1",
+      "3",
+      "2"
+    ],
+    "answer": 3,
+    "explanation": "The timer set at 250 ms is not cancelled before 550 ms, so the handler runs then. The key at 700 ms is cancelled by the one at 900 ms, whose timer fires at 1,200 ms: two runs."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A script runs `localStorage.setItem('user', { name: 'Ana' })` and later reads the value back with `getItem`. What does it get?",
+    "options": [
+      "The object `{ name: 'Ana' }`",
+      "`null`, because an object cannot be stored",
+      "The string `[object Object]`",
+      "The string `{\"name\":\"Ana\"}`"
+    ],
+    "answer": 2,
+    "explanation": "The value is converted to a string, and a plain object's string form is `[object Object]`, so the data is lost. Objects must be saved with `JSON.stringify` and read back with `JSON.parse`."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "An article has 40 images of 150 kB each, and 3 of them sit in the first viewport. Assume lazy loading fetches only images that come into view. How much image data is fetched for a reader who never scrolls, compared with loading everything?",
+    "options": [
+      "5,550 kB instead of 6,000 kB",
+      "450 kB instead of 4,500 kB",
+      "150 kB instead of 6,000 kB",
+      "450 kB instead of 6,000 kB"
+    ],
+    "answer": 3,
+    "explanation": "Only the 3 visible images load: 3 x 150 = 450 kB. Loading all 40 would cost 40 x 150 = 6,000 kB."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "What can a service worker do that an ordinary page script cannot?",
+    "options": [
+      "Read cookies that are marked `HttpOnly`",
+      "Intercept the network requests of pages in its scope and answer them, for example from a cache",
+      "Read files anywhere on the user's disk",
+      "Read and change the DOM of any open tab directly"
+    ],
+    "answer": 1,
+    "explanation": "A service worker sits between its pages and the network and can answer their requests itself, which is what makes offline pages possible. It runs off the main thread and has no access to the DOM."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A service worker file is served from `/shop/sw.js` and registered with the default scope. Which pages can it control?",
+    "options": [
+      "Pages whose path starts with `/shop/`",
+      "Every page on the origin",
+      "Only the one page that registered it",
+      "Pages on any origin that link to the shop"
+    ],
+    "answer": 0,
+    "explanation": "The default scope is the folder the worker file is served from, so it covers `/shop/` and everything below it, and nothing else on the site."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Calls to `save()` are made at 0, 80, 160, 500, 560 and 1,200 ms. How many times is `save` printed?\n```js\nfunction debounce(fn, wait) {\n  let timer;\n  return (...args) => {\n    clearTimeout(timer);\n    timer = setTimeout(() => fn(...args), wait);\n  };\n}\nconst save = debounce(() => console.log('save'), 200);\n```",
+    "options": [
+      "2",
+      "3",
+      "1",
+      "6"
+    ],
+    "answer": 1,
+    "explanation": "Each call cancels the pending timer and starts a new 200 ms one. The calls fall into three bursts, ending at 160, 560 and 1,200 ms, so the function runs at 360, 760 and 1,400 ms."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A user types 5 characters, 50 ms apart, then stops. How many times is `saved` printed?\n```js\nfunction debounce(fn, wait) {\n  let timer;\n  return () => {\n    clearTimeout(timer);\n    timer = setTimeout(fn, wait);\n  };\n}\ninput.addEventListener('input', () => {\n  const save = debounce(() => console.log('saved'), 300);\n  save();\n});\n```",
+    "options": [
+      "0",
+      "1",
+      "5",
+      "4"
+    ],
+    "answer": 2,
+    "explanation": "A new debounced function, with its own `timer`, is made inside the listener on every event, so no call ever cancels an earlier timer and all five fire. The debounced function must be created once, outside the listener."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A site deploys a changed `sw.js` while Leila has two tabs of the site open. The new worker does not call `skipWaiting()`. When does it take control?",
+    "options": [
+      "After installing, it waits until every tab that uses the old worker is closed",
+      "Never; the old worker must first be unregistered by hand",
+      "When either one of the two tabs is reloaded",
+      "As soon as it finishes installing, in both open tabs"
+    ],
+    "answer": 0,
+    "explanation": "Only one version may control a site's pages at a time, so the new worker stays in the waiting state while any page still uses the old one, and activates once they are all gone."
+  }
+]

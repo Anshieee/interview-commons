@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "```python\ndef test_port():\n    config = {\"port\": \"8080\"}\n    assert config[\"port\"] == 8080\n```\nWhy does this assertion fail?",
+    "options": [
+      "8080 is too large for an integer comparison",
+      "The key `\"port\"` is missing from the dictionary",
+      "`==` cannot be used on values taken from a dictionary",
+      "The stored value is the string `\"8080\"`, and a string never equals an integer"
+    ],
+    "answer": 3,
+    "explanation": "The dictionary holds text, and in Python `\"8080\" == 8080` is false: values of the two types are never equal. The value must be converted with `int`, or the test must expect the string."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What happens when this test code runs?\n```python\nfrom unittest.mock import Mock\n\ndef pay(gateway, amount):\n    if amount > 0:\n        return gateway.charge(amount)\n    return \"skipped\"\n\ngateway = Mock()\nresult = pay(gateway, 0)\ngateway.charge.assert_called_once_with(0)\n```",
+    "options": [
+      "The last line passes, because `pay` was called with 0",
+      "The last line raises `AssertionError`, because `charge` was never called",
+      "`pay` raises `AttributeError`, because the `Mock` has no `charge` method",
+      "It finishes without error, because a `Mock` accepts any call"
+    ],
+    "answer": 1,
+    "explanation": "With an amount of 0 the function returns `\"skipped\"` without touching the gateway. The mock recorded no call to `charge`, so the check that it was called once fails."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A property-based testing tool finds that a property fails for a list of 300 numbers. Before reporting, it keeps trying smaller and simpler inputs and finally reports the failing list `[0, -1]`. What is this step called?",
+    "options": [
+      "Mutation",
+      "Fuzzing",
+      "Shrinking",
+      "Partitioning"
+    ],
+    "answer": 2,
+    "explanation": "Shrinking reduces a failing input to a small one that still fails, so the person reading the report sees the cause instead of 300 numbers of noise."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "```python\ndef test_search_is_fast():\n    start = time.perf_counter()\n    search(index, \"kiwi\")\n    assert time.perf_counter() - start < 0.05\n```\nThe test passes on Ingrid's laptop but fails now and then on the shared build server, with no change to the code. What makes it flaky?",
+    "options": [
+      "The assertion compares two values of different types",
+      "`perf_counter` returns whole seconds, so the difference is rounded",
+      "It depends on how busy the machine is at that moment, which the test does not control",
+      "The index is rebuilt in a random order for every run"
+    ],
+    "answer": 2,
+    "explanation": "The measured time includes whatever else the machine is doing, so the same code can take 20 or 80 milliseconds. A fixed limit on real elapsed time makes the result depend on the environment."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "```python\ndef bonus(years, rating):\n    pay = 100\n    if years > 5 or rating == \"A\":\n        pay += 50\n    if years > 10:\n        pay += 25\n    return pay\n```\nWhich pair of calls gives full branch coverage?",
+    "options": [
+      "`bonus(12, \"B\")` and `bonus(2, \"B\")`",
+      "`bonus(7, \"B\")` and `bonus(2, \"A\")`",
+      "`bonus(7, \"A\")` and `bonus(3, \"A\")`",
+      "`bonus(12, \"A\")` and `bonus(11, \"B\")`"
+    ],
+    "answer": 0,
+    "explanation": "`bonus(12, \"B\")` makes both conditions true and `bonus(2, \"B\")` makes both false, so all four outcomes are taken. In each other pair the first condition is true in both calls, so its false outcome is missed."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "```python\ndef blank_grid():\n    return [[0] * 2] * 2\n\ndef test_set_cell():\n    grid = blank_grid()\n    grid[0][0] = 7\n    assert grid == [[7, 0], [0, 0]]\n```\nThe test fails. What does the failure show?",
+    "options": [
+      "Nested lists cannot be compared with `==`",
+      "Both rows are the same list object, so the grid became `[[7, 0], [7, 0]]`",
+      "The grid became `[[7, 7], [0, 0]]`, because `[0] * 2` repeats one cell",
+      "The grid is still `[[0, 0], [0, 0]]`, because `blank_grid` returns a copy"
+    ],
+    "answer": 1,
+    "explanation": "Multiplying the outer list repeats a reference to one inner list, so a change made through one row appears in the other. Building each row separately, as in `[[0] * 2 for _ in range(2)]`, fixes it."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "After a fix, Noor first reruns the one test that had failed, to see that the fix works. She then runs the rest of the suite, to see that the fix broke nothing else. What are these two activities called, in that order?",
+    "options": [
+      "Confirmation testing (retesting), then regression testing",
+      "Unit testing, then integration testing",
+      "Smoke testing, then acceptance testing",
+      "Regression testing, then confirmation testing"
+    ],
+    "answer": 0,
+    "explanation": "Rerunning the failed test confirms that the defect is gone, which is confirmation testing or retesting. Running the other tests looks for unintended side effects, which is regression testing."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "In the refactor step of test-driven development, which rule applies?",
+    "options": [
+      "Only the test code may be changed, never the production code",
+      "Failing tests may be switched off until the tidying is done",
+      "New behaviour may be added, as long as a test for it is written afterwards",
+      "The structure of the code may change, but its behaviour may not, and the tests must stay green"
+    ],
+    "answer": 3,
+    "explanation": "Refactoring improves names, structure and duplication without changing what the code does. The passing tests are the evidence that nothing changed, so they must keep passing throughout."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What happens when this runs in Node?\n```js\nconst assert = require(\"node:assert\");\nassert.strictEqual([1, 2].length, 2);   // check 1\nassert.strictEqual([1, 2], [1, 2]);     // check 2\n```",
+    "options": [
+      "Check 1 passes and check 2 throws, because two separate arrays are never strictly equal",
+      "Check 1 throws, because `length` is a string",
+      "Both checks pass",
+      "Both checks throw, because `strictEqual` works only on strings"
+    ],
+    "answer": 0,
+    "explanation": "`strictEqual` compares objects by identity, and the two array literals are different objects with the same contents. Comparing contents needs `assert.deepStrictEqual`."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A quantity field accepts whole numbers from 1 to 99. Counting both valid and invalid ranges of whole numbers, how many equivalence partitions does this rule create?",
+    "options": [
+      "2",
+      "3",
+      "4",
+      "99"
+    ],
+    "answer": 1,
+    "explanation": "There are three ranges that the program should treat differently: below 1 (invalid), 1 to 99 (valid) and above 99 (invalid)."
+  }
+]

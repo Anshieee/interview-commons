@@ -1,0 +1,110 @@
+[
+  {
+    "id": 1,
+    "kind": "order",
+    "difficulty": 3,
+    "text": "The stock of an item is 10. Sessions A, B and C sell 3, 2 and 4 units. Each reads the stock, subtracts in its own code and writes the result back, with no lock held between its read and its write. The history of the stock value reads 10, 6, 7, 8. Put the events in the order that gives this history.",
+    "options": [
+      "All three sessions read the stock as 10",
+      "C writes its result",
+      "A writes its result",
+      "B writes its result"
+    ],
+    "explanation": "Every session starts from 10, so A writes 10 - 3 = 7, B writes 10 - 2 = 8 and C writes 10 - 4 = 6. The history 6, 7, 8 means C wrote first, then A, then B, and two of the three sales were lost."
+  },
+  {
+    "id": 2,
+    "kind": "order",
+    "difficulty": 3,
+    "text": "A B+ tree splits a page only when an insert overflows it. A key is inserted whose leaf is full; the parent of that leaf is full too, and the root has room. Put the steps in order.",
+    "options": [
+      "Walk down from the root to the leaf where the key belongs",
+      "Split that leaf in two, sharing its keys and the new key between the halves",
+      "Split the parent in two, because it has no room for the separator of the new leaf",
+      "Add one key and one pointer to the root"
+    ],
+    "explanation": "The insert first finds its leaf. The split of the leaf sends a separator up to the parent, which overflows and splits in its turn, and that split sends one key up to the root, which can take it."
+  },
+  {
+    "id": 3,
+    "kind": "order",
+    "difficulty": 2,
+    "text": "An application edits a document with optimistic locking on a `version` column. Put the steps of one successful edit in order.",
+    "options": [
+      "Read the row and remember that its `version` is 6",
+      "Let the user change the text in the application, with no lock held",
+      "Run `UPDATE docs SET body = ?, version = 7 WHERE id = ? AND version = 6`",
+      "Check that the UPDATE changed exactly one row"
+    ],
+    "explanation": "The version is noted when the row is read, the edit is made without a lock, and the UPDATE succeeds only if the version is still the one that was read. The row count tells the application whether it won or must reload."
+  },
+  {
+    "id": 4,
+    "kind": "order",
+    "difficulty": 2,
+    "text": "Table `members`:\n| name | zone | age |\n| --- | --- | --- |\n| Halima | north | 41 |\n| Ivo | east | 58 |\n| Jarrah | north | 29 |\n| Keiko | east | 33 |\n| Luca | south | 25 |\nA B-tree index is made with `CREATE INDEX ix ON members (zone, age);`. Put the rows in the order in which their entries stand in the index, first to last.",
+    "options": [
+      "Keiko",
+      "Ivo",
+      "Jarrah",
+      "Halima",
+      "Luca"
+    ],
+    "explanation": "Index entries are kept sorted by the first column and, where that is equal, by the second. So east comes first (33, then 58), then north (29, then 41), then south."
+  },
+  {
+    "id": 5,
+    "kind": "order",
+    "difficulty": 2,
+    "text": "Two transactions run at READ UNCOMMITTED and a dirty read does harm. T2 reads the price once and prints its invoice only after T1 has ended. Put the events in order, first to last.",
+    "options": [
+      "T1 changes a price from 40 to 55 and does not commit",
+      "T2 reads the price and gets 55",
+      "T1 rolls back, so the price is 40 again",
+      "T2 prints an invoice at 55, a price that was never committed"
+    ],
+    "explanation": "A dirty read is a read of another transaction's uncommitted change, so T2 must read after T1's change and before the rollback to get 55. T1 then ends by rolling back, and only after that does T2 print the invoice, using a value that was never committed."
+  },
+  {
+    "id": 6,
+    "kind": "order",
+    "difficulty": 3,
+    "text": "Transfers kept deadlocking until the team made a rule: lock the two account rows in rising order of id, and only then write. Under that rule, put the steps of a transfer of 80 units from account 52 to account 17 in order.",
+    "options": [
+      "`BEGIN`",
+      "`SELECT balance FROM accounts WHERE id = 17 FOR UPDATE`",
+      "`SELECT balance FROM accounts WHERE id = 52 FOR UPDATE`",
+      "Check that the balance read for account 52 is at least 80",
+      "Run the two UPDATE statements that move the 80 units",
+      "`COMMIT`"
+    ],
+    "explanation": "The lower id, 17, is locked first although the money leaves account 52, because the rule goes by id and not by direction. The check needs the balance read under the second lock, the writes follow it, and COMMIT releases both locks."
+  },
+  {
+    "id": 7,
+    "kind": "order",
+    "difficulty": 2,
+    "text": "A table has a B-tree index on `id` that is stored apart from the table rows. The query `SELECT email FROM users WHERE id = 4821` uses it. Put the steps in order.",
+    "options": [
+      "Read the root page of the index",
+      "Follow a pointer down through each inner page",
+      "Find the entry for 4821 in a leaf page",
+      "Follow the row address kept in that entry to the table",
+      "Read `email` from the row"
+    ],
+    "explanation": "A B-tree search starts at the root and goes down one level at a time to a leaf. The leaf entry holds the key and the address of the row, and `email` is only in the row."
+  },
+  {
+    "id": 8,
+    "kind": "order",
+    "difficulty": 1,
+    "text": "A lock can cover objects of different sizes. Put these locks in order from the finest (smallest object locked) to the coarsest.",
+    "options": [
+      "Row lock",
+      "Page lock",
+      "Table lock",
+      "Database lock"
+    ],
+    "explanation": "A row lies in a page, a page belongs to a table, and a table belongs to a database. Finer locks let more sessions work at once; coarser locks are cheaper to manage."
+  }
+]

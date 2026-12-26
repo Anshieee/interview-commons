@@ -1,0 +1,72 @@
+[
+  {
+    "id": 1,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "You need to ship application logs from fifty servers to one central log server. Would you send them over UDP or TCP, and what does each choice cost you?",
+    "explanation": "Classic syslog over UDP is cheap and simple: the sender fires each line and moves on, so a slow or dead log server can never block the application. The price is that lines are silently lost when the network drops packets or the server's receive buffer overflows, and there is no ordering or encryption. Over TCP every line is acknowledged and ordered, and you can wrap it in TLS, which matters if the logs cross an untrusted network or are needed for audits. The cost is that a stuck log server can fill the sender's buffers, so the logging agent needs a local disk queue so the application itself never waits. My rule is UDP only for noisy debug logs inside one rack, and TCP with TLS plus a local buffering agent for anything you would need after an incident."
+  },
+  {
+    "id": 2,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "If you had to send data reliably over UDP, what would you need to build yourself?",
+    "explanation": "UDP gives you only best-effort datagrams, so you would have to add the pieces TCP normally provides. You need sequence numbers so the receiver can detect gaps, duplicates and reordering, and acknowledgements so the sender knows what arrived. You need timers and retransmission for lost packets, and some form of flow control so a fast sender does not overflow the receiver. You also need congestion control, or your program will hurt every other user of the network when the path gets busy. This is exactly what QUIC does on top of UDP, and people choose this route when they want features TCP cannot give, such as several independent streams without head-of-line blocking or the ability to drop stale game updates instead of resending them."
+  },
+  {
+    "id": 3,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "You moved your website to a new server and updated the DNS record, but some users still reach the old server hours later. Why, and how should such a move be planned?",
+    "explanation": "DNS answers are cached by resolvers and clients for the time set in the record's TTL, so if the TTL was a day, some resolvers keep returning the old address until it expires. Some resolvers and applications also cache longer than they should. The plan for a migration is to lower the TTL to a few minutes at least one old TTL period before the move, so caches pick up the short value. Then switch the record, keep the old server running and serving correctly until traffic to it stops, and finally raise the TTL again. Watching the old server's access logs shows when it is safe to shut it down."
+  },
+  {
+    "id": 4,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "A service that makes many short outgoing HTTP connections starts failing with 'cannot assign requested address'. What is the cause?",
+    "explanation": "Each outgoing TCP connection uses a local port, and after closing, the side that closed first keeps the connection in TIME_WAIT state for a while so that late packets are not confused with a new connection. If the service opens and closes thousands of connections per second to the same host, it can run out of free local ports. I would confirm it with ss or netstat showing many connections in TIME_WAIT. The real fix is to reuse connections with keep-alive and a connection pool, so one TCP connection carries many requests. Widening the local port range helps a little, but reusing connections also saves the TCP and TLS handshake on every request."
+  },
+  {
+    "id": 5,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "Over a company VPN, small web pages load fine but large pages and file uploads hang forever. What is the likely cause and the fix?",
+    "explanation": "This pattern points to a path MTU problem. The VPN adds its own headers, so the largest packet the tunnel can carry is smaller than the normal 1500 bytes. Small requests fit, but full-sized packets are too big; a router should send back an ICMP Fragmentation Needed message, and if a firewall blocks that ICMP, the sender never learns to shrink its packets and the connection simply stalls. You can confirm it by pinging with the do-not-fragment flag and different sizes to find the largest size that gets through. The usual fixes are to allow the needed ICMP messages, lower the MTU on the tunnel interface, or clamp the TCP MSS on the VPN gateway so both ends agree to send smaller segments from the start."
+  },
+  {
+    "id": 6,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is the difference between bandwidth and latency?",
+    "explanation": "Bandwidth is how much data a link can carry per second, for example 100 Mbps. Latency is how long a single piece of data takes to travel from sender to receiver, usually measured in milliseconds. A link can have high bandwidth and still feel slow if latency is high, which hurts things like video calls and online games. A large file download depends mostly on bandwidth, while many small requests depend mostly on latency."
+  },
+  {
+    "id": 7,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "When would you use tcpdump rather than Wireshark to capture network traffic?",
+    "explanation": "tcpdump is a command-line tool that runs on almost any Linux server, needs no desktop and can write captures to a file with a filter, such as only port 443 traffic to one host. That makes it the right tool for capturing on a remote production server or inside a container over SSH. Wireshark has a graphical interface and understands hundreds of protocols, so it is far better for analysing a capture, following a TCP stream, spotting retransmissions or reading a TLS handshake. A common workflow combines them: capture with tcpdump on the server with a tight filter, copy the pcap file to your laptop and open it in Wireshark. Always use filters and short captures on busy servers, because a full capture can fill the disk and contains sensitive data."
+  },
+  {
+    "id": 8,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What does a subnet mask do?",
+    "explanation": "A subnet mask splits an IP address into a network part and a host part. A device compares the network parts of its own address and the destination address to decide whether to send the packet directly on the local network or to the default gateway. For example, with mask 255.255.255.0 (/24), the addresses 192.168.1.10 and 192.168.1.50 are on the same network. A /24 network has 256 addresses, of which 254 can be given to hosts."
+  },
+  {
+    "id": 9,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "What is the difference between a hub and a switch?",
+    "explanation": "A hub is a simple physical-layer device that repeats every incoming signal out of all its other ports. A switch works at the data link layer: it learns which MAC address is on which port by watching incoming frames and then sends each frame only to the port where the destination lives. With a hub, all devices share one collision domain and the bandwidth, so the network slows down as more devices talk. A switch gives each port its own collision domain and allows full-duplex links, so many pairs can talk at the same time. That is why hubs are basically obsolete today."
+  },
+  {
+    "id": 10,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is a socket in network programming?",
+    "explanation": "A socket is an endpoint for communication that a program opens through the operating system to send and receive network data. A connection is identified by the combination of protocol, local IP address and port, and remote IP address and port. A server creates a socket, binds it to a port, listens and accepts incoming connections, each of which gets its own new socket, while a client creates a socket and connects to the server's address and port. TCP sockets give a reliable byte stream, while UDP sockets send individual datagrams. For example, a web server listening on port 443 can handle thousands of clients at once because each connection has its own socket."
+  }
+]

@@ -1,0 +1,16 @@
+[
+  {
+    "id": 1,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "Compare an IPsec VPN with a TLS-based VPN such as OpenVPN. When would you pick each?",
+    "explanation": "IPsec works at the network layer inside the operating system, so once a tunnel is up it carries any IP traffic between two networks without the applications knowing. That makes it the usual choice for permanent site-to-site links, for example joining a head office in Ashford to a branch in Brookfield, and most routers and firewalls support it natively. Its weak points are complex configuration and trouble with NAT and strict firewalls, since it uses its own protocols and needs NAT traversal over UDP port 4500 to get through. A TLS-based VPN runs as a user-space program over a single UDP or TCP port, often 443, so it passes through hotel and cafe networks far more easily and suits remote staff on laptops. The trade-off is that it needs client software everywhere and, when run over TCP, can suffer badly from TCP-over-TCP retransmission when the network is lossy."
+  },
+  {
+    "id": 2,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "How can the same IP address, such as a public DNS resolver, be served from dozens of locations around the world?",
+    "explanation": "This is done with anycast. The provider announces the same IP prefix through BGP from data centres in many countries. Routers on the internet pick the best route according to BGP, which is usually the nearest location in network terms, so a user in Ashford reaches a nearby site while a user in London reaches another. If one site fails, it stops announcing the prefix and traffic moves to the next nearest site automatically. Anycast works very well for short UDP exchanges such as DNS, and it also spreads DDoS traffic across many sites. For long TCP connections there is a small risk that a routing change sends packets to a different site mid-connection, which CDNs manage carefully."
+  }
+]

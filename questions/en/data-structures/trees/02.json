@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Elena builds a binary search tree by inserting 46, 19, 73, 8, 31, 58, 90 in this order and then mirrors it, swapping the left and right child of every node. What is the preorder traversal of the mirrored tree?",
+    "options": [
+      "46, 73, 90, 58, 19, 31, 8",
+      "46, 19, 8, 31, 73, 58, 90",
+      "90, 58, 73, 31, 8, 19, 46",
+      "90, 73, 58, 46, 31, 19, 8"
+    ],
+    "answer": 0,
+    "explanation": "After mirroring, 46 has 73 on its left (with children 90 and 58) and 19 on its right (with children 31 and 8). Preorder is therefore 46, 73, 90, 58, 19, 31, 8."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A binary search tree is built by inserting 52, 27, 81, 14, 39, 66, 93, 33, 45, 42 in this order. Which node is the lowest common ancestor of 33 and 42?",
+    "options": [
+      "45",
+      "52",
+      "27",
+      "39"
+    ],
+    "answer": 3,
+    "explanation": "Both keys are smaller than 52 and larger than 27, so both paths run through 52, 27 and 39. At 39 they part, 33 going left and 42 going right (under 45), so 39 is the lowest common ancestor."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A binary search tree is built by inserting 50, 24, 77, 12, 36, 63, 91, 30, 85 in this order. A level-order traversal uses a queue: it removes the front node, visits it, and adds its left child and then its right child at the back. What does the queue hold, front to back, just after the third node has been visited and its children added?",
+    "options": [
+      "36, 63, 91",
+      "63, 91, 12, 36",
+      "12, 36, 63, 91",
+      "12, 36"
+    ],
+    "answer": 2,
+    "explanation": "Visiting 50 leaves 24, 77 in the queue; visiting 24 leaves 77, 12, 36; visiting 77 removes it and adds 63 and 91 at the back. The queue is then 12, 36, 63, 91."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Nia stores 50 keys in an AVL tree. What is the greatest height the tree can have, counted in edges?",
+    "options": [
+      "5",
+      "7",
+      "49",
+      "6"
+    ],
+    "answer": 3,
+    "explanation": "The fewest keys an AVL tree of height 0, 1, 2, ... can hold are 1, 2, 4, 7, 12, 20, 33, 54, each the sum of the two before it plus 1. Height 6 needs only 33 keys but height 7 needs 54, more than 50, so the greatest height is 6."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Kofi's binary search tree was built by inserting 44, 20, 68, 9, 31, 57, 26, 28 in this order. He deletes 31. What is the level-order traversal of the tree after the deletion?",
+    "options": [
+      "44, 20, 9, 26, 28, 68, 57",
+      "44, 20, 68, 9, 26, 57, 28",
+      "9, 20, 26, 28, 44, 57, 68",
+      "44, 20, 68, 9, 28, 57, 26"
+    ],
+    "answer": 1,
+    "explanation": "31 has a single child, 26, so 26 (with its right child 28) is lifted into the place of 31. Level by level the tree then reads 44; 20, 68; 9, 26, 57; 28."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "In the binary tree below (48 is the root; a dash means no child; keys missing from the first column are leaves) every left child is smaller than its parent and every right child is larger, yet the tree is not a binary search tree.\n| Node | Left | Right |\n| --- | --- | --- |\n| 48 | 26 | 72 |\n| 26 | 15 | 37 |\n| 37 | 31 | 51 |\n| 72 | 59 | 85 |\nWhich key is in the wrong place?",
+    "options": [
+      "31",
+      "51",
+      "37",
+      "59"
+    ],
+    "answer": 1,
+    "explanation": "Every key in the left subtree of 48 must be smaller than 48, not just the child of 48. The key 51 is larger than its parent 37 but sits in the left subtree of 48, so a search for 51 would turn right at 48 and never find it."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "In how many different orders can the keys 10, 20, 30, 40, 50, 60, 70 be inserted into an empty binary search tree so that the result is the perfectly balanced tree with 40 at the root and 20 and 60 as its children?",
+    "options": [
+      "20",
+      "4",
+      "720",
+      "80"
+    ],
+    "answer": 3,
+    "explanation": "40 must come first. The three left keys must arrive with 20 before 10 and 30 (2 orders), the three right keys with 60 before 50 and 70 (2 orders), and the two groups can be interleaved in C(6, 3) = 20 ways, so 20 × 2 × 2 = 80."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "The array [52, 30, 71, 18, -, 60, 88] stores a binary tree level by level from index 0, with the children of index i at 2i + 1 and 2i + 2 and a dash marking a missing node. What is the inorder traversal of the tree?",
+    "options": [
+      "18, 30, 52, 60, 71, 88",
+      "18, 30, 60, 88, 71, 52",
+      "52, 30, 71, 18, 60, 88",
+      "52, 30, 18, 71, 60, 88"
+    ],
+    "answer": 0,
+    "explanation": "52 is the root with the children 30 and 71; 30 has only the left child 18 (index 3), and 71 has the children 60 and 88 (indices 5 and 6). Left subtree, node, right subtree gives 18, 30, 52, 60, 71, 88."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "The keys 29, 14, 50, 41, 36, 39, 62, 8 go into an empty binary search tree in this order. What is the height of the tree, counted as the number of edges on the longest path from the root down to a leaf?",
+    "options": [
+      "3",
+      "4",
+      "5",
+      "7"
+    ],
+    "answer": 1,
+    "explanation": "The longest path is 29, 50, 41, 36, 39: five nodes joined by 4 edges. The other leaves, 8 and 62, are nearer the root."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "The keys 40, 18, 65, 7, 29, 52, 80, 23, 35, 32 are inserted in this order into an empty binary search tree. The root is then deleted and replaced by its inorder predecessor. What is the postorder traversal of the new tree?",
+    "options": [
+      "35, 18, 7, 29, 23, 32, 65, 52, 80",
+      "7, 32, 23, 29, 18, 52, 80, 65, 35",
+      "7, 23, 32, 29, 18, 52, 80, 65, 35",
+      "7, 23, 32, 35, 29, 18, 80, 65, 52"
+    ],
+    "answer": 2,
+    "explanation": "The inorder predecessor of 40 is 35, the rightmost key of the left subtree. 35 becomes the root and its only child, 32, becomes the right child of 29, so postorder gives 7, 23, 32, 29, 18, then 52, 80, 65, then 35."
+  }
+]

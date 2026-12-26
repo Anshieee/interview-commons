@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this Java program print?\n```java\npublic class Remainder {\n    public static void main(String[] args) {\n        int debt = -17;\n        int share = 5;\n        int quotient = debt / share;\n        int leftover = debt % share;\n        int flipped = -debt % -share;\n        System.out.println(quotient + \" \" + leftover + \" \" + flipped);\n    }\n}\n```",
+    "options": [
+      "`-3 2 2`",
+      "`-3 -2 -2`",
+      "`-3 -2 2`",
+      "`-4 3 -3`"
+    ],
+    "answer": 2,
+    "explanation": "Integer division rounds towards zero, so -17 / 5 is -3. The remainder takes the sign of the left operand: -17 = 5 x (-3) - 2 gives -2, and 17 = (-5) x (-3) + 2 gives 2."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this Java program print?\n```java\nclass Shelf {\n    int books;\n    int width;\n    Shelf(int books, int span) {\n        books = books;\n        width = span;\n    }\n}\npublic class Bookcase {\n    public static void main(String[] args) {\n        Shelf oak = new Shelf(12, 80);\n        System.out.println(oak.books + \" \" + oak.width);\n    }\n}\n```",
+    "options": [
+      "It does not compile",
+      "`0 0`",
+      "`0 80`",
+      "`12 80`"
+    ],
+    "answer": 2,
+    "explanation": "Inside the constructor the name `books` means the parameter, which hides the field, so `books = books` assigns the parameter to itself and the field keeps its default 0. `width` is not hidden, so the field gets 80."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "What does this Java program print?\n```java\npublic class Galaxy {\n    public static void main(String[] args) {\n        int million = 1_000_000;\n        long wrong = million * million;\n        long right = (long) million * million;\n        System.out.println((wrong == right) + \" \" + right);\n    }\n}\n```",
+    "options": [
+      "`false -727379968`",
+      "`false 1000000000000`",
+      "It does not compile",
+      "`true 1000000000000`"
+    ],
+    "answer": 1,
+    "explanation": "`million * million` multiplies two ints, so it overflows to -727379968 before it is widened to `long`. With the cast the multiplication is done in `long` and gives 1000000000000, so the two differ."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "What does this Java program print?\n```java\npublic class Snapshot {\n    public static void main(String[] args) {\n        int[] album = {1, 2, 3};\n        int viewed = 0;\n        for (int photo : album) {\n            album = new int[] {9, 9, 9, 9, 9};\n            viewed += photo;\n        }\n        System.out.println(viewed + \" \" + album.length);\n    }\n}\n```",
+    "options": [
+      "`19 5`",
+      "`6 3`",
+      "`45 5`",
+      "`6 5`"
+    ],
+    "answer": 3,
+    "explanation": "A for-each loop evaluates its array expression once, before the first pass, and keeps walking that array. So it still reads 1, 2 and 3 (sum 6) although `album` now refers to a new array of length 5."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "What does this Java program print?\n```java\npublic class Fields {\n    public static void main(String[] args) {\n        String line = \"a,b,,c,,\";\n        String[] cells = line.split(\",\");\n        System.out.println(cells.length + \" \" + cells[2].isEmpty());\n    }\n}\n```",
+    "options": [
+      "`4 true`",
+      "`6 true`",
+      "`3 false`",
+      "`4 false`"
+    ],
+    "answer": 0,
+    "explanation": "`split` keeps the empty string between the two commas in the middle but drops empty strings at the end. The array is `a`, `b`, an empty string and `c`: 4 cells, and the one at index 2 is empty."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this Java program print?\n```java\nclass Box {\n    int size;\n    Box(int size) { this.size = size; }\n}\npublic class Warehouse {\n    static void grow(Box box) {\n        box.size *= 2;\n        box = new Box(1);\n        box.size += 5;\n    }\n    public static void main(String[] args) {\n        Box crate = new Box(4);\n        grow(crate);\n        System.out.println(crate.size);\n    }\n}\n```",
+    "options": [
+      "`13`",
+      "`4`",
+      "`6`",
+      "`8`"
+    ],
+    "answer": 3,
+    "explanation": "The first line doubles the caller's object to 8 through the copied reference. Then `box` is pointed at a new object, so the `+= 5` changes that new one (to 6), not the caller's crate."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "What does this Java program print?\n```java\npublic class Hiker {\n    public static void main(String[] args) {\n        int steps = 3;\n        String trail = \"\";\n        while (steps > 0) {\n            switch (steps) {\n                case 3: trail += \"x\";\n                case 2: trail += \"y\";\n                    steps--;\n                case 1: trail += \"z\";\n                    steps--;\n            }\n        }\n        System.out.println(trail);\n    }\n}\n```",
+    "options": [
+      "`xyzyzz`",
+      "`xyyzz`",
+      "`xyzz`",
+      "`xyz`"
+    ],
+    "answer": 2,
+    "explanation": "With `steps` at 3 the switch falls through every case: it adds `x`, `y`, `z` and lowers `steps` twice, to 1. The next pass enters at `case 1`, adds one more `z` and lowers `steps` to 0."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this Java program print?\n```java\npublic class Delta {\n    public static void main(String[] args) {\n        String typed = new String(\"river\");\n        String pooled = typed.intern();\n        System.out.println((typed == pooled) + \" \"\n                + (pooled == \"river\") + \" \" + typed.equals(pooled));\n    }\n}\n```",
+    "options": [
+      "`true true true`",
+      "`true false true`",
+      "`false false true`",
+      "`false true true`"
+    ],
+    "answer": 3,
+    "explanation": "`intern` returns the pooled copy, which is the very object the literal `\"river\"` names, so the middle test is true. `typed` is still the separate object made by `new`, so it is `equals` to the pooled one but not `==` to it."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "What does this Java program print?\n```java\npublic class Cache {\n    public static void main(String[] args) {\n        Integer cached = null;\n        boolean fresh = false;\n        Integer result = fresh ? 100 : cached;\n        System.out.println(result);\n    }\n}\n```",
+    "options": [
+      "`null`",
+      "It throws `NullPointerException`",
+      "`100`",
+      "`0`"
+    ],
+    "answer": 1,
+    "explanation": "With an `int` branch and an `Integer` branch, the conditional expression has type `int`, so the chosen `cached` is unboxed. Unboxing null throws before the assignment happens."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this Java program print?\n```java\npublic class StickyNote {\n    public static void main(String[] args) {\n        String memo = null;\n        String padded = memo + \"-soon\";\n        System.out.println(padded + padded.length());\n    }\n}\n```",
+    "options": [
+      "`null-soon9`",
+      "It throws `NullPointerException`",
+      "It does not compile",
+      "`-soon5`"
+    ],
+    "answer": 0,
+    "explanation": "Joining a null reference to a string uses the text `null`, so `padded` is `\"null-soon\"`. That string has 9 characters, and the length is joined on as text."
+  }
+]

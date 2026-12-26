@@ -1,0 +1,65 @@
+[
+  {
+    "id": 1,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is an anti-pattern? Describe two common ones apart from the God class.",
+    "explanation": "An anti-pattern is a common response to a recurring problem that looks reasonable at first but usually causes more problems than it solves, and that has a known better alternative. One example is the golden hammer, where a team uses a familiar tool for everything, like solving every problem with a relational database table or with microservices, whether it fits or not. Another is copy-and-paste programming, where code is duplicated with small changes so that one bug fix has to be repeated in many places and is often missed. Others include the big ball of mud, a system with no clear structure, and lava flow, where dead code is kept because nobody dares to delete it. Naming them helps teams spot and discuss them in code review."
+  },
+  {
+    "id": 2,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "Explain to a junior how to write a useful code review comment, with an example.",
+    "explanation": "A good comment says what you noticed, why it matters, and, where possible, what you suggest, and it talks about the code, not the person. For example, instead of writing that this is wrong, write that this loop runs one database query per order, so a page with 200 orders makes 200 queries, and suggest loading them with one query. It also helps to mark how serious a comment is: prefix small style points with nit so the author knows they are optional, and say clearly when something must change before merging. Asking a question, such as what happens here if the list is empty, is often better than giving an order, because the author may know something you do not. Finally, mention what is done well, which keeps reviews friendly and shows people which habits to keep."
+  },
+  {
+    "id": 3,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "What are the main ceremonies in Scrum?",
+    "explanation": "Scrum work happens in fixed-length sprints, usually one to four weeks. Sprint planning at the start decides which backlog items the team will deliver and how. The daily scrum is a short daily meeting where the team checks progress towards the sprint goal and raises blockers. At the end, the sprint review shows the finished work to stakeholders for feedback, and the sprint retrospective is where the team discusses how to improve its way of working. Backlog refinement, where upcoming items are clarified and estimated, is also done regularly."
+  },
+  {
+    "id": 4,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is a feature flag, and what is it used for?",
+    "explanation": "A feature flag is a switch in the code, read from configuration, that turns a feature on or off without deploying new code. It lets a team merge unfinished work into the main branch while keeping it hidden, release a feature to a small group of users first, and turn it off instantly if something goes wrong. The cost is extra branches in the code and more combinations to test. A common pitfall is never removing old flags, so the code fills up with dead switches that nobody dares to delete."
+  },
+  {
+    "id": 5,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "What is the difference between the waterfall model and agile development?",
+    "explanation": "Waterfall runs a project in sequential phases: requirements, design, implementation, testing and deployment, each finished before the next begins. It suits projects with stable, well-understood requirements, but the customer sees working software only near the end, so misunderstandings are discovered late and are costly to fix. Agile delivers in short iterations, each producing a small working increment that users can try and give feedback on. This makes it easier to respond to changing requirements and to find problems early. The trade-off is that agile needs close customer involvement and gives less certainty about the full scope and cost at the start."
+  },
+  {
+    "id": 6,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Would you write logs as plain text lines or as structured logs, such as JSON? What are the trade-offs?",
+    "explanation": "Plain text lines are easy to read when you tail a log on one server, but searching them across many servers means fragile text matching, and a small change to the message wording can break an alert. Structured logs record each event as fields, such as level, message, user ID, order ID and duration, usually as one JSON object per line. A logging system can then filter and count precisely, for example all errors for order 4521 or the average duration per endpoint, without guessing at text patterns. The cost is that raw JSON is harder for a person to read in a terminal, and logs get somewhat larger. I would use structured logs for any service that runs in production and use a local tool to pretty-print them during development."
+  },
+  {
+    "id": 7,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "Why should you care about variable names and helper functions in interview code, when only the logic is being judged?",
+    "explanation": "The logic is not the only thing judged: interviewers also ask themselves whether they would want to read my code every day at work. Clear names such as left, right and window sum let the interviewer follow the code without asking what each letter means. Pulling a repeated or separate step into a helper function, such as a function that checks whether a cell is inside the grid, keeps the main loop short and easier to trace. It also helps me, because bugs are easier to spot in short, well-named code. I still keep it practical and avoid building extra classes the problem does not need."
+  },
+  {
+    "id": 8,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "Explain to a junior how to read a long stack trace when an exception reaches the logs.",
+    "explanation": "A stack trace lists the chain of function calls that was active when the exception was raised, with the file and line number of each call. First read the exception type and message, because something like KeyError for user_id already tells you a lot. Then find the frame that is in your own code, not in the framework or library, because that is usually where the wrong value was used. In Python the most recent call is at the bottom, while in Java it is at the top, so you need to know which way your language prints. Also look for lines such as caused by or during handling of the above exception, because the real cause is often the earlier, wrapped exception rather than the last one."
+  },
+  {
+    "id": 9,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "In an MVC web app, each controller action has grown to hundreds of lines of business rules and database calls. Why is this a problem, and where should that code go?",
+    "explanation": "A fat controller mixes handling the web request with the actual business rules, so those rules cannot be reused from a background job, a command-line script or a second API version without copying them. It is also hard to test, because each test must fake a whole HTTP request just to check one rule. I would keep the controller thin: read and validate the input, call one service or use-case method, and turn its result into a response. The business rules go into services and domain objects, and database calls into repositories. The cost is a few more classes, but each layer now has one clear job and can be tested on its own."
+  }
+]

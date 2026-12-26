@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Which design keeps user input out of file paths altogether in a document download feature?",
+    "options": [
+      "The request carries the file name, and the server removes every dot from it",
+      "The request carries a document id; the server looks up the stored path for that id and checks that the user may read it",
+      "The request carries the file name, and the server checks that it ends in `.pdf`",
+      "The request carries the full path, encoded in Base64"
+    ],
+    "answer": 1,
+    "explanation": "If the path comes from the server's own table, there is nothing in the request to traverse with. The other designs still build a path from user input; `../../notes.pdf` ends in `.pdf` too."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "An application escapes every single quote in `id` before running the code below. A tester sends `id` as `0 OR 1=1` and gets every post title back. Which change fixes the cause?\n```js\nconst id = req.query.id;\ndb.query(\"SELECT title FROM posts WHERE id = \" + id);\n```",
+    "options": [
+      "Shorten the allowed length of `id` to ten characters",
+      "Hide the `id` field in the page so that users cannot edit it",
+      "Escape double quotes as well as single quotes",
+      "Bind `id` as a query parameter, or convert it to an integer and refuse anything else"
+    ],
+    "answer": 3,
+    "explanation": "The value sits in a numeric position, so the attack needs no quote at all and quote escaping is beside the point. A bound parameter, or a strict integer conversion, means the input can only ever be a number."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "React encodes text that is rendered as `{value}`. `body` is a comment typed by another user. Which change makes this component safe?\n```js\nfunction Comment({ body }) {\n  return <div dangerouslySetInnerHTML={{ __html: body }} />;\n}\n```",
+    "options": [
+      "Call `body.trim()` before passing it to `__html`",
+      "Rename the prop from `body` to `safeBody`",
+      "Wrap the component in `React.memo`",
+      "Render it as text: `<div>{body}</div>`"
+    ],
+    "answer": 3,
+    "explanation": "`dangerouslySetInnerHTML` inserts the string as raw HTML, so a comment containing markup becomes part of the page. Rendering `{body}` lets React encode it as text."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A server signs each saved-game blob with an HMAC and checks it on upload like this. What is still wrong?\n```python\ndef load_game(blob, sig):\n    game = pickle.loads(blob)\n    if not hmac.compare_digest(sign(blob), sig):\n        abort(400)\n    return game\n```",
+    "options": [
+      "The signature should be computed over `game`, not over `blob`",
+      "`abort(400)` should be `abort(500)`",
+      "The blob is deserialised before its signature is verified, so a forged blob has already run its payload",
+      "`hmac.compare_digest` should be replaced with `==` for accuracy"
+    ],
+    "answer": 2,
+    "explanation": "Verification must come first: `pickle.loads` runs on data that nothing has yet proved to be the server's own. Checking the HMAC and only then loading makes the signature do its job."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Elena argues that the cast makes this Java code safe, because anything that is not an `Order` causes a `ClassCastException`. Why is she wrong?\n```java\nObjectInputStream in = new ObjectInputStream(request.getInputStream());\nOrder order = (Order) in.readObject();\n```",
+    "options": [
+      "`ObjectInputStream` can read objects of type `String` only",
+      "The compiler removes the cast, so it is never checked at run time",
+      "`ClassCastException` is a checked exception that this code fails to catch",
+      "`readObject()` has already rebuilt the attacker's objects, running their deserialisation code, before the cast is checked"
+    ],
+    "answer": 3,
+    "explanation": "The cast looks at the object only after `readObject()` returns, and by then every class in the stream has been instantiated and its `readObject` logic has run. Safe designs avoid native serialisation for untrusted data, or filter the allowed classes before reading."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A session cookie is marked `HttpOnly`, and the site has a cross-site scripting flaw. Which statement is true?",
+    "options": [
+      "The injected script cannot read the cookie, but it can still send requests to the site that carry it",
+      "The cookie is now sent over HTTPS only",
+      "The injected script cannot run at all",
+      "The cookie is no longer attached to requests that scripts make"
+    ],
+    "answer": 0,
+    "explanation": "`HttpOnly` only hides the cookie's value from script. The browser still attaches it to same-site requests the script sends, so the attacker can act as the user while the page is open."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "The browser code hides the delete button from ordinary users. The API route behind it checks only that the caller is logged in. What is the problem?\n```js\n// browser\nif (user.role === \"admin\") showButton(\"Delete user\");\n\n// server\napp.delete(\"/api/users/:id\", requireLogin, deleteUser);\n```",
+    "options": [
+      "Nothing: a button that is not shown cannot be used",
+      "Cross-site scripting: the role is compared in JavaScript",
+      "Broken access control: any logged-in user can send the `DELETE` request directly, so the server must check the role",
+      "SQL injection: the user id is taken from the URL"
+    ],
+    "answer": 2,
+    "explanation": "Code in the browser only decides what is displayed. Requests can be sent without the page, so every privileged action needs its own check on the server."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Users may enter a website address for their profile. The template HTML-encodes it and places it in a quoted attribute. Which check is still needed?\n```html\n<a href=\"{{ website }}\">My site</a>\n```",
+    "options": [
+      "Limit the value to 100 characters",
+      "Accept only addresses whose scheme is `http` or `https`",
+      "HTML-encode the value a second time before output",
+      "Convert the value to lower case"
+    ],
+    "answer": 1,
+    "explanation": "A `javascript:` address contains nothing that HTML encoding changes, yet it runs script when the link is clicked. Encoding protects the attribute's boundaries; the scheme of a URL has to be checked separately."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A site keeps a serialised preferences object in a cookie and loads it on every request. The developer says it cannot be tampered with because it is Base64. What is wrong with that?\n```http\nCookie: prefs=eyJ0aGVtZSI6ICJkYXJrIiwgInJvbGUiOiAidXNlciJ9\n```",
+    "options": [
+      "Base64 values are too long to fit in a cookie",
+      "Base64 is an encoding, not a protection: anyone can decode the value, change it and encode it again",
+      "Base64 can be reversed only by someone who holds the server's key",
+      "Browsers decode Base64 cookies before sending them"
+    ],
+    "answer": 1,
+    "explanation": "This value decodes to `{\"theme\": \"dark\", \"role\": \"user\"}` with no key at all. Data that the client holds needs a signature the server verifies before use, or it should be kept on the server and referred to by the session id."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A feature only ever needs to download images from two partner sites. Which defence against server-side request forgery is the strongest here?",
+    "options": [
+      "Accept a URL only if its scheme is `https` and its host is exactly one of the two partner hostnames",
+      "Refuse any URL longer than 200 characters",
+      "Refuse any URL that contains the word `localhost`",
+      "Set a five-second timeout on the download"
+    ],
+    "answer": 0,
+    "explanation": "When the set of legitimate destinations is known, an exact allow-list leaves nothing else reachable. A blocklist, a length limit and a timeout all leave internal addresses open."
+  }
+]

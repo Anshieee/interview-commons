@@ -1,0 +1,172 @@
+[
+  {
+    "id": 1,
+    "kind": "multi",
+    "difficulty": 3,
+    "text": "Which statements about this Python code are true?\n```python\nclass Team:\n    def __init__(self):\n        self._members = []\n    def add(self, name):\n        if name not in self._members:\n            self._members.append(name)\n    def members(self):\n        return self._members\n\nt = Team()\nt.add(\"Ana\")\nt.add(\"Ana\")\nm = t.members()\nm.append(\"Ana\")\nprint(len(t.members()))\n```",
+    "options": [
+      "It prints 1",
+      "If `members()` returned `list(self._members)`, the program would print 1",
+      "It prints 2",
+      "The leading underscore in `_members` makes Python stop outside code from changing the list",
+      "`members()` hands out the internal list, so callers can get round the no-duplicates rule in `add`"
+    ],
+    "answer": [
+      1,
+      2,
+      4
+    ],
+    "explanation": "`add` refuses the second Ana, but `m` is the very list inside the team, so `m.append` adds a duplicate and the length is 2. Returning a copy keeps the rule safe. The underscore is only a naming convention."
+  },
+  {
+    "id": 2,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "A method `printStatement` is 180 lines long and takes 9 parameters. Four of them (street, city, postcode and country) are always passed together, to this method and to three others. Which code smells are present?",
+    "options": [
+      "Data Clump",
+      "Lazy Class",
+      "Long Method",
+      "Refused Bequest",
+      "Long Parameter List"
+    ],
+    "answer": [
+      0,
+      2,
+      4
+    ],
+    "explanation": "180 lines is a Long Method, nine parameters is a Long Parameter List, and four values that always travel together are a Data Clump that wants to be an address object. Refused Bequest concerns unwanted inheritance and Lazy Class a class that does too little."
+  },
+  {
+    "id": 3,
+    "kind": "multi",
+    "difficulty": 3,
+    "text": "A base class documents `withdraw(amount)` like this: it accepts any amount from 1 to 10,000, and afterwards the balance has dropped by exactly `amount`. Which overriding versions in a subclass keep the Liskov Substitution Principle?",
+    "options": [
+      "Accepts any amount from 1 to 20,000; the balance drops by exactly `amount`",
+      "Accepts 1 to 10,000, but throws a new 'weekend limit' error for amounts over 3,000 on some days",
+      "Accepts 1 to 10,000; the balance drops by `amount` plus a fee of 2",
+      "Accepts 1 to 10,000; the balance drops by exactly `amount`, and a line is also written to an audit log",
+      "Accepts only 1 to 5,000 and rejects larger amounts with an error"
+    ],
+    "answer": [
+      0,
+      3
+    ],
+    "explanation": "A subtype may demand less (a wider range of input) and may do more, as long as the promised result still holds. Narrowing the accepted range, changing the promised result or adding failures the base never had all break callers written against the base class."
+  },
+  {
+    "id": 4,
+    "kind": "multi",
+    "difficulty": 3,
+    "text": "Four modules import each other as follows: `ui` imports `orders`; `orders` imports `payments` and `db`; `payments` imports `orders`; `db` imports nothing. Which statements are right?",
+    "options": [
+      "Deleting the `ui` module would stop `orders` from building",
+      "`ui` depends, directly or indirectly, on three other modules",
+      "`db` can be built and tested without any of the other three modules",
+      "`orders` and `payments` form a circular dependency",
+      "`db` depends on `ui`"
+    ],
+    "answer": [
+      1,
+      2,
+      3
+    ],
+    "explanation": "`orders` imports `payments` and `payments` imports `orders`, which is a cycle. `ui` reaches `orders`, `payments` and `db`, so it depends on three modules, while `db` depends on none. Nothing imports `ui`, so removing it breaks nothing below it."
+  },
+  {
+    "id": 5,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "A class `OrderService` contains the field `private MySqlOrderDao dao = new MySqlOrderDao();` and uses it in every method. Which statements are right?",
+    "options": [
+      "Dependency inversion means the DAO class should call `OrderService` instead",
+      "Making the field `static` removes the coupling",
+      "The business-level class depends directly on a low-level concrete class, which breaks the Dependency Inversion Principle",
+      "Taking an `OrderDao` interface through the constructor would let a test supply a fake",
+      "`OrderService` is hard to unit test without a MySQL database, because the DAO cannot be replaced"
+    ],
+    "answer": [
+      2,
+      3,
+      4
+    ],
+    "explanation": "Creating the concrete DAO inside the service welds policy to one database. Dependency inversion makes both sides depend on an abstraction, which constructor injection then supplies; it does not mean reversing who calls whom."
+  },
+  {
+    "id": 6,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "An `Invoice` class calculates tax, draws itself as a PDF and saves itself to a database by building SQL strings. The tax rules, the PDF layout and the database are each changed by a different team. Which statements are right?",
+    "options": [
+      "Splitting it into a tax calculator, a PDF renderer and a repository addresses the problem",
+      "The class breaks the Liskov Substitution Principle",
+      "The class breaks the Single Responsibility Principle: it has three separate reasons to change",
+      "A change to the PDF layout risks breaking the tax code, because both live in one class",
+      "The class breaks the Interface Segregation Principle because it has too few methods"
+    ],
+    "answer": [
+      0,
+      2,
+      3
+    ],
+    "explanation": "Three unrelated kinds of change meet in one class, which is what the Single Responsibility Principle warns against. Liskov is about subtypes and Interface Segregation is about clients forced to depend on methods they do not use; neither is described here."
+  },
+  {
+    "id": 7,
+    "kind": "multi",
+    "difficulty": 1,
+    "text": "Tariq is building a to-do list program for a single user. He adds a plugin system, support for five databases and his own configuration language 'in case they are needed later'. Nothing asks for them now. Which statements are right?",
+    "options": [
+      "This goes against KISS: the design is more complicated than the problem",
+      "YAGNI also tells him never to refactor working code",
+      "His main mistake is breaking the Liskov Substitution Principle",
+      "This goes against YAGNI: build a thing when it is needed, not before",
+      "The unused features still cost time to build, test and maintain"
+    ],
+    "answer": [
+      0,
+      3,
+      4
+    ],
+    "explanation": "Speculative features break YAGNI and KISS and carry a real cost though nobody uses them. YAGNI says nothing against refactoring, and no subtyping is involved."
+  },
+  {
+    "id": 8,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "Command-Query Separation says a method should either change state or return a value, not both. Which of these methods keep to it?",
+    "options": [
+      "`int size()`, which returns the number of items and changes nothing",
+      "`boolean isEmpty()`, which reports whether there are no items",
+      "`void clear()`, which empties the list and returns nothing",
+      "`int nextId()`, which adds 1 to a counter and returns the new value",
+      "`String pop()`, which removes the top item and returns it"
+    ],
+    "answer": [
+      0,
+      1,
+      2
+    ],
+    "explanation": "`size` and `isEmpty` are pure queries and `clear` is a pure command. `nextId` and `pop` both change state and return a value, so they break the rule, however common they are."
+  },
+  {
+    "id": 9,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "Each new kind of shape means editing this Python function. Which statements are right?\n```python\ndef area(shape):\n    if shape.kind == \"circle\":\n        return 3.14 * shape.r ** 2\n    elif shape.kind == \"square\":\n        return shape.side ** 2\n```",
+    "options": [
+      "Giving every shape class its own `area()` method lets new shapes be added without editing old ones",
+      "Called with a shape whose `kind` is `\"triangle\"`, this function raises a `ValueError`",
+      "The design breaks the Open/Closed Principle: adding a shape means changing existing, tested code",
+      "Called with a shape whose `kind` is `\"triangle\"`, this function returns `None`",
+      "The Open/Closed Principle forbids fixing a bug inside an existing function"
+    ],
+    "answer": [
+      0,
+      2,
+      3
+    ],
+    "explanation": "A type switch must be reopened for every new type, which polymorphism avoids. A Python function that falls off the end returns `None`, so an unknown kind passes silently. Open/Closed is about extension, not a ban on bug fixes."
+  }
+]

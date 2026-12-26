@@ -1,0 +1,156 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Table `Skill`:\n| person | skill |\n| --- | --- |\n| Paz | sql |\n| Paz | css |\n| Quil | sql |\n| Rhea | css |\n| Rhea | sql |\n| Rhea | go |\nHow many rows does this query return?\n```sql\nSELECT a.person\nFROM Skill a\nJOIN Skill b ON b.person = a.person\nWHERE a.skill = 'sql' AND b.skill = 'css';\n```",
+    "options": [
+      "0",
+      "4",
+      "2",
+      "3"
+    ],
+    "answer": 2,
+    "explanation": "The self join puts two rows of the same person side by side, so one can be the sql row and the other the css row. Paz and Rhea have both skills; Quil has sql only. So 2 rows."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Table `Agent`:\n| id | name | lead_id |\n| --- | --- | --- |\n| 1 | Lior | NULL |\n| 2 | Maya | 1 |\n| 3 | Nuno | 1 |\n| 4 | Olga | 2 |\n| 5 | Pita | 2 |\n| 6 | Quy | 2 |\nHow many rows of this query's result hold 0 in `reports`?\n```sql\nSELECT m.name, COUNT(e.id) AS reports\nFROM Agent m\nLEFT JOIN Agent e ON e.lead_id = m.id\nGROUP BY m.name;\n```",
+    "options": [
+      "4",
+      "0",
+      "2",
+      "3"
+    ],
+    "answer": 0,
+    "explanation": "The left self join keeps all 6 agents as possible leads. Lior leads 2 agents and Maya leads 3; the other four lead nobody, their `e.id` is NULL, and COUNT(e.id) gives 0 for each of them."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Table `Basket`:\n| id | shopper |\n| --- | --- |\n| 1 | Aki |\n| 2 | Bea |\n| 3 | Cai |\n| 4 | Dee |\n| 5 | Eli |\nTable `Item`:\n| id | basket_id |\n| --- | --- |\n| 1 | 1 |\n| 2 | 1 |\n| 3 | 4 |\n| 4 | 6 |\nAfter this statement runs, how many rows are left in `Basket`?\n```sql\nDELETE FROM Basket\nWHERE id NOT IN (SELECT basket_id FROM Item);\n```",
+    "options": [
+      "2",
+      "4",
+      "1",
+      "3"
+    ],
+    "answer": 0,
+    "explanation": "The subquery gives 1, 1, 4 and 6. Baskets 2, 3 and 5 are not in that list and are deleted; baskets 1 and 4 stay, so 2 rows are left."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Table `Reader`:\n| id | name |\n| --- | --- |\n| 1 | Yohannes |\n| 2 | Zainab |\n| 3 | Arlo |\n| 4 | Bina |\nTable `Borrow`:\n| reader_id | volume_id |\n| --- | --- |\n| 1 | 10 |\n| 2 | 11 |\n| 3 | 12 |\n| 4 | 10 |\n| 4 | 13 |\nTable `Volume`:\n| id | shelf |\n| --- | --- |\n| 10 | poetry |\n| 11 | travel |\n| 12 | poetry |\n| 13 | travel |\nWhich names does this query return?\n```sql\nSELECT name\nFROM Reader\nWHERE id IN (SELECT reader_id\n             FROM Borrow\n             WHERE volume_id IN (SELECT id FROM Volume WHERE shelf = 'travel'));\n```",
+    "options": [
+      "Bina only",
+      "Yohannes, Arlo and Bina",
+      "Zainab and Bina",
+      "Zainab only"
+    ],
+    "answer": 2,
+    "explanation": "Work from the inside out: the travel volumes are 11 and 13; the readers who borrowed one of them are 2 and 4; those ids belong to Zainab and Bina."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Table `Tank`:\n| id | label |\n| --- | --- |\n| 1 | T1 |\n| 2 | T2 |\n| 3 | T3 |\nTable `Fill`:\n| id | tank_id | litres |\n| --- | --- | --- |\n| 1 | 1 | 40 |\n| 2 | 1 | 25 |\n| 3 | 3 | 10 |\nWhat value does this query return?\n```sql\nSELECT SUM(f.litres)\nFROM Tank t\nJOIN Fill f ON f.tank_id = t.id\nWHERE t.label = 'T2';\n```",
+    "options": [
+      "75",
+      "0",
+      "65",
+      "NULL"
+    ],
+    "answer": 3,
+    "explanation": "Tank T2 has no fills, so no joined row passes the filter. SUM over no rows is NULL, not 0; only COUNT gives 0 for an empty set."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Table `Bid`:\n| bidder | amount |\n| --- | --- |\n| Quin | 300 |\n| Rui | 450 |\n| Suki | 450 |\n| Tavi | 380 |\n| Udo | 300 |\nWhich bidders does this query return?\n```sql\nSELECT b.bidder\nFROM Bid b\nWHERE (SELECT COUNT(DISTINCT x.amount)\n       FROM Bid x\n       WHERE x.amount > b.amount) = 1;\n```",
+    "options": [
+      "Tavi only",
+      "Rui and Suki",
+      "Quin and Udo",
+      "Rui, Suki and Tavi"
+    ],
+    "answer": 0,
+    "explanation": "The subquery counts how many different amounts are higher than the row's own. For 450 that is 0, for 380 it is 1 (only 450), and for 300 it is 2 (380 and 450). So only Tavi, with the second-highest amount, is returned."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Table `Branch`:\n| id | name |\n| --- | --- |\n| 1 | quay |\n| 2 | vale |\n| 3 | peak |\nTable `Deal`:\n| id | branch_id | worth |\n| --- | --- | --- |\n| 1 | 1 | 30 |\n| 2 | 1 | 50 |\n| 3 | 2 | 20 |\n| 4 | 3 | 60 |\n| 5 | 3 | 40 |\n| 6 | 2 | 10 |\nWhich names does this query return?\n```sql\nSELECT b.name\nFROM Branch b\nJOIN Deal d ON d.branch_id = b.id\nGROUP BY b.name\nHAVING SUM(d.worth) > 2 * (SELECT AVG(worth) FROM Deal);\n```",
+    "options": [
+      "peak only",
+      "quay and peak",
+      "vale only",
+      "quay, vale and peak"
+    ],
+    "answer": 1,
+    "explanation": "The average deal is $210 / 6 = 35$, so a branch needs a total above 70. The totals are 80 for quay, 30 for vale and 100 for peak, so quay and peak pass."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Table `Hiker`:\n| id | name | hut_id |\n| --- | --- | --- |\n| 1 | Fenn | 1 |\n| 2 | Gaia | NULL |\n| 3 | Hale | 2 |\n| 4 | Ione | NULL |\n| 5 | Jude | 1 |\n| 6 | Kato | 9 |\nTable `Hut`:\n| id | name |\n| --- | --- |\n| 1 | Birchwood |\n| 2 | Stonegate |\n| 3 | Highmoor |\nHow many rows does this query return?\n```sql\nSELECT h.name, COUNT(*) AS n\nFROM Hiker k\nLEFT JOIN Hut h ON h.id = k.hut_id\nGROUP BY h.name;\n```",
+    "options": [
+      "4",
+      "3",
+      "2",
+      "6"
+    ],
+    "answer": 1,
+    "explanation": "Fenn and Jude match Birchwood and Hale matches Stonegate. Gaia, Ione and Kato match no hut, so `h.name` is NULL for them, and GROUP BY puts all NULLs in one group. The groups are Birchwood, Stonegate and NULL: 3 rows. Highmoor has no hiker and does not appear."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Table `Bolt`:\n| mm |\n| --- |\n| 4 |\n| 6 |\n| 8 |\n| 10 |\nTable `Nut`:\n| mm |\n| --- |\n| 5 |\n| 6 |\n| 9 |\nWhat value does this query return?\n```sql\nSELECT COUNT(*)\nFROM Bolt b, Nut n\nWHERE b.mm < n.mm;\n```",
+    "options": [
+      "12",
+      "5",
+      "1",
+      "6"
+    ],
+    "answer": 1,
+    "explanation": "The comma makes all 12 pairs and WHERE keeps those where the bolt is smaller: bolt 4 with nuts 5, 6 and 9; bolt 6 with nut 9; bolt 8 with nut 9; bolt 10 with none. That is 3 + 1 + 1 = 5."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Table `Worker`:\n| name | unit | pay |\n| --- | --- | --- |\n| Lina | lab | 40 |\n| Mosi | lab | 60 |\n| Nikos | lab | 50 |\n| Oksana | desk | 70 |\n| Pedro | desk | 90 |\nWhich names does this query return?\n```sql\nSELECT w.name\nFROM Worker w\nWHERE w.pay > (SELECT AVG(x.pay)\n               FROM Worker x\n               WHERE x.unit = w.unit);\n```",
+    "options": [
+      "Oksana and Pedro",
+      "Pedro only",
+      "Mosi, Oksana and Pedro",
+      "Mosi and Pedro"
+    ],
+    "answer": 3,
+    "explanation": "The subquery is correlated: it gives the average of the worker's own unit, 50 for lab and 80 for desk. Mosi (60) is above 50 and Pedro (90) is above 80; Oksana (70) is above the overall average of 62 but below her unit's 80."
+  },
+  {
+    "id": 11,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Table `Invoice`:\n| id | client | amount |\n| --- | --- | --- |\n| 1 | Rahel | 100 |\n| 2 | Stefan | 250 |\n| 3 | Tindra | 80 |\nTable `Payment`:\n| id | invoice_id | paid |\n| --- | --- | --- |\n| 1 | 1 | 40 |\n| 2 | 1 | 60 |\n| 3 | 2 | 250 |\nWhat value does this query return?\n```sql\nSELECT SUM(i.amount)\nFROM Invoice i\nJOIN Payment p ON p.invoice_id = i.id;\n```",
+    "options": [
+      "430",
+      "350",
+      "530",
+      "450"
+    ],
+    "answer": 3,
+    "explanation": "Invoice 1 matches two payments, so its amount is in the joined rows twice, and invoice 3 matches none. The sum is 100 + 100 + 250 = 450, not the 430 the invoices really total."
+  }
+]

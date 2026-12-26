@@ -1,0 +1,72 @@
+[
+  {
+    "id": 1,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "Explain the Diffie-Hellman key exchange to a junior using small numbers.",
+    "explanation": "Diffie-Hellman lets two people agree on a shared secret over a channel everyone can read. They publicly agree on a prime p, say 23, and a base g, say 5. Ram picks a private number a = 6 and sends 5 to the power 6 mod 23, which is 8; Sita picks b = 15 and sends 5 to the power 15 mod 23, which is 19. Ram computes 19 to the power 6 mod 23 and Sita computes 8 to the power 15 mod 23, and both get 2, the shared secret, while an eavesdropper who saw only 23, 5, 8 and 19 would have to solve a discrete logarithm to find it. With real sizes, like 2048-bit primes or elliptic curves, that is infeasible. Plain Diffie-Hellman does not prove who you are talking to, so a man in the middle can run two exchanges, which is why TLS signs the exchange with the server's certificate key."
+  },
+  {
+    "id": 2,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "If your network already has a firewall at the edge, why would you also turn on the firewall on each server?",
+    "explanation": "The edge firewall only sees traffic that crosses the boundary between your network and the internet, so it does nothing when one internal machine attacks another. If an attacker compromises one web server, or a laptop on the office Wi-Fi gets malware, a host firewall on every server still blocks connections to ports that should never be reachable, like the database or SSH from ordinary machines. It also travels with the server, so a cloud machine that is accidentally given a public IP stays protected. The cost is extra rules to manage on many machines, which is why teams usually generate them from configuration management instead of editing them by hand. This layering is an example of defence in depth: no single control has to be perfect."
+  },
+  {
+    "id": 3,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "Explain to a junior why Telnet should not be used to manage a server, and what to use instead.",
+    "explanation": "Telnet sends everything you type, including your username and password, as plain text across the network. If you open Wireshark on the same network while someone logs in with Telnet, you can literally read the password letter by letter in the captured packets. It also does nothing to prove that the server you reached is the real one, so a man-in-the-middle can sit between you. SSH does the same job, a remote command line, but encrypts the whole session and checks the server's host key, so you get a warning if that key suddenly changes. For extra safety, use SSH keys instead of passwords and disable password logins on the server."
+  },
+  {
+    "id": 4,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "Your server's SSH port is receiving thousands of password guesses a day. What would you change, and does moving SSH to another port help?",
+    "explanation": "Most of these are automated bots, and the real protection is to make guessing useless. I would disable password login and root login, and allow only key-based authentication, ideally with keys protected by a passphrase or a hardware key, because a key cannot be guessed the way a password can. Then I would limit who can reach SSH at all, for example only through a VPN, a bastion host or an allowlist of addresses, and add a tool such as fail2ban to block repeat offenders. Moving SSH to another port only cuts the noise in the logs, because a targeted attacker finds it with a scan, so it is not a security control on its own. Keeping the SSH server patched completes the picture."
+  },
+  {
+    "id": 5,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "When validating user input, what is the difference between an allow-list and a deny-list, and which should you prefer?",
+    "explanation": "A deny-list tries to reject known bad input, for example blocking the words script or DROP TABLE, while an allow-list accepts only input that matches what is expected and rejects everything else. Deny-lists almost always fail, because attackers find encodings and spellings you did not think of, such as mixed case, URL encoding or extra spaces. An allow-list is much stronger: a phone number field that accepts only ten digits starting with 9 leaves an attacker nothing to play with. So I prefer allow-lists wherever the valid input can be described, such as dates, IDs, file extensions and country codes. For free text like a comment, validation alone is not enough, and you rely on safe handling at the point of use, such as parameterised queries and output encoding."
+  },
+  {
+    "id": 6,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Your company runs shop.example.com, api.example.com and blog.example.com. Would you use one wildcard certificate or one certificate listing all the names?",
+    "explanation": "A wildcard certificate for *.example.com covers every single-level subdomain, including ones you add later, so it is convenient. The risk is that the same private key has to be copied to every server that uses it, and if the blog server is hacked, the attacker can impersonate the shop and the API too. A certificate that lists the exact names in its Subject Alternative Name field limits each certificate to what it covers, and with automated issuance you can give each service its own certificate and key, which keeps a breach contained. Note that a wildcard does not cover example.com itself or deeper names like a.b.example.com. I would use separate or SAN certificates for important services and keep wildcards for cases with many short-lived subdomains, such as preview sites."
+  },
+  {
+    "id": 7,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What do the Domain and Path attributes of a cookie control, and why is setting Domain to the parent domain risky?",
+    "explanation": "Without a Domain attribute, a cookie is sent only to the exact host that set it. If the server sets Domain=example.com, the browser also sends the cookie to every subdomain, such as blog.example.com or test.example.com. That is risky because a weak or compromised subdomain, perhaps an old marketing site, can then read the session cookie or set its own cookie that the main application trusts. Path limits the cookie to URLs under a certain path, but it is not a security boundary, since pages on the same origin can still reach each other. The safe default is to omit Domain for session cookies and use the __Host- name prefix, which forces the cookie to be Secure, host-only and on path slash."
+  },
+  {
+    "id": 8,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is the difference between encryption in transit and encryption at rest?",
+    "explanation": "Encryption in transit protects data while it moves across a network, for example with TLS between a browser and a server, so that anyone intercepting the traffic sees only ciphertext. Encryption at rest protects data while it is stored, such as on disks, in databases or in backups, so that a stolen drive or backup file cannot be read. Each covers a different threat, so a secure system usually needs both. Encryption at rest does not help if the attacker gets into the running application, because the application decrypts data to use it, and the protection is only as good as how the keys are managed."
+  },
+  {
+    "id": 9,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is an intermediate certificate, and what happens if a server forgets to send it?",
+    "explanation": "Root certificate authorities keep their root keys offline, so they sign intermediate certificates, and the intermediates sign the actual website certificates. A browser trusts only the roots stored on the device, so to verify a site it needs the whole chain: the site certificate, then the intermediate, linking up to a trusted root. The server is supposed to send the site certificate and the intermediates in the handshake. If it forgets the intermediate, some desktop browsers still work because they cached that intermediate or fetch it themselves, but many phones, command-line tools and API clients fail with an unknown issuer error. This is a classic bug where the site works on the developer's laptop and breaks for real users."
+  },
+  {
+    "id": 10,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "Your site sits behind a CDN with DDoS protection, but attackers keep reaching the origin server directly. How did they find it, and how do you lock it down?",
+    "explanation": "The origin's IP often leaks through old DNS records kept by history services, a subdomain such as mail or dev that still points straight to the server, email headers sent from the server, or scans that match the site's certificate on every public address. Once attackers know the address, they bypass the CDN and all its protection. The fix is to make the origin accept traffic only from the CDN, either by allowing only the CDN's published address ranges in the firewall or by requiring a secret header or mutual TLS that only the CDN adds. A tunnel from the origin out to the CDN, with no open inbound ports at all, is even stronger. After locking it down, it is worth moving the origin to a new IP so the old leaked address becomes useless."
+  }
+]

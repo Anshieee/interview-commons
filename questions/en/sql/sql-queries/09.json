@@ -1,0 +1,156 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Table `Driver`:\n| id | name |\n| --- | --- |\n| 1 | Asel |\n| 2 | Benno |\n| 3 | Citla |\n| 4 | Dumi |\nTable `Ride`:\n| id | driver_id | km |\n| --- | --- | --- |\n| 1 | 1 | 12 |\n| 2 | 2 | 7 |\n| 3 | 1 | 13 |\n| 4 | 3 | 20 |\n| 5 | 2 | 15 |\n| 6 | 4 | 24 |\nWhich name is in the first row of this query's result?\n```sql\nSELECT d.name, SUM(r.km) AS total\nFROM Driver d\nJOIN Ride r ON r.driver_id = d.id\nGROUP BY d.name\nORDER BY total DESC;\n```",
+    "options": [
+      "Citla",
+      "Benno",
+      "Dumi",
+      "Asel"
+    ],
+    "answer": 3,
+    "explanation": "The totals are 12 + 13 = 25 for Asel, 7 + 15 = 22 for Benno, 20 for Citla and 24 for Dumi. Sorted from largest to smallest, Asel comes first, although Dumi has the longest single ride."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Table `Trade`:\n| id | desk | profit |\n| --- | --- | --- |\n| 1 | north | 40 |\n| 2 | north | 70 |\n| 3 | south | 55 |\n| 4 | south | 55 |\n| 5 | east | 20 |\nHow many rows does this query return?\n```sql\nSELECT t.id\nFROM Trade t\nJOIN (SELECT desk, MAX(profit) AS best\n      FROM Trade\n      GROUP BY desk) m ON m.desk = t.desk AND m.best = t.profit;\n```",
+    "options": [
+      "3",
+      "5",
+      "2",
+      "4"
+    ],
+    "answer": 3,
+    "explanation": "The subquery gives each desk's best profit: 70 for north, 55 for south and 20 for east. Joining back keeps every trade that equals its desk's best: trade 2, trades 3 and 4 (a tie at 55) and trade 5. That is 4 rows, one more than the number of desks."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Table `Channel`:\n| id | name |\n| --- | --- |\n| 1 | news |\n| 2 | chess |\n| 3 | films |\nTable `Post`:\n| id | channel_id | likes |\n| --- | --- | --- |\n| 1 | 1 | 5 |\n| 2 | 1 | 0 |\n| 3 | 3 | 9 |\nHow many rows of this query's result hold 1 in `hot`?\n```sql\nSELECT c.name,\n       (SELECT COUNT(*)\n        FROM Post p\n        WHERE p.channel_id = c.id AND p.likes > 0) AS hot\nFROM Channel c;\n```",
+    "options": [
+      "2",
+      "3",
+      "0",
+      "1"
+    ],
+    "answer": 0,
+    "explanation": "The subquery runs once for each channel. News has one post with likes above 0 (the post with 0 likes does not count), chess has none, and films has one, so `hot` is 1, 0 and 1: two rows hold 1."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Table `Lap`:\n| runner | secs |\n| --- | --- |\n| Ilka | 62 |\n| Jomo | 58 |\n| Kael | 65 |\nTable `Record`:\n| event | secs |\n| --- | --- |\n| lap | 55 |\n| sprint | 11 |\n| mile | 240 |\nIn the result of this query, what does `gap` hold in the row for Kael?\n```sql\nSELECT runner,\n       secs - (SELECT secs FROM Record WHERE event = 'lap') AS gap\nFROM Lap;\n```",
+    "options": [
+      "65",
+      "3",
+      "10",
+      "7"
+    ],
+    "answer": 2,
+    "explanation": "The subquery returns one value, 55, and it is the same for every row. Kael's time is 65, so the gap is 65 - 55 = 10."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Table `Invited`:\n| name |\n| --- |\n| Ayla |\n| Boris |\n| Boris |\n| Chen |\n| Dara |\nTable `Arrived`:\n| name |\n| --- |\n| Boris |\n| Boris |\n| Dara |\n| Enzo |\nWhat value does this query return?\n```sql\nSELECT COUNT(*)\nFROM (SELECT name FROM Invited\n      INTERSECT\n      SELECT name FROM Arrived) shared;\n```",
+    "options": [
+      "2",
+      "3",
+      "4",
+      "1"
+    ],
+    "answer": 0,
+    "explanation": "INTERSECT returns the values found in both lists, with duplicates removed: Boris and Dara. The outer query counts those rows, so it returns 2."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Table `Starter`:\n| name | cost |\n| --- | --- |\n| soup | 4 |\n| salad | 6 |\n| bread | 3 |\nTable `Main`:\n| name | cost |\n| --- | --- |\n| curry | 9 |\n| pasta | 8 |\n| stew | 11 |\nHow many rows does this query return?\n```sql\nSELECT s.name, m.name\nFROM Starter s\nCROSS JOIN Main m\nWHERE s.cost + m.cost <= 13;\n```",
+    "options": [
+      "3",
+      "4",
+      "5",
+      "9"
+    ],
+    "answer": 1,
+    "explanation": "Of the 9 pairs, the ones costing 13 or less are soup with curry (13), soup with pasta (12), bread with curry (12) and bread with pasta (11). Salad starts at 6 + 8 = 14, so 4 rows."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Table `Fan`:\n| id | name |\n| --- | --- |\n| 1 | Lani |\n| 2 | Milo |\n| 3 | Nora |\n| 4 | Odin |\nTable `Pass`:\n| fan_id | event |\n| --- | --- |\n| 1 | jazz |\n| 1 | folk |\n| 2 | jazz |\n| 3 | folk |\n| 4 | folk |\n| 4 | jazz |\nWhich names does this query return?\n```sql\nSELECT name\nFROM Fan\nWHERE id IN (SELECT fan_id FROM Pass WHERE event = 'jazz')\n  AND id IN (SELECT fan_id FROM Pass WHERE event = 'folk');\n```",
+    "options": [
+      "Lani, Milo and Odin",
+      "Lani and Odin",
+      "Odin only",
+      "Lani, Nora and Odin"
+    ],
+    "answer": 1,
+    "explanation": "The jazz list is fans 1, 2 and 4 and the folk list is fans 1, 3 and 4. A fan must be in both lists, which leaves 1 and 4: Lani and Odin."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Table `Entry`:\n| name | pts |\n| --- | --- |\n| Vida | 88 |\n| Waru | 92 |\n| Xola | 88 |\n| Yael | 75 |\n| Zeki | 92 |\nIn the result of this query, what does `pos` hold in the row for Vida?\n```sql\nSELECT e.name,\n       (SELECT COUNT(*) FROM Entry x WHERE x.pts > e.pts) + 1 AS pos\nFROM Entry e;\n```",
+    "options": [
+      "3",
+      "4",
+      "2",
+      "1"
+    ],
+    "answer": 0,
+    "explanation": "For Vida the subquery counts the entries with more than 88 points: Waru and Zeki, so 2. Adding 1 gives 3. Xola, also on 88, is not counted because 88 is not greater than 88."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Table `Region`:\n| id | name |\n| --- | --- |\n| 1 | coast |\n| 2 | plain |\n| 3 | ridge |\nTable `Store`:\n| id | region_id | staff |\n| --- | --- | --- |\n| 1 | 1 | 4 |\n| 2 | 1 | 6 |\n| 3 | 2 | 3 |\n| 4 | 3 | 5 |\n| 5 | 3 | 8 |\nHow many rows does this query return?\n```sql\nSELECT r.name\nFROM Region r\nJOIN (SELECT region_id, SUM(staff) AS total\n      FROM Store\n      GROUP BY region_id) t ON t.region_id = r.id\nWHERE t.total > 9;\n```",
+    "options": [
+      "3",
+      "1",
+      "5",
+      "2"
+    ],
+    "answer": 3,
+    "explanation": "The subquery in FROM gives one row per region: totals 10 for coast, 3 for plain and 13 for ridge. Only 10 and 13 are above 9, so 2 rows."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Table `Site`:\n| id | name |\n| --- | --- |\n| 1 | weir |\n| 2 | lock |\n| 3 | dock |\nTable `Pump`:\n| id | site_id | flow |\n| --- | --- | --- |\n| 1 | 1 | 40 |\n| 2 | 1 | 65 |\n| 3 | 2 | 65 |\n| 4 | 2 | 30 |\n| 5 | 3 | 65 |\nHow many rows does this query return?\n```sql\nSELECT s.name\nFROM Site s\nJOIN Pump p ON p.site_id = s.id\nWHERE p.flow = (SELECT MAX(flow) FROM Pump);\n```",
+    "options": [
+      "2",
+      "1",
+      "3",
+      "5"
+    ],
+    "answer": 2,
+    "explanation": "The subquery returns 65. Three pumps have that flow, one at each site, and the query returns a row for every one of them, not just one row for the maximum."
+  },
+  {
+    "id": 11,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Table `Person`:\n| id | name |\n| --- | --- |\n| 1 | Rumi |\n| 2 | Sana |\n| 3 | Teo |\n| 4 | Uli |\n| 5 | Vito |\nTable `Morning`:\n| person_id |\n| --- |\n| 1 |\n| 3 |\nTable `Evening`:\n| person_id |\n| --- |\n| 3 |\n| 4 |\n| 4 |\nHow many rows does this query return?\n```sql\nSELECT name\nFROM Person\nWHERE id IN (SELECT person_id FROM Morning\n             UNION\n             SELECT person_id FROM Evening);\n```",
+    "options": [
+      "2",
+      "4",
+      "3",
+      "5"
+    ],
+    "answer": 2,
+    "explanation": "The union of the two lists is 1, 3 and 4. Three people have one of those ids (Rumi, Teo and Uli), and each is returned once."
+  }
+]

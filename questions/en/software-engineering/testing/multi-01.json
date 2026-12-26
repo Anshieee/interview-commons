@@ -1,0 +1,175 @@
+[
+  {
+    "id": 1,
+    "kind": "multi",
+    "difficulty": 1,
+    "text": "Which of these pairings of a kind of test with what it checks are correct?",
+    "options": [
+      "Integration test: several parts working together, such as code with a real database",
+      "Regression test: that a change has not broken behaviour that used to work",
+      "Unit test: one function or class on its own",
+      "Acceptance test: that the system does what its users or the business asked for",
+      "Load test: whether the source code compiles",
+      "Smoke test: every feature and every edge case in full depth"
+    ],
+    "answer": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "explanation": "The unit, integration, regression and acceptance pairings are correct. A smoke test is a quick, shallow check that the main functions work at all, and a load test measures behaviour under an expected volume of traffic."
+  },
+  {
+    "id": 2,
+    "kind": "multi",
+    "difficulty": 3,
+    "text": "A parcel service prices by weight in whole kilograms: 1 to 5 costs fee A, 6 to 20 costs fee B, 21 to 50 costs fee C, and anything below 1 or above 50 is refused. Which sets of test weights contain exactly one value from each of the five equivalence classes?",
+    "options": [
+      "0, 3, 10, 30, 60",
+      "0, 3, 10, 30, 50",
+      "1, 5, 10, 30, 60",
+      "-2, 5, 6, 21, 51",
+      "0, 4, 20, 50, 51"
+    ],
+    "answer": [
+      0,
+      3,
+      4
+    ],
+    "explanation": "The classes are: below 1, 1 to 5, 6 to 20, 21 to 50, and above 50. The set 1, 5, 10, 30, 60 has two values in fee A and none below 1; the set 0, 3, 10, 30, 50 has two in fee C and none above 50."
+  },
+  {
+    "id": 3,
+    "kind": "multi",
+    "difficulty": 1,
+    "text": "Which of these steps belong to the red-green-refactor cycle of test-driven development?",
+    "options": [
+      "Write all of the production code first and add the tests at the end",
+      "Tidy the code while the tests stay green",
+      "Write a test for the next small piece of behaviour and watch it fail",
+      "Skip running the new test before the code exists, since it is sure to fail",
+      "Write just enough production code to make the failing test pass"
+    ],
+    "answer": [
+      1,
+      2,
+      4
+    ],
+    "explanation": "Red is a failing test, green is the smallest change that passes it, and refactor improves the design under the protection of the tests. Seeing the test fail first proves that it can fail."
+  },
+  {
+    "id": 4,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "A team has 40 unit tests, 20 integration tests and 300 end-to-end tests that drive the user interface. The suite takes three hours and fails at random. Judged by the test pyramid, which statements are right?",
+    "options": [
+      "Moving checks of business rules down into unit tests would give faster feedback",
+      "The pyramid says that every end-to-end test should be deleted",
+      "End-to-end tests are usually slower and more likely to be flaky than unit tests",
+      "Unit tests form the narrow top of the pyramid because there should be few of them",
+      "The shape is upside down: most tests sit at the slowest level"
+    ],
+    "answer": [
+      0,
+      2,
+      4
+    ],
+    "explanation": "The pyramid puts many fast unit tests at the base, fewer integration tests above them and a small number of end-to-end tests at the top. It asks for few end-to-end tests, not none."
+  },
+  {
+    "id": 5,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "A function `isHappyHour()` returns true from 17:00 up to 19:00 and reads the system clock directly. Which approaches make it reliably testable?",
+    "options": [
+      "Use a stub clock set to times such as 16:59 and 17:00 to test the edges",
+      "Run the test suite only between 17:00 and 19:00",
+      "Make the test sleep until the system clock reaches 17:00",
+      "Pass a clock object, or the current time, into the function, and give the test a fixed time",
+      "Rerun the test up to five times when it fails"
+    ],
+    "answer": [
+      0,
+      3
+    ],
+    "explanation": "Time is a dependency like any other: inject it and the test controls it, edges included. Scheduling, sleeping or retrying leaves the result at the mercy of the real clock."
+  },
+  {
+    "id": 6,
+    "kind": "multi",
+    "difficulty": 3,
+    "text": "A mutation testing tool creates 80 mutants of a module. The test suite kills 60 of them, and 4 of the survivors are equivalent mutants, which no test could ever kill. Which statements are right?",
+    "options": [
+      "A surviving mutant is one that made at least one test fail",
+      "Leaving out the equivalent mutants, the score is 60 out of 76, about 78.9%",
+      "100% line coverage would guarantee a mutation score of 100%",
+      "16 survivors point to behaviour the tests do not check",
+      "Counting all 80 mutants, the mutation score is 75%"
+    ],
+    "answer": [
+      1,
+      3,
+      4
+    ],
+    "explanation": "60/80 = 75%, and 60/76 is about 78.9%. Of the 20 survivors, 20 - 4 = 16 could have been killed by better tests. A mutant survives when every test still passes, and lines can be run without being checked by any assertion."
+  },
+  {
+    "id": 7,
+    "kind": "multi",
+    "difficulty": 1,
+    "text": "Which of these descriptions of test doubles are correct?",
+    "options": [
+      "Stub: returns prepared answers to the calls made during the test",
+      "Fake: a working but simplified implementation, such as an in-memory database",
+      "Dummy: passed in only to fill a parameter, and never really used",
+      "Mock: the real production object, used unchanged",
+      "Spy: records how it was called so the test can check afterwards"
+    ],
+    "answer": [
+      0,
+      1,
+      2,
+      4
+    ],
+    "explanation": "Dummy, stub, spy and fake are described with their usual meanings. A mock is also a stand-in: it is set up with the calls it expects and fails the test if they do not happen."
+  },
+  {
+    "id": 8,
+    "kind": "multi",
+    "difficulty": 1,
+    "text": "Which of these properties make a unit test a good one?",
+    "options": [
+      "It runs in milliseconds",
+      "It gives the same result however the tests are ordered",
+      "It relies on data left behind by the test that ran before it",
+      "A person must read its printed output to decide whether it passed",
+      "It gives the same result on every run when the code has not changed"
+    ],
+    "answer": [
+      0,
+      1,
+      4
+    ],
+    "explanation": "Good unit tests are fast, independent, repeatable and self-checking. A test that needs a human to judge it, or that depends on another test's leftovers, is neither self-checking nor independent."
+  },
+  {
+    "id": 9,
+    "kind": "multi",
+    "difficulty": 3,
+    "text": "Which statements are true after this Python code has run?\n```python\nfrom unittest.mock import Mock\n\ngateway = Mock()\ngateway.charge.return_value = \"ok\"\n\ndef pay(gw, amounts):\n    results = []\n    for a in amounts:\n        if a > 0:\n            results.append(gw.charge(a))\n    return results\n\nout = pay(gateway, [10, 0, 25])\n```",
+    "options": [
+      "`gateway.charge.assert_called_with(25)` passes",
+      "`gateway.charge.assert_any_call(0)` passes",
+      "`out` is `[\"ok\", \"ok\"]`",
+      "`gateway.charge.assert_called_once()` passes",
+      "`gateway.charge.call_count` is 2"
+    ],
+    "answer": [
+      0,
+      2,
+      4
+    ],
+    "explanation": "The amount 0 is skipped, so `charge` is called twice, with 10 and then 25, and each call returns `ok`. `assert_called_with` checks the most recent call, which was 25. Two calls is not one, and no call was made with 0."
+  }
+]

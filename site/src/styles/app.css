@@ -1,0 +1,78 @@
+/* The look of the whole app: a cool white page, colour used where it means something,
+ * round calm cards, and motion that says what just happened. Every subject carries its own
+ * pair of colours (see tokens.css); a screen inside a subject sets data-exam and everything
+ * follows. This file holds what every screen shares; each area has its own sheet, loaded
+ * after this one in main.tsx. */
+@import url("./tokens.css");
+@import url("./base.css");
+
+/* ------------------------------------------------------------ motion */
+
+@keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes slide-in { from { opacity: 0; transform: translateX(28px); } to { opacity: 1; transform: none; } }
+@keyframes drop-in { from { opacity: 0; transform: translateY(-10px) scale(0.98); } to { opacity: 1; transform: none; } }
+@keyframes pop { 0% { transform: scale(1); } 40% { transform: scale(1.035); } 100% { transform: scale(1); } }
+@keyframes pop-in { 0% { opacity: 0; transform: scale(0.6); } 70% { opacity: 1; transform: scale(1.12); } 100% { opacity: 1; transform: scale(1); } }
+@keyframes shake { 0%, 100% { transform: translateX(0); } 20% { transform: translateX(-7px); } 40% { transform: translateX(6px); } 60% { transform: translateX(-4px); } 80% { transform: translateX(3px); } }
+@keyframes shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes spin-back { to { transform: rotate(-360deg); } }
+@keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+@keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+@keyframes ripple { 0% { transform: scale(0.7); opacity: 0.55; } 100% { transform: scale(1.9); opacity: 0; } }
+@keyframes twinkle { 0%, 100% { transform: scale(0.4); opacity: 0.2; } 50% { transform: scale(1); opacity: 1; } }
+@keyframes sweep { from { transform: translateX(-130%) skewX(-20deg); } to { transform: translateX(330%) skewX(-20deg); } }
+@keyframes hue { 0%, 100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+@keyframes draw { from { stroke-dashoffset: var(--len, 200); } to { stroke-dashoffset: 0; } }
+@keyframes beat { 0% { stroke-dashoffset: var(--len, 120); } 55%, 100% { stroke-dashoffset: 0; } }
+@keyframes flicker { 0%, 100% { transform: scale(1) rotate(-2deg); } 30% { transform: scale(1.08, 0.94) rotate(2deg); } 60% { transform: scale(0.95, 1.07) rotate(-1deg); } }
+@keyframes typing { 0%, 60%, 100% { transform: translateY(0); opacity: 0.5; } 30% { transform: translateY(-3px); opacity: 1; } }
+@keyframes grow-x { from { transform: scaleX(0); } }
+@keyframes grow-y { from { transform: scaleY(0); } }
+@keyframes late { 0%, 100% { box-shadow: 0 0 0 0 color-mix(in oklab, var(--color-error) 45%, transparent); } 50% { box-shadow: 0 0 0 8px transparent; } }
+@keyframes word-up { from { opacity: 0; transform: translateY(105%) rotate(4deg); } to { opacity: 1; transform: none; } }
+
+.rise { animation: rise var(--dur-long) var(--ease-out) both; animation-delay: calc(var(--i, 0) * 70ms); }
+.confetti { position: fixed; inset: 0; z-index: var(--z-toast); width: 100%; height: 100%; pointer-events: none; }
+
+/* A line of words that rise into place one after another (see Words in Motion.tsx). */
+.word { display: inline-block; overflow: hidden; vertical-align: bottom; padding-bottom: 0.14em; margin-bottom: -0.14em; }
+.word__in { display: inline-block; transform-origin: 0 100%; animation: word-up 720ms var(--ease-out) both; animation-delay: calc(var(--i, 0) * 60ms + 80ms); }
+
+/* ------------------------------------------------------------ type */
+
+body { background: transparent; color: var(--color-ink-2); font-weight: 450; }
+h1, h2, h3 { color: var(--color-ink); font-variant-numeric: lining-nums tabular-nums; }
+h1 { max-width: 18ch; font-size: clamp(var(--text-3xl), 5vw, var(--text-4xl)); line-height: 1; }
+h2 { font-size: var(--text-xl); }
+h3 { font-size: var(--text-lg); }
+.lead { color: var(--color-muted); font-size: var(--text-lg); line-height: 1.45; }
+.grad { background: var(--gradient-brand); background-size: 200% 200%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: hue 8s var(--ease-in-out) infinite; }
+/* A coloured word that also rises in keeps both of its movements. */
+.word__in.grad { animation: word-up 720ms var(--ease-out) calc(var(--i, 0) * 60ms + 80ms) both, hue 8s var(--ease-in-out) infinite; }
+
+small, label, th, button, input, select, textarea, .ui, .btn, .linkbtn, .places, .tabs, .tag, .row__side, .stats dt, .focusbar__side {
+  font-family: var(--font-body); font-weight: 600; font-variant-numeric: lining-nums tabular-nums;
+}
+small, .ui { font-size: var(--text-sm); line-height: 1.4; }
+.muted { color: var(--color-muted); }
+.katex { font-size: 1.08em; }
+.formula-source { color: var(--color-muted); }
+.icon { flex-shrink: 0; }
+.clip { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
+
+/* ------------------------------------------------------------ a screen's parts */
+
+.container--read { max-width: var(--container-read); }
+.head { display: grid; gap: var(--space-sm); }
+.head__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-sm) var(--space-lg); margin-top: var(--space-xs); }
+.head > .result { margin-top: var(--space-sm); }
+.stack { display: grid; gap: var(--space-md); }
+/* A section of a screen: clear air above it, a heading, and a line of grey under the heading. */
+.opens { margin-top: var(--space-xl); }
+.opens > h2 { font-size: var(--text-xl); }
+.opens > h2 + p { margin-top: var(--space-2xs); color: var(--color-muted); font-size: var(--text-sm); }
+@media (min-width: 60rem) { .opens { margin-top: calc(var(--space-xl) + var(--space-xs)); } }
+
+@media (prefers-reduced-motion: reduce) { .grad { animation: none; } }

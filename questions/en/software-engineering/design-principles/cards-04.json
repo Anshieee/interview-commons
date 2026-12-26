@@ -1,0 +1,65 @@
+[
+  {
+    "id": 1,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "After switching to constructor injection, one service class now needs eleven constructor parameters. What does that tell you, and what would you do?",
+    "explanation": "Dependency injection did not create the problem, it only made it visible: a class that needs eleven collaborators is doing too many jobs. I would group its methods by which dependencies each one uses, and usually two or three clusters appear, each of which can become its own smaller service. Sometimes a few dependencies are always used together, and they can sit behind one higher-level collaborator, such as a pricing service that hides tax, discount and currency details. What I would avoid is hiding the dependencies through a service locator or one big context object, because that keeps the same coupling while making it harder to see. A good rough target is a class whose constructor you can read at a glance."
+  },
+  {
+    "id": 2,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "A report uses order.getCustomer().getAddress().getDistrict().getName() in twenty places, and a change to the Address class broke all of them. What would you change?",
+    "explanation": "Long chains like this make the caller depend on the whole structure of several classes, not just on the order it holds, which is what the Law of Demeter warns about. When any link in the chain changes, every place that walks it must change too, and a null anywhere in the chain causes a crash. I would give the order or the customer a method that answers the real question, such as order.deliveryDistrictName(), so the navigation lives in one place. If the report only needs a few values, another option is to build a small read model or DTO with exactly those fields. The rule is not to count dots blindly, since a fluent builder or a chain of plain data values is fine, but to avoid reaching through other objects' internals."
+  },
+  {
+    "id": 3,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Why is throwing an 'unsupported operation' error from an overridden method a design smell?",
+    "explanation": "If a subclass overrides a method only to throw an error saying the operation is not supported, it is admitting that it cannot really do everything the parent type promises. Callers that trust the parent type will crash at runtime, which breaks the Liskov Substitution Principle. It usually means the interface is too wide, for example a Bird with a fly method that a Penguin cannot fulfil, and the fix is to split it into smaller interfaces in line with the Interface Segregation Principle. Some standard libraries do this deliberately, such as Java's unmodifiable lists that throw on add, to keep the number of collection interfaces small, but it is a known compromise. In your own code it is better to model the capability in the type."
+  },
+  {
+    "id": 4,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "What do KISS and YAGNI mean?",
+    "explanation": "KISS means Keep It Simple: prefer the simplest design that solves the problem, because simple code is easier to read, test and fix. YAGNI means You Aren't Gonna Need It: do not build features or extension points for future needs that nobody has asked for yet. Both push against over-engineering, such as adding a plugin system and three layers of interfaces to an app with one form. Speculative code costs time now, adds bugs and often turns out to be the wrong guess when the real requirement arrives. The balance is to keep the code clean and easy to change, so that when a need appears you can add it cheaply."
+  },
+  {
+    "id": 5,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "What does SOLID stand for?",
+    "explanation": "SOLID is a set of five object-oriented design principles. S is the Single Responsibility Principle: a class should have only one reason to change. O is the Open/Closed Principle: code should be open for extension but closed for modification. L is the Liskov Substitution Principle: a subclass must be usable wherever its parent is expected. I is Interface Segregation: clients should not be forced to depend on methods they do not use, and D is Dependency Inversion: high-level code should depend on abstractions, not on concrete low-level classes. Together they aim at code that can change without a cascade of edits, but they are guidelines, and applying them rigidly to tiny programs only adds complexity."
+  },
+  {
+    "id": 6,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "What is the feature envy code smell?",
+    "explanation": "Feature envy is when a method in one class uses the data of another class more than its own, for example an OrderPrinter method that reads the customer's name, address, discount level and credit limit to work out whether to print a warning. It suggests the method, or part of it, is in the wrong place, because the logic belongs next to the data it uses. The usual fix is to move the method, or extract the envious part and move it, into the class that owns the data, so Customer gets a method like needsCreditWarning. This keeps related rules together and reduces the number of getters other classes need. Some patterns such as Strategy and Visitor deliberately separate behaviour from data, so the smell is a hint to think, not an automatic error."
+  },
+  {
+    "id": 7,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Why should a constructor avoid doing heavy work such as reading files or calling a network service?",
+    "explanation": "A constructor's job is to put the object into a valid state, and callers expect it to be cheap and predictable. If it opens a database connection or calls an API, then every test that creates the object also does that work, which makes tests slow and flaky and makes the object hard to fake. Errors are also awkward, since a constructor cannot return a failure value and a half-built object may be left behind. It hides the cost too, because new Report() looks cheap but may take seconds. A better design is to do the work outside, for example in a static factory method or a service, and pass the results or the ready collaborators into the constructor."
+  },
+  {
+    "id": 8,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "After an order is placed, the code calls the email, stock, analytics and loyalty-points services one after another, and when the email service is down, orders fail. How would you change the design, and what does it cost?",
+    "explanation": "Placing the order is coupled to side effects that are not essential to it, so a failure in the least important step blocks the most important one. I would let the order code save the order and publish an 'order placed' event, and let email, analytics and loyalty subscribe to it and run on their own, with their own retries. Stock may stay inside the main transaction if overselling must be prevented, since that is a true business rule. To make sure no event is lost if the app crashes after saving, the event can be written to an outbox table in the same transaction and sent later. The costs are eventual consistency, since the points may appear a few seconds late, and flows that are harder to trace, so good logging with a shared order ID becomes essential."
+  },
+  {
+    "id": 9,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "When validating a registration form, should your code throw an exception at the first invalid field or collect every error and return them together?",
+    "explanation": "For user input, collecting all errors is usually better, because the user can fix the name, the phone number and the email in one go instead of submitting three times. The usual design is a result object holding a list of field errors, sometimes called the Notification pattern, and the caller checks whether the list is empty. Throwing on the first error is simpler and is right when a failure means a bug or a broken contract, such as a null argument passed by another developer, where continuing makes no sense. It is also right when later checks depend on earlier ones, for example you cannot check a date range if the date did not even parse. The cost of collecting is a little more code, while the cost of failing fast on user input is a frustrating form."
+  }
+]

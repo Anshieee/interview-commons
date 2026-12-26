@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "An API moves from `https://api.example.com/v1/customers` to `https://api.example.com/v2/customers`. Which versioning style is this?",
+    "options": [
+      "Query-parameter versioning",
+      "URL path versioning",
+      "Media-type versioning",
+      "Header versioning"
+    ],
+    "answer": 1,
+    "explanation": "The version number is a segment of the URL path, so a different version is a different URL."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A leaky-bucket limiter queues requests in a bucket that holds at most 6 and releases them at a steady 2 per second. The bucket is empty when 10 requests arrive in the same instant, before any can leak out. How many are dropped, and how long is it until the bucket is empty again?",
+    "options": [
+      "0 dropped; 5 seconds",
+      "4 dropped; 5 seconds",
+      "4 dropped; 3 seconds",
+      "6 dropped; 2 seconds"
+    ],
+    "answer": 2,
+    "explanation": "The bucket takes 6 and the other 10 − 6 = 4 overflow. The 6 leave at 2 per second, which takes 6 / 2 = 3 seconds."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A token bucket holds at most 10 tokens, gains 1 token per second and starts full. Each request uses one token. A client sends 10 requests at time 0 and then 5 requests together at 3 seconds. How many of those 5 are allowed?",
+    "options": [
+      "2",
+      "5",
+      "0",
+      "3"
+    ],
+    "answer": 3,
+    "explanation": "The first 10 requests empty the bucket. In 3 seconds it gains 3 × 1 = 3 tokens, so 3 of the 5 requests pass and 2 are refused."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A client sends `POST /accounts` with a JSON body that is cut off halfway, so the server cannot parse it. Which status code fits best?",
+    "options": [
+      "409 Conflict",
+      "400 Bad Request",
+      "500 Internal Server Error",
+      "404 Not Found"
+    ],
+    "answer": 1,
+    "explanation": "A body the server cannot parse is the client's mistake in forming the request, which is 400. The URL exists, nothing clashes with stored data, and the server has not failed."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A command-line tool runs on laptops behind home routers and office firewalls and needs to learn when a long cloud job has finished. Why is polling the practical choice here rather than a webhook?",
+    "options": [
+      "Polling always uses fewer requests than a webhook",
+      "A webhook cannot carry JSON",
+      "A webhook works only between two services of the same company",
+      "The laptops have no public URL that the cloud service could call"
+    ],
+    "answer": 3,
+    "explanation": "A webhook needs the receiver to be reachable from the internet at a known address. A laptop behind a router or firewall can make outgoing requests but cannot receive incoming ones, so it has to ask."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "An order service calls the email service directly and waits for its reply. Whenever the email service is down, placing an order fails. Which change removes that dependency most simply?",
+    "options": [
+      "Put an 'order placed' message on a queue and let the email service consume it when it is running",
+      "Raise the timeout of the call to the email service to 10 minutes",
+      "Move the email-sending code into the customer's browser",
+      "Call the email service twice for every order"
+    ],
+    "answer": 0,
+    "explanation": "A queue decouples the two in time: the order service finishes once the message is stored, and the email service works through the backlog whenever it is up."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A sliding-window-log limiter allows at most 5 requests in any 10-second span and records only the requests it accepts. It has accepted requests at 1, 2, 4, 7 and 9 seconds. Requests now arrive at 11.5 seconds and at 11.8 seconds. What happens to them?",
+    "options": [
+      "Both are allowed",
+      "Both are rejected",
+      "The one at 11.5 is allowed and the one at 11.8 is rejected",
+      "The one at 11.5 is rejected and the one at 11.8 is allowed"
+    ],
+    "answer": 2,
+    "explanation": "At 11.5 the last 10 seconds hold the requests at 2, 4, 7 and 9: four, so it is allowed and logged. At 11.8 the last 10 seconds hold 2, 4, 7, 9 and 11.5: five already, so it is rejected."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A token bucket holds 100 tokens, refills at 10 tokens per second and starts full. Each search request costs 25 tokens. A client sends 5 searches at time 0 and the fifth is refused. If it sends nothing else, how long must it wait before a search can succeed?",
+    "options": [
+      "10 seconds",
+      "25 seconds",
+      "0.4 seconds",
+      "2.5 seconds"
+    ],
+    "answer": 3,
+    "explanation": "Four searches use 4 × 25 = 100 tokens and empty the bucket. A search needs 25 tokens, and at 10 tokens per second that takes 25 / 10 = 2.5 seconds."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A developer stores a customer's home address in the payload of a JWT that is signed but not encrypted, saying 'it is signed, so it is private'. What is wrong with this?",
+    "options": [
+      "A signature makes the payload unreadable even to the server",
+      "The payload is only base64url-encoded, so anyone who holds the token can read it",
+      "A signed token cannot be sent over HTTPS",
+      "A JWT payload may hold numbers only"
+    ],
+    "answer": 1,
+    "explanation": "Signing proves that the token was not altered; it does not hide anything. The payload decodes back to plain JSON, so private data should stay out of it."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "The collection `/orders` supports only GET and POST. A client sends `DELETE /orders`. Which status code tells the client that the URL exists but this method cannot be used on it?",
+    "options": [
+      "405 Method Not Allowed",
+      "406 Not Acceptable",
+      "404 Not Found",
+      "501 Not Implemented"
+    ],
+    "answer": 0,
+    "explanation": "405 means the resource exists but does not support the method, and the reply lists the allowed ones in an `Allow` header. 501 means the server does not know the method at all, and 406 is about response formats."
+  }
+]

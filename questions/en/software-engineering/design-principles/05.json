@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Why can an immutable object be shared between threads without locks?",
+    "options": [
+      "Its state never changes after construction, so no thread can ever see it half-updated",
+      "Only one thread at a time is allowed to read it",
+      "The runtime copies it automatically for each thread",
+      "Immutable objects are always stored on a thread's own stack"
+    ],
+    "answer": 0,
+    "explanation": "Data races need at least one writer. An object nobody can write to after it is built can be read by any number of threads at once."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Which list runs from the loosest, most desirable kind of coupling to the tightest?",
+    "options": [
+      "content, common, control, stamp, data",
+      "data, stamp, control, common, content",
+      "data, control, stamp, content, common",
+      "stamp, data, common, control, content"
+    ],
+    "answer": 1,
+    "explanation": "Passing plain values (data) is loosest; then whole structures (stamp), flags that steer the callee (control), shared globals (common), and last reaching into another module's insides (content)."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "What does this print?\n```python\nclass Bag:\n    def __init__(self):\n        self.items = []\n    def add(self, x):\n        self.items.append(x)\n    def add_all(self, xs):\n        for x in xs:\n            self.add(x)\n\nclass CountingBag(Bag):\n    def __init__(self):\n        super().__init__()\n        self.added = 0\n    def add(self, x):\n        self.added += 1\n        super().add(x)\n    def add_all(self, xs):\n        self.added += len(xs)\n        super().add_all(xs)\n\nb = CountingBag()\nb.add_all([1, 2, 3])\nprint(b.added)\n```",
+    "options": [
+      "9",
+      "0",
+      "3",
+      "6"
+    ],
+    "answer": 3,
+    "explanation": "`CountingBag.add_all` adds 3, then `Bag.add_all` calls `self.add` three times, and those calls land on the overriding `add`, adding 3 more. The subclass depends on how the base class uses its own methods; a wrapper that holds a `Bag` would count 3."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this print?\n```python\ndef with_discount(prices):\n    prices[0] = prices[0] * 0.5\n    return prices\n\noriginal = [10, 20]\nnew = with_discount(original)\nprint(original[0], new is original)\n```",
+    "options": [
+      "10 False",
+      "5.0 True",
+      "5.0 False",
+      "10 True"
+    ],
+    "answer": 1,
+    "explanation": "The function changes the caller's list in place and returns that same list, so `original[0]` becomes 5.0 and both names refer to one object. Building a new list, such as `[prices[0] * 0.5, *prices[1:]]`, would leave the input alone."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "The business rules in `OrderService` cannot be reused or tested without a MySQL server. Which principle does the class break most directly?\n```python\nclass MySQLDatabase:\n    def insert(self, table, row): ...\n\nclass OrderService:            # business rules\n    def __init__(self):\n        self.db = MySQLDatabase()\n\n    def place(self, order):\n        if order.total <= 0:\n            raise ValueError(\"empty order\")\n        self.db.insert(\"orders\", order)\n```",
+    "options": [
+      "Interface segregation principle",
+      "Liskov substitution principle",
+      "Dependency inversion principle",
+      "Law of Demeter"
+    ],
+    "answer": 2,
+    "explanation": "A high-level policy class creates and names a low-level detail. Dependency inversion says both should depend on an abstraction, such as an order store interface that is handed to the service."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A test of this function passes today and may fail tomorrow with the very same `token`. Which change makes the function pure?\n```python\nimport time\n\ndef is_expired(token):\n    return token.expires_at < time.time()\n```",
+    "options": [
+      "Wrap the comparison in `try` and `except`",
+      "Rename the function to `check_expiry`",
+      "Take the current time as a parameter: `is_expired(token, now)`",
+      "Save `time.time()` in a module-level variable when the module loads, and compare with that"
+    ],
+    "answer": 2,
+    "explanation": "The clock is a hidden input. Once the time is an argument, the result depends only on the arguments, and a test can pass any moment it likes."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Mateo lists who asks for changes to each method of one `Employee` class.\n| Method | Who asks for changes |\n| --- | --- |\n| `calculate_pay` | finance |\n| `overtime_rate` | finance |\n| `report_hours` | human resources |\n| `save` | database administrators |\n| `load` | database administrators |\nIf the class is split so that each new class answers to exactly one of these groups, how many classes result?",
+    "options": [
+      "1",
+      "5",
+      "2",
+      "3"
+    ],
+    "answer": 3,
+    "explanation": "There are three groups, so three classes: pay rules (`calculate_pay`, `overtime_rate`), hours reporting (`report_hours`) and storage (`save`, `load`). Splitting by method would give five, which is finer than the single responsibility principle asks."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Outside code can change a team's membership without going through the class. Which change to `members` stops that?\n```python\nclass Team:\n    def __init__(self):\n        self._members = []\n\n    def add(self, person):\n        self._members.append(person)\n\n    def members(self):\n        return self._members\n\nt = Team()\nt.members().append(\"stranger\")\n```",
+    "options": [
+      "Rename `_members` to `__members`",
+      "Make `_members` a class attribute shared by all teams",
+      "Mark `members` with `@property`",
+      "Return a copy or a read-only form, for example `return tuple(self._members)`"
+    ],
+    "answer": 3,
+    "explanation": "The method hands out the internal list itself, so any caller can alter it. Returning a tuple or a copy (the Encapsulate Collection refactoring) leaves `add` as the only way in."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "`Employee` has a method `commission_rate()`. Of its subclasses `Engineer`, `Salesperson` and `Clerk`, only `Salesperson` ever uses it. Which refactoring fits?",
+    "options": [
+      "Push Down Method",
+      "Hide Delegate",
+      "Pull Up Method",
+      "Extract Superclass"
+    ],
+    "answer": 0,
+    "explanation": "Behaviour that matters to one subclass only should live in that subclass. Pushing it down keeps the superclass limited to what every employee shares."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "`Point` is documented as immutable: its `x` and `y` never change after construction, and callers cache points on that promise. Sung-min adds `class MovablePoint extends Point` with a new method `moveTo(x, y)` that changes the coordinates. No inherited method is overridden. What is wrong with this?",
+    "options": [
+      "It breaks the open-closed principle, because `Point` was extended",
+      "It breaks Liskov substitution: a subtype may not allow state changes that the supertype rules out",
+      "Nothing is wrong: adding a method can never affect substitutability",
+      "It breaks interface segregation, because `Point` now has too many methods"
+    ],
+    "answer": 1,
+    "explanation": "Code holding a `Point` relies on it never changing, and a `MovablePoint` passed in its place can change under that code. This is Liskov's history rule: a subtype's new methods must not produce state changes the supertype's own methods could not."
+  }
+]

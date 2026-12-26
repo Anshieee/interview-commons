@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A router holds the summary route 10.64.0.0/14. Which of these networks does it cover?",
+    "options": [
+      "10.67.200.0/24",
+      "10.72.1.0/24",
+      "10.68.0.0/24",
+      "10.63.255.0/24"
+    ],
+    "answer": 0,
+    "explanation": "A /14 spans 4 values of the second octet, here 64 to 67. 10.67.200.0/24 is inside that range; 63, 68 and 72 are outside it."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "The private block 172.16.0.0/12 ends at which address?",
+    "options": [
+      "172.255.255.255",
+      "172.32.255.255",
+      "172.31.255.255",
+      "172.16.255.255"
+    ],
+    "answer": 2,
+    "explanation": "A /12 spans 16 values of the second octet, here 16 to 31. The last address of the block is 172.31.255.255."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "How many more usable host addresses does a /19 subnet have than a /21 subnet?",
+    "options": [
+      "4096",
+      "6144",
+      "6142",
+      "6146"
+    ],
+    "answer": 1,
+    "explanation": "A /19 has $2^{13} - 2 = 8190$ usable hosts and a /21 has $2^{11} - 2 = 2046$. The difference is 8190 − 2046 = 6144."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A DHCP pool hands out the last 50 usable addresses of 192.168.8.0/23. What is the lowest address in the pool?",
+    "options": [
+      "192.168.9.205",
+      "192.168.9.204",
+      "192.168.8.205",
+      "192.168.9.206"
+    ],
+    "answer": 0,
+    "explanation": "The /23 runs from 192.168.8.0 to 192.168.9.255, so its last usable address is 192.168.9.254. Fifty addresses ending there start at 254 − 50 + 1 = 205: 192.168.9.205."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What is the /64 network prefix of the address 2001:db8:acad:15:a1b2:c3d4:e5f6:789a?",
+    "options": [
+      "2001:db8:acad:15::/64",
+      "2001:db8:acad::/64",
+      "2001:db8:acad:15:a1b2::/64",
+      "2001:db8::/64"
+    ],
+    "answer": 0,
+    "explanation": "A /64 keeps the first 64 bits, which is the first four groups of 16 bits: 2001:db8:acad:15. The other four groups are set to zero and written as `::`."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Which pair of /24 networks can be merged into exactly one /23?",
+    "options": [
+      "10.5.6.0/24 and 10.5.8.0/24",
+      "10.5.6.0/24 and 10.5.7.0/24",
+      "10.5.5.0/24 and 10.5.6.0/24",
+      "10.5.7.0/24 and 10.5.8.0/24"
+    ],
+    "answer": 1,
+    "explanation": "A /23 starts on an even value of the third octet and holds that value and the next. 6 and 7 form 10.5.6.0/23; the pairs 5 and 6 or 7 and 8 straddle a /23 boundary, and 6 and 8 are not neighbours."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Hosts 172.31.200.1 and 172.31.207.254 both use a /21 prefix. Are they on one subnet?",
+    "options": [
+      "No: they are in 172.31.200.0/21 and 172.31.204.0/21",
+      "Yes: both are in 172.31.192.0/21",
+      "Yes: both are in 172.31.200.0/21",
+      "No: they are in 172.31.200.0/21 and 172.31.207.0/21"
+    ],
+    "answer": 2,
+    "explanation": "A /21 spans 8 values of the third octet, and 200 is a multiple of 8, so one subnet covers 200 to 207. Both hosts are in 172.31.200.0/21."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Which of these is NOT a valid way to write an IPv6 address?",
+    "options": [
+      "fe80::1",
+      "2001:db8:0:a1::9",
+      "2001:db8::",
+      "2001:db8::a1::9"
+    ],
+    "answer": 3,
+    "explanation": "`::` may appear only once in an address. With two of them, nobody could tell how many zero groups each one stands for."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "How many addresses do the three RFC 1918 private blocks hold together?",
+    "options": [
+      "16,843,008",
+      "17,825,792",
+      "17,891,328",
+      "16,777,216"
+    ],
+    "answer": 2,
+    "explanation": "10.0.0.0/8 holds $2^{24} = 16,777,216$, 172.16.0.0/12 holds $2^{20} = 1,048,576$ and 192.168.0.0/16 holds $2^{16} = 65,536$. The sum is 17,891,328."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A classroom has 30 PCs, and the router's interface needs an address in the same subnet too. What is the longest prefix that works?",
+    "options": [
+      "/28",
+      "/27",
+      "/25",
+      "/26"
+    ],
+    "answer": 3,
+    "explanation": "31 addresses are needed. A /27 has exactly 30 usable addresses, one too few, so the subnet must be a /26 with 62."
+  }
+]

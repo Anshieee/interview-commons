@@ -1,0 +1,170 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A transfer has two steps: take 200 units from account P, then add 200 units to account Q. The server loses power after the first step and before COMMIT. After the restart, account P holds its old balance again. Which ACID property is this?",
+    "options": [
+      "Consistency",
+      "Atomicity",
+      "Isolation",
+      "Durability"
+    ],
+    "answer": 1,
+    "explanation": "Atomicity means a transaction happens completely or not at all. The half-done transfer was undone during recovery, as if it had never started."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "`players` has indexes on `(id)`, `(email)`, `(country, city)` and `(last_login)`. The statement `UPDATE players SET last_login = CURRENT_TIMESTAMP WHERE id = 77` runs. Which index holds a key value that this statement changes?",
+    "options": [
+      "`(country, city)`",
+      "`(email)`",
+      "`(id)`",
+      "`(last_login)`"
+    ],
+    "answer": 3,
+    "explanation": "Only the index on `last_login` stores the value being changed, so its entry for the row has to move to a new position. The keys held in the other indexes are untouched."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "By the SQL standard's definitions, a transaction at REPEATABLE READ is protected from dirty reads and from non-repeatable reads. Which anomaly does the standard still allow at that level?",
+    "options": [
+      "A row read twice showing two different values",
+      "None: REPEATABLE READ is the strictest level",
+      "Reads of uncommitted data",
+      "Phantom reads"
+    ],
+    "answer": 3,
+    "explanation": "REPEATABLE READ protects rows already read, but the standard lets rows newly inserted by others appear in a repeated range query. Only SERIALIZABLE rules phantoms out."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "The single row of table `t` has `x = 5`. Transaction T1 runs `UPDATE t SET x = x + 10` and transaction T2 runs `UPDATE t SET x = x * 2`. They run at the same time on a database that guarantees serializable execution, and both commit. Which final values of `x` are possible?",
+    "options": [
+      "20 or 30",
+      "10, 15, 20 or 30",
+      "30 only",
+      "15, 20 or 30"
+    ],
+    "answer": 0,
+    "explanation": "Serializable means the outcome equals that of running the transactions one after the other in some order. T1 then T2 gives $(5 + 10) \\times 2 = 30$; T2 then T1 gives $5 \\times 2 + 10 = 20$. Either order is allowed, and nothing else is."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "In MySQL InnoDB the rows of a table are stored inside the B-tree of its primary key. A query uses a secondary index on `email` to find one row and needs a column that the index does not hold. What does the lookup do?",
+    "options": [
+      "It scans the table from the start until it reaches the matching email",
+      "It finds the primary key value in the secondary index, then searches the primary key B-tree for the row",
+      "It follows a fixed disk address stored in the secondary index, without using the primary key",
+      "It reads the row straight from the secondary index leaf, which holds a full copy of it"
+    ],
+    "answer": 1,
+    "explanation": "An InnoDB secondary index entry holds the indexed value and the row's primary key. Fetching other columns therefore takes a second B-tree search, on the primary key."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "An application receives the reply to COMMIT for a new order. One second later the database server crashes. After the restart the order is still there. Which ACID property guarantees this?",
+    "options": [
+      "Durability",
+      "Isolation",
+      "Consistency",
+      "Atomicity"
+    ],
+    "answer": 0,
+    "explanation": "Durability means that once a commit has been confirmed, its changes survive later failures such as a crash or a power cut."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A new index is created on `shipments (status)`. Which of these statements now has more work to do than before?",
+    "options": [
+      "`INSERT INTO shipments (id, status) VALUES (901, 'new')`",
+      "`SELECT COUNT(*) FROM customers`",
+      "`SELECT * FROM shipments WHERE status = 'new'`",
+      "`SELECT * FROM shipments WHERE id = 901`"
+    ],
+    "answer": 0,
+    "explanation": "Every insert must now also add an entry to the new index. The query on `status` gets faster, and the other two statements do not touch the new index at all."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A table has a primary key index and four other indexes, none of them partial. One row is inserted. How many indexes must receive a new entry?",
+    "options": [
+      "0, until the indexes are next rebuilt",
+      "4",
+      "1",
+      "5"
+    ],
+    "answer": 3,
+    "explanation": "Every index holds one entry per row, so the insert adds an entry to the primary key index and to each of the four others: $1 + 4 = 5$. This is why extra indexes slow down writes."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A hash index is built on the pair `(first_name, last_name)`. Can it be used for `WHERE first_name = 'Lucia'` alone?",
+    "options": [
+      "Yes: a hash index supports a leftmost prefix just as a B-tree does",
+      "Yes, but only if `first_name` is unique",
+      "No: the hash is computed from the whole key, so both values are needed to find the bucket",
+      "No: hash indexes cannot be built on text columns"
+    ],
+    "answer": 2,
+    "explanation": "A hash index looks up the bucket for the hash of the complete key. Without `last_name` that hash cannot be computed, whereas a B-tree on the same pair could seek on `first_name` alone."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "An application uses optimistic locking with a `version` column. Row 1 of `documents` has `version` 3, and two editors both loaded it at that version. Their saves run one after the other:\n```sql\nUPDATE documents SET body = 'draft by Tomas', version = 4\nWHERE id = 1 AND version = 3;\n\nUPDATE documents SET body = 'draft by Aiko', version = 4\nWHERE id = 1 AND version = 3;\n```\nWhat does the second UPDATE do?",
+    "options": [
+      "It changes 1 row, and Aiko's text replaces Tomas's",
+      "It changes 0 rows, so the application can tell that its copy was stale",
+      "It waits until the first editor closes the document",
+      "It fails with a constraint error"
+    ],
+    "answer": 1,
+    "explanation": "After the first save the row has version 4, so the second statement's `version = 3` test matches nothing. Zero rows changed is the signal to reload and try again, which prevents a lost update."
+  },
+  {
+    "id": 11,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A database confirms a COMMIT before the changed table pages have been written to their place on disk, yet the change survives a crash that follows at once. What makes this safe?",
+    "options": [
+      "The client keeps a copy of the transaction and sends it again after the restart",
+      "The change was first written to a sequential log on disk, which is replayed during recovery",
+      "The operating system saves the server's memory to disk at the moment of the crash",
+      "A second copy of every table is kept in memory and survives the crash"
+    ],
+    "answer": 1,
+    "explanation": "With write-ahead logging the log record of a change reaches disk before the commit is confirmed. After a crash the database replays the log to redo committed changes that had not reached the table files."
+  },
+  {
+    "id": 12,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A nightly job loads 2 million rows into an empty table that has six secondary indexes, and it is slow. The team drops the six indexes before the load and creates them again afterwards, and the job becomes much faster. Why?",
+    "options": [
+      "Without indexes the rows take less space in the table itself",
+      "Indexes created after a load are smaller because they leave out duplicate keys",
+      "During the load every inserted row had to be added to all six indexes one at a time; building each index once from the finished data is cheaper",
+      "Dropping the indexes switches off transaction logging for the table"
+    ],
+    "answer": 2,
+    "explanation": "Index upkeep is paid per row and per index: 2 million rows times six indexes is 12 million separate insertions into B-trees. A bulk build sorts the keys once and writes each index in one pass."
+  }
+]

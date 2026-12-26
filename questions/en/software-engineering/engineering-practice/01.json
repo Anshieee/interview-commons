@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A pull request changes 2,400 lines in 60 files and mixes a bug fix, a rename and a new feature. What is the most useful thing a reviewer can ask for?",
+    "options": [
+      "That it be split into smaller pull requests, one for each purpose",
+      "That the author give it a longer title",
+      "That two more reviewers be added, so that each reads a third",
+      "That it be merged quickly, before it grows any more"
+    ],
+    "answer": 0,
+    "explanation": "Nobody can review 2,400 mixed lines with care. Small, single-purpose pull requests are read properly, are easier to test and can be reverted one at a time."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "In the technical debt metaphor, what is the 'interest'?",
+    "options": [
+      "The time that the shortcut saved when it was taken",
+      "The salary of the developer who took the shortcut",
+      "The extra effort that every later change costs because of the shortcut",
+      "The time it would take to remove the shortcut"
+    ],
+    "answer": 2,
+    "explanation": "The cost of removing the shortcut is the principal. The interest is what the team keeps paying, change after change, for as long as the shortcut remains."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "An application was written against version 2.3.0 of a library that follows semantic versioning strictly. Which of these versions do the rules promise will work with the application unchanged?",
+    "options": [
+      "2.6.1",
+      "3.0.0",
+      "2.2.9",
+      "1.8.0"
+    ],
+    "answer": 0,
+    "explanation": "Within one major version, later minor and patch releases only add features and fix bugs. 3.0.0 may break the interface, and 2.2.9 and 1.8.0 may lack what 2.3.0 added."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "To make a launch date, a team knowingly hard-codes a price table and files a ticket to replace it with a proper lookup next month. In the usual four-way classification of technical debt, which kind is this?",
+    "options": [
+      "Inadvertent and reckless",
+      "Deliberate and prudent",
+      "Deliberate and reckless",
+      "Inadvertent and prudent"
+    ],
+    "answer": 1,
+    "explanation": "The team chose the shortcut on purpose (deliberate), for a good reason and with a plan to repay it (prudent). Reckless debt is taken on without weighing the cost."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "\"Adding people to a late software project makes it later.\" By what name is this observation known?",
+    "options": [
+      "Moore's law",
+      "Conway's law",
+      "Parkinson's law",
+      "Brooks's law"
+    ],
+    "answer": 3,
+    "explanation": "Brooks's law: newcomers need training from the people already on the project, and the number of communication paths grows faster than the head count."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A library at version 3.7.4 adds a new function. Everything that worked before still works. Under semantic versioning, what is the next version?",
+    "options": [
+      "3.8.4",
+      "3.7.5",
+      "3.8.0",
+      "4.0.0"
+    ],
+    "answer": 2,
+    "explanation": "A backward-compatible addition raises the minor number, and the patch number goes back to zero: 3.8.0."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A team in which every member talks to every other member grows from 6 people to 10. How many more one-to-one communication paths are there?",
+    "options": [
+      "4",
+      "30",
+      "24",
+      "45"
+    ],
+    "answer": 1,
+    "explanation": "A team of n people has n(n - 1) / 2 paths: 6 × 5 / 2 = 15 and 10 × 9 / 2 = 45, a rise of 30. This is why adding people slows a team's communication."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "To stop an outage, an engineer edits a file directly on a production server, and the service recovers. The edit is never committed to the repository. What will most likely happen?",
+    "options": [
+      "The edit spreads by itself to staging and development",
+      "The next normal deployment overwrites the edit and the fault returns",
+      "Nothing: an edit made on a server is permanent",
+      "The pipeline detects the edit and copies it into the repository"
+    ],
+    "answer": 1,
+    "explanation": "A deployment replaces what is on the server with what the pipeline built from the repository. A fix that exists only on the server is lost, so it must be committed and shipped the normal way."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Staging at Rosa's company uses a copy of the real customer table. While trying out a new reminder feature there, a developer sends test emails to 3,000 real customers. Which practice would have prevented this?",
+    "options": [
+      "Giving staging the same sending limits as production",
+      "Using anonymised or made-up data and a sandboxed mail service outside production",
+      "Asking developers to test only at night",
+      "Trying the feature out in production instead of staging"
+    ],
+    "answer": 1,
+    "explanation": "Environments other than production should hold no real personal data and should not be able to reach real customers. Then a mistake in a test stays inside the test."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Asked how long a change will take, Thandiwe says 'three to five days'. Her manager writes 'due in three days' into the plan. What mistake has the manager made?",
+    "options": [
+      "Recording the estimate in days and not in hours",
+      "Asking a developer for an estimate at all",
+      "Adding too much safety margin to the estimate",
+      "Treating the hopeful end of an estimate's range as a commitment"
+    ],
+    "answer": 3,
+    "explanation": "An estimate is a range of likely outcomes, and three days is its best case. A plan built on best cases is late most of the time."
+  }
+]

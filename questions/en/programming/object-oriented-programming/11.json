@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A Java interface `Plugin` is implemented by 40 classes written by other teams. A method `describe()` must be added so that the existing classes still compile untouched and `p.describe()` can be called on any plugin object `p`. How should the method be declared in the interface?",
+    "options": [
+      "As a `default` method with a body",
+      "As a `static` method with a body",
+      "As a `private` method with a body",
+      "As an ordinary abstract method"
+    ],
+    "answer": 0,
+    "explanation": "A default method gives every implementing class an inherited body, so nothing breaks. An abstract method would stop all 40 classes compiling, and static or private interface methods cannot be called as `p.describe()`."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Dmitri needs a list that cannot be changed. He writes `ReadOnlyList` as a subclass of the library's `MutableList` and overrides `add` and `remove` so that they throw an error. What is the main design fault?",
+    "options": [
+      "Every call on the subclass is slower, because it has to pass through two classes",
+      "Code written for `MutableList` expects `add` to work, so handing it a `ReadOnlyList` breaks it: the subclass is not a true substitute",
+      "An overriding method that throws an error is rejected by the compiler in every object-oriented language",
+      "A subclass is never allowed to override a method that its parent already implements"
+    ],
+    "answer": 1,
+    "explanation": "Inheritance promises that a subclass object can be used wherever the parent is expected. A subclass that withdraws part of the parent's behaviour breaks that promise; wrapping a list and exposing only the reading methods would not."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Which is the smallest set of methods that `Disc` must define for this Java code to compile?\n```java\ninterface Shape {\n    double area();\n    double perimeter();\n    default String describe() { return \"area \" + area(); }\n}\nabstract class Flat implements Shape {\n    public double perimeter() { return 0; }\n}\nclass Disc extends Flat {\n    // methods go here\n}\n```",
+    "options": [
+      "`area()`, `perimeter()` and `describe()`",
+      "None: `Flat` already implements `Shape`",
+      "`area()` and `perimeter()`",
+      "`area()` only"
+    ],
+    "answer": 3,
+    "explanation": "`describe()` has a default body and `perimeter()` is inherited from `Flat`. `area()` is still abstract when it reaches `Disc`, and a concrete class must implement every abstract method it inherits."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "In Java 17, which statement is true of an interface and also of an abstract class?",
+    "options": [
+      "It can declare a constructor that subclasses call with `super(...)`",
+      "A class can inherit from several of them at once",
+      "A variable of that type can refer to an object of any concrete class that implements or extends it",
+      "It can give every object its own copy of a non-static field"
+    ],
+    "answer": 2,
+    "explanation": "Both are types that cannot be instantiated directly but can be the declared type of a variable. Only interfaces can be inherited several at a time, and only abstract classes have constructors and per-object fields."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Which of these ties class `B` most tightly to class `A`?",
+    "options": [
+      "`B` is handed an object through an interface that `A` happens to implement",
+      "`B` calls one public method of `A`",
+      "`B` extends `A` and reads and writes the protected fields of `A`",
+      "`B` receives a number that a method of `A` returned"
+    ],
+    "answer": 2,
+    "explanation": "A subclass that uses its parent's fields depends on how the parent is built inside, so almost any change to `A` can break `B`. The other three depend on one public method, on an interface, or on a plain value."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "The table lists the methods of four classes.\n| Class | Methods |\n| --- | --- |\n| `InvoiceFormatter` | `formatHeader`, `formatLines`, `formatTotal` |\n| `Toolbox` | `parseDate`, `sendMail`, `zipFile` |\n| `UserManager` | `login`, `resizeAvatar`, `exportCsv` |\n| `AppHelper` | `readConfig`, `drawChart`, `hashPassword` |\nWhich class has the highest cohesion?",
+    "options": [
+      "`UserManager`",
+      "`AppHelper`",
+      "`Toolbox`",
+      "`InvoiceFormatter`"
+    ],
+    "answer": 3,
+    "explanation": "All three methods of `InvoiceFormatter` work towards one job, formatting an invoice. Each of the other classes gathers methods that have nothing to do with one another."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "`Report` holds its formatter in a field instead of inheriting from one. What does this Python code print?\n```python\nclass Plain:\n    def render(self, text):\n        return text\n\nclass Shout:\n    def render(self, text):\n        return text.upper() + \"!\"\n\nclass Report:\n    def __init__(self, formatter):\n        self.formatter = formatter\n\n    def show(self, text):\n        return self.formatter.render(text)\n\nr = Report(Plain())\nfirst = r.show(\"ok\")\nr.formatter = Shout()\nprint(first, r.show(\"ok\"))\n```",
+    "options": [
+      "`ok OK!`",
+      "Nothing: an `AttributeError` is raised, because the formatter of an existing object cannot be replaced",
+      "`ok ok`",
+      "`OK! OK!`"
+    ],
+    "answer": 0,
+    "explanation": "`first` is computed while the report holds a `Plain`, giving `ok`. The same report is then given a `Shout`, so the second call returns `OK!`: with composition the behaviour can change while the object lives."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Both classes assign to an attribute written `__token`. What does this Python code print?\n```python\nclass Base:\n    def __init__(self):\n        self.__token = \"base\"\n\n    def show(self):\n        return self.__token\n\nclass Child(Base):\n    def __init__(self):\n        super().__init__()\n        self.__token = \"child\"\n\nprint(Child().show())\n```",
+    "options": [
+      "`None`",
+      "Nothing: an `AttributeError` is raised",
+      "`base`",
+      "`child`"
+    ],
+    "answer": 2,
+    "explanation": "Inside a class body a name with two leading underscores is rewritten with the class name in front, so `Base` uses `_Base__token` and `Child` uses `_Child__token`. They are two attributes, and `show`, written in `Base`, reads the first."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Mateo's checkout code calls `gateway.charge(amount)` on a variable of type `PaymentGateway`. It works the same whether the object behind the variable talks to a card network, a bank or a mobile wallet, and Mateo never reads how any of them works. Which idea lets him write the code this way?",
+    "options": [
+      "Composition: each gateway is built out of smaller gateways",
+      "Overloading: `charge` has several versions with different parameter lists",
+      "Encapsulation: the amount is validated before it is stored",
+      "Abstraction: he depends on what a gateway does, not on how each one does it"
+    ],
+    "answer": 3,
+    "explanation": "`PaymentGateway` presents only the essential operation and leaves out how each provider carries it out, which is abstraction. The scenario says nothing about hidden fields, parts or parameter lists."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "What does this Python code print?\n```python\nclass Visit:\n    count = 0\n\n    def __init__(self):\n        Visit.count += 1\n\na = Visit()\nb = Visit()\nc = Visit()\nprint(a.count, Visit.count)\n```",
+    "options": [
+      "`0 3`",
+      "`3 3`",
+      "`3 1`",
+      "`1 3`"
+    ],
+    "answer": 1,
+    "explanation": "`count` belongs to the class, and each of the three constructor calls adds 1 to that single value. Reading `a.count` finds no attribute on the object and falls back to the class, so both give 3."
+  }
+]

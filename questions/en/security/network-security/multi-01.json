@@ -1,0 +1,196 @@
+[
+  {
+    "id": 1,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "On a café's Wi-Fi, Mariam opens `https://shop.example/cart?item=42` and signs in. Her laptop looked up the name with ordinary, unencrypted DNS. Someone records all the traffic. Which of these can that person learn from the recording?",
+    "options": [
+      "The IP address of the server, and that port 443 was used",
+      "Roughly how much data went each way, and when",
+      "The path and query `/cart?item=42`",
+      "The password she typed into the sign-in form",
+      "Her session cookie",
+      "That she connected to a site named `shop.example`"
+    ],
+    "answer": [
+      0,
+      1,
+      5
+    ],
+    "explanation": "TLS encrypts everything inside the HTTP exchange: the path, the headers with their cookies, and the body. Addresses, ports, sizes and timing stay visible, and here the DNS lookup gives away the name."
+  },
+  {
+    "id": 2,
+    "kind": "multi",
+    "difficulty": 3,
+    "text": "A botnet of 500 machines each sends 2 Mbit/s of 50-byte DNS queries to open resolvers, with the victim's address forged as the source. Every query draws a 2,500-byte answer. Which of these statements are true?",
+    "options": [
+      "The packets that reach the victim come from the resolvers' addresses, not the bots'",
+      "If the bots' own networks dropped outgoing packets with forged source addresses, the bots could not take part",
+      "The victim can end the flood by blocking the 500 bots' addresses at its own firewall",
+      "Each answer is 50 times the size of its query",
+      "About 50 Gbit/s arrives at the victim"
+    ],
+    "answer": [
+      0,
+      1,
+      3,
+      4
+    ],
+    "explanation": "2,500 / 50 = 50, and 500 × 2 Mbit/s × 50 = 50,000 Mbit/s, or 50 Gbit/s. The answers come from the resolvers, so the victim never sees a bot's address; filtering forged sources where the bots are removes the trick."
+  },
+  {
+    "id": 3,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "A company places a web application firewall (WAF) in front of its site. Which of these statements about it are true?",
+    "options": [
+      "It repairs the vulnerable code in the application behind it",
+      "It inspects HTTP requests and can block those that match known attack patterns",
+      "To inspect HTTPS requests, it must sit at a point where the traffic is decrypted",
+      "An attack written in a form its rules do not recognise can still get through, so the application's flaws must still be fixed",
+      "It keeps the site's link clear during a flood of junk UDP packets"
+    ],
+    "answer": [
+      1,
+      2,
+      3
+    ],
+    "explanation": "A WAF filters web requests by their content, which it can only do on decrypted traffic and only for patterns it knows. It changes nothing in the application, and a flood that fills the link never becomes a web request for it to judge."
+  },
+  {
+    "id": 4,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "The table is a server's inbound rule list for new TCP connections. Rules are tried in order and the first match decides; with no match the connection is dropped.\n| Rule | Action | Source | Destination port |\n| --- | --- | --- | --- |\n| 1 | allow | 10.4.8.0/24 | 22 |\n| 2 | deny | any | 22 |\n| 3 | deny | 10.4.9.17 | any |\n| 4 | allow | 10.4.0.0/16 | 5432 |\nWhich of these connections are allowed?",
+    "options": [
+      "From 10.5.0.1 to port 5432",
+      "From 10.4.8.9 to port 5432",
+      "From 10.4.9.5 to port 22",
+      "From 10.4.8.200 to port 22",
+      "From 10.4.9.18 to port 5432",
+      "From 10.4.9.17 to port 5432"
+    ],
+    "answer": [
+      1,
+      3,
+      4
+    ],
+    "explanation": "10.4.8.200 matches rule 1, and 10.4.9.18 and 10.4.8.9 reach rule 4. 10.4.9.5 is stopped by rule 2, 10.4.9.17 by rule 3 before rule 4 is tried, and 10.5.0.1 matches nothing and is dropped."
+  },
+  {
+    "id": 5,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "A flood of 60 Gbit/s is aimed at a site whose own internet link carries 2 Gbit/s. Which of these measures act on the flood before it reaches that link?",
+    "options": [
+      "The web application limits each client to 10 requests a second",
+      "The provider drops, at its own edge, all traffic to the attacked address",
+      "The site's web servers enable SYN cookies",
+      "The site's provider diverts the traffic through a scrubbing centre that filters out the flood",
+      "The site is served through a content delivery network with many points of presence",
+      "A firewall at the site drops the flood's packets as they arrive"
+    ],
+    "answer": [
+      1,
+      3,
+      4
+    ],
+    "explanation": "A link that carries 2 Gbit/s is full long before anything on the site's side of it can act, so the flood has to be absorbed or dropped upstream. The firewall, the servers and the application all sit behind the saturated link."
+  },
+  {
+    "id": 6,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "An attacker sits between a phone app and its server and wants to read the app's HTTPS traffic by presenting a certificate of the attacker's own making. In which of these situations does that work?",
+    "options": [
+      "The app's developer switched off certificate verification",
+      "The app is used over a mobile data connection and not over Wi-Fi",
+      "The attacker holds a copy of the server's real certificate, but not its private key",
+      "A certificate authority controlled by the attacker has been added to the phone's trusted list",
+      "The attacker controls the DNS answers that the phone receives, and nothing else"
+    ],
+    "answer": [
+      0,
+      3
+    ],
+    "explanation": "A home-made certificate is accepted only if nothing checks it or if its issuer is trusted by the phone. The real certificate is useless without its private key, and redirecting the app with DNS still ends in a failed certificate check."
+  },
+  {
+    "id": 7,
+    "kind": "multi",
+    "difficulty": 1,
+    "text": "Administrators reach a company's private servers only through one bastion host. Which of these belong to running that host well?",
+    "options": [
+      "Logins to it require a second factor",
+      "Each administrator has a personal account on it, and sessions are logged",
+      "It keeps a text file of every server's root password, for convenience",
+      "It also hosts the company's public website, to save a machine",
+      "It carries only the software needed for its job"
+    ],
+    "answer": [
+      0,
+      1,
+      4
+    ],
+    "explanation": "A bastion is the one door to the private servers, so it is kept small, strongly authenticated and closely recorded. A public website adds flaws to attack, and a file of passwords turns one break-in into all of them."
+  },
+  {
+    "id": 8,
+    "kind": "multi",
+    "difficulty": 3,
+    "text": "On an office LAN, an attacker's machine answers ARP requests for the gateway's IP address with its own hardware address. Which of these statements are true?",
+    "options": [
+      "The same trick works from a machine on another network, across the internet",
+      "Other machines on the LAN then send their outbound traffic to the attacker's machine",
+      "Switches that check ARP messages against known address assignments can block the forged answers",
+      "ARP has no built-in way to check that an answer is genuine",
+      "Sessions protected by HTTPS with certificate checking still cannot be read by the attacker"
+    ],
+    "answer": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "explanation": "ARP trusts whatever answer arrives, so the forger becomes the path to the gateway for its neighbours. ARP messages do not cross routers, so the attacker must be on the same LAN; switches can filter forged answers, and TLS still protects what passes through."
+  },
+  {
+    "id": 9,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "A shop serves every page over HTTPS, and its visitors' browsers check its certificate. Which of these attacks does that stop?",
+    "options": [
+      "A forged DNS answer sending visitors to an impostor's server, which then poses as the shop with no browser warning",
+      "Someone on the same Wi-Fi network reading a visitor's password as it is sent",
+      "A network operator inserting its own advertisements into the shop's pages in transit",
+      "A SQL injection string typed into the shop's search box",
+      "A look-alike site on a different domain, with its own valid certificate, collecting visitors' passwords"
+    ],
+    "answer": [
+      0,
+      1,
+      2
+    ],
+    "explanation": "TLS gives secrecy and integrity in transit and proves that the server holds the certificate for the name in the address bar. It does not inspect what is sent to the application, and it cannot tell a visitor that the name in the address bar is the wrong one."
+  },
+  {
+    "id": 10,
+    "kind": "multi",
+    "difficulty": 3,
+    "text": "An SSH server allows each source address 6 password guesses a minute. An attacker spreads guesses over 300 addresses and has a list of 1,000,000 passwords to try against one account. Which of these statements are true?",
+    "options": [
+      "If the server accepted only key-based logins, the password list would be useless",
+      "The per-address limit holds the whole attack to 6 guesses a minute",
+      "Doubling the number of addresses would double the time needed",
+      "The attacker makes 1,800 guesses a minute in all",
+      "The whole list is tried in under 10 hours"
+    ],
+    "answer": [
+      0,
+      3,
+      4
+    ],
+    "explanation": "300 × 6 = 1,800 guesses a minute, so 1,000,000 guesses take about 556 minutes, or 9.3 hours; more addresses make it faster, not slower. A limit per address does not bound an attacker who has many addresses, but refusing passwords altogether does."
+  }
+]

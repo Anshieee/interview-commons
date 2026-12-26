@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Four shards report these figures.\n| Shard | Rows (millions) | Requests per second |\n| --- | --- | --- |\n| A | 250 | 2,000 |\n| B | 248 | 2,100 |\n| C | 251 | 19,000 |\n| D | 252 | 1,900 |\nWhich conclusion fits the figures?",
+    "options": [
+      "Shard C must be split because it stores much more data than the others",
+      "The hash function is placing far too many rows on shard C",
+      "Data is evenly spread, but a few very busy keys sit on shard C",
+      "Shards A, B and D are failing and passing their requests to C"
+    ],
+    "answer": 2,
+    "explanation": "The row counts are almost equal, so the data is balanced. Shard C takes about nine times the requests of the others, which points to hot keys: load skew, not size skew."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Mateo runs a write-heavy workload on a store with N = 3. He wants W + R > N to hold while each write waits for as few replicas as possible. Which setting does that?",
+    "options": [
+      "W = 3, R = 1",
+      "W = 2, R = 1",
+      "W = 1, R = 2",
+      "W = 1, R = 3"
+    ],
+    "answer": 3,
+    "explanation": "W = 1 is the fewest acknowledgements a write can wait for, and then R must be 3 so that 1 + 3 = 4 > 3. W = 1, R = 2 and W = 2, R = 1 give 3, which is not greater than 3; W = 3, R = 1 keeps the overlap but makes writes wait for every replica."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Tariq's single-leader database is at the limit of the writes it can handle. He adds four followers. What changes?",
+    "options": [
+      "Write capacity grows about five times",
+      "Read and write capacity both grow about five times",
+      "Neither grows, because followers only hold backups",
+      "Read capacity grows, but write capacity does not"
+    ],
+    "answer": 3,
+    "explanation": "Followers can serve reads, so read capacity scales out. Every write still goes through the one leader, and each follower must also apply every write, so write capacity is unchanged; raising it needs sharding."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A key has N = 5 replicas, with W = 3 and R = 3. A write of version 2 is acknowledged by replicas 1, 2 and 3; replicas 4 and 5 still hold version 1. A read then contacts replicas 3, 4 and 5. What does the client get?",
+    "options": [
+      "An error, because the three replies do not agree",
+      "Version 2, because the coordinator returns the newest version among the replies",
+      "Version 1, because two of the three replies say version 1",
+      "Version 1 or 2 by chance, depending on which reply arrives first"
+    ],
+    "answer": 1,
+    "explanation": "A quorum read is not a majority vote. Each value carries a version and the coordinator returns the highest one it sees; replica 3 supplies version 2, which is the overlap that W + R > N (3 + 3 > 5) guarantees."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A ledger must move money between accounts in multi-row transactions, enforce constraints between tables, and support joins for audits. Which kind of database is the natural choice?",
+    "options": [
+      "A relational (SQL) database",
+      "A key-value store",
+      "A full-text search engine",
+      "A document store without transactions"
+    ],
+    "answer": 0,
+    "explanation": "Multi-row ACID transactions, foreign-key and check constraints, and joins are the core strengths of relational databases, and a ledger needs all three."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A table is hash-sharded over 6 shards. A results page shows rows 41 to 50 of the whole table when sorted by score (page 5, with 10 rows per page). The score is not the shard key. How many rows must the coordinator ask the shards for in total to be sure the page is right?",
+    "options": [
+      "300",
+      "240",
+      "50",
+      "60"
+    ],
+    "answer": 0,
+    "explanation": "Any one shard might hold all of the top 50 rows, so each shard must return its own top 50. That is 6 × 50 = 300 rows, which the coordinator merges before keeping rows 41 to 50."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Which statement correctly compares LSM-tree and B-tree storage engines?",
+    "options": [
+      "B-trees cannot serve range queries, while LSM-trees can",
+      "LSM-trees update pages in place, so they never need background compaction",
+      "LSM-trees append writes sequentially, which suits write-heavy loads, but a read may check several files",
+      "B-trees append every write to a new file, which suits write-heavy loads, but a read may check several files"
+    ],
+    "answer": 2,
+    "explanation": "An LSM-tree buffers writes in memory and flushes them as sorted files that are merged later by compaction, so writes are sequential and cheap. A read may have to look in several files, which Bloom filters help to skip. B-trees update pages in place and both designs support range queries."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "What does \"replication lag\" measure?",
+    "options": [
+      "The time a client waits for the leader to acknowledge a write",
+      "The delay between a write committing on the leader and being applied on a follower",
+      "The gap between two heartbeats sent by the leader",
+      "The time needed to copy a full backup onto a new follower"
+    ],
+    "answer": 1,
+    "explanation": "Replication lag is how far a follower trails the leader: the time between a change committing on the leader and the same change being applied on the follower. A read from the follower during that time returns older data."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "What is the usual price of adding a secondary index to a large, busy table?",
+    "options": [
+      "Reads on the indexed column get slower, since two structures must be searched",
+      "The table can no longer be replicated to followers",
+      "Rows can no longer be updated, only inserted",
+      "Writes get slower and more storage is used, since the index must be kept up to date"
+    ],
+    "answer": 3,
+    "explanation": "An index is an extra structure that every insert, delete and change to the indexed column must also update, and it takes disk and memory. It pays off only if the reads it speeds up are worth that cost."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A five-node database elects its leader by majority vote. A network fault splits it into a group of three nodes and a group of two. Which nodes can go on accepting writes?",
+    "options": [
+      "Neither group, until the network heals",
+      "Only the group of three",
+      "Only the group of two",
+      "Both groups, each with its own leader"
+    ],
+    "answer": 1,
+    "explanation": "A majority of 5 is 3. The group of three can keep or elect a leader and commit writes; the group of two cannot reach a majority, so it must refuse writes. This keeps the data consistent at the price of availability on the smaller side."
+  }
+]

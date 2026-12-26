@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A release passes every test in staging and then fails in production. Staging turns out to run an older major version of the database engine than production. Which practice was neglected?",
+    "options": [
+      "Giving every developer write access to production",
+      "Deploying to production more often than to staging",
+      "Keeping staging as close to production as possible",
+      "Running the unit tests before the integration tests"
+    ],
+    "answer": 2,
+    "explanation": "A test in staging predicts production only as far as the two are alike. Differences in versions, configuration or data size are where surprises hide."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A library at 1.9.3 deletes a public function that some of its users call. Under semantic versioning, what must the next version be?",
+    "options": [
+      "1.9.4",
+      "2.9.3",
+      "1.10.0",
+      "2.0.0"
+    ],
+    "answer": 3,
+    "explanation": "Removing part of the public interface breaks existing callers, so the major number rises and the minor and patch numbers reset: 2.0.0."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Which habit best stops technical debt from growing unnoticed?",
+    "options": [
+      "Keeping debt out of the backlog so that it does not alarm stakeholders",
+      "Halting all feature work until no debt is left",
+      "Rewriting the system from scratch every two years",
+      "Recording each debt item in the backlog and giving part of every iteration to paying some off"
+    ],
+    "answer": 3,
+    "explanation": "Debt that is written down can be weighed against features and paid off steadily. Hiding it lets it grow, and stopping everything or rewriting everything costs far more than regular repayment."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A deployment job needs the production database password. Where should the password be kept?",
+    "options": [
+      "In the pipeline's script, as plain text",
+      "In a secret store, from which the job reads it at run time",
+      "In the README, so that new team members can find it",
+      "In a configuration file committed to the repository"
+    ],
+    "answer": 1,
+    "explanation": "A secret in a repository or a script is readable by everyone with access and stays in the history for good. A secret store limits who and what can read it, and lets it be changed in one place."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A pipeline already compiles the code, runs the tests and checks the formatting. What is left mainly for the human reviewer to judge?",
+    "options": [
+      "Whether every line ends with the correct line-ending character",
+      "Whether the change solves the right problem with a design that others can understand and maintain",
+      "Whether the imports are in alphabetical order",
+      "Whether the code compiles on the reviewer's own computer"
+    ],
+    "answer": 1,
+    "explanation": "Tools verify what can be stated as a rule. Only a person can judge intent: whether the change does what was needed, is readable, and leaves out no important case."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A reviewer leaves 14 comments on a pull request. Two point at real bugs; twelve are personal preferences. None is marked, and the author cannot tell which must be dealt with before merging. Which habit fixes this?",
+    "options": [
+      "Limiting every review to five comments",
+      "Marking each comment as blocking or as an optional remark (a 'nit')",
+      "Sending the comments by private message instead",
+      "Having the author answer only the first comment in each file"
+    ],
+    "answer": 1,
+    "explanation": "When the weight of each comment is stated, the author fixes what must be fixed and decides freely about the rest. Without it, two bugs can drown among twelve preferences."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "What is a staging environment for?",
+    "options": [
+      "A last check of a release in a setting that closely copies production",
+      "Writing and debugging code day to day",
+      "Serving real users when production is overloaded",
+      "Storing backups of the production database"
+    ],
+    "answer": 0,
+    "explanation": "Staging mirrors production as nearly as possible, so that a release can be tried there before real users meet it."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Version 1.4.0 of a package has been published with a bug. The maintainer, Samir, wants to repair the files and publish them again as 1.4.0. What does semantic versioning require?",
+    "options": [
+      "The fix must go out as 2.0.0, since users have already seen 1.4.0",
+      "Republishing under the same number is fine within the first day",
+      "A released version must not be altered: the fix goes out as 1.4.1",
+      "The fix must wait for the next feature release, 1.5.0"
+    ],
+    "answer": 2,
+    "explanation": "Once a version is released its contents never change, so that 1.4.0 means the same thing to everyone. A bug fix is a new patch release."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A team has 30 hours to spend on technical debt and two candidates.\n| Item | Cost to fix | Extra cost while unfixed |\n| --- | --- | --- |\n| A | 40 hours | 2 hours a sprint |\n| B | 24 hours | 8 hours a sprint |\nWhich should it fix, and why?",
+    "options": [
+      "A: it is the larger debt, so it should be cleared first",
+      "B, but only because it is cheaper: the running cost of a debt does not matter",
+      "Neither: debt is best left until a complete rewrite",
+      "B: it pays for itself in 3 sprints, against 20 sprints for A"
+    ],
+    "answer": 3,
+    "explanation": "Payback time is the cost to fix divided by the cost per sprint: A is 40 / 2 = 20 sprints, B is 24 / 8 = 3 sprints. B also fits inside the 30 hours."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Under semantic versioning, which of these versions has the highest precedence?",
+    "options": [
+      "1.10.0-rc.1",
+      "1.2.30",
+      "1.10.0-beta.11",
+      "1.9.12"
+    ],
+    "answer": 0,
+    "explanation": "The three numbers are compared first, as numbers, so any 1.10.0 pre-release ranks above 1.9.12 and 1.2.30. Between the two pre-releases, 'rc' sorts after 'beta'."
+  }
+]

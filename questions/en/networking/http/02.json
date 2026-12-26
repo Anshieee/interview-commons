@@ -1,0 +1,156 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "At 09:00 a browser stores a response that carries `Cache-Control: max-age=600` and an ETag. The user asks for the same URL at 09:12. What does the browser do?",
+    "options": [
+      "It shows an error page, because the stored copy has expired",
+      "It sends the stored copy back to the server with a PUT request",
+      "It uses the stored copy without contacting the server, because the copy is still fresh",
+      "It sends a conditional request with `If-None-Match`, because the copy went stale at 09:10"
+    ],
+    "answer": 3,
+    "explanation": "600 seconds is 10 minutes, so the copy is fresh until 09:10. At 09:12 it is stale and the browser revalidates it with the ETag; a 304 reply lets it reuse the stored body."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "The resource `/reports/5` exists and supports only GET and HEAD. A client sends `DELETE /reports/5`. What should the server reply?",
+    "options": [
+      "404 Not Found, with an `Allow` header listing GET and HEAD",
+      "405 Method Not Allowed, with an `Allow` header listing GET and HEAD",
+      "400 Bad Request, with a `Retry-After` header",
+      "501 Not Implemented, with a `Location` header"
+    ],
+    "answer": 1,
+    "explanation": "405 means the server knows the method but this resource does not support it, and the `Allow` header lists the methods that it does. 501 would mean the server does not handle the method anywhere."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A page was removed on purpose and for good, with no replacement, and the server wants to tell clients more than 'not found'. Which status code says the resource is permanently gone?",
+    "options": [
+      "404 Not Found",
+      "503 Service Unavailable",
+      "204 No Content",
+      "410 Gone"
+    ],
+    "answer": 3,
+    "explanation": "410 Gone states that the resource used to exist and will not come back. 404 leaves open whether the absence is temporary or permanent."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Every request to a site repeats the same long `Cookie` and `User-Agent` headers. What does HTTP/2 do to cut this overhead?",
+    "options": [
+      "It stops sending cookies after the first request on a connection",
+      "It compresses headers with HPACK, sending a short index for a header it has sent before",
+      "It moves the headers into the TLS handshake, where they are sent once",
+      "It gzips the headers of each request together with the request body"
+    ],
+    "answer": 1,
+    "explanation": "HPACK keeps a table of headers already sent on the connection, so a repeated header costs a small index instead of its full text. HTTP/1.1 sends every header in full each time."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Arjun is using a web app over HTTP/3 when his phone leaves the Wi-Fi and joins the mobile network, which changes its IP address. Why can the connection carry on without starting again?",
+    "options": [
+      "QUIC identifies a connection by connection IDs, not by the IP addresses and ports",
+      "The server's DNS record is updated with the phone's new address",
+      "HTTP/3 always keeps a spare TCP connection open on the mobile network",
+      "The session cookie tells the server to keep the old connection alive"
+    ],
+    "answer": 0,
+    "explanation": "A TCP connection is defined by its addresses and ports, so it breaks when the client's address changes. QUIC packets carry a connection ID, which lets the same connection continue from the new address."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "An endpoint reads only JSON. A client posts a well-formed XML body with `Content-Type: application/xml`. Which status code describes the problem?",
+    "options": [
+      "405 Method Not Allowed",
+      "406 Not Acceptable",
+      "415 Unsupported Media Type",
+      "411 Length Required"
+    ],
+    "answer": 2,
+    "explanation": "415 says the server will not process the format of the request body. 406 is the opposite direction: the server cannot produce a response in any format the client's `Accept` header asks for."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "An API client needs to change only the `email` field of an existing user record and leave every other field as it is. Which HTTP method is designed for such a partial update?",
+    "options": [
+      "HEAD",
+      "POST",
+      "PUT",
+      "PATCH"
+    ],
+    "answer": 3,
+    "explanation": "PATCH applies a partial change to a resource. PUT replaces the whole resource with the body sent, so fields left out could be lost."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A response from `app.example.com` sets a cookie with no `Domain` attribute. To which hosts will the browser send that cookie?",
+    "options": [
+      "Only `app.example.com`",
+      "Any host at all, as long as the path matches",
+      "`app.example.com` and its subdomains, such as `eu.app.example.com`",
+      "Every host under `example.com`"
+    ],
+    "answer": 0,
+    "explanation": "Without `Domain` a cookie is host-only: it goes back to the exact host that set it. Writing `Domain=example.com` is what widens it to that domain and its subdomains."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A client sends `DELETE /notes/9` twice. The first reply is 204 and the second is 404. Does this show that DELETE is not idempotent?",
+    "options": [
+      "Yes: GET and HEAD are the only methods that can ever be idempotent",
+      "No: idempotent means the server ends in the same state after one or many identical requests, even if the status codes differ",
+      "No: a 404 reply means the second request never reached the server at all",
+      "Yes: an idempotent method has to return the same status code every time it is repeated"
+    ],
+    "answer": 1,
+    "explanation": "Idempotence is about the effect on the server, not about the reply. After one DELETE or two, note 9 is gone and nothing else has changed, so the method is idempotent."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Two editors load the same document, whose ETag is `\"v3\"`. The first one saves, and the ETag becomes `\"v4\"`. The second then sends a `PUT` with the header `If-Match: \"v3\"`. What should the server do?",
+    "options": [
+      "Refuse with 412 Precondition Failed, so that the first editor's changes are not silently overwritten",
+      "Reply 304 Not Modified, since the document has already been saved once",
+      "Reply 301 Moved Permanently, pointing the client to the newer version",
+      "Accept the update and reply 200 OK, since the request itself is well formed"
+    ],
+    "answer": 0,
+    "explanation": "`If-Match` tells the server to act only if the current ETag is the one given. It is now `\"v4\"`, so the condition fails and the server answers 412; the second editor must fetch the new version first."
+  },
+  {
+    "id": 11,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A site serves `app.3f9a1c.js` with `Cache-Control: max-age=31536000, immutable`. How do users get a new version of the script?",
+    "options": [
+      "The build gives the new file a different name, and the HTML page, which is cached only briefly, refers to that name",
+      "Browsers check files marked immutable once a day, and fetch them again if they changed",
+      "Each user has to clear the browser cache by hand before the new file loads",
+      "The server sends a 304 response that pushes the new file to every browser"
+    ],
+    "answer": 0,
+    "explanation": "The name contains a hash of the content, so new content means a new URL that no cache has seen. The old file can then be cached for a year, because its URL will never stand for anything else."
+  }
+]

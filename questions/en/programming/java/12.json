@@ -1,0 +1,128 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Text that is not a whole number is parsed inside a `try` with a multi-catch. What does this fragment print?\n```java\ntry {\n    int n = Integer.parseInt(\"12x\");\n    System.out.print(n);\n} catch (NumberFormatException | NullPointerException e) {\n    System.out.print(\"bad input\");\n}\n```",
+    "options": [
+      "`12`",
+      "Nothing: it does not compile, because one `catch` cannot name two exception types",
+      "`12bad input`",
+      "`bad input`"
+    ],
+    "answer": 3,
+    "explanation": "\"12x\" is not a valid integer, so `parseInt` throws `NumberFormatException` before anything is printed. A multi-catch with `|` handles either listed type in one block."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A `LinkedList` is used through the `Deque` interface, with elements added and taken at both ends. What does this fragment print? (`java.util.*` is imported.)\n```java\nDeque<String> d = new LinkedList<>();\nd.addFirst(\"a\");\nd.addLast(\"b\");\nd.push(\"c\");\nSystem.out.println(d.pollLast() + d.pop() + d.peekFirst());\n```",
+    "options": [
+      "`bca`",
+      "`cab`",
+      "`bcc`",
+      "`cba`"
+    ],
+    "answer": 0,
+    "explanation": "`push` adds at the front, so the deque is c, a, b. `pollLast()` removes \"b\", `pop()` removes the front \"c\", and `peekFirst()` then shows \"a\" without removing it."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "An exception thrown in `inner()` passes through the `finally` blocks of both methods. What does a call of `outer()` print?\n```java\nstatic void inner() {\n    try {\n        throw new IllegalStateException(\"bad\");\n    } finally {\n        System.out.print(\"1 \");\n    }\n}\nstatic void outer() {\n    try {\n        inner();\n        System.out.print(\"2 \");\n    } catch (RuntimeException e) {\n        System.out.print(\"3 \");\n    } finally {\n        System.out.print(\"4 \");\n    }\n}\n```",
+    "options": [
+      "`1 3 4`",
+      "`1 2 4`",
+      "`1 2 3 4`",
+      "`3 1 4`"
+    ],
+    "answer": 0,
+    "explanation": "As the exception leaves `inner()`, its `finally` prints 1. The exception skips the rest of the `try` in `outer()`, is caught as a `RuntimeException` (3), and the second `finally` prints 4."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A method has a parameter declared as `List<? super Integer> sink`. Which line in the body of that method compiles?",
+    "options": [
+      "`Integer n = sink.get(0);`",
+      "`Number n = sink.get(0);`",
+      "`sink.add(2.5);`",
+      "`sink.add(3);`"
+    ],
+    "answer": 3,
+    "explanation": "The list's element type is `Integer` or some supertype of it, so an `Integer` can always be added. A `Double` cannot, and an element read back is known only to be an `Object`."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Each option is a complete method of some class. Which one compiles as written?",
+    "options": [
+      "`void b() { throw new Exception(\"x\"); }`",
+      "`void a() { throw new IllegalStateException(\"x\"); }`",
+      "`void c() { throw new java.io.IOException(\"x\"); }`",
+      "`void d() { Thread.sleep(10); }`"
+    ],
+    "answer": 1,
+    "explanation": "`IllegalStateException` extends `RuntimeException`, so it is unchecked and needs no `throws` clause. `Exception`, `IOException` and the `InterruptedException` of `Thread.sleep` are checked and must be caught or declared."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What is the result of this program?\n```java\nimport java.io.*;\npublic class Main {\n    public static void main(String[] args) {\n        try {\n            new FileReader(\"notes.txt\").close();\n        } catch (Exception e) {\n            System.out.print(\"general\");\n        } catch (IOException e) {\n            System.out.print(\"io\");\n        }\n    }\n}\n```",
+    "options": [
+      "It prints \"generalio\" if the file is missing",
+      "It prints \"io\" if the file is missing",
+      "It does not compile: the `IOException` handler can never be reached, because `Exception` is caught first",
+      "It prints \"general\" if the file is missing"
+    ],
+    "answer": 2,
+    "explanation": "`catch` blocks are tried in order, and `Exception` already covers `IOException`. A handler for a subclass placed after a handler for its superclass is unreachable, which the compiler reports as an error."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What happens when this code is compiled?\n```java\nsealed interface Shape permits Circle, Square { }\nfinal class Circle implements Shape { }\nfinal class Square implements Shape { }\nfinal class Triangle implements Shape { }\n```",
+    "options": [
+      "It fails: a class that implements a sealed interface may not be `final`",
+      "It compiles, but creating a `Triangle` throws an exception",
+      "It fails: `Triangle` is not named in the `permits` clause of `Shape`",
+      "It compiles; `permits` only documents the expected implementations"
+    ],
+    "answer": 2,
+    "explanation": "A sealed type can be implemented or extended only by the types named in its `permits` clause, and the compiler enforces this. Permitted classes may be `final`, `sealed` or `non-sealed`."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A list is wrapped by `Collections.unmodifiableList` and also passed to `List.copyOf`; then the original list grows. What is the result? (`java.util.*` is imported.)\n```java\nList<String> src = new ArrayList<>(List.of(\"a\"));\nList<String> view = Collections.unmodifiableList(src);\nList<String> copy = List.copyOf(src);\nsrc.add(\"b\");\nSystem.out.println(view.size() + \" \" + copy.size());\n```",
+    "options": [
+      "It prints `1 1`",
+      "It prints `2 1`",
+      "`src.add(\"b\")` throws `UnsupportedOperationException`",
+      "It prints `2 2`"
+    ],
+    "answer": 1,
+    "explanation": "`Collections.unmodifiableList` returns a read-only view that still shows later changes to `src`. `List.copyOf` makes a separate unmodifiable copy, which keeps its one element."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Suppose `run()` and `stop()` are methods that throw no checked exception. Which statement does NOT compile?",
+    "options": [
+      "`try { run(); } catch (RuntimeException e) { stop(); }`",
+      "`try { run(); }`",
+      "`try { run(); } finally { stop(); }`",
+      "`try { run(); } catch (RuntimeException e) { } finally { stop(); }`"
+    ],
+    "answer": 1,
+    "explanation": "A `try` block that declares no resources must be followed by at least one `catch` or `finally` block. A `try` with only `finally`, only `catch`, or both is legal."
+  }
+]

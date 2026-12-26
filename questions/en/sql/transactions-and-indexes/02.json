@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "An index is defined on `addresses (country, city, postcode)`. Five queries filter as shown.\n| Query | Conditions in WHERE |\n| --- | --- |\n| 1 | country = ? |\n| 2 | country = ? AND city = ? |\n| 3 | city = ? AND postcode = ? |\n| 4 | country = ? AND postcode = ? |\n| 5 | postcode = ? |\nHow many of the five can seek into the index on at least its leading column?",
+    "options": [
+      "5",
+      "2",
+      "4",
+      "3"
+    ],
+    "answer": 3,
+    "explanation": "Queries 1, 2 and 4 have a condition on `country`, the leading column, so they can seek (query 4 on `country` only). Queries 3 and 5 have none, so there is no leftmost prefix to seek on."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "In PostgreSQL, `prices.amount` for product 9 is 60. Session A runs `BEGIN; UPDATE prices SET amount = 45 WHERE product_id = 9;` and does not commit. Session B then runs:\n```sql\nBEGIN;\nSET TRANSACTION ISOLATION LEVEL READ UNCOMMITTED;\nSELECT amount FROM prices WHERE product_id = 9;\n```\nWhat does B's SELECT return?",
+    "options": [
+      "60, because PostgreSQL treats READ UNCOMMITTED as READ COMMITTED",
+      "45, a dirty read of A's change",
+      "Nothing until A ends its transaction, because B has to wait",
+      "An error, because PostgreSQL rejects the READ UNCOMMITTED level"
+    ],
+    "answer": 0,
+    "explanation": "PostgreSQL accepts the READ UNCOMMITTED setting but runs it exactly as READ COMMITTED, so dirty reads never happen there; B sees the committed 60."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "In PostgreSQL this partial index exists:\n```sql\nCREATE INDEX ix_open ON chores (due_date) WHERE done = false;\n```\nWhich query can use it?",
+    "options": [
+      "`SELECT * FROM chores WHERE done = true AND due_date < DATE '2025-06-01'`",
+      "`SELECT * FROM chores WHERE done = true`",
+      "`SELECT * FROM chores WHERE done = false AND due_date < DATE '2025-06-01'`",
+      "`SELECT * FROM chores WHERE due_date < DATE '2025-06-01'`"
+    ],
+    "answer": 2,
+    "explanation": "A partial index holds entries only for rows that meet its WHERE condition. The planner can use it only for a query whose own condition guarantees `done = false`."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A MySQL InnoDB table is created as below.\n```sql\nCREATE TABLE subscribers (\n  id INT PRIMARY KEY,\n  email VARCHAR(120),\n  full_name VARCHAR(80),\n  city VARCHAR(40)\n);\nCREATE INDEX ix_email ON subscribers (email);\n```\nWhich query can be answered from `ix_email` alone, without reading the table rows?",
+    "options": [
+      "`SELECT full_name FROM subscribers WHERE email = 'ana@example.com'`",
+      "`SELECT * FROM subscribers WHERE email = 'ana@example.com'`",
+      "`SELECT id FROM subscribers WHERE email = 'ana@example.com'`",
+      "`SELECT id, city FROM subscribers WHERE email = 'ana@example.com'`"
+    ],
+    "answer": 2,
+    "explanation": "Every InnoDB secondary index entry also stores the primary key of its row, which is how the row is found afterwards. So `ix_email` holds `email` and `id`, and covers a query that needs only those two."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "In PostgreSQL, `tariffs.rate` for plan 'K2' is 28. Session A works in autocommit mode.\n```sql\nB: BEGIN ISOLATION LEVEL REPEATABLE READ;\nB: SELECT COUNT(*) FROM customers;\nA: UPDATE tariffs SET rate = 35 WHERE plan = 'K2';\nB: SELECT rate FROM tariffs WHERE plan = 'K2';\n```\nB had never read `tariffs` before its last statement. What does that statement return?",
+    "options": [
+      "A serialization error",
+      "35",
+      "Nothing until B commits, because the read has to wait",
+      "28"
+    ],
+    "answer": 3,
+    "explanation": "The snapshot taken at B's first query covers the whole database, not only the tables that query touched. A's change was committed after it, so B still sees 28."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "In MySQL with InnoDB tables, `events` is empty and no table called `archive` exists.\n```sql\nSTART TRANSACTION;\nINSERT INTO events (id) VALUES (1);\nCREATE TABLE archive (id INT PRIMARY KEY);\nROLLBACK;\n```\nWhat is the state afterwards?",
+    "options": [
+      "Row 1 is kept, and `archive` exists",
+      "Row 1 is kept, but `archive` does not exist",
+      "Row 1 is gone, and `archive` does not exist",
+      "Row 1 is gone, but `archive` exists"
+    ],
+    "answer": 0,
+    "explanation": "In MySQL a CREATE TABLE statement commits the open transaction before it runs and cannot itself be rolled back. Row 1 was therefore already permanent, and the new table stays, when ROLLBACK runs."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Two PostgreSQL sessions both run at READ COMMITTED. Row 7 of `accounts` starts with a `balance` of 400. The statements run from top to bottom; the letter in front shows the session.\n```sql\nB: BEGIN;\nB: SELECT balance FROM accounts WHERE id = 7;\nA: BEGIN;\nA: UPDATE accounts SET balance = 250 WHERE id = 7;\nA: COMMIT;\nB: SELECT balance FROM accounts WHERE id = 7;\nB: COMMIT;\n```\nWhat do B's two SELECT statements return?",
+    "options": [
+      "250, then 250",
+      "400, then 400",
+      "400, then an error, because the row changed inside B's transaction",
+      "400, then 250"
+    ],
+    "answer": 3,
+    "explanation": "At READ COMMITTED every statement sees the data committed at the moment that statement starts. A commits between B's reads, so the second read returns 250: a non-repeatable read."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "`tally` has one integer column `n` and no rows.\n```sql\nBEGIN;\nINSERT INTO tally VALUES (5);\nSAVEPOINT one;\nINSERT INTO tally VALUES (7);\nSAVEPOINT two;\nINSERT INTO tally VALUES (9);\nSAVEPOINT three;\nINSERT INTO tally VALUES (11);\nROLLBACK TO SAVEPOINT two;\nRELEASE SAVEPOINT one;\nINSERT INTO tally VALUES (13);\nCOMMIT;\n```\nWhat is the sum of `n` over the committed rows?",
+    "options": [
+      "25",
+      "45",
+      "18",
+      "34"
+    ],
+    "answer": 0,
+    "explanation": "ROLLBACK TO SAVEPOINT two undoes rows 9 and 11, which were inserted after it. Releasing savepoint one undoes nothing. Rows 5, 7 and 13 are committed: $5 + 7 + 13 = 25$."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Two PostgreSQL sessions at READ COMMITTED change the same row; `points.total` for player 3 starts at 50.\n```sql\nA: BEGIN;\nA: UPDATE points SET total = total - 5 WHERE player = 3;\nB: BEGIN;\nB: UPDATE points SET total = total - 8 WHERE player = 3;\nA: COMMIT;\nB: COMMIT;\n```\nWhat is `total` at the end?",
+    "options": [
+      "42",
+      "37",
+      "50",
+      "45"
+    ],
+    "answer": 1,
+    "explanation": "B's UPDATE waits for A's row lock. When A commits, B re-reads the row as A left it (45) and subtracts from that: $45 - 8 = 37$. No update is lost because the arithmetic is done inside the UPDATE statement."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "```sql\nBEGIN;\nSAVEPOINT outer_sp;\nINSERT INTO crates (id) VALUES (1);\nSAVEPOINT inner_sp;\nINSERT INTO crates (id) VALUES (2);\nROLLBACK TO SAVEPOINT outer_sp;\nROLLBACK TO SAVEPOINT inner_sp;\n```\nWhat does the last statement of this script do?",
+    "options": [
+      "It brings back row 1 but not row 2",
+      "It fails, because `inner_sp` no longer exists",
+      "It does nothing and reports success",
+      "It brings back rows 1 and 2"
+    ],
+    "answer": 1,
+    "explanation": "Rolling back to `outer_sp` undoes everything after it, and that includes the creation of `inner_sp`. A savepoint that has been rolled away cannot be named any more."
+  }
+]

@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A telecom wants one route to cover 192.168.4.0/24, 192.168.5.0/24, 192.168.6.0/24 and 192.168.7.0/24 exactly. Which summary route does this?",
+    "options": [
+      "192.168.4.0/23",
+      "192.168.0.0/21",
+      "192.168.4.0/22",
+      "192.168.4.0/21"
+    ],
+    "answer": 2,
+    "explanation": "Four /24s need 2 bits less, so /22; third octets 4 to 7 form one aligned block of 4 starting at 4."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A developer tests a web server running on her own laptop without using the network card. Which address does she open?",
+    "options": [
+      "192.168.0.1",
+      "0.0.0.0",
+      "127.0.0.1",
+      "255.255.255.255"
+    ],
+    "answer": 2,
+    "explanation": "127.0.0.1 is the IPv4 loopback address, which always means this same machine."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Two hosts are 172.16.5.10/22 and 172.16.6.200/22. What network address do they share?",
+    "options": [
+      "172.16.5.0",
+      "172.16.4.0",
+      "172.16.0.0",
+      "172.16.6.0"
+    ],
+    "answer": 1,
+    "explanation": "A /22 makes third-octet blocks of 4: 4 to 7. Both 5 and 6 fall in it, so both are on 172.16.4.0/22."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "How many usable host addresses does a /21 subnet have?",
+    "options": [
+      "1022",
+      "2048",
+      "2046",
+      "4094"
+    ],
+    "answer": 2,
+    "explanation": "A /21 leaves 32 - 21 = 11 host bits: 2^11 - 2 = 2046, after removing the network and broadcast addresses."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "The host 172.16.5.130 has a /25 prefix. What is the broadcast address of its subnet?",
+    "options": [
+      "172.16.5.127",
+      "172.16.255.255",
+      "172.16.5.128",
+      "172.16.5.255"
+    ],
+    "answer": 3,
+    "explanation": "A /25 splits the last octet into 0-127 and 128-255; 130 lies in the second half, whose broadcast is 172.16.5.255."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Class D IPv4 addresses, used for multicast, have a first octet in which range?",
+    "options": [
+      "192 to 223",
+      "224 to 239",
+      "128 to 191",
+      "240 to 255"
+    ],
+    "answer": 1,
+    "explanation": "Class D addresses start with the bits 1110, which gives first octets 224 to 239."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A router access list uses the network 10.1.0.0 with wildcard mask 0.0.3.255. How many addresses does it match?",
+    "options": [
+      "768",
+      "256",
+      "4",
+      "1024"
+    ],
+    "answer": 3,
+    "explanation": "The wildcard leaves the last 2 bits of the third octet and all 8 bits of the fourth free: 2^10 = 1024 addresses, from 10.1.0.0 to 10.1.3.255."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "How many hexadecimal digits does an IPv6 address have when it is written in full, with no shortening?",
+    "options": [
+      "32",
+      "16",
+      "64",
+      "128"
+    ],
+    "answer": 0,
+    "explanation": "IPv6 has 128 bits and each hex digit carries 4 bits, so 128 / 4 = 32 digits (eight groups of four)."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "An ISP splits one /26 block into /30 point-to-point links. How many /30 links does it get?",
+    "options": [
+      "16",
+      "64",
+      "4",
+      "14"
+    ],
+    "answer": 0,
+    "explanation": "Each extra prefix bit doubles the subnets: 30 - 26 = 4 bits gives $2^4 = 16$ links."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A college splits 192.168.30.0/24 for labs that need 100, 50 and 20 hosts, giving the largest lab the first block and each next lab the next free block of the smallest fitting size. What network address does the 20-host lab get?",
+    "options": [
+      "192.168.30.192/27",
+      "192.168.30.128/27",
+      "192.168.30.224/27",
+      "192.168.30.160/27"
+    ],
+    "answer": 0,
+    "explanation": "100 hosts need a /25 (.0 to .127), 50 hosts need a /26 (.128 to .191), and 20 hosts need a /27, which starts at .192."
+  }
+]

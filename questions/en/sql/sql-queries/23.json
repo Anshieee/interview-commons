@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A badly written report runs this query on `Quiz`.\n| id | score |\n| --- | --- |\n| 1 | 4 |\n| 2 | 15 |\n| 3 | NULL |\n| 4 | 9 |\n| 5 | 30 |\nWhat does it return?\n```sql\nSELECT COUNT(*) FROM Quiz WHERE score NOT BETWEEN 10 AND NULL;\n```",
+    "options": [
+      "5",
+      "4",
+      "0",
+      "2"
+    ],
+    "answer": 3,
+    "explanation": "The test means NOT (score >= 10 AND score <= NULL). For 4 and 9 the first part is FALSE, so the AND is FALSE and NOT makes it TRUE; for 15, 30 and the NULL score the AND is UNKNOWN. Two rows are counted."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A cycling club has the table `Rider` below, and a table `Banned` with one column, `team`, that holds no rows at all.\n| id | team |\n| --- | --- |\n| 1 | red |\n| 2 | NULL |\n| 3 | blue |\n| 4 | NULL |\nWhat does this query return?\n```sql\nSELECT COUNT(*) FROM Rider WHERE team NOT IN (SELECT team FROM Banned);\n```",
+    "options": [
+      "4",
+      "2",
+      "0",
+      "An error, because the subquery returns no rows"
+    ],
+    "answer": 0,
+    "explanation": "NOT IN over an empty list is TRUE for every row, even one whose team is NULL, because there is nothing to compare with. All four riders are counted."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A survey stores free-text answers. What does the SELECT return?\n```sql\nCREATE TABLE Reply (txt TEXT);\nINSERT INTO Reply VALUES ('hi'), (''), (NULL), ('ok'), (NULL), ('?');\nSELECT COUNT(*) FROM Reply WHERE txt LIKE '%';\n```",
+    "options": [
+      "0",
+      "4",
+      "3",
+      "6"
+    ],
+    "answer": 1,
+    "explanation": "`%` matches any string, including the empty one, so all four non-NULL rows match. The two NULL rows give UNKNOWN and are left out."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Tables `Coach(id, name)` and `Squad(id, name)` both hold rows. What does this query return?\n```sql\nSELECT id, name FROM Coach\nUNION\nSELECT id FROM Squad;\n```",
+    "options": [
+      "The rows of `Coach` only",
+      "The id column of both tables",
+      "An error: both SELECT lists must have the same number of columns",
+      "The rows of both tables, with NULL in place of the missing name"
+    ],
+    "answer": 2,
+    "explanation": "The queries joined by UNION, INTERSECT or EXCEPT must return the same number of columns, with compatible types. Two columns against one is rejected."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A teacher labels the rows of `Exam` with a CASE expression.\n| name | mark |\n| --- | --- |\n| Fatima | 95 |\n| Gustav | 72 |\n| Hiro | 48 |\n| Imani | 85 |\n| Jorge | 60 |\nWhat does this query return?\n```sql\nSELECT COUNT(*) FROM Exam\nWHERE CASE WHEN mark >= 50 THEN 'pass'\n           WHEN mark >= 80 THEN 'merit'\n           ELSE 'fail' END = 'pass';\n```",
+    "options": [
+      "2",
+      "1",
+      "4",
+      "5"
+    ],
+    "answer": 2,
+    "explanation": "CASE stops at the first WHEN that is TRUE. Every mark of 50 or more is caught by the first branch, including 95 and 85, so the 'merit' branch is never reached: four rows are 'pass'."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does the SELECT return after these statements?\n```sql\nCREATE TABLE Tagline (slogan TEXT);\nINSERT INTO Tagline VALUES ('go'), (NULL), ('be bold'), ('');\nSELECT COUNT(*) FROM Tagline WHERE LENGTH(slogan) < 5;\n```",
+    "options": [
+      "1",
+      "4",
+      "3",
+      "2"
+    ],
+    "answer": 3,
+    "explanation": "The lengths are 2 for 'go', 7 for 'be bold' and 0 for the empty string, while LENGTH(NULL) is NULL and `NULL < 5` is not TRUE. The rows 'go' and '' are counted."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A warehouse lists its stock in `Gadget`.\n| code | shelf |\n| --- | --- |\n| g1 | A |\n| g2 | B |\n| g3 | NULL |\n| g4 | C |\n| g5 | A |\nWhat do these two queries return, in the order written?\n```sql\nSELECT COUNT(*) FROM Gadget WHERE shelf IN ('A', NULL);\nSELECT COUNT(*) FROM Gadget WHERE shelf NOT IN ('A', NULL);\n```",
+    "options": [
+      "2 and 0",
+      "2 and 3",
+      "2 and 2",
+      "3 and 2"
+    ],
+    "answer": 0,
+    "explanation": "`shelf IN ('A', NULL)` is TRUE for the two A rows. `NOT IN` needs `shelf <> NULL` to be TRUE as well, which never happens, so the second query counts nothing."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A chain of kiosks records sales and visits in `Kiosk`.\n| name | sales | visits |\n| --- | --- | --- |\n| north | 120 | 40 |\n| south | 90 | 0 |\n| west | 50 | 25 |\nWhat does the `per_visit` column show for the south kiosk?\n```sql\nSELECT name, sales * 1.0 / NULLIF(visits, 0) AS per_visit\nFROM Kiosk;\n```",
+    "options": [
+      "0",
+      "NULL",
+      "Nothing: the query stops with a division-by-zero error",
+      "90"
+    ],
+    "answer": 1,
+    "explanation": "NULLIF(visits, 0) turns the 0 into NULL, and dividing by NULL gives NULL, so the row is returned with no value and no error is raised."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "In SQL's three-valued logic, what are the results of `NULL AND FALSE` and of `NULL OR FALSE`?",
+    "options": [
+      "UNKNOWN and FALSE",
+      "FALSE and UNKNOWN",
+      "UNKNOWN and UNKNOWN",
+      "FALSE and FALSE"
+    ],
+    "answer": 1,
+    "explanation": "AND is FALSE as soon as one side is FALSE, whatever the other side is. OR needs one TRUE side to be TRUE; with FALSE and an unknown side the result stays UNKNOWN."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Column `x` of table `Poll1` holds 1, 1 and 2. Column `x` of table `Poll2` holds 1, 1 and 3. What do these two queries return, in the order written?\n```sql\nSELECT COUNT(*) FROM Poll1 a JOIN Poll2 b ON a.x = b.x;\nSELECT COUNT(*) FROM (SELECT x FROM Poll1 INTERSECT SELECT x FROM Poll2) AS s;\n```",
+    "options": [
+      "2 and 2",
+      "2 and 1",
+      "4 and 2",
+      "4 and 1"
+    ],
+    "answer": 3,
+    "explanation": "The join pairs each of the two 1s in `Poll1` with each of the two 1s in `Poll2`: 2 x 2 = 4 rows. INTERSECT returns each common value once, and only the value 1 is common."
+  }
+]

@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "An inode has 12 direct pointers, then a single, a double and a triple indirect pointer; an indirect block holds 1,024 pointers. Counting a file's blocks from 0, through which pointer is block 1,500 reached?",
+    "options": [
+      "The single indirect pointer",
+      "A direct pointer",
+      "The double indirect pointer",
+      "The triple indirect pointer"
+    ],
+    "answer": 2,
+    "explanation": "Direct pointers cover blocks 0 to 11 and the single indirect block covers the next 1,024, blocks 12 to 1,035. Block 1,500 lies beyond that, in the range of the double indirect pointer."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A file system stores block numbers in 32 bits and uses 4 KiB blocks. What is the largest volume it can address?",
+    "options": [
+      "4 TiB",
+      "16 GiB",
+      "4 GiB",
+      "16 TiB"
+    ],
+    "answer": 3,
+    "explanation": "There are $2^{32}$ block numbers and each block is $2^{12}$ bytes: $2^{44}$ bytes, which is 16 TiB."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "On a Unix file system, which of these is kept in the directory entry and not in the file's inode?",
+    "options": [
+      "The file's name",
+      "The owner's user ID",
+      "The file's size in bytes",
+      "The pointers to the data blocks"
+    ],
+    "answer": 0,
+    "explanation": "A directory entry pairs a name with an inode number. The inode holds everything else about the file (owner, size, times, permissions, block pointers), which is why one file can have several names."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A file system journals metadata only. After a sudden power cut and recovery, what may still be wrong?",
+    "options": [
+      "Recently written file contents may be missing or stale, although the directory and allocation structures are consistent",
+      "The free-space map may disagree with the blocks that files actually use",
+      "Nothing: every write made before the power cut is guaranteed to be on disk",
+      "Directories may point to inodes that have been freed"
+    ],
+    "answer": 0,
+    "explanation": "Only changes to metadata (inodes, directories, free-space maps) pass through the journal, so the structure is repaired. The data blocks themselves are not logged and may never have reached the disk."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A 50 KB file is stored with 1 KB blocks. Its inode has 10 direct pointers and one single indirect pointer. Not counting the inode itself, how many disk blocks does the file use?",
+    "options": [
+      "50",
+      "41",
+      "52",
+      "51"
+    ],
+    "answer": 3,
+    "explanation": "The data needs 50 blocks: 10 through direct pointers and 40 through the indirect block. The indirect block itself is one more block, so 51 in all."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A file is described by three extents, each written as (first disk block, length in blocks), in this order: (100, 8), (300, 4), (50, 10). Counting the file's blocks from 0, which disk block holds block 10?",
+    "options": [
+      "60",
+      "302",
+      "310",
+      "110"
+    ],
+    "answer": 1,
+    "explanation": "The first extent covers file blocks 0 to 7 and the second covers 8 to 11. Block 10 is the third block of the second extent (offset 2), so it is disk block 300 + 2 = 302."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A file allocation table takes the 'next block' pointers out of the data blocks and keeps them together in one table. What does this gain for random access?",
+    "options": [
+      "The chain can be followed inside the table, usually held in memory, without reading the file's earlier data blocks",
+      "Files no longer suffer from internal fragmentation in their last block",
+      "The chain is no longer needed, because the table lists each file's blocks in one row",
+      "Every file's blocks become contiguous, so a block's address can be computed directly"
+    ],
+    "answer": 0,
+    "explanation": "The file is still a linked chain, but the links sit in a compact table. Finding block k means following k table entries, not performing k disk reads."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A file has mode 466 (`r--rw-rw-`). It is owned by Lars, who is not the superuser and who also belongs to the file's group. Without changing the mode, can Lars write to the file?",
+    "options": [
+      "Yes, because he is in the group and the group bits grant write",
+      "No, because only the owner bits apply to the owner, and they grant read alone",
+      "Yes, because the owner of a file always has full access to it",
+      "Yes, because the bits for others grant write to every user"
+    ],
+    "answer": 1,
+    "explanation": "The system picks exactly one class: owner if the user owns the file, otherwise group, otherwise others. Lars is the owner, so `r--` applies and the wider group and other bits are never looked at."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A file system uses blocks of 8,192 bytes and block pointers of 8 bytes. How many pointers fit in one indirect block?",
+    "options": [
+      "512",
+      "2,048",
+      "64",
+      "1,024"
+    ],
+    "answer": 3,
+    "explanation": "8,192 ÷ 8 = 1,024 pointers per block."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Yusuf creates a symbolic link `current` that points to `report-v1.pdf` in the same folder, then renames the PDF to `report-final.pdf`. What happens when he opens `current`?",
+    "options": [
+      "It opens an empty file named `report-v1.pdf` that the system creates",
+      "It opens the renamed file, because the link follows the file's inode",
+      "It fails, because the link still holds the old name, which no longer exists",
+      "It opens the renamed file, because renaming updates every link to a file"
+    ],
+    "answer": 2,
+    "explanation": "A symbolic link stores a path, not an inode number. After the rename nothing has that path, so the link dangles. A hard link would have kept working."
+  }
+]

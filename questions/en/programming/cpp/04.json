@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "What does this program print?\n```cpp\n#include <iostream>\n#include <map>\n#include <string>\n\nint main() {\n    std::map<std::string, int> stock;\n    stock[\"pear\"] = 3;\n    stock[\"apple\"] = 5;\n    stock[\"fig\"] = 2;\n    for (const auto& [name, n] : stock) std::cout << name[0] << n;\n}\n```",
+    "options": [
+      "`p3a5f2`",
+      "`p3f2a5`",
+      "`a5f2p3`",
+      "`f2p3a5`"
+    ],
+    "answer": 2,
+    "explanation": "A `std::map` keeps its entries sorted by key, not in the order they were added and not by value. The keys in order are apple, fig, pear."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this program print?\n```cpp\n#include <iostream>\n#include <string>\n\nint main() {\n    std::string fruit = \"apple\", other = \"apricot\", prefix = \"app\";\n    std::cout << (fruit < other) << (prefix < fruit) << (fruit == prefix + \"le\") << (other < prefix);\n}\n```",
+    "options": [
+      "`1010`",
+      "`0110`",
+      "`1111`",
+      "`1110`"
+    ],
+    "answer": 3,
+    "explanation": "Strings compare letter by letter: `apple` < `apricot` because `p` < `r` at index 2. A string that is a prefix of another is smaller, so `app` < `apple`. `==` compares contents, and `apricot` is greater than `app` because `r` > `p`."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this program print?\n```cpp\n#include <iostream>\n#include <memory>\n#include <utility>\n\nint main() {\n    std::unique_ptr<int> giver = std::make_unique<int>(42);\n    std::unique_ptr<int> taker = std::move(giver);\n    std::cout << (giver ? \"g\" : \"-\") << (taker ? \"t\" : \"-\") << *taker;\n}\n```",
+    "options": [
+      "`gt42`",
+      "`-t42`",
+      "`g-42`",
+      "Nothing: it does not compile, because a `std::unique_ptr` can be neither copied nor moved"
+    ],
+    "answer": 1,
+    "explanation": "A `unique_ptr` cannot be copied but can be moved. Moving hands the `int` over to `taker` and leaves `giver` holding null, so `giver` tests false and `taker` tests true."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Compiled as C++17, what does this program print?\n```cpp\n#include <iostream>\n\nstruct Unit {\n    Unit() { std::cout << \"new \"; }\n    Unit(const Unit&) { std::cout << \"copy \"; }\n    Unit(Unit&&) noexcept { std::cout << \"move \"; }\n};\n\nUnit build() { return Unit(); }\n\nint main() {\n    Unit u = build();\n}\n```",
+    "options": [
+      "`new`",
+      "`new copy`",
+      "`new move move`",
+      "`new move`"
+    ],
+    "answer": 0,
+    "explanation": "Since C++17, returning a temporary and initialising an object from the returned value create the object directly in `u`. Only the default constructor runs; no copy or move takes place."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What is wrong with this program?\n```cpp\nclass Buffer {\n    int* data;\npublic:\n    Buffer(int n) : data(new int[n]) {}\n    ~Buffer() { delete[] data; }\n};\n\nint main() {\n    Buffer a(8);\n    Buffer b = a;\n}\n```",
+    "options": [
+      "It breaks the rule of three: the compiler-made copy constructor copies the pointer, so both destructors `delete[]` the same array",
+      "It breaks the rule of five: with no move constructor, `b.data` is left as a null pointer",
+      "Nothing is wrong: the compiler-made copy constructor allocates a second array for `b`",
+      "It breaks the rule of three: `Buffer b = a;` does not compile until a copy constructor is written"
+    ],
+    "answer": 0,
+    "explanation": "A class that needs its own destructor nearly always needs its own copy constructor and copy assignment too. Here the default memberwise copy leaves `a` and `b` owning one array, which is then freed twice."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "These declarations sit inside a function. Which statement, placed after them, compiles?\n```cpp\nint a = 1, b = 2;\nconst int* p = &a;\nint* const q = &a;\n```",
+    "options": [
+      "`*p = 7;`",
+      "`p = &b;`",
+      "`int* w = p;`",
+      "`q = &b;`"
+    ],
+    "answer": 1,
+    "explanation": "`p` is a pointer to const `int`: it may be re-aimed, but not written through, and it cannot be copied into a plain `int*`. `q` is a const pointer: it may be written through, but not re-aimed."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this program print?\n```cpp\n#include <iostream>\n\nstruct Gate {\n    Gate() { std::cout << \"open \"; }\n};\n\nvoid pass() {\n    static Gate g;\n    std::cout << \"pass \";\n}\n\nint main() {\n    std::cout << \"start \";\n    pass();\n    pass();\n}\n```",
+    "options": [
+      "`open start pass pass`",
+      "`start open pass open pass`",
+      "`start open pass pass`",
+      "`start pass pass`"
+    ],
+    "answer": 2,
+    "explanation": "A static local object is constructed the first time execution reaches its declaration, not when the program starts, and only that once. So `open` appears inside the first call and never again."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this program print?\n```cpp\n#include <iostream>\n\nvoid route(int) { std::cout << \"int \"; }\nvoid route(int*) { std::cout << \"ptr \"; }\n\nint main() {\n    int spot = 0;\n    route(0);\n    route(nullptr);\n    route(&spot);\n    route(spot);\n}\n```",
+    "options": [
+      "`ptr ptr ptr int`",
+      "`int int ptr int`",
+      "`int ptr ptr int`",
+      "Nothing: the call `route(0)` is ambiguous and does not compile"
+    ],
+    "answer": 2,
+    "explanation": "The literal `0` is an `int`, so `route(int)` is an exact match and wins. `nullptr` converts to a pointer but never to an `int`, so it picks `route(int*)`, as does the address `&spot`."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "What does this program print?\n```cpp\n#include <iostream>\n#include <string>\n#include <utility>\n\nvoid sink(std::string&&) { std::cout << \"R\"; }\nvoid sink(const std::string&) { std::cout << \"L\"; }\nvoid relay(std::string&& piece) { sink(piece); sink(std::move(piece)); }\n\nint main() {\n    std::string word = \"x\";\n    sink(word);\n    sink(\"y\");\n    relay(std::string(\"z\"));\n}\n```",
+    "options": [
+      "`LRRR`",
+      "`LLLR`",
+      "`LRLL`",
+      "`LRLR`"
+    ],
+    "answer": 3,
+    "explanation": "`word` is an lvalue (L) and the temporary string made from `\"y\"` is an rvalue (R). Inside `relay` the parameter `piece` has a name, so it is an lvalue (L) even though its type is an rvalue reference; `std::move(piece)` turns it back into an rvalue (R)."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this program print?\n```cpp\n#include <iostream>\n\nint& pick(int& a, int& b) { return a < b ? a : b; }\n\nint main() {\n    int kettle = 5, teapot = 2;\n    pick(kettle, teapot) = 50;\n    pick(kettle, teapot) += 1;\n    std::cout << kettle << \" \" << teapot;\n}\n```",
+    "options": [
+      "`5 51`",
+      "`6 50`",
+      "`5 2`",
+      "`50 3`"
+    ],
+    "answer": 1,
+    "explanation": "`pick` returns a reference to the smaller variable, so the caller can assign to it. First `teapot` (2) becomes 50; then the smaller one is `kettle` (5), which becomes 6."
+  }
+]

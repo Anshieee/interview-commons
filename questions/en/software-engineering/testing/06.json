@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A loan is approved when `age >= 21 and age <= 60 and score > 700`. Which pair of tests sits on the boundary of the score rule and should give two different results?",
+    "options": [
+      "Age 30 with score 700, and age 30 with score 701",
+      "Age 20 with score 700, and age 20 with score 701",
+      "Age 21 with score 800, and age 60 with score 800",
+      "Age 30 with score 699, and age 30 with score 700"
+    ],
+    "answer": 0,
+    "explanation": "With a valid age, 700 is refused (`700 > 700` is false) and 701 is approved, so the pair straddles the boundary. 699 and 700 are both refused, the age-20 pair is refused by the age rule, and the score-800 pair tests the age boundaries."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Why does the test pyramid put end-to-end tests in its smallest layer?",
+    "options": [
+      "Each one is slow, can break for many unrelated reasons, and a failure does not point to one piece of code",
+      "They can only be carried out by hand",
+      "They cannot find any fault that unit tests miss",
+      "They run the code with test doubles, so they prove little"
+    ],
+    "answer": 0,
+    "explanation": "An end-to-end test needs the whole system running, so it is slow and sensitive to anything that goes wrong on the way, and when it fails the cause still has to be found. They are valuable, but costly, so a few are kept."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "```python\ndef average(xs):\n    total = 0\n    for x in xs:\n        total += x\n    return total / len(xs)\n```\nOne test, `assert average([2, 4]) == 3`, gives 100% statement coverage. A user then calls `average([])` and the program crashes. What does this show?",
+    "options": [
+      "The coverage tool miscounted, since a crash means some line was never run",
+      "Coverage counts the code that ran, not the kinds of input that were tried",
+      "A second test with `[2, 4, 6]` would have found the crash",
+      "Statement coverage was really below 100%, because the loop body ran twice"
+    ],
+    "answer": 1,
+    "explanation": "Every line ran with a list of two numbers, so the figure is right. The empty list divides by zero on a line that was already counted as covered: full coverage says nothing about inputs nobody thought to try."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A test starts a background job, calls `time.sleep(2)` and then asserts that the job has finished. On slow machines the job sometimes needs 3 seconds and the test fails. Which fix removes the flakiness without making every run slow?",
+    "options": [
+      "Raise the sleep to 10 seconds",
+      "Wait for the job's completion signal, or poll for it, with a generous time limit",
+      "Mark the test as expected to fail",
+      "Run the test up to three times whenever it fails"
+    ],
+    "answer": 1,
+    "explanation": "Waiting for the event itself lets the test go on the moment the job is done and fail only if a long limit passes. A longer fixed sleep slows every run and can still be too short."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "```python\ndef describe(t):\n    if t > 30:\n        msg = \"hot\"\n    else:\n        msg = \"mild\"\n    if t < 0:\n        msg = \"freezing\"\n    return msg\n```\nHow few calls can run every statement of this function at least once?",
+    "options": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
+    "answer": 1,
+    "explanation": "One call cannot run both the `hot` and the `mild` line, so at least 2 are needed. `describe(35)` runs the `hot` line, and `describe(-5)` runs both the `mild` line and the `freezing` line, so 2 are enough."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Delivery is free when the order total is 50 units or more. The developer wrote `total > 50`. Which single order total makes a test fail and so reveals the mistake?",
+    "options": [
+      "500",
+      "51",
+      "49",
+      "50"
+    ],
+    "answer": 3,
+    "explanation": "At exactly 50 the rule says free delivery, but `50 > 50` is false. For 49, 51 and 500 the wrong comparison gives the same result as the right one."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A password must be 8 to 20 characters long. Three-value boundary analysis tests each boundary together with the lengths just below and just above it. How many different lengths are tested?",
+    "options": [
+      "5",
+      "4",
+      "6",
+      "3"
+    ],
+    "answer": 2,
+    "explanation": "Around 8 the lengths are 7, 8 and 9; around 20 they are 19, 20 and 21. That is 6 different lengths."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A marks field takes a whole number. 0 to 39 is a fail, 40 to 59 a pass, 60 to 79 a merit and 80 to 100 a distinction; any other whole number is rejected. What is the smallest number of tests that takes one value from every equivalence partition, valid and invalid?",
+    "options": [
+      "6",
+      "4",
+      "5",
+      "10"
+    ],
+    "answer": 0,
+    "explanation": "There are four valid partitions (the four grades) and two invalid ones (below 0 and above 100), so 4 + 2 = 6 tests."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Lucía wants evidence that the SQL inside `find_by_user(user_id)` returns only that user's rows. Which test gives that evidence at the lowest cost?",
+    "options": [
+      "A unit test of the function that formats the rows for display",
+      "A browser test that signs in as each of two users and reads the orders page",
+      "An integration test that runs `find_by_user` against a test database holding rows for two users",
+      "A unit test in which the database connection is a stub that returns one user's rows"
+    ],
+    "answer": 2,
+    "explanation": "The SQL is only exercised when a real database runs it. A stub returns whatever the test told it to, so it proves nothing about the query, and a browser test reaches the same query far more slowly."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "What does a property-based test do?",
+    "options": [
+      "Changes the code in small ways to see whether the tests notice",
+      "Measures which attributes of a class are never read",
+      "Checks a handful of inputs chosen by hand against outputs written out by hand",
+      "Generates many inputs automatically and checks that a stated rule holds for each of them"
+    ],
+    "answer": 3,
+    "explanation": "Instead of fixed examples, the author states a rule that must hold for all inputs of some kind, and the tool tries it on many generated inputs, looking for one that breaks it."
+  }
+]

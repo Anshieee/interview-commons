@@ -1,0 +1,195 @@
+[
+  {
+    "id": 1,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "The table `worker` holds these rows.\n| id | name | unit | wage |\n| --- | --- | --- | --- |\n| 1 | Aiko | A | 30 |\n| 2 | Femi | A | 50 |\n| 3 | Greta | A | 40 |\n| 4 | Rahul | B | 90 |\n| 5 | Sofia | B | 70 |\n| 6 | Omar | C | 45 |\nLook at this query.\n```sql\nSELECT name FROM worker w\nWHERE wage > (SELECT AVG(wage) FROM worker v WHERE v.unit = w.unit)\n```\nWhich of these queries return exactly the same rows as it on this data? The order of the rows does not matter.",
+    "options": [
+      "`SELECT w.name FROM worker w JOIN (SELECT unit, AVG(wage) AS mean FROM worker GROUP BY unit) AS a ON a.unit = w.unit WHERE w.wage > a.mean`",
+      "`SELECT name FROM worker WHERE wage > (SELECT AVG(wage) FROM worker)`",
+      "`SELECT name FROM worker w WHERE wage >= (SELECT AVG(wage) FROM worker v WHERE v.unit = w.unit)`",
+      "`SELECT name FROM worker WHERE wage > AVG(wage)`",
+      "`SELECT name FROM (SELECT name, wage, AVG(wage) OVER (PARTITION BY unit) AS mean FROM worker) AS t WHERE wage > mean`"
+    ],
+    "answer": [
+      0,
+      4
+    ],
+    "explanation": "The unit averages are 40, 80 and 45, so the query returns Femi and Rahul. Joining to the per-unit averages and computing the average with `AVG(...) OVER (PARTITION BY unit)` compare each wage with the same number. The average of the whole table is about 54.2, which gives Rahul and Sofia; an aggregate cannot be used in WHERE; and `>=` also lets in Greta and Omar, who are exactly on their unit's average."
+  },
+  {
+    "id": 2,
+    "kind": "multi",
+    "difficulty": 3,
+    "text": "The seven rows of table `visit` have these values in the column `guest`: Lin, Abebe, NULL, Lin, Rosa, NULL, Abebe. Which of these queries return the same number as `SELECT COUNT(DISTINCT guest) FROM visit`?",
+    "options": [
+      "`SELECT COUNT(*) FROM (SELECT guest FROM visit WHERE guest IS NOT NULL GROUP BY guest) AS t`",
+      "`SELECT COUNT(*) FROM (SELECT DISTINCT guest FROM visit) AS t`",
+      "`SELECT COUNT(guest) FROM (SELECT DISTINCT guest FROM visit) AS t`",
+      "`SELECT COUNT(guest) FROM visit`",
+      "`SELECT COUNT(*) FROM (SELECT guest FROM visit GROUP BY guest HAVING guest IS NOT NULL) AS t`"
+    ],
+    "answer": [
+      0,
+      2,
+      4
+    ],
+    "explanation": "`COUNT(DISTINCT guest)` ignores NULL and gives 3. `SELECT DISTINCT guest` and `GROUP BY guest` both keep one row for NULL, so `COUNT(*)` over them gives 4 unless that row is removed with WHERE or HAVING, or skipped by counting `guest`. `COUNT(guest)` on the table counts the five non-NULL values, repeats included."
+  },
+  {
+    "id": 3,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "The table `staff` holds these rows.\n| id | name | dept | pay |\n| --- | --- | --- | --- |\n| 1 | Amara | Lab | 52 |\n| 2 | Kenji | Ops | 47 |\n| 3 | Lucia | Lab | 61 |\n| 4 | Tariq | Sales | 39 |\n| 5 | Ingrid | Ops | 55 |\n| 6 | Mateo | Design | 44 |\nLook at this query.\n```sql\nSELECT dept FROM staff GROUP BY dept HAVING COUNT(*) >= 2\n```\nWhich of these queries return exactly the same rows as it on this data? The order of the rows does not matter.",
+    "options": [
+      "`SELECT DISTINCT dept FROM staff s WHERE EXISTS (SELECT 1 FROM staff t WHERE t.dept = s.dept AND t.id <> s.id)`",
+      "`SELECT dept FROM staff GROUP BY dept HAVING COUNT(DISTINCT dept) >= 2`",
+      "`SELECT dept FROM staff WHERE COUNT(*) >= 2 GROUP BY dept`",
+      "`SELECT DISTINCT dept FROM staff`",
+      "`SELECT DISTINCT a.dept FROM staff a JOIN staff b ON a.dept = b.dept AND a.id <> b.id`"
+    ],
+    "answer": [
+      0,
+      4
+    ],
+    "explanation": "The query lists departments with at least two staff: Lab and Ops. The self-join and the EXISTS query both keep a department only when a second person shares it. An aggregate is not allowed in WHERE, `COUNT(DISTINCT dept)` is 1 inside every group, and plain DISTINCT lists all four departments."
+  },
+  {
+    "id": 4,
+    "kind": "multi",
+    "difficulty": 3,
+    "text": "The table `score` holds these rows.\n| player | pts |\n| --- | --- |\n| Ravi | 88 |\n| Chloe | 95 |\n| Musa | 88 |\n| Yara | 72 |\n| Jonas | 88 |\n| Leila | 60 |\nWhich statements about the result of this query are true?\n```sql\nSELECT player,\n       RANK()       OVER (ORDER BY pts DESC) AS rk,\n       DENSE_RANK() OVER (ORDER BY pts DESC) AS dr\nFROM score\n```",
+    "options": [
+      "Leila has rk = 4",
+      "Yara has rk = 5 and dr = 3",
+      "Three rows have rk = 2",
+      "rk and dr are equal in exactly four rows",
+      "The largest dr in the result is 6",
+      "No row has rk = 3"
+    ],
+    "answer": [
+      1,
+      2,
+      3,
+      5
+    ],
+    "explanation": "Chloe gets 1 and 1. The three players on 88 share rank 2; RANK then jumps to 5 for Yara and 6 for Leila, while DENSE_RANK goes on with 3 and 4. So rk skips 3 and 4, the largest dr is 4, and the two columns agree only for Chloe and the three tied players."
+  },
+  {
+    "id": 5,
+    "kind": "multi",
+    "difficulty": 1,
+    "text": "Which of these values of `name` satisfy the condition `name LIKE '_a%'`?",
+    "options": [
+      "Tia",
+      "Ma",
+      "Sam",
+      "Ana",
+      "Dara",
+      "Clara"
+    ],
+    "answer": [
+      1,
+      2,
+      4
+    ],
+    "explanation": "`_` stands for exactly one character and `%` for any run of characters, even none, so the pattern asks for an `a` in the second place. Dara, Sam and Ma have it; in Ana, Clara and Tia the second letter is n, l and i."
+  },
+  {
+    "id": 6,
+    "kind": "multi",
+    "difficulty": 1,
+    "text": "The six rows of table `item` have these values in the column `tag`: red, blue, red, green, blue, red. Which of these queries return exactly the same rows as `SELECT DISTINCT tag FROM item`? The order of the rows does not matter.",
+    "options": [
+      "`SELECT tag, COUNT(*) FROM item GROUP BY tag`",
+      "`SELECT tag FROM item UNION SELECT tag FROM item`",
+      "`SELECT tag FROM item GROUP BY tag`",
+      "`SELECT ALL tag FROM item`",
+      "`SELECT tag FROM item INTERSECT SELECT tag FROM item`",
+      "`SELECT tag FROM item UNION ALL SELECT tag FROM item`"
+    ],
+    "answer": [
+      1,
+      2,
+      4
+    ],
+    "explanation": "DISTINCT returns red, blue and green once each. GROUP BY, UNION and INTERSECT all remove duplicates, so each gives the same three rows. UNION ALL returns twelve rows, `SELECT ALL` keeps all six, and adding `COUNT(*)` adds a second column."
+  },
+  {
+    "id": 7,
+    "kind": "multi",
+    "difficulty": 3,
+    "text": "The table `account` holds these rows; `spend` is never NULL.\n| id | tier | spend |\n| --- | --- | --- |\n| 1 | basic | 20 |\n| 2 | plus | 80 |\n| 3 | basic | 35 |\n| 4 | pro | 120 |\n| 5 | plus | 45 |\n| 6 | pro | 95 |\n| 7 | basic | 10 |\nLook at this query.\n```sql\nSELECT tier, SUM(CASE WHEN spend > 50 THEN 1 ELSE 0 END)\nFROM account\nGROUP BY tier\n```\nWhich of these queries return exactly the same rows as it on this data? The order of the rows does not matter.",
+    "options": [
+      "`SELECT tier, COUNT(*) FROM account WHERE spend > 50 GROUP BY tier`",
+      "`SELECT tier, COUNT(*) - COUNT(CASE WHEN spend > 50 THEN NULL ELSE 1 END) FROM account GROUP BY tier`",
+      "`SELECT tier, COUNT(*) FILTER (WHERE spend > 50) FROM account GROUP BY tier`",
+      "`SELECT tier, COUNT(CASE WHEN spend > 50 THEN 1 END) FROM account GROUP BY tier`",
+      "`SELECT tier, COUNT(CASE WHEN spend > 50 THEN 1 ELSE 0 END) FROM account GROUP BY tier`"
+    ],
+    "answer": [
+      1,
+      2,
+      3
+    ],
+    "explanation": "The query gives basic 0, plus 1 and pro 2. COUNT counts non-NULL values, so a CASE with no ELSE (NULL for small spenders), a FILTER clause, and \"all rows minus the small spenders\" give the same counts. With `ELSE 0` COUNT counts every row, and filtering in WHERE loses the basic tier, which has no row left to group."
+  },
+  {
+    "id": 8,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "The tables `client` and `invoice` hold these rows.\nTable `client`:\n| id | name |\n| --- | --- |\n| 1 | Ines |\n| 2 | Kwame |\n| 3 | Sven |\n| 4 | Mira |\nTable `invoice`:\n| id | client_id |\n| --- | --- |\n| 20 | 1 |\n| 21 | 3 |\n| 22 | 1 |\n| 23 | 3 |\n| 24 | 3 |\nLook at this query.\n```sql\nSELECT name FROM client WHERE id IN (SELECT client_id FROM invoice)\n```\nWhich of these queries return exactly the same rows as it on this data, each row the same number of times? The order of the rows does not matter.",
+    "options": [
+      "`SELECT DISTINCT c.name FROM client c JOIN invoice i ON i.client_id = c.id`",
+      "`SELECT c.name FROM client c JOIN (SELECT DISTINCT client_id FROM invoice) AS d ON d.client_id = c.id`",
+      "`SELECT c.name FROM client c LEFT JOIN invoice i ON i.client_id = c.id GROUP BY c.name`",
+      "`SELECT name FROM client c WHERE EXISTS (SELECT 1 FROM invoice i WHERE i.client_id = c.id)`",
+      "`SELECT c.name FROM client c JOIN invoice i ON i.client_id = c.id`"
+    ],
+    "answer": [
+      0,
+      1,
+      3
+    ],
+    "explanation": "The IN query returns Ines and Sven once each. A plain join repeats a client once per invoice (Ines twice, Sven three times), so it needs DISTINCT, or a join to the distinct client ids. EXISTS tests each client once. The LEFT JOIN keeps all four clients, with or without invoices."
+  },
+  {
+    "id": 9,
+    "kind": "multi",
+    "difficulty": 1,
+    "text": "A SELECT statement is evaluated in a fixed logical order. Which of these are worked out before the expressions in the SELECT list are computed?",
+    "options": [
+      "The GROUP BY clause",
+      "The WHERE clause",
+      "The ORDER BY clause",
+      "The DISTINCT keyword",
+      "The HAVING clause",
+      "The FROM clause"
+    ],
+    "answer": [
+      0,
+      1,
+      4,
+      5
+    ],
+    "explanation": "The logical order is FROM, WHERE, GROUP BY, HAVING, then the SELECT list, then DISTINCT, and ORDER BY last. That is why ORDER BY can use a column alias from the SELECT list while WHERE cannot."
+  },
+  {
+    "id": 10,
+    "kind": "multi",
+    "difficulty": 3,
+    "text": "A shop has three tools, and `hire` has one row for every time a person hired a tool.\nTable `tool`:\n| id | name |\n| --- | --- |\n| 1 | saw |\n| 2 | drill |\n| 3 | plane |\nTable `hire`:\n| person | tool_id |\n| --- | --- |\n| Anan | 1 |\n| Anan | 2 |\n| Anan | 3 |\n| Bella | 1 |\n| Bella | 1 |\n| Bella | 2 |\n| Cyrus | 3 |\n| Dalia | 2 |\n| Dalia | 3 |\n| Dalia | 1 |\n| Dalia | 3 |\nLook at this query.\n```sql\nSELECT person FROM hire\nGROUP BY person\nHAVING COUNT(DISTINCT tool_id) = (SELECT COUNT(*) FROM tool)\n```\nWhich of these queries return exactly the same rows as it on this data? The order of the rows does not matter.",
+    "options": [
+      "`SELECT person FROM hire GROUP BY person HAVING COUNT(*) = (SELECT COUNT(*) FROM tool)`",
+      "`SELECT DISTINCT h.person FROM hire h WHERE NOT EXISTS (SELECT 1 FROM tool t WHERE NOT EXISTS (SELECT 1 FROM hire g WHERE g.person = h.person AND g.tool_id = t.id))`",
+      "`SELECT DISTINCT person FROM hire WHERE tool_id IN (SELECT id FROM tool)`",
+      "`SELECT person FROM hire GROUP BY person HAVING COUNT(*) >= (SELECT COUNT(*) FROM tool)`",
+      "`SELECT DISTINCT h.person FROM hire h WHERE NOT EXISTS (SELECT id FROM tool EXCEPT SELECT g.tool_id FROM hire g WHERE g.person = h.person)`"
+    ],
+    "answer": [
+      1,
+      4
+    ],
+    "explanation": "The query finds the people who have hired every tool: Anan and Dalia. \"No tool exists that this person has not hired\", written with a double NOT EXISTS or with EXCEPT, says the same. `COUNT(*)` counts repeat hires, so `= 3` wrongly accepts Bella (saw, saw, drill) and drops Dalia (four hires), and `>= 3` accepts Bella as well; the IN test keeps everyone."
+  }
+]

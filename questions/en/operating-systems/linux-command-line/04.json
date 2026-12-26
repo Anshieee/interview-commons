@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "`colors.txt` holds five lines, in this order: `red`, `green`, `blue`, `black`, `white`. What does `head -n 2 colors.txt` print?",
+    "options": [
+      "`red` only",
+      "`red` then `green`",
+      "`green` then `blue`",
+      "`black` then `white`"
+    ],
+    "answer": 1,
+    "explanation": "`head -n 2` prints the first two lines of the file."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "The current directory holds the file `app.log` and a directory `logs`, which holds `db.log` and `web.log`. Tariq forgets the quotes:\n```bash\nfind . -name *.log\n```\nWhat is printed?",
+    "options": [
+      "Only `./logs/db.log` and `./logs/web.log`",
+      "All three `.log` files",
+      "Nothing, because `find` rejects a pattern without quotes",
+      "Only `./app.log`"
+    ],
+    "answer": 3,
+    "explanation": "The shell expands `*.log` before `find` starts, and in the current directory it matches `app.log`. `find` is therefore asked for the exact name `app.log`, which the two files in `logs` do not have."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "`queue.txt` holds the five lines `a`, `b`, `c`, `d`, `e`. With GNU `head`, what does this print?\n```bash\nhead -n -2 queue.txt\n```",
+    "options": [
+      "`a`, `b` and `c`",
+      "`d` and `e`",
+      "`a` and `b`",
+      "An error: the number of lines cannot be negative"
+    ],
+    "answer": 0,
+    "explanation": "In GNU `head`, a minus sign before the number means \"everything except the last so many lines\", so the last two of the five are left out."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A script has mode 764. What is its mode after this command?\n```bash\nchmod a=r script.sh\n```",
+    "options": [
+      "400: only the owner can read",
+      "444: everyone can read and nothing more",
+      "774: read is added wherever it was missing",
+      "764: everyone could already read, so nothing changes"
+    ],
+    "answer": 1,
+    "explanation": "`=` sets the permissions to exactly what follows and clears the rest, and `a` means owner, group and others. All three are left with read only: 444."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "`todo.txt` holds three lines: `buy milk`, `call bank`, `buy stamps`. What does `grep -n bank todo.txt` print?",
+    "options": [
+      "`2:call bank`",
+      "`1`",
+      "`todo.txt:call bank`",
+      "`call bank`"
+    ],
+    "answer": 0,
+    "explanation": "`-n` puts the line number and a colon in front of each matching line. The only match is line 2."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Rahim is in an empty directory and runs:\n```bash\nmkdir logs/2024/jan\n```\nWhat is the result?",
+    "options": [
+      "Only `logs` is created",
+      "`logs` and `logs/2024` are created, then an error is printed for `jan`",
+      "An error, and nothing is created, because `logs/2024` does not exist",
+      "All three directories are created, one inside the other"
+    ],
+    "answer": 2,
+    "explanation": "Without `-p`, `mkdir` creates only the last name on the path and needs its parent to exist already, so it fails and makes nothing."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "`hello.sh` holds a correct shell script and has mode 644. What happens with each of these?\n```bash\n./hello.sh\nbash hello.sh\n```",
+    "options": [
+      "The first runs the script; the second fails",
+      "Both fail with \"Permission denied\"",
+      "The first fails with \"Permission denied\"; the second runs the script",
+      "Both run the script"
+    ],
+    "answer": 2,
+    "explanation": "Running a file by its path needs execute permission, which mode 644 does not give. `bash hello.sh` only has to read the file, and the owner, group and others can all read it."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this print?\n```bash\nn=1\n(n=2)\necho $n\n```",
+    "options": [
+      "`1`",
+      "`2`",
+      "`12`",
+      "An empty line"
+    ],
+    "answer": 0,
+    "explanation": "Round brackets run their commands in a subshell, a separate copy of the shell. The change to `n` is made in the copy and is lost when the subshell ends."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Which words appear on the screen?\n```bash\nfalse || echo left && echo right\n```",
+    "options": [
+      "`right` only",
+      "Neither word",
+      "`left` then `right`",
+      "`left` only"
+    ],
+    "answer": 2,
+    "explanation": "`&&` and `||` have equal rank and are read left to right. `false` fails, so `||` runs `echo left`; that succeeds, so `&&` runs `echo right`."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "`tags.txt` holds six lines: `go`, `rust`, `go`, `c`, `rust`, `go`. How many lines does `sort -u tags.txt` print?",
+    "options": [
+      "1",
+      "6",
+      "2",
+      "3"
+    ],
+    "answer": 3,
+    "explanation": "`sort -u` sorts and keeps one copy of each different line: `c`, `go`, `rust`."
+  }
+]

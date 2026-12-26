@@ -1,0 +1,65 @@
+[
+  {
+    "id": 1,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "A recursive algorithm does linear work and then recurses on only one half of its input, so T(n) = T(n/2) + n. What is its running time?",
+    "explanation": "Unrolling it gives n plus n over 2 plus n over 4 and so on, a geometric series that adds up to less than 2n, so the running time is O(n), not O(n log n). The difference from merge sort is that merge sort recurses on both halves, so every level of the recursion does n work across log n levels. Here each level does half as much work as the one above, so the first level dominates. In master theorem terms, a is 1, b is 2 and f(n) is n, which falls in the case where the top-level work wins. Average-case quickselect follows the same pattern, which is why it finds the median in linear time."
+  },
+  {
+    "id": 2,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "What is the time complexity of two nested loops where the inner loop runs i times on the i-th pass of the outer loop?",
+    "explanation": "The inner loop runs 1, then 2, then 3, and so on up to n times, so the total work is 1 + 2 + ... + n, which equals n times (n + 1) over 2. That is about half of n squared, and after dropping constants it is still O(n squared). A common mistake is to think that because the inner loop is shorter on average the complexity falls to O(n log n). The loops only become O(n log n) if, for example, the inner loop halves or doubles its counter instead of counting up by one."
+  },
+  {
+    "id": 3,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Explain to a junior why a two-pointer or sliding-window loop with an inner while loop is still O(n), not O(n squared).",
+    "explanation": "Looking at the code, there is a for loop with a while loop inside, so it is tempting to say O(n squared). But what matters is how many times the inner loop body runs in total over the whole program. In a sliding window the left pointer only moves forward and can never pass the end, so across all iterations it moves at most n times. The outer loop moves the right pointer n times, so the total work is at most 2n steps, which is O(n). This style of counting the total moves rather than multiplying the loops is called amortised analysis, and saying it aloud is how you convince an interviewer that your nested-looking loop is linear."
+  },
+  {
+    "id": 4,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "How would you explain the time and space complexity of your solution aloud?",
+    "explanation": "I name what n means first, for example the length of the array, and if there are two inputs I use two letters such as n and m instead of mixing them. Then I point to the parts of the code that cost the most: one pass over the array is O(n), sorting is O(n log n), and a hash map lookup is O(1) on average. I add the costs of the steps one after another and multiply the costs of nested loops. For space I count only the extra memory I allocate, such as a hash map that can grow to n entries, and I mention the recursion stack if the solution is recursive. I finish with one sentence, such as O(n log n) time because of the sort and O(n) extra space for the map."
+  },
+  {
+    "id": 5,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is the difference between Big-O, Big-Omega and Big-Theta?",
+    "explanation": "Big-O gives an upper bound on growth: the function grows no faster than the bound, up to a constant factor, for large inputs. Big-Omega gives a lower bound: it grows at least that fast. Big-Theta means both hold, so the bound is tight. These describe functions, not cases, so you can say the worst case of quicksort is Theta(n squared) and its best case is Theta(n log n). In everyday talk people often say Big-O when they mean a tight bound."
+  },
+  {
+    "id": 6,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "Your solution loops over one array of length n and another of length m. Why should you not simply call it O(n)?",
+    "explanation": "If the two inputs can have very different sizes, merging them into one letter hides important information. Iterating over both separately costs O(n plus m), while comparing every element of one with every element of the other costs O(n times m). For example, checking 10 search words against a dictionary of a million words is fine in O(n plus m) with a hash set, but O(n times m) means ten million comparisons. Using two variables also guides choices: if one input is always small, an approach that is linear in the large one and slower in the small one may be fine. So I name each input and keep both in the bound."
+  },
+  {
+    "id": 7,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "Why is the plain recursive Fibonacci function so slow, and how do you fix it?",
+    "explanation": "The recursive version computes fib(n) by calling fib(n - 1) and fib(n - 2), and each of those calls splits again, so the same values are computed over and over. The number of calls grows exponentially, roughly like 1.6 to the power n. Storing each result the first time it is computed, or building up from fib(0) and fib(1) in a loop, makes it O(n) time, and the loop version needs only O(1) space. This is the classic example of overlapping subproblems that dynamic programming removes."
+  },
+  {
+    "id": 8,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "The DP solution for 0/1 knapsack runs in O(n times W). Why is that not considered a polynomial-time algorithm?",
+    "explanation": "Complexity is measured against the size of the input in bits, not against the numeric values in it. The capacity W takes only about log W bits to write down, so O(n times W) is actually exponential in the length of that number. If W is one billion, the table has a billion columns even though W was given as just ten digits. Such an algorithm is called pseudo-polynomial: it is fast when the numbers are small but blows up when they are large. This is consistent with knapsack being NP-hard, and for large weights you switch to other methods such as branch and bound or approximation schemes."
+  },
+  {
+    "id": 9,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is the difference between amortized O(1) and average-case O(1)?",
+    "explanation": "Average-case cost is an expectation over random inputs or random choices, so an unlucky input can still be slow every single time; a hash table lookup is average O(1) but can be O(n) on many colliding keys. Amortized cost is a guarantee over any sequence of operations: some single operations are expensive, but the total for m operations is at most m times the amortized bound. Appending to a dynamic array is the classic example, because an occasional O(n) resize is paid for by the many cheap appends before it. So amortized analysis involves no probability at all. The catch is that one individual amortized operation can still be slow, which matters in real-time code where a sudden pause is not acceptable."
+  }
+]

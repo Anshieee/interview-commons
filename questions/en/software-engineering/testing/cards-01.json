@@ -1,0 +1,72 @@
+[
+  {
+    "id": 1,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Explain to a junior the difference between line coverage and branch coverage, with an example.",
+    "explanation": "Line coverage counts which lines ran during the tests, while branch coverage counts whether each decision went both ways, true and false. Suppose a function has one line that says if the order total is above 5000 then apply a discount, and then returns the total. A single test with a total of 6000 runs every line, so line coverage is 100 percent. But the case where the total is 5000 or less, which skips the discount, was never tested, so branch coverage is only 50 percent. Branch coverage is therefore the stricter and more useful number, because bugs often hide in the path where a condition is false. Even full branch coverage does not prove the assertions are good, it only shows which paths were executed."
+  },
+  {
+    "id": 2,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Tests that share one database sometimes fail depending on the order they run. How do you keep them isolated?",
+    "explanation": "The root cause is shared state: one test leaves rows behind or changes data that another test expects to be different. A common fix is to run each test inside a database transaction and roll it back at the end, so nothing persists. Another is to create the data each test needs inside the test itself, with unique values, instead of relying on a shared seed. For parallel runs, each worker can get its own schema or a fresh container database. Running tests in random order in CI is a good way to expose hidden dependencies early."
+  },
+  {
+    "id": 3,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "For a frontend and a backend owned by different teams, compare consumer-driven contract tests with end-to-end tests.",
+    "explanation": "An end-to-end test runs the real frontend against the real backend in a shared environment, which proves the whole flow works but is slow, breaks for reasons unrelated to the change, and needs every service deployed together. A consumer-driven contract test, with a tool like Pact, records what the frontend sends and expects in each request, and the backend's build checks that it still meets those expectations. Contract tests run in seconds, need no shared environment, and tell the backend team before release that a change, such as renaming a field, would break a consumer. Their limit is that they check only the shape of messages, not business behaviour across many services. Most teams use many contract tests and a small number of end-to-end tests for the most important user journeys."
+  },
+  {
+    "id": 4,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "For test data, would you use factory functions that build objects in each test, or one shared seed file loaded before all tests? What does each cost?",
+    "explanation": "A shared seed file is quick to start with: you load a set of users and orders once and every test uses them. Its cost appears later, because tests start to depend on rows they did not create, and changing one record to suit a new test silently breaks three old ones. Factory functions, such as a make_user helper with sensible defaults, let each test create exactly what it needs and override only the fields it cares about, so the test shows its own setup. The cost of factories is some extra time to create data in every test and a little more code to maintain. I would use factories for most tests and keep a shared seed only for read-only reference data, such as the list of districts or currencies, that no test changes."
+  },
+  {
+    "id": 5,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "What is the difference between smoke testing and sanity testing?",
+    "explanation": "Smoke testing is a quick, broad check after a new build or deployment that the most important functions work at all, such as the app starting, the home page loading and login succeeding. If the smoke test fails, the build is rejected before any deeper testing is spent on it. Sanity testing is a quick, narrow check after a small change or bug fix that the specific area changed now behaves correctly. Both are shallow by design and do not replace full regression testing."
+  },
+  {
+    "id": 6,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Your project has 90 percent code coverage, yet a serious bug reached production. How can that happen, and what would you add?",
+    "explanation": "Coverage only says that a line ran during some test, not that any test checked its result or tried the input that breaks it. A test can call a function and assert almost nothing, and a branch can be covered with one easy value while the failing value, such as an empty list or a negative amount, is never tried. Bugs also live between units, in how services, the database and configuration fit together, which unit coverage does not measure. I would first write a test that reproduces this exact bug, then look at the class of input it came from and add boundary cases, and add an integration test for the path where it happened. Mutation testing or reviewing what the assertions really check tells you more about test quality than the coverage number."
+  },
+  {
+    "id": 7,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "What is the difference between fuzzing and property-based testing, and when would you choose fuzzing?",
+    "explanation": "Both generate many inputs automatically instead of relying on hand-picked examples. Property-based testing generates structured values, such as lists of integers, and checks a rule you state, for example that sorting a list twice gives the same result as sorting it once; when it finds a failure it shrinks it to a small example. Fuzzing feeds huge numbers of random or mutated raw inputs, often bytes, into a program and mostly watches for crashes, hangs or memory errors, and coverage-guided fuzzers keep inputs that reach new code paths. I would choose fuzzing for code that parses untrusted input, such as an image decoder, a file upload handler or a network protocol, because security bugs live there. Property-based testing fits better for business logic where you can state what correct output looks like."
+  },
+  {
+    "id": 8,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "What makes a good unit test? Explain the arrange, act, assert structure.",
+    "explanation": "A good unit test checks one behaviour, has a name that says what it expects, runs in milliseconds and gives the same result every time. Arrange, act, assert is a simple layout for writing it. In the arrange part you set up the inputs and objects, in the act part you call the one thing being tested, and in the assert part you check the result. For example, arrange a cart with two items worth USD 100 each, act by calling total, and assert that it returns 200. Keeping these three parts clear makes tests easy to read, and a test that needs many acts or asserts is usually testing too much."
+  },
+  {
+    "id": 9,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Your code runs SQL queries. Would you test it against a mocked database or a real database running in a container, and why?",
+    "explanation": "Mocking the database is fast and simple, but it only checks that your code sent the call you expected, not that the SQL is valid or returns the right rows. Bugs in queries, joins, constraints and transactions pass right through a mock. Starting a real database of the same version in a container, for example with Testcontainers, catches those bugs because the real engine runs the query. The cost is a few seconds of startup and some setup to reset data between tests. A common balance is to mock the data layer in pure business-logic tests and to test the data layer itself against a real database."
+  },
+  {
+    "id": 10,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Your tests share setup through a BaseTest class that every test extends. Would you keep that or switch to helper objects or fixtures? Why?",
+    "explanation": "A base test class is quick to start with, but it tends to grow into a pile of setup that every test inherits whether it needs it or not, which makes tests slow and hard to understand. A reader must jump to the base class, and sometimes a chain of base classes, to see what state exists before the test runs. Helper objects, builders for test data, or fixtures that each test asks for explicitly keep the setup visible and give each test only what it uses. They can also be combined freely, while a class can extend only one base. I keep a base class only for truly universal things, such as starting a test database, and move everything else into composable helpers."
+  }
+]

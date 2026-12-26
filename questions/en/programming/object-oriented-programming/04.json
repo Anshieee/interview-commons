@@ -1,0 +1,156 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A `Tram` object is assigned to a variable of type `Vehicle`. What do the last two lines print?\n```java\nclass Vehicle {\n    String describe() { return \"vehicle\"; }\n}\nclass Tram extends Vehicle {\n    @Override\n    String describe() { return \"tram\"; }\n}\n\nVehicle v = new Tram();\nSystem.out.println(v.describe());\n```",
+    "options": [
+      "`tram`",
+      "Nothing: they do not compile, because `v` is declared as a `Vehicle`",
+      "`vehicle`",
+      "Nothing: a `ClassCastException` is thrown"
+    ],
+    "answer": 0,
+    "explanation": "The object is a `Tram`, and an overridden instance method is chosen by the class of the object at run time, not by the declared type of the variable."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Both classes declare a static method `label()` and an instance method `kind()`. What does the last line print?\n```java\nclass Courier {\n    static String label() { return \"Courier\"; }\n    String kind() { return \"courier\"; }\n}\nclass BikeCourier extends Courier {\n    static String label() { return \"Bike\"; }\n    @Override\n    String kind() { return \"bike\"; }\n}\n\nCourier c = new BikeCourier();\nSystem.out.println(c.label() + \" \" + c.kind());\n```",
+    "options": [
+      "`Courier bike`",
+      "`Bike bike`",
+      "`Courier courier`",
+      "`Bike courier`"
+    ],
+    "answer": 0,
+    "explanation": "A static method is hidden, not overridden, so `c.label()` is bound at compile time to the declared type `Courier`. The instance method `kind()` is dispatched to the real object, a `BikeCourier`."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "The static field `made` is initialised by calling `start()`, which reads another static field declared further down. What is printed?\n```java\nclass Counter {\n    static int made = start();\n    static int step = 5;\n    static int start() { return step * 2; }\n}\n\nSystem.out.println(Counter.made + \" \" + Counter.step);\n```",
+    "options": [
+      "`10 5`",
+      "Nothing: `Counter` does not compile, because `start()` reads `step` above its declaration",
+      "`0 5`",
+      "`0 0`"
+    ],
+    "answer": 2,
+    "explanation": "Static initialisers run from top to bottom. When `start()` runs, `step` still holds its default 0, so `made` becomes 0; only then is 5 assigned to `step`. Reading a later field through a method is legal."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "`Sensor` declares an `equals` method whose parameter is a `Sensor`, not an `Object`. What do the comparisons print?\n```java\nclass Sensor {\n    final int id;\n    Sensor(int id) { this.id = id; }\n    public boolean equals(Sensor other) { return other.id == id; }\n}\n\nSensor a = new Sensor(3);\nObject b = new Sensor(3);\nSystem.out.println(a.equals(b) + \" \" + a.equals((Sensor) b));\n```",
+    "options": [
+      "`true false`",
+      "`false true`",
+      "`false false`",
+      "`true true`"
+    ],
+    "answer": 1,
+    "explanation": "`equals(Sensor)` overloads `Object.equals(Object)` and does not override it. With an argument declared as `Object` the inherited identity test runs and gives false; with the cast, `equals(Sensor)` runs and compares the ids."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "The superclass constructor calls a method that the subclass overrides.\n```java\nclass Form {\n    Form() { init(); }\n    void init() { System.out.print(\"form\"); }\n}\nclass Survey extends Form {\n    int pages = 4;\n    @Override\n    void init() { System.out.print(pages); }\n}\n```\nWhat does the statement `new Survey();` print?",
+    "options": [
+      "`form`",
+      "Nothing: a `NullPointerException` is thrown",
+      "`0`",
+      "`4`"
+    ],
+    "answer": 2,
+    "explanation": "The `Form` constructor runs before `Survey`'s field initialisers, and its call to `init()` is dispatched to `Survey.init()`. At that moment `pages` still holds its default value 0; it becomes 4 only afterwards."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "`Watch` implements two interfaces whose default methods clash, and settles the clash itself.\n```java\ninterface Clock {\n    default String label() { return \"clock\"; }\n}\ninterface Timer {\n    default String label() { return \"timer\"; }\n}\nclass Watch implements Clock, Timer {\n    @Override\n    public String label() {\n        return Timer.super.label() + \"+\" + Clock.super.label();\n    }\n}\n```\nWhat does `System.out.println(new Watch().label());` print?",
+    "options": [
+      "`clock+timer`",
+      "Nothing: `label()` calls itself until a `StackOverflowError`",
+      "`timer+clock`",
+      "Nothing: `Timer.super.label()` is not valid Java, so `Watch` does not compile"
+    ],
+    "answer": 2,
+    "explanation": "The form `InterfaceName.super.method()` calls the default method of one named superinterface. The result is \"timer\", then \"+\", then \"clock\"."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "The subclass `Attic` declares a field with the same name as a field of `Floor`, and overrides the getter. What is printed?\n```java\nclass Floor {\n    int height = 1;\n    int getHeight() { return height; }\n}\nclass Attic extends Floor {\n    int height = 2;\n    @Override\n    int getHeight() { return height; }\n}\n\nFloor f = new Attic();\nSystem.out.println(f.height + \" \" + f.getHeight());\n```",
+    "options": [
+      "`2 2`",
+      "`1 1`",
+      "`2 1`",
+      "`1 2`"
+    ],
+    "answer": 3,
+    "explanation": "Fields are not overridden, only hidden: `f.height` is resolved by the declared type `Floor` and gives 1. The method call is dispatched to `Attic`, which reads its own field and returns 2."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Which statement about this code is true?\n```java\nclass Fruit {\n    Fruit copy() { return new Fruit(); }\n}\nclass Mango extends Fruit {\n    @Override\n    Mango copy() { return new Mango(); }\n}\n```",
+    "options": [
+      "It does not compile: an overriding method must have exactly the same return type",
+      "It compiles, but `Mango.copy()` overloads `Fruit.copy()` instead of overriding it",
+      "It does not compile: `@Override` cannot be put on a method that returns an object",
+      "It compiles: an overriding method may return a subtype of the original return type"
+    ],
+    "answer": 3,
+    "explanation": "Java allows a covariant return type: since `Mango` is a subtype of `Fruit`, `Mango copy()` is a valid override of `Fruit copy()`."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What is the result of compiling this code?\n```java\ninterface Walker {\n    default String move() { return \"walk\"; }\n}\ninterface Swimmer {\n    default String move() { return \"swim\"; }\n}\nclass Duck implements Walker, Swimmer { }\n```",
+    "options": [
+      "It compiles; `new Duck().move()` returns \"swim\", from the interface listed last",
+      "A compile error: `Duck` inherits two unrelated defaults for `move()` and must override it",
+      "It compiles; `new Duck().move()` returns \"walk\", from the interface listed first",
+      "It compiles, but calling `move()` on a `Duck` throws an exception"
+    ],
+    "answer": 1,
+    "explanation": "When two unrelated interfaces supply a default method with the same signature, Java does not choose between them. The class must override the method itself."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Why does this class fail to compile?\n```java\nclass Kite {\n    abstract void fly();\n}\n```",
+    "options": [
+      "A class that declares an abstract method must itself be declared `abstract`",
+      "An abstract method needs an empty body, `{ }`",
+      "The word `abstract` may be used only inside an interface",
+      "An abstract method must be declared `public`"
+    ],
+    "answer": 0,
+    "explanation": "Only an abstract class may contain abstract methods, because a concrete class could be instantiated with a method that has no body."
+  },
+  {
+    "id": 11,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "An abstract class and its concrete subclass each have a constructor. What is printed?\n```java\nabstract class Tool {\n    Tool() { System.out.print(\"tool \"); }\n    abstract void use();\n}\nclass Saw extends Tool {\n    Saw() { System.out.print(\"saw \"); }\n    @Override\n    void use() { System.out.print(\"cut \"); }\n}\n\nTool t = new Saw();\nt.use();\n```",
+    "options": [
+      "Nothing: it does not compile, because an abstract class cannot have a constructor",
+      "`saw tool cut`",
+      "`tool saw cut`",
+      "`saw cut`"
+    ],
+    "answer": 2,
+    "explanation": "An abstract class can have a constructor; it runs when a subclass object is created, before the subclass constructor body. Then `use()` runs the implementation in `Saw`."
+  }
+]

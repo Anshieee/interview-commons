@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "An object with a getter is copied with spread. What does this print?\n```js\nconst src = {\n  base: 3,\n  get triple() {\n    return this.base * 3;\n  },\n};\nconst copy = { ...src };\ncopy.base = 10;\nconsole.log(copy.triple, src.triple);\n```",
+    "options": [
+      "9 9",
+      "30 30",
+      "undefined 9",
+      "30 9"
+    ],
+    "answer": 0,
+    "explanation": "Spread reads each property and copies the value it gets, so `copy.triple` is the plain number 9, not a getter. Changing `copy.base` afterwards does not change it, and `src` is untouched."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "`nap` logs its tag when its timer fires. What is logged, in order?\n```js\nconst nap = (ms, tag) =>\n  new Promise((done) =>\n    setTimeout(() => {\n      console.log(tag);\n      done();\n    }, ms)\n  );\nasync function main() {\n  await nap(20, 'x');\n  await nap(20, 'y');\n  console.log('z');\n}\nmain();\nnap(30, 'w');\n```",
+    "options": [
+      "x, y, z, w",
+      "x, y, w, z",
+      "y, x, z, w",
+      "x, w, y, z"
+    ],
+    "answer": 3,
+    "explanation": "The second `nap` in `main` is not started until the first has finished, so `y` fires at about 20 + 20 = 40 ms. `x` fires at 20 ms and `w` at 30 ms, giving x, w, y and then z."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this print?\n```js\nclass Ticket {\n  static issued = 0;\n  id = ++Ticket.issued;\n}\nconst a = new Ticket();\nconst b = new Ticket();\nconsole.log(a.id, b.id, Ticket.issued, a.issued);\n```",
+    "options": [
+      "1 2 2 2",
+      "1 1 1 undefined",
+      "1 2 2 undefined",
+      "0 1 2 undefined"
+    ],
+    "answer": 2,
+    "explanation": "The field initialiser runs once for each new object, raising the single static counter to 1 and then 2. A static field sits on the class, so `a.issued` is `undefined`."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Which order do the three letters appear in?\n```js\nsetTimeout(() => console.log('T'), 0);\nPromise.resolve().then(() => console.log('P'));\nconsole.log('S');\n```",
+    "options": [
+      "T, P, S",
+      "S, P, T",
+      "S, T, P",
+      "P, S, T"
+    ],
+    "answer": 1,
+    "explanation": "Synchronous code runs first (`S`). When the script ends, all microtasks run (`P`), and only then does the event loop take the timer task (`T`)."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "What number is logged?\n```js\nPromise.resolve(3)\n  .then((n) => n * 2)\n  .then((n) => n + 1)\n  .then((n) => console.log(n));\n```",
+    "options": [
+      "8",
+      "7",
+      "6",
+      "4"
+    ],
+    "answer": 1,
+    "explanation": "Each `then` receives what the one before it returned: 3 becomes 3 × 2 = 6, and 6 becomes 6 + 1 = 7."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "What does this print?\n```js\nPromise.resolve('fine')\n  .finally(() => {\n    throw new Error('cleanup failed');\n  })\n  .then((v) => console.log('value ' + v))\n  .catch((e) => console.log('error ' + e.message));\n```",
+    "options": [
+      "value fine, error cleanup failed",
+      "value fine",
+      "error cleanup failed",
+      "value undefined"
+    ],
+    "answer": 2,
+    "explanation": "`finally` passes the original result on only if its callback finishes normally. If the callback throws, the chain is rejected with that new error, so `then` is skipped and `catch` runs."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this print?\n```js\nclass Temp {\n  static fromF(f) {\n    return new Temp(((f - 32) * 5) / 9);\n  }\n  constructor(c) {\n    this.c = c;\n  }\n}\nconst t = Temp.fromF(212);\nconsole.log(t.c, typeof t.fromF, typeof Temp.fromF);\n```",
+    "options": [
+      "100 function function",
+      "100 function undefined",
+      "212 undefined function",
+      "100 undefined function"
+    ],
+    "answer": 3,
+    "explanation": "A static method belongs to the class itself, not to its instances, so `t.fromF` is `undefined`. The conversion gives (212 - 32) × 5 / 9 = 100."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "How many values does the Set hold?\n```js\nconst s = new Set([NaN, NaN, 0, -0, [1], [1]]);\nconsole.log(s.size);\n```",
+    "options": [
+      "4",
+      "6",
+      "5",
+      "3"
+    ],
+    "answer": 0,
+    "explanation": "A Set treats `NaN` as equal to itself and `0` as equal to `-0`, so those four values make two entries. The two arrays are different objects, which adds two more: 2 + 2 = 4."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "The object has a `toJSON` method. What string is printed?\n```js\nconst user = {\n  name: 'Tariq',\n  password: 'x9',\n  toJSON() {\n    return { name: this.name };\n  },\n};\nconsole.log(JSON.stringify({ user, n: 1 }));\n```",
+    "options": [
+      "`{\"name\":\"Tariq\",\"n\":1}`",
+      "`{\"user\":{\"name\":\"Tariq\"},\"n\":1}`",
+      "`{\"user\":{\"name\":\"Tariq\",\"password\":\"x9\"},\"n\":1}`",
+      "`{\"user\":{\"name\":\"Tariq\",\"password\":\"x9\",\"toJSON\":{}},\"n\":1}`"
+    ],
+    "answer": 1,
+    "explanation": "When a value has a `toJSON` method, `JSON.stringify` calls it and writes what it returns in place of the value, at any depth. Here that is an object with the name only."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What colour is logged?\n```js\nPromise.resolve('red')\n  .finally(() => 'blue')\n  .then((colour) => console.log(colour));\n```",
+    "options": [
+      "blue",
+      "undefined",
+      "red",
+      "Nothing is printed, because `finally` ends the chain"
+    ],
+    "answer": 2,
+    "explanation": "The value a `finally` callback returns is ignored: the promise it gives back settles with the original result. So `red` passes through to the `then`."
+  }
+]

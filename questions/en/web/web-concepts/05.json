@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A tutorial has to show the characters `<p>` to its readers as text, without starting a paragraph. How is that written in the HTML source?",
+    "options": [
+      "`<<p>>`",
+      "`%3Cp%3E`",
+      "`&lt;p&gt;`",
+      "`\\<p\\>`"
+    ],
+    "answer": 2,
+    "explanation": "`&lt;` and `&gt;` are the character references for `<` and `>`, so the parser shows them as text and does not read a tag."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this code log?\n```js\nconst u = new URL('https://example.com/search?q=red+shoes&size=42&size=43');\nconst p = u.searchParams;\nconsole.log(p.get('q'), p.get('size'), p.getAll('size').length);\n```",
+    "options": [
+      "`red shoes 42,43 1`",
+      "`red shoes 43 2`",
+      "`red+shoes 42 2`",
+      "`red shoes 42 2`"
+    ],
+    "answer": 3,
+    "explanation": "In a query string `+` stands for a space, so `q` is `red shoes`. `get` returns the first of several values that share a name, `42`, and `getAll` returns both of them."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Ingrid is reading `https://example.com/a/b.html?x=1#intro` and clicks `<a href=\"#refs\">References</a>`. What happens?",
+    "options": [
+      "The browser requests `https://example.com/a/b.html#refs` from the server, without the query string",
+      "The address becomes `https://example.com/a/b.html?x=1#refs` and the page scrolls to the element with the id `refs`; no request is sent",
+      "The browser requests `https://example.com/#refs`, because an address that starts with `#` is resolved from the root",
+      "The address becomes `https://example.com/a/b.html?x=1#intro#refs` and the page is loaded again"
+    ],
+    "answer": 1,
+    "explanation": "A link that is only a fragment keeps the path and the query and swaps the fragment. Since nothing else in the address changes, the browser moves within the document it already has."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Farid opens `https://example.com/help/faq?topic=billing#refunds`. Which path and query does the server receive in the request?",
+    "options": [
+      "`/help/faq#refunds`",
+      "`/help/faq?topic=billing#refunds`",
+      "`/help/faq?topic=billing`",
+      "`/help/faq`"
+    ],
+    "answer": 2,
+    "explanation": "The fragment, from the `#` on, stays in the browser, which uses it to scroll to the element with that id. The path and the query string are sent to the server."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A file named `annual report.pdf`, with a space in its name, sits in the folder `/files/`. Which `href` writes its address the way a URL requires?",
+    "options": [
+      "`/files/annual&nbsp;report.pdf`",
+      "`/files/annual+report.pdf`",
+      "`/files/annual\\ report.pdf`",
+      "`/files/annual%20report.pdf`"
+    ],
+    "answer": 3,
+    "explanation": "In a URL path a space is written as `%20`. A `+` means a space only inside a form-encoded query string; in a path it is a plain plus sign. `&nbsp;` and a backslash are not URL escapes."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "In the editor a page's text reads `café`, but the browser shows `cafÃ©`. What is the most likely cause?",
+    "options": [
+      "The file is saved as UTF-8, but the browser decodes it as a one-byte encoding such as Windows-1252",
+      "The font in use has no glyph for `é`",
+      "The `é` should have been written as `%C3%A9` in the HTML",
+      "The file is saved as Windows-1252, but the browser decodes it as UTF-8"
+    ],
+    "answer": 0,
+    "explanation": "In UTF-8 `é` is the two bytes C3 A9. Read as one byte per character they show as `Ã` and `©`. The fix is to declare the real encoding, for example with `<meta charset=\"utf-8\">`."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A page is saved in Windows-1252, where `é` is the single byte E9, but the server sends it with `Content-Type: text/html; charset=utf-8`. How does the browser show the word `café` when a space follows it?",
+    "options": [
+      "`caf�`: the lone byte E9 is not valid UTF-8, so a replacement character stands in for it",
+      "`cafÃ©`: the byte is shown as two characters",
+      "`café`: the browser works out the real encoding of each character",
+      "`caf`: an invalid byte is dropped without a trace"
+    ],
+    "answer": 0,
+    "explanation": "In UTF-8 the byte E9 opens a three-byte sequence and must be followed by two continuation bytes. A space is not one, so the decoder gives up on E9 and shows U+FFFD, the replacement character."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "On `https://store.example/shop/shoes/red/item.html`, Chiara clicks `<a href=\"../../bags/\">Bags</a>`. Which address opens?",
+    "options": [
+      "`https://store.example/bags/`",
+      "`https://store.example/shop/bags/`",
+      "`https://store.example/shop/shoes/bags/`",
+      "`https://store.example/shop/shoes/red/bags/`"
+    ],
+    "answer": 1,
+    "explanation": "The page's folder is `/shop/shoes/red/`. The first `..` climbs to `/shop/shoes/`, the second to `/shop/`, and `bags/` is added there."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "`https://example.com/blog/post.html` uses the stylesheet `https://example.com/assets/css/site.css`, in which one rule says `background: url(../img/paper.png);`. Where does the browser look for the picture?",
+    "options": [
+      "`https://example.com/blog/img/paper.png`",
+      "`https://example.com/img/paper.png`",
+      "`https://example.com/assets/img/paper.png`",
+      "`https://example.com/assets/css/img/paper.png`"
+    ],
+    "answer": 2,
+    "explanation": "A relative `url()` in a stylesheet is resolved against the stylesheet's own address, not the page's. From `/assets/css/`, `..` climbs to `/assets/`, which gives `/assets/img/paper.png`."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A page lives at `https://example.com/Docs/Read.html`. Which of these changes to the address may lead to a different resource, or to none at all?",
+    "options": [
+      "Writing the scheme in capitals, as `HTTPS`",
+      "Adding the default port, as `example.com:443`",
+      "Writing the host in capitals, as `EXAMPLE.COM`",
+      "Writing the path in small letters, as `/docs/read.html`"
+    ],
+    "answer": 3,
+    "explanation": "The scheme and the host are not case-sensitive, and 443 is already the port of `https`, so those three changes give the same address. The path is passed to the server as written, and a server may treat capital and small letters as different."
+  }
+]

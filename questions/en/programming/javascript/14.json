@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does the last `then` log?\n```js\nPromise.resolve(4)\n  .then((v) => {\n    v * 10;\n  })\n  .then((v) => console.log(v));\n```",
+    "options": [
+      "undefined",
+      "40",
+      "4",
+      "Nothing is printed"
+    ],
+    "answer": 0,
+    "explanation": "The first callback has a block body with no `return`, so it returns `undefined`, and that is the value the next `then` receives. The product 40 is worked out and thrown away."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this print?\n```js\nlet reads = 0;\nconst sensor = {\n  get value() {\n    reads++;\n    return reads * 10;\n  },\n};\nconst a = sensor.value;\nconst b = sensor.value;\nconsole.log(a, b, reads);\n```",
+    "options": [
+      "20 20 2",
+      "10 10 2",
+      "10 20 2",
+      "10 10 1"
+    ],
+    "answer": 2,
+    "explanation": "The getter's result is not stored: it runs again on every read. The first read gives 1 × 10 and the second 2 × 10, and `reads` ends at 2."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "The child constructor touches `this` before calling `super()`. What is logged, in order?\n```js\nclass Base {\n  constructor() {\n    this.kind = 'base';\n  }\n}\nclass Child extends Base {\n  constructor() {\n    try {\n      this.kind = 'child';\n    } catch (e) {\n      console.log(e.name);\n    }\n    super();\n  }\n}\nconsole.log(new Child().kind);\n```",
+    "options": [
+      "TypeError, base",
+      "child",
+      "ReferenceError, base",
+      "ReferenceError, child"
+    ],
+    "answer": 2,
+    "explanation": "In a class that extends another, `this` does not exist until `super()` has run, and using it earlier throws a `ReferenceError`. After the error is caught, `super()` creates the object and sets `kind` to `base`."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "What does this print?\n```js\nconst settings = { volume: 0, name: '', theme: null };\nconsole.log(settings.volume || 50, settings.volume ?? 50, settings.theme ?? 'light');\n```",
+    "options": [
+      "50 0 null",
+      "50 0 light",
+      "50 50 light",
+      "0 0 light"
+    ],
+    "answer": 1,
+    "explanation": "`||` falls back for any falsy value, so 0 is replaced by 50. `??` falls back only for `null` and `undefined`, so 0 is kept and `null` becomes `light`."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "What is logged, in order?\n```js\nsetTimeout(() => {\n  console.log('t1');\n  Promise.resolve().then(() => console.log('m1'));\n}, 0);\nsetTimeout(() => console.log('t2'), 0);\n```",
+    "options": [
+      "t1, t2, m1",
+      "m1, t1, t2",
+      "t2, t1, m1",
+      "t1, m1, t2"
+    ],
+    "answer": 3,
+    "explanation": "After each task the event loop empties the microtask queue before it takes the next task. The microtask queued by the first timer callback therefore runs before the second timer callback."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A Set is built from a string. What does this print?\n```js\nconst letters = new Set('banana');\nconsole.log(letters.size, [...letters].join(''));\n```",
+    "options": [
+      "3 abn",
+      "1 banana",
+      "6 banana",
+      "3 ban"
+    ],
+    "answer": 3,
+    "explanation": "A string is iterable character by character, so the Set receives b, a, n, a, n, a and keeps each letter once, in order of first appearance."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What two lines does this print?\n```js\nconst days = Object.freeze(['mon', 'tue']);\ntry {\n  days.push('wed');\n} catch (e) {\n  console.log(e.name);\n}\nconst more = [...days, 'wed'];\nconsole.log(days.length, more.length, Object.isFrozen(more));\n```",
+    "options": [
+      "`TypeError` then `2 3 true`",
+      "`2 3 false` only",
+      "`TypeError` then `2 3 false`",
+      "`3 4 false` only"
+    ],
+    "answer": 2,
+    "explanation": "`push` on a frozen array throws a `TypeError`, so `days` keeps its 2 items. Spreading it makes a new, ordinary array of 3 items that is not frozen."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What is the order of the four words?\n```js\nconst wait = (ms) => new Promise((r) => setTimeout(r, ms));\nasync function run() {\n  console.log('start');\n  await wait(20);\n  console.log('woke');\n}\nrun();\nsetTimeout(() => console.log('early'), 5);\nconsole.log('sync');\n```",
+    "options": [
+      "start, sync, early, woke",
+      "sync, start, early, woke",
+      "start, sync, woke, early",
+      "start, woke, sync, early"
+    ],
+    "answer": 0,
+    "explanation": "`start` prints during the call, and `await` then gives control back, so `sync` prints. The 5 ms timer fires before the 20 ms timer that lets `run` continue."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What two lines are printed?\n```js\nasync function check(age) {\n  if (age < 0) throw new RangeError('negative');\n  return age;\n}\ntry {\n  check(-4).catch((e) => console.log('async ' + e.name));\n  console.log('no sync throw');\n} catch (e) {\n  console.log('sync ' + e.name);\n}\n```",
+    "options": [
+      "async RangeError, no sync throw",
+      "no sync throw, async RangeError",
+      "sync RangeError",
+      "no sync throw, async Error"
+    ],
+    "answer": 1,
+    "explanation": "A `throw` inside an async function does not throw at the call site: it rejects the promise the function returns. The surrounding `try` sees nothing, and the `catch` method on the promise runs later as a microtask."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "What does this print?\n```js\nconst base = { n: 1 };\nconst frozen = Object.freeze(base);\nconsole.log(frozen === base, Object.isFrozen(base));\n```",
+    "options": [
+      "true false",
+      "true true",
+      "false false",
+      "false true"
+    ],
+    "answer": 1,
+    "explanation": "`Object.freeze` freezes the object it is given and returns that same object, not a frozen copy. So both names point to one object, and it is frozen."
+  }
+]

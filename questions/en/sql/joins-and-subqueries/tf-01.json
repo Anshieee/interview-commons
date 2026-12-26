@@ -1,0 +1,82 @@
+[
+  {
+    "id": 1,
+    "kind": "tf",
+    "difficulty": 3,
+    "text": "`Bill(id, amount)` holds (1, 100), (2, 50) and (3, 30). `Line(bill)` has three rows: two for bill 1 and one for bill 2. The query below returns 180, the total of the three bills.\n```sql\nSELECT SUM(b.amount)\nFROM Bill b\nJOIN Line l ON l.bill = b.id;\n```",
+    "answer": false,
+    "explanation": "It returns 250. The join repeats bill 1 once per line and drops bill 3, which has no line, so the sum is 100 + 100 + 50. Summing a parent's column after joining to its children counts it once per child."
+  },
+  {
+    "id": 2,
+    "kind": "tf",
+    "difficulty": 1,
+    "text": "If `Size` has 4 rows and `Colour` has 3 rows, the statement below produces 12 rows.\n```sql\nSELECT * FROM Size CROSS JOIN Colour;\n```",
+    "answer": true,
+    "explanation": "A cross join pairs every row of one table with every row of the other, with no condition, so the result has 4 × 3 = 12 rows."
+  },
+  {
+    "id": 3,
+    "kind": "tf",
+    "difficulty": 3,
+    "text": "`Client(id, name)` holds (1, 'Rosa') and (2, 'Sven'). `Invoice(client)` has two rows, both for client 1. The query below shows a count of 0 beside Sven.\n```sql\nSELECT c.name, COUNT(*)\nFROM Client c\nLEFT JOIN Invoice i ON i.client = c.id\nGROUP BY c.name;\n```",
+    "answer": false,
+    "explanation": "It shows 1 for Sven. The LEFT JOIN gives him one row filled with NULLs, and `COUNT(*)` counts rows, not values. `COUNT(i.client)` would skip the NULL and show 0."
+  },
+  {
+    "id": 4,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "Tables `Plug` and `Socket` have two rows each, and in both the `kind` column is 'C' in one row and NULL in the other. The count below is 2, since the two NULLs match each other.\n```sql\nSELECT COUNT(*) FROM Plug JOIN Socket ON Plug.kind = Socket.kind;\n```",
+    "answer": false,
+    "explanation": "The count is 1. `NULL = NULL` is UNKNOWN, not true, so rows with a NULL key never join; only the two 'C' rows pair up."
+  },
+  {
+    "id": 5,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "Table `Customer`:\n| id | name |\n| --- | --- |\n| 1 | Ana |\n| 2 | Bo |\n| 3 | Chidi |\nTable `Purchase`:\n| cust | amount |\n| --- | --- |\n| 1 | 50 |\n| 1 | 200 |\n| 2 | 30 |\nThe query below returns exactly one row.\n```sql\nSELECT c.name, p.amount\nFROM Customer c\nLEFT JOIN Purchase p ON p.cust = c.id\nWHERE p.amount > 100;\n```",
+    "answer": true,
+    "explanation": "The LEFT JOIN does keep Bo's small purchase and Chidi with NULLs, but WHERE runs after the join and `p.amount > 100` is not true for 50, 30 or NULL. Only Ana's purchase of 200 is left, so the filter has turned the outer join into an inner one."
+  },
+  {
+    "id": 6,
+    "kind": "tf",
+    "difficulty": 3,
+    "text": "`Team(id)` holds 1, 2 and 3. `Player(id, team)` holds (10, 1) and (11, 2). `Award(player)` holds the single value 10. Although it starts with a LEFT JOIN, the query below returns just one row.\n```sql\nSELECT t.id\nFROM Team t\nLEFT JOIN Player p ON p.team = t.id\nJOIN Award a ON a.player = p.id;\n```",
+    "answer": true,
+    "explanation": "The LEFT JOIN yields three rows, with team 3 carrying a NULL player. The inner join that follows needs `a.player = p.id`, which fails for player 11 and for the NULL, so only team 1 survives."
+  },
+  {
+    "id": 7,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "A hotel's `Room(id)` table lists rooms 10, 20 and 30. Its `Booking(guest, room)` table has ('Katya', 10) and ('Liang', NULL), the second not yet given a room. This query returns two rows, rooms 20 and 30.\n```sql\nSELECT id FROM Room r\nWHERE NOT EXISTS (\n  SELECT 1 FROM Booking b WHERE b.room = r.id\n);\n```",
+    "answer": true,
+    "explanation": "NOT EXISTS only asks whether the inner query finds a row. For rooms 20 and 30 no booking has a matching room, and the NULL booking simply matches nothing, so it does no harm here."
+  },
+  {
+    "id": 8,
+    "kind": "tf",
+    "difficulty": 1,
+    "text": "With the same ON condition, `A LEFT JOIN B` and `B LEFT JOIN A` always return the same matched and unmatched rows.",
+    "answer": false,
+    "explanation": "A left join keeps every row of the table written on its left: the first keeps all of `A`, the second all of `B`, so their unmatched rows differ. `A LEFT JOIN B` is the same as `B RIGHT JOIN A`."
+  },
+  {
+    "id": 9,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "In standard SQL the condition `salary = (SELECT salary FROM Emp WHERE dept = 'IT')` is valid when the subquery returns several rows: it is then true if `salary` equals any one of them.",
+    "answer": false,
+    "explanation": "A subquery compared with a plain `=` must return at most one row; several rows are an error when the query runs. Matching any of several values is written `IN (...)` or `= ANY (...)`."
+  },
+  {
+    "id": 10,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "`Printed(ticket)` holds the ticket numbers 1, 2 and 3, and `Scanned(ticket)` holds 2, 3, 4 and 5. The result of this query has 5 rows.\n```sql\nSELECT p.ticket, s.ticket\nFROM Printed p\nFULL OUTER JOIN Scanned s ON p.ticket = s.ticket;\n```",
+    "answer": true,
+    "explanation": "Tickets 2 and 3 match and give one row each. Ticket 1 from `Printed`, and tickets 4 and 5 from `Scanned`, have no partner and each appear once with NULL on the other side: 2 + 1 + 2 = 5."
+  }
+]

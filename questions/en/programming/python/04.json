@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "What is the output of this program?\n```python\nparts = [3, 14, 159]\ntext = \".\".join(str(p) for p in parts)\npadded = [str(p).zfill(3) for p in parts]\npieces = text.split(\".\", 1)\nprint(text, padded[0] + padded[1], pieces)\n```",
+    "options": [
+      "`3.14.159 003014 ['3', '14.159']`",
+      "`3.14.159 003014 ['3.14', '159']`",
+      "`3.14.159 003014 ['3', '14', '159']`",
+      "`3.14.159 17 ['3', '14.159']`"
+    ],
+    "answer": 0,
+    "explanation": "`zfill(3)` pads with zeros on the left, and `+` on two strings joins them: `003` and `014` give `003014`. The second argument of `split` is the largest number of splits, so only the first dot is used."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this print?\n```python\nwords = [\"tree\", \"graph\", \"heap\", \"trie\"]\nsizes = {w: len(w) for w in words}\nlong_ones = {w for w, n in sizes.items() if n > 4}\nheap_size = sizes[\"heap\"]\nprint(heap_size, sorted(long_ones), len(sizes))\n```",
+    "options": [
+      "`4 ['graph', 'tree', 'trie'] 4`",
+      "`4 ['graph'] 4`",
+      "`4 graph 4`",
+      "`4 ['graph'] 3`"
+    ],
+    "answer": 1,
+    "explanation": "The dict comprehension maps each of the four words to its length. Only `graph` has more than 4 letters, so the set comprehension holds that one word, and `sorted` returns it in a list."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What is the output of this program?\n```python\ndef mirror(text):\n    return text[::-1]\n\nphrase = \"level up\"\nflipped = mirror(phrase)\nprint(flipped, flipped == phrase, flipped[:2])\n```",
+    "options": [
+      "`pu level True pu`",
+      "`pu level False le`",
+      "`up level False up`",
+      "`pu level False pu`"
+    ],
+    "answer": 3,
+    "explanation": "`text[::-1]` reverses the whole string character by character, so `level up` becomes `pu level`. That differs from the original, so the comparison is `False`, and the first two characters of the reversed string are `pu`."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "What does this program print?\n```python\nrow_a = [1, 2, 3]\nrow_b = [10, 20, 30]\ntotal = 0\nfor position, (x, y) in enumerate(zip(row_a, reversed(row_b))):\n    if position % 2 == 0:\n        total += x * y\nprint(total)\n```",
+    "options": [
+      "`60`",
+      "`40`",
+      "`140`",
+      "`100`"
+    ],
+    "answer": 0,
+    "explanation": "The pairs are (1, 30), (2, 20) and (3, 10), because the second row is read backwards. Only positions 0 and 2 are counted: `1 * 30 + 3 * 10 = 60`."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this print?\n```python\nraw = \"  two  spaces \"\ndefault = raw.split()\nby_space = raw.split(\" \")\nlast = default[-1]\nprint(len(default), len(by_space), last)\n```",
+    "options": [
+      "`2 2 spaces`",
+      "`2 6 spaces`",
+      "`3 6 spaces`",
+      "`2 4 spaces`"
+    ],
+    "answer": 1,
+    "explanation": "`split()` with no argument splits on runs of whitespace and drops the empty ends, giving 2 words. `split(\" \")` splits at every single space, so the 5 spaces produce 6 pieces, four of them empty strings."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What is printed when this code runs?\n```python\ndays = [\"Mon\", \"Tue\", \"Wed\", \"Thu\", \"Fri\", \"Sat\", \"Sun\"]\ntoday = 1\nbefore = days[(today - 3) % 7]\nafter = days[(today + 12) % 7]\ndirect = days[today - 3]\nprint(before, after, direct)\n```",
+    "options": [
+      "`Wed Sun Sat`",
+      "It raises `IndexError`",
+      "`Sat Sun Sat`",
+      "`Sat Sun Fri`"
+    ],
+    "answer": 2,
+    "explanation": "`-2 % 7` is 5 in Python, because the result takes the sign of the divisor, so the first lookup is `Sat`. `13 % 7` is 6, `Sun`. A plain index of -2 counts from the end and also lands on `Sat`."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "What is printed when this code runs?\n```python\ntarget = [0]\nshelf = [[0], [0], target]\nwhere = shelf.index(target)\ntimes = shelf.count(target)\nfound = target in shelf\nprint(where, times, found, shelf[0] is target)\n```",
+    "options": [
+      "`0 3 True True`",
+      "`2 3 True False`",
+      "`2 1 True False`",
+      "`0 3 True False`"
+    ],
+    "answer": 3,
+    "explanation": "`index`, `count` and `in` compare with `==`, not identity. All three inner lists equal `[0]`, so the first match is at position 0 and the count is 3. `shelf[0]` is equal to `target` but is a separate object."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "What is the output of this program?\n```python\nmixed = {1, 1.0, True, \"1\", 2}\nmixed.discard(5)\nmixed.add(2.0)\nsize = len(mixed)\nprint(size, 1.0 in mixed, \"1\" in mixed, True in mixed)\n```",
+    "options": [
+      "`3 True True True`",
+      "`4 True True True`",
+      "`5 True True True`",
+      "`3 False True False`"
+    ],
+    "answer": 0,
+    "explanation": "`1`, `1.0` and `True` are equal and hash alike, so the set keeps one element for all three, and `2.0` equals the 2 already there. With the string `\"1\"` that makes 3 elements. `discard` does nothing when the value is absent, and membership also goes by equality."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "What is the output of this program?\n```python\ncount = 0\nready = not count\nx = not count == 1\ny = (not count) == 1\nz = 1 < 3 < 2\nprint(ready, x, y, z)\n```",
+    "options": [
+      "`True False True False`",
+      "`True True True True`",
+      "`True True True False`",
+      "`True True False False`"
+    ],
+    "answer": 2,
+    "explanation": "`not` binds more loosely than `==`, so `x` is `not (0 == 1)`, which is `True`. `(not count)` is `True`, and `True == 1` holds. A chained comparison means `1 < 3 and 3 < 2`, which is `False`."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this program print?\n```python\nstaff = [(\"Mei\", 31), (\"Tariq\", 25), (\"Sofia\", 31), (\"Juan\", 25)]\n\ndef rank(person):\n    name, age = person\n    return (-age, name)\n\nranked = sorted(staff, key=rank)\nprint([name for name, age in ranked])\n```",
+    "options": [
+      "`['Mei', 'Sofia', 'Tariq', 'Juan']`",
+      "`['Sofia', 'Mei', 'Tariq', 'Juan']`",
+      "`['Juan', 'Tariq', 'Mei', 'Sofia']`",
+      "`['Mei', 'Sofia', 'Juan', 'Tariq']`"
+    ],
+    "answer": 3,
+    "explanation": "Tuples compare item by item. Negating the age puts the older group (31) first; within the same age the names are compared in ascending order, so Mei comes before Sofia and Juan before Tariq."
+  }
+]

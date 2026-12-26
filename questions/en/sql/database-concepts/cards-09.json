@@ -1,0 +1,72 @@
+[
+  {
+    "id": 1,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Why should you usually create an index on a foreign key column, even though the database does not require it?",
+    "explanation": "Databases automatically index the primary key on the parent side, but many, including PostgreSQL and SQL Server, do not index the referencing column on the child side (MySQL InnoDB is an exception and creates one for you). Without that index, joining a parent to its children has to scan the whole child table, which hurts as the table grows. There is also a hidden cost on writes: when you delete a parent row or change its key, the database must check the child table for matching rows, and without an index that check is a full scan. In some databases this check also takes broader locks on the child table, which can cause blocking and even deadlocks under load. So unless the child table is tiny or the parent is never deleted, indexing the foreign key is cheap insurance."
+  },
+  {
+    "id": 2,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is a surrogate key, and when would you use one instead of a natural key?",
+    "explanation": "A surrogate key is an artificial identifier, usually an auto-incrementing number or a generated ID, that has no meaning outside the database. A natural key is built from real data, such as a citizenship number or an email address. Surrogate keys are short, never change and keep foreign keys small, while natural keys can change or turn out not to be unique after all. A common pitfall is to add a surrogate key and forget to put a UNIQUE constraint on the natural key, which lets the same customer be inserted twice with different IDs."
+  },
+  {
+    "id": 3,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Should created_at timestamps be set by the database with DEFAULT now() or by the application code?",
+    "explanation": "A database default gives one clock for everything, so rows written by different app servers, scripts or imports all use the same time source and cannot be skipped. Timestamps from the application depend on each server's clock, and if one server is a few minutes off, the order of events in reports becomes wrong. The application is the better source when the time belongs to the business event rather than the write, for example the moment a payment was approved by the gateway, or when the client records offline actions that sync later. One detail to know is that in PostgreSQL now() returns the start time of the transaction, so all rows inserted in one transaction get the same value; clock_timestamp() gives the real current time if you need it."
+  },
+  {
+    "id": 4,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "Your logs show occasional deadlock errors from the database when two kinds of requests run at the same time. How do you find and fix the cause?",
+    "explanation": "A deadlock happens when two transactions each hold a lock the other needs, for example one updates row A then row B while another updates B then A. The database detects the cycle and aborts one of them, which is the error you see. Most databases can log the details of each deadlock, showing the two statements and which locks they held, so I would turn that on and read the reports. The usual fix is to make all code paths lock rows in the same order, such as sorted by ID, and to keep transactions short so locks are held briefly. Because a rare deadlock is still possible, the application should also retry the aborted transaction a limited number of times."
+  },
+  {
+    "id": 5,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "What is the difference between a non-repeatable read and a phantom read?",
+    "explanation": "A non-repeatable read happens when a transaction reads the same row twice and gets different values because another transaction updated that row and committed in between. A phantom read happens when a transaction runs the same query with a condition twice and gets a different set of rows, because another transaction inserted or deleted rows that match the condition. The difference is that one is about changed values in existing rows and the other is about rows appearing or disappearing. In the SQL standard, the Repeatable Read isolation level prevents non-repeatable reads but may still allow phantoms, while Serializable prevents both."
+  },
+  {
+    "id": 6,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "When sharding a users table, what is the trade-off between range-based and hash-based sharding?",
+    "explanation": "Range-based sharding puts users with IDs 1 to 1 million on shard one, the next million on shard two, and so on. Range queries stay on few shards and adding a shard for new IDs is easy, but all new signups land on the newest shard, so it becomes a hot spot. Hash-based sharding uses something like hash of user ID modulo the shard count, which spreads users and load evenly. The cost is that range queries must ask every shard, and changing the shard count moves most keys unless you use consistent hashing or a fixed number of virtual buckets. I would pick hashing when even load matters most, and ranges when data is often read by ranges, such as by date."
+  },
+  {
+    "id": 7,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "What is the difference between single-leader and multi-leader replication, and what problem does multi-leader introduce?",
+    "explanation": "In single-leader replication all writes go to one leader, which sends them to followers, so the order of writes is clear and conflicts cannot happen. The drawbacks are that every write must reach that one node, which can be far from some users, and failover is needed if it dies. Multi-leader replication lets several nodes, often one per data centre, accept writes and sync with each other, which gives lower write latency and keeps working if a link between regions breaks. The problem is write conflicts: two users can change the same record in two places at the same time. The system then needs a rule such as last write wins, merging values, or asking the user, and each choice can lose or confuse data."
+  },
+  {
+    "id": 8,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "What is a composite key?",
+    "explanation": "A composite key is a primary key made of two or more columns that together identify each row uniquely, even though no single column does. A common example is an enrollments table where the pair (student_id, course_id) is the key, because a student can take many courses and a course has many students. It is typical in tables that link two other tables in a many-to-many relationship."
+  },
+  {
+    "id": 9,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Your app runs on three servers, and a nightly job scheduled on each of them ran three times, sending every customer three emails. How could the database make sure it runs only once?",
+    "explanation": "Each server's scheduler starts the job independently, so they need a shared place to agree on who runs it, and the database they all use is a convenient one. A reliable way is a job_runs table with a unique key on job name and date: each server tries to insert today's row, and only the server whose insert succeeds runs the job, while the others get a duplicate-key error and skip. This also leaves a record of when the job ran and whether it finished. PostgreSQL advisory locks are another option, but a lock only stops jobs running at the same time, so a server that starts after a quick job has finished would still run it again. Either way, the job itself should be safe to repeat, for example by marking each email as sent, because a server can crash halfway through."
+  },
+  {
+    "id": 10,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is a stored procedure, and what are its advantages?",
+    "explanation": "A stored procedure is a named set of SQL statements saved in the database and run with a single call, optionally with parameters. It reduces network traffic because many statements run on the server in one trip. It also keeps business rules in one place and lets you give users permission to run the procedure without giving them direct access to the tables. A drawback is that logic spread between the application and the database can be harder to version and test."
+  }
+]

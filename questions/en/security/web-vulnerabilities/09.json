@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Why does the second call resist SQL injection when the first does not?\n```python\ncur.execute(\"SELECT * FROM t WHERE code = '\" + code + \"'\")   # first\ncur.execute(\"SELECT * FROM t WHERE code = ?\", (code,))       # second\n```",
+    "options": [
+      "The second call runs under a read-only database account",
+      "The `?` makes the driver delete quote characters from the value",
+      "The driver encrypts the value before it reaches the database",
+      "The SQL text and the value travel separately, so the value is never parsed as SQL"
+    ],
+    "answer": 3,
+    "explanation": "With a placeholder the statement's structure is fixed before the value is supplied, and the value is used only as data. Nothing is encrypted or deleted."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A team wants to see what a new policy would break before enforcing it. What does this header do?\n```http\nContent-Security-Policy-Report-Only: script-src 'self'; report-uri /csp-reports\n```",
+    "options": [
+      "Violations are blocked only for visitors who are logged in",
+      "Violations are reported to `/csp-reports`, but nothing is blocked",
+      "Violations are blocked, and also reported to `/csp-reports`",
+      "The policy applies to pages under `/csp-reports` only"
+    ],
+    "answer": 1,
+    "explanation": "The report-only header lets the browser evaluate the policy and send reports without enforcing it. Once the reports are clean, the same policy moves to the enforcing `Content-Security-Policy` header."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "What does this response header tell the browser?\n```http\nStrict-Transport-Security: max-age=31536000; includeSubDomains\n```",
+    "options": [
+      "Encrypt every cookie of this host with a key that lasts one year",
+      "Block all scripts that do not come from this host or its subdomains",
+      "For the next year, connect to this host and its subdomains over HTTPS only",
+      "Keep every page of this host in the cache for one year"
+    ],
+    "answer": 2,
+    "explanation": "HSTS makes the browser turn `http://` requests for the host into `https://` before sending them, and refuse to proceed on certificate errors. 31536000 seconds is 365 days."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A script injected into a page sends `document.cookie` to another server. Which attribute, added to this header, keeps the session id out of what the script can read?\n```http\nSet-Cookie: sid=8f3a91; Path=/; Secure\n```",
+    "options": [
+      "`Domain=shop.example`",
+      "`HttpOnly`",
+      "`SameSite=None`",
+      "`Max-Age=3600`"
+    ],
+    "answer": 1,
+    "explanation": "An `HttpOnly` cookie is sent with requests but is hidden from `document.cookie` and other script access. It limits what a script injection can steal; it does not remove the injection flaw."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "An admin report page at `/admin/reports` is not linked from anywhere, and the team relies on that to keep it private. The route has no login check and no role check. What is true?",
+    "options": [
+      "It is exposed only to users who are already logged in",
+      "Anyone who learns or guesses the URL can open it; the server must check who is asking",
+      "It is safe as long as search engines are told not to index it",
+      "It is safe, because browsers refuse to open pages that nothing links to"
+    ],
+    "answer": 1,
+    "explanation": "A hidden URL is not an access control: addresses leak through logs, history and guessing. With no check on the route, the page is open to everyone, logged in or not."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "The main app at `app.example.com` sets its session cookie as shown. The company also hosts a third-party forum at `forum.example.com`. What is the risk, and the fix?\n```http\nSet-Cookie: sid=e71b02; Domain=example.com; Path=/; Secure; HttpOnly\n```",
+    "options": [
+      "The cookie is also sent to `forum.example.com`; leave `Domain` out, so that it goes to `app.example.com` only",
+      "The cookie is sent to every site whose name ends in `.com`; add `SameSite=Strict`",
+      "The cookie is never sent back to `app.example.com`; change the attribute to `Domain=app`",
+      "The cookie can be read by scripts on any page of the app; remove `Secure`"
+    ],
+    "answer": 0,
+    "explanation": "`Domain=example.com` makes the browser send the cookie to that domain and all its subdomains, so the forum's server receives the app's session id. A cookie set without `Domain` is sent only to the exact host that set it."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "After login, this route sends the user on to the page named in `next`. What is the flaw?\n```python\n@app.get(\"/login/done\")\ndef done():\n    return redirect(request.args.get(\"next\", \"/\"))\n```",
+    "options": [
+      "Open redirect",
+      "SQL injection",
+      "Path traversal",
+      "Server-side request forgery"
+    ],
+    "answer": 0,
+    "explanation": "The destination is taken from the request without any check, so a link to this trusted site can forward the user's browser to any other site. The target should be limited to local paths or an allow-list."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A handler refuses any `file` value that contains `../`, then URL-decodes the value and opens the file. A request arrives with `file=%2e%2e%2fsecret.txt`. What happens, and what is the fix?",
+    "options": [
+      "The check fails, since `%` is not allowed in a query string; encode the value twice",
+      "The check fails, since string comparison treats `%2e` as a dot; nothing needs fixing",
+      "The check passes, but the file system refuses any path that once held a `%`; nothing needs fixing",
+      "The check passes, since the raw text has no `../`, and decoding then gives `../secret.txt`; decode first and validate afterwards"
+    ],
+    "answer": 3,
+    "explanation": "`%2e` is a dot and `%2f` is a slash, but only after decoding. Validation must run on the final, canonical form of the value, the one that is actually used."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Only a document's owner may share it. What is wrong with this handler?\n```python\n@app.post(\"/docs/<int:doc_id>/share\")\n@login_required\ndef share(doc_id):\n    doc = Doc.get(doc_id)\n    doc.share_with(request.form[\"email\"])\n    if doc.owner_id != current_user.id:\n        abort(403)\n    return \"shared\"\n```",
+    "options": [
+      "The ids are compared with `!=` where `is not` is needed",
+      "`abort(403)` should be `abort(401)`",
+      "The route should use GET, because nothing is created",
+      "The ownership check runs after the document has already been shared"
+    ],
+    "answer": 3,
+    "explanation": "A non-owner receives a 403, but `share_with` has already run. The authorisation check must come before the action it guards."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A page lets users upload a saved state, which the server loads like this. Which vulnerability is it?\n```python\nimport base64, pickle\n\n@app.post(\"/restore\")\ndef restore():\n    blob = base64.b64decode(request.form[\"state\"])\n    state = pickle.loads(blob)\n    return apply_state(state)\n```",
+    "options": [
+      "Open redirect",
+      "Cross-site request forgery",
+      "Insecure deserialisation",
+      "SQL injection"
+    ],
+    "answer": 2,
+    "explanation": "`pickle.loads` can run code chosen by whoever built the data, so loading a pickle supplied by a user hands them code execution on the server. Untrusted input should be parsed with a data-only format."
+  }
+]

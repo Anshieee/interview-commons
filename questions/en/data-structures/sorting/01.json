@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "This is a three-way partition around the value 20. What does it print?\n```python\na = [20, 35, 20, 11, 48, 20, 7]\npivot = 20\nlt, i, gt = 0, 0, len(a) - 1\nwhile i <= gt:\n    if a[i] < pivot:\n        a[lt], a[i] = a[i], a[lt]\n        lt += 1\n        i += 1\n    elif a[i] > pivot:\n        a[i], a[gt] = a[gt], a[i]\n        gt -= 1\n    else:\n        i += 1\nprint(lt, gt)\n```",
+    "options": [
+      "2 5",
+      "2 4",
+      "3 5",
+      "1 4"
+    ],
+    "answer": 1,
+    "explanation": "At the end the values smaller than the pivot fill indices 0 to lt - 1 and the copies of the pivot fill lt to gt. Two values (11 and 7) are smaller and three equal 20, so lt = 2 and gt = 4."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Insertion sort keeps a sorted prefix and inserts the next element into it. Starting from a prefix of one element, what is [44, 18, 36, 7, 29, 51] after three insertions?",
+    "options": [
+      "[18, 36, 44, 7, 29, 51]",
+      "[7, 18, 36, 44, 29, 51]",
+      "[7, 18, 29, 36, 44, 51]",
+      "[7, 18, 29, 44, 36, 51]"
+    ],
+    "answer": 1,
+    "explanation": "Inserting 18 gives [18, 44], inserting 36 gives [18, 36, 44], and inserting 7 gives [7, 18, 36, 44]. The values 29 and 51 have not been looked at, so the array is [7, 18, 36, 44, 29, 51]."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "During a merge, the left run offers the record (17, x) and the right run offers (17, y); x came before y in the input. Which rule keeps the merge sort stable?",
+    "options": [
+      "Take the record from the left run whenever the keys are equal",
+      "Take the record from whichever run is longer",
+      "Take either one, because equal keys cannot affect stability",
+      "Take the record from the right run whenever the keys are equal"
+    ],
+    "answer": 0,
+    "explanation": "Everything in the left run came before everything in the right run, so on a tie the left record must go out first. In code this means testing `left <= right` rather than `left < right`."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A quicksort takes the last element of each subarray as the pivot and compares it once with every other element of that subarray. How many comparisons does it make in all on 8 values that are already in ascending order?",
+    "options": [
+      "24",
+      "56",
+      "64",
+      "28"
+    ],
+    "answer": 3,
+    "explanation": "The pivot is always the largest value, so the subarrays shrink by one each time: 7 + 6 + 5 + 4 + 3 + 2 + 1 = 28 comparisons."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "The records are partitioned by their number, with the last record as the pivot. What does this print?\n```python\na = [(30, \"a\"), (10, \"b\"), (30, \"c\"), (20, \"d\")]\npivot = a[-1][0]\ni = 0\nfor j in range(len(a) - 1):\n    if a[j][0] < pivot:\n        a[i], a[j] = a[j], a[i]\n        i += 1\na[i], a[-1] = a[-1], a[i]\nprint(\"\".join(tag for key, tag in a))\n```",
+    "options": [
+      "bdca",
+      "bdac",
+      "abcd",
+      "badc"
+    ],
+    "answer": 0,
+    "explanation": "Record b (key 10) is swapped to the front, giving b, a, c, d. The final swap exchanges the pivot d with a, giving b, d, c, a. The two records with key 30 have changed order, so this partition is not stable."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A quicksort uses the last element as the pivot and partitions only subarrays of two or more elements. How many partition steps does it perform on [42, 17, 58, 23, 35]?",
+    "options": [
+      "2",
+      "5",
+      "4",
+      "3"
+    ],
+    "answer": 3,
+    "explanation": "The pivot 35 ends in the middle with 17 and 23 on its left and 42 and 58 on its right. Each of those two-element parts needs one more partition step, after which only single elements remain: 1 + 1 + 1 = 3."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A bottom-up merge sort starts with runs of length 1 and doubles the run length on every pass over the data. How many passes does it need to sort 1,000 elements?",
+    "options": [
+      "999",
+      "10",
+      "9",
+      "500"
+    ],
+    "answer": 1,
+    "explanation": "After k passes the runs have length $2^k$. Nine passes give runs of 512, which is not enough; the tenth pass gives runs of 1,024, covering all 1,000 elements."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Which of these arrays needs the most swaps when bubble sort puts it into ascending order?",
+    "options": [
+      "[30, 20, 10, 50, 40]",
+      "[20, 50, 10, 40, 30]",
+      "[40, 50, 30, 10, 20]",
+      "[50, 10, 20, 30, 40]"
+    ],
+    "answer": 2,
+    "explanation": "Bubble sort makes one swap per inversion (a pair in the wrong order). [40, 50, 30, 10, 20] has 8 inversions; the others have 4, 4 and 5."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Bubble sort makes passes from left to right, swapping every adjacent pair that is out of order, to put an array into ascending order. What is [34, 12, 45, 27, 19, 8] after two full passes?",
+    "options": [
+      "[12, 34, 27, 19, 8, 45]",
+      "[8, 12, 45, 27, 19, 34]",
+      "[12, 27, 19, 8, 34, 45]",
+      "[12, 19, 8, 27, 34, 45]"
+    ],
+    "answer": 2,
+    "explanation": "Pass one carries 45 to the end: [12, 34, 27, 19, 8, 45]. Pass two carries 34 up beside it: [12, 27, 19, 8, 34, 45]."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "An algorithm sorting [38, 15, 46, 22, 9, 31] into ascending order has made two passes and the array is now [9, 15, 46, 22, 38, 31]. Which algorithm is it?",
+    "options": [
+      "Selection sort",
+      "Bottom-up merge sort",
+      "Insertion sort",
+      "Bubble sort"
+    ],
+    "answer": 0,
+    "explanation": "Selection sort swaps the minimum 9 with 38, then finds 15 already in place. Bubble sort would have moved 46 and 38 to the end ([15, 22, 9, 31, 38, 46]), and insertion sort would only have ordered the first three values ([15, 38, 46, 22, 9, 31])."
+  }
+]

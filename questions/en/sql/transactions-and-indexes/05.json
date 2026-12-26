@@ -1,0 +1,128 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "An index is defined on `results (team_id, score)`. Which query can return its rows straight from the index in the order asked for, with no separate sort step?",
+    "options": [
+      "`SELECT score FROM results WHERE team_id = 4 ORDER BY player_name`",
+      "`SELECT score FROM results WHERE team_id > 4 ORDER BY score`",
+      "`SELECT score FROM results ORDER BY score`",
+      "`SELECT score FROM results WHERE team_id = 4 ORDER BY score`"
+    ],
+    "answer": 3,
+    "explanation": "Inside one `team_id` the index entries are already ordered by `score`. Across several teams the scores are not in one order, and `player_name` is not in the index at all."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A PostgreSQL report session B (READ COMMITTED) adds up two vaults while session A moves gold between them. Vault 1 starts with 600 and vault 2 with 400.\n```sql\nB: BEGIN;\nB: SELECT gold FROM vaults WHERE id = 1;\nA: BEGIN;\nA: UPDATE vaults SET gold = gold - 100 WHERE id = 1;\nA: UPDATE vaults SET gold = gold + 100 WHERE id = 2;\nA: COMMIT;\nB: SELECT gold FROM vaults WHERE id = 2;\nB: COMMIT;\n```\nWhat total does B get by adding its two results?",
+    "options": [
+      "1100",
+      "900",
+      "1000",
+      "1200"
+    ],
+    "answer": 0,
+    "explanation": "B reads vault 1 before the move (600) and vault 2 after it (500), because each READ COMMITTED statement sees the latest committed data: $600 + 500 = 1100$, although the true total is 1000 throughout."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A session is in autocommit mode and has not started a transaction. It runs `DELETE FROM drafts WHERE owner = 'lena';`, which removes 40 rows, and then runs `ROLLBACK;`. What is the state of the 40 rows?",
+    "options": [
+      "They come back, because ROLLBACK undoes the last statement",
+      "They stay hidden until the session runs COMMIT, and then they are deleted",
+      "They come back only if no other session has read the table since",
+      "They stay deleted, because the DELETE was committed as soon as it finished"
+    ],
+    "answer": 3,
+    "explanation": "In autocommit mode each statement is its own transaction and is committed when it ends. The later ROLLBACK has no open transaction to undo."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A table `staff` has four indexes: `(dept_id)`, `(dept_id, hire_date)`, `(hire_date)` and `(salary)`. Which one can be dropped because another index already serves every seek it can serve?",
+    "options": [
+      "`(salary)`",
+      "`(hire_date)`",
+      "`(dept_id)`",
+      "`(dept_id, hire_date)`"
+    ],
+    "answer": 2,
+    "explanation": "`(dept_id)` is a leftmost prefix of `(dept_id, hire_date)`, so the wider index can do the same seeks. `(hire_date)` is not a prefix of it, because `hire_date` is its second column."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "In PostgreSQL, `tickets` holds 8 rows with `state = 'open'`. Session A works in autocommit mode.\n```sql\nB: BEGIN ISOLATION LEVEL REPEATABLE READ;\nB: SELECT COUNT(*) FROM tickets WHERE state = 'open';   -- 8\nA: INSERT INTO tickets (state) VALUES ('open'), ('open'), ('open');\nB: SELECT COUNT(*) FROM tickets WHERE state = 'open';\n```\nHow many open tickets does B count the second time?",
+    "options": [
+      "8",
+      "None: the query fails and B is told to retry",
+      "3",
+      "11"
+    ],
+    "answer": 0,
+    "explanation": "PostgreSQL's REPEATABLE READ reads everything from the snapshot taken at B's first query, so the three new rows do not appear. It shows no phantoms, although the SQL standard would allow them at this level."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "In MySQL, `contacts.phone` is a `VARCHAR(20)` column with an index. The query below reads every row instead of using the index.\n```sql\nSELECT name FROM contacts WHERE phone = 5550142;\n```\nWhy?",
+    "options": [
+      "An index on a VARCHAR column can be used only with LIKE",
+      "The column is text and the constant is a number, so the stored phone value of each row is converted to a number before the comparison",
+      "The constant has seven digits, which is too long for an index seek",
+      "An equality test on a column that is not unique never uses an index"
+    ],
+    "answer": 1,
+    "explanation": "To compare text with a number MySQL converts the column value of every row, which has the same effect as applying a function to the column. Writing the constant as text, `phone = '5550142'`, lets the index be used."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "`books.title` has a B-tree index that the database can use for pattern matching. Which condition can it narrow to a single range of that index?",
+    "options": [
+      "`WHERE title LIKE '%data'`",
+      "`WHERE title LIKE '%data%'`",
+      "`WHERE title LIKE 'data%'`",
+      "`WHERE title LIKE '_ata%'`"
+    ],
+    "answer": 2,
+    "explanation": "A B-tree is sorted from the first character on, so only a pattern with a fixed beginning maps to one range of entries. A pattern that starts with `%` or `_` could match anywhere in the index."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "An index is defined on `sales (shop_id, sold_on, total)`. Which query can be answered from the index alone, without visiting the table rows?",
+    "options": [
+      "`SELECT sold_on, total FROM sales WHERE shop_id = 31`",
+      "`SELECT * FROM sales WHERE shop_id = 31`",
+      "`SELECT total, shipped_on FROM sales WHERE shop_id = 31`",
+      "`SELECT sold_on, status FROM sales WHERE shop_id = 31`"
+    ],
+    "answer": 0,
+    "explanation": "An index covers a query when every column the query mentions is stored in the index. The other queries need `status`, `shipped_on` or all columns, which only the table holds."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A query filters with `WHERE category = 'toys' AND brand = 'Lumo' AND price BETWEEN 10 AND 30`. Which composite index lets all three conditions narrow the stretch of index entries that is read?",
+    "options": [
+      "`(price, brand, category)`",
+      "`(category, price, brand)`",
+      "`(price, category, brand)`",
+      "`(category, brand, price)`"
+    ],
+    "answer": 3,
+    "explanation": "Columns tested with `=` should come first and the range column last. After a range condition on one column, the columns to its right can no longer narrow the scan, only filter it."
+  }
+]

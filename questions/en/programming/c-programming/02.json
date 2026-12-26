@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A 24-bit colour is taken apart with shifts and masks. What does the program print?\n```c\n#include <stdio.h>\n\nint main(void) {\n    unsigned colour = 0x336699;\n    printf(\"%X %X\\n\", (colour >> 8) & 0xFF, colour & 0xFF);\n    return 0;\n}\n```",
+    "options": [
+      "`66 33`",
+      "`66 99`",
+      "`33 99`",
+      "`3366 99`"
+    ],
+    "answer": 1,
+    "explanation": "Shifting right by 8 bits drops the lowest byte, leaving 0x3366, and the mask 0xFF keeps its lowest byte, 0x66. Masking the original value directly keeps 0x99."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "In C17, what is true of this declaration?\n```c\nchar tag[3] = \"abc\";\n```",
+    "options": [
+      "It is valid: `tag` holds a, b and c with no null terminator, so it must not be passed to `strlen`",
+      "It does not compile, because the initializer needs four bytes",
+      "It compiles and stores a, b and a null terminator, dropping the c",
+      "It compiles, and the compiler quietly makes `tag` four bytes long"
+    ],
+    "answer": 0,
+    "explanation": "C allows a char array to be initialised by a literal whose characters fit exactly; the terminator is then left out. The array is not a string, so string functions would read past its end."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A function is given the address of a pointer. What is printed?\n```c\n#include <stdio.h>\n\nvoid choose(int **slot, int *target) {\n    *slot = target;\n}\n\nint main(void) {\n    int low = 3, high = 8;\n    int *current = &low;\n    choose(&current, &high);\n    *current += 1;\n    printf(\"%d %d\\n\", low, high);\n    return 0;\n}\n```",
+    "options": [
+      "`4 9`",
+      "`3 8`",
+      "`4 8`",
+      "`3 9`"
+    ],
+    "answer": 3,
+    "explanation": "`choose` receives the address of `current`, so `*slot = target` changes the caller's pointer to point at `high`. The increment therefore goes to `high`, making it 9."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "This loop squeezes the spaces out of a string in place. What is printed?\n```c\n#include <stdio.h>\n#include <string.h>\n\nint main(void) {\n    char line[] = \"a b  c\";\n    char *out = line;\n    for (char *in = line; *in; in++)\n        if (*in != ' ')\n            *out++ = *in;\n    *out = '\\0';\n    printf(\"%s %zu\\n\", line, strlen(line));\n    return 0;\n}\n```",
+    "options": [
+      "`abc 6`",
+      "`abc 3`",
+      "`abc  c 6`",
+      "`a b  c 6`"
+    ],
+    "answer": 1,
+    "explanation": "`in` reads every character and `out` writes only the letters, so a, b, c end up in the first three places. The new terminator at `line[3]` cuts off the leftover characters, giving length 3."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "The function raises a number to a power by halving the exponent. What does the program print?\n```c\n#include <stdio.h>\n\nint steps = 0;\n\nint power(int base, int exp) {\n    steps++;\n    if (exp == 0)\n        return 1;\n    int half = power(base, exp / 2);\n    return exp % 2 ? half * half * base : half * half;\n}\n\nint main(void) {\n    int result = power(2, 10);\n    printf(\"%d %d\\n\", result, steps);\n    return 0;\n}\n```",
+    "options": [
+      "`1024 11`",
+      "`1024 4`",
+      "`1024 5`",
+      "`512 5`"
+    ],
+    "answer": 2,
+    "explanation": "The exponent goes 10, 5, 2, 1, 0, which is five calls. Coming back up the results are 1, 2, 4, 32 and 1024, with an extra factor of 2 whenever the exponent is odd."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "`strchr` returns a pointer to the first matching character. What does this program print?\n```c\n#include <stdio.h>\n#include <string.h>\n\nint main(void) {\n    char host[32] = \"server-07\";\n    char *dash = strchr(host, '-');\n    printf(\"%d %s\\n\", (int)(dash - host), dash + 1);\n    return 0;\n}\n```",
+    "options": [
+      "`6 07`",
+      "`6 -07`",
+      "`7 7`",
+      "`7 07`"
+    ],
+    "answer": 0,
+    "explanation": "The dash is at index 6, so `dash - host` is 6. `dash + 1` points just after it, and `%s` prints the rest of the string, `07`."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "The condition uses `=` where `==` was probably meant. What does the program print?\n```c\n#include <stdio.h>\n\nint main(void) {\n    int level = 4;\n    if (level = 0)\n        printf(\"zero \");\n    else\n        printf(\"other \");\n    printf(\"%d\\n\", level);\n    return 0;\n}\n```",
+    "options": [
+      "`other 0`",
+      "`other 4`",
+      "`zero 0`",
+      "`zero 4`"
+    ],
+    "answer": 0,
+    "explanation": "`level = 0` is an assignment whose value is 0, which counts as false, so the `else` branch runs. The assignment has also really changed `level` to 0."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A function returns the address of its `static` local. What is printed?\n```c\n#include <stdio.h>\n\nint *tick(void) {\n    static int beats = 0;\n    beats++;\n    return &beats;\n}\n\nint main(void) {\n    tick();\n    tick();\n    int *now = tick();\n    *now += 10;\n    printf(\"%d\\n\", *tick());\n    return 0;\n}\n```",
+    "options": [
+      "Nothing reliable: returning the address of a local variable is undefined",
+      "13",
+      "14",
+      "4"
+    ],
+    "answer": 2,
+    "explanation": "A `static` local lives for the whole program, so its address stays valid after the function returns. Three calls make `beats` 3, the write through `now` makes it 13, and the last call makes it 14."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Two pointers close in from the ends of an array. What is printed?\n```c\n#include <stdio.h>\n\nint main(void) {\n    int queue[] = {1, 2, 3, 4, 5};\n    int *left = queue, *right = queue + 4;\n    while (left < right) {\n        int held = *left;\n        *left++ = *right;\n        *right-- = held;\n    }\n    printf(\"%d %d %d\\n\", queue[0], queue[1], queue[4]);\n    return 0;\n}\n```",
+    "options": [
+      "`1 2 5`",
+      "`5 4 5`",
+      "`5 2 1`",
+      "`5 4 1`"
+    ],
+    "answer": 3,
+    "explanation": "Each pass swaps the two ends and then moves both pointers inwards: 1 and 5 swap, then 2 and 4, and the pointers meet at the 3. The array is reversed to 5 4 3 2 1."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A range check is written the way it is in mathematics. What does the program print?\n```c\n#include <stdio.h>\n\nint main(void) {\n    int reading = 5;\n    if (1 < reading < 3)\n        printf(\"inside\\n\");\n    else\n        printf(\"outside\\n\");\n    return 0;\n}\n```",
+    "options": [
+      "`outside`, because 5 is not between 1 and 3",
+      "Nothing: chained comparisons do not compile in C",
+      "`inside`, because `1 < reading` gives 1 and `1 < 3` is true",
+      "`outside`, because `reading < 3` is evaluated first and gives 0"
+    ],
+    "answer": 2,
+    "explanation": "`<` groups left to right, so the test is `(1 < reading) < 3`. The first comparison gives 1, and 1 < 3 is true. A real range check needs `1 < reading && reading < 3`."
+  }
+]

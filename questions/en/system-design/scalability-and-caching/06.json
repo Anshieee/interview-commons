@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Nodes sit at 20, 50 and 80 on a consistent hashing ring where a key belongs to the first node clockwise from it. A new node joins at position 65. From which of the old nodes do keys move to the new one?",
+    "options": [
+      "Only from the node at 50",
+      "Only from the node at 80",
+      "From all three nodes",
+      "From the nodes at 50 and 80"
+    ],
+    "answer": 1,
+    "explanation": "The new node takes the keys between 50 and 65, and all of those belonged to the next node clockwise, the one at 80. The nodes at 20 and 50 keep every key they had."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A ring has the whole-number positions 0 to 99. Each of three servers has two virtual nodes: A at 5 and 50, B at 25 and 70, C at 40 and 90. A key belongs to the first virtual node at or after its position, clockwise with wrap-around. With keys spread evenly over the 100 positions, which server holds the largest share, and how large is it?",
+    "options": [
+      "C, with 35%",
+      "B, with 33%",
+      "B, with 40%",
+      "A, with 45%"
+    ],
+    "answer": 2,
+    "explanation": "B owns positions 6 to 25 and 51 to 70, 20 + 20 = 40. C owns 26 to 40 and 71 to 90, 15 + 20 = 35, and A owns 91 to 5 and 41 to 50, 15 + 10 = 25."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A cache write takes 1 ms and a database write takes 12 ms, done one after the other. How long does the caller wait for a write to be confirmed under write-through, and under write-behind?",
+    "options": [
+      "1 ms under write-through, 13 ms under write-behind",
+      "13 ms under write-through, 1 ms under write-behind",
+      "12 ms under both",
+      "13 ms under both"
+    ],
+    "answer": 1,
+    "explanation": "Write-through confirms only after both writes: 1 + 12 = 13 ms. Write-behind confirms after the 1 ms cache write and saves to the database later."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "250,000 sensors each send one 200-byte reading every 10 seconds. How much raw data arrives per day? (1 GB = 1,000,000,000 bytes.)",
+    "options": [
+      "4,320 GB",
+      "43.2 GB",
+      "18 GB",
+      "432 GB"
+    ],
+    "answer": 3,
+    "explanation": "250,000 / 10 = 25,000 readings per second, and 25,000 × 200 bytes = 5 MB per second. Over 86,400 seconds that is 432,000 MB = 432 GB."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A cache of 3 entries evicts the least frequently used entry; an entry's count starts at 1 when it is stored and rises by 1 on each hit. From empty, the requests are tea, tea, milk, tea, rice, milk, salt. Which entries are in the cache when the last request has been served?",
+    "options": [
+      "tea, rice and salt",
+      "tea, milk and rice",
+      "tea, milk and salt",
+      "milk, rice and salt"
+    ],
+    "answer": 2,
+    "explanation": "When salt arrives the counts are tea 3, milk 2 and rice 1, so rice is evicted. LRU or FIFO would have evicted tea instead."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A service takes 600 uploads per second, averaging 250 KB each. About how much incoming bandwidth is that? (1 MB = 1,000 KB and 1 byte = 8 bits.)",
+    "options": [
+      "12 Gbit/s",
+      "1.2 Gbit/s",
+      "18.75 Mbit/s",
+      "150 Mbit/s"
+    ],
+    "answer": 1,
+    "explanation": "600 × 250 KB = 150,000 KB = 150 MB per second. In bits that is 150 × 8 = 1,200 Mbit/s, or 1.2 Gbit/s."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A page passes through two caches in a row: a CDN that keeps its copy for 120 seconds, filled from an application cache that keeps its copy for 60 seconds, filled from the database. Neither cache is told when the data changes. In the worst case, about how out of date can the page shown to a visitor be?",
+    "options": [
+      "Almost 180 seconds",
+      "Almost 90 seconds",
+      "Almost 120 seconds",
+      "Almost 60 seconds"
+    ],
+    "answer": 0,
+    "explanation": "The CDN may fetch its copy from the application cache just before that copy expires, when it is already almost 60 seconds old, and then keep it for 120 seconds more. TTLs of caches in a row add up: 60 + 120 = 180."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A cache holds 20,000 keys that are all read many times per second. Each key has a TTL of 100 seconds and is reloaded from the database once each time it expires; the expiry times are spread evenly. About how many reloads per second does the database see?",
+    "options": [
+      "200",
+      "100",
+      "2,000",
+      "20,000"
+    ],
+    "answer": 0,
+    "explanation": "Every key is reloaded once per 100 seconds, so the database sees 20,000 / 100 = 200 reloads per second. Halving the TTL would double that."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A cache of colour swatches holds at most 3 entries and evicts the least recently used one. Starting empty, it is asked for `red`, `green`, `blue`, `red`, `gold` in that order, and stores each swatch it does not have. Which swatches does it hold at the end?",
+    "options": [
+      "red, green and gold",
+      "green, blue and gold",
+      "red, blue and gold",
+      "red, green and blue"
+    ],
+    "answer": 2,
+    "explanation": "The second request for `red` makes it recently used, so when `gold` arrives the least recently used entry is `green`. That leaves red, blue and gold."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A site serves 5 million page views a day at 3 MB each, all through a CDN that charges USD 0.02 per GB delivered. About what does 30 days of delivery cost? (1 GB = 1,000 MB.)",
+    "options": [
+      "USD 90,000",
+      "USD 270,000",
+      "USD 300",
+      "USD 9,000"
+    ],
+    "answer": 3,
+    "explanation": "5,000,000 × 3 MB = 15,000 GB a day, and 30 days make 450,000 GB. 450,000 × 0.02 = USD 9,000."
+  }
+]

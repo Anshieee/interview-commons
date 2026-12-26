@@ -1,0 +1,219 @@
+[
+  {
+    "id": 1,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "A feed lists posts newest first, and new posts arrive all the time. One client pages with `?offset=40&limit=20`; another with `?after=<id of the last post it saw>&limit=20`. Which statements are true?",
+    "options": [
+      "A very large offset is slow, because the database must step over all the skipped rows",
+      "The `after` cursor lets a client jump straight to page 500",
+      "With the `after` cursor, new posts at the top do not shift the pages that follow",
+      "With offsets, a post added at the top between two requests makes the next page repeat a post already shown",
+      "With offsets, no post is ever repeated when new posts arrive"
+    ],
+    "answer": [
+      0,
+      2,
+      3
+    ],
+    "explanation": "An offset counts from the top, so every new post pushes the rest down by one and the cost grows with the offset. A cursor continues from a known post, which is stable and quick but can only move step by step."
+  },
+  {
+    "id": 2,
+    "kind": "multi",
+    "difficulty": 1,
+    "text": "Which of these pairs of method and path follow the usual REST conventions for an `orders` resource?",
+    "options": [
+      "`GET /orders/15` to read order 15",
+      "`PUT /orders/15` to replace order 15",
+      "`DELETE /orders/15` to remove order 15",
+      "`POST /orders` to create an order",
+      "`GET /orders/15/delete` to remove order 15",
+      "`POST /getOrder?id=15` to read order 15"
+    ],
+    "answer": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "explanation": "In REST the path names the resource and the method names the action. A verb in the path, a `GET` that changes data and a `POST` that only reads all go against that."
+  },
+  {
+    "id": 3,
+    "kind": "multi",
+    "difficulty": 3,
+    "text": "A topic in a log-based message broker has 6 partitions. A message goes to the partition given by the hash of its key modulo the number of partitions, each partition keeps its messages in arrival order, and within a consumer group each partition is read by one consumer only. Which statements are true?",
+    "options": [
+      "Two messages with the same key are read in the order they were written",
+      "The 6 partitions together give one total order over all messages",
+      "Raising the topic to 12 partitions can send a key's later messages to a different partition",
+      "A group of 10 consumers leaves at least 4 of them with no partition",
+      "Two messages in different partitions may be read in either order"
+    ],
+    "answer": [
+      0,
+      2,
+      3,
+      4
+    ],
+    "explanation": "Order is kept inside a partition only, and one key always hashes to one partition while the count stays at 6. Six partitions can feed at most six consumers of a group, and changing the count changes the result of the modulo."
+  },
+  {
+    "id": 4,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "A limiter allows 100 requests per client in each clock minute and resets its count when a new minute starts. Which statements are true?",
+    "options": [
+      "No clock minute ever has more than 100 accepted requests from one client",
+      "A sliding window that counts the last 60 seconds would refuse the second hundred of that burst",
+      "A client can have 200 requests accepted within two seconds, by sending 100 just before a minute ends and 100 just after",
+      "No 60-second stretch ever has more than 100 accepted requests from one client"
+    ],
+    "answer": [
+      0,
+      1,
+      2
+    ],
+    "explanation": "A fixed window limits each clock minute, not each stretch of 60 seconds, so a burst that straddles the reset gets through twice. A sliding window still counts the first hundred when the second arrives."
+  },
+  {
+    "id": 5,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "A payment API accepts an `Idempotency-Key` header. It stores each key with the result of the first request that carried it, and answers any later request with the same key from that stored result. Which statements are true?",
+    "options": [
+      "Two different payments must carry different keys",
+      "The server needs to keep nothing about earlier requests",
+      "Retrying it with a new key can charge the customer twice",
+      "Retrying a timed-out payment with the same key cannot charge the customer twice",
+      "A client should make a fresh key for every retry of one payment"
+    ],
+    "answer": [
+      0,
+      2,
+      3
+    ],
+    "explanation": "The key is what tells the server that two requests are the same payment, so a retry reuses it and a different payment gets a different one. The scheme works only because the server stores keys and results."
+  },
+  {
+    "id": 6,
+    "kind": "multi",
+    "difficulty": 1,
+    "text": "Which of these HTTP methods are defined as safe, meaning that a client using them does not ask for any change on the server?",
+    "options": [
+      "`PUT`",
+      "`HEAD`",
+      "`GET`",
+      "`OPTIONS`",
+      "`DELETE`"
+    ],
+    "answer": [
+      1,
+      2,
+      3
+    ],
+    "explanation": "`GET`, `HEAD` and `OPTIONS` only read or ask about a resource. `PUT` replaces a resource and `DELETE` removes one; they are idempotent but not safe."
+  },
+  {
+    "id": 7,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "A flaky network may deliver each of these requests once or three times. Which requests leave the server in the same state either way?",
+    "options": [
+      "`POST /carts/7/items`, which adds a new line to the cart on every call",
+      "`PATCH /counters/7` with the body `{\"op\": \"add\", \"by\": 1}`",
+      "`POST /accounts/7/withdrawals` with the body `{\"amount\": 20}` and no idempotency key",
+      "`PUT /users/7/email` with the body `{\"email\": \"a@example.com\"}`",
+      "`DELETE /carts/7/items/3`",
+      "`PUT /counters/7` with the body `{\"value\": 10}`"
+    ],
+    "answer": [
+      3,
+      4,
+      5
+    ],
+    "explanation": "Setting a value or removing one item ends in the same state however often it is repeated. Adding a cart line, withdrawing 20 or adding 1 changes the state again on every delivery."
+  },
+  {
+    "id": 8,
+    "kind": "multi",
+    "difficulty": 3,
+    "text": "A client retries a failed call up to 6 times. It waits 200 ms before the first retry and doubles the wait before each later one, but never waits more than 3.2 seconds; there is no jitter. Which statements are true?",
+    "options": [
+      "The wait before the fourth retry is 1.6 seconds",
+      "Adding a random part to each wait keeps many clients from retrying at the same instants",
+      "If every attempt fails, the waits add up to 12.6 seconds",
+      "The wait before the sixth retry is 3.2 seconds",
+      "If every attempt fails, the waits add up to 9.4 seconds",
+      "The call is sent at most 6 times in all"
+    ],
+    "answer": [
+      0,
+      1,
+      3,
+      4
+    ],
+    "explanation": "The waits are 0.2, 0.4, 0.8, 1.6, 3.2 and 3.2 seconds (the sixth is capped), which is 9.4 seconds in all. One first attempt plus six retries is seven sends, and jitter spreads the retries of many clients apart."
+  },
+  {
+    "id": 9,
+    "kind": "multi",
+    "difficulty": 1,
+    "text": "Which of these HTTP status codes tell the client that the fault lies in its own request?",
+    "options": [
+      "302 Found",
+      "404 Not Found",
+      "400 Bad Request",
+      "500 Internal Server Error",
+      "503 Service Unavailable",
+      "429 Too Many Requests"
+    ],
+    "answer": [
+      1,
+      2,
+      5
+    ],
+    "explanation": "Codes from 400 to 499 report client errors. Codes from 500 to 599 report server errors, and 302 is a redirect."
+  },
+  {
+    "id": 10,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "A partner wants to know when an order ships. It can poll `GET /orders/{id}` every 10 seconds, or the shop can call the partner's webhook when the status changes. Which statements are true?",
+    "options": [
+      "A webhook is sure to arrive exactly once, with no retries needed",
+      "A webhook needs the partner to run an endpoint that the shop can reach",
+      "Because the shop retries failed webhook calls, the partner must cope with the same event arriving twice",
+      "Polling makes 8,640 requests a day for each order watched",
+      "With polling, most answers carry no news if the status rarely changes"
+    ],
+    "answer": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "explanation": "86,400 seconds ÷ 10 = 8,640 polls a day, nearly all of them answered with nothing new. A webhook pushes the event instead, but the call can fail, so the sender retries and the receiver must tolerate repeats."
+  },
+  {
+    "id": 11,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "A server issues signed, but not encrypted, JSON Web Tokens that expire after one hour. Which statements are true?",
+    "options": [
+      "The server can check a token's signature without looking anything up in a database",
+      "Changing one character of the payload makes the signature check fail",
+      "Anyone holding a token can decode and read its payload",
+      "The signature hides the payload from the client",
+      "Cancelling one token before its hour is up needs extra server-side state, such as a list of revoked tokens"
+    ],
+    "answer": [
+      0,
+      1,
+      2,
+      4
+    ],
+    "explanation": "A signature proves that the payload has not been altered; it does not hide it, since the payload is only base64url-encoded. Checking needs just the key, which is why a token stays valid until it expires unless the server keeps a revocation list."
+  }
+]

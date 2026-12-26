@@ -1,0 +1,72 @@
+[
+  {
+    "id": 1,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "You inherit a database where user passwords are stored as unsalted MD5 hashes. How would you move to safe storage without forcing every user to reset their password?",
+    "explanation": "Unsalted MD5 is fast and identical passwords give identical hashes, so a leaked table can be cracked with precomputed tables and GPUs in hours. One approach is to rehash on login: when a user signs in, verify against the MD5 hash, then hash the plain password with a slow salted algorithm such as bcrypt or Argon2 and store that instead. That leaves inactive users on MD5, so a better approach is to wrap the old hashes right away, storing bcrypt of the existing MD5 value with a marker, and at login computing bcrypt of MD5 of the entered password. That protects every account immediately, and on the next successful login the wrapped hash can be replaced with a plain Argon2 or bcrypt hash. I would also consider forcing resets for privileged accounts, since the old hashes may already have leaked."
+  },
+  {
+    "id": 2,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "While reviewing a pull request, you see a SQL query built by joining strings with user input. How do you raise it in the review?",
+    "explanation": "This is a SQL injection risk, so I would mark it as blocking rather than a suggestion. In the comment I would point to the exact line, explain briefly how an input containing a quote could change the query, and show the fix using a parameterised query or the ORM's binding. Keeping it about the code and giving a concrete fix makes it easy for the author to accept without feeling attacked. I would also check whether the same pattern appears elsewhere in the codebase. If it is common, the better long-term step is a linter or static analysis rule so the tool catches it automatically."
+  },
+  {
+    "id": 3,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Your app lets users upload a profile picture, and a tester uploads an HTML or SVG file that runs JavaScript when opened from your domain. How would you make uploads safe?",
+    "explanation": "The problem is that the file is served from the same origin as the application, so any script inside it runs with the user's session and can act as them, which is stored cross-site scripting. First, check the file type by its actual content, not the name, allow only the formats you need such as JPEG and PNG, and ideally re-encode images, which removes hidden content. Second, serve user uploads from a separate domain, such as a storage bucket or a domain of their own, so even a malicious file cannot reach your cookies. Third, send the correct Content-Type with X-Content-Type-Options nosniff, and Content-Disposition attachment for anything that should be downloaded rather than displayed. Files should also be stored outside the web root and given random names."
+  },
+  {
+    "id": 4,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Your team finds an SQL injection bug, and a manager suggests putting a web application firewall in front instead of changing the code. What would you say?",
+    "explanation": "A web application firewall is useful as an extra layer: it blocks common attack patterns quickly and can protect you while a fix is prepared. But it works by recognising suspicious input, so attackers regularly get around it with different encodings, comments or unusual syntax, and it knows nothing about your application's logic. The bug is still in the code, so anyone who bypasses the WAF, or reaches the server from inside the network, can still exploit it. The real fix, using parameterised queries, is usually a small change. So I would agree to a WAF rule as a temporary shield today, but insist on fixing the query and adding a test, because the WAF is defence in depth, not a replacement."
+  },
+  {
+    "id": 5,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is a rogue DHCP server, and how does DHCP snooping stop it?",
+    "explanation": "When a device joins a network it broadcasts a DHCP request, and it accepts the first offer it receives. If an attacker or a misconfigured home router on the network answers faster than the real server, it can hand out its own address as the default gateway or DNS server. Then all traffic from those victims passes through the attacker, which allows spying or redirecting them to fake sites, or simply breaks their connection. DHCP snooping on managed switches marks only the uplink ports towards the real DHCP server as trusted and drops DHCP offers that arrive on any other port. It also builds a table of which IP was given to which MAC and port, which other features such as dynamic ARP inspection use."
+  },
+  {
+    "id": 6,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Why should a login API return the same error for an unknown username and for a wrong password?",
+    "explanation": "If the API says user not found for one case and wrong password for the other, an attacker can test a list of emails or phone numbers and learn which ones have accounts, which is called user enumeration. That list is then used for targeted phishing or password-guessing attacks against real accounts. A generic message such as invalid username or password removes that signal from the response. Response time can leak the same thing, because checking a password hash is slow while rejecting a missing user is fast, so the server should run a dummy hash check for unknown users too. The signup and forgot-password pages need the same care, for example by always saying that a reset link has been sent if the account exists."
+  },
+  {
+    "id": 7,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "An admin removes a user's manager role, but the user can still use manager features for the next fifteen minutes. Your API uses JWTs. Why, and what are your options?",
+    "explanation": "The role is stored inside the JWT as a claim, and the server trusts the token's contents until it expires without checking the database, so the old role lives on for the token's lifetime. One option is to keep access tokens very short, such as five minutes, and check the current role when the refresh token is used. Another is to keep a permissions version number per user, put it in the token, and compare it with a cached value on each request, so a change takes effect at once at the cost of one fast lookup. For sensitive actions, such as deleting data or moving money, you can always check the database directly. The trade-off is between the speed of a fully stateless check and how quickly permission changes must apply."
+  },
+  {
+    "id": 8,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "What is the difference between a signed cookie and an encrypted cookie, and when do you need each?",
+    "explanation": "A signed cookie keeps its value readable but adds a signature made with a server secret, such as an HMAC, so the server can detect if the user changed the value. It is enough when the data is not secret but must not be tampered with, for example a user ID or a chosen language, because anyone can read it but nobody can forge it. An encrypted cookie hides the value as well, so the user cannot even see what is inside, which you need if it holds anything private, such as an email address or internal flags. Good frameworks use authenticated encryption, which both hides and protects against changes in one step. In both cases the secret key must stay on the server, and rotating it logs everyone out unless you accept old keys for a while."
+  },
+  {
+    "id": 9,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Is an Extended Validation certificate more secure than a free Domain Validated certificate from Let's Encrypt?",
+    "explanation": "The encryption is exactly the same; both use the same key types and the same TLS protocol, so the connection is no stronger with one than the other. The difference is only in what the certificate authority checked before issuing it: a DV certificate proves you control the domain, while an EV certificate also involves checks on the legal identity of the organisation. Browsers used to show the company name in a green bar for EV, but they removed that because research showed users did not notice it, so today an ordinary visitor cannot tell the difference. Some organisations still buy OV or EV certificates for contractual or compliance reasons. For most websites a free, automatically renewed DV certificate is the better choice, because automation prevents the far more common problem of an expired certificate."
+  },
+  {
+    "id": 10,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "You are designing the forgot password feature that emails a reset link. What properties should the reset token have, and why?",
+    "explanation": "The token must be long and generated by a cryptographically secure random generator, so it cannot be guessed, and it should not be derived from the user ID or the time. It should expire quickly, for example within 30 minutes, and work only once, and it should become invalid when the password is changed or a newer reset is requested. The server should store only a hash of the token, so a leaked database does not give working reset links. After a successful reset it is wise to end the user's other sessions. The endpoint should give the same reply whether or not the email exists, and the reset page should avoid loading third-party resources that could see the token in the Referer header."
+  }
+]

@@ -1,0 +1,65 @@
+[
+  {
+    "id": 1,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "How do you estimate how long a programming task will take?",
+    "explanation": "I start by making sure I understand the requirement, then break the task into small pieces such as database changes, API, user interface, tests and deployment, because small pieces are much easier to estimate. I estimate each piece, often by comparing with similar work done before, and add time for testing, code review and unknowns. When there is a lot of uncertainty, I give a range rather than one number, or do a short time-boxed spike to investigate first. Many agile teams estimate in relative story points instead of hours. Most importantly, if I discover the estimate is wrong during the work, I tell the team early rather than at the deadline."
+  },
+  {
+    "id": 2,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Pull requests in your team often wait two or three days for review, and work is piling up. What would you suggest?",
+    "explanation": "Slow reviews mean that authors start other work and then pay a cost to switch back, and branches drift and collect conflicts. I would suggest the team agree a simple target, such as a first response within one working day, and set aside fixed times each day for reviewing. Smaller pull requests help a lot because they are quicker to review and less scary to approve. Clear ownership, for example a rotating reviewer or automatic assignment, avoids everyone assuming someone else will do it. Tracking the average wait time for a few weeks shows whether the change is working."
+  },
+  {
+    "id": 3,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Does adding static types, for example with TypeScript or Python type hints, reduce the number of unit tests you need? What does each catch?",
+    "explanation": "A type checker proves, for every path in the program, that values have the shapes you declared, so it catches mistakes such as passing a string where a number is expected, calling a method that does not exist, or forgetting that a value may be null. Writing unit tests just to check such things is wasteful, so types do remove a class of tests. But types say nothing about whether the logic is right: a function that should add tax and instead subtracts it has perfect types. Unit tests check behaviour for chosen inputs, such as the right total for an order with a discount. So types and tests complement each other, with types covering structure everywhere and tests covering the meaning of the important logic."
+  },
+  {
+    "id": 4,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "What are the trade-offs between a monolith and microservices?",
+    "explanation": "A monolith is one application deployed as a single unit, which is simple to develop, test, debug and deploy, and calls between modules are fast in-process function calls. Microservices split the system into small services that each own one business capability and their own data, communicating over the network. This lets teams deploy and scale services independently and choose different technologies, which helps large organisations. The cost is much more complexity: network failures, distributed transactions, data consistency, monitoring and deployment pipelines for many services. For a small team or a new product, a well-structured modular monolith is usually the better start, splitting out services later only where there is a clear need."
+  },
+  {
+    "id": 5,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Why is global mutable state harmful, even in a single-threaded program?",
+    "explanation": "Global mutable state, such as a module-level dictionary or a static variable that many parts of the program change, means any line of code anywhere can affect any other. To understand a function you then need to know everything that might have changed the global before it runs, so reasoning and debugging become much harder. Tests interfere with each other because one test leaves the global in a state that another test depends on, so tests pass alone and fail together, or depend on their order. It also hides dependencies from method signatures. In a multi-threaded program it adds race conditions on top. Global constants are fine; it is the combination of global and mutable that causes trouble."
+  },
+  {
+    "id": 6,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Which parts of code review should be automated, and which need a human reviewer?",
+    "explanation": "Anything a tool can check reliably should be automated so reviewers do not spend time or goodwill on it. That includes formatting, lint rules, type checks, test results, coverage changes, dependency vulnerabilities and simple security patterns, all run in CI before a human looks. Humans should focus on what tools cannot judge: whether the change solves the right problem, whether the design fits the system, whether names and structure will make sense to the next developer, and whether edge cases and failure modes are handled. Comments about spacing in a review are a sign that a formatter is missing."
+  },
+  {
+    "id": 7,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "About 10 percent of requests to your service time out, but your dashboards show the service is healthy on average. How would you narrow it down?",
+    "explanation": "An average can hide a problem that affects only some of the instances, users or endpoints, so I would split the errors by each of those. A common finding is one bad instance behind the load balancer, for example with a full disk or a bad dependency connection, receiving its share of traffic, which is about one in ten if there are ten instances. Other splits can show that only one endpoint, one region or one large customer is affected. Once the slice is found, the cause is usually obvious from that instance's logs or that endpoint's queries. In the meantime, removing a bad instance from the load balancer stops the impact quickly."
+  },
+  {
+    "id": 8,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "When is a simple transaction script, one procedure per use case, a better choice than a full domain model with rich objects?",
+    "explanation": "A transaction script handles each request in one procedure that reads data, applies the rules and saves the result, which is easy to follow and fast to write. It works well when the rules are simple and mostly independent, such as a CRUD admin panel or a reporting tool. A domain model, with objects that hold both data and behaviour, pays off when the rules are many and interact, such as a fee system with scholarships, instalments and penalties that affect each other. In that case, scripts start duplicating the same checks and drift apart. So I start with transaction scripts for simple apps and move logic into domain objects once I see the same rule copied into several scripts."
+  },
+  {
+    "id": 9,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "During an incident, should you first find the root cause or first stop the damage? Explain with an example.",
+    "explanation": "You stop the damage first, because every minute users cannot pay or log in costs more than the time spent understanding the bug later. For example, if errors jumped right after a deploy, you roll back or switch off the new feature flag straight away, even before you know which line is wrong. If a single customer's huge import is overloading the database, you pause that job first. While mitigating, you should save evidence, such as logs, metrics, a thread dump or the failing request, so the investigation can continue afterwards. Once service is stable, you find the root cause calmly and write a postmortem with actions that stop it from happening again."
+  }
+]

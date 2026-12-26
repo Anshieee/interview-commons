@@ -1,0 +1,72 @@
+[
+  {
+    "id": 1,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "After your traffic grows, your servers spend a lot of CPU on TLS handshakes. How would you reduce that cost?",
+    "explanation": "The expensive part of TLS is the handshake, especially the public key operations, while encrypting the data afterwards is cheap because CPUs have AES instructions. So the first step is to avoid new handshakes: keep-alive and HTTP/2 let many requests share one connection, and session resumption with tickets or a session cache lets a returning client skip the full key exchange. Next, an ECDSA certificate is much cheaper for the server to sign with than an RSA certificate of similar strength, and many servers offer both for compatibility. TLS 1.3 also simplifies the handshake. Finally, terminating TLS at a load balancer or CDN moves the work to hardware built for it, though you must then think about encrypting the traffic behind it."
+  },
+  {
+    "id": 2,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "What is OAuth, and why is it better than giving an application your password?",
+    "explanation": "OAuth is an authorisation framework that lets a user give one application limited access to their data on another service without sharing their password. The user is sent to the service, logs in there and approves specific permissions, called scopes, and the application receives an access token instead of the password. The token can be limited in scope and lifetime and revoked at any time without changing the password. OAuth on its own is about authorisation; logging users in with it is done through the OpenID Connect layer built on top. A common pitfall is weak validation of redirect addresses, which can leak authorisation codes to an attacker."
+  },
+  {
+    "id": 3,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "A port scan of your server from the internet shows the database port, 3306 or 5432, as open. Why is that a problem, and how would you fix it?",
+    "explanation": "A database reachable from the whole internet is constantly hit by bots that guess passwords and try known exploits, and a single weak password or unpatched bug then exposes all the data. Only the application servers should ever talk to the database. I would bind the database to a private interface or localhost, block the port in the host firewall and in the cloud security group, and allow it only from the application's addresses. Administrators who need direct access should come through a VPN, an SSH tunnel or a bastion host. After closing it, I would check the logs for past logins from unknown addresses and rotate the database passwords, because I cannot assume nobody got in while it was open."
+  },
+  {
+    "id": 4,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "What is ARP spoofing, and what can an attacker do with it?",
+    "explanation": "ARP has no authentication, so any device on a local network can send ARP replies claiming that a given IP address belongs to its own MAC address. In ARP spoofing, the attacker tells the victim that the attacker's MAC address belongs to the gateway, and tells the gateway the same about the victim. Traffic between them then flows through the attacker's machine, allowing a man-in-the-middle attack to read or alter unencrypted data, or to drop traffic. Defences include dynamic ARP inspection on managed switches, static ARP entries for critical hosts, and encrypting traffic with TLS so that intercepted data is useless."
+  },
+  {
+    "id": 5,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "For the second factor at login, compare an SMS code, an authenticator app code and a hardware security key.",
+    "explanation": "An SMS code is the easiest for users, since every phone receives texts, but it can be stolen through SIM swap fraud, where an attacker convinces the operator to move the number to their SIM, and messages are sometimes delayed. An authenticator app generates time-based codes from a secret stored on the phone, so it works without signal and cannot be stolen by SIM swap; however, a user can still be tricked into typing the code into a fake login page. A hardware key, or a passkey, uses public-key cryptography tied to the real website's domain, so it simply will not respond to a phishing site, which makes it the strongest. The costs rise in the same order: hardware keys cost money and must be backed up. In practice I would offer an authenticator app as the default, allow SMS only as a fallback, and require hardware keys for administrators."
+  },
+  {
+    "id": 6,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "What is Certificate Transparency, and what does it help detect?",
+    "explanation": "Certificate Transparency requires certificate authorities to record every certificate they issue in public, append-only logs before browsers will trust it. Each certificate carries signed proofs that it was logged, and browsers such as Chrome refuse certificates without them. The logs are built as Merkle trees so that nobody, including the log operator, can quietly remove or change an entry. Domain owners can then monitor these logs and get an alert if a certificate is issued for their domain that they never requested, which may mean a mistaken or compromised CA. It does not stop a bad certificate from being issued, but it makes such mistakes visible quickly, so they can be revoked and the CA held accountable."
+  },
+  {
+    "id": 7,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is a mass assignment vulnerability in an API, and how do you prevent it?",
+    "explanation": "Mass assignment happens when an API copies every field from the request body straight into a database model. If the user model has a field like is_admin or balance, an attacker can simply add it to their profile update request and the framework will save it. This is easy to miss because the normal client never sends those fields, so ordinary testing does not reveal the problem. The fix is to accept only an explicit allow-list of fields for each endpoint, usually by defining separate input schemas or DTOs for create and update rather than reusing the database model. Validation libraries such as Pydantic make this natural, since unknown fields can be rejected or ignored."
+  },
+  {
+    "id": 8,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "When should a login use a session cookie and when a persistent cookie for remember me?",
+    "explanation": "A session cookie has no Expires or Max-Age attribute, so the browser deletes it when the browsing session ends, which is the safer default on shared computers such as those in a cyber cafe or college lab. A persistent cookie has an expiry date, so the user stays logged in after restarting the browser, which is convenient on a personal phone. The cost is that a persistent cookie gives a longer window for anyone who gets hold of the device or the cookie. A good remember-me design uses a separate long-lived token stored hashed on the server, issues a new one each time it is used, and still asks for the password again before sensitive actions like changing the email. Note that many modern browsers restore session cookies when they restore tabs, so a server-side timeout is still needed."
+  },
+  {
+    "id": 9,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Behind a load balancer, how does your application learn the client's real IP address, and why can that header not always be trusted?",
+    "explanation": "When traffic passes through a proxy or load balancer, the TCP connection your app sees comes from the proxy, so the proxy adds a header such as X-Forwarded-For containing the client IP. The catch is that a client can send its own X-Forwarded-For header with any value, and many proxies simply append to whatever is already there. If your code takes the first value in the list, an attacker can fake their IP to dodge rate limits, IP bans or audit logs. The safe approach is to trust only the entries added by proxies you control, which means reading the list from the right and skipping exactly the number of trusted hops. Frameworks usually have a trusted proxies setting for this, and getting it wrong is a common security bug."
+  },
+  {
+    "id": 10,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Inside your private cloud network, your microservices talk to each other over plain HTTP. A teammate says the network is private, so encryption is not needed. How would you answer?",
+    "explanation": "A private network only keeps outsiders out at the edge; if any one machine inside is compromised, an attacker can read and change traffic between all the others, including tokens and personal data. Many security standards also expect encryption in transit everywhere, not just at the edge. Modern TLS costs very little CPU, and keep-alive connections mean the handshake happens rarely, so performance is rarely a real argument. The real cost is managing certificates for many services, which is why teams use an internal certificate authority with automatic issuance or a service mesh that adds mutual TLS transparently. So I would say encryption inside is worth it, and the effort should go into automating the certificates."
+  }
+]

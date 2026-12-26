@@ -1,0 +1,72 @@
+[
+  {
+    "id": 1,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Binary search can be written with low <= high or with low < high. How do you choose a version and avoid off-by-one errors?",
+    "explanation": "The two versions represent different meanings of the search range. With low <= high the range is closed, every index from low to high is still a candidate, and you return as soon as you find the target or stop when the range is empty. With low < high you are usually narrowing to one answer, which suits questions like finding the first index where a condition becomes true; there you set high to mid instead of mid minus one. The bugs come from mixing the two, for example using low < high but also high = mid - 1, which can skip the answer. In an interview I state which meaning I am using, then test it on a two-element array, where off-by-one mistakes show up immediately."
+  },
+  {
+    "id": 2,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "A service keeps events in memory in the order they arrive, and often asks for all events between two timestamps. Scanning the whole list is slow. What would you do?",
+    "explanation": "Since events arrive in time order, the list is already sorted by timestamp, so you can binary search for the first event at or after the start and the first event after the end. Returning the slice between them costs O(log n + k), where k is the number of matching events, instead of O(n). In Python, bisect_left and bisect_right on a list of timestamps do this directly. If events can arrive slightly out of order, you can hold them briefly in a buffer and insert them in order, or use a balanced tree or skip list keyed by time. Old events are dropped from the front, which a deque or a ring buffer handles cheaply."
+  },
+  {
+    "id": 3,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "How would you search for a value in a sorted array that has been rotated, such as [4, 5, 6, 7, 0, 1, 2]?",
+    "explanation": "Use a modified binary search. At every step, at least one of the two halves around the middle is in sorted order, which you can tell by comparing the middle with the end points. If the target lies within the range of that sorted half, search there; otherwise search the other half. This keeps O(log n) time when the values are distinct. If duplicates are allowed, cases such as equal values at low, mid and high make it impossible to tell which half is sorted, and the worst case falls to O(n)."
+  },
+  {
+    "id": 4,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is interpolation search, and when does it do worse than binary search?",
+    "explanation": "Interpolation search guesses where the key should be from its value, the way you open a phone book near the back for a name starting with S. If the values are spread fairly uniformly, it estimates the position as low plus (key minus a[low]) times (high minus low) divided by (a[high] minus a[low]), and needs only about O(log log n) probes on average. When the data is badly skewed, for example values that grow exponentially, the guesses keep landing near one end and the search can take O(n) steps. Each probe also costs a division, which is more than a binary search step. So binary search is the safe default, and interpolation search is worth it only on large, evenly distributed numeric keys."
+  },
+  {
+    "id": 5,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "How would you compute the integer square root of a large number without a library function?",
+    "explanation": "Use binary search on the range from 0 to the number. For each middle value, compare its square with the number: if the square is too large, search the lower half, otherwise record it as a candidate and search the upper half. The last candidate is the largest integer whose square does not exceed the number, and it takes O(log n) steps. A pitfall is overflow when squaring the middle value, which you avoid by comparing mid with number divided by mid instead, taking care that mid is never zero at that point. Newton's method is a faster alternative that converges in far fewer steps."
+  },
+  {
+    "id": 6,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "A function uses binary search to find a student by roll number, but it often says 'not found' for students who are in the list. What would you check first?",
+    "explanation": "Binary search only works if the list is sorted by the same key and the same comparison that the search uses. The usual cause is that the list is sorted by something else, such as name, or that new students were appended at the end without re-sorting. Another cause is comparing roll numbers as strings, where '10' comes before '9', while the list was sorted as numbers or the other way round. Because the search throws away half the list at each step on the wrong assumption, it silently misses items instead of crashing. The fix is to sort by roll number with the same comparison, or to keep a separate index or hash map keyed by roll number."
+  },
+  {
+    "id": 7,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "What does it mean to binary search on the answer? Give an example.",
+    "explanation": "Sometimes you cannot search an array, but you can search over the possible answers, as long as a yes-or-no test is monotonic: if an answer works, every larger one also works. For example, to find the smallest ship capacity that moves all parcels in D days, any capacity at or above the true answer succeeds and anything below fails. So binary search the capacity between the heaviest parcel and the total weight, and for each guess simulate the loading in O(n). The total cost is O(n log S), where S is the range of capacities."
+  },
+  {
+    "id": 8,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "For a fixed set of keys that never changes, would you store them in a sorted array with binary search or in a hash set? Explain the trade-off.",
+    "explanation": "A hash set answers exact membership in average O(1), while binary search on a sorted array takes O(log n), so for pure lookups the hash set is usually faster on large sets. The sorted array, however, uses no extra space beyond the keys, has no worst-case collision problem, and is very cache-friendly. It also supports queries a hash set cannot, such as the nearest key, the count of keys in a range, or the k-th smallest key. Since the data never changes, the O(n log n) sort is paid only once. So I would choose the sorted array when memory is tight or range queries are needed, and the hash set when only exact lookups matter."
+  },
+  {
+    "id": 9,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "How does quickselect find the k-th smallest element, and what are its average and worst-case running times?",
+    "explanation": "Quickselect partitions the array around a pivot exactly as quicksort does, so the pivot lands at its final sorted index p. If p equals k, we are done; otherwise we continue in only the one side that contains index k and ignore the other. Because only one side is processed, the work on average is about n plus n over 2 plus n over 4 and so on, which totals O(n). With consistently bad pivots, such as always the largest element, it falls to O(n squared). A random pivot makes that very unlikely, and the median-of-medians pivot rule guarantees O(n) worst case, though with a larger constant, so it is rarely used in practice."
+  },
+  {
+    "id": 10,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "A sorted array may contain duplicates. How would you find the first position of a given value?",
+    "explanation": "Run binary search, but when the middle element equals the target, record that index and keep searching the left half instead of stopping, by setting high to mid - 1. When the loop ends, the last recorded index is the first occurrence, or there is none if nothing was recorded. This stays O(log n), whereas finding any match and then scanning left could be O(n) if the value repeats many times. Searching for the last occurrence the same way and subtracting gives the count of that value in O(log n)."
+  }
+]

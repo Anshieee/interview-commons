@@ -1,0 +1,114 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does SELECT LENGTH(TRIM('  Stonebridge  ')); return, if each side of the text has two spaces?",
+    "options": [
+      "8",
+      "10",
+      "12",
+      "9"
+    ],
+    "answer": 0,
+    "explanation": "TRIM removes the spaces on both sides, leaving 'Stonebridge', which has 8 letters."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A bank keeps table Loan(id, branch, amount) with six rows: (1, Brookfield, 200000), (2, Riverton, 350000), (3, Brookfield, 150000), (4, Lakeview, 500000), (5, Riverton, 100000) and (6, Brookfield, 400000). How many rows satisfy WHERE amount BETWEEN 150000 AND 400000?",
+    "options": [
+      "2",
+      "3",
+      "5",
+      "4"
+    ],
+    "answer": 3,
+    "explanation": "BETWEEN includes both ends, so 200000, 350000, 150000 and 400000 qualify: 4 rows."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A bank keeps table Loan(id, branch, amount) with six rows: (1, Brookfield, 200000), (2, Riverton, 350000), (3, Brookfield, 150000), (4, Lakeview, 500000), (5, Riverton, 100000) and (6, Brookfield, 400000). How many rows does SELECT branch FROM Loan GROUP BY branch HAVING SUM(amount) > 450000; return?",
+    "options": [
+      "1",
+      "3",
+      "0",
+      "2"
+    ],
+    "answer": 3,
+    "explanation": "Totals are Brookfield 750000, Riverton 450000 and Lakeview 500000; only Brookfield and Lakeview are strictly above 450000, so 2 rows."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A bank keeps table Loan(id, branch, amount) with six rows: (1, Brookfield, 200000), (2, Riverton, 350000), (3, Brookfield, 150000), (4, Lakeview, 500000), (5, Riverton, 100000) and (6, Brookfield, 400000). Using MySQL syntax, which ids does SELECT id FROM Loan ORDER BY amount ASC LIMIT 2 OFFSET 2; return?",
+    "options": [
+      "5 and 3",
+      "1 and 2",
+      "3 and 1",
+      "2 and 6"
+    ],
+    "answer": 1,
+    "explanation": "In ascending order the ids are 5, 3, 1, 2, 6, 4; OFFSET 2 skips 5 and 3, and LIMIT 2 returns 1 and 2."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A clinic's table Visit(city) has five rows: Brookfield, NULL, Hillcrest, NULL and Brookfield. How many rows does SELECT city, COUNT(*) FROM Visit GROUP BY city; return?",
+    "options": [
+      "5",
+      "4",
+      "3",
+      "2"
+    ],
+    "answer": 2,
+    "explanation": "GROUP BY puts all NULLs together in one group, so the groups are Brookfield, Hillcrest and NULL: 3 rows."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A bank keeps table Loan(id, branch, amount) with six rows: (1, Brookfield, 200000), (2, Riverton, 350000), (3, Brookfield, 150000), (4, Lakeview, 500000), (5, Riverton, 100000) and (6, Brookfield, 400000). What does SELECT COUNT(DISTINCT branch) FROM Loan; return?",
+    "options": [
+      "3",
+      "6",
+      "2",
+      "4"
+    ],
+    "answer": 0,
+    "explanation": "DISTINCT keeps each branch name once: Brookfield, Riverton and Lakeview, so the count is 3."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A shop manager in Lakeview wants to list only those product categories whose total sales are above USD 100,000. In which clause should the condition SUM(sales) > 100000 be written?",
+    "options": [
+      "HAVING",
+      "WHERE",
+      "ORDER BY",
+      "FROM"
+    ],
+    "answer": 0,
+    "explanation": "WHERE filters single rows before grouping and cannot hold aggregates; HAVING filters the groups after GROUP BY."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A bank keeps table Loan(id, branch, amount) with six rows: (1, Brookfield, 200000), (2, Riverton, 350000), (3, Brookfield, 150000), (4, Lakeview, 500000), (5, Riverton, 100000) and (6, Brookfield, 400000). What does SELECT AVG(amount) FROM Loan WHERE branch = 'Brookfield'; return?",
+    "options": [
+      "250000",
+      "200000",
+      "375000",
+      "750000"
+    ],
+    "answer": 0,
+    "explanation": "Brookfield has 200000, 150000 and 400000, which add to 750000; 750000 / 3 = 250000."
+  }
+]

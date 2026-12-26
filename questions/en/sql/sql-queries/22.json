@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "What are the two values returned by this statement?\n```sql\nSELECT NULLIF(7, 7), NULLIF(7, 9);\n```",
+    "options": [
+      "7 and NULL",
+      "0 and 7",
+      "NULL and 7",
+      "NULL and 9"
+    ],
+    "answer": 2,
+    "explanation": "NULLIF(a, b) returns NULL when the two arguments are equal and returns the first argument otherwise."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "The pattern in this query has no wildcard.\n| name |\n| --- |\n| cat |\n| cats |\n| bobcat |\n| catalog |\nWhat does the query return for the table `Animal` above?\n```sql\nSELECT COUNT(*) FROM Animal WHERE name LIKE 'cat';\n```",
+    "options": [
+      "4",
+      "3",
+      "2",
+      "1"
+    ],
+    "answer": 3,
+    "explanation": "Without `%` or `_` the pattern must match the whole value, so LIKE behaves like an equality test and only 'cat' itself matches."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Each row of `Sale` is one deal.\n| rep | amt |\n| --- | --- |\n| Omar | 40 |\n| Omar | 70 |\n| Pia | 90 |\n| Pia | 20 |\n| Quinn | 55 |\n| Quinn | 60 |\nWhich reps does this query return?\n```sql\nSELECT rep FROM Sale\nWHERE amt > 50\nGROUP BY rep\nHAVING COUNT(*) >= 2;\n```",
+    "options": [
+      "Omar and Quinn",
+      "Omar, Pia and Quinn",
+      "Quinn only",
+      "No rows"
+    ],
+    "answer": 2,
+    "explanation": "WHERE removes the deals of 50 or less before grouping, leaving Omar 1 row, Pia 1 row and Quinn 2 rows. HAVING then keeps only the group with at least two rows."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A ferry's `Cabin` table has six rows.\n| id | deck |\n| --- | --- |\n| 1 | 2 |\n| 2 | NULL |\n| 3 | 2 |\n| 4 | NULL |\n| 5 | 3 |\n| 6 | NULL |\nWhat does this query return?\n```sql\nSELECT deck, COUNT(deck) FROM Cabin GROUP BY deck;\n```",
+    "options": [
+      "2 rows, because NULL decks are left out by GROUP BY",
+      "5 rows, because each NULL forms a group of its own",
+      "3 rows, and the NULL group shows a count of 3",
+      "3 rows, and the NULL group shows a count of 0"
+    ],
+    "answer": 3,
+    "explanation": "GROUP BY puts all NULLs into one group, giving groups for 2, 3 and NULL. `COUNT(deck)` counts only non-NULL values, so it is 0 for the NULL group; `COUNT(*)` would show 3."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this statement return?\n```sql\nSELECT REPLACE('banana', 'an', '');\n```",
+    "options": [
+      "ba",
+      "b",
+      "banana",
+      "bana"
+    ],
+    "answer": 0,
+    "explanation": "REPLACE changes every occurrence, not only the first. 'banana' is b + an + an + a, and removing both 'an' pieces leaves 'ba'."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A raffle's prizes are listed in `Gift`.\n| id | worth |\n| --- | --- |\n| 1 | 5 |\n| 2 | 5 |\n| 3 | 10 |\n| 4 | NULL |\n| 5 | 10 |\n| 6 | 20 |\nWhat does this query return?\n```sql\nSELECT SUM(DISTINCT worth) FROM Gift;\n```",
+    "options": [
+      "NULL",
+      "35",
+      "20",
+      "50"
+    ],
+    "answer": 1,
+    "explanation": "DISTINCT inside the aggregate removes repeated values before adding, and the NULL is ignored: 5 + 10 + 20 = 35. Without DISTINCT the sum is 50."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "The pattern in this query is three underscores.\n| name |\n| --- |\n| owl |\n| crow |\n| emu |\n| hen |\n| swan |\n| kiwi |\nWhat does the query return for the table `Bird` above?\n```sql\nSELECT COUNT(*) FROM Bird WHERE name LIKE '___';\n```",
+    "options": [
+      "0",
+      "3",
+      "1",
+      "6"
+    ],
+    "answer": 1,
+    "explanation": "Each underscore matches exactly one character, so the pattern matches names of exactly three characters: owl, emu and hen."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A courier keeps the table `Parcel`.\n| id | weight |\n| --- | --- |\n| 1 | 4 |\n| 2 | NULL |\n| 3 | 9 |\n| 4 | NULL |\n| 5 | 4 |\n| 6 | 12 |\nWhat does this query return?\n```sql\nSELECT COUNT(*) FROM Parcel WHERE weight = 4 OR weight <> 4;\n```",
+    "options": [
+      "0",
+      "4",
+      "2",
+      "6"
+    ],
+    "answer": 1,
+    "explanation": "For the two NULL weights both comparisons are UNKNOWN, and UNKNOWN OR UNKNOWN is not TRUE. Only the four rows that hold a real weight are counted."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Someone looking for memos that contain an underscore runs these statements. What does the SELECT return?\n```sql\nCREATE TABLE Memo (body TEXT);\nINSERT INTO Memo VALUES ('x'), (''), ('a_b'), (NULL), ('ab');\nSELECT COUNT(*) FROM Memo WHERE body LIKE '%_%';\n```",
+    "options": [
+      "4",
+      "5",
+      "3",
+      "1"
+    ],
+    "answer": 2,
+    "explanation": "An unescaped `_` is a wildcard for one character, so `'%_%'` matches every string with at least one character: 'x', 'a_b' and 'ab'. The empty string has no character to match and the NULL gives UNKNOWN."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A playlist is stored in `Song`.\n| title | genre |\n| --- | --- |\n| Dawn | jazz |\n| Ember | folk |\n| Flint | jazz |\n| Glow | rock |\n| Haze | folk |\n| Iris | jazz |\n| Jade | blues |\nWhich rows does this query return?\n```sql\nSELECT genre, COUNT(*) FROM Song\nGROUP BY genre\nORDER BY genre\nLIMIT 2;\n```",
+    "options": [
+      "blues 1, then folk 2",
+      "jazz 3, then folk 2",
+      "jazz 1, then folk 1",
+      "blues 1, then folk 1"
+    ],
+    "answer": 0,
+    "explanation": "LIMIT is applied last, to the grouped and sorted result, not to the table's rows. The groups in alphabetical order are blues 1, folk 2, jazz 3, rock 1, and the first two are kept."
+  }
+]

@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A rolling update is set never to remove an old replica before its replacement has passed its readiness check. The new version has a bug, and no new replica ever becomes ready. What do users experience?",
+    "options": [
+      "Slow responses, since replicas that are not ready still receive requests",
+      "Almost nothing: the update stalls, and the old replicas keep serving",
+      "A full outage, since all the old replicas are removed first",
+      "Errors on about half of their requests, since half of the replicas are new"
+    ],
+    "answer": 1,
+    "explanation": "Unready replicas get no traffic, and no old replica is taken away until a new one is ready. The rollout simply stops, and it can be rolled back."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Consider this Dockerfile.\n```dockerfile\nFROM python:3.12-slim\nWORKDIR /app\nCOPY . .\nRUN apt-get update && apt-get install -y libpq5\nRUN pip install -r requirements.txt\nCMD [\"python\", \"run.py\"]\n```\nThe system package almost never changes, `requirements.txt` changes about once a month, and the source code changes many times a day. Which order of the steps after `WORKDIR` reruns the least work on a typical build?",
+    "options": [
+      "Install the system package; copy `requirements.txt`; run `pip install`; then `COPY . .`",
+      "Install the system package; `COPY . .`; then run `pip install`",
+      "Copy `requirements.txt`; run `pip install`; `COPY . .`; then install the system package",
+      "`COPY . .`; run `pip install`; then install the system package"
+    ],
+    "answer": 0,
+    "explanation": "Steps should go from least often changed to most often changed, because a change reruns everything below it. With this order a source edit redoes only the final copy."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A new replica needs 40 seconds after starting to load a large lookup table, and any request sent to it earlier fails. Which mechanism keeps requests away for those 40 seconds without restarting the replica?",
+    "options": [
+      "A higher replica count for the service",
+      "A liveness check that fails until the table is loaded",
+      "A readiness check that passes only when the table is loaded",
+      "A lower memory limit for the replica"
+    ],
+    "answer": 2,
+    "explanation": "A failing readiness check only keeps a replica out of the set that receives traffic. A failing liveness check would have the replica restarted, and it would never finish loading."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A small virtual machine costs 36 units a month, however little it is used. A serverless function costs 0.00002 units per call and nothing while idle. At how many calls a month do the two cost the same?",
+    "options": [
+      "18,000,000",
+      "720,000",
+      "1,800,000",
+      "180,000"
+    ],
+    "answer": 2,
+    "explanation": "36 / 0.00002 = 1,800,000 calls. Below that number the function is cheaper; above it the virtual machine is."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Service A does 30 ms of its own work, then calls services B and C at the same moment and waits for both; B answers in 120 ms and C in 200 ms. A then does 20 ms more work and replies. How long is A's root span in the trace?",
+    "options": [
+      "370 ms",
+      "170 ms",
+      "250 ms",
+      "200 ms"
+    ],
+    "answer": 2,
+    "explanation": "Calls made in parallel overlap, so the wait is the longer of the two, 200 ms. 30 + 200 + 20 = 250 ms."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Which of these values is better recorded as a gauge (a value that can go up and down) than as a counter (a value that only grows)?",
+    "options": [
+      "The number of errors returned since the process started",
+      "The number of jobs waiting in a queue right now",
+      "The number of requests served since the process started",
+      "The number of bytes sent since the process started"
+    ],
+    "answer": 1,
+    "explanation": "A queue's length rises and falls, so it is a gauge. The other three are running totals that only grow, which is what a counter is for; rates are worked out from them."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Which of these services is stateless?",
+    "options": [
+      "An image-resizing API that receives the picture in each request and returns the result",
+      "A chat server that keeps each room's recent messages only in its own memory",
+      "A database that stores orders on its local disk",
+      "An upload service that saves files on its own instance's disk and serves them from there"
+    ],
+    "answer": 0,
+    "explanation": "A stateless service keeps nothing between requests that a later request depends on, so any instance can answer any request. The other three hold data that would be lost or missing on another instance."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "An autoscaler reads its metric once every 60 seconds, and a new replica needs 90 seconds from the decision until it can serve. Traffic doubles just after a reading. About how long does the service run on its old capacity?",
+    "options": [
+      "About 90 seconds",
+      "About 60 seconds",
+      "About 30 seconds",
+      "About 150 seconds"
+    ],
+    "answer": 3,
+    "explanation": "The rise is first seen at the next reading, about 60 seconds later, and the new replicas need another 90 seconds: 60 + 90 = 150 seconds."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Workers take video-conversion jobs from a queue, and one job runs for 20 minutes. The platform may stop any worker at short notice. Which design makes sure that every job is finished in the end?",
+    "options": [
+      "Remove a job from the queue only when it is finished, so that an unfinished job goes back to the queue for another worker",
+      "Remove a job from the queue as soon as a worker receives it, so that no job is done twice",
+      "Give each worker a larger CPU limit, so that jobs finish before a stop",
+      "Keep each job's progress in the worker's memory, and continue from there after a restart"
+    ],
+    "answer": 0,
+    "explanation": "If the job stays on the queue until it is acknowledged as done, a worker that is stopped half-way loses nothing: the job becomes visible again and another worker repeats it. Memory in a stopped worker is gone."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "The same image must run in testing and in production, with a different database address in each. What does the twelve-factor method recommend?",
+    "options": [
+      "Edit a settings file inside each container after it starts",
+      "Keep both addresses in the code and choose by the host's name",
+      "Build one image per environment, with the address compiled in",
+      "Read the address from environment variables that are set for each deployment"
+    ],
+    "answer": 3,
+    "explanation": "Twelve-factor keeps configuration, meaning everything that differs between deployments, in the environment and out of the code. The same build can then run anywhere unchanged."
+  }
+]

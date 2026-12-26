@@ -1,0 +1,58 @@
+[
+  {
+    "id": 1,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "How would you sort an array containing only 0s, 1s and 2s in a single pass?",
+    "explanation": "Use the Dutch national flag method with three pointers: low, mid and high. Everything before low is 0, between low and mid is 1, and after high is 2. While mid has not passed high: if the value at mid is 0, swap it with low and move both forward; if it is 1, just move mid forward; if it is 2, swap it with high and move high back, but do not move mid, because the value just swapped in has not been checked yet. This is O(n) time and O(1) extra space, compared with O(n log n) for a general sort. Counting the three values and rewriting the array also works but needs two passes."
+  },
+  {
+    "id": 2,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "How does radix sort work, and when is it a good choice?",
+    "explanation": "Radix sort sorts numbers or fixed-length strings digit by digit instead of by comparing whole keys. The common least-significant-digit version sorts by the last digit, then the next, and so on, using a stable sort such as counting sort at each step, so earlier order is kept. With d digits and a base of b it costs O(d times (n + b)), which beats O(n log n) when the keys are short compared with n. It suits large sets of integers or codes of fixed length, but needs extra memory and does not apply directly to arbitrary comparable objects."
+  },
+  {
+    "id": 3,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "How does bubble sort work, and is it ever a sensible choice?",
+    "explanation": "Bubble sort walks through the array comparing each pair of neighbours and swapping them if they are in the wrong order, so after each pass the largest remaining element has moved to the end. It repeats passes until no swaps happen. It is O(n^2) in the average and worst case, but with an early-exit flag an already sorted array finishes in one pass, O(n). It is stable and sorts in place, yet it is almost always slower than insertion sort, so in practice it is mainly a teaching example rather than something used in real code."
+  },
+  {
+    "id": 4,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "When sorting with a custom order, why is a key function usually faster than a comparison function, for example in Python?",
+    "explanation": "A comparison function is called for every comparison the sort makes, about n log n times, and each call may recompute the expensive part, such as lowering the case of two names or parsing two dates. A key function is called exactly once per element, n times in total, and the sort then compares the precomputed keys, which for built-in types like strings, numbers and tuples is done in fast native code. For a million items that means a million key computations instead of about twenty million comparison calls. This is why Python 3 sort takes only key, and old cmp-style functions must be wrapped with functools.cmp_to_key, which is slower. The cost of keys is memory, since one key is stored per element during the sort, and a comparison function is still needed for orders that cannot be expressed as a key."
+  },
+  {
+    "id": 5,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "How would you sort a file that is far too large to fit in memory?",
+    "explanation": "Use external merge sort. Read the file in chunks that fit in memory, sort each chunk with an ordinary in-memory sort and write it back to disk as a sorted run. Then merge all the runs together: keep a small buffer from each run and a min-heap of their front elements, repeatedly output the smallest and refill from the run it came from. The cost is dominated by disk reads and writes, so the aim is to make as few passes over the data as possible; with k runs the merge does O(n log k) comparisons. Databases use this approach for ORDER BY on large tables."
+  },
+  {
+    "id": 6,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "You sort a list of students by marks and then by name, but students with equal marks do not come out in alphabetical order. What went wrong, and how do you sort by several keys correctly?",
+    "explanation": "A sort keeps the earlier order among equal elements only if it is stable, and the last sort you run decides the main order. To sort by marks first and name second, you can sort by name and then do a stable sort by marks, so ties in marks keep the alphabetical order from the first pass. The usual bug is running the two sorts in the wrong order, or using a sort that is not stable; for example C's qsort and C++'s std::sort give no stability guarantee. The simplest and safest fix is a single sort with a combined key, such as the tuple of marks and name in Python, or a comparator that compares marks and falls back to name. One sort with a composite key is also faster than two passes."
+  },
+  {
+    "id": 7,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "What is introsort, and how does it avoid quicksort's O(n squared) worst case?",
+    "explanation": "Introsort is a hybrid sort used by many C++ standard libraries for std::sort. It starts as an ordinary quicksort but tracks the recursion depth, and if the depth passes about 2 log n, which means the pivots are going badly, it switches that part of the array to heapsort. Heapsort is guaranteed O(n log n), so the whole sort can never become quadratic. For very small subarrays, say fewer than 16 elements, it switches to insertion sort because that is fastest on tiny inputs. The result keeps quicksort's speed on typical data while guaranteeing O(n log n) in the worst case, though like quicksort it is not stable."
+  },
+  {
+    "id": 8,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "When would you choose counting sort over a comparison sort like merge sort?",
+    "explanation": "Comparison sorts cannot beat O(n log n) in general, but counting sort does not compare elements; it counts how many times each value occurs and then writes them out in order. That takes O(n plus k) time and O(k) extra memory, where k is the range of values. So it is a great choice when values are integers in a small range, for example sorting a million exam marks between 0 and 100. When the range is huge, such as arbitrary 64-bit numbers, the count array would be impossibly large, and merge sort or the language's built-in sort is the right choice. It also does not work directly for things like strings or objects unless you can map them to small integer keys."
+  }
+]

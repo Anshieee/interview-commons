@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A pipeline has four stages, and its end-to-end tests run against the staging deployment.\n| Stage | Time |\n| --- | --- |\n| End-to-end tests | 25 minutes |\n| Compile and lint | 1 minute |\n| Deploy to staging | 4 minutes |\n| Unit tests | 3 minutes |\nWhich order reports most mistakes soonest?",
+    "options": [
+      "Compile and lint, unit tests, deploy to staging, end-to-end tests",
+      "Unit tests, end-to-end tests, compile and lint, deploy to staging",
+      "Deploy to staging, end-to-end tests, unit tests, compile and lint",
+      "Compile and lint, deploy to staging, end-to-end tests, unit tests"
+    ],
+    "answer": 0,
+    "explanation": "Cheap, fast checks go first, so that most mistakes are reported within four minutes. The slow end-to-end tests need the staging deployment and so come last."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Kofi's team merges to the main branch every day and wants to go on doing so, but one feature needs three more weeks of work and must not be visible to users yet. Which technique allows this?",
+    "options": [
+      "A rollback of the main branch at the end of each day",
+      "A canary release of the unfinished feature to 5 percent of users",
+      "A branch kept apart from main until the feature is complete",
+      "A feature flag that keeps the unfinished code switched off"
+    ],
+    "answer": 3,
+    "explanation": "With a flag the unfinished code is merged and deployed but never runs for users, so the team keeps integrating daily. A long-lived branch hides the feature too, but gives up the daily merge."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A team uses blue-green deployment so that it can switch back at once. Both environments share one database. The new (green) release runs a migration that drops a column the old (blue) version still reads. What is the consequence?",
+    "options": [
+      "Switching back to blue no longer works, because the old version fails without the column",
+      "Users are split between blue and green for as long as the migration runs",
+      "Nothing: blue and green each keep a private copy of every table",
+      "Green cannot start until blue has been shut down"
+    ],
+    "answer": 0,
+    "explanation": "The database is shared, so a destructive change made for green also hits blue. Schema changes must stay compatible with both versions (add first, remove in a later release) if the switch-back is to remain possible."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "In one month Zainab's team deployed to production 50 times. Four deployments were rolled back, and two others needed an urgent fix because they degraded the service. What was the change failure rate?",
+    "options": [
+      "88 percent",
+      "8 percent",
+      "4 percent",
+      "12 percent"
+    ],
+    "answer": 3,
+    "explanation": "Failed changes: 4 + 2 = 6, and 6 / 50 = 12 percent. A deployment that needs a hotfix counts as a failure just as a rollback does."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A release at 10:00 contained 14 changes. At 10:20 one of them, a new recommendations panel guarded by a feature flag, is found to cause errors; the other 13 work well. What is the quickest fix with the least disruption?",
+    "options": [
+      "Restart every instance of the service",
+      "Turn the flag off, then repair the panel in a later change",
+      "Write a fix and push it through the full pipeline while the errors continue",
+      "Roll the whole release back, withdrawing all 14 changes"
+    ],
+    "answer": 1,
+    "explanation": "Switching the flag off removes the faulty feature in seconds without a deployment and keeps the 13 good changes. A rollback would also stop the errors, but at the cost of everything else in the release."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A service runs on 20 instances. There is no budget for extra servers, the service must stay up during the release, and it is acceptable for old and new versions to serve side by side for a few minutes. Which strategy fits?",
+    "options": [
+      "Blue-green deployment",
+      "Shadow deployment that copies traffic to a second fleet",
+      "Rolling deployment",
+      "Recreate deployment"
+    ],
+    "answer": 2,
+    "explanation": "A rolling deployment updates a few instances at a time within the existing fleet, so it needs no second environment and no downtime. Blue-green and shadowing need extra capacity, and recreate stops the service."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A release merged two address columns into one, copied the data across and deleted the original columns. A day later a bug is found in a report page added by the same release. Which response fits?",
+    "options": [
+      "Send half of the users to the previous version until the fix is ready",
+      "Roll forward: ship a fix on top of the new release",
+      "Turn off the database migration tool and redeploy the same release",
+      "Roll back: redeploy the previous version at once"
+    ],
+    "answer": 1,
+    "explanation": "The previous version expects columns that no longer exist, so it cannot simply be redeployed, for all users or for half of them. After an irreversible data change the safe route is to fix forward."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A team's pipeline sends every commit that passes all automated stages straight to production, with no person approving the release. What is this practice called?",
+    "options": [
+      "Continuous integration",
+      "Blue-green deployment",
+      "Continuous delivery",
+      "Continuous deployment"
+    ],
+    "answer": 3,
+    "explanation": "Continuous deployment releases every passing change automatically. Continuous delivery keeps every passing change ready to release but leaves the final push to a person."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "One test in Tariq's suite fails about one run in ten with no change to the code, so the pipeline is often red for no real reason. What is the best way to handle it?",
+    "options": [
+      "Delete the test and leave that behaviour unchecked for good",
+      "Tell the team to merge anyway whenever the build is red",
+      "Set the pipeline to rerun the whole suite until it happens to pass",
+      "Move it out of the blocking checks, record it, and find and fix the cause of the randomness"
+    ],
+    "answer": 3,
+    "explanation": "A flaky test teaches people to ignore a red build, so it must stop blocking, but its cause (timing, shared state, test order) still has to be found. Blind reruns and ignoring red builds both hide real failures."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "What is the core idea of continuous integration?",
+    "options": [
+      "Developers merge small changes into a shared main line often, and each merge is checked by an automated build and tests",
+      "Every change goes to production automatically as soon as it is written",
+      "Each developer works on a private branch for the whole release and merges once at the end",
+      "Testers check the product by hand once all features of a release are complete"
+    ],
+    "answer": 0,
+    "explanation": "Integrating often, with an automated build and tests on each merge, finds conflicts and breakages while they are still small. Releasing to production is a separate matter."
+  }
+]

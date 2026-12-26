@@ -1,0 +1,90 @@
+[
+  {
+    "id": 1,
+    "kind": "num",
+    "difficulty": 2,
+    "text": "TCP sequence numbers are 32 bits long and count bytes. How many 1,024-byte segments can a sender transmit before the sequence numbers have used every value once?",
+    "answer": 4194304,
+    "unit": "segments",
+    "explanation": "There are $2^{32}$ sequence numbers and each segment uses $2^{10}$ of them: $2^{32} \\div 2^{10} = 2^{22} = 4194304$."
+  },
+  {
+    "id": 2,
+    "kind": "num",
+    "difficulty": 3,
+    "text": "A client's first SYN gets no answer. It waits 3 seconds before sending the SYN again and doubles the wait after every retransmission. It gives up when its fourth retransmission has also waited in vain for its full time. How many seconds after the first SYN does it give up?",
+    "answer": 93,
+    "unit": "s",
+    "explanation": "The waits after the first SYN and after each of the four retransmissions are 3, 6, 12, 24 and 48 seconds: 93 seconds in all."
+  },
+  {
+    "id": 3,
+    "kind": "num",
+    "difficulty": 2,
+    "text": "A TCP segment arrives with 11 in its Data Offset field, which counts 32-bit words. How many bytes of options does its header carry?",
+    "answer": 24,
+    "unit": "bytes",
+    "explanation": "The header is 11 × 4 = 44 bytes long. The fixed part is 20 bytes, so 24 bytes are options."
+  },
+  {
+    "id": 4,
+    "kind": "num",
+    "difficulty": 2,
+    "text": "A path's MTU is 1,400 bytes. Each segment has a 20-byte IPv4 header and a TCP header of 32 bytes, 12 of them a timestamp option. What is the most application data, in bytes, that one segment can carry without fragmentation?",
+    "answer": 1348,
+    "unit": "bytes",
+    "explanation": "The whole IP packet must fit in 1,400 bytes: 1,400 - 20 - 32 = 1,348 bytes of data."
+  },
+  {
+    "id": 5,
+    "kind": "num",
+    "difficulty": 2,
+    "text": "Slow start begins at 1 MSS and doubles the congestion window once per round trip. After how many round trips is the window first at least 100 MSS?",
+    "answer": 7,
+    "unit": "round trips",
+    "explanation": "The window goes 2, 4, 8, 16, 32, 64, 128. After 6 round trips it is 64 MSS, still short; after 7 it is 128 MSS."
+  },
+  {
+    "id": 6,
+    "kind": "num",
+    "difficulty": 2,
+    "text": "Aiko's client picks 71,000 as its initial sequence number and completes the handshake. It then sends three segments carrying 350, 420 and 130 bytes, which all arrive. Which acknowledgement number confirms all of them?",
+    "answer": 71901,
+    "explanation": "The SYN uses up sequence number 71,000, so the data starts at 71,001. After 350 + 420 + 130 = 900 bytes the next byte expected is 71,901."
+  },
+  {
+    "id": 7,
+    "kind": "num",
+    "difficulty": 1,
+    "text": "A TCP endpoint stays in the TIME_WAIT state for twice the maximum segment lifetime. If that lifetime is set to 30 seconds, how many seconds does TIME_WAIT last?",
+    "answer": 60,
+    "unit": "s",
+    "explanation": "2 × 30 s = 60 s, long enough for any old segment of the connection to die out."
+  },
+  {
+    "id": 8,
+    "kind": "num",
+    "difficulty": 1,
+    "text": "How many bits do the sequence number field and the acknowledgement number field of a TCP header take up together?",
+    "answer": 64,
+    "unit": "bits",
+    "explanation": "Each of the two fields is 32 bits long, so together they take 64 bits."
+  },
+  {
+    "id": 9,
+    "kind": "num",
+    "difficulty": 3,
+    "text": "A sender starts with a congestion window of 1 segment and a threshold of 8 segments. Each round trip it sends one full window; the window doubles per round trip until it equals the threshold and then grows by 1 segment per round trip. With no loss, how many segments does it send in the first 8 round trips?",
+    "answer": 57,
+    "unit": "segments",
+    "explanation": "The windows are 1, 2, 4, 8 in slow start and then 9, 10, 11, 12 in congestion avoidance: 15 + 42 = 57 segments."
+  },
+  {
+    "id": 10,
+    "kind": "num",
+    "difficulty": 2,
+    "text": "Seven segments of 1,200 bytes each are sent in a row, the first with sequence number 30,001. The fourth is lost and the rest arrive. Which acknowledgement number is in the ACK sent when the seventh arrives?",
+    "answer": 33601,
+    "explanation": "The first three segments cover bytes 30,001 to 33,600. A TCP acknowledgement names the first missing byte, so every ACK after the gap still says 33,601."
+  }
+]

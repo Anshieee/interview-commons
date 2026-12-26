@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Pavel's client sends its API key as `GET /v1/rates?api_key=...` over HTTPS. Why is a request header still the better place for the key?",
+    "options": [
+      "URLs are commonly written to access logs and browser history, where the key can leak",
+      "Servers are unable to read parameters on a GET request",
+      "A query string cannot hold a value longer than 16 characters",
+      "HTTPS does not encrypt the query string"
+    ],
+    "answer": 0,
+    "explanation": "HTTPS protects the whole request in transit, query string included, but the full URL is routinely recorded at both ends. A key in a header is far less likely to be stored by accident."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A backoff starts at 500 ms, doubles before each further retry and is capped at 8 seconds. How long is the wait before the seventh retry?",
+    "options": [
+      "4 seconds",
+      "8 seconds",
+      "64 seconds",
+      "32 seconds"
+    ],
+    "answer": 1,
+    "explanation": "Uncapped, the waits would be 0.5, 1, 2, 4, 8, 16 and 32 seconds. The cap holds every wait at 8 seconds or less, so the seventh is 8 seconds."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "`POST /reports` starts a job that takes about ten minutes. The server answers at once, before the report exists, and gives a URL where progress can be checked. Which status code says 'received, but not finished'?",
+    "options": [
+      "201 Created",
+      "204 No Content",
+      "200 OK",
+      "202 Accepted"
+    ],
+    "answer": 3,
+    "explanation": "202 Accepted means the request was taken in for processing that has not been completed. 201 would claim that the report already exists."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A list endpoint is called as `GET /posts?limit=20&offset=40`. Counting the first post in the sorted list as number 1, which posts come back?",
+    "options": [
+      "Posts 21 to 40",
+      "Posts 40 to 60",
+      "Posts 41 to 60",
+      "Posts 40 to 59"
+    ],
+    "answer": 2,
+    "explanation": "An offset of 40 skips the first 40 posts, so the page starts at post 41 and holds 20 posts: 41 to 60."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Luis is logged in with a valid token as an ordinary member. He calls `DELETE /admin/users/7`, which only administrators may use. Which status code describes the refusal?",
+    "options": [
+      "401 Unauthorized",
+      "405 Method Not Allowed",
+      "400 Bad Request",
+      "403 Forbidden"
+    ],
+    "answer": 3,
+    "explanation": "The server knows who Luis is, so authentication succeeded; he simply lacks the permission, which is 403. Sending the token again would not help, so 401 is wrong."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "An API limits anonymous traffic to 100 requests per minute per IP address. An office of 300 people reaches the internet through one shared public IP address. What is the effect, and what is the usual remedy?",
+    "options": [
+      "Nothing changes, because limits never apply to shared addresses",
+      "All 300 people share one allowance of 100; limit by API key or user account instead",
+      "Each person gets 100, because a limit follows the device",
+      "The office gets 30,000, because the limiter multiplies by the number of users"
+    ],
+    "answer": 1,
+    "explanation": "The limiter sees a single key, the shared address, so everyone behind it draws on the same 100 requests. Keying the limit on an API key or account gives each caller a separate allowance."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "HTTP calls a method 'safe' when it is meant only to read and never to change anything on the server. Which of these is a safe method?",
+    "options": [
+      "PATCH",
+      "DELETE",
+      "PUT",
+      "GET"
+    ],
+    "answer": 3,
+    "explanation": "GET only retrieves a representation. PUT, DELETE and PATCH all exist to change server state, so none of them is safe."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A gateway resends any request that times out. No idempotency keys are in use. Which of these requests is risky to resend automatically?",
+    "options": [
+      "`POST /transfers`, which creates a money transfer",
+      "`DELETE /transfers/5/draft`",
+      "`PUT /transfers/5/note`, which replaces the note text",
+      "`GET /transfers/5`"
+    ],
+    "answer": 0,
+    "explanation": "A timeout does not tell the gateway whether the first request was carried out. Repeating GET, PUT or DELETE leaves the same state, but repeating the POST can create a second transfer."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "The messages 'account opened', 'deposit' and 'account closed' for one customer are put on a queue that 5 consumers read in parallel. Sometimes 'account closed' is processed before 'deposit'. Which change fixes the order without giving up parallel work across customers?",
+    "options": [
+      "Add more consumers, so that messages are picked up sooner",
+      "Route messages by customer id, so that all messages of one customer go to the same partition and are handled in sequence",
+      "Give every message a longer time to live",
+      "Make the producer send each message twice"
+    ],
+    "answer": 1,
+    "explanation": "Parallel consumers can finish in any order. Keying on the customer id keeps one customer's messages in a single ordered stream handled by one consumer at a time, while different customers still run in parallel."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A token bucket has capacity 60, refills at 1 token per second and starts full. What is the largest number of one-token requests a client can get accepted during the next hour?",
+    "options": [
+      "3,600",
+      "216,000",
+      "3,660",
+      "60"
+    ],
+    "answer": 2,
+    "explanation": "The client can spend the 60 stored tokens and every token added during the hour: 60 + 3,600 × 1 = 3,660."
+  }
+]

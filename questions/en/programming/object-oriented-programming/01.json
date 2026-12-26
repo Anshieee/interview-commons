@@ -1,0 +1,156 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Which of these can a Java 17 abstract class declare, but an interface cannot?",
+    "options": [
+      "A private method with a body",
+      "A static method with a body",
+      "A non-static field, so that each object carries its own value",
+      "A method with a body that subtypes inherit"
+    ],
+    "answer": 2,
+    "explanation": "Every field of an interface is implicitly `public static final`, so an interface holds no per-object state. Interfaces can have static methods, private methods and inherited `default` methods with bodies."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "One constructor of `Motor` calls the other with `this()`.\n```java\nclass Engine {\n    Engine() { System.out.print(\"engine \"); }\n}\nclass Motor extends Engine {\n    Motor() { System.out.print(\"motor \"); }\n    Motor(int power) {\n        this();\n        System.out.print(\"power \");\n    }\n}\n```\nWhat does the statement `new Motor(90);` print?",
+    "options": [
+      "`power motor engine`",
+      "`engine motor power`",
+      "`motor power`",
+      "`motor engine power`"
+    ],
+    "answer": 1,
+    "explanation": "`Motor(int)` first runs `this()`, that is `Motor()`, which begins with an implicit `super()`. So the `Engine` constructor prints first, then the body of `Motor()`, then the rest of `Motor(int)`."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What happens when this code is compiled?\n```java\nclass Account {\n    final String owner;\n    Account(String owner) { this.owner = owner; }\n}\nclass Savings extends Account {\n    Savings() { }\n}\n```",
+    "options": [
+      "It compiles, but `new Savings()` throws an exception at run time",
+      "It compiles; `new Savings()` creates an account whose `owner` is `null`",
+      "It fails: `Savings()` implicitly calls `super()`, and `Account` has no constructor without parameters",
+      "It fails: a subclass may not declare fewer constructor parameters than its superclass"
+    ],
+    "answer": 2,
+    "explanation": "A constructor that does not start with `this(...)` or `super(...)` gets an implicit `super()`. `Account` declares only `Account(String)`, so no default constructor exists and the implicit call cannot be resolved."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A `Fern` is stored in a `Plant` variable and then cast to its sibling class `Moss`. What happens?\n```java\nclass Plant { }\nclass Fern extends Plant { }\nclass Moss extends Plant { }\n\nPlant p = new Fern();\nMoss m = (Moss) p;\n```",
+    "options": [
+      "It does not compile, because a `Fern` is not a `Moss`",
+      "It compiles and runs; `m` is `null`",
+      "It compiles and runs; `m` refers to the `Fern` object",
+      "It compiles, and the cast throws `ClassCastException` at run time"
+    ],
+    "answer": 3,
+    "explanation": "The compiler accepts a downcast from `Plant` to its subclass `Moss`, because `p` might hold a `Moss`. At run time the object is a `Fern`, so the checked cast fails."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A field initialiser, an instance block and a constructor all assign to `reading`.\n```java\nclass Meter {\n    int reading = 5;\n    { reading = reading * 2; }\n    Meter() { reading = reading + 1; }\n}\n```\nWhat value does `new Meter().reading` have?",
+    "options": [
+      "`11`",
+      "`12`",
+      "`6`",
+      "`10`"
+    ],
+    "answer": 0,
+    "explanation": "Field initialisers and instance blocks run in the order written, before the constructor body: 5, then 5 * 2 = 10, then 10 + 1 = 11."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What happens when this code is compiled?\n```java\ninterface Limits {\n    int MAX = 10;\n}\nclass Buffer implements Limits {\n    void grow() { MAX = 20; }\n}\n```",
+    "options": [
+      "It fails: an interface may not declare a field",
+      "It compiles; `grow()` changes `MAX` for that one `Buffer` object only",
+      "It fails: `MAX` is implicitly `public static final`, so it cannot be assigned",
+      "It compiles; `grow()` changes `MAX` for every class that implements `Limits`"
+    ],
+    "answer": 2,
+    "explanation": "A field declared in an interface is always a constant, `public static final`, even when none of those words is written."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Each subclass in this chain calls `super.name()` and appends a letter. What is printed?\n```java\nclass Layer {\n    String name() { return \"L\"; }\n}\nclass Paint extends Layer {\n    @Override\n    String name() { return super.name() + \"P\"; }\n}\nclass Gloss extends Paint {\n    @Override\n    String name() { return super.name() + \"G\"; }\n}\n\nLayer x = new Gloss();\nSystem.out.println(x.name());\n```",
+    "options": [
+      "`G`",
+      "`LPG`",
+      "`GPL`",
+      "`LG`"
+    ],
+    "answer": 1,
+    "explanation": "The call starts in `Gloss`, whose `super.name()` runs `Paint.name()`, whose `super.name()` returns \"L\". Coming back out, \"P\" and then \"G\" are appended."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "The static block of `Lazy` prints a word when the class is initialised, and `Lazy` is not mentioned anywhere before these three statements. What do they print?\n```java\nclass Lazy {\n    static { System.out.print(\"load \"); }\n    static void ping() { System.out.print(\"ping \"); }\n}\n\nSystem.out.print(\"start \");\nLazy.ping();\nLazy.ping();\n```",
+    "options": [
+      "`start load ping ping`",
+      "`load start ping ping`",
+      "`start ping ping`",
+      "`start load ping load ping`"
+    ],
+    "answer": 0,
+    "explanation": "A class is initialised the first time it is actively used, here at the first call of `Lazy.ping()`, and only once. So \"start\" comes first, and the static block runs a single time."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Neither class below has been loaded yet. Each initialiser and constructor prints one digit.\n```java\nclass Root {\n    static { System.out.print(\"1 \"); }\n    { System.out.print(\"2 \"); }\n    Root() { System.out.print(\"3 \"); }\n}\nclass Leaf extends Root {\n    static { System.out.print(\"4 \"); }\n    { System.out.print(\"5 \"); }\n    Leaf() { System.out.print(\"6 \"); }\n}\n```\nIn what order are the digits printed by `new Leaf();`?",
+    "options": [
+      "`1 4 2 3 5 6`",
+      "`4 5 6 1 2 3`",
+      "`1 4 2 5 3 6`",
+      "`1 2 3 4 5 6`"
+    ],
+    "answer": 0,
+    "explanation": "Classes are initialised first, superclass before subclass, giving 1 then 4. Then the object is built from the top: `Root`'s instance block and constructor (2, 3), then `Leaf`'s instance block and constructor (5, 6)."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "`Card` is an inner (non-static nested) class of `Library`. The fee is changed after the card is created. What is printed?\n```java\nclass Library {\n    int fee = 1;\n    class Card {\n        int twice() { return fee * 2; }\n    }\n}\n\nLibrary lib = new Library();\nLibrary.Card card = lib.new Card();\nlib.fee = 6;\nSystem.out.println(card.twice());\n```",
+    "options": [
+      "`0`",
+      "`2`",
+      "Nothing: it does not compile, because `Card` cannot read `fee`",
+      "`12`"
+    ],
+    "answer": 3,
+    "explanation": "An inner class object keeps a reference to the outer object that created it and reads that object's fields directly. When `twice()` runs, `lib.fee` is 6, so it returns 12."
+  },
+  {
+    "id": 11,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "What is the result of this code?\n```java\nclass Token {\n    final String id() { return \"t\"; }\n}\nclass Badge extends Token {\n    String id() { return \"b\"; }\n}\n```",
+    "options": [
+      "It compiles, but creating a `Badge` throws an exception",
+      "A compile error: a `final` method cannot be overridden",
+      "It compiles; `new Badge().id()` returns \"b\"",
+      "It compiles; `new Badge().id()` returns \"t\""
+    ],
+    "answer": 1,
+    "explanation": "`final` on a method forbids any subclass from overriding it, and the compiler rejects the attempt."
+  }
+]

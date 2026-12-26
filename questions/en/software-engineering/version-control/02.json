@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Rosa has edited the tracked file `app.py` without staging it, and has created a new file `todo.txt` that was never added. She runs `git reset --hard HEAD`. What is left?",
+    "options": [
+      "`app.py` keeps her edits and `todo.txt` is deleted",
+      "`app.py` is back to its committed content and `todo.txt` is deleted",
+      "`app.py` is back to its committed content; `todo.txt` is still there, because untracked files are not touched",
+      "Both files are as she left them, because `--hard` only moves the branch"
+    ],
+    "answer": 2,
+    "explanation": "`--hard` makes the index and the tracked files match the commit, so the edit to `app.py` is lost. Git does not manage untracked files, so `todo.txt` stays."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A branch is `A-B-C` and has not been pushed. Greta stages one more fix and runs `git commit --amend`. What does the branch look like?",
+    "options": [
+      "`A-B-C'`: a new commit with a new hash and parent B takes the place of C",
+      "`A-B-C-D`: the fix becomes a fourth commit",
+      "`A-B-C-C'`: the parent of the new commit is the old C",
+      "`A-B-C`: the same commit C, with the same hash, now holds the fix"
+    ],
+    "answer": 0,
+    "explanation": "Amend does not edit a commit in place. It builds a replacement from the index, with the same parent as the old tip, and moves the branch to it."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A merge stopped on a conflict in `index.html`. Bongani has edited the file so that it reads correctly and has removed the marker lines. Which command tells Git that this file is resolved?",
+    "options": [
+      "`git add index.html`",
+      "`git merge --abort`",
+      "`git stash`",
+      "`git restore index.html`"
+    ],
+    "answer": 0,
+    "explanation": "Staging a conflicted file marks it as resolved. When every conflicted file has been staged, `git commit` (or `git merge --continue`) finishes the merge."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A branch is `A-B-C`. Viktor runs `git revert HEAD`, and then `git revert HEAD` a second time, accepting the default messages. How many commits are on the branch now, and which commit's snapshot do the files match?",
+    "options": [
+      "3 commits; the files match C",
+      "5 commits; the files match C",
+      "5 commits; the files match B",
+      "4 commits; the files match A"
+    ],
+    "answer": 1,
+    "explanation": "Each revert adds one commit, giving 5. The first one undoes C, so the files equal B; the second undoes that revert, which brings the changes of C back."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "During a conflicted merge, Dmitri forgets to edit `api.py`, which still contains the `<<<<<<<`, `=======` and `>>>>>>>` lines. He runs `git add api.py` and then `git commit`. What does Git do?",
+    "options": [
+      "It completes the merge and commits the file with the marker lines still in it",
+      "It refuses the commit until the marker lines are removed",
+      "It removes the marker lines and keeps both versions of the text",
+      "It removes the marker lines and keeps the version from the current branch"
+    ],
+    "answer": 0,
+    "explanation": "Staging a file is how Git is told that a conflict is resolved; it does not inspect the content. The markers are plain text and are committed like any other lines."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Daniyar's local `main` has two commits, X and Y, that he has not pushed. Meanwhile a teammate pushed C:\n```text\nA---B---X---Y  main (his clone)\nA---B---C      main (on the server)\n```\nHe runs `git pull --rebase` and there are no conflicts. What does his local `main` look like?",
+    "options": [
+      "`A-B-X-Y` and `A-B-C` joined by a merge commit",
+      "`A-B-C-X'-Y'`: his two commits are replayed on top of C with new hashes",
+      "`A-B-X-Y-C'`: the teammate's commit is replayed on top of his",
+      "`A-B-C`: his unpushed commits are discarded to match the server"
+    ],
+    "answer": 1,
+    "explanation": "`git pull --rebase` fetches C and then rebases the local-only commits onto it. X and Y become X' and Y' on top of C, and the history stays a straight line."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "```text\nA---B---X      main (in Liam's clone)\nA---B---C---D  main (on the server)\n```\nLiam runs `git pull --no-rebase`, and nothing conflicts. Which statement about the result is right?",
+    "options": [
+      "A merge commit is created whose first parent is D and second parent is X; `main` then reaches 5 commits",
+      "`main` is fast-forwarded to D and X is dropped; `main` then reaches 4 commits",
+      "A merge commit is created whose first parent is X and second parent is D; `main` then reaches 6 commits",
+      "X is replayed on top of D as X'; `main` then reaches 5 commits"
+    ],
+    "answer": 2,
+    "explanation": "The histories have diverged, so the pull fetches C and D and merges them into `main`. The first parent of a merge is the branch that was checked out (X), the second is what was merged in (D); A, B, X, C, D and the merge commit make 6."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Since the two branches split, `main` changed line 3 of `guide.md`, while `feature` changed line 40 of `guide.md` and rewrote `faq.md`. Nothing else differs. What happens when `feature` is merged into `main`?",
+    "options": [
+      "The merge completes, but the `feature` version of `guide.md` replaces the whole file and the edit to line 3 is lost",
+      "A conflict in `faq.md`, because only one branch changed it",
+      "A conflict in `guide.md`, because both branches changed the same file",
+      "The merge completes by itself: both edits to `guide.md` and the new `faq.md` are combined"
+    ],
+    "answer": 3,
+    "explanation": "Git merges line by line against the common ancestor. Changes to different parts of one file, or a file changed on one side only, are combined without help; a conflict needs both sides to change the same lines differently."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Which form of `git reset` moves the current branch to another commit but leaves both the index and the working tree exactly as they were?",
+    "options": [
+      "`git reset --hard`",
+      "`git reset --merge`",
+      "`git reset --mixed`",
+      "`git reset --soft`"
+    ],
+    "answer": 3,
+    "explanation": "`--soft` only moves the branch. `--mixed` also resets the index, and `--hard` resets the index and the working tree as well."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "```text\nA---B  main\n     \\\n      C---D  draft (HEAD)\n```\nOn `draft`, Ewa runs `git rebase main`. What changes?",
+    "options": [
+      "`main` is moved forward to D",
+      "`draft` is moved back to B, and C and D are dropped",
+      "C and D are recreated as C' and D' with new hashes",
+      "Nothing: `draft` already starts from the tip of `main`, so C and D keep their hashes"
+    ],
+    "answer": 3,
+    "explanation": "The commits of `draft` already sit on top of the tip of `main`, so Git reports that the branch is up to date and rewrites nothing."
+  }
+]

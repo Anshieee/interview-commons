@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "The code rearranges the list into the next arrangement in dictionary order. What is printed?\n```python\na = [2, 5, 4, 3, 1]\ni = len(a) - 2\nwhile i >= 0 and a[i] >= a[i + 1]:\n    i -= 1\nj = len(a) - 1\nwhile a[j] <= a[i]:\n    j -= 1\na[i], a[j] = a[j], a[i]\na[i + 1:] = reversed(a[i + 1:])\nprint(a)\n```",
+    "options": [
+      "`[2, 5, 4, 1, 3]`",
+      "`[3, 5, 4, 2, 1]`",
+      "`[5, 1, 2, 3, 4]`",
+      "`[3, 1, 2, 4, 5]`"
+    ],
+    "answer": 3,
+    "explanation": "The scan from the right finds the first rise at index 0 (2 < 5). The rightmost value larger than 2 is 3; swapping them gives [3, 5, 4, 2, 1], and reversing the tail gives [3, 1, 2, 4, 5]."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Rotating a list to the right by `k` can be done with three reversals. The list is printed after only two of them. What appears?\n```python\ndef rev(a, i, j):\n    while i < j:\n        a[i], a[j] = a[j], a[i]\n        i, j = i + 1, j - 1\n\na = [1, 2, 3, 4, 5, 6, 7]\nk = 3\nrev(a, 0, len(a) - 1)\nrev(a, 0, k - 1)\nprint(a)\nrev(a, k, len(a) - 1)\n```",
+    "options": [
+      "`[3, 2, 1, 4, 5, 6, 7]`",
+      "`[5, 6, 7, 4, 3, 2, 1]`",
+      "`[5, 6, 7, 1, 2, 3, 4]`",
+      "`[7, 6, 5, 4, 3, 2, 1]`"
+    ],
+    "answer": 1,
+    "explanation": "Reversing the whole list gives [7, 6, 5, 4, 3, 2, 1], and reversing its first three cells gives [5, 6, 7, 4, 3, 2, 1], which is printed. Only the third reversal, after the print, puts the tail in the order 1, 2, 3, 4."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Three range updates (add `v` to every cell from `l` to `r` inclusive) are applied to six zeros through a difference list. What is the final list?\n```python\nn = 6\nd = [0] * (n + 1)\nfor l, r, v in [(1, 3, 5), (0, 4, 2), (2, 5, -3)]:\n    d[l] += v\n    d[r + 1] -= v\na, run = [], 0\nfor i in range(n):\n    run += d[i]\n    a.append(run)\nprint(a)\n```",
+    "options": [
+      "`[2, 5, -3, 0, -5, -2]`",
+      "`[2, 7, 4, 4, -1, -3]`",
+      "`[2, 7, 4, 4, 4, 4]`",
+      "`[2, 7, 4, -1, -3, 0]`"
+    ],
+    "answer": 1,
+    "explanation": "After the updates `d` is [2, 5, -3, 0, -5, -2, 3]. Its running sums are 2, 7, 4, 4, -1, -3: for example cell 1 gets 5 + 2 and cell 4 gets 2 - 3."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A window that grows on the right and shrinks on the left looks for the shortest run of neighbours whose total reaches 14. What does the program print?\n```python\na = [3, 1, 6, 2, 8, 1, 5]\ntarget = 14\nlo = s = 0\nbest = len(a) + 1\nfor hi in range(len(a)):\n    s += a[hi]\n    while s >= target:\n        best = min(best, hi - lo + 1)\n        s -= a[lo]\n        lo += 1\nprint(best, lo)\n```",
+    "options": [
+      "`3 5`",
+      "`2 5`",
+      "`4 4`",
+      "`3 3`"
+    ],
+    "answer": 0,
+    "explanation": "The total first reaches 14 at `hi = 4`, and the window shrinks to 6, 2, 8 (length 3) before falling below 14 with `lo = 3`. At `hi = 6` the window 2, 8, 1, 5 shrinks to 8, 1, 5 (total exactly 14, length 3) and one more step leaves `lo = 5`. No two neighbours add up to 14, so 3 is the minimum."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A window of fixed width 3 slides over the list, adding the value that enters and subtracting the one that leaves. What is printed?\n```python\na = [4, -2, 7, 1, -4, 9, 6, -6]\nk = 3\ns = sum(a[:k])\nbest, start = s, 0\nfor i in range(k, len(a)):\n    s += a[i] - a[i - k]\n    if s > best:\n        best, start = s, i - k + 1\nprint(best, start)\n```",
+    "options": [
+      "`9 0`",
+      "`15 5`",
+      "`11 4`",
+      "`11 6`"
+    ],
+    "answer": 2,
+    "explanation": "The six window sums are 9, 6, 4, 6, 11, 9. The largest, 11, belongs to the window -4, 9, 6, which starts at index 4."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A read pointer `r` and a write pointer `w` squeeze the repeats out of a sorted list in place. What is printed?\n```python\na = [1, 1, 2, 2, 2, 5, 7, 7]\nw = 1\nfor r in range(1, len(a)):\n    if a[r] != a[w - 1]:\n        a[w] = a[r]\n        w += 1\nprint(w, a)\n```",
+    "options": [
+      "`4 [1, 2, 5, 7, 2, 5, 7, 7]`",
+      "`4 [1, 2, 5, 7]`",
+      "`5 [1, 2, 5, 7, 7, 5, 7, 7]`",
+      "`4 [1, 2, 5, 7, 7, 7, 7, 7]`"
+    ],
+    "answer": 0,
+    "explanation": "`w` ends at 4, the number of distinct values, and cells 0 to 3 hold 1, 2, 5, 7. The loop never writes to cells 4 to 7, so they keep their old contents 2, 5, 7, 7; the list is not shortened."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Parcels must be loaded in the given order, and `days(w, cap)` counts the days needed when each day's load may not exceed `cap`. The search below finds the smallest capacity that finishes within 3 days. What does it print?\n```python\ndef days(w, cap):\n    d, load = 1, 0\n    for x in w:\n        if load + x > cap:\n            d, load = d + 1, 0\n        load += x\n    return d\n\nw = [7, 2, 5, 10, 8, 4]\nlo, hi = max(w), sum(w)\nwhile lo < hi:\n    mid = (lo + hi) // 2\n    if days(w, mid) <= 3:\n        hi = mid\n    else:\n        lo = mid + 1\nprint(lo)\n```",
+    "options": [
+      "12",
+      "15",
+      "13",
+      "14"
+    ],
+    "answer": 3,
+    "explanation": "With capacity 14 the days are 7 + 2 + 5, then 10, then 8 + 4: three days. With 13 the first day can take only 7 + 2, and the split 7 + 2, 5, 10, 8 + 4 needs four days. The total 36 divided by 3 is 12, but the parcels cannot be split that evenly in order."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "The cell at index 2 is deleted by sliding the later cells one place left. What is printed?\n```python\na = [10, 20, 30, 40, 50, 60, 70, 80, 90]\nmoves = 0\nfor i in range(2, len(a) - 1):\n    a[i] = a[i + 1]\n    moves += 1\na.pop()\nprint(moves, a[4])\n```",
+    "options": [
+      "`7 50`",
+      "`6 50`",
+      "`6 60`",
+      "`7 60`"
+    ],
+    "answer": 2,
+    "explanation": "The loop runs for `i` = 2 to 7, six copies, and `pop` drops the leftover last cell. The list becomes [10, 20, 40, 50, 60, 70, 80, 90], so index 4 now holds 60."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "An array stores 12 values in positions 0 to 11, with free room after them. A new value is inserted at position 4 and the order of the others is kept. How many stored values have to move one place to the right?",
+    "options": [
+      "8",
+      "7",
+      "4",
+      "12"
+    ],
+    "answer": 0,
+    "explanation": "The values at positions 4 to 11 all move: 11 - 4 + 1 = 8. The four values at positions 0 to 3 stay where they are."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "This JavaScript finds the whole-number square root of 200 by halving a range of candidate answers. What does it log?\n```js\nlet lo = 0, hi = 200, steps = 0;\nwhile (lo < hi) {\n  const mid = Math.floor((lo + hi + 1) / 2);\n  if (mid * mid <= 200) lo = mid;\n  else hi = mid - 1;\n  steps++;\n}\nconsole.log(lo, steps);\n```",
+    "options": [
+      "`14 7`",
+      "`15 8`",
+      "`14 8`",
+      "`14 9`"
+    ],
+    "answer": 2,
+    "explanation": "`mid` takes the values 100, 50, 25, 12, 18, 15, 13, 14: eight steps. 14 × 14 = 196 fits under 200 and 15 × 15 = 225 does not, so the answer is 14."
+  }
+]

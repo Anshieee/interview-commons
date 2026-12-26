@@ -1,0 +1,103 @@
+[
+  {
+    "id": 1,
+    "kind": "order",
+    "difficulty": 1,
+    "text": "The letters of ACID stand for four guarantees. Put these descriptions in the order of the letters A, C, I, D.",
+    "options": [
+      "The changes of a transaction happen completely or not at all",
+      "A transaction takes the data from one valid state to another, with every rule kept",
+      "Transactions that run at the same time do not see each other's unfinished work",
+      "Once a transaction has committed, its changes survive a crash"
+    ],
+    "explanation": "The descriptions are of atomicity, consistency, isolation and durability, in that order."
+  },
+  {
+    "id": 2,
+    "kind": "order",
+    "difficulty": 3,
+    "text": "```sql\nCREATE TABLE teams   (id INT PRIMARY KEY);\nCREATE TABLE players (id INT PRIMARY KEY, team_id INT REFERENCES teams (id) ON DELETE CASCADE);\nCREATE TABLE kits    (id INT PRIMARY KEY, team_id INT REFERENCES teams (id) ON DELETE SET NULL);\nCREATE TABLE goals   (id INT PRIMARY KEY, player_id INT REFERENCES players (id) ON DELETE CASCADE);\n```\n`teams` holds ids 1, 2 and 3. `players` holds six rows: players 10, 11 and 12 in team 1, players 13 and 14 in team 2, player 15 in team 3. `kits` holds five rows: two for team 1, one for team 2, two for team 3. `goals` holds ten rows, scored by players 10, 10, 11, 12, 13, 13, 13, 14, 15 and 15.\nThen `DELETE FROM teams WHERE id = 1;` runs. Put the four tables in order of the number of rows each still holds, fewest first.",
+    "options": [
+      "`teams`",
+      "`players`",
+      "`kits`",
+      "`goals`"
+    ],
+    "explanation": "`teams` keeps 2 rows. The cascade removes the 3 players of team 1, leaving 3, and then their 4 goals, leaving 6. SET NULL only empties `team_id` in two kits, so all 5 kit rows stay."
+  },
+  {
+    "id": 3,
+    "kind": "order",
+    "difficulty": 1,
+    "text": "Put the stages of designing a database in the order in which they are normally done.",
+    "options": [
+      "Gather the requirements",
+      "Draw the conceptual model, such as an ER diagram",
+      "Turn the model into tables, columns and keys (logical design)",
+      "Choose indexes and storage settings (physical design)"
+    ],
+    "explanation": "Design moves from what the users need, to a model that is independent of any product, to a relational schema, and last to the physical choices for one system."
+  },
+  {
+    "id": 4,
+    "kind": "order",
+    "difficulty": 2,
+    "text": "In PostgreSQL, a foreign key from `orders.customer_id` to `customers.id` is added to a large live table that already holds some rows pointing at no customer. No new row of that kind may appear while the old ones are repaired. Put the steps in order.",
+    "options": [
+      "`ALTER TABLE orders ADD CONSTRAINT fk_cust FOREIGN KEY (customer_id) REFERENCES customers (id) NOT VALID`",
+      "Repair or delete the old rows whose `customer_id` matches no customer",
+      "`ALTER TABLE orders VALIDATE CONSTRAINT fk_cust`"
+    ],
+    "explanation": "A NOT VALID constraint is enforced for new and changed rows straight away but does not check the old ones. Once the old rows are repaired, VALIDATE checks them without blocking writes."
+  },
+  {
+    "id": 5,
+    "kind": "order",
+    "difficulty": 1,
+    "text": "The three-schema (ANSI-SPARC) architecture describes a database at three levels. Put them in order from the level nearest the users to the level nearest the disk.",
+    "options": [
+      "External level: the views of different users",
+      "Conceptual level: the logical schema of the whole database",
+      "Internal level: how the data is physically stored"
+    ],
+    "explanation": "Users see external views, which are defined on the single conceptual schema, which is mapped in turn to the internal, physical level."
+  },
+  {
+    "id": 6,
+    "kind": "order",
+    "difficulty": 3,
+    "text": "In PostgreSQL, `users.email` must become UNIQUE on a large live table that still holds a few repeated emails. Writes must not be blocked for long. Put the steps in order.",
+    "options": [
+      "Find the repeated emails and change or remove them",
+      "`CREATE UNIQUE INDEX CONCURRENTLY users_email_key ON users (email)`",
+      "`ALTER TABLE users ADD CONSTRAINT users_email_key UNIQUE USING INDEX users_email_key`"
+    ],
+    "explanation": "A unique index cannot be built while duplicates exist, so they go first. CONCURRENTLY builds the index without blocking writes, and the constraint is then attached to the finished index in a moment."
+  },
+  {
+    "id": 7,
+    "kind": "order",
+    "difficulty": 2,
+    "text": "A table has a BEFORE INSERT row trigger and an AFTER INSERT row trigger. One row is inserted inside a transaction. Put the events in order.",
+    "options": [
+      "The BEFORE INSERT trigger runs and may change the new row",
+      "The row is stored in the table",
+      "The AFTER INSERT trigger runs",
+      "COMMIT makes the row visible to other sessions"
+    ],
+    "explanation": "A BEFORE trigger sees the row before it is stored and can still alter it, and an AFTER trigger runs once the row is in the table. Both are part of the transaction, which ends with COMMIT."
+  },
+  {
+    "id": 8,
+    "kind": "order",
+    "difficulty": 2,
+    "text": "A query needs a page that is not in the buffer pool, and the pool is full. Put the events in order.",
+    "options": [
+      "Look for the page in the buffer pool and not find it",
+      "Pick a page to evict, and write it to disk first if it holds unsaved changes",
+      "Read the wanted page from disk into the freed frame",
+      "Return the row from the page now in memory"
+    ],
+    "explanation": "The pool is searched first. A miss in a full pool needs a free frame, so a victim is chosen and saved if dirty; the wanted page is then read into that frame and used."
+  }
+]

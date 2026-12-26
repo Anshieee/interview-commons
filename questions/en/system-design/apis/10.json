@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Mbali's API creates a short link with `POST /links`, and the link is created successfully. Which response is the conventional one?",
+    "options": [
+      "204 No Content, with no extra headers, since there is nothing more to say",
+      "201 Created, with a `Location` header giving the new link's address",
+      "302 Found, pointing at the long address, so that the client can test the link",
+      "200 OK, with an empty body, since the request went through without any error"
+    ],
+    "answer": 1,
+    "explanation": "201 says that a new resource now exists, and `Location` tells the client where it is. The other responses either hide the new link from the client or send it somewhere else."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Eitan's notification API accepts an `Idempotency-Key` header and runs on 12 servers behind a load balancer. Clients retry a failed send for up to 24 hours. Where, and for how long, should the keys be kept?",
+    "options": [
+      "In the memory of the server that handled the request, for at least 24 hours",
+      "In a store shared by all 12 servers, for at least 24 hours",
+      "In a store shared by all 12 servers, for 1 hour",
+      "Nowhere: the server makes up a fresh key for each attempt it receives"
+    ],
+    "answer": 1,
+    "explanation": "A key helps only if the server that receives the retry can find it, and only while retries can still arrive. With one-hour storage a retry after two hours sends the notification twice, a retry usually reaches one of the other 11 servers, and a fresh key per attempt makes every retry look new."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Ulla's upload API sends a file in numbered parts, and a part is sent again if no reply arrives. Which design makes a part that is sent twice harmless?",
+    "options": [
+      "`POST /uploads/77/parts`: each call adds the next part to the end",
+      "`POST /uploads/77/append`: the bytes are added to whatever has arrived so far",
+      "`PATCH /uploads/77`: the bytes are sent with no position at all",
+      "`PUT /uploads/77/parts/5`: the same part number always fills the same slot"
+    ],
+    "answer": 3,
+    "explanation": "Writing part 5 into slot 5 twice leaves the same result as writing it once, so the retry is safe. The other three designs add bytes at the end, so a part whose reply was lost ends up in the file twice."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Clients of Benedikt's API share one key across several machines and keep running into the limit of 1,000 requests an hour. How can the API help a well-behaved client slow down before it is refused?",
+    "options": [
+      "Return 429 with no body, so that clients learn the limit by trial and error",
+      "State the limit in the documentation, and leave the counting of requests to each machine",
+      "Close the connection without a reply once the client is near the limit",
+      "Return headers on every response giving the limit, the requests left and the reset time"
+    ],
+    "answer": 3,
+    "explanation": "Only the server sees the total across all the machines that share the key, so it has to report what is left. A machine counting by itself sees just its own calls, and a bare refusal or a closed connection tells the client nothing it can plan with."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Luca's link shortener must count every click on a short link. Which response should `GET /{code}` give?",
+    "options": [
+      "200 OK, with the long address in the body for the browser to read",
+      "204 No Content, with the long address in a response header",
+      "302 Found, so that browsers come back to the service for every click",
+      "301 Moved Permanently, so that browsers remember for good where the link goes"
+    ],
+    "answer": 2,
+    "explanation": "A browser may remember a 301 and go straight to the destination next time, so later clicks are never seen. A 302 is temporary and is asked for again, and the other two responses do not redirect at all."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Some office networks block WebSockets, so Otieno's chat app needs a fallback that still shows a message within about a second and uses ordinary HTTP requests. Which fits best?",
+    "options": [
+      "Short polling 20 times a second, which keeps the delay as low as possible",
+      "Webhooks: the server calls an address on the phone whenever a message arrives",
+      "Short polling once a minute, which keeps the extra traffic as low as possible",
+      "Long polling: the server holds each request open until a message arrives"
+    ],
+    "answer": 3,
+    "explanation": "A held request is answered the moment a message exists, so the delay is small and there are few empty replies. Polling once a minute is up to 60 seconds late, 20 polls a second flood the server with empty requests, and a phone cannot be called from outside."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A 2 GB download from Jorge's file service breaks off after 1.4 GB. Which HTTP feature lets the client fetch only the missing part?",
+    "options": [
+      "A `Range` request header, answered with 206 Partial Content",
+      "An `Expect: 100-continue` request header, answered with 100 Continue",
+      "An `Accept-Encoding` request header, answered with a compressed body",
+      "An `If-None-Match` request header, answered with 304 Not Modified"
+    ],
+    "answer": 0,
+    "explanation": "`Range` asks for a chosen span of bytes, and 206 returns just that span, so the client can continue from 1.4 GB. The other headers deal with cache validation, compression, and permission to send a request body."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Freya's game shows a player's own rank together with the 5 players above and the 5 below, out of 20 million. Which API design fits?",
+    "options": [
+      "`GET /leaderboard/players/{id}?around=5`: the server finds the rank and returns the 11 rows",
+      "`GET /players/{id}/score`: the app works out the rank from the player's own score",
+      "`GET /leaderboard?page=N`: the app reads page after page until it meets the player",
+      "`GET /leaderboard`: the server returns all 20 million rows, and the app searches them"
+    ],
+    "answer": 0,
+    "explanation": "The server holds the ordered data, so it can find the rank and cut out the 11 rows in one call. Sending 20 million rows or thousands of pages wastes the network, and a rank cannot be worked out from one score without knowing everybody else's."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Qiang's product has 30 backend services with public endpoints, and all of them need the same per-client rate limits. Where should the limits be enforced?",
+    "options": [
+      "At the API gateway in front of the services, before a request reaches them",
+      "In each service's own database layer, just before a query is run",
+      "In a nightly report built from the access logs of all 30 services",
+      "In each client app, which counts its own requests and stops at the limit"
+    ],
+    "answer": 0,
+    "explanation": "One check at the front door covers all 30 services and turns excess requests away before they cost anything. A client can be changed to ignore its own count, the database layer is reached after most of the work is done, and a nightly report limits nothing."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Tapping 'like' in Liam's feed app sends `POST /posts/9/likes`, and each call adds 1 to the count. A retry after a lost reply counts the like twice. Which design fixes this?",
+    "options": [
+      "`GET /posts/9/like`: it adds a like whenever the address is fetched",
+      "`PATCH /posts/9`: its body tells the server to add one like",
+      "`PUT /posts/9/likes/me`: it records that this user likes the post",
+      "`POST /posts/9/likes?count=1`: it states exactly how much to add"
+    ],
+    "answer": 2,
+    "explanation": "Recording the fact 'this user likes post 9' gives the same result whether it is sent once or five times, and the count is the number of such records. The other designs still add one per call, and a GET that changes data can be triggered by anything that fetches the address."
+  }
+]

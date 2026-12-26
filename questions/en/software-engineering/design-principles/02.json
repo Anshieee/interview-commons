@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this print?\n```python\nfrom dataclasses import dataclass, replace\n\n@dataclass(frozen=True)\nclass Money:\n    amount: int\n\nm = Money(5)\nn = replace(m, amount=7)\nprint(m.amount, n.amount, m is n)\n```",
+    "options": [
+      "5 7 False",
+      "5 7 True",
+      "7 7 False",
+      "7 7 True"
+    ],
+    "answer": 0,
+    "explanation": "`replace` builds a new object with the changed field and leaves the frozen original as it was. Working with immutable values means making changed copies instead of editing in place."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A café app models drinks by inheritance, with one class for each combination of 4 optional add-ons (milk, sugar, cream, syrup), from no add-ons to all four. How many classes does one base drink need?",
+    "options": [
+      "16",
+      "4",
+      "8",
+      "24"
+    ],
+    "answer": 0,
+    "explanation": "Each add-on is either present or absent, so there are $2^4 = 16$ combinations. With composition a drink would simply hold a list of add-ons, and 4 add-on classes would be enough."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Robert Martin's instability of a module is fan-out / (fan-in + fan-out), where fan-in counts the modules that depend on it and fan-out counts the modules it depends on. Module `core` is used by 6 modules and itself uses 2. What is its instability?",
+    "options": [
+      "0.75",
+      "0.33",
+      "3",
+      "0.25"
+    ],
+    "answer": 3,
+    "explanation": "Fan-out is 2 and fan-in is 6, so instability is $2 / (6 + 2) = 0.25$. A value near 0 means many modules rely on it and it relies on few, so it is hard to change and should be stable."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this print?\n```js\nconst cfg = Object.freeze({ name: \"a\", limits: { max: 1 } });\ncfg.limits.max = 5;\nconsole.log(Object.isFrozen(cfg), cfg.limits.max);\n```",
+    "options": [
+      "false 1",
+      "true 1",
+      "true 5",
+      "false 5"
+    ],
+    "answer": 2,
+    "explanation": "`Object.freeze` is shallow: it freezes the properties of `cfg` itself, not the object that `limits` refers to. The nested object can still be changed, so deep immutability needs every level frozen."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "The security module has `MAX_LOGIN_ATTEMPTS = 5` and the shop module has `MAX_CART_ITEMS = 5`. Ingrid suggests replacing both with one shared constant `LIMIT = 5` 'to respect DRY'. What is the best judgment?",
+    "options": [
+      "Merge them, and add a flag that says which of the two rules is meant",
+      "Merge them: any literal that appears twice breaks DRY",
+      "Keep them apart: they are two separate rules that happen to share a value, and DRY is about one piece of knowledge, not matching text",
+      "Keep them apart, because constants may never be shared between modules"
+    ],
+    "answer": 2,
+    "explanation": "DRY says each piece of knowledge should have one home. The login limit and the cart limit change for different reasons, so merging them would couple two unrelated rules by coincidence."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A report can be exported as CSV only. Yuki wants to add an `Exporter` interface, a factory and a plug-in loader now 'to satisfy the open-closed principle'. No second format has been requested. Which advice balances the open-closed principle with YAGNI?",
+    "options": [
+      "Never introduce an interface at all, because YAGNI forbids abstractions",
+      "Keep the single CSV function now, and introduce the interface when a second format is really asked for",
+      "Build the whole plug-in system now, because adding it later would break the open-closed principle",
+      "Write empty `export_json`, `export_xml` and `export_pdf` functions now so that they are ready to fill in"
+    ],
+    "answer": 1,
+    "explanation": "An extension point is worth its cost once a real second case shows where the variation lies. Until then the simple version is easier to read, and refactoring to an interface later is cheap."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Which statement describes this class?\n```java\nclass Checkout {\n    private final FileLogger logger;          // FileLogger is a concrete class\n\n    Checkout(FileLogger logger) { this.logger = logger; }\n}\n```",
+    "options": [
+      "It follows dependency inversion but does not use dependency injection",
+      "It uses dependency injection but does not follow dependency inversion, because it still names a concrete class",
+      "It follows dependency inversion, because the logger is created somewhere else",
+      "It uses neither dependency injection nor dependency inversion"
+    ],
+    "answer": 1,
+    "explanation": "Receiving a collaborator from outside is dependency injection. Dependency inversion also needs the declared type to be an abstraction, such as a `Logger` interface, and here it is the concrete `FileLogger`."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "To obey the Law of Demeter, a team hid every delegate. `Person` now has 22 methods, and 19 of them are one-liners such as `def dept_budget(self): return self.department.budget()`. Which smell has appeared, and which refactoring answers it?",
+    "options": [
+      "Message Chains; Hide Delegate",
+      "Middle Man; Remove Middle Man, letting callers talk to the department directly",
+      "Feature Envy; Extract Class",
+      "Refused Bequest; Push Down Method"
+    ],
+    "answer": 1,
+    "explanation": "A class that mostly forwards calls to another is a Middle Man. Hiding delegates and removing the middle man pull in opposite directions, and the right amount of hiding is a matter of judgment."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "In module `ingest`, `read_rows(path)` returns raw rows, `clean(rows)` takes those rows and returns the valid ones, and `summarise(valid)` takes the valid rows and returns totals. Each function's output is the next one's input. Which kind of cohesion is this?",
+    "options": [
+      "Temporal cohesion",
+      "Procedural cohesion",
+      "Coincidental cohesion",
+      "Sequential cohesion"
+    ],
+    "answer": 3,
+    "explanation": "Sequential cohesion means the data produced by one part is consumed by the next. Procedural cohesion is weaker: the parts merely run in a set order without handing data on."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "`Account` has only fields with getters and setters. Interest, overdraft checks and fee rules are all written in `AccountService`, `ReportService` and `BatchJob`, which read and set those fields. Which smell does `Account` show, and what is the usual cure?",
+    "options": [
+      "God Class; split `Account` into smaller classes",
+      "Middle Man; delete `Account` and let the services hold the fields",
+      "Data Class; move the behaviour that works on the data into `Account`",
+      "Refused Bequest; push the fields down into subclasses"
+    ],
+    "answer": 2,
+    "explanation": "A class that only holds data while others do all the work on it is a Data Class. Moving rules such as the overdraft check next to the fields they use stops them from being repeated across services."
+  }
+]

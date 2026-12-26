@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Amara's program writes 300 bytes and then 500 bytes to a TCP socket. What can the program at the other end rely on when it reads?",
+    "options": [
+      "It may get the 500 bytes before the 300 if they travel by different routes",
+      "It always gets the 800 bytes in a single read",
+      "It gets all 800 bytes in order, but the reads need not split them as 300 and 500",
+      "Its first read returns exactly 300 bytes and its second exactly 500"
+    ],
+    "answer": 2,
+    "explanation": "TCP is a byte stream with no message boundaries. Order and completeness are guaranteed, but a read may return any part of what has arrived, so the application must mark its own message ends."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Four TCP segments of 400 bytes each are sent with sequence numbers 2,000, 2,400, 2,800 and 3,200. The segment starting at 2,400 is lost; the other three arrive. Which acknowledgement number does the receiver send when the segment starting at 3,200 arrives?",
+    "options": [
+      "3,200",
+      "3,600",
+      "2,800",
+      "2,400"
+    ],
+    "answer": 3,
+    "explanation": "TCP acknowledgements are cumulative: they name the first byte still missing. Until the hole at 2,400 is filled, every ACK repeats 2,400."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Which bytes does TCP's maximum segment size (MSS) count?",
+    "options": [
+      "The TCP header plus the data",
+      "The whole IP packet, headers included",
+      "The whole link-layer frame",
+      "Only the data carried in a segment, without the TCP header"
+    ],
+    "answer": 3,
+    "explanation": "The MSS is the largest block of application data in one segment. The TCP and IP headers are added on top, which is why the MSS is smaller than the MTU."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A sender has 31 segments to deliver. Its congestion window starts at 1 segment and doubles every round trip with no loss, but the receiver's advertised window stays fixed at 8 segments. How many round trips does the transfer take once the connection is open?",
+    "options": [
+      "5",
+      "8",
+      "4",
+      "6"
+    ],
+    "answer": 3,
+    "explanation": "Each round trip carries min(congestion window, receive window) segments: 1, 2, 4, 8, 8, 8. That adds up to 31 after 6 round trips."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "An application hands 512 bytes of data to UDP to send as one datagram. Which value goes in the UDP header's Length field?",
+    "options": [
+      "520",
+      "512",
+      "532",
+      "540"
+    ],
+    "answer": 0,
+    "explanation": "The Length field counts the 8-byte UDP header as well as the data: 8 + 512 = 520."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A server restarts and loses all its connection records. A client that does not know this sends a data segment on its old connection. How does the server's TCP respond?",
+    "options": [
+      "With a RST segment, since it has no such connection",
+      "With a FIN that closes the connection in the normal way",
+      "With a SYN-ACK that rebuilds the connection",
+      "With a duplicate ACK asking for the data again"
+    ],
+    "answer": 0,
+    "explanation": "A segment that belongs to no known connection is answered with a reset. The client's TCP then drops its side, and the application sees a 'connection reset' error."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A TCP Reno sender is in congestion avoidance with a window of 16 MSS when three duplicate ACKs arrive; it halves the window and continues in congestion avoidance. After 4 more loss-free round trips its retransmission timer expires. What are the slow-start threshold and the window straight after the timeout?",
+    "options": [
+      "Threshold 8 MSS, window 1 MSS",
+      "Threshold 6 MSS, window 1 MSS",
+      "Threshold 4 MSS, window 1 MSS",
+      "Threshold 6 MSS, window 6 MSS"
+    ],
+    "answer": 1,
+    "explanation": "The duplicate ACKs cut the window to 8 MSS; four round trips of congestion avoidance raise it to 12 MSS. The timeout then sets the threshold to 12 / 2 = 6 MSS and the window to 1 MSS."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "TCP sequence numbers are 32-bit values that wrap around to 0 after 4,294,967,295. A segment with sequence number 4,294,967,000 carries 500 bytes of data. Which acknowledgement number confirms it?",
+    "options": [
+      "204",
+      "203",
+      "4,294,967,500",
+      "0"
+    ],
+    "answer": 0,
+    "explanation": "4,294,967,000 + 500 = 4,294,967,500, which is past the top. Taking away 4,294,967,296 leaves 204."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A new TCP connection begins slow start with a congestion window of 1 MSS and a slow-start threshold of 64 MSS. Every segment is acknowledged and nothing is lost. What is the congestion window after 5 round trips?",
+    "options": [
+      "16 MSS",
+      "64 MSS",
+      "32 MSS",
+      "6 MSS"
+    ],
+    "answer": 2,
+    "explanation": "Slow start doubles the window every round trip: 1, 2, 4, 8, 16, 32. After five doublings it is 32 MSS, still below the threshold."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A receiver already holds every byte up to and including 8,999. A delayed duplicate of an old segment then arrives: sequence number 8,000, carrying 500 bytes. What does the receiver do?",
+    "options": [
+      "It passes the 500 bytes to the application a second time",
+      "It discards the data and sends an ACK with acknowledgement number 9,000",
+      "It resets the connection because the sequence number is too old",
+      "It sends an ACK with acknowledgement number 8,500"
+    ],
+    "answer": 1,
+    "explanation": "Bytes 8,000 to 8,499 were delivered already, so the copy is dropped. The receiver still answers with its current position, the next byte expected: 9,000."
+  }
+]

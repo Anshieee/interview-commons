@@ -1,0 +1,128 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A report module HTML-encodes every value before output. Its spreadsheet export writes customer names into cells, and a customer named `=1+1` shows up as `2` when the file is opened. What does this show, and what is the fix?",
+    "options": [
+      "HTML encoding means nothing to a spreadsheet; the export must make such cells plain text",
+      "The name was not validated as a number; rejecting names that contain digits puts it right",
+      "The spreadsheet program has a fault; nothing in the export module can be changed to help",
+      "The HTML encoding ran twice on this value; running it once puts the cell right"
+    ],
+    "answer": 0,
+    "explanation": "`=1+1` contains no character that HTML encoding changes, yet a spreadsheet treats a leading `=` as the start of a formula. Each output format has its own dangerous characters, so the export needs its own step, such as a prefix that marks the cell as text."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Wanjiru logs out of her bank on a shared library computer. The next visitor presses the browser's Back button and sees her statement page, shown from the browser's cache. Which response header on such pages prevents this?",
+    "options": [
+      "`Strict-Transport-Security: max-age=3600`",
+      "`X-Content-Type-Options: nosniff`",
+      "`Cache-Control: no-store`",
+      "`Cache-Control: public, max-age=3600`"
+    ],
+    "answer": 2,
+    "explanation": "`no-store` tells the browser not to keep a copy of the response, so there is nothing to show after logout. The other headers control public caching, type guessing and the use of HTTPS."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A shop checks that a `discount` value lies from 0 to 50 in its web form handler. Later a mobile API is added that calls the same order service directly, and a client sends `discount=100`, which is accepted. Where should the check have been placed?",
+    "options": [
+      "In the database backup job, which sees every order in the end",
+      "In the order service that every route passes through",
+      "In the mobile app's code, repeated in each new version of the app",
+      "In the web page's JavaScript as well as in the form handler"
+    ],
+    "answer": 1,
+    "explanation": "A rule enforced at one entry point protects only that entry point. Placing it in the shared server-side layer means every present and future route is covered."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A web framework marks every session cookie `HttpOnly`, `Secure` and `SameSite=Lax` unless a developer turns one of them off on purpose. Why is this better than leaving all three off until someone asks for them?",
+    "options": [
+      "Cookies that carry the three attributes are smaller, so pages load faster",
+      "Browsers reject any cookie that lacks all three attributes",
+      "The attributes can never be turned off, so mistakes are impossible",
+      "Safety no longer depends on each developer remembering to add them"
+    ],
+    "answer": 3,
+    "explanation": "People forget optional steps, so the outcome of forgetting should be the safe one. With safe defaults, an unsafe cookie exists only where someone chose it on purpose and can explain why."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A sign-up form has an `age` field that must be a whole number from 13 to 120. Which check is proper input validation?",
+    "options": [
+      "On the server, HTML-encode the value and store whatever results, so that it is safe to show",
+      "In the browser only, stop the form from being sent when the value is out of range, and trust what arrives",
+      "On the server, convert the value to a whole number and reject it unless it lies from 13 to 120",
+      "On the server, delete any `<` and `>` characters from the value and accept the rest"
+    ],
+    "answer": 2,
+    "explanation": "Validation checks that data has the type and range the application expects, and it must run on the server, where the client cannot skip it. Stripping or encoding characters does not make `-5` or `abc` a valid age."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A page loads a script from an outside content delivery network. The network is broken into and the file is altered. Which addition to the `script` tag would have made browsers refuse the altered file?",
+    "options": [
+      "An `async` attribute, which loads the file apart from the page",
+      "An `integrity` attribute holding a hash of the expected file",
+      "A `defer` attribute, which runs the file after the page is parsed",
+      "A `nonce` attribute matching the page's Content-Security-Policy"
+    ],
+    "answer": 1,
+    "explanation": "With an `integrity` attribute the browser hashes the file it fetched and runs it only if the hash matches. `async` and `defer` change when a script runs, and a nonce approves the tag, not the content of the file."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Engine A encodes every template output unless the developer marks it as raw. Engine B writes every output raw unless the developer calls an encoding function. In each engine a team writes 400 outputs of user text, and in 1% of them forgets to do anything special. How many outputs are left open to script injection in each engine?",
+    "options": [
+      "None in engine A, and 4 in engine B",
+      "4 in engine A, and none in engine B",
+      "None in either engine",
+      "4 in each engine"
+    ],
+    "answer": 0,
+    "explanation": "1% of 400 is 4 forgotten outputs. In engine A a forgotten output is still encoded, so none is unsafe; in engine B each of the 4 is written raw."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Which of these is an example of output encoding?",
+    "options": [
+      "Writing `<` as `&lt;` when a comment is placed into an HTML page",
+      "Refusing a request after ten attempts in one minute",
+      "Hashing a password with a salt before it is stored",
+      "Rejecting a date of birth that is not in the form `2031-04-09` when a form is sent"
+    ],
+    "answer": 0,
+    "explanation": "Output encoding rewrites characters that have a special meaning in the place the data is being written, here HTML. Rejecting a badly formed date is input validation; the other two are different controls altogether."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A checkout page's JavaScript refuses a quantity below 1 before the form is sent. What is this browser-side check worth?",
+    "options": [
+      "Quick feedback for honest users, but no security: a request can be sent without the page",
+      "Full protection, because browsers will not send a request that the page's script has not approved",
+      "Nothing at all, so it should be removed to save bandwidth",
+      "Full protection, as long as the script is minified so that the rule cannot be read"
+    ],
+    "answer": 0,
+    "explanation": "Code that runs in the browser is under the user's control and can be bypassed by sending the request directly. It is still useful for fast, friendly error messages, with the real check repeated on the server."
+  }
+]

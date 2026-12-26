@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A documentation site has 300 pages that change a few times a month and look the same to every visitor. Which approach gives the fastest pages for the least server work?",
+    "options": [
+      "Server-side rendering with all caching switched off, so the content is always current",
+      "Server-side rendering: build each page's HTML again for every request",
+      "Static generation: build the HTML when content changes and serve the files from a CDN",
+      "Client-side rendering: send an empty page and build the content in the browser from an API"
+    ],
+    "answer": 2,
+    "explanation": "Pages that are identical for everyone and seldom change can be built once and served as plain files, with no rendering per request and no wait for scripts."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A server-rendered page shows its content almost at once, but for about three seconds its buttons do nothing when tapped. What is the most likely reason?",
+    "options": [
+      "The JavaScript is still loading and hydrating, so the event handlers are not attached yet",
+      "The browser accepts no input until every image has finished loading",
+      "The CSS has not loaded, so the buttons cannot receive taps",
+      "The server is still rendering the rest of the HTML"
+    ],
+    "answer": 0,
+    "explanation": "Server-rendered HTML is visible before it is interactive. The buttons respond only after the page's script has downloaded, run and attached its handlers to the existing markup."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "While a page loads, a line of header text is painted at 0.8 s and the hero photo, the largest element in the viewport, at 2.9 s. Nothing larger appears. What are the First Contentful Paint (FCP) and the Largest Contentful Paint (LCP)?",
+    "options": [
+      "FCP 0.8 s, LCP 0.8 s",
+      "FCP 2.9 s, LCP 0.8 s",
+      "FCP 0.8 s, LCP 2.9 s",
+      "FCP 0.8 s, LCP 3.7 s"
+    ],
+    "answer": 2,
+    "explanation": "FCP is the moment the first piece of content is painted, here the header text. LCP is the moment the largest element in the viewport is painted, here the photo."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A page viewed on a screen includes `<link rel=\"stylesheet\" href=\"print.css\" media=\"print\">`. How does the browser treat this stylesheet?",
+    "options": [
+      "It never downloads it unless the user prints",
+      "It blocks rendering until the file has loaded, like any stylesheet",
+      "It applies the rules to the screen until another stylesheet overrides them",
+      "It downloads it, but does not hold up the first render for it"
+    ],
+    "answer": 3,
+    "explanation": "A stylesheet whose media query does not match the current device is still fetched, at low priority, but it is not render-blocking, since its rules cannot affect what is on screen."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A page needs 30 small files from one server. Over HTTP/1.1 the browser opens 6 connections, each carrying one request at a time, and each request takes one 100 ms round trip. Ignoring connection setup, how long until all 30 have arrived, and how long if HTTP/2 sends all 30 requests at once over one connection?",
+    "options": [
+      "500 ms, against about 3,000 ms",
+      "600 ms, against about 100 ms",
+      "3,000 ms, against about 500 ms",
+      "500 ms, against about 100 ms"
+    ],
+    "answer": 3,
+    "explanation": "With 6 requests in flight at a time, 30 files need 30 / 6 = 5 rounds of 100 ms = 500 ms. HTTP/2 multiplexes all 30 on one connection, so they return after about one round trip."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "The head of a page contains `<script src=\"big.js\"></script>` with no other attributes. What does the HTML parser do when it reaches this tag?",
+    "options": [
+      "Keeps parsing, and runs the script whenever its download finishes",
+      "Stops until the script has been downloaded and run",
+      "Skips the script until the user first interacts with the page",
+      "Keeps parsing, and runs the script once the whole document is parsed"
+    ],
+    "answer": 1,
+    "explanation": "A classic script without `async` or `defer` blocks the parser, because it could change the document as it runs. The other two behaviours describe `defer` and `async`."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Diego's build names scripts by their content hash, such as `app.9f3c2a.js`, and serves every file, `index.html` included, with `Cache-Control: max-age=31536000`. He deploys a new version. What do returning visitors most likely see, and why?",
+    "options": [
+      "A broken page, because the browser deletes `app.9f3c2a.js` as soon as a newer hash exists",
+      "The new page, because browsers revalidate HTML documents whatever the headers say",
+      "The new page, because a new hash in a script name forces the HTML to be fetched again",
+      "The old page, because their cached `index.html` is still fresh and still points at the old script name"
+    ],
+    "answer": 3,
+    "explanation": "31,536,000 seconds is a year, so the stored HTML is reused without asking the server, and it names the old script, which is cached too. Hashed files may be cached for a year only if the HTML that names them is revalidated."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "An animation moves a card 200 px to the right. Which way of moving it can usually be handled by the compositor alone, with no layout or paint on each frame?",
+    "options": [
+      "Animating `padding-left` on the card's parent",
+      "Animating `left` from 0 to 200px on a positioned element",
+      "Animating `transform: translateX(200px)`",
+      "Animating `margin-left` from 0 to 200px"
+    ],
+    "answer": 2,
+    "explanation": "A transform moves an already painted layer, so the browser can skip layout and paint. Changing `left`, `margin` or `padding` changes geometry and forces layout on every frame."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A shop has 60,000 product pages built by static generation, and a full build renders 40 pages per second. The team wants any price change to be live within 5 minutes. What follows?",
+    "options": [
+      "A full rebuild takes 25 minutes, so changed pages must be regenerated singly or rendered on request",
+      "A full rebuild takes 2.5 minutes, so rebuilding everything after each change meets the target",
+      "A full rebuild takes 25 minutes, but a static page updates itself in the browser when the price changes",
+      "A full rebuild takes 25 minutes, which meets the target as long as a new build starts every 5 minutes"
+    ],
+    "answer": 0,
+    "explanation": "60,000 / 40 = 1,500 seconds = 25 minutes, five times the target, and starting builds more often does not make any one of them finish sooner. Only regenerating the affected pages, or rendering at request time, is fast enough."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "With pure client-side rendering, what does the server's first HTML response for a page mainly contain?",
+    "options": [
+      "A picture of the finished page, which the script later replaces",
+      "An almost empty shell with script tags; the content is built later in the browser",
+      "The complete page content as HTML, ready to display without JavaScript",
+      "Only JSON data, which the browser displays directly as the page"
+    ],
+    "answer": 1,
+    "explanation": "The server sends a minimal document that loads the JavaScript bundle. The script then fetches data and creates the visible content in the browser."
+  }
+]

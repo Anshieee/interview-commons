@@ -1,0 +1,65 @@
+[
+  {
+    "id": 1,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Why does marking a counter volatile not make count++ thread-safe?",
+    "explanation": "In Java, volatile guarantees visibility and ordering: every read sees the latest written value and writes are not reordered around it. But count++ is still three separate steps, reading the value, adding one and writing it back. Two threads can both read 5, both compute 6 and both write 6, so one increment is lost even though each read and write was perfectly visible. Volatile does nothing to make the three steps happen as one unit. To fix it you need an atomic operation such as AtomicInteger.incrementAndGet, which uses compare-and-swap, or a lock around the increment. In C and C++ volatile gives even less, as it is meant for hardware registers, not for threads."
+  },
+  {
+    "id": 2,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is the readers-writers problem, and what is the risk in a simple solution?",
+    "explanation": "Many threads may read shared data at the same time safely, but a writer needs exclusive access, with no readers or other writers present. A readers-writer lock solves this by allowing either many readers or a single writer. In the simple version that always lets new readers in while any reader is active, a steady stream of readers can keep a waiting writer out forever, which is writer starvation. A writer-preferring version blocks new readers once a writer is waiting, which can instead starve readers, so real implementations often alternate or queue requests fairly. Such a lock pays off only when reads are far more common than writes and long enough to outweigh its extra overhead."
+  },
+  {
+    "id": 3,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "How can tryLock with a timeout help with deadlock, and what is the downside?",
+    "explanation": "Instead of waiting forever for a lock, a thread can try to acquire it for a limited time and, if it fails, release the locks it already holds, wait a short while and retry. This breaks the hold-and-wait condition, so threads cannot stay stuck in a cycle forever. It is useful when a fixed lock order is impractical, for example when the locks needed depend on runtime data. The downsides are extra complexity, since the code must be able to undo partial work cleanly, and the risk of livelock if threads keep backing off and retrying in step. Adding random back-off times reduces that risk, but a timeout is a recovery mechanism and does not replace a sound locking design."
+  },
+  {
+    "id": 4,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "Your service counts requests in one shared atomic counter, and profiling on a 64-core machine shows a surprising amount of time spent in that increment. How could you make counting cheaper?",
+    "explanation": "An atomic increment is correct, but every core must take exclusive ownership of the same cache line to change it, so under heavy load that line keeps moving between cores and each increment can cost far more than a normal add. The fix is to spread the writes: give each thread or each core its own counter, padded so that counters sit on separate cache lines, and add them all up only when someone reads the total. Java's LongAdder does exactly this, growing extra cells when it sees contention. The cost is that reading the total is slower and is only a snapshot, which is fine for metrics that are read once a second but written millions of times. If a perfectly exact value at every moment is required, you need the single counter or a lock."
+  },
+  {
+    "id": 5,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "Explain priority inversion with an example, and compare priority inheritance with the priority ceiling protocol as fixes.",
+    "explanation": "Say a low-priority task L holds a lock that a high-priority task H needs, so H waits; then a medium-priority task M, which does not need the lock, preempts L and runs for a long time. H is now effectively waiting for M, a lower-priority task, which is priority inversion, and it famously reset the Mars Pathfinder lander. With priority inheritance, while L holds a lock that H wants, L temporarily runs at H's priority, so M cannot preempt it and L releases the lock quickly. With the priority ceiling protocol, each lock is given the priority of the highest task that may use it, and any task holding it runs at that ceiling from the start. Inheritance only acts when there is real contention, while the ceiling protocol needs the ceilings worked out in advance but also prevents some deadlocks and chained blocking."
+  },
+  {
+    "id": 6,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "A counter shared between threads ends up lower than expected after a load test, but the bug never shows up in single-threaded tests. What is going on?",
+    "explanation": "This is a classic lost update: count plus plus looks like one step but is really read, add one, write back. If two threads read the same old value, both write the same new value and one increment is lost. The bug only appears with real parallel execution and depends on timing, which is why single-threaded tests and even small tests miss it. The fix is to make the update atomic, with an atomic integer type, a lock around the increment, or by letting each thread count separately and summing at the end. To catch such bugs earlier, tools like ThreadSanitizer or Go's race detector can report data races during tests."
+  },
+  {
+    "id": 7,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "What is false sharing, and how does it hurt performance?",
+    "explanation": "CPU caches move memory in fixed blocks called cache lines, commonly 64 bytes. False sharing happens when two threads on different cores write to different variables that happen to sit in the same cache line. Even though the threads never touch the same variable, each write invalidates the line in the other core's cache, so the line keeps bouncing between cores and both threads slow down sharply. A typical case is an array of per-thread counters stored next to each other. The fix is to pad or align such data so that each thread's frequently written variables sit in their own cache line."
+  },
+  {
+    "id": 8,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "What is compare-and-swap, and how is it used to write lock-free code?",
+    "explanation": "Compare-and-swap is an atomic hardware instruction that takes a memory location, an expected value and a new value; it writes the new value only if the location still holds the expected value, and reports whether it succeeded. Lock-free code uses it in a retry loop: read the current value, compute the new value, and try to swap; if another thread changed the value in between, the swap fails and the thread simply tries again. For example, a lock-free counter or stack can be updated this way without any thread ever blocking, so a slow or paused thread cannot hold others up. The difficulties are heavy retrying under high contention and subtle bugs such as the ABA problem, where a value changes and then changes back so the swap wrongly succeeds."
+  },
+  {
+    "id": 9,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "What do the wait and signal operations on a semaphore do?",
+    "explanation": "A semaphore is an integer counter shared by threads, used only through two atomic operations. The wait operation, also called P or down, blocks the caller while the counter is zero and then decrements it, so it takes one unit of the resource. The signal operation, also called V or up, increments the counter and wakes one waiting thread if there is any. With a counter starting at 1 it works as a lock, and with a counter starting at N it limits access to N identical resources, such as N database connections. Forgetting a signal after a wait, for example on an error path, leaves other threads blocked forever."
+  }
+]

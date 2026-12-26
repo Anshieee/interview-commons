@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A serverless function that has not been called for an hour answers its next call in 1.8 seconds; the calls just after it take 60 ms. What explains the slow first answer?",
+    "options": [
+      "A cache miss in the caller's web browser",
+      "A recompilation, since the function's code had been changed",
+      "Throttling: the platform slows the first call of every hour on purpose",
+      "A cold start: the platform first had to create and initialize a new instance of the function"
+    ],
+    "answer": 3,
+    "explanation": "When no instance is warm, the platform must set up a runtime and load the code before the call can run. Later calls reuse that instance and skip the set-up."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Loading one screen of an app makes 6 API calls, one after another. The network round trip of each call is 180 ms to the present region and would be 20 ms to a region near the users. If the service moves to the nearer region, how much network waiting is saved per screen?",
+    "options": [
+      "120 ms",
+      "160 ms",
+      "960 ms",
+      "1,080 ms"
+    ],
+    "answer": 2,
+    "explanation": "Each call saves 180 - 20 = 160 ms, and the 6 calls run one after another: 6 x 160 = 960 ms."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Containers on one host and virtual machines on one host are both kept apart from their neighbours. Which of these do the containers share with each other, while every virtual machine has its own?",
+    "options": [
+      "The root filesystem that the application sees",
+      "The operating-system kernel",
+      "The list of processes that the application sees",
+      "The application's environment variables"
+    ],
+    "answer": 1,
+    "explanation": "Containers are processes on the host's single kernel, each with its own view of files, processes and settings. A virtual machine boots a guest operating system with a kernel of its own."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A rule requires that a company's customer records stay inside one particular jurisdiction. Which cloud decision deals with this most directly?",
+    "options": [
+      "Choosing regions inside that jurisdiction for the data and its backups",
+      "Adding more replicas of the web tier",
+      "Spreading the service over more availability zones",
+      "Encrypting connections between users and the service"
+    ],
+    "answer": 0,
+    "explanation": "A region is tied to a geographic location, and data stays in the regions where the customer puts it. The choice of region, for backups and copies too, decides where the records physically are."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A developer uses a light embedded database on her laptop, while production uses a different database engine. A query that works on the laptop fails in production. Which twelve-factor idea was ignored?",
+    "options": [
+      "Dev/prod parity: keep development, staging and production as alike as possible",
+      "Port binding: export the service by listening on a port",
+      "Disposability: start fast and shut down gracefully",
+      "Concurrency: scale out by running more processes"
+    ],
+    "answer": 0,
+    "explanation": "Differences between the tools used in development and in production let errors through that show up only after release. Using the same kind of backing service everywhere removes that gap."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "An image has three parts: a base layer of 80 MB, a dependencies layer of 150 MB and an application-code layer of 5 MB. Only the code changes between releases, and a step that is rebuilt always gives a new layer that servers must download. Layout X builds base, then dependencies, then code. Layout Y builds base, then code, then dependencies. Over 10 releases, how much more does one server download with layout Y than with layout X?",
+    "options": [
+      "150 MB",
+      "2,300 MB",
+      "1,500 MB",
+      "1,550 MB"
+    ],
+    "answer": 2,
+    "explanation": "With X only the 5 MB code layer is new each time: 10 x 5 = 50 MB. With Y the code change also rebuilds the dependencies above it: 10 x 155 = 1,550 MB. The difference is 1,500 MB."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A small routine must make a thumbnail each time a photo is uploaded. Uploads come in unpredictable bursts, about 200 a day, with long idle gaps. The team wants to pay nothing while idle and to manage no servers. What fits best?",
+    "options": [
+      "Two virtual machines that stay on all day behind a load balancer",
+      "A physical server sized for the largest burst",
+      "A container that always runs and looks for new uploads every second",
+      "A function on a serverless platform, triggered by each upload"
+    ],
+    "answer": 3,
+    "explanation": "Serverless functions start on an event, scale with the burst and cost nothing while idle. The other three are paid for around the clock although the work takes moments."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Why is synchronous replication of a database common between availability zones of one region, but rare between regions on different continents?",
+    "options": [
+      "Synchronous replication works only on a single physical network cable",
+      "Data may be copied between zones, but never between regions",
+      "Each write waits for the far copy to confirm, and the long round trip between continents adds too much delay",
+      "Distant regions keep different clock times, so writes cannot be put in order"
+    ],
+    "answer": 2,
+    "explanation": "With synchronous replication a write is finished only when the other copy has it. Between nearby zones that costs a millisecond or so; across continents it adds a long delay to every write, so asynchronous copying is used."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A queue holds 6,000 waiting jobs, and 20 new jobs arrive every second. Each worker finishes 5 jobs per second. What is the smallest number of workers that clears the backlog within 10 minutes while keeping up with the new arrivals?",
+    "options": [
+      "6",
+      "2",
+      "4",
+      "12"
+    ],
+    "answer": 0,
+    "explanation": "The backlog needs 6,000 / 600 s = 10 jobs per second, on top of 20 per second for arrivals: 30 in all. 30 / 5 = 6 workers."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Which workload is the poorest fit for serverless functions?",
+    "options": [
+      "A routine that checks each uploaded file when it arrives",
+      "A job that computes for six hours without a break while holding one connection open",
+      "A 20-second clean-up task that runs once a night",
+      "A handler for a webhook that is called a few times an hour"
+    ],
+    "answer": 1,
+    "explanation": "Function platforms are built for short, event-driven runs and limit how long one call may last. A six-hour continuous computation needs a long-running process such as a container or a virtual machine."
+  }
+]

@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "In a UML class diagram, the line between `Car` and `Wheel` ends in a filled (solid) diamond at `Car`. What does it say?",
+    "options": [
+      "Dependency: `Car` uses `Wheel` only as a method parameter",
+      "Inheritance: `Wheel` is a subclass of `Car`",
+      "Aggregation: a `Car` groups `Wheel` objects that other wholes may share",
+      "Composition: a `Car` is a whole that owns its `Wheel` parts"
+    ],
+    "answer": 3,
+    "explanation": "A filled diamond at the whole marks composition. A hollow diamond marks aggregation, a hollow triangle marks inheritance and a dashed arrow marks a dependency."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "In a model, a `University` is composed of `Department`s, and each `Department` aggregates `Professor`s. The university object is deleted. What should happen, according to these two relationships?",
+    "options": [
+      "The departments and the professors are all deleted with it",
+      "The professors are deleted, but the departments continue to exist",
+      "The departments are deleted with it; the professors continue to exist",
+      "Neither the departments nor the professors are deleted"
+    ],
+    "answer": 2,
+    "explanation": "Composition ties the life of the parts to the whole, so the departments go with the university. Aggregation does not: the professors were only grouped by their departments."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "`CountingBag` tries to count how many items were ever added.\n```java\nclass Bag {\n    private int size = 0;\n    void add(String s) { size++; }\n    void addAll(String[] items) {\n        for (String s : items) add(s);\n    }\n}\nclass CountingBag extends Bag {\n    int added = 0;\n    @Override\n    void add(String s) { added++; super.add(s); }\n    @Override\n    void addAll(String[] items) {\n        added += items.length;\n        super.addAll(items);\n    }\n}\n\nCountingBag b = new CountingBag();\nb.addAll(new String[] { \"x\", \"y\", \"z\" });\n```\nWhat is the value of `b.added` after the last line?",
+    "options": [
+      "`9`",
+      "`6`",
+      "`3`",
+      "`0`"
+    ],
+    "answer": 1,
+    "explanation": "`CountingBag.addAll` first adds 3. Then `Bag.addAll` calls `add` three times, and each call runs the overriding `add` of `CountingBag`, which adds 1 more: $3 + 3 = 6$. The subclass depended on how the parent is written inside."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A `Doctor` treats many `Patient`s, a patient may see many doctors, each can exist without the other, and neither is a part of the other. How is this best modelled?",
+    "options": [
+      "An inheritance, with `Patient` extending `Doctor`",
+      "A composition with `Doctor` as the whole",
+      "A one-to-one association",
+      "A many-to-many association"
+    ],
+    "answer": 3,
+    "explanation": "The two classes are linked as equals, with many objects possible on both sides, and there is no whole-and-part or is-a relationship. That is a plain association with many-to-many multiplicity."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "The author wants `Schedule` to be immutable.\n```java\nfinal class Schedule {\n    private final List<String> days;\n\n    Schedule(List<String> days) { this.days = days; }\n\n    List<String> getDays() { return days; }\n}\n```\nWhich change achieves that?",
+    "options": [
+      "Declare the field as `private static final`",
+      "Store `List.copyOf(days)` in the constructor, so that the object keeps an unmodifiable list of its own",
+      "Declare the method `getDays()` as `final`",
+      "Declare the constructor parameter as `final List<String> days`"
+    ],
+    "answer": 1,
+    "explanation": "As written, the field, the caller's list and the list returned by `getDays()` are one object, so anyone holding it can add a day; `final` only fixes which list the field refers to. `List.copyOf` gives the object its own copy that cannot be modified."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Which of these classes should treat two separate objects as equal whenever their field values match, whichever objects they are?",
+    "options": [
+      "`Thread`, which stands for one running task",
+      "`Customer`, who may change name and address over the years",
+      "`BankAccount`, whose balance changes while it remains the same account",
+      "`Money`, holding an amount and a currency code"
+    ],
+    "answer": 3,
+    "explanation": "An amount of money has no identity beyond its value: 5 euros is 5 euros, so value equality is right. Accounts, customers and running tasks stay themselves while their data changes, and two with matching data are still two."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A Java class `Colour` has one constructor, declared `private`, and a public static method `Colour of(int r, int g, int b)`. What does the private constructor achieve?",
+    "options": [
+      "Subclasses declared in other files become the only code that may create `Colour` objects",
+      "`Colour` objects cannot be passed to methods of other classes",
+      "Only code inside `Colour` can create objects, so `of` can check its arguments or hand back an object it already made",
+      "No `Colour` object can ever be created, even inside the class"
+    ],
+    "answer": 2,
+    "explanation": "A private constructor can be called only from within the class, so all creation goes through the static method. That method may then validate, cache or reuse objects, which a bare `new` could not do."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A `Playlist` refers to `Song` objects. The same song can be in several playlists, and removing a playlist leaves its songs in the music library. Which relationship is this?",
+    "options": [
+      "Composition",
+      "Inheritance",
+      "Aggregation",
+      "A dependency that lasts for one method call"
+    ],
+    "answer": 2,
+    "explanation": "The playlist groups songs that it does not own: they are shared and outlive it, which is aggregation. Composition would mean each song belongs to one playlist and disappears with it."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "`SalesReport`, `StockReport` and `AuditReport` all store a title and a creation date and share the code that prints the header and the footer. They differ only in how the body is produced. Which base type fits best?",
+    "options": [
+      "An abstract class holding the shared fields and code, with an abstract `body()` method",
+      "A class with only static methods, since the header and footer are the same for all three",
+      "Three unrelated classes, each with its own copy of the header and footer code",
+      "An interface that declares `header()`, `footer()` and `body()` without bodies or state"
+    ],
+    "answer": 0,
+    "explanation": "An abstract class can carry the common fields and the finished methods once and still force each subclass to supply the one step that differs. An interface without state or bodies would leave the shared code to be repeated three times."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "`Route` stores its stops as a tuple.\n```python\nclass Route:\n    def __init__(self, stops):\n        self._stops = tuple(stops)\n\n    def stops(self):\n        return self._stops\n\nsrc = [\"A\", \"B\"]\nr = Route(src)\nsrc.append(\"C\")\nprint(len(r.stops()))\n```\nWhat does this print, and what would the further statement `r.stops().append(\"D\")` do?",
+    "options": [
+      "It prints `2`, and the further statement raises an error",
+      "It prints `3`, and the further statement raises an error",
+      "It prints `2`, and the further statement adds a stop to the route",
+      "It prints `3`, and the further statement adds a stop to the route"
+    ],
+    "answer": 0,
+    "explanation": "`tuple(stops)` copies the two items at construction, so the later change to `src` does not reach the route. A tuple has no `append`, so the further statement raises `AttributeError`: the copy on the way in and the immutable value on the way out protect the route from both sides."
+  }
+]

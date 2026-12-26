@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Most of the comments in the reviews of Chloe's team are about indentation and where the braces go. What is the best change?",
+    "options": [
+      "Stop reviewing code, since the reviews find nothing serious",
+      "Write a longer style guide and ask reviewers to quote it in each comment",
+      "Let a formatter and a linter enforce style in the pipeline, so that reviewers attend to logic and design",
+      "Add a second reviewer who looks only at style"
+    ],
+    "answer": 2,
+    "explanation": "Style rules can be checked by a machine at no cost and without argument. Human attention is scarce and is better spent on correctness and design."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A library is at 4.2.6. Its next release fixes two bugs, adds a new function that breaks nothing, and marks an old function as deprecated although it still works. Under semantic versioning, what is the next version?",
+    "options": [
+      "5.0.0",
+      "4.3.7",
+      "4.2.7",
+      "4.3.0"
+    ],
+    "answer": 3,
+    "explanation": "The largest kind of change decides. A compatible new function, like a deprecation, calls for a minor release with the patch number reset: 4.3.0. Nothing has been removed yet, so the major number stays."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A library that follows semantic versioning is at 2.4.1. Its next release only fixes a bug and changes nothing in the public interface. What is the new version?",
+    "options": [
+      "2.5.0",
+      "2.4.2",
+      "2.4.1.1",
+      "3.0.0"
+    ],
+    "answer": 1,
+    "explanation": "A backward-compatible bug fix raises the patch number, the third one: 2.4.1 becomes 2.4.2."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does semantic versioning say about a version such as 0.6.2, whose major number is zero?",
+    "options": [
+      "It is initial development: the public interface is not stable and anything may change",
+      "It is a release with no known bugs",
+      "It has been withdrawn and must not be used",
+      "It may receive bug fixes but never new features"
+    ],
+    "answer": 0,
+    "explanation": "Major version zero is for initial development. The compatibility promises of semantic versioning begin with 1.0.0."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Pavel gives three estimates for a task: 4 days if all goes well, 7 days most likely, and 16 days if things go badly. What is the three-point (PERT) estimate, which counts the most likely value four times?",
+    "options": [
+      "7 days",
+      "9 days",
+      "8 days",
+      "10 days"
+    ],
+    "answer": 2,
+    "explanation": "(4 + 4 × 7 + 16) / 6 = 48 / 6 = 8 days. A plain average of the three figures would give 9."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A library at 5.1.0 changes the default timeout of its `connect` function from 30 seconds to 5 seconds. No signature changes, but programs that relied on the old default now fail without any change on their side. Which release is right under semantic versioning?",
+    "options": [
+      "5.2.0, because a default value is a feature",
+      "5.1.0 again, because the interface looks the same",
+      "5.1.1, because no signature changed",
+      "6.0.0, because existing callers break"
+    ],
+    "answer": 3,
+    "explanation": "A change is breaking when code that worked stops working after the upgrade, whether or not a signature moved. Breaking changes need a new major version."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Five developers plan a 10-day sprint, each counting on 6 focused hours a day. One of them will be away for 4 of the days. What is the team's capacity for the sprint?",
+    "options": [
+      "300 hours",
+      "276 hours",
+      "260 hours",
+      "240 hours"
+    ],
+    "answer": 1,
+    "explanation": "Full capacity is 5 × 10 × 6 = 300 hours. The absence removes 4 × 6 = 24 hours, leaving 276."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A known shortcut in a billing module costs a team about 6 extra hours in every sprint. Cleaning it up would take 30 hours. After how many sprints has the clean-up paid for itself?",
+    "options": [
+      "180",
+      "24",
+      "6",
+      "5"
+    ],
+    "answer": 3,
+    "explanation": "30 hours of clean-up divided by 6 hours saved in each sprint is 5 sprints."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Which of these is an example of technical debt?",
+    "options": [
+      "Having more open feature requests than the team can build",
+      "Copying a block of code into three places to meet a deadline, meaning to tidy it up later",
+      "Buying faster build servers on credit",
+      "Paying a yearly licence fee for a database"
+    ],
+    "answer": 1,
+    "explanation": "Technical debt is the future cost of a shortcut taken in the code or design. The duplicated block must now be changed in three places every time it changes."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Which review comment helps the author most?",
+    "options": [
+      "\"This loop runs one query per order; with 500 orders that is 500 queries. Could we load them in a single query?\"",
+      "\"This is wrong.\"",
+      "\"I would never have written it like this.\"",
+      "\"Please fix this whole file.\""
+    ],
+    "answer": 0,
+    "explanation": "A useful comment points at a specific place, says what the problem is and why it matters, and offers a way forward. The others give the author nothing to act on."
+  }
+]

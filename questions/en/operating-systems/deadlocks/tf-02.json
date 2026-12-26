@@ -1,0 +1,58 @@
+[
+  {
+    "id": 1,
+    "kind": "tf",
+    "difficulty": 1,
+    "text": "Deadlock can occur only on a machine with more than one CPU core.",
+    "answer": false,
+    "explanation": "One core is enough. A thread can be preempted while holding one lock, and another thread can then take a second lock and wait for the first, after which each waits for the other."
+  },
+  {
+    "id": 2,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "A system in an unsafe state is already deadlocked.",
+    "answer": false,
+    "explanation": "Unsafe means only that no order of completion is guaranteed to work. Deadlock follows if the processes go on to ask for their full claims, but they may finish without doing so."
+  },
+  {
+    "id": 3,
+    "kind": "tf",
+    "difficulty": 3,
+    "text": "In the dining philosophers problem with five philosophers and five forks, allowing at most four philosophers to sit at the table at once makes deadlock impossible.",
+    "answer": true,
+    "explanation": "Four philosophers can hold at most four forks while waiting, so a fifth fork is free. The philosopher beside it can take a second fork, eat and put both down."
+  },
+  {
+    "id": 4,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "If every thread acquires locks in the same fixed global order, a deadlock among those locks cannot form, because a circular wait is impossible.",
+    "answer": true,
+    "explanation": "A thread only ever waits for a lock that comes later in the order than the ones it holds. A cycle of waits would need some thread to wait for an earlier lock."
+  },
+  {
+    "id": 5,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "The banker's algorithm works without knowing in advance the most resources each process may ask for.",
+    "answer": false,
+    "explanation": "It needs every process's maximum claim. A request is granted only if the resulting state is safe, and safety is judged from what each process may still ask for."
+  },
+  {
+    "id": 6,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "When every resource type has exactly one instance, a cycle in the resource-allocation graph means there is a deadlock.",
+    "answer": true,
+    "explanation": "Each process in the cycle waits for a resource whose only instance is held by the next process in the cycle, so none of them can ever proceed."
+  },
+  {
+    "id": 7,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "A cycle in a resource-allocation graph means deadlock, even when some resource types have several instances.",
+    "answer": false,
+    "explanation": "With several instances, a process outside the cycle may release an instance and let a waiting process continue. A cycle is then necessary for deadlock but not sufficient."
+  }
+]

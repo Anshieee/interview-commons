@@ -1,0 +1,72 @@
+[
+  {
+    "id": 1,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Why should you not rely on finalizers or destructors in a garbage-collected language to release resources?",
+    "explanation": "In a garbage-collected language you do not know when, or even whether, an object will be collected, so a finalizer may run very late or never. If a file handle, database connection or lock is released only in a finalizer, the program can run out of those resources long before the collector runs. Finalizers also slow garbage collection and can resurrect objects by mistake. The correct approach is deterministic cleanup: close the resource explicitly in a finally block, or use language constructs such as try-with-resources in Java, using in C# or with in Python. C++ is different because destructors run at a predictable moment when an object goes out of scope, which is the basis of the RAII idiom."
+  },
+  {
+    "id": 2,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "A Customer holds a list of Orders and each Order points back to its Customer. Converting a customer to JSON now crashes with a stack overflow. Why, and what are your options?",
+    "explanation": "The serializer follows the customer to its orders, then each order back to the customer, then to the orders again, forever, because the two-way association forms a cycle. Quick fixes are serializer annotations that ignore the back reference or that write it only as an ID. A cleaner fix is to serialize a separate response object that contains only what the client needs, such as the customer with order summaries but no back link. It is also worth asking whether the two-way link is needed in the model at all, since bidirectional associations must be kept in sync on both sides and are a common source of bugs. If navigation is needed only one way, keeping it one-way removes the problem at the source."
+  },
+  {
+    "id": 3,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Explain the Observer design pattern with an example.",
+    "explanation": "The Observer pattern lets one object, the subject, keep a list of other objects, the observers, and notify all of them automatically when its state changes. Observers register and unregister themselves, and the subject only knows that they implement a common update method, so the two sides stay loosely coupled. A familiar example is a YouTube channel and its subscribers: when a new video is published, every subscriber is notified without the channel knowing who they are in detail. Event listeners in user interfaces work the same way. A pitfall is forgetting to unregister observers, which can cause memory leaks and unexpected updates."
+  },
+  {
+    "id": 4,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is the Interface Segregation Principle?",
+    "explanation": "The Interface Segregation Principle says that no class should be forced to depend on methods it does not use. Instead of one large interface, you split it into smaller ones that each describe a single role, and a class implements only the roles it really has. For example, a Printer interface with print, scan and fax methods forces a simple printer to write empty or exception-throwing fax and scan methods. Splitting it into Printable, Scannable and Faxable removes those dummy methods. The benefit is that changes to one role do not ripple into classes that never cared about it."
+  },
+  {
+    "id": 5,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is the difference between object identity and object equality?",
+    "explanation": "Identity asks whether two references point to the very same object in memory; equality asks whether two objects hold the same value. In Java, == on objects checks identity while equals() checks equality; in Python, is checks identity and == checks equality. Two separate String objects containing \"abc\" are equal but not identical. When you override equals() in Java you must also override hashCode() so that equal objects behave correctly in hash maps."
+  },
+  {
+    "id": 6,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "How is object-oriented programming different from procedural programming?",
+    "explanation": "Procedural programming organises a program as a sequence of functions that act on separate data, while object-oriented programming bundles data together with the methods that work on it into objects. In procedural code any function can usually reach any data, so a change to a data structure can ripple through many functions. In object-oriented code the object guards its own state and other code talks to it only through its methods, which makes large programs easier to change in one place. The trade-off is more structure and indirection, which can be unnecessary for a short script. For example, a bank account in C is a struct passed to deposit and withdraw functions, whereas in Java it is an Account object whose withdraw method itself refuses to go below zero."
+  },
+  {
+    "id": 7,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is a final or sealed class, and why would you stop a class from being inherited?",
+    "explanation": "A final class in Java or a sealed class in C# cannot be extended by any subclass. You do this when the class was not designed for inheritance, because subclasses could override behaviour and break assumptions the class relies on. It is also important for security and for immutable types, since a subclass could add mutable state or override methods to leak data. The String class in Java is final for exactly this reason, so any code receiving a String knows it cannot change. The cost is lost flexibility, so callers who want different behaviour must use composition instead of inheritance."
+  },
+  {
+    "id": 8,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "What is the difference between a static member and an instance member of a class?",
+    "explanation": "An instance member (field or method) belongs to each object, so every object has its own copy of instance fields and instance methods work on that object's data. A static member belongs to the class itself and is shared by all objects; it can be used without creating any object. A static method cannot directly use instance fields because it is not tied to a particular object. A counter of how many objects have been created is a typical static field, while each object's name is an instance field."
+  },
+  {
+    "id": 9,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is the difference between association, aggregation and composition?",
+    "explanation": "All three describe a relationship between classes. Association is the general case: one object uses or knows about another, such as a teacher and a student. Aggregation is a has-a relationship where the part can exist on its own, such as a department that has employees who remain if the department is closed. Composition is a stronger has-a relationship where the part's life depends on the whole, such as a house and its rooms."
+  },
+  {
+    "id": 10,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "A class keeps a private list and has a getter that returns it. Why can this still break encapsulation, and what is the fix?",
+    "explanation": "Returning the list returns a reference to the same object, so a caller can add or remove items and change the class's state without going through any of its methods. Any rule the class enforces, such as a maximum of five items in a cart, can then be bypassed. The fix is to return a read-only view, such as Collections.unmodifiableList in Java, or to return a defensive copy, such as a new list or a tuple in Python. You should also copy mutable arguments coming in through the constructor, otherwise the caller keeps a reference it can change later. A copy costs time and memory proportional to the size of the list, so for large collections a read-only view or an iterator is usually the better choice."
+  }
+]

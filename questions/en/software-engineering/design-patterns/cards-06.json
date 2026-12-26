@@ -1,0 +1,72 @@
+[
+  {
+    "id": 1,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Adapter and Facade both put a class in front of other code. How do you decide which one you are writing?",
+    "explanation": "An Adapter exists to make an existing class fit an interface that your code already expects, so its shape is decided by the caller's interface, for example wrapping a vendor's SMS client so it implements your MessageSender. It usually wraps one object and translates calls one to one. A Facade exists to make a complicated subsystem easier to use, so it offers new, simpler operations such as enrolStudent, which may call five classes for registration, fees and timetables. It does not have to match any existing interface. So the question I ask is: am I fixing a mismatch with an interface I already have, or am I hiding complexity behind a simpler entry point?"
+  },
+  {
+    "id": 2,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "In an Observer setup, one listener reacts to a 'price changed' event by updating the same product, and the app freezes or crashes with a stack overflow. What is happening, and how do you fix it?",
+    "explanation": "The listener changes the subject while the subject is still notifying, so the change fires a new event, which calls the listener again, and the loop never ends until the stack runs out. A related bug appears when a listener subscribes or unsubscribes during notification, which can skip listeners or break the list being iterated. The first fix is to make the subject send an event only when the value really changes, so a repeated update with the same price stops the cycle. It also helps to iterate over a copy of the listener list, and to queue events raised during notification and deliver them after the current round finishes. The design lesson is that listeners should avoid writing back to the thing they observe, or such writes should go through a clear, separate path."
+  },
+  {
+    "id": 3,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "How do you decide not to use a design pattern?",
+    "explanation": "A pattern is a solution to a specific problem, so the first question is whether you actually have that problem today, not whether you might have it someday. If there is only one implementation, one algorithm or one creation path, adding a Strategy, Factory or Abstract Factory only adds indirection that every reader pays for. I would also check whether the language already solves it, since a lambda can replace a Strategy class and a module in Python already behaves like a singleton. Another signal is the team: a pattern that nobody on the team recognises adds confusion rather than a shared vocabulary. It is usually easy to refactor towards a pattern later when the need is real, and much harder to remove an unnecessary one."
+  },
+  {
+    "id": 4,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Your checkout code has a long if-else chain that picks a discount rule by customer type, and every new promotion means editing that same method. How would you restructure it, and what does the change cost?",
+    "explanation": "The method changes for every promotion, so it breaks the open/closed idea and every edit risks breaking the older rules. I would give each rule its own small strategy object, or just a function, behind a common interface such as discountFor(cart), and keep them in a map keyed by customer type. The checkout code then looks up the rule and calls it, and adding a promotion means adding one new strategy and one map entry, each of which can be unit tested alone. The cost is more small files and one level of indirection, so a reader must jump to see which rule runs. If there are only three rules that rarely change, a clear switch statement is simpler and I would leave it alone."
+  },
+  {
+    "id": 5,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "Both Command and Strategy wrap behaviour in an object. When would you call your design a Command rather than a Strategy?",
+    "explanation": "A Strategy is a way of doing a job, plugged into an object that then uses it many times, such as a tax calculation used for every invoice. A Command is a single request turned into an object, carrying its own data, such as 'transfer 500 dollars from account A to B', so it can be queued, logged, retried or undone. Strategies are usually stateless and interchangeable, while each command instance is a specific action that happened or will happen. That is why commands often have execute and undo methods and are stored in a history or a job queue. So if you need to schedule, record or reverse an action, think Command, and if you need to swap an algorithm, think Strategy."
+  },
+  {
+    "id": 6,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is the Command pattern, and how does it help with undo?",
+    "explanation": "The Command pattern turns a request into an object that holds everything needed to perform it, typically with an execute method. Because the request is now an object, it can be stored in a queue, logged, sent elsewhere or executed later. For undo, each command also gets an undo method that reverses its effect, and the application pushes executed commands onto a history stack. Pressing undo pops the last command and calls its undo, and a second stack can hold commands for redo. For example, in a text editor an InsertText command knows where it inserted and how many characters, so its undo simply deletes them."
+  },
+  {
+    "id": 7,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "How does the Memento pattern support undo, and when would you choose it over Command-based undo?",
+    "explanation": "In the Memento pattern the object, called the originator, saves a snapshot of its internal state into a memento object, and a caretaker keeps a stack of these snapshots without being able to look inside them. Undo restores the previous snapshot, so the originator's encapsulation is kept. Command-based undo instead stores each operation together with how to reverse it, such as 'insert text at position 10' and its reverse 'delete it again'. Memento is simpler when the reverse of an operation is hard to compute, such as an image filter, but it costs memory because every snapshot copies the state. Command undo is cheaper in memory for large objects with small changes, and many editors combine both, taking occasional snapshots and replaying commands between them."
+  },
+  {
+    "id": 8,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "What can go wrong with lazy loading through a virtual proxy, for example in an ORM?",
+    "explanation": "A virtual proxy stands in for an object and loads the real data only when it is first used, which saves time if the data is never needed. In an ORM this is how related objects such as an order's customer are loaded lazily. The classic problem is the N plus 1 query problem: loading 100 orders and then touching each order's customer in a loop sends one query for the orders and 100 more queries, one per customer. Another is that the database session may already be closed when the proxy is finally used, which throws an error far from the real cause. Lazy initialisation shared between threads also needs care, or two threads may load the data twice. The fix is to fetch related data eagerly with a join when you know you will need it."
+  },
+  {
+    "id": 9,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "You wrapped a repository in three decorators for logging, caching and retry. Now the logs show some calls twice and a failed call is sometimes cached. What is the likely cause?",
+    "explanation": "With decorators the order of wrapping decides the behaviour, and here the order is probably wrong. If logging sits inside the retry decorator, every attempt is logged, so one call with one retry appears twice. If the cache sits outside the retry and stores whatever comes back, an error result or an empty fallback value can be cached and served again later. A sensible order from the outside in is usually logging, then cache, then retry, then the real repository, and the cache should store only successful results. I would also build the whole chain in one place, rather than in several modules, and add a test that checks the order, because these stacks are easy to rearrange by accident."
+  },
+  {
+    "id": 10,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is the difference between MVC, MVP and MVVM?",
+    "explanation": "All three separate the model, which holds data and business rules, from the view, which shows it. In MVC the controller receives user input, updates the model, and the view reads the model to redraw, as in many server-side web frameworks. In MVP the presenter sits between a passive view and the model; the view forwards every event to the presenter, which updates the view through an interface, so the presenter is easy to unit test. In MVVM the view model exposes data and commands, and the view binds to them through data binding, so changes flow automatically, as in WPF, Android with LiveData or frameworks like Vue. The more automatic the binding, the less glue code you write, but the harder it can be to debug what triggered an update."
+  }
+]

@@ -1,0 +1,156 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "In a table of 1,000,000 jobs, 98% have `status = 'done'` and 2% have `status = 'failed'`. `status` has a B-tree index. For which query is the optimiser most likely to use that index instead of scanning the table?",
+    "options": [
+      "`SELECT * FROM jobs WHERE status <> 'failed'`",
+      "`SELECT * FROM jobs WHERE status = 'done'`",
+      "`SELECT * FROM jobs WHERE status = 'failed'`",
+      "`SELECT * FROM jobs WHERE status IN ('done', 'failed')`"
+    ],
+    "answer": 2,
+    "explanation": "An index pays off when it leads to a small share of the rows: 'failed' matches about 20,000 of 1,000,000. The other three conditions match 98% or more of the table, where reading it straight through is cheaper."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Session A holds a shared (read) lock on a row. Session B now asks for a lock on the same row. Which request is granted without waiting?",
+    "options": [
+      "An exclusive lock",
+      "Either kind of lock",
+      "Neither kind of lock",
+      "A shared lock"
+    ],
+    "answer": 3,
+    "explanation": "Shared locks are compatible with each other, so many readers can hold one at once. An exclusive lock is compatible with nothing and must wait until A's shared lock is released."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A hash index is built on `sessions (token)`. Which query can it serve?",
+    "options": [
+      "`SELECT * FROM sessions WHERE token = 'f3a9c1'`",
+      "`SELECT * FROM sessions WHERE token > 'f3a9c1'`",
+      "`SELECT * FROM sessions WHERE token LIKE 'f3%'`",
+      "`SELECT * FROM sessions ORDER BY token LIMIT 10`"
+    ],
+    "answer": 0,
+    "explanation": "A hash index turns the whole key into a bucket number, so it can find only exact matches. Ranges, prefixes and sorted output need the ordered keys of a B-tree."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Under two-phase locking, a transaction has a growing phase and a shrinking phase. What is a transaction NOT allowed to do once it has released its first lock?",
+    "options": [
+      "Acquire a new lock",
+      "Read a row on which it still holds a lock",
+      "Commit",
+      "Release another lock"
+    ],
+    "answer": 0,
+    "explanation": "In two-phase locking all lock requests come before any release. Once the shrinking phase begins, no new lock may be taken; this rule is what makes the resulting schedules serializable."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "To make a frequent query covered, Priya widens an index from `(account_id)` to `(account_id, created_at, amount, memo)`. What is the main cost of this change?",
+    "options": [
+      "The index is larger, and writes that touch any of those columns have more index work to do",
+      "Queries that filter only on `account_id` can no longer use the index",
+      "Rows must from now on be inserted in `account_id` order",
+      "The table can no longer have a primary key"
+    ],
+    "answer": 0,
+    "explanation": "Each added column is stored once more in the index, which takes space and must be kept up to date on every insert, delete and update of those columns. The leftmost column is unchanged, so seeks on `account_id` still work."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Two clerks open the same customer record, which shows a credit limit of 1000. Chen raises it by 200 and saves 1200. Fatima, who still has 1000 on her screen, lowers it by 300 and saves 700. The record now shows 700. Which anomaly is this?",
+    "options": [
+      "Non-repeatable read",
+      "Lost update",
+      "Phantom read",
+      "Dirty read"
+    ],
+    "answer": 1,
+    "explanation": "Both started from the same value and the second save overwrote the first, so Chen's change vanished. Applied one after the other the result would have been $1000 + 200 - 300 = 900$."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A billing job reads one customer's balance at the start of its transaction and again at the end, and the two values must be equal. New rows turning up in other queries do not matter to it. By the SQL standard, which is the lowest isolation level that promises this?",
+    "options": [
+      "READ UNCOMMITTED",
+      "REPEATABLE READ",
+      "SERIALIZABLE",
+      "READ COMMITTED"
+    ],
+    "answer": 1,
+    "explanation": "READ COMMITTED still lets another transaction commit a change between the two reads. REPEATABLE READ is the first level at which a row once read cannot be seen to change."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Transfers between accounts sometimes deadlock: one transaction locks account 3 and then account 8, while another locks account 8 and then account 3. Which change to the code removes this kind of deadlock?",
+    "options": [
+      "Run every transfer at SERIALIZABLE",
+      "Always lock the two accounts in the same order, for example the lower id first",
+      "Add an index on the balance column",
+      "Run every transfer at READ UNCOMMITTED"
+    ],
+    "answer": 1,
+    "explanation": "A deadlock needs a cycle of waits. If every transaction takes its locks in one agreed order, no transaction can hold a later lock while waiting for an earlier one, so no cycle can form."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "On a database that permits it, these statements run in the order shown; `fares.price` for route 5 starts at 30.\n```sql\nA: BEGIN;\nA: UPDATE fares SET price = 45 WHERE route = 5;\nB: SELECT price FROM fares WHERE route = 5;   -- returns 45\nA: ROLLBACK;\n```\nWhat is the name for what happened to session B?",
+    "options": [
+      "Lost update",
+      "Phantom read",
+      "Dirty read",
+      "Non-repeatable read"
+    ],
+    "answer": 2,
+    "explanation": "B read a value written by a transaction that had not committed, and that value was then rolled back, so B saw data that was never committed."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "An import runs 500 INSERT statements inside one PostgreSQL transaction. A few rows are bad, and the team wants those skipped while all the good rows are still committed together at the end. What should the import do?",
+    "options": [
+      "Run COMMIT after each failed row and carry on",
+      "Raise the isolation level to SERIALIZABLE",
+      "Run ROLLBACK after each failed row and carry on",
+      "Set a savepoint before each row and roll back to it if that row fails"
+    ],
+    "answer": 3,
+    "explanation": "Rolling back to a savepoint undoes only the failed insert and leaves the earlier rows pending in the same transaction. A plain ROLLBACK, or a COMMIT in the failed state, would throw away every row inserted so far."
+  },
+  {
+    "id": 11,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Why can a B-tree index answer `WHERE age BETWEEN 30 AND 39` by reading one stretch of the index, when a hash index cannot?",
+    "options": [
+      "A B-tree keeps a count of rows per key, so it never has to read the entries",
+      "A B-tree is held in memory, while a hash index is kept on disk",
+      "A B-tree stores its keys in sorted order, so all keys from 30 to 39 sit next to each other",
+      "A B-tree stores every key twice, once for equality tests and once for ranges"
+    ],
+    "answer": 2,
+    "explanation": "In a B-tree the leaf entries are in key order, so the database seeks to 30 and reads on until it passes 39. A hash function scatters neighbouring keys into unrelated buckets."
+  }
+]

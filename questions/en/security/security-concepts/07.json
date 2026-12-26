@@ -1,0 +1,128 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A company's internal package `corp-billing-utils` exists only on its private registry, at version 1.4.0. The build tool is set to search both the private and the public registry and to take the highest version it finds. An outsider publishes a public package with the same name and the version 99.0.0. What happens at the next build, and what prevents it?",
+    "options": [
+      "The build takes the outsider's 99.0.0; the remedy is to raise the internal version to 100.0.0 and keep searching both",
+      "The build takes the outsider's 99.0.0; the tool must be set to fetch that name from the private registry only",
+      "The build stops with a name clash; the internal package must be renamed at every release",
+      "The build takes 1.4.0, because a private registry always wins; nothing needs to change"
+    ],
+    "answer": 1,
+    "explanation": "With \"highest version wins\" across two registries, anyone who can publish publicly can outbid an internal name. Tying internal names to the private registry closes that door; a race of version numbers can always be lost again."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "An admin panel has one role, Admin, that can both change product prices and download the full customer list. Thirty staff need to change prices; only two of them ever need the download. Which redesign fits least privilege?",
+    "options": [
+      "Split it in two: a price editor role for the thirty, and a customer export role for the two",
+      "Keep one Admin role for all thirty, and ask the other twenty-eight not to use the download",
+      "Give the Admin role to the two only, and have them change prices on behalf of the other twenty-eight",
+      "Give each of the two a second Admin account, to be used only for downloads"
+    ],
+    "answer": 0,
+    "explanation": "A role that bundles unrelated rights hands most of its holders more than they need. Narrow roles let each person hold exactly the rights of their work: here 28 people lose access to the customer list and nobody loses anything they use."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A payment service writes this line.\n```text\npayment ok order=5521 card=4111111111111111 cvv=123 amount=40 units\n```\nWhich replacement for the `card` and `cvv` values is acceptable in a log?",
+    "options": [
+      "Only the last four digits of the card number, and no security code",
+      "The first twelve digits of the card number, and the security code",
+      "The full card number, with the security code written as `***`",
+      "The full card number and the security code, both Base64-encoded first"
+    ],
+    "answer": 0,
+    "explanation": "The last four digits are enough to tell payments apart and cannot be used to pay. The full number and the security code are what a thief needs, and the security code should not be kept anywhere after the payment."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A web application needs to read and change rows in its own tables while it runs. Changes to the structure of the tables happen only during deployment. Which database set-up fits least privilege?",
+    "options": [
+      "The database administrator's own account for everything, so that no extra accounts have to be managed",
+      "Two accounts with the same full rights, so that one can stand in when the other is locked",
+      "Two accounts: the running application can only read and change rows; a deployment account can alter tables",
+      "One account that owns the database, used both by the running application and by deployments, with a long password"
+    ],
+    "answer": 2,
+    "explanation": "The running application faces the internet all day and needs only row-level rights. Keeping the right to alter or drop tables in an account that is used briefly at deployment limits what a flaw in the application can destroy."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "An application's logs are sent to an outside log service, where all 80 engineers can search them. The logs include customers' home addresses and phone numbers, copied from request bodies. What is the sound practice?",
+    "options": [
+      "Stop writing logs altogether, since no log can ever be made safe",
+      "Keep everything, but compress the logs so that they are harder to read",
+      "Keep everything: logs are internal, so the rules for customer data do not reach them",
+      "Stop logging those fields or mask them, and limit who can read the logs"
+    ],
+    "answer": 3,
+    "explanation": "A log is a data store like any other. Personal data in logs is copied to more systems and more readers than the database it came from, so logs should hold what is needed to operate and investigate, with sensitive fields left out or masked."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A web framework's example settings file contains `SECRET_KEY = \"changeme\"`, the key used to sign session cookies. Many installations copy the file and never change the value. Which behaviour by the framework is the secure default?",
+    "options": [
+      "Start normally, and mention the placeholder on page 40 of the manual",
+      "Refuse to start while the key is still the placeholder",
+      "Start normally, but sign every cookie twice with the placeholder key",
+      "Start normally, and show the key on the home page so that the owner notices it"
+    ],
+    "answer": 1,
+    "explanation": "A signing key that is printed in public examples lets anyone forge cookies for every site that kept it. A product is secure by default when the unsafe state cannot be reached by simply doing nothing; generating a random key at installation achieves the same."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A service reads its database password from an environment variable. A crash-reporting library is then added which, on every crash, sends the full list of environment variables to an outside company's dashboard. What should the team conclude?",
+    "options": [
+      "Environment variables are unsafe in every case, so the password belongs in the source code instead",
+      "The reports are harmless, because they are sent only after the service has stopped and the password is no longer in use",
+      "Nothing changes: the operating system encrypts environment variables whenever a library reads them",
+      "The password now leaves the company in crash reports, so the reporter must leave out or mask such variables"
+    ],
+    "answer": 3,
+    "explanation": "An environment variable is readable by all code in the process, and anything that dumps the environment carries the secret with it. Tools that collect diagnostics must be configured to drop or mask secret values."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "To follow one customer through the logs without storing email addresses, a team logs the plain SHA-256 hash of each email. An analyst who can read the logs also has the list of all 2 million customer emails. Can the analyst tell which log lines belong to which customer?",
+    "options": [
+      "No: the same email gives a different SHA-256 hash each time it is hashed",
+      "Yes, but only by breaking SHA-256 itself, which would take years of computing",
+      "No: SHA-256 cannot be reversed, so the hashed lines are anonymous to every reader",
+      "Yes: hashing each known email and comparing the results takes only moments"
+    ],
+    "answer": 3,
+    "explanation": "The analyst never has to reverse the hash: 2 million hashes are computed in seconds and matched against the logs, so a plain hash of a guessable value hides little. A random internal ID, or a keyed hash whose key the log readers do not hold, serves better."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A nightly job on a shared Linux server starts a tool like this:\n```bash\nbackup-tool --host db1 --password 'S3a-Glass-91'\n```\nWhy is passing the password as a command-line argument a poor practice?",
+    "options": [
+      "The shell cuts every argument to eight characters, so the password is silently shortened",
+      "Command-line arguments are always sent across the network in plain text, whatever the tool does",
+      "Other users of the server can normally see the command line of a running process",
+      "Arguments are written into the tool's program file each time it runs, and stay there"
+    ],
+    "answer": 2,
+    "explanation": "A process list such as the one from `ps` normally shows each process's arguments to other local users, and typed commands are also saved in shell history files. Reading the password from a protected file or from a secrets manager avoids both."
+  }
+]

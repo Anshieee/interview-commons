@@ -1,0 +1,79 @@
+[
+  {
+    "id": 1,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "How would you find out why a web page loads slowly, and what would you do about it?",
+    "explanation": "I would measure first, using the browser's developer tools: the network panel shows how large each file is and what waits on what, and a performance audit reports metrics such as time to first byte and when the largest content appears. A slow first byte points to the server or the database, while a fast server with a slow page usually means too much JavaScript, large images or render-blocking CSS and scripts. Typical fixes are compressing and resizing images, lazy loading off-screen content, deferring scripts and splitting the JavaScript bundle, caching static files and serving them from a CDN. I would test on a slow phone and network too, because a fast laptop on good Wi-Fi hides most problems."
+  },
+  {
+    "id": 2,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "The frontend calls your API and the browser console shows a CORS error, but the same request works in Postman. Why, and how do you fix it?",
+    "explanation": "CORS is enforced by the browser, not the server, so tools like Postman or curl are never blocked. When a page on one origin calls an API on another origin, the browser checks the response for an Access-Control-Allow-Origin header that permits the page's origin. For requests with custom headers or methods like PUT, it first sends an OPTIONS preflight request, and if that fails, the real request is never sent. The fix is on the API server: answer the preflight and return the right headers for the allowed origins, methods and headers. Allowing every origin with a star is not permitted together with cookies or credentials, so for logged-in calls you must name the origin explicitly."
+  },
+  {
+    "id": 3,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "Users say a dashboard tab becomes sluggish after being open all day, and its memory use keeps growing. How would you find and fix the leak?",
+    "explanation": "I would reproduce the problem by repeating a user action, such as switching between views many times, and then take heap snapshots in the browser's Memory panel before and after to compare what keeps growing. Common causes in single-page apps are event listeners or timers that are added when a view opens and never removed, detached DOM nodes still referenced from JavaScript, growing caches or arrays with no limit, and subscriptions to sockets or stores that are not cancelled. The snapshot's retainer path shows which object keeps the leaked memory alive. The fix is to clean up in the component's unmount or teardown code, and to give caches a maximum size. After the fix, memory should rise and then settle at a steady level instead of growing forever."
+  },
+  {
+    "id": 4,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "Why is localStorage a poor choice for storing a large amount of data in the browser, and what would you use instead?",
+    "explanation": "localStorage is synchronous, so every read and write blocks the main thread while the browser touches the disk, which can cause visible stutter with large values. It only stores strings, so objects must be serialised with JSON each time, and it is usually limited to about 5 MB per origin. It is also not available inside Web Workers or service workers. For larger or structured data, such as saving offline practice questions, IndexedDB is the right choice, because it is asynchronous, stores objects and binary data, supports indexes and transactions, and allows much larger quotas. Many developers use a small wrapper library because the raw IndexedDB API is clumsy."
+  },
+  {
+    "id": 5,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "When would you store data in sessionStorage instead of localStorage?",
+    "explanation": "Both are simple key-value stores of strings for one origin, but localStorage keeps its data until the code or user clears it, while sessionStorage lives only as long as that one browser tab. Each tab gets its own sessionStorage, so two tabs of the same site do not see each other's values, and closing the tab removes the data. That makes sessionStorage a good fit for temporary state tied to one task, such as the steps of a multi-page form or a scroll position, where you do not want it to leak into another tab or survive tomorrow. localStorage fits preferences like a dark-mode setting that should be remembered. Neither should hold secrets, because any script running on the page, including injected script from an XSS bug, can read both."
+  },
+  {
+    "id": 6,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "Explain the JavaScript event loop in the browser. What is the difference between a microtask and a macrotask?",
+    "explanation": "JavaScript in a page runs on one main thread with a call stack, and long-running work such as timers, network requests and user events is handled by the browser, which places callbacks in queues when they are ready. The event loop takes one macrotask at a time, such as a timer callback or an event handler, and runs it to completion. After each macrotask it empties the whole microtask queue, which holds promise callbacks and similar jobs, and then the browser may render. So a promise's then callback runs before a setTimeout with zero delay, even if the timer was set first. A pitfall is that a long task or an endless chain of microtasks blocks rendering and makes the page freeze."
+  },
+  {
+    "id": 7,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is a service worker, and what can it do?",
+    "explanation": "A service worker is a script that the browser runs in the background, separate from any page, and that acts as a programmable proxy between the site and the network. It can intercept requests and answer them from a cache, which lets a web app load and work offline or on a poor connection, and it can receive push messages and run background sync. It runs only over HTTPS, apart from localhost, because a script that controls every request is a powerful target. A common pitfall is caching too aggressively, so users keep seeing an old version until the service worker is updated properly."
+  },
+  {
+    "id": 8,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "A table that shows 10,000 rows makes the page freeze on load and scroll badly. What would you do?",
+    "explanation": "The browser has to create, style and lay out every one of the 10,000 rows, which means tens of thousands of DOM nodes, so rendering and every later layout become slow. The main fix is virtualization, also called windowing: render only the rows that are visible plus a small buffer, and swap their contents as the user scrolls, so only a few dozen rows exist at a time. Another option is server-side pagination or infinite loading, if the user does not really need all rows at once. Fixed row heights make virtualization simpler and faster. The trade-off is that features like the browser's find-in-page will not see rows that are not rendered, so you may need your own search box."
+  },
+  {
+    "id": 9,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "In a service worker, when would you use a cache-first strategy and when a network-first strategy?",
+    "explanation": "With cache-first, the service worker answers from its cache if the item is there and only goes to the network when it is missing, which is the fastest option and works offline. It suits files that never change under the same name, such as hashed JavaScript bundles, fonts and icons. With network-first, it tries the network and falls back to the cache only when the request fails or takes too long, so users see fresh data whenever they are online. It suits things like a news feed or an account balance, where an old copy is acceptable only as an offline fallback. A third option, stale-while-revalidate, shows the cached copy immediately and updates the cache in the background, which works well for content that may be a little old, such as an avatar or a list of categories."
+  },
+  {
+    "id": 10,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Why is CSS called render-blocking, and how can you make a page show its first content sooner?",
+    "explanation": "The browser will not paint the page until it has downloaded and parsed the CSS it knows about, because painting without styles and then repainting would cause a flash of unstyled content. So a large stylesheet on a slow server directly delays the first paint, and synchronous scripts in the head make it worse because they also wait for CSS. To speed things up, you can inline the small amount of critical CSS needed for the visible part of the page and load the rest without blocking. You can also split CSS by media query, so a print stylesheet does not block the screen, and remove unused rules. Using defer on scripts and keeping the server's first response fast complete the picture."
+  },
+  {
+    "id": 11,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "Why does 300 KB of JavaScript slow down a page much more than a 300 KB image?",
+    "explanation": "Both take the same time to download, but after that the costs are very different. An image is decoded, often off the main thread, and then painted. JavaScript must be parsed, compiled and executed on the main thread, and while it runs the page cannot respond to clicks or scrolls. On a cheap Android phone that work can take several times longer than on a developer's laptop, so a bundle that runs in 200 milliseconds on a laptop may block a phone for a second or more. This is why performance budgets usually set a much smaller limit for JavaScript than for images, and why shipping less script improves responsiveness metrics like INP."
+  }
+]

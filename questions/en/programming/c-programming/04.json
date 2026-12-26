@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "What does this program print?\n```c\n#include <stdio.h>\n\nint main(void) {\n    int odds[] = {4, 9, 25};\n    int *look = odds;\n    printf(\"%d %d\\n\", *look + 1, *(look + 1));\n    return 0;\n}\n```",
+    "options": [
+      "`9 5`",
+      "`9 9`",
+      "`5 5`",
+      "`5 9`"
+    ],
+    "answer": 3,
+    "explanation": "Unary `*` binds tighter than `+`, so `*look + 1` is 4 + 1 = 5. With brackets the pointer is moved first, and `*(look + 1)` is the second element, 9."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "What happens when a C compiler is given these lines inside a function?\n```c\nint source[3] = {1, 2, 3};\nint copy[3];\ncopy = source;\n```",
+    "options": [
+      "The assignment is rejected: an array cannot be assigned to",
+      "It compiles and makes `copy` another name for `source`",
+      "It compiles and copies all three elements",
+      "It compiles and copies only the first element"
+    ],
+    "answer": 0,
+    "explanation": "An array name is not a modifiable lvalue, so `copy = source` is a compile error. The elements have to be copied one by one or with `memcpy`."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "One function takes an `int`, the other takes its address. What does the program print?\n```c\n#include <stdio.h>\n\nvoid wipe(int amount) { amount = 0; }\nvoid erase(int *amount) { *amount = 0; }\n\nint main(void) {\n    int kept = 5, gone = 5;\n    wipe(kept);\n    erase(&gone);\n    printf(\"%d %d\\n\", kept, gone);\n    return 0;\n}\n```",
+    "options": [
+      "`0 0`",
+      "`0 5`",
+      "`5 5`",
+      "`5 0`"
+    ],
+    "answer": 3,
+    "explanation": "`wipe` gets a copy of `kept`, so setting the copy to 0 changes nothing in `main`. `erase` gets the address of `gone` and writes 0 through it."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A struct is changed through a pointer. What does the program print?\n```c\n#include <stdio.h>\n\nstruct Point { int x; int y; };\n\nint main(void) {\n    struct Point spot = {3, 4};\n    struct Point *aim = &spot;\n    aim->x += aim->y;\n    printf(\"%d %d\\n\", spot.x, spot.y);\n    return 0;\n}\n```",
+    "options": [
+      "`7 4`",
+      "`7 7`",
+      "`3 7`",
+      "`3 4`"
+    ],
+    "answer": 0,
+    "explanation": "`aim->x` is `(*aim).x`, the `x` member of `spot` itself. Adding `y` (4) to it gives 7, and `y` is not changed."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Floating-point values are converted to `int`. What does this program print?\n```c\n#include <stdio.h>\n\nint main(void) {\n    int up = 9.99;\n    int down = (int)-2.7;\n    printf(\"%d %d\\n\", up, down);\n    return 0;\n}\n```",
+    "options": [
+      "`10 -3`",
+      "`9 -3`",
+      "`9 -2`",
+      "`10 -2`"
+    ],
+    "answer": 2,
+    "explanation": "Converting a floating-point value to an integer type drops the fractional part, that is, it truncates towards zero. 9.99 becomes 9 and -2.7 becomes -2; nothing is rounded."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "`strncpy` is asked to copy three characters. What is printed?\n```c\n#include <stdio.h>\n#include <string.h>\n\nint main(void) {\n    char field[8] = \"zzzzzzz\";\n    strncpy(field, \"abcdef\", 3);\n    printf(\"%s\\n\", field);\n    return 0;\n}\n```",
+    "options": [
+      "`abcdefz`",
+      "`abc`",
+      "`abczzzz`",
+      "`abcdef`"
+    ],
+    "answer": 2,
+    "explanation": "`strncpy` copies exactly three characters here and, because the source is longer than that, adds no null terminator. The old contents after `abc` are still there, up to the terminator in `field[7]`."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "`->` is mixed with `++` on a pointer into an array of structs. What is printed?\n```c\n#include <stdio.h>\n\nstruct Tally { int count; };\n\nint main(void) {\n    struct Tally pair[2] = {{4}, {8}};\n    struct Tally *seat = pair;\n    ++seat->count;\n    int got = seat++->count;\n    printf(\"%d %d %d\\n\", got, seat->count, pair[0].count);\n    return 0;\n}\n```",
+    "options": [
+      "`5 5 5`",
+      "`5 8 5`",
+      "`8 8 4`",
+      "`4 8 4`"
+    ],
+    "answer": 1,
+    "explanation": "`->` binds tighter than prefix `++`, so `++seat->count` raises `pair[0].count` to 5. `seat++->count` reads that 5 through the old pointer and then moves `seat` to `pair[1]`, whose count is 8."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A struct that holds a pointer is passed by value. What does the program print?\n```c\n#include <stdio.h>\n\nstruct View { int *data; int size; };\n\nvoid touch(struct View view) {\n    view.data[0] = 99;\n    view.size = 0;\n}\n\nint main(void) {\n    int numbers[] = {1, 2, 3};\n    struct View window = {numbers, 3};\n    touch(window);\n    printf(\"%d %d\\n\", numbers[0], window.size);\n    return 0;\n}\n```",
+    "options": [
+      "`1 3`",
+      "`99 3`",
+      "`99 0`",
+      "`1 0`"
+    ],
+    "answer": 1,
+    "explanation": "The copy of the struct holds the same address in `data`, so writing `view.data[0]` changes the caller's array. `view.size = 0` changes only the copy, so `window.size` stays 3."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "`walk` steps through an array of strings. What does this program print?\n```c\n#include <stdio.h>\n\nint main(void) {\n    const char *shades[] = {\"red\", \"green\", \"blue\"};\n    const char **walk = shades;\n    walk++;\n    printf(\"%c %s\\n\", *(*walk + 2), *(walk + 1) + 1);\n    return 0;\n}\n```",
+    "options": [
+      "`e lue`",
+      "`r lue`",
+      "`d reen`",
+      "`e blue`"
+    ],
+    "answer": 0,
+    "explanation": "After `walk++`, `*walk` is the string `green`; adding 2 and dereferencing gives its third character, `e`. `*(walk + 1)` is `blue`, and adding 1 skips the `b`, so `%s` prints `lue`."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "With a 4-byte `int`, what does this program print?\n```c\n#include <stdio.h>\n\nint main(void) {\n    int block[4] = {0};\n    char *base = (char *)block;\n    char *jump = (char *)(&block + 1);\n    printf(\"%d\\n\", (int)(jump - base));\n    return 0;\n}\n```",
+    "options": [
+      "8",
+      "4",
+      "16",
+      "1"
+    ],
+    "answer": 2,
+    "explanation": "`&block` has type `int (*)[4]`, a pointer to the whole array, so `&block + 1` steps over all 4 × 4 = 16 bytes. `block + 1` would have stepped over one `int` only."
+  }
+]

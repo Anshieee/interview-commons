@@ -1,0 +1,128 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Which of these tables is already in 3NF? In each, the first column is the only key, and a supplier's phone, a shop's city and a tutor's room depend only on that supplier, shop or tutor.",
+    "options": [
+      "Product(product_id, name, supplier_id)",
+      "Product(product_id, name, supplier_id, supplier_phone)",
+      "Student(student_id, tutor_id, tutor_room)",
+      "Sale(sale_id, shop_id, shop_city)"
+    ],
+    "answer": 0,
+    "explanation": "With only name and supplier_id beside the key, every non-key column depends directly on product_id. In the other three a non-key column (supplier_id, shop_id or tutor_id) determines another non-key column."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Vehicle has three columns that are each unique and always filled: plate_no, chassis_no and engine_no. plate_no is made the primary key. How should the other two be declared so that the database still keeps them free of duplicates and of gaps?",
+    "options": [
+      "As a second and a third primary key",
+      "NOT NULL only",
+      "As foreign keys to plate_no",
+      "UNIQUE and NOT NULL"
+    ],
+    "answer": 3,
+    "explanation": "The candidate keys not chosen as primary key are alternate keys; UNIQUE keeps their values distinct and NOT NULL keeps them filled. A table can have only one primary key."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Appointment(doctor_id, patient_id, room_no, slot) follows three rules: a doctor sees one patient in a slot, a patient has one appointment in a slot, and a room hosts one appointment in a slot. How many candidate keys does the table have?",
+    "options": [
+      "4",
+      "1",
+      "2",
+      "3"
+    ],
+    "answer": 3,
+    "explanation": "Each rule gives one: (doctor_id, slot), (patient_id, slot) and (room_no, slot) each pick out one row, and none can lose a column. No set without slot is a key, since the same doctor, patient and room can meet again in another slot."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A clinic's Patient table has these columns: email (some patients have none), phone (a family may share one), full_name (two patients may share one) and patient_no (issued once to every patient and never reused). Which column should be the primary key?",
+    "options": [
+      "patient_no",
+      "email",
+      "full_name",
+      "phone"
+    ],
+    "answer": 0,
+    "explanation": "A primary key must be present in every row and unique. Only patient_no is both: email can be missing, and phone and full_name can repeat."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A table is created with `PRIMARY KEY (order_no, line_no)`. How many primary keys does it have?",
+    "options": [
+      "One on order_no, with line_no as a foreign key",
+      "None, because a key must be a single column",
+      "One, made of two columns",
+      "Two, one on each column"
+    ],
+    "answer": 2,
+    "explanation": "A table has exactly one primary key, and that key may span several columns. Here the pair must be unique, while each column alone may repeat."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Room(building_id, room_no, seats) has the primary key (building_id, room_no), since room numbers repeat from building to building. A Building table also exists. What is the role of building_id in Room?",
+    "options": [
+      "A surrogate key of Room",
+      "Part of the primary key and also a foreign key to Building",
+      "An alternate key of Room",
+      "A foreign key only, with no part in identifying a room"
+    ],
+    "answer": 1,
+    "explanation": "One column can play both roles: building_id helps identify the room, and it must match a row of Building. It is not an alternate key, because it repeats for every room in a building."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Advice(student_id, advisor_id, advisor_room) has one row per student. Advisor 12 has a single student, and that student's row is deleted. Which fact is lost as a side effect, and what is the problem called?",
+    "options": [
+      "Advisor 12's room; a deletion anomaly",
+      "The student's id; an update anomaly",
+      "Advisor 12's room; an insertion anomaly",
+      "Nothing is lost; the table is fully normalised"
+    ],
+    "answer": 0,
+    "explanation": "The advisor's room is stored only on the rows of that advisor's students, so removing the last such row removes the room too. Losing an unrelated fact through a delete is a deletion anomaly."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Consider these statements, run in order with foreign keys enforced.\n```sql\nCREATE TABLE Team (id INTEGER PRIMARY KEY);\nCREATE TABLE Player (\n  id INTEGER PRIMARY KEY,\n  team_id INTEGER NOT NULL\n    REFERENCES Team (id) ON DELETE SET NULL\n);\nINSERT INTO Team VALUES (1), (2);\nINSERT INTO Player VALUES (10, 1), (11, 1), (12, 2);\nDELETE FROM Team WHERE id = 1;\n```\nWhat does the DELETE do?",
+    "options": [
+      "It deletes team 1 and sets team_id to NULL for players 10 and 11",
+      "It fails, because SET NULL would put NULL into a NOT NULL column",
+      "It deletes team 1 and leaves players 10 and 11 pointing at team 1",
+      "It deletes team 1 and also players 10 and 11"
+    ],
+    "answer": 1,
+    "explanation": "SET NULL tries to write NULL into team_id for players 10 and 11, which NOT NULL forbids. The delete fails and team 1 stays; SET NULL is usable only on a nullable column."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Member has a `nickname` column. No two members share a nickname, but giving one is optional. Which fact rules `nickname` out as the primary key?",
+    "options": [
+      "It has a meaning to the members",
+      "It is only one column",
+      "Some rows would hold NULL in it",
+      "It is a text column, not a number"
+    ],
+    "answer": 2,
+    "explanation": "A primary key column may never be NULL, and an optional column is NULL for every member who gives no nickname. Text, meaningful and single-column keys are all allowed."
+  }
+]

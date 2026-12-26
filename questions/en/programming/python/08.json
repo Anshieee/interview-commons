@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this program print?\n```python\nitems = [(\"pen\", 2), (\"notebook\", 15)]\nlines = []\nfor name, qty in items:\n    lines.append(f\"[{name:>8}:{qty:<3}]\")\nprint(lines[0].replace(\" \", \".\"))\n```",
+    "options": [
+      "`[pen.....:..2]`",
+      "`[pen.....:2..]`",
+      "`[.....pen:..2]`",
+      "`[.....pen:2..]`"
+    ],
+    "answer": 3,
+    "explanation": "`>8` right-aligns the name in a field of 8 characters, so `pen` gets five spaces in front. `<3` left-aligns the number in a field of 3, so two spaces follow the 2. The spaces are then shown as dots."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "What is the output of this program?\n```python\nlog = \"ERROR:disk:full:retry\"\nlevel, sep, rest = log.partition(\":\")\n*front, last = rest.rsplit(\":\", 1)\nafter = rest.split(\":\", 1)[1]\nprint(level.lower(), front, last, after)\n```",
+    "options": [
+      "`error ['disk:full'] retry full`",
+      "`error disk:full retry full:retry`",
+      "`error ['disk', 'full'] retry full:retry`",
+      "`error ['disk:full'] retry full:retry`"
+    ],
+    "answer": 3,
+    "explanation": "`partition` cuts at the first colon, so `rest` is `disk:full:retry`. `rsplit(\":\", 1)` splits once from the right into `disk:full` and `retry`, and the starred name collects the first piece in a list. `split(\":\", 1)` splits once from the left, leaving `full:retry` as the second piece."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this program print?\n```python\npath = \"src/app/main.py\"\nslash = path.find(\"/\")\nlast = path.rfind(\"/\")\nmissing = path.find(\"lib\")\nprint(slash, last, missing, path.count(\"p\"))\n```",
+    "options": [
+      "`4 8 -1 3`",
+      "`3 7 -1 3`",
+      "`3 7 None 3`",
+      "`3 7 -1 2`"
+    ],
+    "answer": 1,
+    "explanation": "`find` gives the position, from 0, of the first match and `rfind` of the last: the slashes sit at 3 and 7. When nothing matches, `find` returns -1 rather than raising an error. The letter `p` appears twice in `app` and once in `py`."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "What does this print?\n```python\ndef bump(count=0, steps=()):\n    count += 1\n    steps += (count,)\n    return count, steps\n\nprint(bump(), bump(), bump(5))\n```",
+    "options": [
+      "`(1, (1,)) (1, (1,)) (6, (6,))`",
+      "`(1, (1,)) (1, (1,)) (6, (1, 6))`",
+      "`(1, (1,)) (2, (1, 2)) (6, (1, 2, 6))`",
+      "`(1, (1,)) (2, (2,)) (6, (6,))`"
+    ],
+    "answer": 0,
+    "explanation": "Integers and tuples cannot be changed in place: `+=` builds a new object and rebinds the local name, so the defaults `0` and `()` are never altered. Every call therefore starts fresh, unlike a default list that is appended to."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "What is the output of this program?\n```python\npython_team = {\"Asha\", \"Ben\", \"Carlos\"}\njava_team = {\"Ben\", \"Dmitri\", \"Asha\"}\nboth = python_team & java_team\neither = python_team | java_team\nonly_python = python_team - java_team\nprint(sorted(both), len(either), sorted(only_python))\n```",
+    "options": [
+      "`['Asha', 'Ben'] 6 ['Carlos']`",
+      "`['Asha', 'Ben'] 4 ['Carlos', 'Dmitri']`",
+      "`['Carlos', 'Dmitri'] 4 ['Carlos']`",
+      "`['Asha', 'Ben'] 4 ['Carlos']`"
+    ],
+    "answer": 3,
+    "explanation": "`&` is the intersection (in both sets), `|` is the union (in either set, each name once, so 4) and `-` is the difference (in the first set but not the second)."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "What does this program print?\n```python\nempty = {}\nreal_set = set()\nchars = set(\"hello\")\nreal_set.add((1, 2))\nreal_set.add((1, 2))\nprint(type(empty).__name__, len(chars), len(real_set))\n```",
+    "options": [
+      "`dict 4 2`",
+      "`dict 5 2`",
+      "`dict 4 1`",
+      "`set 4 1`"
+    ],
+    "answer": 2,
+    "explanation": "Empty braces make a dict; an empty set is written `set()`. `set(\"hello\")` holds the distinct letters h, e, l, o. Adding the same tuple twice leaves a single element."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What is the output of this program?\n```python\nversions = [\"10\", \"9\", \"100\", \"25\"]\nas_text = sorted(versions)\nas_numbers = sorted(versions, key=int)\nbiggest = max(versions)\nprint(as_text, as_numbers[-1], biggest, max(versions, key=len))\n```",
+    "options": [
+      "`['10', '100', '25', '9'] 100 100 100`",
+      "`['10', '100', '25', '9'] 100 9 100`",
+      "`['9', '10', '25', '100'] 100 100 100`",
+      "`['100', '10', '25', '9'] 100 9 100`"
+    ],
+    "answer": 1,
+    "explanation": "Strings are compared character by character, so `10` and `100` come before `25`, and `9` is the largest. With `key=int` they are ordered by value and `100` is last; with `key=len` the longest string wins."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "What is printed when this code runs?\n```python\ndef min_max(values):\n    return min(values), max(values)\n\nresult = min_max([4, 9, 2, 7])\nsmallest, largest = result\nprint(result, largest - smallest)\n```",
+    "options": [
+      "`2 9 7`",
+      "`[2, 9] 7`",
+      "`(2, 9) 7`",
+      "`(2, 9) -7`"
+    ],
+    "answer": 2,
+    "explanation": "Returning two values separated by a comma returns one tuple, `(2, 9)`. Unpacking it gives `smallest = 2` and `largest = 9`, and `9 - 2 = 7`."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "What is the output of this program?\n```python\nsteps = 17\nback = -5\nfloored = steps // back\nremainder = steps % back\ncut = int(steps / back)\nprint(floored, remainder, cut, round(steps / back))\n```",
+    "options": [
+      "`-4 3 -3 -3`",
+      "`-4 -3 -3 -3`",
+      "`-4 -3 -4 -3`",
+      "`-3 2 -3 -3`"
+    ],
+    "answer": 1,
+    "explanation": "`17 // -5` floors -3.4 down to -4, and the remainder has the divisor's sign: `17 - (-4 * -5) = -3`. `int()` cuts towards zero and `round()` goes to the nearest whole number, so both turn -3.4 into -3."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What is printed when this code runs?\n```python\ntemplate = {\"role\": \"guest\"}\nusers = [template, template.copy(), dict(template)]\ntemplate[\"role\"] = \"admin\"\nusers[2][\"role\"] = \"editor\"\nprint([u[\"role\"] for u in users])\n```",
+    "options": [
+      "`['admin', 'guest', 'editor']`",
+      "`['admin', 'admin', 'admin']`",
+      "`['guest', 'guest', 'editor']`",
+      "`['admin', 'admin', 'editor']`"
+    ],
+    "answer": 0,
+    "explanation": "`users[0]` is the template itself, so it shows the change to `admin`. `template.copy()` and `dict(template)` each made a separate dict while the role was still `guest`; one is left alone and the other is set to `editor`."
+  }
+]

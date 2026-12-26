@@ -1,0 +1,72 @@
+[
+  {
+    "id": 1,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "A team wants to add MongoDB only to store user activity logs, while everything else is in PostgreSQL. What would you consider before agreeing?",
+    "explanation": "A second database means another system to run, back up, monitor, secure and learn, so it should solve a problem the first one cannot. PostgreSQL can store activity logs well: an append-only table partitioned by month lets you drop old months instantly, and a JSONB column handles events whose fields vary. MongoDB makes sense if the log volume is far beyond what the main database should carry, if the team needs its flexible queries over very varied documents, or if keeping the load away from the transactional database is a priority. For truly huge event streams, a purpose-built option such as a column store or a log platform may be better than either. So I would first measure the expected volume and queries, and only add MongoDB if PostgreSQL clearly falls short."
+  },
+  {
+    "id": 2,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Should rules such as foreign keys and CHECK constraints be enforced in the database, or is validation in the application enough?",
+    "explanation": "Application validation is needed to give the user a friendly message, but it is not enough on its own. Data reaches the database from many paths: other services, admin scripts, data imports and future versions of the app written by other people. Two concurrent requests can also both pass an application check and then both insert, which only a database constraint can stop. A foreign key or a CHECK such as quantity > 0 is enforced on every write by the database, so bad data simply cannot get in. The cost is a small overhead on writes and occasionally having to order inserts or deletes carefully. So I validate in both places: the app for good error messages, and the database as the final guarantee."
+  },
+  {
+    "id": 3,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Indexes speed up reads. How do they slow down writes, and how would you find indexes that are not worth keeping?",
+    "explanation": "Every index is a separate sorted structure, so one INSERT into a table with five indexes means one table write plus five index writes, and each may split pages or cause extra log records. Updates to an indexed column must remove the old entry and add a new one, and deletes must clean up every index. Indexes also take disk space and compete for memory with the data the database actually needs to cache. To find indexes that are not worth it, you look at the database's usage statistics, such as pg_stat_user_indexes in PostgreSQL, for indexes that are almost never scanned, and also look for duplicates where one index is a prefix of another. Before dropping one, check that it is not backing a unique or foreign key constraint and that it is not needed by a rare but important report."
+  },
+  {
+    "id": 4,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is a weak entity? Give an example.",
+    "explanation": "A weak entity is one that cannot be identified by its own attributes alone and depends on another entity, called its owner, for identification. It has a partial key that is unique only within one owner, so its full primary key combines the owner's key with that partial key. For example, an order line may be numbered 1, 2, 3 within each order, so it is identified by (order_id, line_no). A weak entity cannot exist without its owner, which is why its foreign key to the owner is often defined with ON DELETE CASCADE."
+  },
+  {
+    "id": 5,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "What does first normal form (1NF) require? Give an example of a table that breaks it.",
+    "explanation": "A table is in first normal form when every column holds a single, atomic value and there are no repeating groups of columns. A students table with a phone_numbers column containing \"9841000000, 9851000000\" breaks 1NF, and so does one with columns phone1, phone2 and phone3. To fix it, move the phone numbers into a separate student_phones table with one row per student and number. This makes it easy to search for a number, add a fourth one or enforce uniqueness, none of which works well with a comma-separated list."
+  },
+  {
+    "id": 6,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "A query is instant on your laptop but takes eight seconds in production with the same code. How would you find out why?",
+    "explanation": "The first suspect is the data: my laptop has a few thousand rows while production has millions, and the optimiser chooses plans from row counts and statistics, so the same SQL can get a completely different plan. I would run EXPLAIN ANALYZE on the production query, or on a copy with production-sized data, and look at where the actual time goes and where estimated row counts are far from the actual ones. I would also check that the indexes I have locally really exist in production, because a missed migration is a common cause. Other differences are server settings such as memory for sorting, other load on the production server, and waiting for locks held by other transactions, which EXPLAIN does not show but pg_stat_activity or the process list does. Once I know whether it is a bad plan, a missing index or waiting, the fix follows from that."
+  },
+  {
+    "id": 7,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is the difference between OLTP and OLAP systems?",
+    "explanation": "OLTP, online transaction processing, describes the day-to-day operational database of an application: many short transactions that read or change a few rows, such as placing an order or updating an address. It is usually normalised and tuned for fast, concurrent small writes. OLAP, online analytical processing, describes systems for reporting and analysis: fewer but much heavier queries that scan and aggregate millions of rows, such as total sales per region per month. OLAP data is often copied into a separate data warehouse, stored in denormalised or columnar form, and updated in batches. Running heavy reports directly on the OLTP database is a common mistake because it can slow down the live application."
+  },
+  {
+    "id": 8,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is the trade-off between synchronous and asynchronous replication?",
+    "explanation": "With synchronous replication, the primary waits until a replica confirms it has the write before telling the client it succeeded. If the primary dies, no confirmed data is lost, but every write is slower, and if the replica is down or slow, writes can stall. With asynchronous replication, the primary confirms immediately and sends the change to replicas afterwards, so writes are fast and unaffected by slow replicas. The cost is that a crash of the primary can lose the last few seconds of confirmed writes that had not reached a replica yet. A common middle ground is semi-synchronous replication, where one replica must confirm and the rest catch up asynchronously."
+  },
+  {
+    "id": 9,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "What are insertion, update and deletion anomalies?",
+    "explanation": "They are the problems that appear when one table stores facts about more than one thing. An insertion anomaly means you cannot record one fact without inventing another, such as being unable to add a new department until it has at least one employee. An update anomaly means the same fact is stored in many rows, so changing it in one row and missing another leaves the data inconsistent. A deletion anomaly means removing one fact destroys another, such as deleting the last employee of a department and losing the department's phone number with it. Normalising the table into separate employees and departments tables removes all three."
+  },
+  {
+    "id": 10,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is a checkpoint in database recovery?",
+    "explanation": "A checkpoint is a moment when the database writes modified pages from memory to disk and records in the log that it has done so, together with the list of transactions still running. Without checkpoints, recovery after a crash would have to replay the log from the very beginning, which could take hours. With them, the redo of committed changes only needs to start from the last checkpoint, and the undo step rolls back the transactions that never committed, reading back only as far as the oldest of those was active. The trade-off is that a checkpoint causes a burst of disk writes, so databases spread the work out, often with fuzzy checkpoints that let normal work continue, or run checkpoints at regular intervals. Checkpoints also let old log files be recycled, because the changes they describe are already safely on disk."
+  }
+]

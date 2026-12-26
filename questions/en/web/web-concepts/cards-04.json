@@ -1,0 +1,72 @@
+[
+  {
+    "id": 1,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is cross-site scripting (XSS), and how do you prevent it?",
+    "explanation": "XSS is an attack where a malicious script gets into a page and runs in other users' browsers, for example through a comment box that displays input without cleaning it. The script can steal session cookies or act as the user. The main defence is to escape or encode all user input before putting it into HTML, and to avoid inserting raw HTML. A Content Security Policy and HttpOnly cookies add further protection."
+  },
+  {
+    "id": 2,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What caching layers can a web application use?",
+    "explanation": "Caching can happen at several layers between the user and the database. The browser cache stores static files and responses according to HTTP headers, a CDN keeps copies at edge servers near users, and a reverse proxy can cache whole responses in front of the application. Inside the application, an in-memory store such as Redis can hold results of expensive queries or computed pages, and the database has its own buffer cache. Each layer saves work for the layers behind it. The hard part is invalidation: when data changes you must expire or update cached copies, otherwise users see stale information."
+  },
+  {
+    "id": 3,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "Why must form input be validated on the server even if the page already validates it in the browser?",
+    "explanation": "Validation in the browser is only for convenience: it gives the user quick feedback without waiting for a round trip. It offers no security, because anyone can turn off JavaScript, edit the page in developer tools, or send requests straight to the server with a script. The server is the only place the application controls, so it must check every input for type, length, format, range and permission before using it. For example, a price or a quantity sent by the browser should never be trusted; the server should look up the price itself."
+  },
+  {
+    "id": 4,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "Users who log in at www.example.com appear logged out when they open example.com without the www. Why, and how would you fix it?",
+    "explanation": "A cookie set without a Domain attribute is a host-only cookie, so a cookie set by www.example.com is sent only to that exact host and never to example.com, even though both belong to the same site. The cleanest fix is to choose one canonical host name and permanently redirect the other one to it with a 301, so users always end up on the same host. This also helps search engines and avoids duplicate pages. Setting the cookie's Domain to example.com would share it with every subdomain, which is risky if any subdomain is less trusted. So a redirect to a single host is usually the better fix."
+  },
+  {
+    "id": 5,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Right after a deploy, some users see a blank white page and the console says a JavaScript chunk failed to load. What is going on, and how do you fix it?",
+    "explanation": "The usual cause is that the browser or a CDN still holds the old index.html, which points to hashed file names from the previous build, and the deploy deleted those old files from the server. Users who already had the page open hit the same problem when they navigate and the app tries to lazy-load a chunk that no longer exists. The fix has two parts: serve index.html with Cache-Control no-cache so it is always revalidated, and keep the hashed files of the last one or two builds on the server for a while instead of deleting them at once. You can also catch the chunk load error in the app and reload the page once. I would confirm the cause by checking the response headers of index.html and whether the missing file name belongs to the old build."
+  },
+  {
+    "id": 6,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "What is the difference between hashing and encryption?",
+    "explanation": "Encryption is a two-way process: data is scrambled with a key and can be turned back into the original by someone holding the right key. Hashing is one-way: it turns any input into a fixed-size digest, and there is no key to reverse it. Encryption is used when the data must be read again later, such as messages sent over HTTPS or card details stored by a payment system. Hashing is used to check integrity or to verify something without storing it, such as passwords or file checksums. A common mistake is calling Base64 encryption; it is only an encoding and anyone can decode it."
+  },
+  {
+    "id": 7,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "Should a website use SVG or PNG for its icons and logo?",
+    "explanation": "SVG describes shapes as vectors, so one small file stays sharp at every size and on high-density phone screens, and you can change its colour with CSS. PNG stores a grid of pixels, so it looks blurry when enlarged and you often need two or three sizes for different screen densities. For logos, icons and simple illustrations with flat colours, SVG is usually smaller and better. For photographs or very detailed artwork with many gradients, an SVG would be huge or impossible, so a raster format like PNG, WebP or JPEG is the right choice. One caution is that SVG files can contain script, so user-uploaded SVGs must be sanitised or served from a separate domain."
+  },
+  {
+    "id": 8,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "You are building an ordinary web app with one backend and one browser frontend. Would you use server-side sessions with a cookie or JWTs for login, and what does each choice cost?",
+    "explanation": "For this case I would usually choose a server-side session with an HttpOnly, Secure cookie. Logout and revoking access are simple because you just delete the session, the cookie is out of reach of JavaScript, and the cost is one lookup per request in a fast store such as Redis. JWTs avoid that lookup and suit cases where many separate services or third parties must verify the user, but revoking them needs extra machinery, they are larger than a session id, and they are often stored in localStorage where XSS can steal them. So JWTs solve a distributed problem this app does not have. With cookies you must still protect against CSRF, usually with SameSite cookies and a CSRF token."
+  },
+  {
+    "id": 9,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "How would you serve images efficiently to both large desktop screens and cheap mobile phones?",
+    "explanation": "Images are often the heaviest part of a page, so the goal is to send each device the smallest file that still looks sharp. I would generate several widths of each image and use srcset with sizes, so the browser picks the right one based on screen width and pixel density. Modern formats like WebP and AVIF are often 25 to 50 percent smaller than JPEG at similar quality, and the picture element can offer them with a JPEG fallback. Images below the visible area should use loading=lazy, while the main hero image should not be lazy and can be given high fetch priority. Finally the images should be served from a CDN with long cache times, since they rarely change."
+  },
+  {
+    "id": 10,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "What do the Core Web Vitals LCP, INP and CLS measure?",
+    "explanation": "Largest Contentful Paint measures how long it takes for the biggest visible element, often a hero image or main heading, to appear, and under 2.5 seconds is considered good. Interaction to Next Paint measures how quickly the page visibly responds after the user clicks, taps or types, across the whole visit, and under 200 milliseconds is good. Cumulative Layout Shift measures how much content jumps around unexpectedly while the page loads, and a score under 0.1 is good. Together they cover loading, responsiveness and visual stability, which are the parts of speed that users actually feel. They are measured from real users' browsers, so a page that is fast on a developer's laptop can still fail on cheap phones and slow networks."
+  }
+]

@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A PAT router's table holds mappings for public ports 5001, 5002 and 5003 only, and no port forwarding has been set up. A TCP packet arrives from the internet for the router's public address, port 5009. What happens to it?",
+    "options": [
+      "It is dropped, since no mapping says which inside host should get it",
+      "It is sent to the inside host with the lowest address",
+      "It is sent to the inside host that sent a packet most recently",
+      "It is broadcast to every inside host"
+    ],
+    "answer": 0,
+    "explanation": "A mapping is made only when an inside host sends something out. With no entry for port 5009 the router cannot tell where the packet belongs, so it discards it."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "The largest untagged Ethernet frame, counted from the destination address to the frame check sequence, is 1518 bytes. How long is the same frame on a trunk once one 802.1Q tag has been added?",
+    "options": [
+      "1520 bytes",
+      "1518 bytes",
+      "1522 bytes",
+      "1526 bytes"
+    ],
+    "answer": 2,
+    "explanation": "An 802.1Q tag is 4 bytes, inserted after the source MAC address. The payload is untouched, so the frame grows to 1518 + 4 = 1522 bytes."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Switches S1 and S2 are joined by a trunk. VLAN 10 has 5 PCs on S1 and 4 PCs on S2; VLAN 20 has 3 PCs on S1 and 6 PCs on S2. One of the VLAN 10 PCs on S1 sends a broadcast. How many PCs receive it?",
+    "options": [
+      "4",
+      "8",
+      "17",
+      "9"
+    ],
+    "answer": 1,
+    "explanation": "The broadcast reaches every other member of VLAN 10 on both switches, since the trunk carries the VLAN across. That is 4 others on S1 plus 4 on S2, which makes 8."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A 5-port switch starts with an empty MAC table. Hosts H1 to H4 sit on ports 1 to 4. These frames arrive in order: H1 to H3, H2 to H3, H3 to H1, H4 to H2. How many of the four frames does the switch flood?",
+    "options": [
+      "4",
+      "1",
+      "3",
+      "2"
+    ],
+    "answer": 3,
+    "explanation": "The first two are flooded because H3 has not sent anything yet, so its address is unknown. By the third frame H1 is in the table, and by the fourth H2 is, so those two go out of one port each."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Three inside hosts reach the internet through one PAT router with a single public address. At one moment they have 2, 3 and 1 TCP connections open to outside servers. How many entries are in the router's translation table?",
+    "options": [
+      "5",
+      "1",
+      "6",
+      "3"
+    ],
+    "answer": 2,
+    "explanation": "PAT keeps one entry for each connection, not one for each host, because every connection needs its own public port. So there are 2 + 3 + 1 = 6 entries."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Router A has two neighbours: B over a link of cost 2 and C over a link of cost 5. B reports that its distance to network D is 6, and C reports that its distance to D is 1. A has no route to D yet. Which route does A install?",
+    "options": [
+      "Distance 6 through C",
+      "Distance 1 through C",
+      "Distance 7 through B",
+      "Distance 8 through B"
+    ],
+    "answer": 0,
+    "explanation": "Through B the total is 2 + 6 = 8; through C it is 5 + 1 = 6. A keeps the smaller total, 6, with C as next hop."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does a distance-vector router do when the split horizon rule is switched on?",
+    "options": [
+      "It sends updates only at the moment a route changes",
+      "It does not advertise a route out of the interface on which it learned that route",
+      "It divides traffic between two routes of equal cost",
+      "It rejects every route longer than 15 hops"
+    ],
+    "answer": 1,
+    "explanation": "Split horizon stops a router from telling a neighbour about a route that it learned from that same neighbour, so the neighbour cannot mistake the echo for a second path."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A 6-port switch with an empty MAC table has one host on each port. The host on port 1 broadcasts an ARP request, the host on port 2 answers it with a unicast frame, and then the host on port 3 sends a unicast frame to the host on port 2. Counting one copy for each port a frame is sent out of, how many copies does the switch send in all?",
+    "options": [
+      "15",
+      "7",
+      "11",
+      "3"
+    ],
+    "answer": 1,
+    "explanation": "The broadcast goes out of the 5 other ports. The answer goes only to port 1, learned from the request. The last frame goes only to port 2, learned from the answer. So 5 + 1 + 1 = 7."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Ingrid reads the forwarding table of an office router.\n| Network | Sent to |\n| --- | --- |\n| 192.168.0.0/16 | Gateway A |\n| 192.168.64.0/18 | Gateway B |\n| 192.168.96.0/20 | Gateway C |\n| 0.0.0.0/0 | Gateway D |\nThe most specific matching network wins. Where is a packet for 192.168.112.9 sent?",
+    "options": [
+      "Gateway B",
+      "Gateway D",
+      "Gateway A",
+      "Gateway C"
+    ],
+    "answer": 0,
+    "explanation": "The /18 covers 192.168.64.0 to 192.168.127.255, which holds the address. The /20 covers only 192.168.96.0 to 192.168.111.255, so it does not match, and the /18 is the longest prefix that does."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "RIP is a distance-vector protocol and OSPF is a link-state protocol. Which pairing of protocol and calculation is right?",
+    "options": [
+      "Both with Bellman-Ford",
+      "RIP with Dijkstra, OSPF with Bellman-Ford",
+      "RIP with Bellman-Ford, OSPF with Dijkstra",
+      "Both with Dijkstra"
+    ],
+    "answer": 2,
+    "explanation": "Distance-vector routing applies the Bellman-Ford relation to neighbours' reported distances. A link-state router runs Dijkstra's shortest-path algorithm on its map of the network."
+  }
+]

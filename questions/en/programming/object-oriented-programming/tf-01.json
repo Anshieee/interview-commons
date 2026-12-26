@@ -1,0 +1,90 @@
+[
+  {
+    "id": 1,
+    "kind": "tf",
+    "difficulty": 1,
+    "text": "In Java, an interface can be the declared type of a variable, and that variable can hold any object whose class implements the interface.",
+    "answer": true,
+    "explanation": "An interface is a type. It has no constructor of its own, but a variable of that type may refer to an instance of any implementing class, which is what lets code depend on the interface alone."
+  },
+  {
+    "id": 2,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "This Python code prints `0`.\n```python\nclass Team:\n    members = []\n\n    def join(self, name):\n        self.members.append(name)\n\nred = Team()\nblue = Team()\nred.join(\"Aiko\")\nprint(len(blue.members))\n```",
+    "answer": false,
+    "explanation": "`members` is a class attribute, so there is one list shared by every instance. Appending through `red` changes the list that `blue` sees, and the code prints `1`."
+  },
+  {
+    "id": 3,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "This JavaScript code prints `3 3`.\n```js\nclass Counter {\n  static made = 0;\n\n  constructor() {\n    Counter.made++;\n  }\n}\n\nnew Counter();\nnew Counter();\nconst c = new Counter();\nconsole.log(Counter.made, c.made);\n```",
+    "answer": false,
+    "explanation": "A static member belongs to the class itself and is not reached through an instance, so `c.made` is `undefined`. The output is `3 undefined`."
+  },
+  {
+    "id": 4,
+    "kind": "tf",
+    "difficulty": 1,
+    "text": "This Python code prints `True False`.\n```python\nclass Vehicle:\n    pass\n\nclass Truck(Vehicle):\n    pass\n\nt = Truck()\nprint(isinstance(t, Vehicle), type(t) == Vehicle)\n```",
+    "answer": true,
+    "explanation": "`isinstance` accepts an instance of any subclass, so it is true for a `Truck`. `type(t)` is exactly `Truck`, which is not the same class as `Vehicle`."
+  },
+  {
+    "id": 5,
+    "kind": "tf",
+    "difficulty": 1,
+    "text": "In Python, a method decorated with `@staticmethod` still receives the instance as its first argument when it is called on an instance.",
+    "answer": false,
+    "explanation": "A static method receives neither the instance nor the class; it is a plain function kept in the class's namespace. An ordinary method receives the instance, and a `@classmethod` receives the class."
+  },
+  {
+    "id": 6,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "This Python code prints `1234`.\n```python\nclass Vault:\n    def __init__(self):\n        self.__code = 1234\n\nv = Vault()\nprint(v.__code)\n```",
+    "answer": false,
+    "explanation": "Inside a class body a name with two leading underscores is mangled, so the attribute is stored as `_Vault__code`. Outside the class `v.__code` does not exist and raises `AttributeError`."
+  },
+  {
+    "id": 7,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "This JavaScript code prints `true false`.\n```js\nclass Cart {\n  total() {\n    return 0;\n  }\n}\n\nconst a = new Cart();\nconst b = new Cart();\nconsole.log(a.total === b.total, a === b);\n```",
+    "answer": true,
+    "explanation": "A class method is stored once, on `Cart.prototype`, and both instances find that same function. The instances themselves are two separate objects."
+  },
+  {
+    "id": 8,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "This Python code prints `21`.\n```python\nclass Base:\n    def run(self):\n        return self.step() + 1\n\n    def step(self):\n        return 10\n\nclass Fast(Base):\n    def step(self):\n        return 20\n\nprint(Fast().run())\n```",
+    "answer": true,
+    "explanation": "`run` is inherited, but inside it `self` is a `Fast` object, so `self.step()` finds the overriding method: 20 + 1 = 21."
+  },
+  {
+    "id": 9,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "This Java code prints `1 2 2`.\n```java\nclass Ticket {\n    static int issued = 0;\n    int number;\n    Ticket() { number = ++issued; }\n}\n\n// inside main:\nTicket a = new Ticket();\nTicket b = new Ticket();\nSystem.out.println(a.number + \" \" + b.number + \" \" + Ticket.issued);\n```",
+    "answer": true,
+    "explanation": "`issued` is static, so one counter is shared by the whole class and reaches 2. `number` is an instance field, so each object keeps the count it saw when it was made."
+  },
+  {
+    "id": 10,
+    "kind": "tf",
+    "difficulty": 3,
+    "text": "This Python code prints `busy`.\n```python\nclass Queue:\n    def __init__(self):\n        self.items = []\n\n    def __len__(self):\n        return len(self.items)\n\nq = Queue()\nprint(\"busy\" if q else \"idle\")\n```",
+    "answer": false,
+    "explanation": "An object is truthy by default, but when its class defines `__len__` and no `__bool__`, a length of 0 makes it falsy. The queue is empty, so the code prints `idle`."
+  },
+  {
+    "id": 11,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "This Python code prints `60 75`.\n```python\nclass Lamp:\n    watts = 40\n\na = Lamp()\nb = Lamp()\na.watts = 60\nLamp.watts = 75\nprint(a.watts, b.watts)\n```",
+    "answer": true,
+    "explanation": "`a.watts = 60` creates an instance attribute on `a` that hides the class attribute. `b` has none of its own, so it reads the class attribute, which is now 75."
+  }
+]

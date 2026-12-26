@@ -1,0 +1,72 @@
+[
+  {
+    "id": 1,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Are arrays and pointers the same thing in C?",
+    "explanation": "No, although they are closely related. In most expressions an array name decays into a pointer to its first element, which is why a[i] means the same as *(a + i). But an array is a block of storage, not a variable holding an address: sizeof on an array gives the size of the whole array, sizeof on a pointer gives only the pointer's size, and you cannot assign a new address to an array name. When an array is passed to a function, only a pointer is passed, so the function cannot know the length. That is why sizeof(arr) / sizeof(arr[0]) inside such a function gives a wrong answer, and why the length must be passed as a separate argument."
+  },
+  {
+    "id": 2,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "A C program crashes in free with a message about a double free or corrupted heap, but the line that crashes looks correct. How would you track down the real cause?",
+    "explanation": "Heap corruption is often detected far from where it happens, because the allocator only notices damaged bookkeeping data when it next touches it. Typical causes are freeing the same pointer twice, writing past the end of a malloc block, or using a pointer after it was freed. I would rebuild with AddressSanitizer, or run under Valgrind, which report the exact line of the bad write or second free together with where the block was allocated and freed. A good habit is to set a pointer to NULL right after free, since free(NULL) is harmless, which turns many double frees into no-ops. Clear ownership rules, deciding which function is responsible for freeing each block, prevent most of these bugs."
+  },
+  {
+    "id": 3,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "A program uses realloc like p = realloc(p, newsize) and leaks memory when memory runs low. Explain the leak and the correct pattern.",
+    "explanation": "If realloc cannot grow the block, it returns NULL but leaves the original block untouched and still allocated. Assigning the result straight back to p overwrites the only pointer to that block with NULL, so the memory can never be freed, and the program has also lost its data. The correct pattern is to store the result in a temporary pointer, check it for NULL, and only then assign it to p. On failure you still hold the old block and can free it or report the error. Also remember that realloc may move the block, so any other pointers into the old area become invalid after a successful call."
+  },
+  {
+    "id": 4,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What does the static keyword mean in C?",
+    "explanation": "On a local variable, static means the variable keeps its value between calls: it is initialised once and is not stored on the stack, so a function can count how many times it has been called. On a global variable or a function, static gives internal linkage, which means the name is visible only inside that source file. This is used to hide helper functions and private data from the rest of the program and to avoid name clashes between files. A pitfall is that functions with static local variables keep hidden state, which makes them harder to test and unsafe to call from several threads at once."
+  },
+  {
+    "id": 5,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "For a growing list of records in C, compare a linked list with a dynamic array that you resize with realloc.",
+    "explanation": "A dynamic array that doubles its capacity with realloc when full gives amortised O(1) appends, O(1) indexing, and contiguous memory that the CPU cache reads very efficiently. Its catch is that realloc may move the whole block to a new address, so any pointer you saved into the array becomes dangling after a resize, and inserting in the middle costs O(n) for shifting. A linked list never moves its nodes, so pointers to them stay valid, and inserting or removing next to a node you already hold is O(1). But each node needs its own malloc, adds a pointer of overhead, and lives somewhere random in memory, so walking the list is much slower in practice. I choose the dynamic array by default and a linked list only when stable addresses or frequent middle insertions really matter."
+  },
+  {
+    "id": 6,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "A C function returns a pointer to a local array, and the caller sometimes sees garbage in it. Explain the bug and two correct designs.",
+    "explanation": "A local array lives in the function's stack frame, and that frame is released when the function returns. The pointer still holds the old address, but the memory may be reused by the next function call, so reading it is undefined behaviour and the data looks like garbage. One correct design is to let the caller pass in a buffer and its size, which keeps ownership clear and avoids heap allocation. Another is to allocate the array with malloc and document that the caller must free it. Making the array static also compiles and runs, but it is shared between calls and not thread-safe, so it is usually a poor choice."
+  },
+  {
+    "id": 7,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "What is wrong with a C function that returns the address of one of its local variables?",
+    "explanation": "A local variable lives in the function's stack frame, and that frame is released as soon as the function returns. The returned pointer still holds the old address, but the memory there will be reused by the next function call, so reading or writing through it is undefined behaviour. It may even seem to work in a small test and then print garbage or crash later, which makes the bug hard to find. Correct options are to allocate the result with malloc and let the caller free it, to have the caller pass in a buffer to fill, or to use a static variable when a single shared result is acceptable. Compilers warn about this case, so treating warnings as errors helps catch it."
+  },
+  {
+    "id": 8,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "What does the volatile keyword mean in C, and why is it not enough for sharing a variable between threads?",
+    "explanation": "volatile tells the compiler that a variable can change in ways it cannot see, so every read and write in the source must really go to memory and cannot be cached in a register or removed. It is meant for memory-mapped hardware registers and for flags changed by a signal handler, usually declared as volatile sig_atomic_t. It does not make an operation such as count++ atomic, since that is still a separate read, add and write that another thread can interrupt. It also gives no ordering guarantees between threads, so a CPU can reorder memory operations around it. For threads in C you use _Atomic types from stdatomic.h or a mutex, which is different from Java, where volatile does provide visibility and ordering."
+  },
+  {
+    "id": 9,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "In C, when would you put a buffer in a local array on the stack and when would you allocate it with malloc?",
+    "explanation": "A local array is very fast to create, needs no free, and disappears automatically when the function returns, so it is ideal for small buffers whose size is known at compile time, such as a 256-byte line buffer. The stack is small, though, often around 1 megabyte on Windows and 8 megabytes on Linux, so a local array of a few megabytes can crash the program with a stack overflow. malloc takes memory from the heap, which can be very large, and the size can be decided at runtime, for example after reading a file's length. The memory also outlives the function, so it can be returned to the caller. The costs are that malloc is slower, can return NULL, and must be freed exactly once, so I use the stack for small, short-lived data and the heap for large or long-lived data."
+  },
+  {
+    "id": 10,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Code reads a name with scanf(\"%s\", name) and then gets(...) for an address, and the address is always empty or the program is unsafe. What would you change and why?",
+    "explanation": "There are two problems. scanf with %s reads a single word and stops at whitespace, leaving the newline in the input buffer, so the next line-reading call sees that newline and returns an empty line at once. Both %s without a width and gets have no limit on how much they write, so a long input overflows the buffer, and gets was removed from the C11 standard for this reason. I would read every line with fgets(buf, sizeof buf, stdin), which respects the buffer size and keeps the newline, then strip the newline and parse the line with sscanf or strtol if numbers are needed. This also makes it easy to check for errors and end of input."
+  }
+]

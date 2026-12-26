@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "What does this program print?\n```cpp\n#include <iostream>\n#include <vector>\n\nstruct Chip {\n    Chip() { std::cout << \"D\"; }\n    Chip(const Chip&) { std::cout << \"C\"; }\n    ~Chip() { std::cout << \"~\"; }\n};\n\nint main() {\n    std::vector<Chip> tray;\n    tray.reserve(4);\n    Chip spare;\n    tray.push_back(spare);\n    tray.push_back(spare);\n    std::cout << \".\";\n}\n```",
+    "options": [
+      "`DDD.~~~`",
+      "`DCC.~~~`",
+      "`DCC.~`",
+      "`DCC.~~`"
+    ],
+    "answer": 1,
+    "explanation": "`spare` is default-constructed once and each `push_back` stores a copy; the reserved space means nothing is moved to a new block. At the end `spare` and the two copies held by the vector are destroyed: three destructor calls."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Given `std::unique_ptr<int> a = std::make_unique<int>(1);`, which line does not compile?",
+    "options": [
+      "`std::unique_ptr<int> b = a;`",
+      "`int* raw = a.get();`",
+      "`std::unique_ptr<int> b = std::move(a);`",
+      "`int n = *a;`"
+    ],
+    "answer": 0,
+    "explanation": "The copy constructor of `std::unique_ptr` is deleted, because only one owner may exist. Moving it, reading through it and asking for the raw pointer are all allowed."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this program print?\n```cpp\n#include <iostream>\n#include <string>\n\nint main() {\n    std::string job = \"interview\";\n    std::size_t where = job.find(\"view\");\n    std::size_t missing = job.find('z');\n    std::cout << where << \" \" << (missing == std::string::npos) << \" \" << job.find('e', 4);\n}\n```",
+    "options": [
+      "`5 1 3`",
+      "`5 0 7`",
+      "`5 1 7`",
+      "`6 1 7`"
+    ],
+    "answer": 2,
+    "explanation": "Counting from 0, `view` starts at index 5. A failed search returns `std::string::npos`, so the comparison prints 1. `find('e', 4)` starts looking at index 4 and skips the `e` at index 3, finding the one at index 7."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this program print?\n```cpp\n#include <iostream>\n\nint tick() {\n    static int calls = 0;\n    int local = 0;\n    ++calls;\n    ++local;\n    return calls * 10 + local;\n}\n\nint main() {\n    tick();\n    tick();\n    std::cout << tick();\n}\n```",
+    "options": [
+      "33",
+      "31",
+      "13",
+      "11"
+    ],
+    "answer": 1,
+    "explanation": "A static local variable is initialised once and keeps its value between calls, so `calls` is 3 on the third call. The ordinary variable `local` starts again at 0 each time and is 1: 3 * 10 + 1 = 31."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this program print?\n```cpp\n#include <iostream>\n#include <string>\n\nclass Name {\n    std::string text = \"ada\";\npublic:\n    const std::string& get() const { return text; }\n    std::string& edit() { return text; }\n};\n\nint main() {\n    Name n;\n    n.edit() += \"!\";\n    std::string copy = n.get();\n    copy += \"?\";\n    std::cout << n.get() << \" \" << copy;\n}\n```",
+    "options": [
+      "`ada! ada!?`",
+      "`ada!? ada!?`",
+      "`ada ada?`",
+      "`ada! ada?`"
+    ],
+    "answer": 0,
+    "explanation": "`edit` returns a non-const reference, so `+=` changes the member to `ada!`. `copy` is a separate string initialised from the const reference, so adding `?` to it leaves the member alone."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this program print?\n```cpp\n#include <iostream>\n#include <map>\n#include <string>\n\nint main() {\n    std::map<int, std::string> labels;\n    labels.insert({1, \"one\"});\n    labels.insert({1, \"uno\"});\n    labels[2] = \"two\";\n    labels[2] = \"dos\";\n    std::cout << labels[1] << \" \" << labels[2] << \" \" << labels.size();\n}\n```",
+    "options": [
+      "`uno dos 4`",
+      "`uno dos 2`",
+      "`one two 2`",
+      "`one dos 2`"
+    ],
+    "answer": 3,
+    "explanation": "`insert` does nothing when the key is already present, so key 1 keeps `one`. `operator[]` gives access to the existing value, so the second assignment overwrites `two` with `dos`. There are two keys."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "What happens when this program is compiled?\n```cpp\n#include <iostream>\n\nvoid note(int level) { std::cout << \"one \" << level; }\nvoid note(int level, int width = 8) { std::cout << \"two \" << level + width; }\n\nint main() {\n    note(3);\n}\n```",
+    "options": [
+      "It compiles and prints `two 11`: the overload with more parameters is preferred",
+      "It compiles and prints `one 3`: the overload that needs no default argument is preferred",
+      "It does not compile: the second `note` is rejected as a redefinition of the first, before the call is reached",
+      "It does not compile: both functions can take the call `note(3)` equally well, so the call is ambiguous"
+    ],
+    "answer": 3,
+    "explanation": "The two functions have different parameter lists, so declaring both is legal. For `note(3)` each one is an exact match on its only supplied argument, and using a default argument gives no penalty, so neither is better."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "What does this program print?\n```cpp\n#include <iostream>\n#include <string>\n\nint main() {\n    std::string digits = \"0123456789\";\n    digits.erase(2, 3);\n    digits.insert(1, \"ab\");\n    digits.replace(0, 1, \"Z\");\n    std::cout << digits;\n}\n```",
+    "options": [
+      "`Zab1456789`",
+      "`Zb156789`",
+      "`Zab156789`",
+      "`Z1ab56789`"
+    ],
+    "answer": 2,
+    "explanation": "`erase(2, 3)` removes 3 characters from index 2, leaving `0156789`. `insert(1, \"ab\")` puts `ab` before index 1: `0ab156789`. `replace(0, 1, \"Z\")` swaps the one character at index 0 for `Z`."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this program print?\n```cpp\n#include <iostream>\n\nstruct Timer {\n    int secs;\n    Timer() : Timer(30) { std::cout << \"A\"; }\n    Timer(int s) : secs(s) { std::cout << \"B\"; }\n};\n\nint main() {\n    Timer kitchen;\n    std::cout << kitchen.secs;\n}\n```",
+    "options": [
+      "`BA30`",
+      "`AB30`",
+      "`A30`",
+      "`B30`"
+    ],
+    "answer": 0,
+    "explanation": "The default constructor delegates to `Timer(int)`, which runs completely first (printing B and setting `secs` to 30); only then does the delegating constructor's own body print A."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "What does this program print?\n```cpp\n#include <iostream>\n#include <vector>\n\nint main() {\n    std::vector<int> jobs;\n    jobs.reserve(10);\n    jobs.push_back(4);\n    jobs.push_back(6);\n    std::cout << jobs.size() << \" \" << (jobs.capacity() >= 10);\n}\n```",
+    "options": [
+      "`12 1`",
+      "`2 0`",
+      "`2 1`",
+      "`10 1`"
+    ],
+    "answer": 2,
+    "explanation": "`reserve` only sets aside room: it raises the capacity to at least 10 and creates no elements. The size counts the two elements pushed."
+  }
+]

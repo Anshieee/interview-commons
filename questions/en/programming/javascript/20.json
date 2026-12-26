@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "An object is made from an array of pairs. What is logged?\n```js\nconst pairs = [[\"lat\", 12], [\"lon\", 77]];\nconst point = Object.fromEntries(pairs);\nconsole.log(point.lon, Object.keys(point).length);\n```",
+    "options": [
+      "`undefined 2`",
+      "`77 1`",
+      "`77 2`",
+      "`lon 2`"
+    ],
+    "answer": 2,
+    "explanation": "`Object.fromEntries` uses the first item of each pair as a key and the second as its value, so `point` is `{ lat: 12, lon: 77 }`. It has 2 keys, and `lon` is 77."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "The word \"cat\" is counted with three patterns. What is logged?\n```js\nconst s = \"cat concat cats\";\nconsole.log(s.match(/cat/g).length, s.match(/\\bcat\\b/g).length, s.match(/\\bcat/g).length);\n```",
+    "options": [
+      "`2 1 2`",
+      "`3 1 2`",
+      "`3 2 2`",
+      "`3 1 3`"
+    ],
+    "answer": 1,
+    "explanation": "The letters \"cat\" appear in all 3 words. `\\b` marks the edge of a word: with one on each side only the lone word \"cat\" matches, and with one in front \"cat\" and \"cats\" match but not \"concat\"."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Characters are read from inside and outside a string. What is logged?\n```js\nconst tool = \"node\";\nconsole.log(tool.at(-1), tool[9], tool.charAt(9) === \"\", tool.at(9));\n```",
+    "options": [
+      "`undefined undefined true undefined`",
+      "`e undefined false undefined`",
+      "`e undefined true undefined`",
+      "`e null true null`"
+    ],
+    "answer": 2,
+    "explanation": "`at(-1)` counts back from the end and gives \"e\". Past the end, both square brackets and `at` give `undefined`, while `charAt` gives an empty string."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "The object being copied has a method. What does this program log?\n```js\nconst widget = { size: 3, grow() { this.size++; } };\nlet outcome;\ntry {\n  outcome = typeof structuredClone(widget).grow;\n} catch (err) {\n  outcome = err.name;\n}\nconsole.log(outcome, Object.keys(JSON.parse(JSON.stringify(widget))).join());\n```",
+    "options": [
+      "`function size`",
+      "`DataCloneError size,grow`",
+      "`DataCloneError size`",
+      "`undefined size`"
+    ],
+    "answer": 2,
+    "explanation": "`structuredClone` cannot copy a function: it throws a `DataCloneError` instead of leaving the method out. `JSON.stringify` does leave it out without complaint, so the JSON copy has only the key `size`."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Five values that are not strings are placed in one template literal. What is logged?\n```js\nconst list = [1, [2, 3]];\nconst obj = { a: 1 };\nconsole.log(`${list}|${obj}|${null}|${undefined}|${[]}|`);\n```",
+    "options": [
+      "`1,2,3|[object Object]|null|undefined||`",
+      "`[1,[2,3]]|{\"a\":1}|null|undefined|[]|`",
+      "`1,[2,3]|[object Object]|null|undefined||`",
+      "`1,2,3|[object Object]||||`"
+    ],
+    "answer": 0,
+    "explanation": "A template literal turns each value into a string. An array becomes its elements joined by commas at every level, a plain object becomes `[object Object]`, `null` and `undefined` become their names, and an empty array becomes an empty string."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Saved settings are spread over the default settings. What is logged?\n```js\nconst defaults = { theme: { dark: false, font: \"serif\" }, lang: \"en\" };\nconst saved = { theme: { dark: true } };\nconst merged = { ...defaults, ...saved };\nconsole.log(merged.theme.font, merged.lang, defaults.theme.dark);\n```",
+    "options": [
+      "`serif en false`",
+      "`serif en true`",
+      "`undefined en true`",
+      "`undefined en false`"
+    ],
+    "answer": 3,
+    "explanation": "Spread copies top-level properties only, so the whole `theme` of `saved` replaces the whole `theme` of `defaults`: the two are not merged, and `font` is gone. `lang` comes from `defaults`, which is itself unchanged."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "One string is changed with three patterns that differ only in their flags. What does this code log?\n```js\nconst s = \"Aa-aA-aa\";\nconsole.log(s.replace(/a/, \"_\"), s.replace(/a/g, \"_\"), s.replace(/a/gi, \"_\"));\n```",
+    "options": [
+      "`A_-aA-aa A_-_A-__ A_-_A-__`",
+      "`A_-aA-aa A_-_A-__ __-__-__`",
+      "`A_-_A-__ A_-_A-__ __-__-__`",
+      "`_a-aA-aa A_-_A-__ __-__-__`"
+    ],
+    "answer": 1,
+    "explanation": "With no flag only the first small \"a\", at index 1, is replaced. `g` replaces every small \"a\" and leaves the capitals, and adding `i` makes the match ignore case, so all six letters are replaced."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A value that is not a number is tested in five ways. What is logged?\n```js\nconst bad = Number(\"abc\");\nconsole.log(bad === bad, bad !== bad, Number.isNaN(bad), isNaN(\"abc\"), Number.isNaN(\"abc\"));\n```",
+    "options": [
+      "`false true true true false`",
+      "`false true true true true`",
+      "`true false true true false`",
+      "`false true true false false`"
+    ],
+    "answer": 0,
+    "explanation": "`NaN` is the only value that is not equal to itself. The global `isNaN` converts its argument to a number first, so \"abc\" counts, but `Number.isNaN` converts nothing and is `true` only for the value `NaN` itself."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "The keys and values of an object are swapped. What does this program log?\n```js\nconst jobs = { ana: \"dev\", ben: \"ops\", cai: \"dev\" };\nconst flipped = Object.fromEntries(Object.entries(jobs).map(([k, v]) => [v, k]));\nconsole.log(Object.keys(flipped).length, flipped.dev);\n```",
+    "options": [
+      "`3 cai`",
+      "`2 ana`",
+      "`3 ana`",
+      "`2 cai`"
+    ],
+    "answer": 3,
+    "explanation": "The swapped pairs are `[\"dev\", \"ana\"]`, `[\"ops\", \"ben\"]` and `[\"dev\", \"cai\"]`. An object holds a key only once and a later pair replaces an earlier one, so there are 2 keys and `dev` ends as \"cai\"."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "`split` is called in four edge cases. What does this code log?\n```js\nconsole.log(\n  \"\".split(\",\").length,\n  \"\".split(\"\").length,\n  \"a,,b\".split(\",\").length,\n  \",\".split(\",\").length\n);\n```",
+    "options": [
+      "`1 0 2 1`",
+      "`1 0 3 2`",
+      "`0 0 2 0`",
+      "`0 0 3 2`"
+    ],
+    "answer": 1,
+    "explanation": "An empty string split on a comma gives one empty string, `[\"\"]`, but split on the empty string it gives `[]`. Empty pieces between and around separators are kept: \"a,,b\" gives `[\"a\", \"\", \"b\"]` and \",\" gives `[\"\", \"\"]`."
+  }
+]

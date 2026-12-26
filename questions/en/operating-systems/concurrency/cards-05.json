@@ -1,0 +1,65 @@
+[
+  {
+    "id": 1,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "Explain a deadlock to a junior using a bank transfer example, and show the simplest fix.",
+    "explanation": "Suppose thread 1 transfers money from account A to B, so it locks A and then tries to lock B. At the same moment thread 2 transfers from B to A, so it locks B and then tries to lock A. Each thread now holds one lock and waits forever for the other, and the program simply hangs with no error message. The simplest fix is to always lock accounts in a fixed order, for example the smaller account number first, whichever direction the money goes. Then both threads try to lock A first, one of them waits, and a cycle can never form."
+  },
+  {
+    "id": 2,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "You suspect a race condition that appears only about once a week in production. How would you make it reproducible so you can fix and verify it?",
+    "explanation": "First I would read the logs around each failure to guess which shared data and which threads are involved, then write a focused stress test that runs those operations from many threads in a tight loop thousands of times. Running it on a machine with more cores, or under heavy background load, changes the timing and often makes the bug far more frequent. I would also run the tests under ThreadSanitizer, or the equivalent race detector in Go or Java tools, which reports unsynchronised accesses even when the bad interleaving did not happen in that run. Another trick is to insert short random delays at suspicious points to widen the race window. Once it fails reliably, I can fix it and show that the same stress test now passes many runs in a row."
+  },
+  {
+    "id": 3,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "Why is an operation like count++ not safe when two threads run it at the same time?",
+    "explanation": "Although count++ is one line of code, the CPU performs it as three steps: read the value from memory into a register, add one, and write it back. If two threads both read the value 5 before either writes, both write back 6, so one increment is lost. The result depends on timing, so the bug appears only occasionally and is hard to reproduce. The fix is to protect the increment with a lock or to use an atomic increment instruction provided by the hardware and exposed by most languages."
+  },
+  {
+    "id": 4,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Why is it a bad idea to hold a lock while doing I/O or calling code you do not control?",
+    "explanation": "A lock should be held for as short a time as possible, because every other thread that needs it is blocked meanwhile. Disk or network I/O can take milliseconds or even seconds, so holding a lock across it turns a fast critical section into a bottleneck that serialises the whole program. Calling unknown code, such as a user callback or a listener, is risky too, because that code might try to take another lock, or the same one, causing deadlock or unexpected re-entry. The usual pattern is to copy the needed data while holding the lock, release it, and then do the slow or external work. If the result must be written back, the lock is taken again briefly and the state rechecked."
+  },
+  {
+    "id": 5,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "For a bounded producer-consumer buffer, would you use counting semaphores or a mutex with condition variables? Explain the trade-off.",
+    "explanation": "With semaphores you keep one counting semaphore for empty slots, one for full slots and a mutex for the buffer itself; the producer waits on empty and signals full, and the consumer does the reverse. This is short and the counts are built into the semaphores, but the ordering is fragile: waiting on the mutex before the slot semaphore can deadlock. With a mutex and condition variables, each side locks the mutex, checks the real condition in a while loop, such as count equals capacity, and waits on a condition variable if it cannot proceed. This version is longer but easier to reason about and to extend, for example when the condition depends on several fields. In most modern languages I would choose the mutex and condition variable, or simply a ready-made blocking queue."
+  },
+  {
+    "id": 6,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "What is a memory barrier, and why are they needed on modern processors?",
+    "explanation": "Modern CPUs and compilers reorder memory operations to go faster, for example by letting a load run ahead of an earlier store or buffering stores before they reach the cache. On one thread this is invisible, but another core can observe the writes in a different order than the program wrote them. A memory barrier, or fence, is an instruction that forces operations before it to become visible before operations after it. For example, if a producer writes data and then sets a ready flag, a barrier between them ensures a consumer that sees the flag also sees the data. Ordinary programmers rarely write barriers by hand, because locks, atomics and volatile in Java already include them in the right places."
+  },
+  {
+    "id": 7,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "What is Peterson's solution, and why does it fail on modern multicore processors without extra help?",
+    "explanation": "Peterson's solution lets two threads share a critical section using only ordinary loads and stores: each thread sets its own flag to say it wants to enter, sets a shared turn variable to the other thread, and then waits while the other's flag is set and it is the other's turn. On paper it satisfies mutual exclusion, progress and bounded waiting. On a modern CPU, however, the store to the flag can sit in a store buffer while the following load of the other thread's flag runs ahead, so both threads may see the other's flag as false and enter together. Compilers can also reorder or cache those variables. It works only if you add memory barriers or use atomic variables with sequential consistency, which is why real systems use hardware atomic instructions instead."
+  },
+  {
+    "id": 8,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "When is a read-write lock better than an ordinary mutex, and when can it actually be worse?",
+    "explanation": "A read-write lock lets many readers hold the lock at the same time but gives a writer exclusive access, while a mutex lets only one thread in regardless of what it does. If a structure such as a configuration map or a cache is read thousands of times for every write, readers no longer queue behind each other, so throughput rises. However, a read-write lock is more complex internally, so taking it costs more than a plain mutex, and if the critical sections are tiny that overhead can outweigh the benefit. It can also starve writers if readers keep arriving, unless the lock prefers waiting writers. So I choose it only when reads clearly dominate and the read sections are long enough to matter."
+  },
+  {
+    "id": 9,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "You raised a service from 8 to 32 worker threads on a 32-core machine, but throughput went down. A profiler shows most threads waiting on one lock that protects a shared map. What would you do?",
+    "explanation": "This is lock contention: only one thread can hold the lock at a time, so the extra threads just queue for it, and the handoffs between cores add cache traffic and context switches. First I would shrink the critical section, moving any work that does not touch the shared map, such as parsing or logging, outside the lock. Next I would split the lock, for example by striping the map into sixteen parts each with its own lock chosen by the key's hash, or by using a concurrent map that already does this. If the data is mostly read, a read-mostly design or per-thread copies that are merged later may remove the lock entirely. After each change I would measure again, because the goal is fewer threads waiting, not more threads."
+  }
+]

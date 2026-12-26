@@ -1,0 +1,199 @@
+[
+  {
+    "id": 1,
+    "kind": "multi",
+    "difficulty": 1,
+    "text": "A checkout service writes a log line for every payment attempt. Which of these values must never be written to that log?",
+    "options": [
+      "The customer's account password",
+      "Whether the attempt succeeded",
+      "The card's three-digit security code",
+      "The time of the attempt",
+      "The amount and the currency code",
+      "The full card number"
+    ],
+    "answer": [
+      0,
+      2,
+      5
+    ],
+    "explanation": "Logs are copied to many systems, read by many people and kept for a long time, so card numbers, security codes and passwords must stay out of them. The time, the amount and the outcome are what such a log is for."
+  },
+  {
+    "id": 2,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "A username is meant to hold only lowercase letters and digits. The check below uses `re.match`, which tests only the start of the string. Which of these values does it accept although they break the rule?\n```python\nimport re\n\ndef ok(name):\n    return re.match(r\"[a-z0-9]+\", name) is not None\n```",
+    "options": [
+      "`x y`",
+      "`Zara7`",
+      "`ravi<script>`",
+      "`a'; DROP TABLE users;--`",
+      "`<b>mei`",
+      "`mei42`"
+    ],
+    "answer": [
+      0,
+      2,
+      3
+    ],
+    "explanation": "The pattern is satisfied by one allowed character at the start, and nothing checks the rest, so three of the values slip through. `mei42` is accepted rightly, and the values starting with `<` or a capital letter are refused. `re.fullmatch` tests the whole string."
+  },
+  {
+    "id": 3,
+    "kind": "multi",
+    "difficulty": 1,
+    "text": "A web application fails while handling a request. Which of these should be kept out of the error page shown to the visitor?",
+    "options": [
+      "The stack trace, with file paths and line numbers",
+      "A short apology with a reference number that support staff can look up in the server's log",
+      "The database server's host name and version",
+      "The HTTP status code 500",
+      "The text of the SQL statement that failed"
+    ],
+    "answer": [
+      0,
+      2,
+      4
+    ],
+    "explanation": "Traces, queries and server details tell an attacker how the application is built and where to aim. A reference number lets staff find the full details in the log without showing them to the visitor."
+  },
+  {
+    "id": 4,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "A diagnostics page runs the line below on a Linux server, with `host` taken from a form. Which of these values of `host` make the shell run the `id` command as well, whether or not the ping gets a reply?\n```python\nos.system(\"ping -c 1 \" + host)\n```",
+    "options": [
+      "`192.0.2.7; id`",
+      "`$(id)`",
+      "`router.example`",
+      "`192.0.2.7 | id`",
+      "`192.0.2.7 & id`",
+      "`192.0.2.7 -c 20`"
+    ],
+    "answer": [
+      0,
+      1,
+      3,
+      4
+    ],
+    "explanation": "`;`, `&` and `|` each start a second command whatever becomes of `ping`, and `$(...)` runs its contents before `ping` starts. `-c 20` only gives `ping` another option, and a plain host name contains nothing for the shell to act on."
+  },
+  {
+    "id": 5,
+    "kind": "multi",
+    "difficulty": 1,
+    "text": "Which of these are sound practices for the session id that a site gives a user's browser at login?",
+    "options": [
+      "A new id is issued at login, replacing any id the browser held before",
+      "It is carried in the page address, so that it survives when cookies are blocked",
+      "It is built from the user's account number and the login time, so that support staff can read it",
+      "The server discards it when the user logs out",
+      "It is produced by a cryptographically secure random number generator"
+    ],
+    "answer": [
+      0,
+      3,
+      4
+    ],
+    "explanation": "An id must be unguessable, must change at login so that an id planted earlier is useless, and must die at logout. An id in the address leaks through history and logs, and an id built from known values can be worked out."
+  },
+  {
+    "id": 6,
+    "kind": "multi",
+    "difficulty": 3,
+    "text": "A quantity field must contain only the ASCII digits `0` to `9`. Which of these Python strings does the check below accept although they contain something else?\n```python\nimport re\n\ndef ok(s):\n    return re.match(r\"^\\d+$\", s) is not None\n```",
+    "options": [
+      "`\"42\"`",
+      "`\"42\\n\"`, the digits followed by a newline",
+      "`\"42 \"`, the digits followed by a space",
+      "`\"4.2\"`",
+      "`\"\\u0664\\u0662\"`, two Arabic-Indic digits",
+      "`\"-42\"`"
+    ],
+    "answer": [
+      1,
+      4
+    ],
+    "explanation": "`$` also matches just before a newline that ends the string, and in a text pattern `\\d` matches the decimal digits of every script. `re.fullmatch(r\"[0-9]+\", s)` accepts ASCII digits and nothing else."
+  },
+  {
+    "id": 7,
+    "kind": "multi",
+    "difficulty": 3,
+    "text": "Farida is signed in to `bank.example`, whose session cookie is set with `SameSite=Lax`. She opens a page on `evil.example`. On which of these requests to `bank.example` does her browser leave the session cookie out?",
+    "options": [
+      "A request made by a script that was injected into a page of `bank.example` itself",
+      "A form on the evil page that submits itself with `method=\"POST\"` to `/transfer`",
+      "An ordinary link on the evil page to `https://bank.example/transfer?to=77`, which she clicks",
+      "An `<img>` on the evil page whose `src` is `https://bank.example/transfer?to=77`",
+      "A `fetch` call from the evil page's script to `https://bank.example/api/balance` with `credentials: \"include\"`"
+    ],
+    "answer": [
+      1,
+      3,
+      4
+    ],
+    "explanation": "`Lax` sends the cookie on requests from the site's own pages and on top-level navigations that use a safe method, such as a clicked link. It withholds the cookie from cross-site form posts, images and `fetch` calls, which is why a state-changing action must never answer to GET."
+  },
+  {
+    "id": 8,
+    "kind": "multi",
+    "difficulty": 3,
+    "text": "To fix a command injection, Ioana replaces a shell call with the line below, which starts `ping` directly, with no shell. `host` still comes from a form. Which of these statements are true?\n```python\nsubprocess.run([\"ping\", \"-c\", \"1\", host])\n```",
+    "options": [
+      "Refusing every `host` for which `ipaddress.ip_address(host)` raises an error would also keep `-f` out",
+      "With `host` set to `192.0.2.7; id`, the `id` command is not run",
+      "The whole of `host`, spaces included, reaches `ping` as one argument",
+      "The characters `|` and `&&` in `host` still chain commands",
+      "A value that starts with `-`, such as `-f`, can still be read by `ping` as an option"
+    ],
+    "answer": [
+      0,
+      1,
+      2,
+      4
+    ],
+    "explanation": "With no shell, nothing splits the value or gives `;`, `|` or `&&` a meaning: it is handed to `ping` whole. `ping` itself still treats an argument that begins with `-` as an option, so the value should also be checked, and `-f` is not an IP address."
+  },
+  {
+    "id": 9,
+    "kind": "multi",
+    "difficulty": 1,
+    "text": "Addresses of pages end up in browser history, in server access logs and, often, in the `Referer` header sent to other sites. Which of these values should therefore never be placed in the query string of an address?",
+    "options": [
+      "The column by which a table is sorted",
+      "A session id",
+      "The page number of a search result",
+      "An API key",
+      "The language the page should be shown in",
+      "A password"
+    ],
+    "answer": [
+      1,
+      3,
+      5
+    ],
+    "explanation": "Anything in an address is recorded in several places outside the site's control, so secrets that grant access must travel in a cookie, a header or a request body. Page numbers, languages and sort orders are not secrets."
+  },
+  {
+    "id": 10,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "A comment is refused only when the test below is true; otherwise it is written into the page unchanged. Which of these comments are accepted and then run script in a reader's browser?\n```python\ndef refused(comment):\n    return \"<script\" in comment\n```",
+    "options": [
+      "`<b>alert(1)</b>`",
+      "`<SCRIPT>alert(1)</SCRIPT>`",
+      "`<img src=x onerror=alert(1)>`",
+      "`<script >alert(1)</script >`",
+      "`&lt;script&gt;alert(1)&lt;/script&gt;`",
+      "`<svg onload=alert(1)>`"
+    ],
+    "answer": [
+      1,
+      2,
+      5
+    ],
+    "explanation": "Tag names are not case-sensitive in HTML, and event-handler attributes run script with no `<script>` tag at all. The lowercase tag is refused, the entity-encoded one is shown as text, and bold text runs nothing."
+  }
+]

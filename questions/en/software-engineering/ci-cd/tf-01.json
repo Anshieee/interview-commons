@@ -1,0 +1,66 @@
+[
+  {
+    "id": 1,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "Rolling back and rolling forward mean the same thing: both put the previous version back into production.",
+    "answer": false,
+    "explanation": "Rolling back restores the previous version. Rolling forward leaves the faulty release in place and ships a new version that fixes it."
+  },
+  {
+    "id": 2,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "An idempotent deployment script may leave the system in a different end state each time it is run again.",
+    "answer": false,
+    "explanation": "Idempotent means that running it once or many times gives the same end state. That is what makes it safe to re-run a deployment that failed halfway."
+  },
+  {
+    "id": 3,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "Turning a feature flag on or off requires building and deploying the application again.",
+    "answer": false,
+    "explanation": "A flag is read at run time, from configuration or a flag service. That is its point: the code is deployed once and the feature is released or withdrawn later without a new deployment."
+  },
+  {
+    "id": 4,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "During a rolling update, old and new versions of the application serve requests at the same time.",
+    "answer": true,
+    "explanation": "Instances are replaced a few at a time, so until the last one is replaced the two versions run side by side."
+  },
+  {
+    "id": 5,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "In a blue-green deployment the new version is started in a second, idle copy of production; the release is a switch of traffic to it, and rolling back is switching the traffic back.",
+    "answer": true,
+    "explanation": "Only one of the two environments is live at a time. Because the old one is left intact, going back is fast."
+  },
+  {
+    "id": 6,
+    "kind": "tf",
+    "difficulty": 1,
+    "text": "In a canary release the new version is given to all users at once.",
+    "answer": false,
+    "explanation": "A canary sends the new version to a small share of users first, watches its error rates and metrics, and widens the share only if it looks healthy."
+  },
+  {
+    "id": 7,
+    "kind": "tf",
+    "difficulty": 3,
+    "text": "A service runs 10 identical instances, each able to handle 150 requests a second, and its peak load is 1,150 requests a second. A rolling update that takes 2 instances out at a time, adding no extra ones, can still carry the peak load.",
+    "answer": true,
+    "explanation": "With 2 instances out, 8 remain, and 8 x 150 = 1,200 requests a second, which is above the peak of 1,150."
+  },
+  {
+    "id": 8,
+    "kind": "tf",
+    "difficulty": 3,
+    "text": "A pipeline builds in 12 minutes and then runs tests that take 40 minutes on one runner. Splitting the tests evenly over 4 parallel runners, and ignoring start-up overhead, brings the whole pipeline to about 22 minutes.",
+    "answer": true,
+    "explanation": "The tests take 40 / 4 = 10 minutes of wall-clock time in parallel, and the build still takes 12, so 12 + 10 = 22 minutes."
+  }
+]

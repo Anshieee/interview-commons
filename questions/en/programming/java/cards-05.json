@@ -1,0 +1,72 @@
+[
+  {
+    "id": 1,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "Why is Java called platform independent?",
+    "explanation": "The Java compiler does not produce machine code for one processor; it produces bytecode in .class files. That bytecode runs on a Java Virtual Machine, which interprets it or compiles it to native code at run time for whatever system it is on. So the same compiled program can run on Windows, Linux or macOS as long as a JVM is installed, which is the idea of write once, run anywhere. The JVM itself is platform specific, and a program can still lose portability if it relies on things like hard-coded file paths or native libraries."
+  },
+  {
+    "id": 2,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "Explain to a junior the difference between a static field and an instance field in Java, using a counter of created objects as the example.",
+    "explanation": "An instance field belongs to each object, so every object gets its own copy; a static field belongs to the class, so there is exactly one copy shared by all objects. Suppose class Student has a static int count and the constructor does count++. After creating three students, Student.count is 3, because all three constructors increased the same variable, while each student's name field is still separate. If count were an instance field, every student would show 1, because each object would increment its own copy. The pitfall is using static fields for data that should belong to one user or one request: in a web server all threads share that single copy, so values leak between users and updates can race."
+  },
+  {
+    "id": 3,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "In Java, would you use ArrayDeque or LinkedList as a queue or a stack, and why?",
+    "explanation": "I would normally use ArrayDeque. It stores elements in a circular array that grows when full, so adding and removing at either end is amortized O(1) without creating an object for every element, which means less memory and less work for the garbage collector. LinkedList creates a node object with two links for every element, so a queue of a million items costs tens of megabytes more and walks scattered memory. The Java documentation itself says ArrayDeque is likely to be faster than Stack as a stack and faster than LinkedList as a queue. LinkedList is still the choice when you must store null elements, which ArrayDeque refuses, or when you need to remove elements from the middle while iterating, since its iterator can unlink a node in O(1)."
+  },
+  {
+    "id": 4,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "In Java, is marking a counter volatile enough to make count++ thread-safe? Compare volatile with AtomicInteger and synchronized.",
+    "explanation": "No. Volatile guarantees visibility and ordering: every read sees the latest written value, and writes are not reordered across it, so it is fine for a simple stop flag that one thread sets and others read. But count++ is still a read, an add and a write, and two threads can read the same value and both write back the same result, losing an update. AtomicInteger makes the increment a single atomic operation using compare-and-swap, which fixes the counter with no locking. Synchronized makes the whole block mutually exclusive and also gives visibility, which is needed when several fields must change together. So volatile for flags, atomics for single counters, and locks for compound updates."
+  },
+  {
+    "id": 5,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "Java arrays are covariant but generics are invariant. What does that mean, and what problem does each choice cause or prevent?",
+    "explanation": "Covariant arrays mean a String[] is also an Object[], so you can write Object[] arr = new String[2]. But then arr[0] = 42 compiles, and the JVM must check every store at runtime and throws ArrayStoreException. Generics were designed to be invariant, so a List<String> is not a List<Object>, and the same mistake is caught by the compiler instead of at runtime. When you do need flexibility you use wildcards: List<? extends Number> for reading and List<? super Integer> for writing. So arrays trade type safety for convenience, while generics push the check to compile time."
+  },
+  {
+    "id": 6,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "What are generics in Java, and what is type erasure?",
+    "explanation": "Generics let a class or method take a type as a parameter, as in List<String>, so the compiler checks types and you no longer need casts when reading items back. Java implements them by type erasure: the compiler checks the generic types, then removes them, replacing them with Object or the declared bound and inserting casts where needed. As a result, List<String> and List<Integer> are the same class at run time, and the JVM does not know the type argument. That is why you cannot write new T(), cannot test instanceof List<String>, cannot easily create a generic array, and must use Integer rather than int as a type argument."
+  },
+  {
+    "id": 7,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is a monitor, and how does Java's synchronized keyword implement it?",
+    "explanation": "A monitor is a synchronisation construct that bundles shared data with a lock and condition waiting, so that only one thread at a time can be active inside it. In Java every object has a built-in monitor: a synchronized method or block acquires the object's lock on entry and releases it on exit, even if an exception is thrown. Inside, a thread can call wait to release the lock and sleep until another thread calls notify or notifyAll on the same object. This is safer than handling a separate mutex by hand, because forgetting to unlock is impossible. Its limitations are only one condition queue per object and no timeout on acquiring the lock, which is why java.util.concurrent offers ReentrantLock with multiple Condition objects."
+  },
+  {
+    "id": 8,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "A Java method returns null when no user is found, and NullPointerExceptions keep appearing far away from that method. How would you redesign it?",
+    "explanation": "The trouble with returning null is that nothing in the signature warns the caller, so a missing check crashes later in unrelated code. One design is to return Optional of User, which makes absence part of the type and pushes the caller to choose a default with orElse or to handle it with ifPresent. Another is to throw a specific exception such as UserNotFoundException when absence is truly an error for the caller. For collections, return an empty list instead of null, so callers can simply loop. Optional should be used for return values rather than fields or parameters, since it adds an object and is not serializable."
+  },
+  {
+    "id": 9,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "For a counter that many threads increment in Java, would you use AtomicInteger or a synchronized method, and when is neither enough?",
+    "explanation": "AtomicInteger uses a hardware compare-and-swap instruction, so incrementAndGet updates the value safely without taking a lock, and it is usually faster than synchronized when contention is moderate. A synchronized method takes a lock, which is heavier, but it can protect several fields at once, which an atomic cannot. For example, if you must update a count and a total together so they always match, two separate atomics can be seen half-updated by another thread, so you need a lock around both. Under very heavy contention, with dozens of threads hammering one counter, the compare-and-swap keeps failing and retrying, and LongAdder is better because it spreads the count over several cells and adds them up when read. So I use AtomicInteger for a single value, LongAdder for a very hot statistic, and a lock when several values must change together."
+  },
+  {
+    "id": 10,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What does the final keyword mean when it is applied to a variable, a method and a class in Java?",
+    "explanation": "A final variable can be assigned only once, so a final primitive becomes a constant. For a final reference, the variable cannot be pointed to another object, but the object it points to can still be changed, which surprises many beginners. A final method cannot be overridden by a subclass, which protects behaviour the class relies on. A final class cannot be extended at all; String is a well-known example, which helps keep strings immutable and safe."
+  }
+]

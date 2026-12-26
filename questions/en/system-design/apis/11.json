@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Oksana's chat app must send messages, typing signals and read marks in both directions with very little delay. Which transport fits best?",
+    "options": [
+      "Server-Sent Events: a long-lived stream from the server to the client only",
+      "Short polling: the client asks every few seconds",
+      "A WebSocket: one long-lived connection that carries data both ways",
+      "Webhooks: the server calls an address hosted on each phone"
+    ],
+    "answer": 2,
+    "explanation": "Chat needs both sides to send at any moment, which is what a WebSocket gives. Server-Sent Events flow one way, polling adds delay and empty requests, and a phone cannot host an address for the server to call."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Users of Nilufar's chat app send 5 MB photos. Chat messages travel over one WebSocket per phone. How should a photo be sent?",
+    "options": [
+      "Encoded as base64 text and placed inside the chat message like any other text",
+      "Sent as one binary frame over the WebSocket, and stored in the message table as it is",
+      "Cut into 500 small chat messages, and put together again on the other phone",
+      "Uploaded to object storage over HTTP, with a small chat message giving its address"
+    ],
+    "answer": 3,
+    "explanation": "Keeping the bytes out of the chat path leaves the socket free for messages, lets the upload resume by itself, and lets a CDN serve the photo. Base64 makes the photo a third bigger, a 5 MB frame holds up every other message on the socket, and 500 pieces must all arrive in order."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Vusi's service allows uploads of up to 5 MB, sent straight from the browser to object storage with a signed address. Where must the 5 MB limit be enforced?",
+    "options": [
+      "In a nightly job, which finds and deletes any stored file over the limit",
+      "In the API's documentation and terms of use, which tell developers what the limit is",
+      "In the signed permission that the server issues, so that storage refuses a larger body",
+      "In the page's script, which checks the file's size before any byte is sent"
+    ],
+    "answer": 2,
+    "explanation": "Only a check that the uploader cannot switch off counts, and the signed permission is made by the server and enforced by storage. A script in the page can be bypassed, documentation is advice, and a nightly job acts after the space and traffic have been used."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "500,000 buyers wait in Hoku's ticket queue, and each browser calls `GET /queue/position` once a second: 500,000 requests per second for a number that changes slowly. What is the best design?",
+    "options": [
+      "Each browser stops asking, and retries the checkout request until it gets in",
+      "Each reply says when to ask next: a minute at the back, a few seconds near the front",
+      "Each browser asks 10 times a second, so that nobody can miss a turn at the front",
+      "Each browser reloads the whole waiting page every 2 seconds to show the latest position"
+    ],
+    "answer": 1,
+    "explanation": "Letting the server set the interval cuts the load to what the information is worth: someone 20 minutes from the front loses nothing by asking once a minute. Reloading pages is heavier than the small call, hammering checkout attacks the very system the queue protects, and faster polling multiplies the load by ten."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Gustavo's game client sends `POST /scores` with the final score, and forged scores now top the leaderboard. Which defence really works?",
+    "options": [
+      "The server works out the score from game events that it has checked itself",
+      "The endpoint is renamed and left out of the public documentation",
+      "Each request is signed with a secret key built into the app",
+      "The score travels over HTTPS, so that it cannot be changed on the way"
+    ],
+    "answer": 0,
+    "explanation": "The cheat controls the client, so nothing the client reports can be trusted, and only a score the server computes is safe. HTTPS protects the journey and not the sender's honesty, a key inside the app can be extracted, and a hidden address is soon found."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A phone gives up on a request to Isla's booking API after 2 seconds. The request passes from the gateway to the booking service and on to the pricing service, each with its own 10-second timeout, so pricing often works for 8 more seconds on a request nobody is waiting for. Which design stops the waste?",
+    "options": [
+      "Give the pricing service a longer timeout than the gateway, so that it always finishes",
+      "Send a deadline with the request, and have each service stop work once it has passed",
+      "Raise the phone's limit to 30 seconds, so that it outlasts all three services",
+      "Have each service repeat its call to the next one whenever its own caller gives up"
+    ],
+    "answer": 1,
+    "explanation": "A deadline passed down the chain tells every service how long its answer is still wanted, so work stops when the caller has gone. Longer timeouts downstream and repeated calls add wasted work, and a 30-second limit makes the user wait where the services should stop."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Customers of Cyrus's SMS service want to know when each message is delivered, which takes anything from 2 seconds to several minutes. Today they call `GET /messages/{id}` every 5 seconds for every message. What is the better API design?",
+    "options": [
+      "Let customers register an address, and send it a signed event on each status change",
+      "Keep the sending request open, and reply only once the message has been delivered to the phone",
+      "Have customers call `GET /messages/{id}` every second, so that they hear sooner",
+      "Email each customer a full list of the delivered messages once a day"
+    ],
+    "answer": 0,
+    "explanation": "A webhook sends exactly one call per change, at the moment it happens, and the signature proves where it came from. Holding requests open ties up connections for minutes, faster polling multiplies wasted calls, and a daily email is far too late."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Soo-ah's chat server numbers the messages of each conversation 1, 2, 3 and so on. A phone that has received everything up to number 4,812 loses its connection for 3 minutes, and 40 messages arrive meanwhile. What should happen when it reconnects?",
+    "options": [
+      "The server sends the whole conversation again from message 1, and the phone discards what it had",
+      "The server sends the 20 most recent messages, as it does at every reconnect",
+      "The server sends only the messages that arrive from now on",
+      "The phone reports 4,812 as its last number, and the server sends everything after it"
+    ],
+    "answer": 3,
+    "explanation": "The last number received is all the server needs to send exactly the 40 missing messages, 4,813 to 4,852. Sending everything wastes data, sending only new arrivals loses all 40, and a fixed 20 loses the first 20 of them."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Reza's upload API receives a file in 8 MB parts. What is the best way for the server to confirm that a part arrived exactly as it was sent?",
+    "options": [
+      "The client sends a checksum of the part, and the server compares it with its own",
+      "The server checks that the part begins with the right file-type marker",
+      "The server checks that the part's number is the very next one that it is expecting",
+      "The server checks that the part is exactly 8 MB long, to the byte"
+    ],
+    "answer": 0,
+    "explanation": "A checksum changes if any byte changes, so matching values show that the content is the same. Length and part number say nothing about the bytes inside, and only the first part of a file begins with a file-type marker."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Tariq's feed screen shows 20 posts, each with its author's name. The app makes 1 call for the list of post ids, then 1 call per post and 1 call per author, one after another, at about 150 ms each on a mobile network. What is the delay, and what is the best fix?",
+    "options": [
+      "About 3 seconds; one endpoint that returns the 20 posts with the authors' names included",
+      "About 6 seconds; a faster database behind the same calls",
+      "About 6 seconds; a screen that shows 40 posts at a time",
+      "About 6 seconds; one endpoint that returns the 20 posts with the authors' names included"
+    ],
+    "answer": 3,
+    "explanation": "There are 1 + 20 + 20 = 41 calls, and 41 × 150 ms ≈ 6.2 seconds, nearly all of it network round trips. One call that returns everything the screen needs removes 40 of them; a faster database hardly changes the round-trip time, and a bigger screen needs 81 calls."
+  }
+]

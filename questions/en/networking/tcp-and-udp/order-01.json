@@ -1,0 +1,128 @@
+[
+  {
+    "id": 1,
+    "kind": "order",
+    "difficulty": 3,
+    "text": "Reading a TCP segment from its first byte, where do these header fields come? Put them in order, first to last.",
+    "options": [
+      "Source port",
+      "Destination port",
+      "Sequence number",
+      "Acknowledgement number",
+      "Window size",
+      "Checksum"
+    ],
+    "explanation": "The TCP header begins with the two 16-bit ports, then the 32-bit sequence and acknowledgement numbers, then the header length and flags, the window size, the checksum and the urgent pointer."
+  },
+  {
+    "id": 2,
+    "kind": "order",
+    "difficulty": 2,
+    "text": "A receiving application reads slowly while a fast sender keeps transmitting. Put the events of TCP flow control in order, first to last.",
+    "options": [
+      "The receiver's buffer fills up",
+      "The receiver advertises a window of zero",
+      "The sender stops sending data and sends only small window probes",
+      "The application reads from the buffer and frees space",
+      "The receiver advertises a window larger than zero and the sender resumes"
+    ],
+    "explanation": "The advertised window is the free space in the receiver's buffer. When it reaches zero the sender must pause, probing now and then, until the application has read some data and a larger window is advertised."
+  },
+  {
+    "id": 3,
+    "kind": "order",
+    "difficulty": 2,
+    "text": "Sofia writes a simple TCP server that handles one client and then exits. Put the socket calls in the order her program makes them, first to last.",
+    "options": [
+      "`socket()`",
+      "`bind()`",
+      "`listen()`",
+      "`accept()`",
+      "`recv()`",
+      "`close()`"
+    ],
+    "explanation": "The server creates a socket, binds it to a port, marks it as listening, accepts a connection, reads from it and finally closes it."
+  },
+  {
+    "id": 4,
+    "kind": "order",
+    "difficulty": 1,
+    "text": "Chidi's program tries to connect to TCP port 8080 on a server where no program is listening on that port. Put what happens in order, first to last.",
+    "options": [
+      "The client sends a SYN segment to port 8080",
+      "The server's TCP answers with a RST segment",
+      "The client's connect call fails with 'connection refused'"
+    ],
+    "explanation": "A SYN to a port with no listener is answered with a reset, and the client's TCP reports that reset to the program as a refused connection."
+  },
+  {
+    "id": 5,
+    "kind": "order",
+    "difficulty": 1,
+    "text": "A command-line tool opens a TCP connection, sends one request and reads one reply. Which calls does it make on its socket, and in what order? Put them first to last.",
+    "options": [
+      "`socket()`",
+      "`connect()`",
+      "`send()`",
+      "`recv()`",
+      "`close()`"
+    ],
+    "explanation": "A client needs no bind or listen: it creates a socket, connects to the server, sends, receives and closes."
+  },
+  {
+    "id": 6,
+    "kind": "order",
+    "difficulty": 2,
+    "text": "A sender transmits segments 1 to 5 back to back, and segment 2 is lost in the network. Put the events of fast retransmit in order, first to last.",
+    "options": [
+      "Segment 1 arrives and is acknowledged",
+      "Segments 3, 4 and 5 arrive, and the receiver answers each with a duplicate ACK that asks for segment 2",
+      "The third duplicate ACK reaches the sender",
+      "The sender retransmits segment 2 without waiting for its timer",
+      "The receiver sends one cumulative ACK that covers segments 1 to 5"
+    ],
+    "explanation": "Every segment that arrives after a gap triggers a duplicate ACK for the missing one. Three duplicates are taken as a sign of loss, so the sender retransmits at once, and the receiver can then acknowledge everything it has stored."
+  },
+  {
+    "id": 7,
+    "kind": "order",
+    "difficulty": 2,
+    "text": "A receiver has delivered every byte up to 3,999. Four 400-byte segments then arrive, with sequence numbers 4,800, 4,000, 5,200 and 4,400 in that order of arrival. Put the segments in the order their data is handed to the application, first to last.",
+    "options": [
+      "The segment with sequence number 4,000",
+      "The segment with sequence number 4,400",
+      "The segment with sequence number 4,800",
+      "The segment with sequence number 5,200"
+    ],
+    "explanation": "TCP hands data to the application in sequence-number order, whatever the order of arrival. The segment at 4,800 is held in the buffer until 4,000 and 4,400 have filled the gap before it."
+  },
+  {
+    "id": 8,
+    "kind": "order",
+    "difficulty": 3,
+    "text": "A TCP Reno sender starts with a congestion window of 1 MSS and a slow-start threshold of 8 MSS. Nothing is lost until the window is 10 MSS, when three duplicate ACKs arrive. Put the stages of the transfer in order, first to last.",
+    "options": [
+      "The window doubles every round trip: 1, 2, 4 MSS",
+      "The window reaches 8 MSS, the threshold, and slow start ends",
+      "The window grows by 1 MSS per round trip: 9, 10 MSS",
+      "Three duplicate ACKs arrive and the missing segment is retransmitted",
+      "The threshold and the window are set to 5 MSS and linear growth resumes"
+    ],
+    "explanation": "Slow start doubles the window up to the threshold of 8, then congestion avoidance adds 1 MSS per round trip. On three duplicate ACKs Reno halves the window, 10 / 2 = 5 MSS, and carries on in congestion avoidance."
+  },
+  {
+    "id": 9,
+    "kind": "order",
+    "difficulty": 3,
+    "text": "A client picks 100 as its initial sequence number and a server picks 700. After the handshake the client sends 50 bytes, the server answers with 200 bytes, and the client acknowledges them. Put the six segments in order, first to last.",
+    "options": [
+      "SYN, sequence 100",
+      "SYN-ACK, sequence 700, acknowledgement 101",
+      "ACK with no data, sequence 101, acknowledgement 701",
+      "50 bytes of data, sequence 101, acknowledgement 701",
+      "200 bytes of data, sequence 701, acknowledgement 151",
+      "ACK with no data, sequence 151, acknowledgement 901"
+    ],
+    "explanation": "Each SYN uses up one sequence number, so data starts at 101 and 701. The client's 50 bytes are acknowledged with 101 + 50 = 151, and the server's 200 bytes with 701 + 200 = 901."
+  }
+]

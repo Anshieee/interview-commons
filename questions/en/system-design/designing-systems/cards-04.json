@@ -1,0 +1,72 @@
+[
+  {
+    "id": 1,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Should a cache entry be refreshed by a fixed TTL or by explicit invalidation when the data changes?",
+    "explanation": "With a TTL, every entry simply expires after a set time, such as five minutes, so the code is simple and the cache heals itself even if something is missed, but users can see old data for up to that long. With explicit invalidation, the code that changes the data also deletes or updates the cache entry, so users see the change almost immediately. The cost is that you must find every place that changes the data, including admin scripts and other services, and one missed path leaves stale data forever. In practice most systems combine both: invalidate on change for freshness, and keep a TTL as a safety net. How long a TTL you can accept depends on the data, for example seconds for prices and hours for a list of categories."
+  },
+  {
+    "id": 2,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "What is a cache key at a CDN, and how can query strings or cookies ruin the hit rate?",
+    "explanation": "A CDN decides whether two requests can share a stored response by comparing their cache key, which by default is usually the host, the path and the full query string. If marketing links add tracking parameters like utm_source, every variation becomes a separate key, so the CDN keeps missing and forwards traffic to the origin even though the content is identical. Including cookies in the key is even worse, because every user has a different session cookie and the hit rate drops close to zero. The fix is to configure the key to ignore parameters and cookies that do not change the response, and to sort or normalise the rest. You can measure the effect by watching the CDN's hit ratio and the origin's request count before and after the change."
+  },
+  {
+    "id": 3,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is the difference between vertical and horizontal scaling?",
+    "explanation": "Vertical scaling means giving one machine more CPU, memory or disk; it is simple and needs no code changes. Its limits are that hardware only grows so far, large machines become expensive, and the single machine remains a point of failure. Horizontal scaling means adding more machines and spreading the load across them, which can grow much further and survives the loss of one machine. The cost is complexity: the application must be stateless or share state, and data must be replicated or split, which is why web servers are usually scaled horizontally while databases are often scaled vertically first."
+  },
+  {
+    "id": 4,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "A scheduled job that sends a daily report runs on all three servers of a cluster, so users get three emails. How would you fix it?",
+    "explanation": "The problem is that each server has its own scheduler and none knows about the others. One fix is to run scheduled jobs in a single dedicated place, such as a separate scheduler service or the platform's cron job feature, instead of inside every web server. Another is to let all servers try, but have each one first take a lock, for example by inserting a row for today's run with a unique constraint, so only the first succeeds and the others skip. The job itself should still be idempotent, for example by recording that today's report was sent, because a lock with a timeout or a retry can still lead to a second attempt. Leader election is a more general version of the same idea."
+  },
+  {
+    "id": 5,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "Should users' photo uploads pass through your API server or go straight to object storage with a presigned URL?",
+    "explanation": "If uploads go through the API server, it can check the file before saving it, but every byte passes through your application, which ties up workers and memory for slow mobile uploads and doubles the bandwidth you pay for. With a presigned URL, the API checks that the user may upload, then returns a short-lived URL that allows one PUT of one object to storage such as S3, and the phone uploads directly there. This scales almost without limit and keeps your servers free, which matters for large files on weak connections. The cost is that the file reaches storage before you have checked it, so you limit the size and type in the signed policy, and run a background job to scan and resize it. The client then tells the API the upload is complete, and only then does the photo become visible."
+  },
+  {
+    "id": 6,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Explain strong and eventual consistency to a junior developer with an everyday example.",
+    "explanation": "Strong consistency means that once a write succeeds, every later read anywhere returns that new value. Eventual consistency means copies may disagree for a short time, but if writes stop they all converge to the same value. A bank balance needs strong consistency: if you withdraw USD 5,000 at one ATM, another ATM must not still show the old balance and let you withdraw it again. The like count on a post can be eventually consistent: if one friend sees 101 likes and another sees 100 for a second, nothing bad happens. The reason we accept eventual consistency at all is cost, because strong consistency needs replicas to coordinate on every write, which adds latency and can block writes during a network split."
+  },
+  {
+    "id": 7,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Explain to a junior what a cold cache is, and why restarting a whole cache cluster at once can take down the database.",
+    "explanation": "A cold cache is one that has just started and holds nothing, so every request misses and goes to the database. Suppose the cache normally answers 95 percent of 20,000 reads a second, so the database only sees about 1,000. If all cache nodes restart together, the database suddenly receives all 20,000 reads, twenty times its usual load, and it may slow down so much that requests time out and nothing gets cached. The safer options are to restart cache nodes one at a time so only a slice of keys is cold, to warm a new cache by loading the most popular keys before sending traffic to it, or to use a cache that saves its data to disk. The lesson is that once a system depends on a high hit rate, the cache is no longer optional, and its capacity plan must cover the cold case."
+  },
+  {
+    "id": 8,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Users upload videos of up to 2 GB through your API, and uploads often time out or fail halfway on weak connections. How would you redesign the upload?",
+    "explanation": "I would stop passing the file through the application server at all. The API gives the client a short-lived pre-signed URL, and the client uploads straight to object storage such as S3, which is built for large files and frees the app servers from holding long connections. For weak connections I would use multipart or resumable upload, where the file is sent in chunks of a few megabytes and only the failed chunks are retried, so a drop at 90 percent does not start everything again. When the upload completes, the storage sends an event or the client calls the API to confirm, and processing such as transcoding runs in a background job. The cost is a more complex client and the need to clean up abandoned partial uploads."
+  },
+  {
+    "id": 9,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "A news site built as a client-rendered single-page app shows a blank screen for several seconds on cheap phones, and search engines index it poorly. Which rendering approach would you choose, and what does it cost?",
+    "explanation": "With client-side rendering the browser must download, parse and run a large JavaScript bundle before anything appears, which is slow on cheap phones. For a news site I would move to server-side rendering or static generation, where the server sends ready HTML, so the article text appears quickly and crawlers can read it easily. Static generation with regeneration on publish is cheapest to serve and can be cached on a CDN, while server-side rendering suits pages that change per request. The cost is server work on each render, more complex infrastructure, and a hydration step where the client JavaScript takes over the page, which can still delay interactivity if the bundle stays large. So I would also shrink the JavaScript, since sending HTML alone does not fix a heavy bundle."
+  },
+  {
+    "id": 10,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "How would you design a URL shortener?",
+    "explanation": "First clarify the requirements: create a short code for a long URL and redirect quickly, knowing that reads far outnumber writes. For the code, encode a unique numeric id in base 62 (digits plus lower and upper case letters), or generate random characters and check for collisions; seven base-62 characters already give about 3.5 trillion codes. Store the mapping from code to URL in a table indexed by the code, and on a visit look it up and answer with a redirect, using 302 rather than a permanent 301 if you want to count every click, since browsers cache 301 responses. To scale, keep the application servers stateless, cache popular codes in memory, and add database read replicas."
+  }
+]

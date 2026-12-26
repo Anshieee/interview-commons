@@ -1,0 +1,89 @@
+[
+  {
+    "id": 1,
+    "kind": "num",
+    "difficulty": 1,
+    "text": "A router must unpack a frame as far as the IP header to forward the packet inside. Counting the physical layer as 1, what is the number of the highest OSI layer it reads?",
+    "answer": 3,
+    "explanation": "IP belongs to the network layer, which is layer 3: physical is 1 and data link is 2."
+  },
+  {
+    "id": 2,
+    "kind": "num",
+    "difficulty": 2,
+    "text": "A 30 MB file (1 MB = 1,000,000 bytes) travels over a path of three links with rates of 100, 8 and 40 Mbit/s. Ignoring headers and delays, how many seconds does the transfer take?",
+    "answer": 30,
+    "unit": "s",
+    "explanation": "The slowest link, 8 Mbit/s, sets the pace. The file is 30 × 8 = 240 Mbit, and 240 ÷ 8 = 30 s."
+  },
+  {
+    "id": 3,
+    "kind": "num",
+    "difficulty": 3,
+    "text": "A router has to send an IPv4 packet made of a 20-byte header and 2,400 bytes of data onto a link whose MTU is 800 bytes. Each fragment gets its own 20-byte header, and every fragment except the last holds a multiple of 8 bytes of data. How many fragments does the router produce?",
+    "answer": 4,
+    "unit": "fragments",
+    "explanation": "A fragment has room for 800 - 20 = 780 bytes, cut down to 776, the nearest multiple of 8 below. Three fragments carry 3 × 776 = 2,328 bytes and a fourth carries the last 72."
+  },
+  {
+    "id": 4,
+    "kind": "num",
+    "difficulty": 2,
+    "text": "A probe packet leaves a host with TTL 5 toward a server that is 12 routers away. How many routers forward the packet before one discards it?",
+    "answer": 4,
+    "unit": "routers",
+    "explanation": "Each router takes 1 off the TTL. The first four pass the packet on with TTL 4, 3, 2 and 1; the fifth brings it to 0 and discards it."
+  },
+  {
+    "id": 5,
+    "kind": "num",
+    "difficulty": 1,
+    "text": "How many bits do the source address and destination address fields of an IPv6 header take up together?",
+    "answer": 256,
+    "unit": "bits",
+    "explanation": "Each IPv6 address is 128 bits, so the two fields take 256 bits, which is 32 of the header's 40 bytes."
+  },
+  {
+    "id": 6,
+    "kind": "num",
+    "difficulty": 1,
+    "text": "The largest standard Ethernet frame is 1,518 bytes, counted from the destination address to the frame check sequence. An 802.1Q VLAN tag adds 4 bytes. How long, in bytes, is the largest tagged frame?",
+    "answer": 1522,
+    "unit": "bytes",
+    "explanation": "The tag is put in after the source address and the payload limit stays the same: 1,518 + 4 = 1,522 bytes."
+  },
+  {
+    "id": 7,
+    "kind": "num",
+    "difficulty": 1,
+    "text": "The Time to Live field of an IPv4 header is 8 bits long. What is the largest value it can hold?",
+    "answer": 255,
+    "explanation": "Eight bits hold the values 0 to $2^8 - 1 = 255$."
+  },
+  {
+    "id": 8,
+    "kind": "num",
+    "difficulty": 1,
+    "text": "How many layers of the OSI model lie above the transport layer?",
+    "answer": 3,
+    "unit": "layers",
+    "explanation": "The session, presentation and application layers (5, 6 and 7) sit above the transport layer (4)."
+  },
+  {
+    "id": 9,
+    "kind": "num",
+    "difficulty": 2,
+    "text": "A fragment's Fragment Offset field holds 185, and the field counts in units of 8 bytes. At which byte position of the original datagram's data does this fragment's data begin, counting the first byte as position 0?",
+    "answer": 1480,
+    "explanation": "185 × 8 = 1,480: this fragment follows one that carried 1,480 bytes of data."
+  },
+  {
+    "id": 10,
+    "kind": "num",
+    "difficulty": 2,
+    "text": "A sensor uplink runs at 100 kbit/s (1 kbit = 1,000 bits). How many milliseconds does the transmitter need to send one 1,250-byte packet onto it?",
+    "answer": 100,
+    "unit": "ms",
+    "explanation": "The packet is 1,250 × 8 = 10,000 bits, and 10,000 ÷ 100,000 bit/s = 0.1 s = 100 ms."
+  }
+]

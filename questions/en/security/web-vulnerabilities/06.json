@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A profile form posts `email` to the code below; the `users` table also has a `role` column. Amara submits the email value `x', role = 'admin`. What does the database do?\n```js\nconst sql = \"UPDATE users SET email = '\" + req.body.email +\n            \"' WHERE id = \" + req.session.userId;\nawait db.query(sql);\n```",
+    "options": [
+      "It sets her own `email` to `x` and her own `role` to `admin`",
+      "It rejects the statement, because the quotes no longer balance",
+      "It changes the email of every user, because the `WHERE` clause is lost",
+      "It stores the whole text `x', role = 'admin` as her email address"
+    ],
+    "answer": 0,
+    "explanation": "The statement becomes `UPDATE users SET email = 'x', role = 'admin' WHERE id = ...`, which is valid SQL with a second assignment. The `WHERE` clause is intact, so only her row changes; a bound parameter would have stored the text as the email."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Mei is logged in to `bank.example`, which identifies her by a session cookie. She opens a page on another site that contains this. Which attack is it?\n```html\n<form action=\"https://bank.example/transfer\" method=\"POST\">\n  <input type=\"hidden\" name=\"to\" value=\"acct-7731\">\n  <input type=\"hidden\" name=\"amount\" value=\"500\">\n</form>\n<script>document.forms[0].submit();</script>\n```",
+    "options": [
+      "Server-side request forgery",
+      "Stored cross-site scripting",
+      "SQL injection",
+      "Cross-site request forgery"
+    ],
+    "answer": 3,
+    "explanation": "The other site makes her browser send a state-changing request to the bank, and the browser attaches her session cookie. The bank cannot tell it from a request she meant to make unless it checks a CSRF token or restricts the cookie with `SameSite`."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A site allows inline scripts by nonce, but writes the same nonce into every response. Why does this defeat the policy?\n```http\nContent-Security-Policy: script-src 'nonce-a81f3c'\n```",
+    "options": [
+      "A nonce works only for scripts loaded from other sites",
+      "The nonce must also be sent in a cookie to take effect",
+      "An attacker can read the fixed nonce from any page and put it on an injected `<script>` tag",
+      "Browsers refuse a nonce that they have seen before"
+    ],
+    "answer": 2,
+    "explanation": "A nonce proves that the server wrote the script only if nobody else can know it in advance. It must be random and different in every response."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "The host of `url` has been checked against an allow-list before this line runs. An allowed partner page answers `302 Found` with `Location: http://169.254.169.254/latest/meta-data/`. What should change?\n```python\nbody = requests.get(url, timeout=5).text\n```",
+    "options": [
+      "Check that `url` ends in `.png` before fetching it",
+      "Raise the timeout so that the redirect has time to finish",
+      "Turn off automatic redirects with `allow_redirects=False`, or validate every redirect target in the same way",
+      "Send the request with `requests.post` instead"
+    ],
+    "answer": 2,
+    "explanation": "`requests.get` follows redirects by default, so a checked host can bounce the server to an internal address that was never checked. The check has to cover every hop, not just the first URL."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "After sign-in, a page runs this script. Besides sending users to another website, what else can a crafted `returnTo` value do?\n```js\nconst to = new URLSearchParams(location.search).get(\"returnTo\");\nwindow.location.href = to;\n```",
+    "options": [
+      "Read files from the web server's disk",
+      "Run script in the page's own origin, by using a `javascript:` URL",
+      "Change rows in the site's database directly",
+      "Make the web server send requests into its internal network"
+    ],
+    "answer": 1,
+    "explanation": "Assigning a `javascript:` URL to `location.href` runs its code in the current page, so this open redirect is also a DOM-based XSS sink. Accept only same-site paths, or at least only `http` and `https` targets on an allow-list."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Users update their own profile through this route. A `User` record has the fields `name`, `email` and `isAdmin`. Which request body abuses the route, and what is the fix?\n```js\napp.put(\"/api/me\", requireLogin, async (req, res) => {\n  await User.update(req.user.id, req.body);\n  res.sendStatus(204);\n});\n```",
+    "options": [
+      "`{\"name\": \"Lin\"}`; switch the route from PUT to POST",
+      "`{\"name\": \"Lin\", \"isAdmin\": true}`; copy only an allow-list of fields, such as `name` and `email`, from the body",
+      "`{\"name\": \"Lin\", \"email\": \"lin@mail.example\"}`; require both fields in every request",
+      "`{\"email\": \"lin@mail.example\"}`; store the email in lower case"
+    ],
+    "answer": 1,
+    "explanation": "The whole body is written to the record, so a caller can set fields the form never offered, here `isAdmin`. This is mass assignment; the server should pick the permitted fields one by one."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A site redirects `http://` to `https://` and sends an HSTS header on its HTTPS responses. Browsers ignore HSTS headers that arrive over plain HTTP. Where does a gap remain for an attacker on the network?",
+    "options": [
+      "On a browser's very first visit over `http://`, before it has ever received the header, unless the site is on the browser's preload list",
+      "Only when the user types `https://` by hand",
+      "Only after a later response has renewed the `max-age`",
+      "On every visit, because the header has to be read again before each request"
+    ],
+    "answer": 0,
+    "explanation": "HSTS is remembered only after one good HTTPS response. The first plain request can be intercepted before the redirect arrives, which is the gap that preloading the domain into browsers closes."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A site wants its session cookie left out of cross-site form posts, but still sent when a user follows an ordinary link to the site from an email or another website. Which header does that?",
+    "options": [
+      "`Set-Cookie: sid=k2v9; Max-Age=0; Secure; HttpOnly`",
+      "`Set-Cookie: sid=k2v9; SameSite=Lax; Secure; HttpOnly`",
+      "`Set-Cookie: sid=k2v9; SameSite=Strict; Secure; HttpOnly`",
+      "`Set-Cookie: sid=k2v9; SameSite=None; Secure; HttpOnly`"
+    ],
+    "answer": 1,
+    "explanation": "`Lax` sends the cookie on top-level navigations that use a safe method such as GET, and withholds it from cross-site POSTs and embedded requests. `Strict` would also withhold it when a link is followed, `None` sends it everywhere, and `Max-Age=0` deletes the cookie."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A URL fetcher tries to block requests to the server itself with this check. Which address passes the check and still points at the server itself?\n```python\nif \"localhost\" in url or \"127.0.0.1\" in url:\n    abort(400)\nbody = requests.get(url).text\n```",
+    "options": [
+      "`http://localhost:8080/admin`",
+      "`http://user@localhost:8080/admin`",
+      "`http://127.0.0.1:8080/admin`",
+      "`http://[::1]:8080/admin`"
+    ],
+    "answer": 3,
+    "explanation": "`::1` is the IPv6 loopback address, and it contains neither blocked string; the other three all contain one. Blocklists of spellings always miss some, so the host should be resolved and its address checked, or better, matched against an allow-list."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "This check is meant to keep downloads inside the uploads folder. Why does it compare with `base + os.sep` and not with `base` alone?\n```python\nbase = os.path.realpath(\"/srv/app/uploads\")\npath = os.path.realpath(os.path.join(base, name))\nif not path.startswith(base + os.sep):\n    abort(403)\n```",
+    "options": [
+      "Without the separator, `startswith` raises an error on absolute paths",
+      "`realpath` returns paths that always end in a separator",
+      "The separator makes the comparison ignore upper and lower case",
+      "Without the separator, a sibling folder such as `/srv/app/uploads_private` would also pass the test"
+    ],
+    "answer": 3,
+    "explanation": "`/srv/app/uploads_private/x` starts with the text `/srv/app/uploads`, although it is a different folder. Adding the separator makes the prefix end at a folder boundary."
+  }
+]

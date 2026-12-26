@@ -1,0 +1,110 @@
+[
+  {
+    "id": 1,
+    "kind": "num",
+    "difficulty": 2,
+    "text": "Five processes with CPU bursts of 4, 6, 10, 12 and 8 ms run one after another with no idle time and no switching cost. Measured over that run, what is the throughput in processes per second?",
+    "answer": 125,
+    "unit": "processes/s",
+    "explanation": "The run lasts 4 + 6 + 10 + 12 + 8 = 40 ms and completes 5 processes, so the throughput is 5 / 0.04 s = 125 processes per second."
+  },
+  {
+    "id": 2,
+    "kind": "num",
+    "difficulty": 3,
+    "text": "P1, P2 and P3 are queued in that order at time 0 with CPU bursts of 5, 3 and 4 ms. They run round robin with a 2 ms quantum, and every change from one process to a different one costs 1 ms of switching, during which nothing useful runs. There is no switch before the first process starts. At what time does the last process finish?",
+    "answer": 18,
+    "unit": "ms",
+    "explanation": "The schedule is P1 0-2, P2 3-5, P3 6-8, P1 9-11, P2 12-13, P3 14-16, P1 17-18, with a 1 ms gap at each of the 6 changes of process. Total time is 12 ms of work plus 6 ms of switching = 18 ms."
+  },
+  {
+    "id": 3,
+    "kind": "num",
+    "difficulty": 2,
+    "text": "Four processes with CPU bursts of 7, 2, 9 and 4 ms are all waiting at time 0, and the scheduler always runs the shortest one next. What is the average turnaround time? Answer in ms to two decimal places.",
+    "answer": 10.75,
+    "unit": "ms",
+    "explanation": "The order is 2, 4, 7, 9 ms, so the completion times are 2, 6, 13, 22 ms. All arrived at 0, so the average turnaround is (2 + 6 + 13 + 22) / 4 = 10.75 ms."
+  },
+  {
+    "id": 4,
+    "kind": "num",
+    "difficulty": 3,
+    "text": "A preemptive priority scheduler gives the CPU at once to an arriving process whose priority is higher than the running one's. A smaller number means a higher priority.\n| Process | Arrival (ms) | Burst (ms) | Priority |\n| --- | --- | --- | --- |\n| G1 | 0 | 8 | 3 |\n| G2 | 2 | 4 | 1 |\n| G3 | 4 | 5 | 2 |\n| G4 | 6 | 2 | 4 |\nFor how long in total does G1 wait in the ready queue?",
+    "answer": 9,
+    "unit": "ms",
+    "explanation": "The Gantt chart is G1 0-2, G2 2-6, G3 6-11, G1 11-17, G4 17-19. G1 arrives at 0, needs 8 ms and completes at 17 ms, so it waits 17 - 0 - 8 = 9 ms."
+  },
+  {
+    "id": 5,
+    "kind": "num",
+    "difficulty": 2,
+    "text": "A round robin system has a 19 ms quantum, and every switch from one process to the next costs 1 ms. If every process uses its full quantum, what percentage of the CPU's time goes on switching?",
+    "answer": 5,
+    "unit": "%",
+    "explanation": "Each cycle is 19 ms of useful work plus 1 ms of switching, so the share lost is 1 / 20 = 5%."
+  },
+  {
+    "id": 6,
+    "kind": "num",
+    "difficulty": 1,
+    "text": "A process enters the ready queue at 14 ms and finishes at 53 ms. It used 17 ms of CPU time and never blocked for I/O. For how long did it sit waiting in the ready queue?",
+    "answer": 22,
+    "unit": "ms",
+    "explanation": "Turnaround time is 53 - 14 = 39 ms; taking away the 17 ms spent running leaves 22 ms of waiting."
+  },
+  {
+    "id": 7,
+    "kind": "num",
+    "difficulty": 1,
+    "text": "On a busy system, process T becomes ready at 3 ms, is given the CPU for the first time at 11 ms and completes at 30 ms. What is its response time?",
+    "answer": 8,
+    "unit": "ms",
+    "explanation": "Response time runs from arrival to the first time the process gets the CPU: 11 - 3 = 8 ms. The completion time does not enter into it."
+  },
+  {
+    "id": 8,
+    "kind": "num",
+    "difficulty": 2,
+    "text": "Leila has four jobs needing 20, 2, 4 and 6 ms of CPU time, all ready at time 0. She compares running them in that order with running them shortest first. By how many ms is the average waiting time lower with shortest first?",
+    "answer": 12,
+    "unit": "ms",
+    "explanation": "In the given order the waits are 0, 20, 22, 26, an average of 17 ms. Shortest first gives waits of 0, 2, 6, 12, an average of 5 ms, so the saving is 12 ms."
+  },
+  {
+    "id": 9,
+    "kind": "num",
+    "difficulty": 3,
+    "text": "A scheduler uses shortest remaining time first: at every moment the CPU belongs to the ready process with the least CPU time still to run.\n| Process | Arrival (ms) | Burst (ms) |\n| --- | --- | --- |\n| K1 | 0 | 9 |\n| K2 | 1 | 5 |\n| K3 | 3 | 2 |\n| K4 | 6 | 4 |\n| K5 | 8 | 1 |\nWhat is the average waiting time? Answer in ms to one decimal place.",
+    "answer": 3.4,
+    "unit": "ms",
+    "explanation": "The Gantt chart is K1 0-1, K2 1-3, K3 3-5, K2 5-8, K5 8-9, K4 9-13, K1 13-21. Waiting time is completion - arrival - burst: 12, 2, 0, 3, 0 ms for K1 to K5, and (12 + 2 + 0 + 3 + 0) / 5 = 3.4 ms."
+  },
+  {
+    "id": 10,
+    "kind": "num",
+    "difficulty": 1,
+    "text": "Six processes share one CPU under round robin with a 5 ms quantum. Each always uses its whole quantum, and switching takes no time. When a process has just ended a turn, how long is it before its next turn starts?",
+    "answer": 25,
+    "unit": "ms",
+    "explanation": "The other five processes each take one 5 ms quantum first, so the gap is (6 - 1) × 5 = 25 ms."
+  },
+  {
+    "id": 11,
+    "kind": "num",
+    "difficulty": 3,
+    "text": "A scheduler predicts the next CPU burst of a process with exponential averaging: new prediction = 0.5 × (last actual burst) + 0.5 × (last prediction). The first prediction was 10 ms, and the first three bursts actually took 6 ms, 4 ms and 8 ms. What does it predict for the fourth burst?",
+    "answer": 7,
+    "unit": "ms",
+    "explanation": "After the 6 ms burst the prediction is (6 + 10) / 2 = 8 ms, after the 4 ms burst (4 + 8) / 2 = 6 ms, and after the 8 ms burst (8 + 6) / 2 = 7 ms."
+  },
+  {
+    "id": 12,
+    "kind": "num",
+    "difficulty": 3,
+    "text": "Round robin scheduling with a quantum of 4 ms is used. A newly arrived process joins the back of the ready queue, and so does a process whose quantum has run out.\n| Process | Arrival (ms) | Burst (ms) |\n| --- | --- | --- |\n| R1 | 0 | 10 |\n| R2 | 1 | 6 |\n| R3 | 5 | 3 |\n| R4 | 6 | 7 |\nWhat is the average turnaround time? Answer in ms to two decimal places.",
+    "answer": 18.25,
+    "unit": "ms",
+    "explanation": "The Gantt chart is R1 0-4, R2 4-8, R1 8-12, R3 12-15, R4 15-19, R2 19-21, R1 21-23, R4 23-26. Turnaround times are 23, 20, 10, 20 ms for R1 to R4, and (23 + 20 + 10 + 20) / 4 = 18.25 ms."
+  }
+]

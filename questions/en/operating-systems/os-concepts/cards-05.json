@@ -1,0 +1,72 @@
+[
+  {
+    "id": 1,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "What is a system call?",
+    "explanation": "A system call is the way a user program asks the operating system kernel to do something it is not allowed to do directly, such as reading a file, creating a process or sending data over the network. The call switches the CPU from user mode to kernel mode, the kernel carries out the request, and control returns to the program with a result. Examples on Unix-like systems are open, read, write and fork."
+  },
+  {
+    "id": 2,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "When would you read a large file with mmap instead of ordinary read calls, and what are the downsides?",
+    "explanation": "With read, the kernel copies data from its page cache into a buffer in your program, one system call per chunk. With mmap, the file's pages are mapped straight into your address space, so you access the file like an array and the data is loaded on demand by page faults, with no extra copy. This shines for large files with random access, like a database index, or when several processes read the same file and can share the same cached pages. The downsides are that page faults are not free, errors such as a truncated file or a failing disk arrive as signals instead of error codes, and on 32-bit systems a huge file may not fit in the address space. For simple sequential reading, a plain read with a large buffer is often just as fast and easier to handle."
+  },
+  {
+    "id": 3,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "How does a multilevel feedback queue scheduler work?",
+    "explanation": "A multilevel feedback queue keeps several ready queues with different priorities, and usually a shorter time slice at the higher levels. A new process starts at the top; if it uses its whole time slice, it is moved down a level, and if it gives up the CPU early, for example to wait for I/O, it stays high. This way interactive and I/O-bound processes get quick response while CPU-heavy processes sink to lower queues with longer slices. To stop low-level processes from starving, the scheduler periodically boosts everything back to the top. Its strength is that it learns how a process behaves without being told in advance, but it has many settings to tune."
+  },
+  {
+    "id": 4,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is the difference between a hard link and a symbolic link?",
+    "explanation": "A hard link is another directory entry pointing to the same inode, so both names are equal and refer to the same data. The file is deleted only when its last hard link is removed, and hard links normally cannot cross file systems or point to directories. A symbolic link, or soft link, is a small separate file that stores a path to the target. It can point across file systems and to directories, but if the target is moved or deleted, the symbolic link breaks and points to nothing. For example, ln file a creates a hard link while ln -s file b creates a symbolic link."
+  },
+  {
+    "id": 5,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "Why does an operating system need a hardware timer?",
+    "explanation": "Without a timer, once a user program got the CPU it could keep it forever, for example by running an infinite loop, and the kernel would never run again. The kernel therefore programs a hardware timer to raise an interrupt after a set interval, and the interrupt forces control back into the kernel no matter what the program is doing. This is what makes preemptive scheduling and time slicing possible, and it also lets the kernel keep track of time and enforce time limits. Setting the timer is a privileged instruction, so a user program cannot switch it off to protect itself from being preempted."
+  },
+  {
+    "id": 6,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is processor affinity, and why does a scheduler try to keep a thread on the same core?",
+    "explanation": "Processor affinity means a thread tends to run, or is pinned to run, on a particular CPU core. When a thread has been running on a core, that core's caches and TLB are filled with its data, so if it runs there again it finds much of its working data already warm. If the scheduler moves it to another core, the new core has to fetch everything again from slower memory, which can cost many microseconds of extra misses. So schedulers use soft affinity by default and move a thread only when the load imbalance is worth the cache cost. Programs can also set hard affinity, for example with taskset on Linux, which is common for latency-sensitive services."
+  },
+  {
+    "id": 7,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "Your service runs in a container limited to one CPU. Average CPU use is only fifty percent, yet some requests suddenly take an extra 80 to 100 milliseconds. What could be happening?",
+    "explanation": "A likely cause is CFS bandwidth throttling: a limit of one CPU means the container may use 100 milliseconds of CPU time in each 100 millisecond period, counted across all its threads. If a burst of requests makes eight threads run at once, they can use up the whole quota in a little over 12 milliseconds, and then every thread is paused until the next period begins. The average over a minute still looks like fifty percent, which hides the problem. You can confirm it by reading nr_throttled and throttled_time in the container's cpu.stat file. Fixes are to raise or remove the CPU limit, reduce the number of busy threads to match the quota, or rely on CPU requests and shares instead of a hard limit."
+  },
+  {
+    "id": 8,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "What is thrashing, and how can it be reduced?",
+    "explanation": "Thrashing happens when processes do not have enough physical memory for the pages they are actively using, so the system spends most of its time swapping pages in and out instead of doing useful work. CPU use drops even though the system seems busy. It can be reduced by running fewer processes at once, giving each process enough frames for its working set, using a better page-replacement policy, or adding more RAM."
+  },
+  {
+    "id": 9,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "Explain to a junior how a multilevel feedback queue scheduler tells interactive programs apart from CPU-heavy ones.",
+    "explanation": "A multilevel feedback queue has several queues, with the top queue having the highest priority and the shortest time slice. Every new process starts at the top. If a process uses its whole time slice without blocking, the scheduler assumes it is CPU-heavy and moves it down a level, where it runs less often but with a longer slice. A text editor, on the other hand, runs briefly and then waits for a key press, so it gives up the CPU before its slice ends and stays near the top, which keeps it responsive. To stop processes at the bottom from starving, the scheduler periodically boosts everyone back to the top queue, so the system learns each program's behaviour without being told."
+  },
+  {
+    "id": 10,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "In Unix, why does deleting a file that another process still has open not free its disk space immediately?",
+    "explanation": "In Unix, deleting a file with rm only removes a directory entry, that is a name pointing to the inode, and decreases the inode's link count. The kernel frees the inode and its data blocks only when the link count is zero and no process still has the file open. So a running process that had the file open can keep reading and writing it normally, even though it no longer has a name. This is a common surprise on servers: someone deletes a huge log file, but the disk stays full because the logging process still holds it open. The fix is to restart or signal that process to reopen its log, and tools like lsof can list deleted files that are still open."
+  }
+]

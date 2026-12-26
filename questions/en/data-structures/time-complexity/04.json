@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "What is the time complexity of: j = 1; for i = 1 to n { while j <= i { j = j + 1 } }?",
+    "options": [
+      "O(n^2)",
+      "O(n log n)",
+      "O(n)",
+      "O(log n)"
+    ],
+    "answer": 2,
+    "explanation": "j is never reset, so the inner loop runs about n times in total across the whole program; the total work is O(n), not O(n^2)."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What is the time complexity of this pseudo-code? for i = 1 to n { j = 1; while j < n { j = j * 2 } }",
+    "options": [
+      "$O(n^2)$",
+      "$O(n)$",
+      "$O(n \\log n)$",
+      "$O(\\log n)$"
+    ],
+    "answer": 2,
+    "explanation": "The outer loop runs n times and the inner loop doubles j, so it runs about $\\log_2 n$ times: $n \\log n$ in all."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A linear search checks the elements of an unsorted list of 99 items one by one from the start. If the key is certainly in the list and equally likely to be at any position, what is the average number of comparisons?",
+    "options": [
+      "99",
+      "49.5",
+      "49",
+      "50"
+    ],
+    "answer": 3,
+    "explanation": "The average position is $\\frac{1 + 2 + \\dots + 99}{99} = \\frac{99 + 1}{2} = 50$."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What is the time complexity of this pseudo-code, as n grows? for i = 1 to n { for j = 1 to n { for k = 1 to 5 { x = x + 1 } } }",
+    "options": [
+      "$O(n^2)$",
+      "$O(n^3)$",
+      "$O(5n)$",
+      "$O(n)$"
+    ],
+    "answer": 0,
+    "explanation": "The innermost loop always runs 5 times, a constant, so the work is $5n^2$, which is $O(n^2)$."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Which code calls work() exactly $n(n-1)/2$ times? (a loop 'for i = a to b' includes both a and b)",
+    "options": [
+      "for i = 1 to n { for j = i to n { work() } }",
+      "for i = 1 to n { for j = 1 to n { work() } }",
+      "for i = 1 to n { for j = 1 to i { work() } }",
+      "for i = 1 to n { for j = i + 1 to n { work() } }"
+    ],
+    "answer": 3,
+    "explanation": "With j from i + 1 to n the inner loop runs n - 1, n - 2, ..., 0 times, a total of n(n - 1)/2; the two other triangular loops give n(n + 1)/2."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "The keys 1, 2, 3, ..., n are inserted in that order into an empty plain (unbalanced) binary search tree. What is the worst-case time to search it for a key afterwards?",
+    "options": [
+      "$O(n)$",
+      "$O(1)$",
+      "$O(n \\log n)$",
+      "$O(\\log n)$"
+    ],
+    "answer": 0,
+    "explanation": "Each new key is larger than all before it, so it goes to the right every time and the tree becomes a chain of n nodes, which a search may walk end to end."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "An O(2^n) algorithm solves inputs of size 30 in 1 second. With 8 seconds available, about what is the largest input size it can handle?",
+    "options": [
+      "240",
+      "32",
+      "33",
+      "38"
+    ],
+    "answer": 2,
+    "explanation": "Each extra unit of n doubles the time, and 8 = 2 to the power 3, so n can grow by 3 to 33."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Binary search is run on a sorted array of 2000 elements. What is the largest number of elements it may have to compare with the key?",
+    "options": [
+      "10",
+      "11",
+      "12",
+      "1000"
+    ],
+    "answer": 1,
+    "explanation": "Each comparison halves the range: 2000, 1000, 500, 250, 125, 62, 31, 15, 7, 3, 1, which is floor(log2 2000) + 1 = 11 comparisons."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "How many times does the body run? i = 1; while i < 1000 { i = i * 3 }",
+    "options": [
+      "6",
+      "7",
+      "8",
+      "333"
+    ],
+    "answer": 1,
+    "explanation": "The body runs for i = 1, 3, 9, 27, 81, 243, 729, which is 7 times; after that i = 2187."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A program's running time is proportional to $n^2$. It takes 2 seconds when n = 1,000. About how long will it take when n = 3,000?",
+    "options": [
+      "18 s",
+      "6 s",
+      "9 s",
+      "54 s"
+    ],
+    "answer": 0,
+    "explanation": "Tripling n multiplies $n^2$ by 9, so the time becomes 2 x 9 = 18 s."
+  }
+]

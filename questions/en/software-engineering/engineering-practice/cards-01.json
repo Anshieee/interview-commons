@@ -1,0 +1,72 @@
+[
+  {
+    "id": 1,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Your team argues about whether input validation belongs in the controller, the service or the entity. How would you decide?",
+    "explanation": "Different kinds of checks belong at different layers, so the answer is usually 'some of each'. Format checks on the raw request, such as a missing field, a wrong type or a badly formed email, belong at the edge in the controller or request schema, so bad input is rejected early with a clear 400 response. Rules that must always hold for an object, like an amount that cannot be negative, belong in the entity or value object, so no code path can create an invalid one. Rules that need other data, such as 'username must be unique' or 'the student must be enrolled first', belong in the service, which can query the database. Putting each rule in one clear place avoids both missing checks and the same check copied in three places."
+  },
+  {
+    "id": 2,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is CI/CD?",
+    "explanation": "Continuous integration means developers merge small changes into the shared main branch frequently, and every change automatically triggers a build and the test suite, so integration problems are caught within minutes. Continuous delivery extends this so that every change that passes the pipeline is ready to be released at any time, with deployment done at the press of a button. Continuous deployment goes one step further and releases every passing change to production automatically. A typical pipeline runs linting, unit tests, a build, integration tests, and then deploys to staging and production. The benefit is smaller, safer releases and faster feedback, but it depends on a reliable automated test suite."
+  },
+  {
+    "id": 3,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "A shared helper function was written to remove duplication, and over a year different teams added six boolean parameters to it for their own cases. Now nobody dares to touch it. What happened, and how do you fix it?",
+    "explanation": "The original abstraction matched the first few uses, but later callers were not really the same case, and instead of writing their own code they bent the shared function with flags. Each flag adds branches, so the function now mixes several different behaviours, and any change risks breaking a caller somebody else owns. The usual fix is to inline the helper back into each caller, delete the branches that caller does not use, and then look again for duplication that is truly the same. Often two or three clean, smaller helpers appear, or some callers are simply better with their own code. The lesson is that duplication is cheaper than the wrong abstraction, so it is fine to wait until the shared shape is clear."
+  },
+  {
+    "id": 4,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "How would you divide your time in a 45-minute coding interview?",
+    "explanation": "I would spend about five minutes understanding the problem, asking clarifying questions and agreeing on an example. Then around ten minutes on the approach: the brute force, the improved idea and its complexity, agreed with the interviewer before coding. About fifteen to twenty minutes go to writing the code, and the last five to ten to tracing it, testing edge cases and fixing bugs. The exact numbers move with the problem, but the order matters, because coding before agreeing on an approach usually wastes the most time. I keep an eye on the clock, and if I am running late I tell the interviewer which part I will finish first."
+  },
+  {
+    "id": 5,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "How should an application handle configuration and secrets such as database passwords?",
+    "explanation": "Configuration that differs between environments, such as database addresses and API keys, should be kept out of the source code and supplied at run time, usually through environment variables or a configuration service. Secrets should be stored in a dedicated secret manager or the platform's protected settings, with access limited to the services that need them. The same build can then run in development, staging and production with only the configuration changing. The classic mistake is committing a password to the repository, where it stays in the history even after the line is deleted."
+  },
+  {
+    "id": 6,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "What are SLIs, SLOs and error budgets, and how do they guide engineering decisions?",
+    "explanation": "A service level indicator is a measured number about user experience, such as the percentage of requests that succeed or that finish within 300 milliseconds. A service level objective is the target for that indicator over a period, for example 99.9 percent of requests succeed over thirty days. The error budget is what the target allows to fail, here 0.1 percent, which is about forty-three minutes of full outage a month. If the team still has budget left, it can ship features quickly and take risks; if the budget is used up, the focus shifts to reliability work and release freezes. This turns arguments about speed versus stability into a shared, measurable rule."
+  },
+  {
+    "id": 7,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "Production goes down at night and you are on call. How do you handle the incident?",
+    "explanation": "My first goal is to restore service, not to find the perfect fix. I confirm the impact from monitoring and alerts, tell the team and stakeholders that an incident is in progress, and keep a written timeline. Then I check what changed recently, such as a deployment, configuration change or traffic spike, because rolling back the latest change is often the fastest way to recover. If it is not a recent change, I use logs and metrics to narrow down the failing component and apply a mitigation, such as restarting, scaling up or disabling a feature. After service is stable, the team writes a blameless post-mortem covering the root cause and actions to stop it from happening again."
+  },
+  {
+    "id": 8,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "What is the difference between functional and non-functional requirements?",
+    "explanation": "Functional requirements describe what the system must do, such as letting a user register, place an order or download a report. Non-functional requirements describe how well it must do it: performance, security, availability, usability and scalability. Non-functional requirements are often forgotten early but they shape the architecture, so they should be written down with measurable targets. For example, 'the search page responds within two seconds for 95 percent of requests' is a testable non-functional requirement, while 'the site should be fast' is not."
+  },
+  {
+    "id": 9,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "What is semantic versioning?",
+    "explanation": "Semantic versioning numbers a release as MAJOR.MINOR.PATCH, for example 2.4.1. You increase PATCH for a backward-compatible bug fix, MINOR for a backward-compatible new feature, and MAJOR when you make a change that can break existing users. This lets people who depend on a library know how risky an upgrade is just from the number. For example, moving from 2.4.1 to 2.5.0 should be safe, while 3.0.0 warns that code may need changes."
+  },
+  {
+    "id": 10,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "What do the principles DRY, KISS and YAGNI mean?",
+    "explanation": "DRY means Don't Repeat Yourself: each piece of knowledge, such as a business rule, should live in one place so a change is made once. KISS means Keep It Simple, Stupid: prefer the plainest design that solves the problem, because simple code has fewer bugs and is easier to read. YAGNI means You Aren't Gonna Need It: do not build features or extension points for needs that have not appeared yet. They should be applied with judgement; for example, forcing two pieces of code that only look alike into one shared function can couple things that should change independently."
+  }
+]

@@ -1,0 +1,98 @@
+[
+  {
+    "id": 1,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "This Python code prints `-3 -1`.\n```python\ndebt = -7\nquotient = debt // 2\nremainder = debt % 2\nprint(quotient, remainder)\n```",
+    "answer": false,
+    "explanation": "`//` rounds down towards negative infinity, giving -4, and the remainder takes the sign of the divisor: -7 - (-4 * 2) = 1. The output is `-4 1`."
+  },
+  {
+    "id": 2,
+    "kind": "tf",
+    "difficulty": 1,
+    "text": "This Python code prints `ADA`.\n```python\nname = \"ada\"\nname.upper()\nprint(name)\n```",
+    "answer": false,
+    "explanation": "Strings are immutable: `upper()` returns a new string, which is thrown away here. `name` is unchanged, so the code prints `ada`."
+  },
+  {
+    "id": 3,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "Calling `bump()` in this Python code raises an `UnboundLocalError`.\n```python\ncount = 0\n\ndef bump():\n    count += 1\n    return count\n\nbump()\n```",
+    "answer": true,
+    "explanation": "Assigning to `count` inside the function makes it a local name there, so `count += 1` reads a local that has no value yet. A `global count` line would be needed to change the outer one."
+  },
+  {
+    "id": 4,
+    "kind": "tf",
+    "difficulty": 3,
+    "text": "This Python code prints `True`.\n```python\nchained = 3 > 2 == True\nprint(chained)\n```",
+    "answer": false,
+    "explanation": "Comparisons chain, so the first line means `3 > 2 and 2 == True`. `True` equals 1, not 2, so the second part fails and the code prints `False`."
+  },
+  {
+    "id": 5,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "After this Python code runs, `t` and `u` refer to the same tuple object.\n```python\nt = (1, 2)\nu = t\nu += (3,)\n```",
+    "answer": false,
+    "explanation": "A tuple cannot be changed in place, so `u += (3,)` builds a new tuple `(1, 2, 3)` and rebinds `u` to it; `t` is still `(1, 2)`."
+  },
+  {
+    "id": 6,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "The body of this Python `while` loop runs four times.\n```python\nn = 100\nsteps = 0\nwhile n > 1:\n    n //= 3\n    steps += 1\n```",
+    "answer": true,
+    "explanation": "`n` goes 100, 33, 11, 3, 1: four floor divisions, after which `n > 1` is false."
+  },
+  {
+    "id": 7,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "After this Python code runs, `first` and `second` refer to the same list object.\n```python\nfirst = [4, 8]\nsecond = first\nsecond += [15]\n```",
+    "answer": true,
+    "explanation": "For a list, `+=` extends the existing object in place, so `second` is still the list that `first` names, now `[4, 8, 15]`."
+  },
+  {
+    "id": 8,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "The first line this Python code prints is `cleanup`.\n```python\ndef fetch():\n    try:\n        return \"value\"\n    finally:\n        print(\"cleanup\")\n\nprint(fetch())\n```",
+    "answer": true,
+    "explanation": "The `finally` block runs before the function hands back its value, so `cleanup` is printed first and `value` second."
+  },
+  {
+    "id": 9,
+    "kind": "tf",
+    "difficulty": 3,
+    "text": "This Python code prints `2 [2, 3]`.\n```python\npairs = [(\"a\", 1), (\"b\", 2), (\"a\", 3)]\ntable = dict(pairs)\nflipped = {v: k for k, v in table.items()}\nprint(len(table), sorted(flipped))\n```",
+    "answer": true,
+    "explanation": "The second pair for `\"a\"` overwrites the first, so `table` is `{'a': 3, 'b': 2}` with two keys. Flipping it gives the keys 3 and 2, which sort to `[2, 3]`."
+  },
+  {
+    "id": 10,
+    "kind": "tf",
+    "difficulty": 3,
+    "text": "This Python code prints `2 3`.\n```python\nimport copy\n\ngrid = [[1, 2], [3, 4]]\ndup = copy.copy(grid)\ndup[0].append(9)\ndup.append([5])\nprint(len(grid), len(grid[0]))\n```",
+    "answer": true,
+    "explanation": "`copy.copy` makes a new outer list whose items are the same inner lists. Appending to `dup` does not touch `grid`, but `dup[0]` is `grid[0]`, which now has three items."
+  },
+  {
+    "id": 11,
+    "kind": "tf",
+    "difficulty": 1,
+    "text": "This Python code prints `[1, 2, 3]`.\n```python\nmarks = [3, 1, 2]\nordered = marks.sort()\nprint(ordered)\n```",
+    "answer": false,
+    "explanation": "`list.sort()` sorts the list in place and returns `None`, so the code prints `None`. `sorted(marks)` is the call that returns a new sorted list."
+  },
+  {
+    "id": 12,
+    "kind": "tf",
+    "difficulty": 3,
+    "text": "This Python code prints `[7]`.\n```python\nreadings = [2, 4, 6, 7]\nfor value in readings:\n    if value % 2 == 0:\n        readings.remove(value)\nprint(readings)\n```",
+    "answer": false,
+    "explanation": "Removing an item shifts the rest left while the loop's position still moves on, so 4 is skipped: after 2 goes, the loop next sees 6, removes it and stops. The output is `[4, 7]`."
+  }
+]

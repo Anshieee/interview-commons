@@ -1,0 +1,65 @@
+[
+  {
+    "id": 1,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "What is a CROSS JOIN, and when would you use one?",
+    "explanation": "A CROSS JOIN pairs every row of the first table with every row of the second, producing the Cartesian product, so 4 sizes and 5 colours give 20 rows. It has no join condition. It is useful for generating combinations, such as every size and colour of a shirt, or every student with every subject to build a blank marks sheet. The pitfall is that forgetting a join condition in an ordinary join gives the same effect by accident, and on two large tables the result can be enormous."
+  },
+  {
+    "id": 2,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What do the INTERSECT and EXCEPT operators do?",
+    "explanation": "Both combine the results of two SELECT statements that have the same number of columns with compatible types. INTERSECT returns the rows that appear in both results, while EXCEPT returns the rows of the first result that do not appear in the second. For example, SELECT student_id FROM math_passed INTERSECT SELECT student_id FROM physics_passed gives students who passed both subjects, and replacing INTERSECT with EXCEPT gives those who passed maths but not physics. Like UNION, both remove duplicate rows by default, and some databases, such as Oracle, use the keyword MINUS for EXCEPT."
+  },
+  {
+    "id": 3,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "A query with WHERE LOWER(email) = 'a@b.com' is slow even though there is an index on email. Why, and what are the fixes?",
+    "explanation": "A normal index on email stores the original values in sorted order, so it can only help when the query compares the column itself. Once the column is wrapped in a function like LOWER, the database would have to compute the function for every row to compare, so it falls back to a full scan. One fix is to store emails already lowercased and compare against the plain column. Another is an expression index on LOWER(email), which many databases such as PostgreSQL support, so the index stores the computed values. The general lesson is to keep indexed columns bare on one side of the comparison, which also applies to date functions and type casts."
+  },
+  {
+    "id": 4,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is a correlated subquery?",
+    "explanation": "A correlated subquery is a subquery that refers to a column of the outer query, so it is logically evaluated once for each row of the outer query rather than once in total. For example, SELECT name FROM employees e WHERE salary > (SELECT AVG(salary) FROM employees WHERE dept_id = e.dept_id) finds employees who earn more than the average of their own department. The inner query uses e.dept_id from the current outer row, so its result changes from row to row. It can be slow on large tables if the optimiser cannot rewrite it, in which case a join with a grouped subquery or a window function is often faster."
+  },
+  {
+    "id": 5,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "In what order does a database logically process the clauses of a SELECT statement, and why does it matter?",
+    "explanation": "Although we write SELECT first, the logical order is FROM and the joins, then WHERE, then GROUP BY, then HAVING, then SELECT, then DISTINCT, then ORDER BY, and finally the row limit. This explains several rules that confuse beginners. A column alias defined in SELECT cannot be used in WHERE, because WHERE runs before SELECT, but it can be used in ORDER BY, which runs after. Aggregate conditions must go in HAVING, because rows are only grouped after WHERE has run. The optimiser may execute the steps in a different physical order, but the result must be as if this order had been followed."
+  },
+  {
+    "id": 6,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "What does NULL mean in SQL, and how is it different from zero or an empty string?",
+    "explanation": "NULL means the value is missing or unknown; it is not a value at all. Zero is a known number and an empty string is a known piece of text with no characters, so a phone number stored as an empty string says we know there is none, while NULL says we do not know it. Because NULL is unknown, any comparison with it, even NULL = NULL, gives unknown rather than true, so you test for it with IS NULL or IS NOT NULL. Arithmetic with NULL also returns NULL, so price + NULL is NULL. A practical tip is to use NOT NULL constraints wherever a value must always exist, so the question never arises."
+  },
+  {
+    "id": 7,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "When would you use a subquery instead of a join, and when a join instead of a subquery?",
+    "explanation": "A join is the natural choice when you need columns from both tables in the result, such as an order together with the customer's name. A subquery reads better when the other table is only used as a filter or to compute a single value, such as employees whose salary is above SELECT AVG(salary) FROM employees. For existence checks, EXISTS or IN subqueries avoid the duplicate rows a join can produce when one row matches many. Modern optimisers often turn simple subqueries and joins into the same plan, so the choice is mostly about clarity, but it is worth checking the execution plan if one form is slow."
+  },
+  {
+    "id": 8,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Why is ORDER BY RAND() LIMIT 1 a bad way to pick a random row from a big table, and what would you do instead?",
+    "explanation": "ORDER BY RAND() makes the database read every row, generate a random number for each one, order the rows by that number and then keep only the first row. So picking one row costs a full scan plus sorting work over every row, and it gets slower as the table grows. One alternative is to pick a random id between the minimum and maximum id and fetch the first row with id greater than or equal to it, which uses the primary key index. That is fast but slightly biased when there are gaps in the ids. PostgreSQL also offers TABLESAMPLE for approximate sampling, and for things like a random question of the day you can pre-compute a shuffled list once."
+  },
+  {
+    "id": 9,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "How would you calculate a running total, such as the cumulative sales up to each day?",
+    "explanation": "Use SUM as a window function with an ORDER BY inside the window, for example SUM(amount) OVER (ORDER BY sale_date) AS running_total. Unlike GROUP BY, this keeps every row and adds a column holding the total of all rows up to and including the current one. Adding PARTITION BY, such as PARTITION BY branch_id, restarts the total for each branch. A subtle point is that with the default frame, rows with the same sale_date are treated as peers and all get the same total; if you want a strict row-by-row total, specify ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW and a tie-breaking column in the ORDER BY. Before window functions, people used a correlated subquery or a self join, which is much slower on large tables."
+  }
+]

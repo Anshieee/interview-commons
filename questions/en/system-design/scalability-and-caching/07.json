@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Users upload 2 million photos a day, averaging 1.5 MB each, and every photo is kept as 3 copies. About how much storage does one year (365 days) of uploads need? (1 TB = 1,000,000 MB and 1 PB = 1,000 TB.)",
+    "options": [
+      "About 3.3 TB",
+      "About 1.1 PB",
+      "About 9 TB",
+      "About 3.3 PB"
+    ],
+    "answer": 3,
+    "explanation": "2,000,000 × 1.5 MB = 3 TB a day, and three copies make 9 TB a day. Over 365 days that is 3,285 TB, about 3.3 PB."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A load balancer picks one of 4 servers by hashing the client's IP address. A large office sends 40% of all traffic from a single address; the other 60% comes from many addresses and spreads evenly over the four servers. What share of all traffic lands on the server that the office's address maps to?",
+    "options": [
+      "65%",
+      "25%",
+      "55%",
+      "40%"
+    ],
+    "answer": 2,
+    "explanation": "All of the office's 40% goes to one server, which also takes a quarter of the remaining 60%, that is 15%. 40% + 15% = 55%."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A weather cache holds 3 entries. From empty, the requests are sun, moon, star, sun, rain, sun, wind, sun, snow, sun. How many hits does LRU eviction give on these ten requests, and how many does FIFO give?",
+    "options": [
+      "LRU 3 hits, FIFO 4 hits",
+      "LRU 5 hits, FIFO 3 hits",
+      "LRU 4 hits, FIFO 4 hits",
+      "LRU 4 hits, FIFO 3 hits"
+    ],
+    "answer": 3,
+    "explanation": "Under LRU every later request for sun is a hit, because sun is always recently used: 4 hits. FIFO evicts sun when rain arrives, so the next sun is a miss and only 3 of the four are hits."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A database holds 1.6 TB today and grows by 4.8 TB a year. It is split into shards that may each hold at most 500 GB. How many shards are needed to hold the data three years from now? (1 TB = 1,000 GB.)",
+    "options": [
+      "32",
+      "13",
+      "10",
+      "29"
+    ],
+    "answer": 0,
+    "explanation": "In three years the data is 1.6 + 3 × 4.8 = 16 TB, or 16,000 GB. 16,000 / 500 = 32 shards; 29 would cover the growth but not the data already held."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A session cache must hold 3 million sessions at once, of about 4 KB each. Roughly how much memory is that, before any overhead? (1 GB = 1,000,000 KB.)",
+    "options": [
+      "120 GB",
+      "1.2 GB",
+      "12 GB",
+      "750 MB"
+    ],
+    "answer": 2,
+    "explanation": "3,000,000 × 4 KB = 12,000,000 KB, which is 12 GB."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A chat system expects 1.5 million connections open at once. One server can hold 20,000 connections, but the team loads each server to no more than 80% of that. How many servers are needed?",
+    "options": [
+      "75",
+      "94",
+      "93",
+      "90"
+    ],
+    "answer": 1,
+    "explanation": "80% of 20,000 is 16,000 connections per server, and 1,500,000 / 16,000 = 93.75, which rounds up to 94. Rounding down to 93 would push every server over the 80% line."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A ring is numbered 0 to 99 and a key belongs to the first node at or after its position, clockwise with wrap-around. Nodes sit at 15, 35, 60 and 90; keys sit at 20, 38, 47, 59, 61, 72 and 95. The node at 60 fails and is taken off the ring. How many keys change node, and where do they go?",
+    "options": [
+      "3 keys, all to the node at 90",
+      "3 keys, all to the node at 35",
+      "3 keys, shared between the three nodes that are left",
+      "5 keys, all to the node at 90"
+    ],
+    "answer": 0,
+    "explanation": "The node at 60 held the keys after 35 up to 60: those at 38, 47 and 59. Each now runs on clockwise to the next node, the one at 90; 61 and 72 were already there."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Two servers sit behind a plain round robin load balancer. Requests arrive strictly alternating: a report export that needs 800 ms of work, then a status check that needs 20 ms, and so on, 200 requests in all. The first request goes to server 1. How much work does server 1 receive?",
+    "options": [
+      "41 seconds",
+      "2 seconds",
+      "80 seconds",
+      "82 seconds"
+    ],
+    "answer": 2,
+    "explanation": "Server 1 gets every odd-numbered request, which here is all 100 exports: 100 × 800 ms = 80 s. Server 2 gets the 100 status checks, only 2 s of work, so equal request counts are not equal load."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A least-connections load balancer sees these open connections: server A has 5, server B has 3 and server C has 4. Three new long-lived connections arrive one after another and nothing closes. A tie goes to the server whose letter comes first. Which servers get the three connections, in order?",
+    "options": [
+      "A, B, C",
+      "B, B, C",
+      "B, C, B",
+      "B, C, A"
+    ],
+    "answer": 1,
+    "explanation": "The first goes to B (3 is the lowest), making B 4. Now B and C tie at 4 and the tie goes to B, making B 5. C is then the lowest at 4 and takes the third."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A ring is numbered 0 to 99. Each key is written to the first node clockwise from its position and to the next two nodes after that, three copies in all. Nodes sit at 10, 30, 55 and 80. On which nodes is a key at position 60 stored?",
+    "options": [
+      "30, 55 and 80",
+      "80, 10 and 30",
+      "10, 30 and 55",
+      "55, 80 and 10"
+    ],
+    "answer": 1,
+    "explanation": "Clockwise from 60 the first node is at 80. The next two after it, wrapping round past 99, are at 10 and 30."
+  }
+]

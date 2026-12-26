@@ -1,0 +1,128 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Orders.customer_id refers to Customer.id, and OrderItem.order_id refers to Orders.id; both are ON DELETE CASCADE.\n| order id | customer_id | items in the order |\n| --- | --- | --- |\n| 101 | 1 | 3 |\n| 102 | 2 | 2 |\n| 103 | 1 | 4 |\n| 104 | 3 | 1 |\nCustomer 1 is deleted. How many OrderItem rows are left?",
+    "options": [
+      "7",
+      "5",
+      "10",
+      "3"
+    ],
+    "answer": 3,
+    "explanation": "The delete cascades to orders 101 and 103, and from them to their $3 + 4 = 7$ items. Of the 10 items, $10 - 7 = 3$ remain."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "An accounts team wants the database to refuse the deletion of any supplier that still has bills on file. Which rule belongs on Bill's foreign key to Supplier?",
+    "options": [
+      "ON DELETE RESTRICT",
+      "ON DELETE SET NULL",
+      "ON UPDATE CASCADE",
+      "ON DELETE CASCADE"
+    ],
+    "answer": 0,
+    "explanation": "RESTRICT rejects the delete while any Bill row still refers to the supplier. CASCADE would silently delete the bills, and SET NULL would leave bills with no supplier."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A firm must record which supplier delivers which part to which project. Knowing that supplier S sells part P, that part P is used on project J, and that S serves J does not prove that S delivers P to J. Which design keeps the facts correctly?",
+    "options": [
+      "Two tables: Supplier_Part and Part_Project",
+      "Three two-column tables: Supplier_Part, Part_Project and Supplier_Project",
+      "One table Delivery(supplier_id, part_id, project_id) with all three columns in its key",
+      "A `part_id` column and a `project_id` column in Supplier"
+    ],
+    "answer": 2,
+    "explanation": "The fact joins three things at once, so it needs one row naming all three. Pairwise tables record only the three separate facts, and joining them back invents deliveries that never took place."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "User(user_id, email, username, badge_no) has user_id as its primary key. The designer also wants email, username and badge_no each to be free of duplicates. Is that possible?",
+    "options": [
+      "Only by making all four columns one composite primary key",
+      "Yes: the table can carry a separate UNIQUE constraint on each of the three columns",
+      "Only by moving each of the three columns into a table of its own",
+      "No: a table can have only one uniqueness rule, its primary key"
+    ],
+    "answer": 1,
+    "explanation": "A table has one primary key but may have any number of UNIQUE constraints. A four-column composite key would only make the combination unique, not each column."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "An order's line items mean nothing once the order is gone, so they should vanish with it. Which rule belongs on OrderLine's foreign key to Orders?",
+    "options": [
+      "ON DELETE RESTRICT",
+      "ON DELETE SET DEFAULT",
+      "ON DELETE SET NULL",
+      "ON DELETE CASCADE"
+    ],
+    "answer": 3,
+    "explanation": "CASCADE deletes the referring rows together with the row they refer to. RESTRICT would block the delete, and SET NULL would leave line items that belong to no order."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A ledger stores amounts such as 19.99 in a binary floating-point column, and long sums come out wrong by tiny fractions. Which column type stores these amounts exactly and still lets them be added up?",
+    "options": [
+      "`DOUBLE PRECISION`",
+      "`VARCHAR(12)`",
+      "`DECIMAL(12, 2)`",
+      "`REAL`"
+    ],
+    "answer": 2,
+    "explanation": "DECIMAL is an exact numeric type, so 19.99 is held as written. REAL and DOUBLE PRECISION are binary approximations, and text cannot be summed as a number."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Shipment.status may hold only values from an approved list, and managers add new values to the list every month without wanting the table altered. Which design fits best?",
+    "options": [
+      "A UNIQUE constraint on Shipment.status",
+      "A Status lookup table, with Shipment.status as a foreign key to it",
+      "A DEFAULT value on Shipment.status",
+      "`CHECK (status IN (...))` listing today's values"
+    ],
+    "answer": 1,
+    "explanation": "With a lookup table, approving a new status is an ordinary INSERT into Status, and the foreign key still blocks unlisted values. A CHECK list is fixed in the table definition and must be altered for every new value."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A gym links Member and Class through Attendance(member_id, class_id, attended_on). Many members attend each class each day, and a member may attend several classes on one date and the same class on many dates, but is recorded at most once per class per date. Which primary key allows exactly this?",
+    "options": [
+      "(member_id, class_id, attended_on)",
+      "(class_id, attended_on)",
+      "(member_id, class_id)",
+      "(member_id, attended_on)"
+    ],
+    "answer": 0,
+    "explanation": "Only the full triple may not repeat. (member_id, class_id) would forbid coming back to a class, (class_id, attended_on) would allow one member per class per day, and (member_id, attended_on) one class per member per day."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Enrolment(student_id, course_id) is the junction table between Student and Course. A student must not be enrolled in the same course twice. Which primary key enforces this and still lets a student take many courses?",
+    "options": [
+      "course_id",
+      "A new enrolment_id column, with no other constraint",
+      "student_id",
+      "(student_id, course_id)"
+    ],
+    "answer": 3,
+    "explanation": "The composite key makes each student-course pair unique while either id may repeat. student_id alone would allow one course per student, and a bare enrolment_id would accept the same pair again under a new number."
+  }
+]

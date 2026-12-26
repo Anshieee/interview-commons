@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A leaderless store keeps N = 3 replicas of each key and uses W = 2 for writes and R = 2 for reads. Does W + R > N hold, and what follows?",
+    "options": [
+      "No: neither W nor R is equal to N",
+      "Yes: 4 > 3, so each read set overlaps each write set",
+      "It depends on how far the replicas lag",
+      "No: W + R would have to reach 2 × N"
+    ],
+    "answer": 1,
+    "explanation": "2 + 2 = 4, which is greater than 3. Any 2 replicas read and any 2 replicas written must share at least one replica, so a read always reaches a copy of the latest acknowledged write."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A feed is paged with `ORDER BY id LIMIT 20 OFFSET 1000000`, and deep pages are slow although `id` is indexed. Which change fixes this?",
+    "options": [
+      "Raise the page size from 20 rows to 200 rows",
+      "Remember the last `id` shown and ask for `WHERE id > last_id ORDER BY id LIMIT 20`",
+      "Add a second index on the same `id` column",
+      "Replace `ORDER BY id` with `ORDER BY id DESC`"
+    ],
+    "answer": 1,
+    "explanation": "With OFFSET the database must walk past 1,000,000 index entries and throw them away. A keyset condition lets the index seek straight to the first wanted row, so every page costs about the same."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Which family of NoSQL store groups rows by a partition key, keeps the rows inside each partition sorted by a clustering key, and is built for very high write rates?",
+    "options": [
+      "Graph database",
+      "Document store",
+      "Wide-column store",
+      "In-memory key-value cache"
+    ],
+    "answer": 2,
+    "explanation": "Wide-column stores place each partition on nodes by its partition key and keep its rows sorted by the clustering key, so \"rows of partition P in this range\" is one sequential read. Their writes are appends, which keeps write throughput high."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A `users` table has 200 million rows, and 95% of them have `is_active = true`. Mika adds an index on `is_active` to speed up `WHERE is_active = true`. Why does it help so little?",
+    "options": [
+      "An index cannot be built on a column with only two values",
+      "An index speeds up writes, not reads",
+      "The index is used only when the query also sorts by `is_active`",
+      "The condition matches nearly every row, so the index barely narrows the search"
+    ],
+    "answer": 3,
+    "explanation": "An index helps when it lets the database skip most of the table. Here 190 million of the 200 million rows match, so going through the index and then to the rows is no cheaper than scanning the table."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A social network shards posts by `author_id` using range partitioning. One account with 80 million followers overloads its shard. The team switches to hash partitioning on `author_id`, and the overload stays. Why?",
+    "options": [
+      "Hashing makes each lookup of an author's posts visit every shard",
+      "All requests for one `author_id` still hash to the same shard",
+      "A hash function cannot spread more than a few million keys evenly",
+      "Hash partitioning places neighbouring ids on the same shard"
+    ],
+    "answer": 1,
+    "explanation": "Hashing spreads different keys evenly, but one key always maps to one shard. When a single key carries a huge share of the traffic, the fix must split that key's load, for example with a dedicated shard or by sub-partitioning that author's posts."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "During a network partition, the nodes of a database that cannot reach a majority return errors instead of answering. Which choice is this?",
+    "options": [
+      "Consistency and availability, without partition tolerance (CA)",
+      "Availability and partition tolerance over durability",
+      "Consistency over availability (CP)",
+      "Availability over consistency (AP)"
+    ],
+    "answer": 2,
+    "explanation": "Refusing to answer avoids returning stale data or accepting writes that would conflict, so consistency is kept. The cost is that some working nodes do not serve requests, which is a loss of availability."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A follower has a backlog of 900,000 unapplied changes. The leader now commits 500 changes per second and the follower applies 3,500 per second. How long until the follower has caught up?",
+    "options": [
+      "300 seconds",
+      "225 seconds",
+      "About 257 seconds",
+      "1,800 seconds"
+    ],
+    "answer": 0,
+    "explanation": "New changes keep arriving while the follower works, so the backlog shrinks by 3,500 − 500 = 3,000 per second. 900,000 / 3,000 = 300 seconds."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A store uses N = 5, W = 3 and R = 3. How many replicas can be unreachable while both reads and writes still succeed?",
+    "options": [
+      "4",
+      "1",
+      "3",
+      "2"
+    ],
+    "answer": 3,
+    "explanation": "Both operations need 3 of the 5 replicas to answer, so up to 5 − 3 = 2 can be down. With 3 down only 2 remain, fewer than W and R."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A majority-based cluster grows from 3 nodes to 4. How does the number of node failures it can survive change?",
+    "options": [
+      "It stays at 1",
+      "It falls from 1 to 0",
+      "It rises from 1 to 2",
+      "It rises from 2 to 3"
+    ],
+    "answer": 0,
+    "explanation": "A majority of 3 is 2, so 1 failure is survivable. A majority of 4 is 3, so again only 1 failure is survivable. This is why such clusters usually have an odd number of nodes."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A shop needs (1) order placement that decrements stock and records the order atomically, and (2) product search with relevance ranking. Which design fits?",
+    "options": [
+      "A search index as the only store, with orders written into it as documents",
+      "Two relational databases, one for orders and one for stock, with no shared transaction",
+      "A key-value cache as the source of truth, rebuilt from the search index after a crash",
+      "A relational database as the source of truth for orders and stock, feeding a separate search index"
+    ],
+    "answer": 3,
+    "explanation": "The stock decrement and the order row must commit together, which is a relational transaction. Search is a different access pattern, best served by an index built from that data; it can lag slightly without harming correctness."
+  }
+]

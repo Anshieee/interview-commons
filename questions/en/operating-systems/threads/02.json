@@ -1,0 +1,128 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A process has six user-level threads multiplexed on a single kernel thread, and it runs on a 4-core machine. How many of its threads can be executing at the same instant?",
+    "options": [
+      "4",
+      "1",
+      "6",
+      "2"
+    ],
+    "answer": 1,
+    "explanation": "The kernel schedules kernel threads onto cores, and this process has only one. However many cores there are, only the user-level thread currently mapped onto it is running."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "80 percent of a program's running time can be spread perfectly over several cores; the rest is strictly serial. By Amdahl's law, what speedup do 4 cores give?",
+    "options": [
+      "4 times",
+      "3.2 times",
+      "5 times",
+      "2.5 times"
+    ],
+    "answer": 3,
+    "explanation": "Speedup = $\\frac{1}{0.2 + 0.8 / 4} = \\frac{1}{0.4} = 2.5$. The serial fifth of the work is not shortened at all; 5 times is the limit that even unlimited cores cannot pass."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A threading library maps all of a process's user-level threads onto one kernel thread. One of the threads makes a blocking `read` system call. What happens to the others?",
+    "options": [
+      "They all stop too, because the kernel sees one thread and blocks it",
+      "They keep running, because the library schedules them itself",
+      "They are moved to another core by the kernel",
+      "They are terminated by the kernel"
+    ],
+    "answer": 0,
+    "explanation": "In the many-to-one model the kernel knows of only one schedulable entity. When that blocks in a system call, the library's scheduler never gets the CPU back, so no other user-level thread can run until the call returns."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Two threads are started on `run` and joined, and then `main` prints `g`.\n```c\nint g = 0;\npthread_mutex_t m = PTHREAD_MUTEX_INITIALIZER;\n\nvoid *run(void *arg) {\n    int k = 0;\n    k++;\n    pthread_mutex_lock(&m);\n    g++;\n    pthread_mutex_unlock(&m);\n    printf(\"%d \", k);\n    return NULL;\n}\n```\nWhat is printed in all?",
+    "options": [
+      "2 2 2",
+      "1 1 1",
+      "1 2 2",
+      "1 1 2"
+    ],
+    "answer": 3,
+    "explanation": "`k` is a local variable, so each thread has its own copy on its own stack and prints 1. `g` is a global shared by both threads; each adds 1 under the mutex, so `main` prints 2."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Thread A of a process opens a log file and stores the file descriptor in a global variable. Can thread B of the same process write to the file through that descriptor?",
+    "options": [
+      "Yes: open files belong to the process and are shared by all of its threads",
+      "No: each thread has its own table of open files",
+      "Only if thread B was created before the file was opened",
+      "Only after thread A has terminated"
+    ],
+    "answer": 0,
+    "explanation": "Threads of one process share its address space and its resources, including the table of open files. Only the stack, the registers and the program counter are per thread."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Thread A passes thread B a pointer to a local variable that lives on A's own stack. Both threads belong to the same process. What is true?",
+    "options": [
+      "B gets a fault, because the kernel protects each thread's stack from the other threads",
+      "B can read and write the variable, since every stack lies in the shared address space, but the pointer is invalid once A's function returns",
+      "B receives a private copy of the variable",
+      "The pointer names a different variable in B, because each thread has its own address space"
+    ],
+    "answer": 1,
+    "explanation": "Each thread has its own stack, but all the stacks sit in the one address space of the process, with no protection between threads. The danger is lifetime: when A's function returns, the slot is reused and B's pointer dangles."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A POSIX process has four threads. One of them calls `fork()`. How many threads does the new child process have?",
+    "options": [
+      "Four: a copy of every thread",
+      "None until the child calls `exec`",
+      "One: a copy of the thread that called `fork()`",
+      "Two: the calling thread and the main thread"
+    ],
+    "answer": 2,
+    "explanation": "The child gets a copy of the whole address space but only the calling thread is recreated in it. Locks that the other threads held at that moment stay locked in the child with nobody to release them, which is why such a child should do little beyond calling `exec`."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Two threads call `next_id()` at the same time without a lock.\n```c\nint next_id(void) {\n    static int id = 0;\n    id = id + 1;\n    return id;\n}\n```\nWhat can go wrong?",
+    "options": [
+      "The function always returns 1, because `id` is set to 0 on every call",
+      "Nothing: each thread has its own copy of a `static` local variable",
+      "One call fails, because a `static` variable may be used by one thread only",
+      "Both may get the same number, because the one `id` is shared by all threads and the update is not atomic"
+    ],
+    "answer": 3,
+    "explanation": "A `static` local is a single variable for the whole program, initialised once, not a per-thread or per-call one. Two threads can both read the same old value and both store old + 1, handing out a duplicate."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "`show` prints the `int` that its argument points to, and the programmer expects 0, 1 and 2 in some order.\n```c\npthread_t t[3];\nfor (int i = 0; i < 3; i++) {\n    pthread_create(&t[i], NULL, show, &i);\n}\n```\nThe output is often wrong. What is the bug?",
+    "options": [
+      "The threads have to be created in the opposite order",
+      "`pthread_create` may not be called inside a loop",
+      "Every thread is given the address of the same variable `i`, which the loop goes on changing",
+      "`i` should have been declared `volatile`"
+    ],
+    "answer": 2,
+    "explanation": "The threads do not get the value of `i` at the time of creation; they get a pointer to the one loop variable and read it later, when it may already have changed. Passing each thread its own copy, for example a pointer into an array of three ints, fixes it."
+  }
+]

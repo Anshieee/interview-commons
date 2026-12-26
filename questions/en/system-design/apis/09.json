@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A sliding-window-log limiter accepts a request only if fewer than 3 accepted requests lie in the 60 seconds before it. Requests at 0, 10 and 20 seconds were accepted. Which of these later times is the earliest at which a new request is accepted?",
+    "options": [
+      "81 seconds",
+      "45 seconds",
+      "55 seconds",
+      "61 seconds"
+    ],
+    "answer": 3,
+    "explanation": "At 45 and at 55 seconds the previous 60 seconds still contain all three accepted requests. At 61 seconds the request made at 0 has dropped out, leaving only those at 10 and 20, so the new one is accepted."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Sign-up at `POST /users` requires a unique email. Ingrid submits a well-formed request with an email that another account already uses. Which status code describes the clash with what the server already stores?",
+    "options": [
+      "409 Conflict",
+      "404 Not Found",
+      "401 Unauthorized",
+      "503 Service Unavailable"
+    ],
+    "answer": 0,
+    "explanation": "The request is valid in itself but cannot be carried out because it conflicts with the current state of the resource, which is what 409 reports."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Service A calls service B, B calls service C, and C calls a database. Each of the three callers makes up to 4 attempts (the first try plus 3 retries) whenever its call fails. The database is down. In the worst case, how many times is the database called for one user request?",
+    "options": [
+      "12",
+      "4",
+      "81",
+      "64"
+    ],
+    "answer": 3,
+    "explanation": "Each of A's 4 attempts triggers 4 attempts by B, and each of those triggers 4 by C: 4 × 4 × 4 = 64 calls. Retrying at every layer multiplies load, which is why retries are usually kept to one layer or given a budget."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "An API allows each client 100 requests per clock minute, using a fixed-window counter that resets at the start of every minute. Yusuf claims that no client can ever get more than 100 requests through in any 60-second stretch. What is the real worst case?",
+    "options": [
+      "101 requests, because only the first request of a new window is free",
+      "150 requests, because half of the old window is carried over",
+      "100 requests, exactly as he says",
+      "200 requests: 100 just before a reset and 100 just after it"
+    ],
+    "answer": 3,
+    "explanation": "The counter knows nothing about the previous window. A client can spend 100 at the very end of one minute and 100 at the very start of the next, which is 200 within a few seconds."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A client waits 1 second before its first retry and doubles the wait before each later retry. If the original call and all 4 retries fail immediately, how long does it spend waiting in total?",
+    "options": [
+      "31 seconds",
+      "8 seconds",
+      "15 seconds",
+      "16 seconds"
+    ],
+    "answer": 2,
+    "explanation": "The four waits are 1, 2, 4 and 8 seconds, and 1 + 2 + 4 + 8 = 15 seconds."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A request arrives with an access token that expired an hour ago. Which check fails, and which status code fits?",
+    "options": [
+      "Authorisation fails; 403 Forbidden",
+      "Authentication fails; 401 Unauthorized",
+      "Authorisation fails; 401 Unauthorized",
+      "Authentication fails; 403 Forbidden"
+    ],
+    "answer": 1,
+    "explanation": "An expired token no longer proves who the caller is, so the request is unauthenticated and gets 401, which invites the client to obtain fresh credentials. 403 is for a proven identity that lacks permission."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "At login a service checks Noor's password and then a one-time code from her phone. What is this process called?",
+    "options": [
+      "Accounting",
+      "Authorisation",
+      "Authentication",
+      "Encryption"
+    ],
+    "answer": 2,
+    "explanation": "Authentication is proving who you are; the password and the code are two factors of that proof. Authorisation comes later and decides what the proven identity may do."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "During a 2-minute spike, producers put 500 messages per second on a queue while consumers handle 200 per second. The queue was empty before the spike. Afterwards producers drop to 50 per second and consumers stay at 200. How long after the spike ends is the queue empty?",
+    "options": [
+      "2 minutes",
+      "4 minutes",
+      "12 minutes",
+      "3 minutes"
+    ],
+    "answer": 1,
+    "explanation": "The backlog grows by 500 − 200 = 300 a second for 120 seconds: 36,000 messages. Afterwards it shrinks by 200 − 50 = 150 a second, so it takes 36,000 / 150 = 240 seconds, or 4 minutes."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A mobile home screen needs a user's name, the titles of their 3 latest orders and an unread-message count. Which API style lets the client name exactly these fields and receive them in one round trip?",
+    "options": [
+      "Webhooks",
+      "gRPC with one method per resource",
+      "REST with one endpoint per resource",
+      "GraphQL"
+    ],
+    "answer": 3,
+    "explanation": "A GraphQL query lists the fields wanted across related objects, and the server returns just those in one response. One endpoint or method per resource would need several calls and return unused fields."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "2,000 client apps each poll an API every 30 seconds to ask 'anything new?', though each client has only about one new event a day. How many polling requests does the API receive per day?",
+    "options": [
+      "5,760,000",
+      "2,000",
+      "2,880,000",
+      "2,880"
+    ],
+    "answer": 0,
+    "explanation": "One client polls 2 times a minute, so 2 × 60 × 24 = 2,880 times a day; 2,000 clients make 2,880 × 2,000 = 5,760,000 requests. Webhooks would need about 2,000 calls a day, one per event."
+  }
+]

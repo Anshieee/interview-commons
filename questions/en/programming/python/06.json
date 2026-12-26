@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "What is the output of this program?\n```python\ntitle = \"Data Structures\"\nhalf = len(title) // 2\nleft = title[:half]\nright = title[half:]\nprint(len(title), left, right)\n```",
+    "options": [
+      "`15 Data St ructures`",
+      "`15 Data Str uctures`",
+      "`15 Data S tructures`",
+      "`14 Data St ructures`"
+    ],
+    "answer": 0,
+    "explanation": "The string has 15 characters, counting the space, so `half` is `15 // 2 = 7`. `title[:7]` is the first seven characters, `Data St`, and `title[7:]` is the rest, `ructures`."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this print?\n```python\nimport copy\n\nboard = [[0, 0], [0, 0]]\nshallow = copy.copy(board)\ndeep = copy.deepcopy(board)\nboard[0][0] = 7\nboard.append([9])\nprint(shallow[0][0], deep[0][0], len(shallow))\n```",
+    "options": [
+      "`7 7 2`",
+      "`0 0 2`",
+      "`7 0 3`",
+      "`7 0 2`"
+    ],
+    "answer": 3,
+    "explanation": "A shallow copy is a new outer list that still holds the same inner lists, so the change to `board[0][0]` shows in `shallow`, while the append to `board` does not. A deep copy also copies the inner lists, so `deep` keeps 0."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "What does this print?\n```python\nrecord = (\"Lena\", [70, 80])\nbackup = record\nrecord[1].append(90)\nrecord += (\"done\",)\nprint(len(backup), backup[1], len(record))\n```",
+    "options": [
+      "`2 [70, 80] 3`",
+      "`3 [70, 80, 90] 3`",
+      "It raises `TypeError`",
+      "`2 [70, 80, 90] 3`"
+    ],
+    "answer": 3,
+    "explanation": "A tuple cannot be changed, but the list inside it can, so the append shows through both names. `record += (...)` cannot extend a tuple in place: it builds a new 3-item tuple and rebinds `record`, leaving `backup` with 2 items."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "What is printed when this code runs?\n```python\ntrack = \"abcdefgh\"\npart_one = track[6:2:-1]\npart_two = track[2:6:-1]\npart_three = track[-3::-2]\nprint(part_one, repr(part_two), part_three)\n```",
+    "options": [
+      "`gfedc '' fdb`",
+      "`gfed '' fdb`",
+      "`gfed '' hfdb`",
+      "`gfed 'cdef' fdb`"
+    ],
+    "answer": 1,
+    "explanation": "With a step of -1 the slice walks left from position 6 and stops before position 2: `gfed`. Walking left from 2 can never reach 6, so `track[2:6:-1]` is empty. `track[-3::-2]` starts at `f` (position 5) and takes every second character leftwards: `f`, `d`, `b`."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What is the output of this program?\n```python\nfruit = [\"pear\", \"fig\", \"banana\", \"kiwi\"]\nby_length = sorted(fruit, key=len)\nfirst = fruit[0]\nshortest = by_length[0]\nprint(by_length, first, shortest)\n```",
+    "options": [
+      "`['fig', 'kiwi', 'pear', 'banana'] pear fig`",
+      "`['fig', 'pear', 'kiwi', 'banana'] fig fig`",
+      "`['fig', 'pear', 'kiwi', 'banana'] pear fig`",
+      "`['banana', 'fig', 'kiwi', 'pear'] pear banana`"
+    ],
+    "answer": 2,
+    "explanation": "The key is the length: 3, 4, 4 and 6. Python's sort is stable, so `pear` and `kiwi`, which tie on 4, keep their original order. `sorted` does not change `fruit`, whose first item is still `pear`."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this program print?\n```python\nsizes = [\"S\", \"M\"]\ncolours = [\"red\", \"blue\", \"green\"]\nstock = [s + \"-\" + c for s in sizes for c in colours if c != \"blue\"]\ncount = len(stock)\nprint(count, stock[1], stock[-2])\n```",
+    "options": [
+      "`6 S-blue M-blue`",
+      "`4 S-green M-green`",
+      "`4 S-green M-red`",
+      "`4 M-red S-green`"
+    ],
+    "answer": 2,
+    "explanation": "The first `for` is the outer loop, so the list is built size by size: `S-red`, `S-green`, `M-red`, `M-green`, with blue filtered out. Position 1 is `S-green` and the second from the end is `M-red`."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "What is printed when this code runs?\n```python\nfirst = [1, 2, 3]\nsecond = first\nsecond[0] = 50\nthird = list(first)\nthird[1] = 60\nprint(first)\n```",
+    "options": [
+      "`[1, 2, 3]`",
+      "`[50, 2, 3]`",
+      "`[50, 60, 3]`",
+      "`[1, 60, 3]`"
+    ],
+    "answer": 1,
+    "explanation": "`second` is another name for the same list, so `second[0] = 50` changes `first`. `list(first)` makes a separate copy, so the change to `third` does not reach `first`."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "What is the output of this program?\n```python\ncodes = [10, 20, 30, 40, 50, 60]\ntail = codes[-2:]\nbody = codes[1:-2]\nlast = codes[-1]\nprint(tail, body, last)\n```",
+    "options": [
+      "`[50, 60] [20, 30, 40] 60`",
+      "`[40, 50] [20, 30, 40] 60`",
+      "`[50, 60] [10, 20, 30] 60`",
+      "`[50, 60] [20, 30, 40, 50] 60`"
+    ],
+    "answer": 0,
+    "explanation": "`codes[-2:]` is the last two items. `codes[1:-2]` starts at position 1 and stops before the second item from the end, giving 20, 30 and 40. `codes[-1]` is the last item, 60."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "What does this print?\n```python\nword = \"interview\"\nstart = word[:5]\nend = word[5:]\nmiddle = word[2:5]\nprint(start, end, middle)\n```",
+    "options": [
+      "`inter view ter`",
+      "`inter view terv`",
+      "`inter view nte`",
+      "`interv iew ter`"
+    ],
+    "answer": 0,
+    "explanation": "A slice `[a:b]` takes positions `a` up to but not including `b`, counting from 0. So `word[:5]` is `inter`, `word[5:]` is `view`, and `word[2:5]` is the characters at 2, 3 and 4: `ter`."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "What is printed when this code runs?\n```python\nseconds = 3725\nhours = seconds // 3600\nminutes = seconds % 3600 // 60\nrest = seconds % 60\nprint(f\"{hours}:{minutes:02d}:{rest:02d}\")\n```",
+    "options": [
+      "`1:2:5`",
+      "`1:02:25`",
+      "`1:62:05`",
+      "`1:02:05`"
+    ],
+    "answer": 3,
+    "explanation": "`3725 // 3600` is 1 hour with 125 seconds left; `125 // 60` is 2 minutes, and `3725 % 60` is 5 seconds. `02d` pads each to two digits."
+  }
+]

@@ -1,0 +1,72 @@
+[
+  {
+    "id": 1,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What kind of database would you choose for storing time-series data such as sensor readings every second, and why?",
+    "explanation": "Time-series data is mostly appended in time order, rarely updated, queried by time ranges, and often summarised into averages per minute or hour. A time-series database such as InfluxDB, or a time-series extension on PostgreSQL such as TimescaleDB, partitions the data by time automatically, compresses old chunks heavily, and provides functions for downsampling and retention, such as deleting raw readings older than ninety days. In a plain relational table the same data grows into billions of rows, indexes become huge, and deleting old data is slow. For a small project, a well-indexed relational table partitioned by month can be enough. The choice depends on volume: thousands of readings a day suit any database, but millions per hour benefit from a specialised store."
+  },
+  {
+    "id": 2,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "Adding a new column with a default value to a big production table took the site down during a deploy. How should schema changes on large tables be done?",
+    "explanation": "On some databases and versions, adding a column with a default rewrites the whole table while holding a strong lock, so every read and write waits until it finishes. The safe approach is to make changes in small, backward-compatible steps. First add the column as nullable with no default, which is only a metadata change, then backfill values in small batches, and only then add the default or the NOT NULL constraint. I would also set a lock timeout on the migration so it gives up instead of queueing behind a long query and blocking everyone. Testing the migration on a copy of production-sized data before the deploy shows how long it really takes."
+  },
+  {
+    "id": 3,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Product search on your site uses SQL LIKE '%term%' and is getting slow. When would you move to a search engine like Elasticsearch, and what does it cost?",
+    "explanation": "A LIKE pattern with a leading wildcard cannot use a normal index, so the database scans every row, which is fine for thousands of products but slow for millions. It also cannot rank results by relevance, handle spelling mistakes, or match word forms, like finding shoe when the user types shoes. A search engine builds an inverted index from words to documents, so lookups are fast, and it adds ranking, fuzzy matching, filters and facets. The costs are a second system to run, and data copied from the database that must be kept in sync, usually with a short delay. Before that step, a database's built-in full-text search can be a cheap middle option for moderate sizes."
+  },
+  {
+    "id": 4,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "How does a database guarantee durability if the server crashes right after a commit?",
+    "explanation": "Most databases use write-ahead logging: before a change is applied to the data files, a record describing it is written to a sequential log, and a commit is reported as successful only once that log record has been flushed to disk. The actual data pages can be written to disk later, in the background. If the server crashes, on restart the database reads the log, redoes committed changes that had not yet reached the data files and undoes changes from transactions that never committed. Writing to the end of a log is fast because it is sequential, which is why this design gives durability without writing every data page at commit time."
+  },
+  {
+    "id": 5,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "When joining two large tables, how does a database choose between a nested loop join, a hash join and a sort-merge join?",
+    "explanation": "A nested loop join takes each row of the outer table and looks for matches in the inner one, so it is good when the outer side is small and the inner side has an index on the join key, giving about O(outer times log inner). A hash join builds a hash table on the smaller table and probes it with each row of the larger one in O(n + m), but it works only for equality conditions and needs memory for the build side, spilling to disk in batches when that runs out. A sort-merge join sorts both inputs on the key, or uses an existing order from an index, and then merges them in one pass, which also handles range conditions and gives sorted output. The optimizer picks among them from estimated row counts, available indexes and memory. When the statistics are stale it can choose badly, for example a nested loop over millions of rows, which is a common cause of a suddenly slow query."
+  },
+  {
+    "id": 6,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "Explain to a junior how a database like Cassandra lets you choose between consistency and speed for each query, using the replica counts N, R and W.",
+    "explanation": "Suppose each piece of data is copied to N = 3 nodes. When you write, you choose how many nodes, W, must confirm before the write counts as done, and when you read, you choose how many nodes, R, must answer. If R + W is greater than N, for example W = 2 and R = 2, every read overlaps with at least one node that has the latest write, so you always see the newest value. If you pick W = 1 and R = 1 instead, both operations are faster and keep working even when two nodes are down, but a read may hit a node that has not received the latest write yet. So a payment record might use quorum reads and writes, while a view counter can use one node each and accept a slightly old number."
+  },
+  {
+    "id": 7,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "What is parameter sniffing, and how can it make the same prepared query fast for one value and very slow for another?",
+    "explanation": "When a database caches a plan for a parameterised query, some engines build that plan using the parameter values from the first execution. If the first call was for a rare value, for example a small branch with a hundred orders, the cached plan may use an index lookup and nested loops. When the same plan is later reused for a huge branch with millions of orders, those index lookups become far slower than a scan with a hash join would have been. The symptom is a query that is fast sometimes and slow at other times with no code change. Fixes include asking for a recompile for that query, using plan hints carefully, or splitting the logic for very skewed values. PostgreSQL softens the problem by deciding between custom and generic plans by comparing their estimated costs."
+  },
+  {
+    "id": 8,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "For paging through a large, growing feed, why is cursor pagination often better than LIMIT and OFFSET?",
+    "explanation": "With OFFSET, page 1,000 of 20 items asks the database to read and throw away 19,980 rows before returning 20, so deep pages get slower and slower. When new items are inserted while a user scrolls, offsets also shift, so the user sees duplicates or misses items. Cursor pagination, also called keyset pagination, remembers the last item seen and asks for the next 20 with something like WHERE id < 5421 ORDER BY id DESC LIMIT 20, which uses the index and stays fast at any depth. The cost is that you cannot jump straight to page 50, and the sort must be on a unique, indexed column or column pair. Offset is fine for small admin tables; cursors are better for infinite scroll feeds."
+  },
+  {
+    "id": 9,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "What does it mean for a schedule of transactions to be serializable?",
+    "explanation": "A schedule is serializable when its interleaved execution has the same effect on the database as running the same transactions one after another in some order. This is the strongest isolation guarantee: each transaction can be written as if it were alone. In theory, the usual test is a stricter, easier condition called conflict serializability, where two operations conflict if they come from different transactions, touch the same item and at least one is a write. You draw a precedence graph with an edge for each conflict, and the schedule is conflict serializable if that graph has no cycle. Real databases do not draw this graph; they guarantee serializability with methods such as strict two-phase locking or serializable snapshot isolation. The cost is lower concurrency, which is why many systems default to a weaker isolation level and leave the choice to the developer."
+  },
+  {
+    "id": 10,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "How is data modelling for a wide-column store like Cassandra different from modelling for a relational database?",
+    "explanation": "In a relational database you normalise the data first and then write any query you like, relying on joins and indexes. Cassandra has no joins and only efficient lookups by partition key, so you design one table per query pattern, starting from the queries the application will run. For example, to show a user's messages newest first, you create a table partitioned by user id and clustered by message time in descending order, and if you also need messages by conversation, you write the same data into a second table partitioned by conversation id. Duplicating data across tables is normal and expected, and the application or a batch keeps the copies in step. The partition key must also spread data evenly and keep each partition from growing too large, or a few nodes become hot."
+  }
+]

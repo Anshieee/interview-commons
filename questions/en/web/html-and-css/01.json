@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Which of these techniques removes an element from the screen and from screen readers alike?",
+    "options": [
+      "`aria-hidden=\"true\"`",
+      "`display: none`",
+      "`opacity: 0`",
+      "`position: absolute; left: -9999px`"
+    ],
+    "answer": 1,
+    "explanation": "`display: none` takes the element out of the rendering and out of the accessibility tree. A transparent or off-screen element is still read aloud, and `aria-hidden` hides it from screen readers only."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "How large is the top margin of `.inner`?\n```html\n<div class=\"outer\"><div class=\"inner\">Hi</div></div>\n```\n```css\n.outer { width: 800px; height: 300px; }\n.inner { margin-top: 10%; }\n```",
+    "options": [
+      "10px",
+      "110px",
+      "30px",
+      "80px"
+    ],
+    "answer": 3,
+    "explanation": "Percentage margins, the top and bottom ones included, are measured against the containing block's width: 10% of 800 = 80px."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "What happens to the elements that come after `.badge` in the page?\n```css\n.badge { position: relative; top: 20px; }\n```",
+    "options": [
+      "They move down by 20px as well",
+      "They move up into the space the badge left",
+      "Nothing: the badge is drawn 20px lower, but its original space is kept",
+      "They flow around the badge on both sides"
+    ],
+    "answer": 2,
+    "explanation": "Relative positioning shifts only where the element is painted. The layout still reserves its original place, so nothing else moves."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A list has five items. How many of them get a bottom border?\n```css\nli:not(:last-child) { border-bottom: 1px solid gray; }\n```",
+    "options": [
+      "4",
+      "5",
+      "0",
+      "1"
+    ],
+    "answer": 0,
+    "explanation": "`:not(:last-child)` matches every item apart from the final one, so four of the five get the border. This is a common way to draw separators between items only."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "What colour is the list item, and why?\n```html\n<ul class=\"todo\">\n  <li class=\"item\" id=\"second\">Call Amara</li>\n</ul>\n```\n```css\nli:not(#first) { color: black; }\n.todo li.item { color: orange; }\n```",
+    "options": [
+      "black: `li:not(#first)` carries the weight of an ID",
+      "orange: two classes outweigh one ID",
+      "orange: `:not()` counts as one pseudo-class only",
+      "orange: it is declared later"
+    ],
+    "answer": 0,
+    "explanation": "`:not()` adds nothing itself, but its argument counts, so the first selector is (1,0,1). That beats `.todo li.item` at (0,2,1) wherever it is written."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "On a left-to-right page, `.box` holds one small item. Where does the item sit?\n```css\n.box {\n  display: flex;\n  flex-direction: column;\n  justify-content: center;\n  align-items: flex-end;\n  height: 300px;\n}\n```",
+    "options": [
+      "In the middle of the bottom edge",
+      "In the exact centre of the box",
+      "Halfway down, against the right edge",
+      "In the bottom right corner"
+    ],
+    "answer": 2,
+    "explanation": "With `flex-direction: column` the main axis runs down, so `justify-content: center` centres the item vertically, and `align-items: flex-end` moves it to the end of the cross axis, the right edge."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "How large is the left margin of `.box`?\n```css\n.box {\n  margin-left: 30px;\n  margin: 10px;\n}\n```",
+    "options": [
+      "10px",
+      "40px",
+      "0",
+      "30px"
+    ],
+    "answer": 0,
+    "explanation": "The `margin` shorthand sets all four sides. It comes after `margin-left` in the same rule, so it replaces the 30px with 10px."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Clicking the word 'Email' does not move the cursor into the field. Why?\n```html\n<label for=\"mail\">Email</label>\n<input type=\"email\" name=\"mail\" id=\"email\">\n```",
+    "options": [
+      "`for` works only with `type=\"text\"` inputs",
+      "A label needs a `tabindex` before it can pass focus on",
+      "The label has to come after the input",
+      "`for` must match the input's `id`, and here it matches the `name`"
+    ],
+    "answer": 3,
+    "explanation": "A label is tied to the control whose `id` equals its `for` value. Here the `id` is `email`, so `for=\"email\"` is needed; the link also gives the field its spoken name."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What background does the button get?\n```html\n<button class=\"primary btn\">Save</button>\n```\n```css\n.btn { background: white; }\n.primary { background: blue; }\n.btn { background: gray; }\n```",
+    "options": [
+      "transparent",
+      "white",
+      "gray",
+      "blue"
+    ],
+    "answer": 2,
+    "explanation": "All three selectors have specificity (0,1,0), so the declaration that comes last in the stylesheet wins. The order of the names inside the `class` attribute plays no part."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "`.cards` has three child `div` elements. How wide is each of them?\n```css\n.cards { display: flex; gap: 30px; width: 900px; }\n.cards > div { flex: 1; }\n```",
+    "options": [
+      "300px",
+      "280px",
+      "270px",
+      "290px"
+    ],
+    "answer": 1,
+    "explanation": "Three items have two gaps between them, 60px in all. The remaining 840px is shared equally: 840 ÷ 3 = 280px."
+  }
+]

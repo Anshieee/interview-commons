@@ -1,0 +1,141 @@
+[
+  {
+    "id": 1,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "A singly linked list keeps a pointer to its first node and a pointer to its last node. Which operations take O(1) time?",
+    "options": [
+      "Removing the node that follows a node you already hold a pointer to",
+      "Inserting a new node at the front",
+      "Inserting a new node at the end",
+      "Reading the value in the middle node",
+      "Removing the last node",
+      "Removing the first node"
+    ],
+    "answer": [
+      0,
+      1,
+      2,
+      5
+    ],
+    "explanation": "Each of the four constant-time operations changes only a pointer or two next to a node already in hand. Removing the last node needs the node before it, which a singly linked list can find only by walking from the front, and reaching the middle also means walking about n / 2 links."
+  },
+  {
+    "id": 2,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "Which statements about this Python function are true?\n```python\ndef count(n):\n    c = 0\n    for i in range(n):\n        for j in range(i, n):\n            c += 1\n    return c\n```",
+    "options": [
+      "Its running time is Θ(n^2)",
+      "`count(10)` returns 55",
+      "`count(n)` returns n(n - 1)/2",
+      "Doubling n roughly doubles the value returned",
+      "`count(4)` returns 10"
+    ],
+    "answer": [
+      0,
+      1,
+      4
+    ],
+    "explanation": "The inner loop runs n, n - 1, ..., 1 times, so the result is n(n + 1)/2: 10 for n = 4 and 55 for n = 10. That grows as n^2, so doubling n roughly quadruples it."
+  },
+  {
+    "id": 3,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "Which of these use Θ(n) extra memory in the worst case?",
+    "options": [
+      "A recursive depth-first search on a path of n vertices, started at one end",
+      "Merging the two sorted halves of an n-item array through a temporary array",
+      "Heapsort on an array of n items",
+      "A recursive function that computes n! by calling itself on n - 1",
+      "Finding the largest of n numbers with a single loop",
+      "An iterative binary search in a sorted array of n items"
+    ],
+    "answer": [
+      0,
+      1,
+      3
+    ],
+    "explanation": "The depth-first search and the factorial each stack up n nested calls, and the merge copies up to n items into its temporary array. Iterative binary search, heapsort and a single loop for the maximum need only a few variables."
+  },
+  {
+    "id": 4,
+    "kind": "multi",
+    "difficulty": 1,
+    "text": "A binary min-heap holds n keys in an array. Which operations take Θ(log n) time in the worst case?",
+    "options": [
+      "Building the heap from n unordered keys",
+      "Lowering the key at a known index",
+      "Searching for an arbitrary key",
+      "Reading the smallest key without removing it",
+      "Removing the smallest key",
+      "Inserting a key"
+    ],
+    "answer": [
+      1,
+      4,
+      5
+    ],
+    "explanation": "Insertion and lowering a key may sift up the whole height, and removing the minimum may sift down the whole height: log n levels. Reading the root is O(1), searching has no order to exploit and takes O(n), and building a heap takes Θ(n) in total."
+  },
+  {
+    "id": 5,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "Which of these statements about growth rates are true?",
+    "options": [
+      "$n^2$ is $O(n^3)$",
+      "$2^{2n}$ is $O(2^n)$",
+      "$\\log_2 n$ is $\\Theta(\\log_{10} n)$",
+      "$n!$ is $O(n^n)$",
+      "$2^{n+1}$ is $O(2^n)$",
+      "$n \\log n$ is $O(n)$"
+    ],
+    "answer": [
+      0,
+      2,
+      3,
+      4
+    ],
+    "explanation": "$2^{n+1} = 2 \\cdot 2^n$ and $\\log_2 n = \\log_{10} n / \\log_{10} 2$ differ from their partners only by constant factors, and $n!$ is a product of n factors none larger than n. But $2^{2n} = 4^n$ outgrows $2^n$ by the factor $2^n$, and $n \\log n$ outgrows $n$ by the factor $\\log n$."
+  },
+  {
+    "id": 6,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "Kofi's dynamic array starts empty with capacity 1. Whenever an append finds the array full, it first allocates an array of twice the capacity and copies every item across. After 17 appends, which statements are true?",
+    "options": [
+      "The capacity is 32",
+      "The 17th append caused a growth",
+      "In total, 17 item copies were made while growing",
+      "In total, 31 item copies were made while growing",
+      "The capacity is 17",
+      "The array has grown 5 times"
+    ],
+    "answer": [
+      0,
+      1,
+      3,
+      5
+    ],
+    "explanation": "The array grows on the 2nd, 3rd, 5th, 9th and 17th appends, when it is full at 1, 2, 4, 8 and 16 items. That is 5 growths copying 1 + 2 + 4 + 8 + 16 = 31 items and ending at capacity 32."
+  },
+  {
+    "id": 7,
+    "kind": "multi",
+    "difficulty": 3,
+    "text": "Four Python functions are shown.\n```python\ndef f1(n):\n    i = 1\n    while i < n:\n        for j in range(n):\n            pass\n        i *= 2\n\ndef f2(n):\n    for i in range(n):\n        for j in range(i):\n            pass\n\ndef f3(n):\n    i = n\n    while i > 0:\n        for j in range(i):\n            pass\n        i //= 2\n\ndef f4(n):\n    for i in range(1, n):\n        j = i\n        while j > 0:\n            j //= 2\n```\nWhich of them take Θ(n log n) time?",
+    "options": [
+      "`f1`",
+      "`f4`",
+      "`f2`",
+      "`f3`"
+    ],
+    "answer": [
+      0,
+      1
+    ],
+    "explanation": "`f1` runs its n-step inner loop about log2 n times, and in `f4` the inner loop halves j about log2 i times for each i, which sums to Θ(n log n). `f2` does 0 + 1 + ... + (n - 1) steps, Θ(n^2), and `f3` does n + n/2 + n/4 + ... steps, which is below 2n."
+  }
+]

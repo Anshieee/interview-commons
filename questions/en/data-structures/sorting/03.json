@@ -1,0 +1,128 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A quicksort on 1,023 distinct values happens to choose the median of its subarray as the pivot every time. How many levels of subarrays are there, counting the whole array as the first level and the single elements as the last?",
+    "options": [
+      "32",
+      "512",
+      "10",
+      "1023"
+    ],
+    "answer": 2,
+    "explanation": "Removing the pivot and halving gives subarray sizes 1,023, 511, 255, 127, 63, 31, 15, 7, 3 and 1. That is 10 levels, about $\\log_2 n$, which is quicksort's best case."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "`count` records every comparison made while merging. What does this print?\n```python\ncount = 0\n\ndef merge_sort(a):\n    global count\n    if len(a) <= 1:\n        return a\n    mid = len(a) // 2\n    left, right = merge_sort(a[:mid]), merge_sort(a[mid:])\n    out = []\n    i = j = 0\n    while i < len(left) and j < len(right):\n        count += 1\n        if left[i] <= right[j]:\n            out.append(left[i])\n            i += 1\n        else:\n            out.append(right[j])\n            j += 1\n    return out + left[i:] + right[j:]\n\nmerge_sort([31, 14, 26, 9, 43, 20])\nprint(count)\n```",
+    "options": [
+      "15",
+      "11",
+      "10",
+      "5"
+    ],
+    "answer": 2,
+    "explanation": "Sorting [31, 14, 26] takes 1 + 2 = 3 comparisons and sorting [9, 43, 20] takes 1 + 1 = 2. The final merge of [14, 26, 31] with [9, 20, 43] takes 5, because 43 is left over and copied without comparing: 3 + 2 + 5 = 10."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A quicksort partition step puts its pivot into the pivot's final sorted position. After the first such step the array is [12, 7, 15, 20, 31, 26, 44]. How many of its elements could have been the pivot of that step?",
+    "options": [
+      "1",
+      "3",
+      "2",
+      "4"
+    ],
+    "answer": 1,
+    "explanation": "A pivot ends with only smaller values to its left and only larger values to its right. That holds for 15, 20 and 44, but not for 12 (7 lies to its right), 7, 31 (26 lies to its right) or 26."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A quicksort always takes the first element of a subarray as the pivot. On which input of 1,000 distinct values does it make the most comparisons?",
+    "options": [
+      "Values arranged so that every pivot splits its subarray into one third and two thirds",
+      "Values that are already in ascending order",
+      "Values shuffled into a random order",
+      "Values arranged so that every pivot is the median of its subarray"
+    ],
+    "answer": 1,
+    "explanation": "On sorted input the first element is always the smallest, so each partition peels off one value and the comparisons add up to 999 + 998 + ... + 1, the $O(n^2)$ worst case."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Radix sort processes [570, 418, 263, 917, 135, 662, 349] one decimal digit at a time, starting from the units digit and using a stable pass for each digit. What is the array after the second pass?",
+    "options": [
+      "[135, 263, 349, 418, 570, 662, 917]",
+      "[418, 917, 135, 349, 263, 662, 570]",
+      "[570, 662, 263, 135, 917, 418, 349]",
+      "[917, 418, 135, 349, 662, 263, 570]"
+    ],
+    "answer": 3,
+    "explanation": "The units pass gives [570, 662, 263, 135, 917, 418, 349]. The tens pass then orders by tens digit and keeps ties in that order: 917 and 418 (tens digit 1), 135, 349, then 662 and 263 (tens digit 6), and 570."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "An LSD radix sort is half way through [84, 47, 42, 61]: after the units-digit pass the order is [61, 42, 84, 47]. The tens-digit pass is then done with a sort that is NOT stable. Which wrong final result could this produce?",
+    "options": [
+      "[61, 42, 47, 84]",
+      "[42, 61, 47, 84]",
+      "[42, 47, 84, 61]",
+      "[47, 42, 61, 84]"
+    ],
+    "answer": 3,
+    "explanation": "The tens pass still orders by tens digit: 4, 4, 6, 8. Only 42 and 47 share a tens digit, and an unstable pass may put them out in either order, so [47, 42, 61, 84] is the possible wrong result."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A selection sort swaps the smallest remaining value into place, and skips the swap when that value is already there. How many swaps does it make on [18, 61, 27, 35, 56, 42, 49]?",
+    "options": [
+      "7",
+      "5",
+      "6",
+      "21"
+    ],
+    "answer": 1,
+    "explanation": "18 is already first, so no swap. Then 27, 35, 42, 49 and 56 are each swapped into positions 1 to 5, and 61 ends up last by itself: 5 swaps."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "What is the largest number of swaps selection sort can make while sorting 20 elements?",
+    "options": [
+      "19",
+      "20",
+      "10",
+      "190"
+    ],
+    "answer": 0,
+    "explanation": "It makes at most one swap per pass and needs 19 passes, because the last element is in place once the other 19 are. The 190 is its number of comparisons."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "`count` records every comparison of a key with an element. What does this print?\n```python\ndef insertion(a):\n    count = 0\n    for i in range(1, len(a)):\n        key = a[i]\n        j = i - 1\n        while j >= 0:\n            count += 1\n            if a[j] <= key:\n                break\n            a[j + 1] = a[j]\n            j -= 1\n        a[j + 1] = key\n    return count\n\nprint(insertion([30, 10, 40, 20, 50, 5]))\n```",
+    "options": [
+      "11",
+      "5",
+      "15",
+      "9"
+    ],
+    "answer": 0,
+    "explanation": "Inserting 10 takes 1 comparison, 40 takes 1, 20 takes 3 (40, 30, then 10 stops it), 50 takes 1, and 5 is compared with all 5 elements before reaching the front: 1 + 1 + 3 + 1 + 5 = 11."
+  }
+]

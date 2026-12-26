@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "An open-addressing table has slots 0 to 9 and uses h(k) = k mod 10 with linear probing: when a slot is taken, try the next one, wrapping round at the end. Starting empty, it receives 23, 43, 13, 27 and 33 in that order. In which slot is 33 stored?",
+    "options": [
+      "3",
+      "5",
+      "6",
+      "8"
+    ],
+    "answer": 2,
+    "explanation": "23 takes slot 3, 43 moves on to 4, 13 moves on to 5, and 27 takes 7. 33 finds 3, 4 and 5 taken and settles in the free slot 6."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Words are filed in a dictionary under their letters in sorted order. How many groups are formed, and how large is the biggest?\n```python\nwords = [\"stone\", \"notes\", \"night\", \"below\", \"onset\",\n         \"thing\", \"elbow\", \"tones\", \"hinge\", \"bowel\"]\ngroups = {}\nfor w in words:\n    groups.setdefault(\"\".join(sorted(w)), []).append(w)\nprint(len(groups), max(len(g) for g in groups.values()))\n```",
+    "options": [
+      "`4 3`",
+      "`5 4`",
+      "`3 4`",
+      "`4 4`"
+    ],
+    "answer": 3,
+    "explanation": "The keys are `enost` (stone, notes, onset, tones), `ghint` (night, thing), `below` (below, elbow, bowel) and `eghin` (hinge alone). That is 4 groups, the largest with 4 words."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Keys 14, 9, 25, 20, 36 and 3 are added, in that order, to a chained hash table of 11 buckets with h(k) = k mod 11. Each new key is linked in at the head of its bucket's list. Reading bucket 3 from head to tail gives which sequence?",
+    "options": [
+      "3, 36, 25, 14",
+      "36, 25, 14",
+      "14, 25, 36, 3",
+      "3, 14, 25, 36"
+    ],
+    "answer": 0,
+    "explanation": "14, 25, 36 and 3 all leave remainder 3; 9 and 20 go to bucket 9. With insertion at the head, the newest key comes first, so the list reads 3, 36, 25, 14."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Nilufar's hash table starts with 4 buckets. Whenever an insertion makes the number of keys larger than the number of buckets, the bucket array is doubled and every key now in the table is hashed again into the new array. Over 20 insertions into an empty table, how many times in total is a key hashed again by a resize?",
+    "options": [
+      "28",
+      "20",
+      "60",
+      "31"
+    ],
+    "answer": 3,
+    "explanation": "The table grows when it holds 5 keys (4 → 8 buckets), 9 keys (8 → 16) and 17 keys (16 → 32). Those resizes rehash 5 + 9 + 17 = 31 keys."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A 7-slot table uses h(k) = k mod 7 with linear probing. After four insertions into the empty table, slot 3 holds 10, slot 4 holds 17, slot 5 holds 24 and slot 6 holds 11. In which order were the keys inserted?",
+    "options": [
+      "10, 17, 11, 24",
+      "10, 17, 24, 11",
+      "11, 10, 17, 24",
+      "10, 24, 17, 11"
+    ],
+    "answer": 1,
+    "explanation": "10, 17 and 24 all hash to slot 3, and 11 hashes to slot 4. 17 can be in slot 4 only if 10 came before it, 24 in slot 5 only if both came before it, and 11 can be pushed to slot 6 only if slots 4 and 5 were already filled. So the order is 10, 17, 24, 11."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A dictionary remembers the index of every value seen so far, and the loop stops at the first pair that adds up to the target. Which two indices are printed?\n```python\na = [8, 3, 11, 5, 6, 9]\ntarget = 14\nseen = {}\nfor i, x in enumerate(a):\n    if target - x in seen:\n        print(seen[target - x], i)\n        break\n    seen[x] = i\n```",
+    "options": [
+      "`1 2`",
+      "`0 4`",
+      "`3 5`",
+      "`2 1`"
+    ],
+    "answer": 0,
+    "explanation": "At index 2 the value is 11 and its partner 14 - 11 = 3 is already in the dictionary at index 1, so `1 2` is printed. The pairs 8 + 6 and 5 + 9 also work, but each would only be completed later in the scan."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A table whose bucket count is a power of two finds the bucket with `hash & (buckets - 1)`. With 16 buckets, the keys whose hash values are 45 and 61 share bucket 13. Where are they after the table grows to 32 buckets?",
+    "options": [
+      "45 moves to bucket 29 and 61 stays in bucket 13",
+      "45 stays in bucket 13 and 61 moves to bucket 29",
+      "Both move to bucket 29",
+      "Both stay in bucket 13"
+    ],
+    "answer": 1,
+    "explanation": "45 is 101101 in binary and 61 is 111101. The mask 31 keeps the low five bits: 01101 = 13 for 45 and 11101 = 29 for 61. After doubling, a key either stays put or moves up by the old size, decided by one extra bit of its hash."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Double hashing on a table of 13 slots starts at h1(k) = k mod 13 and, after each collision, jumps ahead by h2(k) = 1 + (k mod 11) slots, wrapping round. Keys 14, 27, 22 and 40 are inserted in that order. Which slot receives 40?",
+    "options": [
+      "2",
+      "9",
+      "4",
+      "10"
+    ],
+    "answer": 2,
+    "explanation": "14 takes slot 1. 27 also starts at 1, jumps 1 + 5 = 6 and takes slot 7. 22 takes slot 9. 40 starts at 1 (taken), jumps 1 + 7 = 8 to slot 9 (taken), and jumps 8 more to slot 17 mod 13 = 4."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Farid inserts 20, 31, 15, 42, 4 and 26, in that order, into an empty linear-probing table of 11 slots with h(k) = k mod 11. Counting every slot that is looked at, including the free one where each key is finally put, how many slot inspections do the six insertions make altogether?",
+    "options": [
+      "9",
+      "11",
+      "12",
+      "6"
+    ],
+    "answer": 2,
+    "explanation": "20 goes to slot 9 (1 look); 31 tries 9 then 10 (2); 15 goes to 4 (1); 42 tries 9, 10, 0 (3); 4 tries 4 then 5 (2); 26 tries 4, 5, 6 (3). The total is 1 + 2 + 1 + 3 + 2 + 3 = 12."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A polynomial hash multiplies by 31 before taking in each letter (a = 1, b = 2, ...) and reduces mod 101 at every step. What is printed?\n```python\nh = 0\nfor ch in \"bad\":\n    h = (h * 31 + ord(ch) - 96) % 101\nprint(h)\n```",
+    "options": [
+      "38",
+      "7",
+      "17",
+      "63"
+    ],
+    "answer": 0,
+    "explanation": "After b the hash is 2; after a it is 2 × 31 + 1 = 63; after d it is 63 × 31 + 4 = 1957, and 1957 mod 101 = 38. Because of the multiplier, the order of the letters matters, unlike a plain sum."
+  }
+]

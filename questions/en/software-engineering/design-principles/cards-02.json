@@ -1,0 +1,72 @@
+[
+  {
+    "id": 1,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "Business clients want to add their own payment methods to your platform without you recompiling or redeploying the core system. How would you design this, and what are the risks?",
+    "explanation": "I would define a small, stable plugin interface, for example authorise, capture and refund, plus a description of what the plugin supports, and have the core load plugins found in a known folder or registry at startup. The core depends only on that interface, so a new payment method is a new package that implements it. The interface becomes a public contract, so it needs a version number and must change carefully, usually by adding optional features rather than changing old methods. The risks are real: plugins run with the system's privileges, a slow or crashing plugin can hurt everyone, and debugging spans code you do not own. For that reason I would run plugins with timeouts and limited permissions, or as separate services called over an API if they come from outside the company."
+  },
+  {
+    "id": 2,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "What is separation of concerns?",
+    "explanation": "Separation of concerns means dividing a program into parts so that each part deals with one aspect of the problem and knows as little as possible about the others. Typical concerns are the user interface, the business rules, data storage and logging. When they are mixed, for example SQL queries written inside button click handlers, a change to the database or the screen forces edits everywhere and the logic cannot be tested on its own. Layered architectures and patterns such as MVC are applications of this principle. The benefit is that each part can be understood, tested and replaced independently."
+  },
+  {
+    "id": 3,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "The rule that an account balance may not go below zero is checked in three different services, and one of them recently forgot the check. How would you fix this?",
+    "explanation": "The rule belongs to the account itself, but because the Account class is only a bag of data, every caller has to remember to enforce it. I would move the behaviour into the class: a withdraw method that checks the balance and refuses, or throws, if the result would go negative, and no public setter for the balance. The three services then call account.withdraw instead of changing the balance themselves, so the rule exists in exactly one place and is tested once. For concurrent withdrawals the database update should also check the balance, or use locking, so two requests cannot both pass. Rules that involve several objects, such as a transfer limit across accounts, can still live in a domain service, but single-object rules belong in the object."
+  },
+  {
+    "id": 4,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is a God class, and how would you break one up?",
+    "explanation": "A God class is a class that knows and does too much, often thousands of lines handling validation, database access, business rules and formatting at once. It violates the Single Responsibility Principle, so almost every change touches it, merge conflicts are frequent and it is very hard to test. To break it up, first cover its behaviour with tests, then find groups of fields and methods that are used together and extract each group into its own class. For example, a StudentManager that also sends emails and prints reports could be split into a StudentRepository, a NotificationService and a ReportGenerator. Doing this in small steps, keeping tests passing after each one, is much safer than a big rewrite."
+  },
+  {
+    "id": 5,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is the fail-fast principle?",
+    "explanation": "Fail fast means a program should detect an invalid state or input as early as possible and stop with a clear error, instead of carrying on with bad data. For example, a constructor should reject a negative age or a missing email immediately, rather than letting the object be saved and break a report weeks later. Errors caught at the point of cause are far easier to diagnose than errors that surface somewhere unrelated. It applies to systems too, such as refusing to start a server when a required configuration value is missing. It does not mean crashing on every small problem for end users; it means not hiding problems from the code or the developer."
+  },
+  {
+    "id": 6,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Explain to a junior developer what a leaky abstraction is, using a concrete example.",
+    "explanation": "An abstraction is leaky when it promises to hide the details underneath, but those details still affect you and you have to understand them to use it well. A classic example is an ORM: you write student.getCourses() as if it were a simple list, but behind it a database query runs. Loop over a hundred students and you suddenly fire a hundred and one queries, the N plus one problem, and the page becomes slow. Network calls hidden behind normal-looking method calls leak the same way, through timeouts and partial failures. The lesson is not to avoid abstractions, but to know what is under the ones you rely on, and to design your own so that costly operations look costly."
+  },
+  {
+    "id": 7,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "Your billing module uses a PaymentGateway interface implemented in an infrastructure module. Which module should own the interface definition, and why does it matter?",
+    "explanation": "The interface should live in the billing module, the one that uses it, and be shaped by what billing needs, for example charge and refund in billing's own terms. The infrastructure module then depends on billing to implement it, so the dependency points from the details towards the business rules, which is what the Dependency Inversion Principle really asks for. If the infrastructure module owns the interface, billing still depends on infrastructure, and the interface tends to mirror the vendor's API rather than the business need. This matters when you swap the gateway or test billing alone, because billing should compile and run without any vendor code. The cost is an extra mapping layer in the implementation, which is usually worth it."
+  },
+  {
+    "id": 8,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Give a concrete example of code that breaks the Liskov Substitution Principle, and explain how you would notice it.",
+    "explanation": "The classic example is making Square a subclass of Rectangle. A Rectangle lets you set width and height separately, but a Square must keep them equal, so its setWidth also changes the height. Code written for Rectangle, such as setting width to 5 and height to 4 and expecting an area of 20, now gets 16 when it receives a Square. You notice an LSP break when callers start checking the real type with instanceof, or when a test that passes for the parent fails for the child. The fix is usually to stop forcing the is-a relationship, for example by making both shapes immutable or giving them a common Shape interface without setters."
+  },
+  {
+    "id": 9,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Is it a good idea to create an interface for every class, even when it has only one implementation?",
+    "explanation": "Usually not. An interface with exactly one implementation adds a file, an extra jump when reading code and a name to keep in sync, while giving no flexibility that is actually used. Interfaces pay off at real boundaries: where there are several implementations, where you need to replace a slow or external part like a payment gateway in tests, or where a module should not depend on another module's details. Modern mocking libraries and refactoring tools can mock concrete classes and extract an interface later in seconds, so there is little cost in waiting. A good rule is to add the interface when the second implementation or the boundary appears, not in advance."
+  },
+  {
+    "id": 10,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "What is an anemic domain model, and why is it sometimes called an anti-pattern?",
+    "explanation": "An anemic domain model is one where the domain classes hold only data with getters and setters, and all the business logic lives in separate service classes. It looks object-oriented but is really procedural code operating on data structures. The problem is that nothing protects the rules: any service can set an order's status to shipped without payment, and the same checks get duplicated across services. A richer model puts behaviour such as order.ship() inside the class, which checks its own invariants. For simple create-read-update-delete applications an anemic model is often fine, so the criticism applies mainly where the business rules are complex."
+  }
+]

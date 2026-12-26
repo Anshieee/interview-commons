@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "In Wanjiru's test, the exchange-rate service is replaced by an object whose `rate()` method always returns 1.25. The test never looks at how that object was called. Which kind of test double is it?",
+    "options": [
+      "Mock",
+      "Spy",
+      "Fake",
+      "Stub"
+    ],
+    "answer": 3,
+    "explanation": "A stub only supplies fixed answers so that the code under test can run. Nothing about the calls made to it is recorded or checked."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A runner executes these tests in the order written.\n```python\ndef add_item(item, basket=[]):\n    basket.append(item)\n    return basket\n\ndef test_first():\n    assert add_item(\"a\") == [\"a\"]\n\ndef test_second():\n    assert add_item(\"b\") == [\"b\"]\n```\n`test_second` fails. What does the failure show?",
+    "options": [
+      "The default list is created once and shared by every call, so the second call returned `[\"a\", \"b\"]`",
+      "`append` returns `None`, so `add_item` returned `None`",
+      "The second call returned `[\"a\"]`, because a default is frozen after its first use",
+      "Two lists cannot be compared with `==`"
+    ],
+    "answer": 0,
+    "explanation": "A default value is built once, when the function is defined. The first call added `\"a\"` to that one list, and the second call added `\"b\"` to the same list."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Kenji's test starts a real database in a container, calls the `save` method of his `OrderRepository` class, then reads the row back with a SQL query. Which level does this test belong to?",
+    "options": [
+      "Integration test",
+      "Load test",
+      "End-to-end test",
+      "Unit test"
+    ],
+    "answer": 0,
+    "explanation": "The test checks that his class and a real database work together, so it is an integration test. It is not a unit test, because a real outside system takes part, and not end-to-end, because no whole user journey is run."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Two tests each write their output to a file named `report.tmp` in the same folder and then read it back. They always pass when run one after the other, but sometimes fail when the runner executes tests in parallel. What is the most likely cause?",
+    "options": [
+      "A file system cannot hold two open files at once",
+      "Both tests use the same file, so one can read what the other wrote",
+      "Parallel runs give each test less memory, so files are cut short",
+      "Parallel runners leave out each test's set-up step"
+    ],
+    "answer": 1,
+    "explanation": "Run in sequence, each test finishes with the file before the next begins. In parallel their writes and reads interleave, so each should use its own temporary folder or a unique file name."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "With the real `Mailer` class, whose only method is `send_mail`, this function would raise `AttributeError`.\n```python\nfrom unittest.mock import Mock\n\ndef notify(mailer, user):\n    mailer.send_mial(user)   # misspelt\n    return \"sent\"\n\ndef test_notify():\n    assert notify(Mock(), \"kofi\") == \"sent\"\n```\nWhy does the test pass?",
+    "options": [
+      "Python checks method names only when a program is deployed, not inside tests",
+      "The misspelt line is skipped, because a mock ignores calls that would fail",
+      "`Mock` looks for the nearest real method name and calls that one",
+      "A plain `Mock` accepts a call to any method name; `Mock(spec=Mailer)` would have raised the error"
+    ],
+    "answer": 3,
+    "explanation": "A `Mock` creates any attribute that is asked for, so the misspelt method simply exists on it. Giving the mock a `spec` limits it to the real class's names and exposes the mistake."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Kwame states a property: for all whole numbers `a` and `b`, `div(a * b, b) == a`. The tool reports a failure with `b = 0`. What is the right reading of this result?",
+    "options": [
+      "Property-based tests cannot be used for division",
+      "`div` gives a wrong result for every value of `b`",
+      "The property as stated is too broad: it must leave out `b = 0`, or say what `div` should do there",
+      "The tool is faulty, since zero is not a whole number"
+    ],
+    "answer": 2,
+    "explanation": "Dividing by zero has no result that could equal `a`, so the rule cannot hold there. The tool has found an edge case that the property, and perhaps the specification, forgot."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "On one unchanged commit, with the same settings, a test passed in 47 of 50 runs and failed in 3. What is such a test called?",
+    "options": [
+      "A flaky test",
+      "A smoke test",
+      "A characterisation test",
+      "A regression test"
+    ],
+    "answer": 0,
+    "explanation": "A flaky test gives different results on the same code. Its failures say nothing reliable about the code, which is why such tests wear away trust in a suite."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "```python\ndef ship(weight, express):\n    if weight > 20:\n        if express:\n            return 30\n        return 18\n    return 7\n```\nHow many tests are needed, at the least, to take every branch of both conditions?",
+    "options": [
+      "4",
+      "5",
+      "3",
+      "2"
+    ],
+    "answer": 2,
+    "explanation": "A light parcel takes the false branch of the outer condition and returns 7. A heavy parcel is needed twice, once with `express` true and once with it false, which makes 3 tests."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Chidi, working test-first, writes a test for a feature he has not built yet. It passes on its very first run. What should he do?",
+    "options": [
+      "Find out why: either the behaviour already exists or the test does not check what he meant",
+      "Go straight on to refactoring, since the bar is green",
+      "Write the production code anyway, as planned",
+      "Delete the test, since a passing test adds nothing"
+    ],
+    "answer": 0,
+    "explanation": "A test for missing behaviour ought to fail. A pass means the code already does this, or the test is faulty, and he needs to know which before trusting it."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A runner executes these two tests in the order they are written, in one process.\n```python\ncart = []\n\ndef test_add():\n    cart.append(\"pen\")\n    assert len(cart) == 1\n\ndef test_empty():\n    assert cart == []\n```\nWhat happens, and why?",
+    "options": [
+      "Both pass, because each test gets a fresh copy of `cart`",
+      "`test_empty` fails, because `test_add` left an item in the shared list",
+      "Both fail, because tests may not change module-level variables",
+      "`test_add` fails, because `cart` is empty when it starts"
+    ],
+    "answer": 1,
+    "explanation": "Both tests use the one list created when the module was loaded. After `test_add` it holds `\"pen\"`, so `test_empty` fails, although it would pass if run alone or first."
+  }
+]

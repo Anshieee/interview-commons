@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "A graph is bipartite when its vertices can be split into two groups so that every edge joins one group to the other. Which of these graphs are bipartite?",
+    "options": [
+      "A cycle with 6 vertices",
+      "The complete graph on 4 vertices",
+      "A tree with 10 vertices",
+      "A cycle with 7 vertices",
+      "A 3 by 3 grid of vertices, each joined to its horizontal and vertical neighbours",
+      "A triangle with one more vertex joined to one of its corners"
+    ],
+    "answer": [
+      0,
+      2,
+      4
+    ],
+    "explanation": "A graph is bipartite exactly when it has no cycle of odd length. Even cycles, trees (no cycles) and grids (colour them like a chessboard) qualify; a 7-cycle is odd, and the complete graph on 4 vertices and the triangle with a tail both contain a triangle."
+  },
+  {
+    "id": 2,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "Six lessons are numbered 1 to 6. A lesson may be taught only after the lessons it builds on: 2 and 3 build on 1; 4 builds on 2 and 3; 5 builds on 3; 6 builds on 4 and 5. Which teaching orders respect every requirement?",
+    "options": [
+      "1, 3, 2, 5, 4, 6",
+      "1, 2, 4, 3, 5, 6",
+      "1, 2, 3, 4, 5, 6",
+      "1, 3, 4, 2, 5, 6",
+      "1, 3, 5, 2, 4, 6"
+    ],
+    "answer": [
+      0,
+      2,
+      4
+    ],
+    "explanation": "These are the topological orders of the requirement graph. Lesson 4 needs both 2 and 3 first, so 1, 2, 4, ... (3 missing) and 1, 3, 4, ... (2 missing) fail. The other three put every lesson after all it builds on."
+  },
+  {
+    "id": 3,
+    "kind": "multi",
+    "difficulty": 3,
+    "text": "Thandiwe runs Dijkstra's algorithm from S on this undirected graph.\n| Edge | Weight |\n| --- | --- |\n| S-A | 4 |\n| S-B | 1 |\n| A-B | 2 |\n| A-C | 5 |\n| A-E | 10 |\n| B-C | 8 |\n| B-D | 12 |\n| C-D | 3 |\n| D-E | 1 |\nWhich statements are true?",
+    "options": [
+      "The shortest route to D uses the edge B-D",
+      "The shortest distance to D is 11",
+      "B is the first vertex after S whose distance becomes final",
+      "The shortest distance to C is 9",
+      "The shortest route to E ends with the edge D-E",
+      "The shortest distance to A is 3"
+    ],
+    "answer": [
+      1,
+      2,
+      4,
+      5
+    ],
+    "explanation": "B is fixed first at 1, then A at 1 + 2 = 3, C at 3 + 5 = 8, D at 8 + 3 = 11 and E at 11 + 1 = 12. Going to E straight from A would cost 3 + 10 = 13, and reaching D by B-D would cost 1 + 12 = 13."
+  },
+  {
+    "id": 4,
+    "kind": "multi",
+    "difficulty": 1,
+    "text": "A graph with V vertices and E edges is stored as adjacency lists. Which of these tasks can be done in O(V + E) time?",
+    "options": [
+      "Breadth-first search from one vertex",
+      "Running Floyd-Warshall for the distances between every pair of vertices",
+      "Finding a topological order of a directed acyclic graph",
+      "Checking whether an undirected graph contains a cycle",
+      "Counting the connected components of an undirected graph",
+      "Sorting all the edges by weight with a comparison sort"
+    ],
+    "answer": [
+      0,
+      2,
+      3,
+      4
+    ],
+    "explanation": "Breadth-first and depth-first search touch each vertex and each edge a constant number of times, and components, cycle detection and topological sorting are all single traversals. Floyd-Warshall takes time proportional to V cubed and a comparison sort of the edges takes E log E."
+  },
+  {
+    "id": 5,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "Each list gives the edges of a directed graph on the vertices 1 to 4. Which of the graphs have a topological order?",
+    "options": [
+      "1→2, 3→2, 3→4, 1→4",
+      "1→2, 2→3, 3→4, 4→2",
+      "1→2, 2→3, 1→3, 3→4",
+      "2→1, 3→1, 4→1, 4→3, 3→2",
+      "1→2, 2→3, 3→1, 3→4",
+      "1→2, 1→3, 2→4, 3→4, 4→1"
+    ],
+    "answer": [
+      0,
+      2,
+      3
+    ],
+    "explanation": "A topological order exists exactly when there is no directed cycle. The three acyclic graphs can be ordered 1, 2, 3, 4 (edges 1→2, 2→3, 1→3, 3→4), 1, 3, 2, 4 (edges 1→2, 3→2, 3→4, 1→4) and 4, 3, 2, 1. The others contain the cycles 1→2→3→1, 2→3→4→2 and 1→2→4→1."
+  },
+  {
+    "id": 6,
+    "kind": "multi",
+    "difficulty": 3,
+    "text": "Kruskal's algorithm builds a minimum spanning tree of this undirected graph, taking the edges from lightest to heaviest and skipping any edge whose two ends are already connected.\n| Edge | Weight |\n| --- | --- |\n| P-Q | 4 |\n| P-R | 1 |\n| Q-R | 3 |\n| Q-S | 2 |\n| R-S | 6 |\n| R-T | 8 |\n| S-T | 5 |\n| S-U | 9 |\n| T-U | 7 |\nWhich of these edges are left out of the tree?",
+    "options": [
+      "T-U",
+      "P-Q",
+      "R-S",
+      "Q-R",
+      "S-T",
+      "R-T"
+    ],
+    "answer": [
+      1,
+      2,
+      5
+    ],
+    "explanation": "In order of weight: P-R (1), Q-S (2) and Q-R (3) are taken, P-Q (4) is skipped because P and Q are now connected, S-T (5) is taken, R-S (6) is skipped, T-U (7) is taken, and R-T (8) and S-U (9) are skipped."
+  },
+  {
+    "id": 7,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "An undirected graph has the vertices 1 to 10 and the edges 1-2, 2-3, 1-3, 3-4, 5-6, 6-7, 8-9. Which statements are true?",
+    "options": [
+      "It has four connected components",
+      "Vertices 4 and 5 are joined by a path",
+      "Removing the edge 1-2 increases the number of components",
+      "It contains exactly one cycle",
+      "Removing the edge 3-4 increases the number of components"
+    ],
+    "answer": [
+      0,
+      3,
+      4
+    ],
+    "explanation": "The components are {1, 2, 3, 4}, {5, 6, 7}, {8, 9} and the lone vertex 10. The only cycle is 1-2-3; 1-2 lies on it, so removing it disconnects nothing, while 3-4 is the only link to vertex 4."
+  }
+]

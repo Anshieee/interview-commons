@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "`CountingSet` extends a library class `BasicSet` and overrides `add` and `addAll` to count insertions. After a library update, `BasicSet.addAll` starts calling `add` for each item, and every bulk insertion is counted twice. Which redesign makes the count independent of how the library class is written inside?",
+    "options": [
+      "Keep extending `BasicSet`, and mark the two overriding methods `final`",
+      "Stop extending `BasicSet`: keep one in a private field, forward `add` and `addAll` to it, and count in the wrapper",
+      "Keep extending `BasicSet`, and make the counter field `static`",
+      "Keep extending `BasicSet`, and declare `CountingSet` abstract"
+    ],
+    "answer": 1,
+    "explanation": "When the wrapper only forwards calls, the inner set's own call to `add` reaches the inner `add` and never the wrapper's, so no internal detail of `BasicSet` can alter the count. The other three keep the overriding methods in the path of the library's internal calls."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A `Thermostat` class keeps its `target` temperature in a private field. The only way to change it is `setTarget(value)`, which refuses any value outside the range 5 to 35. Which object-oriented idea does this design mainly show?",
+    "options": [
+      "Encapsulation: the field is hidden and every change passes through a method that protects it",
+      "Inheritance: the range check is reused by every thermostat object",
+      "Polymorphism: `setTarget` behaves differently for different values",
+      "Abstraction: the class leaves out the details of how a heater works"
+    ],
+    "answer": 0,
+    "explanation": "Hiding the state and allowing changes only through a method that keeps it valid is encapsulation. Nothing here simplifies a concept for callers, substitutes one type for another or derives a class from another."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Ngozi is modelling a library. Which of these is a sound use of inheritance, because the subclass really is a kind of the superclass?",
+    "options": [
+      "`AudioBook` extends `Book`",
+      "`Author` extends `Book`",
+      "`Shelf` extends `Book`",
+      "`Page` extends `Book`"
+    ],
+    "answer": 0,
+    "explanation": "An audio book is a book, so it can stand wherever a book is expected. A shelf holds books, a page is part of a book and an author writes one: those are has-a links or other associations, not is-a."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A class named `Utils` contains methods to parse dates, send email, resize images and compute sales tax. Which design weakness does it show most clearly?",
+    "options": [
+      "Broken encapsulation: its fields are public",
+      "Tight coupling: its methods call one another too often",
+      "Deep inheritance: it has too many ancestors",
+      "Low cohesion: its methods serve unrelated purposes"
+    ],
+    "answer": 3,
+    "explanation": "Cohesion measures how closely the parts of one class belong together. Four unrelated jobs in one class is the standard picture of low cohesion; nothing is said about its fields, calls or ancestors."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A Java class `Key` overrides `equals` to compare its `id` field but does not override `hashCode`. Two separate objects `k1` and `k2` have the same `id`. After `map.put(k1, \"x\")` on a `HashMap`, what is the result of `map.get(k2)`?",
+    "options": [
+      "Always `\"x\"`, because a `HashMap` finds keys with `equals` alone",
+      "An exception is thrown, because `hashCode` has not been written",
+      "The code does not compile: a class that overrides `equals` must override `hashCode`",
+      "Almost certainly `null`: the keys are equal but have unrelated hash codes, so the map does not look where `k1` was stored"
+    ],
+    "answer": 3,
+    "explanation": "A hash map uses the hash code to decide where to look and calls `equals` only on entries with the same hash. The inherited `hashCode` differs from object to object, so equal keys must be given equal hash codes by overriding it."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "`Invoice`, `Photo` and `Song` have no data or code in common, but a search screen must be able to ask any of them `matches(keyword)`. What is the natural way to express this shared ability?",
+    "options": [
+      "An abstract class `Searchable` that holds the fields the three have in common",
+      "Making `Photo` and `Song` subclasses of `Invoice`",
+      "A static method `matches` in a fourth class that checks the type of its argument",
+      "An interface `Searchable` that all three classes implement"
+    ],
+    "answer": 3,
+    "explanation": "An interface states an ability that unrelated classes can each provide in their own way, without claiming that they share state or an ancestor. The three classes have no common fields to put in a base class."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "`total` calls `rate` through the class name and not through `self`. What does this Python code print?\n```python\nclass Tax:\n    def rate(self):\n        return 10\n\n    def total(self, price):\n        return price + price * Tax.rate(self) // 100\n\nclass Reduced(Tax):\n    def rate(self):\n        return 5\n\nprint(Reduced().total(200))\n```",
+    "options": [
+      "`200`",
+      "`210`",
+      "`220`",
+      "Nothing: a `TypeError` is raised, because `rate` is called on a class"
+    ],
+    "answer": 2,
+    "explanation": "`Tax.rate(self)` names the version in `Tax` outright, so the override in `Reduced` is ignored and the rate is 10: $200 + 200 \\times 10 / 100 = 220$. Written as `self.rate()`, the call would be dispatched to `Reduced` and give 210."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "What does this Python code print?\n```python\nclass Base:\n    def run(self):\n        return self.step() + \"!\"\n\n    def step(self):\n        return \"base\"\n\nclass Mid(Base):\n    def step(self):\n        return \"mid\"\n\nclass Leaf(Mid):\n    def run(self):\n        return \"<\" + super().run() + \">\"\n\nprint(Leaf().run())\n```",
+    "options": [
+      "`<mid>!`",
+      "`<mid!>`",
+      "`mid!`",
+      "`<base!>`"
+    ],
+    "answer": 1,
+    "explanation": "`Leaf.run` calls `Base.run` through `super()`, since `Mid` has no `run`. Inside it `self` is still the `Leaf` object, so `self.step()` finds `Mid.step` and returns `mid`; `!` is added, then the angle brackets."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this Python code print?\n```python\nfrom abc import ABC, abstractmethod\n\nclass Store(ABC):\n    @abstractmethod\n    def load(self, key):\n        ...\n\n    def load_or(self, key, fallback):\n        value = self.load(key)\n        return fallback if value is None else value\n\nclass MemStore(Store):\n    def __init__(self):\n        self.data = {\"a\": 1}\n\n    def load(self, key):\n        return self.data.get(key)\n\ns = MemStore()\nprint(s.load_or(\"a\", 0), s.load_or(\"b\", 7))\n```",
+    "options": [
+      "`0 7`",
+      "`1 None`",
+      "`1 7`",
+      "Nothing: a `TypeError` is raised, because `Store` has an abstract method"
+    ],
+    "answer": 2,
+    "explanation": "`MemStore` supplies `load`, so it can be instantiated, and it inherits the finished method `load_or` from the abstract class. Key `a` is found, giving 1; key `b` is missing, so `load` returns `None` and the fallback 7 is used."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "`Coin` defines equality and a matching hash. What does this Python code print?\n```python\nclass Coin:\n    def __init__(self, value):\n        self.value = value\n\n    def __eq__(self, other):\n        return isinstance(other, Coin) and self.value == other.value\n\n    def __hash__(self):\n        return hash(self.value)\n\ncoins = [Coin(5), Coin(5), Coin(10)]\nprint(len(set(coins)), coins[0] is coins[1])\n```",
+    "options": [
+      "`2 True`",
+      "`3 False`",
+      "`2 False`",
+      "`1 False`"
+    ],
+    "answer": 2,
+    "explanation": "A set keeps one of each group of equal items, and the two coins of value 5 are equal with equal hashes, so two items remain. They are still two separate objects, so `is` gives `False`."
+  }
+]

@@ -1,0 +1,65 @@
+[
+  {
+    "id": 1,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is a data race, and is it the same thing as a race condition?",
+    "explanation": "A data race happens when two threads access the same memory location at the same time, at least one of them writes, and there is no synchronisation ordering the accesses. A race condition is the broader idea that the correctness of a program depends on the timing of events. They overlap but are not the same: a program can be free of data races because every access is locked and still have a race condition, for example checking a bank balance in one locked step and withdrawing in a separate locked step. Equally, some data races are harmless in effect, but in many languages a data race is treated as undefined behaviour, so it must be avoided anyway."
+  },
+  {
+    "id": 2,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "What is the ABA problem in lock-free programming?",
+    "explanation": "Lock-free algorithms often read a shared value, compute a new one, and then use compare-and-swap to install it only if the value is unchanged. The ABA problem is when the value changes from A to B and back to A between the read and the CAS, so the CAS succeeds even though the state has changed. A classic case is a lock-free stack: a thread reads top as node A, gets paused, other threads pop A, pop B and push A back, and the first thread's CAS then sets top to B, which has already been removed. Common fixes are to pair the pointer with a version counter that changes on every update, or to use safe memory reclamation such as hazard pointers so a node cannot be reused while someone still holds it. Garbage-collected languages avoid much of this because a node is not reused while referenced."
+  },
+  {
+    "id": 3,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "Explain false sharing to a junior with an example and how to fix it.",
+    "explanation": "CPU caches move memory in cache lines, typically 64 bytes, not in single variables. Suppose two threads on different cores each update their own counter, but the two counters sit next to each other in one array and fall into the same cache line. Every write by one core invalidates that line in the other core's cache, so the line bounces between them, and the program can run several times slower even though the threads share no data logically. The fix is to place each counter in its own cache line, by padding the structure or aligning it to 64 bytes, or to keep counters in thread-local variables and combine them at the end."
+  },
+  {
+    "id": 4,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "When would you protect a short critical section with a spinlock instead of a mutex, and what does each one cost?",
+    "explanation": "A spinlock makes a waiting thread loop on the CPU, checking the lock again and again, while a mutex puts the waiting thread to sleep and lets the scheduler run something else. Sleeping and waking costs a system call and two context switches, which can be a few microseconds. So if the lock is held for only a handful of instructions and the threads run on different cores, spinning is cheaper than sleeping. If the lock may be held for a long time, or the holder might be descheduled, spinning just burns CPU, and on a single core it is pure waste because the holder cannot run while you spin. That is why spinlocks are common inside kernels for tiny sections, and ordinary programs mostly use mutexes, many of which spin briefly before sleeping."
+  },
+  {
+    "id": 5,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "Compare deadlock prevention by lock ordering with deadlock avoidance using the Banker's algorithm. Which would you use in a real application?",
+    "explanation": "Lock ordering prevents deadlock by breaking the circular-wait condition: every thread must take locks in one global order, for example by account number, so a cycle in the wait-for graph can never form. It costs nothing at run time and only needs discipline in the code. The Banker's algorithm avoids deadlock by checking, before granting each request, whether the system would still be in a safe state where every process can finish. That needs every process to declare its maximum needs in advance and runs a safety check costing on the order of resource types times processes squared on each request, which real programs rarely can provide. So in practice applications use lock ordering, timeouts or try-lock, while the Banker's algorithm is mainly a teaching model."
+  },
+  {
+    "id": 6,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "When can a read-write lock be slower than a plain mutex?",
+    "explanation": "A read-write lock lets many readers in at once but gives a writer exclusive access, so it sounds always better when reads dominate. But it has to track the number of readers, so every reader still updates a shared counter atomically, and on a multicore machine that cache line bounces between cores. If the critical section is very short, like reading one field, this overhead can be larger than the time saved, and a simple mutex or an atomic variable is faster. Read-write locks also risk writer starvation if readers keep arriving, or reader delays if writers are preferred. They pay off when read sections are long enough and reads truly outnumber writes."
+  },
+  {
+    "id": 7,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "To count page hits from many threads, would you use an atomic integer or a mutex around a normal integer?",
+    "explanation": "For a single counter, an atomic integer is the better choice, because the CPU performs the increment as one indivisible instruction, such as lock add on x86. It never puts a thread to sleep and is much cheaper than taking and releasing a mutex. A mutex becomes the right choice when several values must change together, for example updating a count and a total, because atomics protect only one variable at a time. Under very heavy contention even an atomic counter slows down, since every core fights over the same cache line, and then per-thread counters that are summed later work better."
+  },
+  {
+    "id": 8,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "What is the thundering herd problem?",
+    "explanation": "The thundering herd problem happens when many threads or processes are waiting for the same event and all are woken up when it occurs, although only one can actually handle it. For example, many server processes wait with epoll or select on the same listening socket, a single connection arrives, and all of them wake, compete for it, and all but one go back to sleep. Every wake-up costs a context switch and cache disruption, so under load a lot of CPU is wasted. A related case is calling notifyAll or broadcasting a condition variable when one waiter would be enough. Fixes include waking only one waiter, as with notify or signal when it is safe, using the EPOLLEXCLUSIVE flag, or giving each worker its own socket with SO_REUSEPORT."
+  },
+  {
+    "id": 9,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is the difference between coarse-grained and fine-grained locking?",
+    "explanation": "Coarse-grained locking uses a few locks that each protect a large amount of data, for example one lock for a whole hash table. It is simple and easy to get right, but threads often wait for each other even when they touch unrelated parts, which limits scalability. Fine-grained locking uses many locks that each protect a small part, such as one lock per bucket, so more threads can work in parallel. The cost is more complexity, more memory for locks, more lock and unlock overhead, and a higher risk of deadlock when an operation needs several locks. A sensible approach is to start coarse and split locks only where measurement shows contention."
+  }
+]

@@ -1,0 +1,135 @@
+[
+  {
+    "id": 1,
+    "kind": "multi",
+    "difficulty": 1,
+    "text": "Which of these pairings of an algorithm or task with the structure it normally relies on are correct?",
+    "options": [
+      "Breadth-first search: a queue",
+      "Depth-first search: a stack, or recursion",
+      "Kahn's topological sort: a max-heap",
+      "Dijkstra's algorithm: a priority queue",
+      "Kruskal's algorithm: a union-find (disjoint-set) structure",
+      "Keeping track of nested function calls: a queue"
+    ],
+    "answer": [
+      0,
+      1,
+      3,
+      4
+    ],
+    "explanation": "Breadth-first search serves vertices in the order found (queue), depth-first search returns to the latest one (stack), Dijkstra repeatedly takes the closest vertex (priority queue) and Kruskal asks whether two ends are already connected (union-find). Nested calls return in last-in first-out order, a stack, and Kahn's algorithm needs only a queue or any bag of vertices with no incoming edges."
+  },
+  {
+    "id": 2,
+    "kind": "multi",
+    "difficulty": 3,
+    "text": "A network tool receives two kinds of request, mixed in any order: \"link computers a and b\" and \"are a and b connected, directly or through other computers?\". Which statements are true?",
+    "options": [
+      "Answering each question by a fresh breadth-first search can cost time proportional to the size of the whole network",
+      "If links also had to be removed, plain union-find would undo them just as cheaply",
+      "A union-find structure with union by rank and path compression handles each request in nearly constant amortised time",
+      "Union-find stays correct when a link request names two computers that are already connected",
+      "A stack of the link requests answers a connection question in O(1)"
+    ],
+    "answer": [
+      0,
+      2,
+      3
+    ],
+    "explanation": "Union-find merges groups and compares group representatives in almost constant amortised time, and a union of two members of the same group simply changes nothing. It cannot split a group again, so deletions need a different structure; a search per question may visit every computer and cable, and a stack of requests holds no connectivity information."
+  },
+  {
+    "id": 3,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "Leila must count how often each of the n words of a text occurs and then print the 10 most frequent. Which plans run in O(n log n) time or better (average time for hashing)?",
+    "options": [
+      "Count with a hash map, then sort the distinct words by count",
+      "Count with a hash map, then scan the counts while keeping a min-heap of the 10 best",
+      "Push every word on a stack and pop the top 10",
+      "Sort the words, count each run of equal words, then sort the runs by length",
+      "For every word, scan the whole text again to count it"
+    ],
+    "answer": [
+      0,
+      1,
+      3
+    ],
+    "explanation": "Hash-map counting is O(n) on average, after which sorting at most n counts or keeping a 10-item heap stays within O(n log n); sorting first also brings equal words together in O(n log n). Rescanning the text for every word is O(n^2), and a stack only returns the last 10 words, not the most frequent."
+  },
+  {
+    "id": 4,
+    "kind": "multi",
+    "difficulty": 1,
+    "text": "A print server must serve jobs strictly in arrival order. Which structures take O(1) time both to add a job at the back and to remove the job at the front?",
+    "options": [
+      "A singly linked list with head and tail pointers",
+      "A circular array with front and rear indices, large enough for the waiting jobs",
+      "A plain array in which removing the front job shifts every other job one place left",
+      "A doubly linked list with head and tail pointers",
+      "A stack"
+    ],
+    "answer": [
+      0,
+      1,
+      3
+    ],
+    "explanation": "A circular array just moves an index at either end, and a linked list with both end pointers adds at the tail and removes at the head in constant time. Shifting an array costs O(n) per removal, and a stack would serve the newest job first."
+  },
+  {
+    "id": 5,
+    "kind": "multi",
+    "difficulty": 3,
+    "text": "A stack of numbers must offer push, pop and \"report the current minimum\", each in O(1) time. Which designs achieve this?",
+    "options": [
+      "One variable holding the minimum, updated only when a smaller item is pushed",
+      "A min-heap of the same items beside the stack, from which the popped item is deleted",
+      "Each entry is a pair: the value, and the minimum of the stack up to and including that entry",
+      "A second stack that holds, for each depth, the minimum of the items at or below it; both stacks are pushed and popped together",
+      "A scan of the whole stack whenever the minimum is asked for"
+    ],
+    "answer": [
+      2,
+      3
+    ],
+    "explanation": "Both working designs remember the minimum for every depth, so after a pop the minimum of what remains is already on top. A single variable is wrong once the minimum itself has been popped, deleting an arbitrary item from a heap is not O(1), and a scan is O(n)."
+  },
+  {
+    "id": 6,
+    "kind": "multi",
+    "difficulty": 3,
+    "text": "Numbers arrive one at a time, n in all, and Yuki must always be able to report the k largest seen so far, where k is far smaller than n. Which approaches use only O(k) memory and O(log k) time per arriving number?",
+    "options": [
+      "A max-heap of every number seen",
+      "A sorted array of every number seen",
+      "A balanced binary search tree of at most k numbers, deleting its smallest whenever it holds more than k",
+      "An unsorted array of k numbers, scanned for its smallest on every arrival",
+      "A min-heap of at most k numbers: push each arrival, then remove the smallest whenever the heap holds more than k"
+    ],
+    "answer": [
+      2,
+      4
+    ],
+    "explanation": "Only the k largest need to be kept, and the one to discard is always the smallest of them, which a size-k min-heap or balanced tree finds and removes in O(log k). Keeping every number costs O(n) memory, and scanning an unsorted array costs O(k) per arrival."
+  },
+  {
+    "id": 7,
+    "kind": "multi",
+    "difficulty": 1,
+    "text": "Which of these are real advantages of a dynamic array over a singly linked list for storing a sequence?",
+    "options": [
+      "Inserting at the front takes O(1) time",
+      "Reading the item at a given position takes O(1) time",
+      "It stores no pointer alongside each item",
+      "Its items never have to be copied to a new place",
+      "Its items sit next to each other in memory, which suits the processor's cache"
+    ],
+    "answer": [
+      1,
+      2,
+      4
+    ],
+    "explanation": "An array computes an item's address from its index, keeps items contiguous and has no per-item link. Inserting at the front shifts every item, and growing past the capacity copies all items to a larger block; those are the linked list's strengths, not the array's."
+  }
+]

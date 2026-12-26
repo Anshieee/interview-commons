@@ -1,0 +1,141 @@
+[
+  {
+    "id": 1,
+    "kind": "order",
+    "difficulty": 3,
+    "text": "Table `staff`:\n| id | name | boss_id |\n| --- | --- | --- |\n| 1 | Zofia | NULL |\n| 2 | Marek | 1 |\n| 3 | Anouk | 1 |\n| 4 | Tariq | 3 |\n| 5 | Selin | 2 |\n| 6 | Bao | 3 |\n```sql\nSELECT e.name\nFROM staff AS e\nJOIN staff AS b ON b.id = e.boss_id\nORDER BY b.name, e.name DESC;\n```\nThe query returns five rows. Put the names in the order returned, top row first.",
+    "options": [
+      "Tariq",
+      "Bao",
+      "Selin",
+      "Marek",
+      "Anouk"
+    ],
+    "explanation": "Zofia has no boss, so the join drops her row. The rest are sorted by the boss's name: Anouk's staff (Tariq, Bao), Marek's (Selin), then Zofia's (Marek, Anouk), with the names inside each group in reverse order."
+  },
+  {
+    "id": 2,
+    "kind": "order",
+    "difficulty": 2,
+    "text": "A query first totals the orders of each customer in a common table expression and then reads from it. Put its six lines in the one order that gives a statement that runs.",
+    "options": [
+      "`WITH spend AS (`",
+      "`SELECT customer_id, SUM(total) AS spent`",
+      "`FROM orders GROUP BY customer_id )`",
+      "`SELECT customer_id`",
+      "`FROM spend`",
+      "`WHERE spent > 500;`"
+    ],
+    "explanation": "WITH names the expression and its body, a complete SELECT, sits inside the brackets. The main query comes after the closing bracket and reads from `spend`, where the column `spent` exists."
+  },
+  {
+    "id": 3,
+    "kind": "order",
+    "difficulty": 2,
+    "text": "Table `order_lines`:\n| item | price | qty |\n| --- | --- | --- |\n| pen | 2 | 30 |\n| lamp | 25 | 2 |\n| desk | 90 | 1 |\n| mug | 6 | 12 |\n| rug | 40 | 2 |\n```sql\nSELECT item FROM order_lines ORDER BY price * qty DESC;\n```\nWhich item comes first, which second, and so on? Put the items in result order.",
+    "options": [
+      "desk",
+      "rug",
+      "mug",
+      "pen",
+      "lamp"
+    ],
+    "explanation": "The sort key is the product: pen 60, lamp 50, desk 90, mug 72, rug 80. From largest to smallest that is 90, 80, 72, 60, 50."
+  },
+  {
+    "id": 4,
+    "kind": "order",
+    "difficulty": 2,
+    "text": "`LIMIT 3` keeps the first three rows of the sorted result.\nTable `laptops`:\n| model | ram_gb | price |\n| --- | --- | --- |\n| A1 | 8 | 500 |\n| B2 | 16 | 900 |\n| C3 | 32 | 1400 |\n| D4 | 16 | 750 |\n| E5 | 16 | 1100 |\n| F6 | 8 | 650 |\n| G7 | 32 | 1250 |\n```sql\nSELECT model FROM laptops\nWHERE ram_gb >= 16\nORDER BY price\nLIMIT 3;\n```\nPut the three models returned in order, first row first.",
+    "options": [
+      "D4",
+      "B2",
+      "E5"
+    ],
+    "explanation": "WHERE removes A1 and F6 before any sorting. The other prices in rising order are 750, 900, 1100, 1250, 1400, and LIMIT keeps the first three."
+  },
+  {
+    "id": 5,
+    "kind": "order",
+    "difficulty": 2,
+    "text": "Table `runners`:\n| name | finish_min |\n| --- | --- |\n| Uma | 48 |\n| Vito | NULL |\n| Wren | 41 |\n| Xavi | 55 |\n| Zane | 44 |\n```sql\nSELECT name FROM runners ORDER BY finish_min DESC NULLS LAST;\n```\nPut the runners in the order of the result, top row first.",
+    "options": [
+      "Xavi",
+      "Uma",
+      "Zane",
+      "Wren",
+      "Vito"
+    ],
+    "explanation": "DESC sorts the known times from largest to smallest: 55, 48, 44, 41. NULLS LAST puts the row with no time at the end, whatever the direction."
+  },
+  {
+    "id": 6,
+    "kind": "order",
+    "difficulty": 3,
+    "text": "This query ranks sales staff. In what order are its parts logically evaluated? Put them first to last.\n```sql\nSELECT rep, SUM(amount) AS total,\n       RANK() OVER (ORDER BY SUM(amount) DESC) AS place\nFROM sales\nWHERE sold_year = 2024\nGROUP BY rep\nHAVING COUNT(*) >= 10\nORDER BY rep;\n```",
+    "options": [
+      "`WHERE` keeps only the sales of 2024",
+      "`GROUP BY` makes one group for each rep",
+      "`HAVING` drops the reps with fewer than 10 sales",
+      "`RANK()` numbers the reps that are left",
+      "`ORDER BY rep` sorts the output rows"
+    ],
+    "explanation": "A window function is computed after WHERE, GROUP BY and HAVING, so RANK() sees only the groups that survive. The ORDER BY of the query itself is applied after the window function."
+  },
+  {
+    "id": 7,
+    "kind": "order",
+    "difficulty": 2,
+    "text": "A column `name` holds seven names: Marta, Mario, Amara, Omar, Mira, Tamar and Mark. Put these patterns in order of how many of the names satisfy `name LIKE pattern`, fewest first.",
+    "options": [
+      "`'%o'`",
+      "`'%mar'`",
+      "`'Mar%'`",
+      "`'_a%'`",
+      "`'%ar%'`"
+    ],
+    "explanation": "`'%o'` matches Mario alone; `'%mar'` matches Omar and Tamar; `'Mar%'` matches Marta, Mario and Mark; `'_a%'` (second letter a) adds Tamar to those three; `'%ar%'` matches all six names except Mira."
+  },
+  {
+    "id": 8,
+    "kind": "order",
+    "difficulty": 1,
+    "text": "Table `plants`:\n| name | height_cm |\n| --- | --- |\n| Fern | 35 |\n| Cactus | 12 |\n| Bamboo | 210 |\n| Ivy | 90 |\n```sql\nSELECT name FROM plants ORDER BY height_cm;\n```\nPut the plant names in the order the query returns them, first row first.",
+    "options": [
+      "Cactus",
+      "Fern",
+      "Ivy",
+      "Bamboo"
+    ],
+    "explanation": "With no direction given, ORDER BY sorts ascending: 12, 35, 90, 210."
+  },
+  {
+    "id": 9,
+    "kind": "order",
+    "difficulty": 2,
+    "text": "Table `customers`:\n| id | name |\n| --- | --- |\n| 1 | Noor |\n| 2 | Pablo |\n| 3 | Qiu |\nTable `orders`:\n| order_id | customer_id | amount |\n| --- | --- | --- |\n| 11 | 2 | 40 |\n| 12 | 1 | 75 |\n| 13 | 2 | 90 |\n| 14 | 3 | 20 |\n| 15 | 1 | 55 |\n```sql\nSELECT c.name, o.amount\nFROM orders AS o\nJOIN customers AS c ON c.id = o.customer_id\nORDER BY c.name, o.amount DESC;\n```\nPut the five rows in the order the query returns them, first row first.",
+    "options": [
+      "Noor, 75",
+      "Noor, 55",
+      "Pablo, 90",
+      "Pablo, 40",
+      "Qiu, 20"
+    ],
+    "explanation": "Every order is joined to its customer's name. The rows are sorted by name first, and DESC applies to amount only, so each customer's larger order comes first."
+  },
+  {
+    "id": 10,
+    "kind": "order",
+    "difficulty": 1,
+    "text": "A query joins two tables, filters the joined rows and sorts what is left. Put these keywords in the order they appear in the statement, first to last.",
+    "options": [
+      "SELECT",
+      "FROM",
+      "JOIN",
+      "ON",
+      "WHERE",
+      "ORDER BY"
+    ],
+    "explanation": "The select list is written first; FROM names the first table, JOIN the second and ON gives the join condition. WHERE follows the whole FROM clause and ORDER BY ends the statement."
+  }
+]

@@ -1,0 +1,90 @@
+[
+  {
+    "id": 1,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "This Java code prints `7 2`.\n```java\nclass Node {\n    int val;\n    Node next;\n    Node(int val) { this.val = val; }\n}\n\n// inside main:\nNode a = new Node(1);\nNode b = new Node(2);\na.next = b;\nb.next = a;\na.next.next.val = 7;\nSystem.out.println(a.val + \" \" + b.val);\n```",
+    "answer": true,
+    "explanation": "`a.next` is `b` and `b.next` is `a`, so `a.next.next` is the first node again. Its `val` becomes 7, while the second node keeps 2."
+  },
+  {
+    "id": 2,
+    "kind": "tf",
+    "difficulty": 1,
+    "text": "A local `int` variable declared inside a Java method is automatically initialised to 0.",
+    "answer": false,
+    "explanation": "Only fields and array elements get default values. A local variable must be given a value before it is read, or the code does not compile."
+  },
+  {
+    "id": 3,
+    "kind": "tf",
+    "difficulty": 3,
+    "text": "Inside `main`, this Java code prints `4`.\n```java\nString[] fields = \"x,y,,\".split(\",\");\nSystem.out.println(fields.length);\n```",
+    "answer": false,
+    "explanation": "`split` with one argument drops empty strings from the end of the result, so the array is just `x` and `y` and the code prints `2`."
+  },
+  {
+    "id": 4,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "Inside `main`, this Java code prints `4`.\n```java\nint[] prices = {1, 2, 3};\nfor (int price : prices) {\n    price *= 2;\n}\nSystem.out.println(prices[1]);\n```",
+    "answer": false,
+    "explanation": "In a for-each loop `price` is a copy of each element, so doubling it leaves the array alone. The code prints `2`."
+  },
+  {
+    "id": 5,
+    "kind": "tf",
+    "difficulty": 1,
+    "text": "This Java statement compiles without error.\n```java\nfloat ratio = 1.5;\n```",
+    "answer": false,
+    "explanation": "The literal `1.5` is a `double`, and a `double` cannot be assigned to a `float` without a cast. It must be written `1.5f`."
+  },
+  {
+    "id": 6,
+    "kind": "tf",
+    "difficulty": 3,
+    "text": "Inside `main`, this Java code throws a `NullPointerException`.\n```java\nString s = null;\ns = s + \"!\";\nSystem.out.println(s.length());\n```",
+    "answer": false,
+    "explanation": "String concatenation turns a null reference into the text `null`, so `s` becomes `null!` and the code prints `5`. Calling a method on `s` before the concatenation would have thrown."
+  },
+  {
+    "id": 7,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "Inside `main`, this Java code prints `1110`.\n```java\nint day = 2;\nint total = 0;\nswitch (day) {\n    case 1: total += 1;\n    case 2: total += 10;\n    case 3: total += 100;\n    default: total += 1000;\n}\nSystem.out.println(total);\n```",
+    "answer": true,
+    "explanation": "Execution starts at `case 2` and, with no `break`, falls through every later label: 10 + 100 + 1000 = 1110."
+  },
+  {
+    "id": 8,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "Inside `main`, this Java code prints `-3 -1`.\n```java\nint parts = -7 / 2;\nint left = -7 % 2;\nSystem.out.println(parts + \" \" + left);\n```",
+    "answer": true,
+    "explanation": "Java integer division truncates towards zero, giving -3, and the remainder takes the sign of the dividend: -7 - (-3 * 2) = -1."
+  },
+  {
+    "id": 9,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "Inside `main`, this Java code prints `3345`.\n```java\nString label = 1 + 2 + \"3\" + 4 + 5;\nSystem.out.println(label);\n```",
+    "answer": true,
+    "explanation": "`+` works left to right: 1 + 2 is the number 3, then `3 + \"3\"` is the string `33`, and from there each number is joined on as text."
+  },
+  {
+    "id": 10,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "Inside `main`, this Java code prints `12`.\n```java\nint start = 5;\nint mix = start++ + ++start;\nSystem.out.println(mix);\n```",
+    "answer": true,
+    "explanation": "Java evaluates operands left to right. `start++` gives 5 and leaves `start` at 6; `++start` then raises it to 7 and gives 7. 5 + 7 = 12."
+  },
+  {
+    "id": 11,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "The body of this Java `while` loop runs five times.\n```java\nint n = 1;\nint runs = 0;\nwhile (n < 50) {\n    n *= 3;\n    runs++;\n}\n```",
+    "answer": false,
+    "explanation": "`n` goes 1, 3, 9, 27, 81. The test passes for 1, 3, 9 and 27 and fails for 81, so the body runs four times."
+  }
+]

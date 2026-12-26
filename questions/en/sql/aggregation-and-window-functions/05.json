@@ -1,0 +1,128 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Table `awards`:\n| id | grade | amount |\n| --- | --- | --- |\n| 1 | 1 | 10 |\n| 2 | 2 | 20 |\n| 3 | 2 | 30 |\n| 4 | 3 | 40 |\nWhat is `run` for the row with `id` 2 in the result of this query?\n```sql\nSELECT id,\n       SUM(amount) OVER (ORDER BY grade) AS run\nFROM awards;\n```",
+    "options": [
+      "20",
+      "60",
+      "100",
+      "30"
+    ],
+    "answer": 1,
+    "explanation": "The default frame with ORDER BY is RANGE up to the current row, and RANGE takes in every row that ties with the current one in the ordering. Rows 2 and 3 both have grade 2, so each gets 10 + 20 + 30 = 60."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Table `shifts`:\n| worker | hours |\n| --- | --- |\n| Dmitri | 40 |\n| Dmitri | 35 |\n| Dmitri | 30 |\n| Farah | 60 |\n| Farah | 15 |\n| Farah | 45 |\n| Goran | 50 |\n| Goran | 45 |\n| Hye-jin | 55 |\n| Hye-jin | 52 |\nWhich workers does this query return?\n```sql\nSELECT worker\nFROM shifts\nGROUP BY worker\nHAVING SUM(hours) > 100 AND MIN(hours) >= 30\nORDER BY worker;\n```",
+    "options": [
+      "Dmitri and Hye-jin",
+      "Dmitri, Goran and Hye-jin",
+      "Hye-jin only",
+      "Dmitri, Farah and Hye-jin"
+    ],
+    "answer": 0,
+    "explanation": "Totals are Dmitri 105, Farah 120, Goran 95 and Hye-jin 107, so Goran fails the first test. Farah's shortest shift is 15, so she fails the second. Dmitri (minimum 30) and Hye-jin (minimum 52) pass both."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Table `tips`:\n| id | amount |\n| --- | --- |\n| 1 | 5 |\n| 2 | 8 |\n| 3 | 5 |\n| 4 | 12 |\n| 5 | 8 |\n| 6 | 5 |\nWhat are `a` and `b` in the result of this query?\n```sql\nSELECT SUM(DISTINCT amount) AS a,\n       SUM(amount) AS b\nFROM tips;\n```",
+    "options": [
+      "a = 25, b = 43",
+      "a = 43, b = 43",
+      "a = 25, b = 25",
+      "a = 3, b = 43"
+    ],
+    "answer": 0,
+    "explanation": "`SUM(DISTINCT amount)` adds each different value once: 5 + 8 + 12 = 25. Plain `SUM` adds every row: 5 + 8 + 5 + 12 + 8 + 5 = 43."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Table `labs`:\n| team | minutes |\n| --- | --- |\n| red | 10 |\n| red | 20 |\n| red | 30 |\n| blue | 60 |\nWhat does this query return?\n```sql\nSELECT AVG(m)\nFROM (SELECT AVG(minutes) AS m\n      FROM labs\n      GROUP BY team) AS t;\n```",
+    "options": [
+      "20",
+      "30",
+      "40",
+      "60"
+    ],
+    "answer": 2,
+    "explanation": "The inner query gives one average per team: red 20 and blue 60. The outer query averages those two numbers, (20 + 60) / 2 = 40, which is not the same as the average of all four rows (30)."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Table `attendance` has one column, `day_no`, and eight rows holding 1, 2, 3, 6, 7, 10, 11 and 12.\nWhat does this query return?\n```sql\nSELECT COUNT(*)\nFROM (SELECT LEAD(day_no) OVER (ORDER BY day_no) - day_no AS gap\n      FROM attendance) AS t\nWHERE gap > 1;\n```",
+    "options": [
+      "3",
+      "5",
+      "1",
+      "2"
+    ],
+    "answer": 3,
+    "explanation": "The gaps to the next day are 1, 1, 3, 1, 3, 1, 1 and, for the last row, NULL. Two of them are greater than 1 (after day 3 and after day 7); the NULL of the last row fails the test."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Table `stops`:\n| seq | station |\n| --- | --- |\n| 1 | Harbour |\n| 2 | Market |\n| 3 | Museum |\n| 4 | Park |\nWhat is `nxt` for the row with `seq` 2 in the result of this query?\n```sql\nSELECT seq,\n       LEAD(station) OVER (ORDER BY seq) AS nxt\nFROM stops;\n```",
+    "options": [
+      "Market",
+      "Harbour",
+      "Park",
+      "Museum"
+    ],
+    "answer": 3,
+    "explanation": "LEAD returns the value from the next row in the window order. After `seq` 2 comes `seq` 3, whose station is Museum."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Table `readings`:\n| sensor | deg |\n| --- | --- |\n| S1 | 21 |\n| S1 | NULL |\n| S2 | NULL |\n| S2 | NULL |\n| S3 | 19 |\n| S3 | 23 |\nWhat does the row for sensor S2 show?\n```sql\nSELECT sensor, SUM(deg) AS total, COUNT(deg) AS n\nFROM readings\nGROUP BY sensor;\n```",
+    "options": [
+      "total is 0 and n is 2",
+      "total is NULL and n is 0",
+      "total is 0 and n is 0",
+      "There is no row for S2"
+    ],
+    "answer": 1,
+    "explanation": "S2 has two rows, so it forms a group and gets a row. Both of its `deg` values are NULL, so `COUNT(deg)` is 0 and `SUM(deg)`, which has nothing to add, is NULL rather than 0."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Table `tickets`:\n| id | agent | fix_mins |\n| --- | --- | --- |\n| 1 | Mei | 30 |\n| 2 | Tariq | NULL |\n| 3 | Mei | 45 |\n| 4 | Olga | NULL |\n| 5 | Tariq | NULL |\n| 6 | Olga | 20 |\nWhat does this query return?\n```sql\nSELECT COUNT(fix_mins) FROM tickets;\n```",
+    "options": [
+      "6",
+      "3",
+      "NULL",
+      "0"
+    ],
+    "answer": 1,
+    "explanation": "`COUNT(column)` counts only the rows where the column is not NULL. Three of the six rows hold a value in `fix_mins` (30, 45 and 20), so the result is 3; `COUNT(*)` would give 6."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Table `parts`:\n| bin | qty |\n| --- | --- |\n| b1 | 7 |\n| b2 | NULL |\n| b3 | 12 |\n| b4 | NULL |\n| b5 | 6 |\nWhat does this query return?\n```sql\nSELECT SUM(qty) FROM parts;\n```",
+    "options": [
+      "5",
+      "0",
+      "NULL",
+      "25"
+    ],
+    "answer": 3,
+    "explanation": "SUM skips NULL values instead of turning the whole result into NULL, so it adds 7 + 12 + 6 = 25."
+  }
+]

@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Tables `readers(id, name)` and `loans(id, reader_id)`; a reader may have many loans or none. Which query returns exactly one row for each reader who has at least one loan?",
+    "options": [
+      "`SELECT r.name FROM readers r WHERE EXISTS (SELECT 1 FROM loans l WHERE l.reader_id = r.id)`",
+      "`SELECT DISTINCT r.name FROM readers r LEFT JOIN loans l ON l.reader_id = r.id`",
+      "`SELECT r.name FROM readers r JOIN loans l ON l.reader_id = r.id`",
+      "`SELECT r.name FROM readers r WHERE r.id IN (SELECT id FROM loans)`"
+    ],
+    "answer": 0,
+    "explanation": "`EXISTS` is simply true or false for each reader, so a reader appears once however many loans there are. The inner join repeats a reader once per loan, the left join also keeps readers with no loans, and comparing `r.id` with the loans' own `id` matches the wrong column."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Tables `members(id, name)` and `rentals(member_id, genre)`, with one row per film rented. Which query lists the members who have never rented a film of the genre 'horror'?",
+    "options": [
+      "`SELECT name FROM members WHERE id NOT IN (SELECT member_id FROM rentals WHERE genre <> 'horror')`",
+      "`SELECT DISTINCT m.name FROM members m JOIN rentals r ON r.member_id = m.id WHERE r.genre <> 'horror'`",
+      "`SELECT name FROM members m WHERE NOT EXISTS (SELECT 1 FROM rentals r WHERE r.member_id = m.id AND r.genre = 'horror')`",
+      "`SELECT name FROM members m WHERE NOT EXISTS (SELECT 1 FROM rentals r WHERE r.member_id = m.id)`"
+    ],
+    "answer": 2,
+    "explanation": "Never means that no horror rental exists for the member, which is what `NOT EXISTS` tests; it also keeps members who have rented nothing. Looking for a rental that is not horror returns someone who rented both kinds, and the other two keep only the members with no rental outside horror, or with no rentals at all."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Table `takings(id, branch, amount)` has one row per sale. Which query lists the branches whose average sale is higher than the average of all the sales in the table?",
+    "options": [
+      "`SELECT branch FROM takings WHERE AVG(amount) > (SELECT AVG(amount) FROM takings) GROUP BY branch`",
+      "`SELECT DISTINCT branch FROM takings WHERE amount > (SELECT AVG(amount) FROM takings)`",
+      "`SELECT branch FROM takings GROUP BY branch HAVING AVG(amount) > AVG(amount)`",
+      "`SELECT branch FROM takings GROUP BY branch HAVING AVG(amount) > (SELECT AVG(amount) FROM takings)`"
+    ],
+    "answer": 3,
+    "explanation": "A condition on a group's average belongs in `HAVING`, and the overall average comes from a subquery. An aggregate in `WHERE` is an error, testing single sales finds the branches with any one large sale, and `AVG(amount) > AVG(amount)` is never true."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Tables `albums(id, title)` and `tracks(id, album_id)`; a new album may have no tracks yet. Which query shows every album with its number of tracks, giving 0 for an album without tracks?",
+    "options": [
+      "`SELECT a.title, COUNT(t.id) FROM albums a JOIN tracks t ON t.album_id = a.id GROUP BY a.id, a.title`",
+      "`SELECT a.title, COUNT(*) FROM albums a LEFT JOIN tracks t ON t.album_id = a.id GROUP BY a.id, a.title`",
+      "`SELECT a.title, (SELECT COUNT(*) FROM tracks) FROM albums a`",
+      "`SELECT a.title, COUNT(t.id) FROM albums a LEFT JOIN tracks t ON t.album_id = a.id GROUP BY a.id, a.title`"
+    ],
+    "answer": 3,
+    "explanation": "`COUNT(t.id)` counts only the rows where a track was found, so an album with none gets 0. `COUNT(*)` counts the row of NULLs that the left join produces and gives 1, an inner join drops the album, and the subquery without a link counts all the tracks."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Tables `farms(id, name)`, `fields(id, farm_id)` and `harvests(id, field_id)`; a farm may have fields with no harvest, or no fields at all. Which query shows every farm with its number of harvests, giving 0 where there are none?",
+    "options": [
+      "`SELECT f.name, COUNT(h.id) FROM farms f LEFT JOIN fields d ON d.farm_id = f.id LEFT JOIN harvests h ON h.field_id = d.id GROUP BY f.id, f.name`",
+      "`SELECT f.name, COUNT(h.id) FROM farms f LEFT JOIN fields d ON d.farm_id = f.id JOIN harvests h ON h.field_id = d.id GROUP BY f.id, f.name`",
+      "`SELECT f.name, COUNT(d.id) FROM farms f LEFT JOIN fields d ON d.farm_id = f.id LEFT JOIN harvests h ON h.field_id = d.id GROUP BY f.id, f.name`",
+      "`SELECT f.name, COUNT(*) FROM farms f LEFT JOIN fields d ON d.farm_id = f.id LEFT JOIN harvests h ON h.field_id = d.id GROUP BY f.id, f.name`"
+    ],
+    "answer": 0,
+    "explanation": "Both joins must be left joins so that a farm with no fields, or with fields but no harvests, keeps a row, and `COUNT(h.id)` ignores the NULLs. An inner join to `harvests` drops such farms, `COUNT(d.id)` counts field rows, and `COUNT(*)` gives 1 where it should give 0."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Table `scores(player, pts)` has one row per player, in a system that supports `LIMIT`; several players may share the top score. Which query returns every player who has the highest `pts`, ties included?",
+    "options": [
+      "`SELECT player FROM scores WHERE pts = MAX(pts)`",
+      "`SELECT player FROM scores WHERE pts = (SELECT MAX(pts) FROM scores)`",
+      "`SELECT player FROM scores ORDER BY pts DESC LIMIT 1`",
+      "`SELECT player, MAX(pts) FROM scores GROUP BY player`"
+    ],
+    "answer": 1,
+    "explanation": "The subquery finds the top score and the outer query returns every row that has it, so ties are kept. `LIMIT 1` returns one player only, an aggregate cannot be used in `WHERE`, and grouping by player lists every player with their own score."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Tables `bank_lines(ref, amount)` and `book_lines(ref, amount)` should hold the same payment references, each at most once per table. Which query lists the references that are missing from one table or the other?",
+    "options": [
+      "`SELECT COALESCE(b.ref, k.ref) FROM bank_lines b FULL OUTER JOIN book_lines k ON k.ref = b.ref WHERE b.ref IS NULL AND k.ref IS NULL`",
+      "`SELECT b.ref FROM bank_lines b JOIN book_lines k ON k.ref = b.ref WHERE b.amount <> k.amount`",
+      "`SELECT b.ref FROM bank_lines b LEFT JOIN book_lines k ON k.ref = b.ref WHERE k.ref IS NULL`",
+      "`SELECT COALESCE(b.ref, k.ref) FROM bank_lines b FULL OUTER JOIN book_lines k ON k.ref = b.ref WHERE b.ref IS NULL OR k.ref IS NULL`"
+    ],
+    "answer": 3,
+    "explanation": "A full outer join keeps the unmatched rows of both tables, and a reference missing on one side shows as NULL there, so the test is `b.ref IS NULL OR k.ref IS NULL`. A left join sees only what is missing from the books, the two sides are never NULL together, and the inner join finds amounts that differ, not missing references."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Table `readings(meter_id, taken_on, units)` has many readings per meter, never two for one meter on the same date. Which query returns the most recent reading of every meter?",
+    "options": [
+      "`SELECT meter_id, taken_on, units FROM readings r WHERE taken_on = (SELECT MAX(taken_on) FROM readings x WHERE x.meter_id = r.meter_id)`",
+      "`SELECT meter_id, taken_on, units FROM readings r WHERE units = (SELECT MAX(units) FROM readings x WHERE x.meter_id = r.meter_id)`",
+      "`SELECT meter_id, MAX(taken_on), MAX(units) FROM readings GROUP BY meter_id`",
+      "`SELECT meter_id, taken_on, units FROM readings WHERE taken_on = (SELECT MAX(taken_on) FROM readings)`"
+    ],
+    "answer": 0,
+    "explanation": "The subquery finds the latest date of the same meter, and the outer query keeps the row with that date. Without the link only the meter that was read last of all is returned, `MAX(units)` beside `MAX(taken_on)` may come from a different reading, and matching on the highest `units` finds the largest reading, not the latest."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Tables `pupils(id, name)`, `clubs(id, title)` and `memberships(pupil_id, club_id)`, which has one row for each pupil in each club. Which query lists the names of the pupils in the club titled 'Chess'?",
+    "options": [
+      "`SELECT p.name FROM pupils p JOIN clubs c ON c.id = p.id WHERE c.title = 'Chess'`",
+      "`SELECT p.name FROM pupils p JOIN memberships m ON m.pupil_id = p.id JOIN clubs c ON c.id = m.club_id WHERE c.title = 'Chess'`",
+      "`SELECT p.name FROM pupils p CROSS JOIN clubs c WHERE c.title = 'Chess'`",
+      "`SELECT p.name FROM pupils p JOIN memberships m ON m.pupil_id = p.id JOIN clubs c ON c.id = m.pupil_id WHERE c.title = 'Chess'`"
+    ],
+    "answer": 1,
+    "explanation": "The link table joins to `pupils` by `pupil_id` and to `clubs` by `club_id`, and then the title is filtered. Joining `clubs` on `m.pupil_id` or on `p.id` matches unrelated ids, and a cross join returns every pupil."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Tables `purchases(id, shopper_id, total)` and `complaints(id, shopper_id)`; a shopper may have several complaints. Which query returns the combined total of all the purchases made by shoppers who have at least one complaint?",
+    "options": [
+      "`SELECT SUM(total) FROM purchases WHERE id IN (SELECT id FROM complaints)`",
+      "`SELECT SUM(total) FROM purchases WHERE shopper_id IN (SELECT shopper_id FROM complaints)`",
+      "`SELECT SUM(DISTINCT p.total) FROM purchases p JOIN complaints c ON c.shopper_id = p.shopper_id`",
+      "`SELECT SUM(p.total) FROM purchases p JOIN complaints c ON c.shopper_id = p.shopper_id`"
+    ],
+    "answer": 1,
+    "explanation": "`IN` tests each purchase once, however many complaints the shopper has. The join repeats a purchase once per complaint and inflates the sum, `SUM(DISTINCT ...)` then merges different purchases of equal value, and comparing the two tables' `id` columns matches unrelated rows."
+  }
+]

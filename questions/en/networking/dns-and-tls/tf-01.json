@@ -1,0 +1,66 @@
+[
+  {
+    "id": 1,
+    "kind": "tf",
+    "difficulty": 3,
+    "text": "In a TLS handshake that does not use Encrypted Client Hello, the host name the client is asking for travels unencrypted in the SNI field.",
+    "answer": true,
+    "explanation": "The client names the site in its first message so that the server can pick the right certificate, and that message is sent before any keys exist. An observer can therefore see which site is visited, though not which pages."
+  },
+  {
+    "id": 2,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "TLS protects integrity as well as secrecy: a record that is changed in transit fails its authentication check and the connection is ended.",
+    "answer": true,
+    "explanation": "Each TLS record carries an authentication tag computed with the session key. A changed record does not match its tag, so the receiver rejects it and closes the connection."
+  },
+  {
+    "id": 3,
+    "kind": "tf",
+    "difficulty": 1,
+    "text": "A browser trusts a server's certificate because a chain of signatures links it to a root certificate already held in the browser's or operating system's trust store.",
+    "answer": true,
+    "explanation": "The server's certificate is signed by an intermediate authority, which is signed in turn by a root. The browser accepts the chain only if it ends at a root it already trusts."
+  },
+  {
+    "id": 4,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "DNS uses UDP only; a DNS message is never carried over TCP.",
+    "answer": false,
+    "explanation": "DNS also uses TCP on port 53. A resolver retries over TCP when a reply is too large for a UDP message, and zone transfers between servers use TCP."
+  },
+  {
+    "id": 5,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "A resolver can cache the fact that a name does not exist, so a name created a moment later may still look missing for a while.",
+    "answer": true,
+    "explanation": "This is negative caching: the \"no such name\" answer is kept for a time set by the zone. Queries during that time get the cached answer."
+  },
+  {
+    "id": 6,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "Someone watching the network between a browser and an HTTPS site can read the full URL of each request, including its query string.",
+    "answer": false,
+    "explanation": "The path, query string, headers and body are all sent inside the encrypted TLS connection. The watcher sees the IP addresses, the port and usually the host name, but not the rest of the URL."
+  },
+  {
+    "id": 7,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "TLS encrypts the application data of a session with the server's public key.",
+    "answer": false,
+    "explanation": "Public-key cryptography is used only during the handshake, to prove the server's identity and agree on keys. The data itself is encrypted with symmetric session keys, which are far faster."
+  },
+  {
+    "id": 8,
+    "kind": "tf",
+    "difficulty": 3,
+    "text": "A wildcard certificate for `*.example.org` is valid for the host `api.eu.example.org`.",
+    "answer": false,
+    "explanation": "The wildcard stands for exactly one label. It matches `api.example.org`, but not a name two levels down such as `api.eu.example.org`."
+  }
+]

@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "HTTP is stateless. How does a shop website usually remember that a customer is logged in as she moves from page to page?",
+    "options": [
+      "The server reads her MAC address",
+      "It sends a session ID in a cookie with each request",
+      "The IP address alone identifies her",
+      "The browser re-sends her password with every page"
+    ],
+    "answer": 1,
+    "explanation": "The server gives a session ID at login, the browser returns it in a cookie, and the server looks up the session."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Which protocol gives HTTPS its encryption?",
+    "options": [
+      "FTP",
+      "SNMP",
+      "ARP",
+      "TLS"
+    ],
+    "answer": 3,
+    "explanation": "HTTPS is HTTP carried inside a TLS session."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A website has moved a page to a new address for good. Which HTTP status code should the old address return?",
+    "options": [
+      "302 Found",
+      "307 Temporary Redirect",
+      "301 Moved Permanently",
+      "304 Not Modified"
+    ],
+    "answer": 2,
+    "explanation": "301 tells browsers and search engines the move is permanent; 302 and 307 are temporary redirects."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A browser opens https://shop.example.com/cart?id=7#top. Which part of this URL is NOT sent to the server in the HTTP request?",
+    "options": [
+      "#top",
+      "shop.example.com",
+      "?id=7",
+      "/cart"
+    ],
+    "answer": 0,
+    "explanation": "The fragment after # stays in the browser to pick a place on the page; the path and query are in the request line and the host goes in the Host header."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "An attacker loads a bank's page in an invisible frame on another site and tricks users into clicking its buttons. Which defence stops the page from being framed?",
+    "options": [
+      "The HttpOnly cookie flag",
+      "A longer session timeout",
+      "The X-Frame-Options header or CSP frame-ancestors",
+      "A salted password hash"
+    ],
+    "answer": 2,
+    "explanation": "This is clickjacking; X-Frame-Options or the CSP frame-ancestors rule tells the browser not to show the page inside frames from other sites."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "HTTP status codes in the 500-599 range indicate",
+    "options": [
+      "an error in the client's request",
+      "a successful request",
+      "an error on the server side",
+      "a redirection"
+    ],
+    "answer": 2,
+    "explanation": "5xx codes are server errors, 4xx client errors, 3xx redirections and 2xx success."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A customer opens a product page that a shop has removed from its website. Which HTTP status code does the server usually return?",
+    "options": [
+      "500",
+      "301",
+      "404",
+      "403"
+    ],
+    "answer": 2,
+    "explanation": "404 Not Found means the server has no resource at that address."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "HTTP itself is stateless. What does a website most commonly use to recognise the same browser across later requests?",
+    "options": [
+      "A cookie holding a session identifier",
+      "The HTTP method",
+      "The TCP port number",
+      "The DNS cache"
+    ],
+    "answer": 0,
+    "explanation": "The server sets a cookie with a session ID, and the browser sends it back with every request to that site."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Base64 turns every 3 bytes into 4 characters. How many characters does a 30-byte value become?",
+    "options": [
+      "40",
+      "30",
+      "45",
+      "60"
+    ],
+    "answer": 0,
+    "explanation": "30 bytes make 30 / 3 = 10 groups, and each group gives 4 characters: 10 × 4 = 40."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A developer stores an API secret in Base64 \"to keep it safe\". Why does this give no protection?",
+    "options": [
+      "Base64 output is too short",
+      "Base64 can only hold numbers",
+      "Base64 is a one-way hash",
+      "Base64 is an encoding that anyone can reverse without a key"
+    ],
+    "answer": 3,
+    "explanation": "Base64 only changes the form of data into printable text; anyone can decode it, since no key is involved."
+  }
+]

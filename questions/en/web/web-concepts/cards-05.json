@@ -1,0 +1,72 @@
+[
+  {
+    "id": 1,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What do the HttpOnly, Secure and SameSite attributes on a cookie do?",
+    "explanation": "HttpOnly prevents JavaScript from reading the cookie, so a cross-site scripting attack cannot simply steal a session cookie. Secure means the browser sends the cookie only over HTTPS, so it is not exposed on an unencrypted connection. SameSite controls whether the cookie is sent with requests that come from other sites: Strict never sends it cross-site, Lax sends it on top-level navigation such as following a link, and None sends it always but requires Secure. SameSite is an important defence against cross-site request forgery. A session cookie should normally use all three."
+  },
+  {
+    "id": 2,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What does a load balancer do?",
+    "explanation": "A load balancer sits in front of several servers and spreads incoming requests across them, so no single server is overwhelmed. It uses strategies such as round robin, least connections, or hashing on the client's address, and it runs health checks so it stops sending traffic to a server that has failed. This gives both horizontal scaling, adding more servers as traffic grows, and higher availability. Many load balancers also terminate HTTPS so the application servers do not have to. One pitfall is storing user sessions in a single server's memory; with a load balancer you need a shared session store or stateless tokens, or else sticky sessions."
+  },
+  {
+    "id": 3,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "A user clicks Place Order on a shopping site. Walk me through how that request travels from the browser to the database and back.",
+    "explanation": "The browser's JavaScript or form sends an HTTP POST request, usually over HTTPS, carrying the order data and a session cookie or token. It typically passes through a load balancer or reverse proxy, which forwards it to one of the application servers. There, the routing layer sends it to the right controller, middleware checks authentication and validates the input, and the business logic checks stock and calculates the total. The data access layer then writes the order inside a database transaction, the database confirms the commit, and the server builds a response, usually JSON with status 201 Created. The browser receives it and updates the page, for example by showing an order confirmation."
+  },
+  {
+    "id": 4,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "What is a CDN, and how does it make a website faster?",
+    "explanation": "A content delivery network is a group of servers spread across many locations that keep copies of a site's content, mostly static files such as images, scripts, stylesheets and videos. When a user requests a file, they are routed to a nearby edge server, so the data travels a shorter distance and loads faster. If the edge does not have the file yet, it fetches it from the origin server once and then serves it to many users. This also reduces the load on the origin and helps absorb traffic spikes and some denial-of-service attacks. For example, a site hosted in the United States can still load quickly for users in Ashford if the CDN has a server in the region."
+  },
+  {
+    "id": 5,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is the difference between synchronous and asynchronous code in JavaScript?",
+    "explanation": "Synchronous code runs line by line, and each line waits for the previous one to finish. JavaScript in the browser runs on a single main thread, so a slow synchronous task, such as a long loop, freezes the page. Asynchronous code starts a slow operation, such as a network request or a timer, and lets the program continue; when the operation finishes, its callback is placed in a queue and the event loop runs it once the call stack is empty. This is how a page stays responsive while waiting for a server. A common mistake is expecting the result of an asynchronous call on the very next line, before it has arrived."
+  },
+  {
+    "id": 6,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Explain hydration in a server-rendered JavaScript app to a junior developer, and what it costs.",
+    "explanation": "In a server-rendered app the server sends ready HTML, so the user sees the page quickly, but the buttons do not work yet because no JavaScript has attached to them. Hydration is the step where the framework's JavaScript loads in the browser, rebuilds its picture of the components, and attaches event handlers to the existing HTML instead of drawing it again. The cost is that the browser must still download, parse and run nearly all the component code, so on a cheap phone there can be several seconds where the page looks ready but taps do nothing. If the server HTML and the client render disagree, for example because one shows a date in a different time zone, the framework warns of a mismatch and may redraw parts of the page. Ideas like partial or island hydration exist to reduce this cost by hydrating only the interactive pieces."
+  },
+  {
+    "id": 7,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "When would you choose Server-Sent Events over WebSockets for pushing live updates to a browser?",
+    "explanation": "Server-Sent Events are a one-way stream from server to browser over an ordinary HTTP response, while WebSockets give a full two-way channel over an upgraded connection. If the browser only needs to receive updates, such as live cricket scores or a notification feed, SSE is simpler: it works through normal HTTP proxies, the browser reconnects automatically, and it can resume using the last event ID. WebSockets are the right choice when the client also sends frequent messages, as in a chat or a multiplayer game, or when you need binary data. The cost of WebSockets is more moving parts, because you must write your own reconnection, heartbeats and message framing. One limit of SSE is that under HTTP/1.1 a browser allows only about six connections per site, which HTTP/2 removes by sharing one connection."
+  },
+  {
+    "id": 8,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "What is a JSON Web Token (JWT), and what is one risk of using it?",
+    "explanation": "A JWT is a compact token made of three Base64URL-encoded parts: a header, a payload of claims such as the user id and expiry time, and a signature. The server signs the token at login, and on later requests it checks the signature instead of looking up a session, which makes it convenient for stateless APIs. The payload is only encoded, not encrypted, so it must not hold secrets. Another risk is that a stolen token stays valid until it expires, so expiry times should be short and tokens should be sent only over HTTPS."
+  },
+  {
+    "id": 9,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What usually causes layout shift on a web page, and how do you prevent it?",
+    "explanation": "Layout shift happens when something appears or changes size after the surrounding content has already been placed, pushing text down while the user is reading or making them tap the wrong button. The most common causes are images and videos without width and height, ads or embeds that load late, banners injected at the top, and web fonts that swap in with different sizes. The fixes are to always give media their dimensions or an aspect-ratio so the browser reserves space, to reserve fixed slots for ads and embeds, and to add new content below the visible area or in response to a user action. For fonts, using font-display carefully and choosing a fallback with similar metrics reduces the jump. Animations should use transform instead of changing top or height, since transforms do not move other elements."
+  },
+  {
+    "id": 10,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "Users report that they are randomly logged out when your app runs on several servers behind a load balancer. What is the likely cause?",
+    "explanation": "The likely cause is that sessions are stored in the memory of each app server. When the load balancer sends a user's next request to a different server, that server has no record of the session and treats the user as logged out. Sticky sessions, where the load balancer always sends a user to the same server, hide the problem but break when that server restarts. The proper fix is to keep sessions in a shared store such as Redis or the database, or to use signed tokens that any server can verify on its own. Then servers can be added, removed or restarted freely."
+  }
+]

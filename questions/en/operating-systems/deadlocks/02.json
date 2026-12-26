@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A wait-for graph contains two cycles. In one, P1 waits for P2, P2 for P3 and P3 for P1. In the other, P3 waits for P4, P4 for P5 and P5 for P3. Aborting which single process breaks both cycles?",
+    "options": [
+      "P4",
+      "P3",
+      "P1",
+      "P5"
+    ],
+    "answer": 1,
+    "explanation": "P3 is the only process that lies on both cycles, so removing it and its edges opens both. Aborting any other process leaves one cycle intact."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Twelve identical licences are shared by three jobs. J1 holds 5 and may need up to 10, J2 holds 2 and may need up to 4, J3 holds 2 and may need up to 9. Which statement about this state is correct?",
+    "options": [
+      "It is safe: J2, J1, J3 can run to completion in that order",
+      "It is safe: J1, J2, J3 can run to completion in that order",
+      "It is unsafe: once J2 has finished, neither J1 nor J3 can finish",
+      "It is unsafe: no job can be given its full remaining need"
+    ],
+    "answer": 0,
+    "explanation": "9 licences are held, so 3 are free; the remaining needs are 5, 2 and 7. J2 finishes and frees its licences (5 free), then J1 finishes (10 free), then J3. J1 cannot go first because it needs 5 and only 3 are free."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Four threads share three resource types X, Y and Z. Free right now: X = 2, Y = 1, Z = 1.\n| Thread | Holds (X Y Z) | Maximum (X Y Z) |\n| --- | --- | --- |\n| T1 | 1 1 0 | 3 2 2 |\n| T2 | 0 2 1 | 1 3 2 |\n| T3 | 2 0 1 | 4 1 2 |\n| T4 | 1 0 2 | 2 2 3 |\nT3 now asks for one more X and one more Z. What does an allocator that follows the Banker's algorithm do?",
+    "options": [
+      "Makes T3 wait: the new state would be unsafe",
+      "Grants it: the new state is safe, for example in the order T3, T2, T1, T4",
+      "Makes T3 wait: the request is larger than what is free",
+      "Rejects it as an error: the request is more than T3's remaining need"
+    ],
+    "answer": 1,
+    "explanation": "The request (1,0,1) is within T3's need (2,1,1) and within the free (2,1,1). Pretending to grant it leaves (1,1,0) free and T3 needing (1,1,0), so T3 can finish and free (4,1,2); then T2 (needs 1,1,1), T1 (needs 2,1,2) and T4 (needs 1,2,1) finish in turn."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Five philosophers sit at a round table with five forks, and each picks up the left fork and then the right. A waiter now lets at most four of them sit down at the same time. Why can they no longer deadlock?",
+    "options": [
+      "Each diner now picks up both forks in a single atomic step",
+      "With five forks among four diners, at least one diner can always get two forks, eat and put them back",
+      "Forks are no longer used one diner at a time",
+      "A diner's fork can now be pulled out of their hand by a neighbour"
+    ],
+    "answer": 1,
+    "explanation": "Deadlock needed all five to hold one fork each. Four diners can hold at most four forks in that way, so one fork is left for somebody's second, and that diner finishes and releases two forks."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A pool has 12 identical buffers. Task X holds 5 with a maximum claim of 10, task Y holds 2 with a maximum claim of 4, and task Z holds 3 with a maximum claim of 9. What can be said about this state?",
+    "options": [
+      "It is safe, because the total claim of 23 buffers was declared in advance",
+      "It is already deadlocked, because an unsafe state and a deadlocked state are the same thing",
+      "It is safe, because Y can finish with the 2 free buffers",
+      "It is unsafe, but deadlock is not certain: it happens only if the tasks really go on to ask for enough of their claims"
+    ],
+    "answer": 3,
+    "explanation": "2 buffers are free. Y can finish, giving 4 free, but X still needs 5 and Z needs 6, so no safe sequence exists. Unsafe only means deadlock can no longer be ruled out; tasks that release buffers early or never use their full claim may still all finish."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A system has five processes and three resource types A, B and C. The table shows the current state, and Available is A = 1, B = 2, C = 1.\n| Process | Allocation (A B C) | Max (A B C) |\n| --- | --- | --- |\n| P0 | 1 0 2 | 3 2 4 |\n| P1 | 2 1 1 | 2 3 3 |\n| P2 | 0 1 0 | 4 1 2 |\n| P3 | 3 0 1 | 5 2 2 |\n| P4 | 0 2 2 | 1 3 3 |\nWhich of these is a safe sequence under the Banker's algorithm?",
+    "options": [
+      "P4, P1, P0, P3, P2",
+      "P4, P0, P1, P3, P2",
+      "P4, P1, P2, P0, P3",
+      "P1, P4, P0, P3, P2"
+    ],
+    "answer": 0,
+    "explanation": "Need = Max - Allocation: P0 (2,2,2), P1 (0,2,2), P2 (4,0,2), P3 (2,2,1), P4 (1,1,1). Only P4 fits in (1,2,1); the free vector then grows to (1,4,3), to (3,5,4) after P1, (4,5,6) after P0 and (7,5,7) after P3, so P2 can finish. Each other order reaches a process whose Need is larger than what is free."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A server has 9 identical GPU slots. Every job needs at most 3 slots, takes them one at a time and frees them all only when it finishes. What is the largest number of jobs that can run together with no possibility of deadlock?",
+    "options": [
+      "3",
+      "5",
+      "4",
+      "9"
+    ],
+    "answer": 2,
+    "explanation": "A deadlock needs all 9 slots handed out while every job is still short of its 3. Four jobs can hold at most 2 each, 8 slots in all, while short, so one slot is always left to let a job finish and release. Five jobs can hold 2, 2, 2, 2 and 1 slots and all be stuck."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Each resource has a single instance. P1 holds A and waits for B. P2 holds B and waits for C. P3 holds C and waits for A. P4 holds D and waits for A. If nothing is aborted, how many of the four processes stay blocked forever?",
+    "options": [
+      "0",
+      "3",
+      "4",
+      "2"
+    ],
+    "answer": 2,
+    "explanation": "P1, P2 and P3 form a cycle, so none of them will ever release A, B or C. P4 is not on the cycle, but it waits for A, which P1 will never give up, so it is stuck as well."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "The safety check of the Banker's algorithm starts with Work = Available = (1, 1, 1) for resource types A, B and C.\n| Process | Allocation | Need |\n| --- | --- | --- |\n| P1 | 2 1 0 | 1 2 1 |\n| P2 | 1 0 1 | 0 1 1 |\n| P3 | 0 2 2 | 2 0 1 |\n| P4 | 1 1 1 | 1 1 2 |\nWhich process is the only one that can be picked first?",
+    "options": [
+      "P3",
+      "P4",
+      "P1",
+      "P2"
+    ],
+    "answer": 3,
+    "explanation": "A process can be picked only if its Need fits in Work in every column. P2's (0,1,1) fits in (1,1,1); P1 needs 2 of B, P3 needs 2 of A and P4 needs 2 of C, so each of them fails in one column."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Nine identical units of one resource exist, and 3 are free. The rest are held as shown.\n| Process | Holding | Still needs |\n| --- | --- | --- |\n| P1 | 1 | 2 |\n| P2 | 2 | 3 |\n| P3 | 3 | 5 |\nHow many different safe sequences does this state have?",
+    "options": [
+      "6",
+      "3",
+      "2",
+      "1"
+    ],
+    "answer": 1,
+    "explanation": "With 3 free, P1 or P2 may go first. After P1 (4 free) only P2 fits, then P3: P1, P2, P3. After P2 (5 free) either P1 or P3 fits, giving P2, P1, P3 and P2, P3, P1. P3 can never go first, so there are 3."
+  }
+]

@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "The outer loop of this C fragment stops once `i * i` passes `n`. Which is the tightest bound on the final value of `count`?\n```c\nint count = 0;\nfor (int i = 1; i * i <= n; i++) {\n    for (int j = 1; j <= i; j++) {\n        count++;\n    }\n}\n```",
+    "options": [
+      "$O(n)$",
+      "$O(\\sqrt{n})$",
+      "$O(n^2)$",
+      "$O(n\\sqrt{n})$"
+    ],
+    "answer": 0,
+    "explanation": "`i` runs from 1 to about $\\sqrt{n}$ and the inner loop runs `i` times, so count is $1 + 2 + \\dots + \\sqrt{n}$, about n/2. That is $O(n)$."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "This queue is built from two Python lists used as stacks. When it holds n items, what does `remove` cost?\n```python\nclass Queue:\n    def __init__(self):\n        self.inbox, self.outbox = [], []\n\n    def add(self, x):\n        self.inbox.append(x)\n\n    def remove(self):\n        if not self.outbox:\n            while self.inbox:\n                self.outbox.append(self.inbox.pop())\n        return self.outbox.pop()\n```",
+    "options": [
+      "$\\Theta(n)$ amortised",
+      "$\\Theta(n)$ in the worst case, but $O(1)$ amortised",
+      "$O(1)$ in the worst case",
+      "$\\Theta(\\log n)$ amortised"
+    ],
+    "answer": 1,
+    "explanation": "A `remove` that finds `outbox` empty moves all n items across, which takes $\\Theta(n)$. But each item is moved only once in its life, so a sequence of operations costs a constant amount per operation on average."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Diego's linear search checks a list of 100 different codes from the start. Half of his searches are for a code that is in the list, equally likely to be at any position; the other half are for codes that are not in the list. What is the average number of comparisons per search?",
+    "options": [
+      "50.5",
+      "75",
+      "75.25",
+      "100"
+    ],
+    "answer": 2,
+    "explanation": "A successful search averages (1 + 100) / 2 = 50.5 comparisons and an unsuccessful one always takes 100. The overall average is 0.5 x 50.5 + 0.5 x 100 = 75.25."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Each pass of the loop clears one bit of `n`. What is printed?\n```python\ndef ones(n):\n    count = 0\n    while n:\n        n &= n - 1          # clears the lowest 1 bit\n        count += 1\n    return count\n\nprint(ones(200))\n```",
+    "options": [
+      "7",
+      "200",
+      "8",
+      "3"
+    ],
+    "answer": 3,
+    "explanation": "200 is 11001000 in binary (128 + 64 + 8), which has three 1 bits. The loop runs once for each 1 bit, not once for each bit."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "When n is a power of 2, a routine performs exactly $4^{\\log_2 n}$ steps. How does that grow with n?",
+    "options": [
+      "$\\Theta(n \\log n)$",
+      "$\\Theta(n)$",
+      "$\\Theta(n^2)$",
+      "$\\Theta(4^n)$"
+    ],
+    "answer": 2,
+    "explanation": "$4^{\\log_2 n} = (2^{\\log_2 n})^2 = n^2$. For example n = 8 gives $4^3 = 64 = 8^2$."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "This Java fragment multiplies an n-by-m matrix `a` by an m-by-p matrix `b`. How many times is the innermost statement executed?\n```java\nfor (int i = 0; i < n; i++)\n    for (int j = 0; j < p; j++)\n        for (int k = 0; k < m; k++)\n            c[i][j] += a[i][k] * b[k][j];\n```",
+    "options": [
+      "$nmp$",
+      "$n + m + p$",
+      "$np + m$",
+      "$n^2 m$"
+    ],
+    "answer": 0,
+    "explanation": "The three loops are nested and their bounds n, p and m do not depend on one another, so the statement runs $n \\times p \\times m$ times."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Count each arithmetic operation as one step. How does the running time of `scale(n)` grow with `n`?\n```python\ndef scale(n):\n    total = 0\n    for i in range(1000):\n        total += i * n\n    return total\n```",
+    "options": [
+      "$\\Theta(1)$",
+      "$\\Theta(n^2)$",
+      "$\\Theta(n)$",
+      "$\\Theta(\\log n)$"
+    ],
+    "answer": 0,
+    "explanation": "The loop runs exactly 1,000 times whatever `n` is, so the amount of work does not grow with `n` at all."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Two sorted lists are walked together, as in the merge step of merge sort. What is printed?\n```python\na = [1, 3, 5, 7]\nb = [2, 4, 6, 8, 10, 12]\ni = j = comparisons = 0\nwhile i < len(a) and j < len(b):\n    comparisons += 1\n    if a[i] <= b[j]:\n        i += 1\n    else:\n        j += 1\nprint(comparisons)\n```",
+    "options": [
+      "10",
+      "4",
+      "7",
+      "9"
+    ],
+    "answer": 2,
+    "explanation": "The values 1, 2, 3, 4, 5, 6 and 7 are passed in turn, one comparison each. After the seventh comparison `a` is used up and the loop stops, so 8, 10 and 12 are never compared."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "This sieve crosses out multiples of each prime `p`, starting from `p * p`. What is printed?\n```python\nn = 50\nmarks = 0\nis_prime = [True] * (n + 1)\nfor p in range(2, n + 1):\n    if is_prime[p]:\n        for m in range(p * p, n + 1, p):\n            is_prime[m] = False\n            marks += 1\nprint(marks)\n```",
+    "options": [
+      "15",
+      "45",
+      "34",
+      "25"
+    ],
+    "answer": 1,
+    "explanation": "Only 2, 3, 5 and 7 have squares up to 50. They cross out 24, 14, 6 and 1 numbers (some more than once): 24 + 14 + 6 + 1 = 45."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "For a list of n numbers, how does the running time of `every_third` grow?\n```python\ndef every_third(xs):\n    total = 0\n    for i in range(0, len(xs), 3):\n        total += xs[i]\n    return total\n```",
+    "options": [
+      "$\\Theta(\\log n)$",
+      "$\\Theta(\\sqrt[3]{n})$",
+      "$\\Theta(n^3)$",
+      "$\\Theta(n)$"
+    ],
+    "answer": 3,
+    "explanation": "The body runs about n/3 times. A constant factor of one third does not change the order of growth, so the time is linear in n."
+  }
+]

@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A project lists 12 direct dependencies, but 640 packages are installed once those have pulled in their own dependencies. How many installed packages did the team never choose directly, and does a flaw in one of them matter?",
+    "options": [
+      "12, and no: indirect packages are downloaded but never run",
+      "628, and yes: their code runs inside the application like the rest",
+      "652, and yes: their code runs inside the application like the rest",
+      "628, and no: only directly listed packages can be reached by an attacker"
+    ],
+    "answer": 1,
+    "explanation": "640 - 12 = 628 packages arrived indirectly. They are loaded and run with the same rights as any other code, so a team needs a full list of what is installed and a scanner that covers all of it."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A dependency scanner reports that an image library used by an application has a published flaw that lets a crafted image run code on the server. The flaw is fixed in the library's next patch release. What is the right response?",
+    "options": [
+      "Ignore it: code written by other people is their responsibility, not the team's",
+      "Wait for the application's next yearly release to pick up the fix",
+      "Switch the scanner's warning off so that the build passes",
+      "Update to the fixed release soon, after running the tests"
+    ],
+    "answer": 3,
+    "explanation": "A library's code runs as part of the application, so its flaws are the application's flaws. Once a flaw and its fix are public, attackers can scan for sites still running the old version."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A login service writes this line for every successful login.\n```text\n10:22:07 INFO login ok user=mwangi password=Blue-Kite-77 ip=203.0.113.9\n```\nWhich part should never be written to a log?",
+    "options": [
+      "The source address",
+      "The time",
+      "The user name",
+      "The password"
+    ],
+    "answer": 3,
+    "explanation": "Who logged in, when and from where is exactly what a security log is for. The password is a secret that the log has no use for, and writing it there hands it to everyone who can read the logs or their backups."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A package manager runs each package's install script on the developer's machine during installation, with the developer's own rights. What can a malicious package therefore do before the application ever calls one of its functions?",
+    "options": [
+      "Only make the installation slower, since install scripts cannot open files",
+      "Run commands as the developer, for example read SSH keys and send them away",
+      "Only change files inside its own package folder, which the package manager fences off",
+      "Nothing: the code in a package runs only when the application imports and calls it"
+    ],
+    "answer": 1,
+    "explanation": "An install script is ordinary code run with the installing user's rights, so installing a package is already running it. This is why a mistyped package name or a hijacked release can do harm at once."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Four background services run with these database rights.\n| Service | What it does | Rights granted |\n| --- | --- | --- |\n| Thumbnail maker | Reads photos, writes thumbnails | Read `photos`, write `thumbnails` |\n| Invoice exporter | Reads invoices to build a monthly file | Read and write every table |\n| Search indexer | Reads products | Read `products` |\n| Mail sender | Reads the mail queue and marks items as sent | Read and write `mail_queue` |\nWhich service has more rights than its job needs?",
+    "options": [
+      "Thumbnail maker",
+      "Mail sender",
+      "Invoice exporter",
+      "Search indexer"
+    ],
+    "answer": 2,
+    "explanation": "The exporter only reads invoices, yet it may read and change every table, so a fault or a break-in there reaches all the data. The other three hold exactly the rights their work calls for."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A cloud access key was created at 08:00, pasted into a public forum by mistake at 08:40, noticed at 09:10 and revoked at 09:15. For which period must the provider's audit log be checked for use of the key by a stranger?",
+    "options": [
+      "08:40 to 09:15",
+      "09:10 to 09:15",
+      "08:00 to 08:40",
+      "From 09:15 onwards"
+    ],
+    "answer": 0,
+    "explanation": "A stranger could use the key from the moment it became public, 08:40, until it stopped working at 09:15: 35 minutes. Noticing the leak at 09:10 did not stop anything."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Version 3.2.1 of a popular package is published by someone who hijacked its maintainer's account; it sends environment variables to an unknown server. Team A's builds install the exact versions and file hashes recorded in a lock file, which names 3.2.0. Team B's builds install the latest release every time. Which team's next build runs the hijacked code?",
+    "options": [
+      "Team A only",
+      "Both teams",
+      "Team B only",
+      "Neither team"
+    ],
+    "answer": 2,
+    "explanation": "Team A's lock file names 3.2.0 and its hash, so 3.2.1 is not installed until someone reviews and accepts an update. Team B takes whatever is newest, which is now the hijacked release."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A container image is built with these steps and pushed to a public registry.\n```text\nCOPY .env /app/.env\nRUN /app/fetch-private-packages.sh\nRUN rm /app/.env\n```\nThe `.env` file holds an access token. Each step adds a layer on top of the earlier ones. Can someone who downloads the image get the token?",
+    "options": [
+      "No: the finished file system has no `.env`, and only the finished file system is ever published",
+      "Yes, but only while a container made from the image is running on the same machine",
+      "Yes: the layer made by the `COPY` step still holds the file, and layers can be read one by one",
+      "No: the `rm` in the later step rewrites the earlier layer so that it no longer holds the file"
+    ],
+    "answer": 2,
+    "explanation": "Deleting a file in a later layer only hides it; the earlier layer is still part of the image and can be unpacked. A secret needed during a build should be passed in a way that leaves no layer, and this token must be revoked."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "In a company's staff system, every new account starts with the Administrator role, and someone is supposed to reduce it later. Which default is safer?",
+    "options": [
+      "New accounts start with the lowest role, and rights are added when needed",
+      "New accounts start with no password, so that the role does not matter",
+      "New accounts start as Administrator, with a yearly reminder to review them",
+      "New accounts start as Administrator, but only for their first 90 days"
+    ],
+    "answer": 0,
+    "explanation": "When the default is the lowest role, a forgotten step leaves an account with too little access, which is noticed and fixed. When the default is the highest role, a forgotten step leaves a hidden administrator."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A shop's staging and production servers use the same API key for its shipping provider. Staging is open to many contractors and is broken into. What does the shared key mean, and what is the better practice?",
+    "options": [
+      "Only staging is affected, as long as the two servers sit in different networks",
+      "Nothing: a key read from a staging server cannot be used against production",
+      "Production is exposed too; the better practice is to hide staging's address so that it cannot be found",
+      "Production is exposed too; each environment should have its own key"
+    ],
+    "answer": 3,
+    "explanation": "A key works wherever it is presented, so the weakest place that holds it sets its safety. Separate keys per environment, each with only the rights that environment needs, keep a staging leak from reaching production."
+  }
+]

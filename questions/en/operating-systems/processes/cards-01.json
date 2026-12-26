@@ -1,0 +1,65 @@
+[
+  {
+    "id": 1,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Your service on a Linux machine keeps disappearing without any error in its own logs. How would you find out what killed it?",
+    "explanation": "When a process vanishes without logging, something outside it probably ended it, and on Linux a common culprit is the out-of-memory killer. I would check the kernel log with dmesg or journalctl for lines saying the OOM killer chose the process, which also show how much memory it was using. In a container, the orchestrator reports the exit as OOMKilled when the memory limit was hit. Other possibilities are a supervisor or health check restarting it, or a signal sent by a person or script, which the service manager's logs usually show. If it is memory, the next step is to find out whether it is a leak or simply a limit set too low for normal load."
+  },
+  {
+    "id": 2,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "What are turnaround time, waiting time and response time in CPU scheduling?",
+    "explanation": "Turnaround time is the total time from when a process arrives to when it finishes, including all waiting and running. Waiting time is the part of that time the process spends sitting in the ready queue, so it equals turnaround time minus the time actually spent running, ignoring I/O. Response time is the time from arrival until the process first gets the CPU, which matters most for interactive programs because the user notices the first reaction. A scheduler such as round robin gives good response time, while one such as Shortest Job First minimises average waiting time."
+  },
+  {
+    "id": 3,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Two processes on one machine need to exchange data. When would you use a pipe and when shared memory?",
+    "explanation": "A pipe is a kernel buffer with a read end and a write end; the writer copies bytes into the kernel and the reader copies them out, and the kernel handles blocking and ordering for you. It is simple and safe, but every byte is copied twice and it is a one-way stream. Shared memory maps the same physical pages into both processes, so data written by one is instantly visible to the other with no copying, which makes it the fastest form of IPC for large data such as video frames. The cost is that you must do your own synchronization, with semaphores or atomic flags, or you will get races. For small messages and commands I would use a pipe or socket, and shared memory only when copying is a measured bottleneck."
+  },
+  {
+    "id": 4,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "On a server, ps shows hundreds of entries marked defunct under your application, and the count keeps growing. What are they, and how do you fix the code?",
+    "explanation": "These are zombie processes: children that have exited but whose parent has never collected their exit status with wait or waitpid, so the kernel keeps a small entry for each. They use no CPU or memory pages, but each holds a process ID, and if they keep growing the system can run out of PIDs and fail to start new processes. Killing the zombies does nothing because they are already dead; the fix is in the parent. The parent should call waitpid for every child it starts, either after each child finishes or in a SIGCHLD handler that loops with waitpid and the WNOHANG flag. If the parent does not care about exit codes, it can set SIGCHLD to be ignored so the kernel cleans up automatically."
+  },
+  {
+    "id": 5,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is a pipe, and how is a named pipe different from an ordinary one?",
+    "explanation": "A pipe is a one-way channel in the kernel where one process writes bytes at one end and another reads them in order at the other end. An ordinary or anonymous pipe has no name in the file system, so it can only be shared between related processes, usually a parent and the child it creates, which is how a shell connects two commands with the vertical bar. A named pipe, or FIFO, has an entry in the file system, so any two unrelated processes that know the path can open it and talk. In both cases a reader blocks when the pipe is empty and a writer blocks when the pipe's buffer is full."
+  },
+  {
+    "id": 6,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "Three processes arrive at time 0 with CPU bursts of 5, 3 and 1 milliseconds. Using round robin with a time quantum of 2, what is the average waiting time?",
+    "explanation": "The order of execution is P1 from 0 to 2, P2 from 2 to 4, P3 from 4 to 5 where it finishes, then P1 from 5 to 7, P2 from 7 to 8 where it finishes, and P1 from 8 to 9 where it finishes. Since all arrived at time 0, waiting time is completion time minus burst time. P1 waits 9 minus 5, which is 4, P2 waits 8 minus 3, which is 5, and P3 waits 5 minus 1, which is 4. The average is 13 divided by 3, about 4.33 milliseconds. Round robin does not give the lowest average waiting time, but no process waits more than one full round before it gets the CPU, which is why it suits time-sharing systems."
+  },
+  {
+    "id": 7,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is the difference between a CPU-bound and an I/O-bound process, and why does the scheduler care?",
+    "explanation": "A CPU-bound process spends most of its time computing and uses long CPU bursts, such as video encoding, while an I/O-bound process does a little computing and then waits for disk, network or user input, such as a text editor. The scheduler cares because a good mix keeps both the CPU and the devices busy. If CPU-bound jobs hog the processor, I/O-bound jobs wait in the ready queue while devices sit idle, and interactive programs feel slow. Many schedulers therefore give a higher priority to processes that use short bursts, which naturally favours I/O-bound and interactive work."
+  },
+  {
+    "id": 8,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "One process captures video frames at 30 frames per second, about 6 MB each, and another process analyses them on the same machine. Copying them through a pipe is too slow. What design would you use?",
+    "explanation": "I would use shared memory, so both processes map the same physical pages and frames are never copied through the kernel. A common layout is a ring buffer of, say, four frame slots in the shared region, with the capture process filling a free slot and the analyser reading a full one. Shared memory gives no synchronisation by itself, so I would pair it with semaphores or a small message over a pipe that only says which slot is ready, which costs a few bytes instead of 6 MB. I would also decide what happens when the analyser falls behind, usually dropping the oldest frame so capture never blocks. The cost is more careful code, because a bug in either process can corrupt the shared region, and a crashed process can leave a slot marked busy."
+  },
+  {
+    "id": 9,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "Three processes arrive at time 0 with CPU bursts of 24, 3 and 3 milliseconds, in that order. What is the average waiting time under FCFS and under SJF?",
+    "explanation": "Under First-Come, First-Served they run in arrival order, so the waiting times are 0, 24 and 27 milliseconds, giving an average of 51 divided by 3, which is 17 milliseconds. Under Shortest Job First the two short jobs run first, so the waiting times are 0 and 3 for the short jobs and 6 for the long one, an average of 3 milliseconds. The large difference shows the convoy effect, where short jobs stuck behind a long one inflate the average. It also shows why SJF gives the minimum average waiting time when all jobs are available together, although it needs the burst lengths in advance."
+  }
+]

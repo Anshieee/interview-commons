@@ -1,0 +1,65 @@
+[
+  {
+    "id": 1,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "How would you test a REST API?",
+    "explanation": "I would test at several levels. Unit tests check the business logic behind each endpoint, and integration tests send real HTTP requests to the running service with a test database and check status codes, response bodies and the data left behind. I would cover not just the happy path but invalid input, missing or wrong authentication, permission checks, missing resources and boundary values such as empty lists and very large pages. Tools like a command-line HTTP client or an API testing app help with manual exploration, while automated tests run in CI on every change. For services that call each other, contract tests check that both sides still agree on the request and response format."
+  },
+  {
+    "id": 2,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "An API has a median response time of 40 ms but a 99th percentile of 3 seconds. How would you find out what makes the slow requests slow?",
+    "explanation": "A gap like that means most requests take a fast path and a few hit something very different, so averages will not help and I would look at the slow requests one by one. Distributed tracing or detailed timing logs show where those 3 seconds go: a slow database query, a call to another service, waiting for a connection from a pool, or a lock. Then I would look for what the slow requests share, such as one customer with huge data, one endpoint, one server instance, or a particular time, which may point to garbage collection pauses, cache misses after expiry or retries with timeouts. Fixes depend on the cause, for example an index, a smaller page size, a bigger pool or a tighter timeout on the dependency. Tail latency matters because a page that makes ten such calls will hit the slow case far more often than one in a hundred."
+  },
+  {
+    "id": 3,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "What is HATEOAS, and why do few real-world APIs use it fully?",
+    "explanation": "HATEOAS, Hypermedia As The Engine Of Application State, is the REST constraint that responses should include links telling the client what it can do next. For example, an order response might include a link to cancel it only while the order is still pending, so the client does not hard-code URLs or business rules. In theory this lets the server change URLs and workflows without breaking clients. In practice most clients are written by developers who read the documentation and build URLs themselves, so they ignore the links. There are also several competing link formats and little tooling, so most so-called REST APIs stop at resources and HTTP methods, while pagination links are the part of HATEOAS that is widely used."
+  },
+  {
+    "id": 4,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "For an action like cancelling an order, would you design PATCH /orders/42 with status set to cancelled, or POST /orders/42/cancel?",
+    "explanation": "PATCH with a new status keeps the API purely resource-based and is fine when changing the field is all that happens. But cancelling usually has business rules and side effects, such as refunding the payment, releasing stock and emailing the customer, and only some status changes are allowed. Hiding all that behind a generic field update makes the rules hard to see, and clients may try transitions like delivered back to pending. A separate POST /orders/42/cancel names the action clearly, can take its own input such as a reason, and can return a clear error when the order has already shipped. Many good APIs use plain PATCH for simple edits and explicit action endpoints for state changes that trigger workflows."
+  },
+  {
+    "id": 5,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "When your service calls another API, what is the difference between a connect timeout and a read timeout, and how would you set them?",
+    "explanation": "The connect timeout limits how long you wait to establish the TCP and TLS connection, while the read timeout limits how long you wait for data once the request has been sent. They catch different failures: a connect timeout fires when the other host is down or unreachable, and a read timeout fires when it accepted the connection but is slow to answer. A connect usually takes milliseconds inside one data centre, so a connect timeout of around one second is common, while the read timeout depends on how long that endpoint normally takes, often a little above its 99th percentile. Many libraries have no timeout by default, so a hung remote server can hold your threads forever and take your service down. It is also wise to have an overall deadline for the whole call, including retries."
+  },
+  {
+    "id": 6,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "How would you let clients filter, sort and choose fields on a list endpoint without creating a new endpoint for every need?",
+    "explanation": "I would keep one collection endpoint and accept query parameters for each concern, for example GET /products?category=books&min_price=500&sort=-created_at&fields=id,name,price. Filters map to columns that are indexed, sort takes a field name with a minus sign for descending order, and fields lets a mobile client ask only for what it shows, which reduces the payload. The server must validate every parameter against an allow-list, because passing raw field names into SQL invites injection or slow queries on unindexed columns. Pagination should always be applied with a sensible maximum page size, so a client cannot fetch a million rows in one call. Documenting these conventions once and reusing them across endpoints keeps the API consistent."
+  },
+  {
+    "id": 7,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Some requests to your API time out with a 504 only when users choose a large date range. How would you handle this?",
+    "explanation": "A 504 means the proxy gave up waiting for the app, so these requests simply take longer than the timeout. I would first find out why the large range is slow, often a missing index or a query that returns far too many rows. If the work is truly heavy, raising the timeout only hides the problem and ties up workers. Better options are to paginate the results, limit the allowed range, or turn the request into a background job that returns a job id at once and lets the client check later or receive a download link. Precomputing daily summaries can also turn a heavy report into a fast lookup."
+  },
+  {
+    "id": 8,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "When should a REST API use nested URLs like /users/5/orders, and when is a flat URL like /orders?user_id=5 better?",
+    "explanation": "Nesting fits when the child cannot exist without the parent and is always reached through it, such as the comments of one post, because the URL then shows ownership clearly. It also makes authorisation simple, since the server can check that the user owns the parent. Deep nesting, like /schools/2/classes/9/students/41/marks, becomes long and forces clients to know every parent ID even when they only have the student's ID. A flat resource with filters is better when the child has its own identity or can be searched across parents, for example listing all orders placed today regardless of user. A common rule is to nest at most one level and give every resource a flat canonical URL as well."
+  },
+  {
+    "id": 9,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "How would you implement rate limiting for a public API?",
+    "explanation": "Rate limiting caps how many requests a client may make in a period, to protect the service from abuse and keep it fair. A common algorithm is the token bucket: each client has a bucket that refills at a steady rate up to a maximum, each request takes a token, and a request with no token left is rejected; this allows short bursts while keeping the average rate fixed. Clients are identified by API key, user ID or, failing that, IP address, and counters are kept in a fast shared store such as an in-memory cache so that all servers see the same counts. A rejected request gets 429 Too Many Requests with a Retry-After header. A pitfall is limiting only by IP, which can block many honest users who share one office or mobile network address."
+  }
+]

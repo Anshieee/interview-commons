@@ -1,0 +1,156 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Table `Coach`:\n| id | name |\n| --- | --- |\n| 1 | Rana |\n| 2 | Sami |\n| 3 | Tomas |\n| 4 | Ulla |\nTable `Lesson`:\n| id | coach_id |\n| --- | --- |\n| 1 | 1 |\n| 2 | 3 |\n| 3 | 3 |\n| 4 | 3 |\nIn the result of this query, what does `n` hold in the row for Sami?\n```sql\nSELECT c.name, COUNT(*) AS n\nFROM Coach c\nLEFT JOIN Lesson s ON s.coach_id = c.id\nGROUP BY c.name;\n```",
+    "options": [
+      "NULL",
+      "4",
+      "0",
+      "1"
+    ],
+    "answer": 3,
+    "explanation": "Sami has no lesson, but the left join still produces one row for Sami, filled with NULL. COUNT(*) counts rows, not values, so it gives 1; COUNT(s.id) would give 0."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Table `Reading`:\n| station | dayno | depth |\n| --- | --- | --- |\n| east | 1 | 40 |\n| east | 2 | 55 |\n| east | 3 | 48 |\n| west | 1 | 30 |\n| west | 2 | 62 |\nIn the result of this query, what does `depth` hold in the row for east?\n```sql\nSELECT r.station, r.depth\nFROM Reading r\nWHERE r.dayno = (SELECT MAX(x.dayno)\n                 FROM Reading x\n                 WHERE x.station = r.station);\n```",
+    "options": [
+      "62",
+      "55",
+      "40",
+      "48"
+    ],
+    "answer": 3,
+    "explanation": "For each row the subquery finds the latest dayno of the same station, so only each station's last reading is kept. For east that is day 3, whose depth is 48; 55 is east's largest depth but belongs to day 2."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Table `Fruit`:\n| id | name | price |\n| --- | --- | --- |\n| 1 | plum | 2 |\n| 2 | pear | 3 |\n| 3 | fig | 5 |\nTable `Line`:\n| id | fruit_id | qty |\n| --- | --- | --- |\n| 1 | 1 | 4 |\n| 2 | 3 | 2 |\n| 3 | 1 | 1 |\n| 4 | 2 | 3 |\nWhat value does this query return?\n```sql\nSELECT SUM(f.price * l.qty)\nFROM Fruit f\nJOIN Line l ON l.fruit_id = f.id;\n```",
+    "options": [
+      "100",
+      "27",
+      "10",
+      "29"
+    ],
+    "answer": 3,
+    "explanation": "Each line is joined to its fruit, and the product is worked out row by row before summing: $2 \\times 4 + 5 \\times 2 + 2 \\times 1 + 3 \\times 3 = 8 + 10 + 2 + 9 = 29$."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Table `Volunteer`:\n| id | name |\n| --- | --- |\n| 1 | Bodhi |\n| 2 | Cleo |\n| 3 | Dario |\n| 4 | Edda |\nTable `Shift`:\n| id | volunteer_id |\n| --- | --- |\n| 1 | 1 |\n| 2 | 3 |\n| 3 | 3 |\nHow many rows of this query's result hold 'busy' in `status`?\n```sql\nSELECT v.name,\n       CASE WHEN s.id IS NULL THEN 'free' ELSE 'busy' END AS status\nFROM Volunteer v\nLEFT JOIN Shift s ON s.volunteer_id = v.id;\n```",
+    "options": [
+      "4",
+      "3",
+      "5",
+      "2"
+    ],
+    "answer": 1,
+    "explanation": "The left join gives 5 rows: Bodhi once, Dario twice (one row per shift), and Cleo and Edda once each with NULL. The three rows that have a shift are marked busy."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Table `Venue`:\n| id | name |\n| --- | --- |\n| 1 | Dome |\n| 2 | Arena |\n| 3 | Barn |\nTable `Concert`:\n| id | venue_id | sold |\n| --- | --- | --- |\n| 1 | 1 | 120 |\n| 2 | 2 | 300 |\n| 3 | 2 | 80 |\nWhat does this query return?\n```sql\nSELECT COUNT(*)\nFROM Venue v\nJOIN Concert c ON c.venue_id = v.id\nWHERE c.sold > 500;\n```",
+    "options": [
+      "One row holding NULL",
+      "No rows at all",
+      "One row holding 0",
+      "Three rows, each holding 0"
+    ],
+    "answer": 2,
+    "explanation": "No concert sold more than 500, so the join and filter leave nothing to count. An aggregate with no GROUP BY still returns exactly one row, and COUNT(*) of no rows is 0."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Table `Lecturer`:\n| id | name |\n| --- | --- |\n| 1 | Xavi |\n| 2 | Yemi |\n| 3 | Zeno |\n| 4 | Abena |\nTable `Lecture`:\n| id | lecturer_id | room |\n| --- | --- | --- |\n| 1 | 1 | R1 |\n| 2 | 1 | R2 |\n| 3 | 2 | R1 |\n| 4 | 3 | R3 |\n| 5 | 3 | R1 |\n| 6 | 3 | R2 |\nHow many rows does this query return?\n```sql\nSELECT l.name\nFROM Lecturer l\nJOIN Lecture c ON c.lecturer_id = l.id\nGROUP BY l.name\nHAVING COUNT(*) >= 2;\n```",
+    "options": [
+      "4",
+      "1",
+      "2",
+      "3"
+    ],
+    "answer": 2,
+    "explanation": "After the join the groups are Xavi with 2 rows, Yemi with 1 and Zeno with 3; Abena has no lecture and forms no group. HAVING keeps the groups of 2 or more: Xavi and Zeno, 2 rows."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Table `Farm`:\n| id | name | zone |\n| --- | --- | --- |\n| 1 | Dell | hill |\n| 2 | Glen | hill |\n| 3 | Moor | marsh |\nTable `Crop`:\n| id | farm_id | tonnes |\n| --- | --- | --- |\n| 1 | 1 | 14 |\n| 2 | 1 | 22 |\n| 3 | 2 | 9 |\n| 4 | 3 | 31 |\n| 5 | 2 | 18 |\nWhat value does this query return?\n```sql\nSELECT MAX(c.tonnes)\nFROM Farm f\nJOIN Crop c ON c.farm_id = f.id\nWHERE f.zone = 'hill';\n```",
+    "options": [
+      "22",
+      "63",
+      "18",
+      "31"
+    ],
+    "answer": 0,
+    "explanation": "Only the crops of the hill farms, Dell and Glen, pass the filter: 14, 22, 9 and 18. The largest is 22; the 31 belongs to Moor in the marsh zone."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Table `Host`:\n| id | name |\n| --- | --- |\n| 1 | Sofia |\n| 2 | Thabo |\n| 3 | Uri |\nTable `Guest`:\n| id | host_id | nights |\n| --- | --- | --- |\n| 1 | 1 | 2 |\n| 2 | 1 | 5 |\n| 3 | 3 | 4 |\nIn the result of this query, what does `total` hold in the row for Thabo?\n```sql\nSELECT h.name,\n       (SELECT SUM(g.nights) FROM Guest g WHERE g.host_id = h.id) AS total\nFROM Host h;\n```",
+    "options": [
+      "0",
+      "NULL",
+      "There is no row for Thabo",
+      "4"
+    ],
+    "answer": 1,
+    "explanation": "The outer query returns every host. For Thabo the subquery sums over no rows, and SUM of no rows is NULL, not 0."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Table `Account`:\n| id | holder |\n| --- | --- |\n| 1 | Cyrus |\n| 2 | Dina |\n| 3 | Edo |\nTable `Deposit`:\n| id | account_id | units |\n| --- | --- | --- |\n| 1 | 1 | 30 |\n| 2 | 1 | 45 |\n| 3 | 3 | 20 |\nWhich names does this query return?\n```sql\nSELECT a.holder\nFROM Account a\nLEFT JOIN Deposit d ON d.account_id = a.id\nGROUP BY a.holder\nHAVING COALESCE(SUM(d.units), 0) < 50;\n```",
+    "options": [
+      "Dina only",
+      "Cyrus only",
+      "Dina and Edo",
+      "Edo only"
+    ],
+    "answer": 2,
+    "explanation": "The left join keeps Dina, whose SUM is NULL; COALESCE turns it into 0, which is below 50. Edo's total is 20 and Cyrus's is 75, so Dina and Edo are returned."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Table `Bin`:\n| id | stock |\n| --- | --- |\n| 1 | 10 |\n| 2 | 4 |\n| 3 | 7 |\nTable `Move`:\n| id | bin_id | qty |\n| --- | --- | --- |\n| 1 | 1 | 5 |\n| 2 | 1 | -3 |\n| 3 | 3 | 6 |\nAfter this statement runs, what does `stock` hold in the row with id 2?\n```sql\nUPDATE Bin\nSET stock = stock + (SELECT SUM(m.qty)\n                     FROM Move m\n                     WHERE m.bin_id = Bin.id);\n```",
+    "options": [
+      "NULL",
+      "6",
+      "0",
+      "4"
+    ],
+    "answer": 0,
+    "explanation": "The UPDATE has no WHERE clause, so it changes every row. Bin 2 has no moves, so the subquery returns NULL, and 4 + NULL is NULL. Wrapping the subquery in COALESCE(..., 0) would have kept the 4."
+  },
+  {
+    "id": 11,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Table `Bureau`:\n| id | name |\n| --- | --- |\n| 1 | ops |\n| 2 | legal |\n| 3 | sales |\nTable `Officer`:\n| id | bureau_id | name |\n| --- | --- | --- |\n| 1 | 1 | Wyn |\n| 2 | 1 | Xio |\n| 3 | 2 | Yas |\n| 4 | 3 | Zev |\nTable `Absence`:\n| id | officer_id | days |\n| --- | --- | --- |\n| 1 | 1 | 3 |\n| 2 | 1 | 2 |\n| 3 | 4 | 5 |\nIn the result of this query, what do `staff` and `days` hold in the row for ops?\n```sql\nSELECT b.name,\n       COUNT(DISTINCT o.id) AS staff,\n       COALESCE(SUM(a.days), 0) AS days\nFROM Bureau b\nJOIN Officer o ON o.bureau_id = b.id\nLEFT JOIN Absence a ON a.officer_id = o.id\nGROUP BY b.name;\n```",
+    "options": [
+      "2 and 5",
+      "3 and 10",
+      "2 and 3",
+      "3 and 5"
+    ],
+    "answer": 0,
+    "explanation": "The ops group has 3 rows: Wyn twice (absences of 3 and 2 days) and Xio once with NULL. COUNT(DISTINCT o.id) sees 2 officers, and SUM skips the NULL and gives 3 + 2 = 5."
+  }
+]

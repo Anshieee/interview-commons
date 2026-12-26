@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Kalani's chat app sends a message again if no acknowledgement arrives within 5 seconds. When only the acknowledgement is lost, the receiver sees the message twice. Which fix is best?",
+    "options": [
+      "The app sends a unique id with every attempt, and the server stores each id only once",
+      "The server drops any message whose text is exactly the same as the one just before it",
+      "The app never sends a message a second time, whatever happens to the acknowledgement",
+      "The app waits 60 seconds, not 5, before it sends the message again"
+    ],
+    "answer": 0,
+    "explanation": "With a client-made id the server can recognise the second attempt as the same message and ignore it. Never resending loses messages, matching on text drops real repeats such as two 'ok' replies, and a longer wait still resends when the acknowledgement was lost."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Ibrahim's chat system has 40 servers holding users' open connections and carries 50,000 messages per second. A sender is connected to server 3 and the receiver to server 17. What is the best way for the message to reach the receiver?",
+    "options": [
+      "Save the message in the database, and let the receiver's app find it at its next sign-in",
+      "Send every message to all 40 servers, and let each one check whether it holds the receiver",
+      "Have the load balancer put both users of every conversation on the same server",
+      "Keep a shared table of which server holds each user, and forward to that server"
+    ],
+    "answer": 3,
+    "explanation": "A lookup of 'user → server' turns each message into one forward. Broadcasting costs 50,000 × 40 = 2,000,000 internal deliveries per second, a user in many conversations cannot share a server with all of them, and waiting for the next sign-in is not live chat."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "In Giorgos's chat app, the messages of a conversation must appear in the same order on every device. The clocks of phones can be wrong by several minutes. What should the order be based on?",
+    "options": [
+      "The order in which the messages happen to reach each of the devices",
+      "The time on the sender's phone when the message was written, to the millisecond",
+      "A random 128-bit identifier created by the sender's app for each message",
+      "A sequence number that the server gives each message within its conversation"
+    ],
+    "answer": 3,
+    "explanation": "One server-side counter per conversation gives a single order that every device sees. Phone clocks disagree, random identifiers carry no order, and arrival order differs from device to device."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Oluwaseun's app uploads 4 GB videos from phones. An upload takes about 40 minutes, and the mobile connection drops about every 10 minutes. Which upload design fits?",
+    "options": [
+      "Send the whole file in three requests at once, and keep whichever one finishes first",
+      "Send the file in one request, and raise the server's timeout from 1 minute to a full 2 hours",
+      "Split the file into parts of a few megabytes, and after a drop send only what is missing",
+      "Zip the video on the phone first, so that there is much less data to send"
+    ],
+    "answer": 2,
+    "explanation": "With small parts a drop costs only the part in flight, and the rest is never sent again. A single request starts from zero at every drop however long the timeout is, three copies fail the same way, and video is already compressed, so zipping saves almost nothing."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Valentina's game has 20 million players. It must show the top 100 and any player's own rank, while scores change 5,000 times a second. Which structure fits best?",
+    "options": [
+      "A sorted set in an in-memory store, kept in score order as the scores change",
+      "A plain list of all the scores, sorted again from scratch for every request",
+      "A list of only the 100 best scores, changed whenever one of them is beaten",
+      "A scores table, counting the rows with a higher score each time a rank is wanted"
+    ],
+    "answer": 0,
+    "explanation": "A sorted set keeps the players in score order as they change, so both the top 100 and one player's rank are cheap. Counting higher rows or re-sorting 20 million scores per request is far too slow, and a top-100 list cannot give anyone else's rank."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Camila's product page calls a recommendations service that normally answers in 80 ms. Today it takes 9 seconds. The page should load in 500 ms, and recommendations are an optional extra. What should the page do?",
+    "options": [
+      "Wait for the answer however long it takes, so that the page is always complete",
+      "Show a friendly error page for the product until the recommendations service recovers",
+      "Set a timeout of about 200 ms on the call, and drop recommendations if it is missed",
+      "Call the service three more times at once whenever it is slow, and use the first answer"
+    ],
+    "answer": 2,
+    "explanation": "A timeout with a fallback keeps the important part of the page fast and drops only the optional part. Waiting makes every page take 9 seconds, extra calls load a service that is already struggling, and an error page lets an extra take down the main feature."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "On Zofia's ticket site a buyer picks seats and then pays, which can take a few minutes; many buyers give up before paying. How should the picked seats be treated during this time?",
+    "options": [
+      "Left open to everyone until the payment has actually succeeded",
+      "Marked as sold from the moment they are picked, to be certain of the sale",
+      "Held for that buyer for about 10 minutes, and freed if no payment arrives",
+      "Held for that buyer for as long as it takes, until the buyer presses 'cancel'"
+    ],
+    "answer": 2,
+    "explanation": "A hold that expires protects the buyer while paying and returns abandoned seats by itself. Selling at once locks up seats nobody pays for, leaving them open lets two people pay for one seat, and people who close the page never press 'cancel'."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Hana's chat service stores 40 billion messages a year across many database nodes. The query that matters is 'the latest 50 messages of conversation X'. How should the messages be partitioned and sorted?",
+    "options": [
+      "Partition by conversation id, and sort each partition by message sequence",
+      "Partition by message id, so that messages spread perfectly evenly",
+      "Partition by calendar day, and sort each partition by conversation id",
+      "Partition by the sender's user id, and sort each partition by time"
+    ],
+    "answer": 0,
+    "explanation": "With the conversation as the partition key, the latest 50 messages sit together on one node and are read as one short range. The other keys scatter one conversation over many partitions, so every read has to ask several nodes and merge the answers."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Sven's service must push a breaking-news alert to 6 million phones within 2 minutes. One worker can hand 10,000 notifications per second to the push provider. What is the smallest number of workers that will do?",
+    "options": [
+      "10",
+      "5",
+      "300",
+      "50"
+    ],
+    "answer": 1,
+    "explanation": "6,000,000 notifications in 120 seconds is 50,000 per second, and 50,000 ÷ 10,000 = 5 workers."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Farah's chat app has 2 million users online, and a typical user receives a message about once a minute. A message should appear within 2 seconds. Which delivery design fits best?",
+    "options": [
+      "The sender's app connects straight to the receiver's phone and hands the message over",
+      "Each app keeps one connection open, and the server pushes messages down it",
+      "Each app asks the server for new messages every 60 seconds, since messages are that rare",
+      "Each app asks the server for new messages every 2 seconds, which just meets the target"
+    ],
+    "answer": 1,
+    "explanation": "Asking every 2 seconds means 2,000,000 ÷ 2 = 1,000,000 requests per second, nearly all with nothing to return, and asking every 60 seconds is up to a minute late. Phones cannot normally be reached from outside, so the server must push over a connection the phone opened."
+  }
+]

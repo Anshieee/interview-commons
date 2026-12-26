@@ -1,0 +1,58 @@
+[
+  {
+    "id": 1,
+    "kind": "tf",
+    "difficulty": 1,
+    "text": "A valid TLS certificate shows that the owner of a website is trustworthy and that the site is safe to use.",
+    "answer": false,
+    "explanation": "An ordinary certificate shows only that its holder controls the domain name, so the browser is really talking to that domain. A fraudulent site can hold a perfectly valid certificate for its own domain."
+  },
+  {
+    "id": 2,
+    "kind": "tf",
+    "difficulty": 3,
+    "text": "With an ephemeral Diffie-Hellman key exchange, someone who records a TLS session and later steals the server's long-term private key still cannot decrypt the recording.",
+    "answer": true,
+    "explanation": "The session keys come from temporary key pairs that are thrown away after the handshake. The long-term key only signs the handshake, so it does not reveal past session keys; this is forward secrecy."
+  },
+  {
+    "id": 3,
+    "kind": "tf",
+    "difficulty": 1,
+    "text": "A recursive resolver may answer a query from its cache without contacting any authoritative server, as long as the cached record's TTL has not run out.",
+    "answer": true,
+    "explanation": "The TTL is the time the record's owner allows it to be reused. Until it runs out the resolver answers from memory, which is what makes repeat lookups fast."
+  },
+  {
+    "id": 4,
+    "kind": "tf",
+    "difficulty": 3,
+    "text": "DNSSEC encrypts DNS queries, so someone on the network cannot see which names are being looked up.",
+    "answer": false,
+    "explanation": "DNSSEC adds signatures so that a resolver can check that records are genuine and unaltered. It hides nothing; privacy comes from carrying DNS over TLS or over HTTPS."
+  },
+  {
+    "id": 5,
+    "kind": "tf",
+    "difficulty": 3,
+    "text": "Kwame lowers the TTL of an A record from 86400 seconds to 300 seconds; resolvers that cached the record an hour before the change will now drop it within 300 seconds.",
+    "answer": false,
+    "explanation": "A resolver counts down the TTL it was given when it fetched the record, so those copies can live for about 23 more hours. The lower TTL reaches only resolvers that fetch the record after the change."
+  },
+  {
+    "id": 6,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "A self-signed certificate gives weaker encryption than a certificate issued by a certificate authority.",
+    "answer": false,
+    "explanation": "The encryption is just as strong either way. What a self-signed certificate lacks is a trusted third party vouching for it, so a client cannot tell the real server from an impostor."
+  },
+  {
+    "id": 7,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "A resolver cached an A record with a TTL of 600 seconds 400 seconds ago; it may go on answering from that copy for 200 more seconds.",
+    "answer": true,
+    "explanation": "The TTL counts down from the moment the record was cached: 600 - 400 = 200 seconds remain before the resolver must ask again."
+  }
+]

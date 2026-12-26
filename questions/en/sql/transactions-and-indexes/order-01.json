@@ -1,0 +1,125 @@
+[
+  {
+    "id": 1,
+    "kind": "order",
+    "difficulty": 2,
+    "text": "A procedure moves 200 units from account 4 to account 9 and must never leave account 4 below zero. It debits before it credits. Put its steps in order, first to last.",
+    "options": [
+      "`BEGIN`",
+      "`SELECT balance FROM accounts WHERE id = 4 FOR UPDATE`",
+      "If the balance read is under 200, `ROLLBACK` and stop",
+      "`UPDATE accounts SET balance = balance - 200 WHERE id = 4`",
+      "`UPDATE accounts SET balance = balance + 200 WHERE id = 9`",
+      "`COMMIT`"
+    ],
+    "explanation": "The transaction opens first; the row is then locked and read, so that nobody can change the balance between the check and the debit. The two writes follow, and COMMIT last makes both permanent together."
+  },
+  {
+    "id": 2,
+    "kind": "order",
+    "difficulty": 3,
+    "text": "The row of `stock` with `id` 1 starts with `qty` 50, and this script runs in one session.\n```sql\nBEGIN;\nUPDATE stock SET qty = qty - 8 WHERE id = 1;\nSELECT qty FROM stock WHERE id = 1;\nSAVEPOINT s1;\nUPDATE stock SET qty = qty - 20 WHERE id = 1;\nSELECT qty FROM stock WHERE id = 1;\nROLLBACK TO SAVEPOINT s1;\nUPDATE stock SET qty = qty + 5 WHERE id = 1;\nSELECT qty FROM stock WHERE id = 1;\nROLLBACK;\nSELECT qty FROM stock WHERE id = 1;\n```\nEach of the four SELECT statements returns one number. Put the numbers in the order they are returned.",
+    "options": [
+      "42",
+      "22",
+      "47",
+      "50"
+    ],
+    "explanation": "50 - 8 = 42; then 42 - 20 = 22. ROLLBACK TO SAVEPOINT undoes only the work after the savepoint, giving 42 again, and 42 + 5 = 47. The final ROLLBACK undoes the whole transaction, so the last SELECT sees 50."
+  },
+  {
+    "id": 3,
+    "kind": "order",
+    "difficulty": 3,
+    "text": "Table `accounts` before the script:\n| owner | balance |\n| --- | --- |\n| Ayasha | 300 |\n| Bilal | 120 |\n| Carmen | 200 |\n| Duc | 90 |\n```sql\nBEGIN;\nUPDATE accounts SET balance = balance - 150 WHERE owner = 'Ayasha';\nUPDATE accounts SET balance = balance + 150 WHERE owner = 'Duc';\nCOMMIT;\nBEGIN;\nUPDATE accounts SET balance = balance - 100 WHERE owner = 'Carmen';\nUPDATE accounts SET balance = balance + 100 WHERE owner = 'Bilal';\nROLLBACK;\nBEGIN;\nUPDATE accounts SET balance = balance - 70 WHERE owner = 'Duc';\nUPDATE accounts SET balance = balance + 70 WHERE owner = 'Bilal';\nCOMMIT;\n```\nPut the four owners in order of their balance after the script, smallest balance first.",
+    "options": [
+      "Ayasha",
+      "Duc",
+      "Bilal",
+      "Carmen"
+    ],
+    "explanation": "The second transfer is rolled back and changes nothing. Ayasha ends with 300 - 150 = 150, Duc with 90 + 150 - 70 = 170, Bilal with 120 + 70 = 190, and Carmen keeps 200."
+  },
+  {
+    "id": 4,
+    "kind": "order",
+    "difficulty": 1,
+    "text": "Put the four isolation levels of the SQL standard in order, from the weakest (most anomalies allowed) to the strongest.",
+    "options": [
+      "READ UNCOMMITTED",
+      "READ COMMITTED",
+      "REPEATABLE READ",
+      "SERIALIZABLE"
+    ],
+    "explanation": "READ UNCOMMITTED allows dirty reads, READ COMMITTED forbids them, REPEATABLE READ also forbids non-repeatable reads, and SERIALIZABLE forbids phantoms too."
+  },
+  {
+    "id": 5,
+    "kind": "order",
+    "difficulty": 2,
+    "text": "Under strict two-phase locking a transaction reads one row and then changes it. Put the events in order.",
+    "options": [
+      "Take a shared lock on the row",
+      "Read the row",
+      "Upgrade the lock to an exclusive lock",
+      "Write the new value",
+      "Commit",
+      "Release the lock"
+    ],
+    "explanation": "A read needs a shared lock first and a write needs an exclusive one, so each lock step comes just before the action it protects. Strict two-phase locking holds the locks until the transaction has committed."
+  },
+  {
+    "id": 6,
+    "kind": "order",
+    "difficulty": 3,
+    "text": "A table fills 40,000 pages. The B-tree index on its `id` column is 3 levels deep, so reaching one leaf entry costs 3 page reads. Nothing is cached. Put these four ways of reading data in order of the pages each one reads, fewest first.",
+    "options": [
+      "Check through the index alone whether `id` 9001 exists",
+      "Fetch the whole row with `id` 9001 through the index",
+      "Fetch 50 rows through the index, where their entries fill 2 neighbouring leaf pages and each row is on a different table page",
+      "Read every row of the table without the index"
+    ],
+    "explanation": "The existence check reads 3 index pages. Fetching the row adds 1 table page: 4. The range needs 3 pages to reach the first leaf, 1 more leaf and 50 table pages: 54. The full scan reads all 40,000 pages."
+  },
+  {
+    "id": 7,
+    "kind": "order",
+    "difficulty": 2,
+    "text": "An index is created on `bookings (hotel_id, room_no, night)`. Put these conditions in order of how many leading columns of the index a search can use to go straight to the matching entries, from none to all three.",
+    "options": [
+      "`room_no = 12 AND night = DATE '2024-03-01'`",
+      "`hotel_id = 7 AND night = DATE '2024-03-01'`",
+      "`hotel_id = 7 AND room_no = 12`",
+      "`hotel_id = 7 AND room_no = 12 AND night = DATE '2024-03-01'`"
+    ],
+    "explanation": "The entries are sorted by hotel_id, then room_no, then night, so a search can use the columns only from the left with no gap. Without hotel_id it uses none; with hotel_id but not room_no it uses one; then two; then all three."
+  },
+  {
+    "id": 8,
+    "kind": "order",
+    "difficulty": 2,
+    "text": "Two transactions each update the same two rows, in opposite order, and a deadlock follows. Put the events in order.",
+    "options": [
+      "Each transaction locks the first row it updates",
+      "Each transaction asks for the row the other has locked, and waits",
+      "The database finds a cycle in its graph of who waits for whom",
+      "One transaction is chosen as the victim and rolled back",
+      "The other transaction gets its lock and carries on"
+    ],
+    "explanation": "A deadlock needs both locks held before either request is made. The waits form a cycle, the detector finds it, and rolling back one transaction frees the lock the other needs."
+  },
+  {
+    "id": 9,
+    "kind": "order",
+    "difficulty": 2,
+    "text": "A transfer of 250 units from account 7 to account 9 is written without reading the balance first: the debit itself refuses to go below zero. Put the five steps in order.",
+    "options": [
+      "`BEGIN`",
+      "`UPDATE accounts SET balance = balance - 250 WHERE id = 7 AND balance >= 250`",
+      "If that statement changed no row, `ROLLBACK` and stop",
+      "`UPDATE accounts SET balance = balance + 250 WHERE id = 9`",
+      "`COMMIT`"
+    ],
+    "explanation": "The guarded debit runs first inside the transaction, and its row count shows whether there was enough money. Only when one row changed is the credit made, and COMMIT ends the transaction."
+  }
+]

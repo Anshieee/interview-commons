@@ -1,0 +1,90 @@
+[
+  {
+    "id": 1,
+    "kind": "tf",
+    "difficulty": 1,
+    "text": "Inside `main`, this Java code prints `12`.\n```java\nint tally = 0;\nfor (int step = 1; step <= 6; step++) {\n    if (step % 3 == 0) continue;\n    tally += step;\n}\nSystem.out.println(tally);\n```",
+    "answer": true,
+    "explanation": "`continue` skips 3 and 6, so the total is 1 + 2 + 4 + 5 = 12."
+  },
+  {
+    "id": 2,
+    "kind": "tf",
+    "difficulty": 3,
+    "text": "Inside `main`, this Java code prints `true` on the first line and `false` on the second.\n```java\nInteger left = 100;\nInteger right = 100;\nLong wide = 100L;\nSystem.out.println(left == right);\nSystem.out.println(left.equals(wide));\n```",
+    "answer": true,
+    "explanation": "Boxing a value from -128 to 127 always gives the same cached `Integer`, so `left == right` is true. `Integer.equals` is false for any object that is not an `Integer`, even a `Long` holding the same number."
+  },
+  {
+    "id": 3,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "Inside `main`, this Java code prints `7.0`.\n```java\ndouble share = 7 / 2 * 2.0;\nSystem.out.println(share);\n```",
+    "answer": false,
+    "explanation": "`7 / 2` is worked out first, and with two `int` operands it is integer division, giving 3. Then 3 * 2.0 is 6.0, so the code prints `6.0`."
+  },
+  {
+    "id": 4,
+    "kind": "tf",
+    "difficulty": 3,
+    "text": "In this Java code, line A and line B both compile.\n```java\nbyte b = 10;\nb += 1;      // line A\nb = b + 1;   // line B\n```",
+    "answer": false,
+    "explanation": "`b + 1` has type `int`, and assigning an `int` to a `byte` needs a cast, so line B is a compile error. The compound form `b += 1` includes that cast, so line A compiles."
+  },
+  {
+    "id": 5,
+    "kind": "tf",
+    "difficulty": 3,
+    "text": "Inside `main`, this Java code prints `4`.\n```java\nint hits = 0;\nouter:\nfor (int i = 0; i < 3; i++) {\n    for (int j = 0; j < 3; j++) {\n        if (j == 2) continue outer;\n        if (i == 2) break outer;\n        hits++;\n    }\n}\nSystem.out.println(hits);\n```",
+    "answer": true,
+    "explanation": "For `i` = 0 and `i` = 1 the inner loop counts `j` = 0 and 1, then jumps to the next `i` when `j` is 2: four hits. When `i` is 2 the labelled `break` leaves both loops at once."
+  },
+  {
+    "id": 6,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "Inside `main`, this Java code prints `C`.\n```java\nchar grade = 'A';\nSystem.out.println(grade + 2);\n```",
+    "answer": false,
+    "explanation": "In `grade + 2` the `char` is promoted to `int`, so the result is the number 67 and that is what is printed. Printing `C` would need a cast: `(char) (grade + 2)`."
+  },
+  {
+    "id": 7,
+    "kind": "tf",
+    "difficulty": 1,
+    "text": "Inside `main`, this Java code prints `false` on the first line and `true` on the second.\n```java\nString typed = \"node\";\nString built = new String(\"node\");\nSystem.out.println(typed == built);\nSystem.out.println(typed.equals(built));\n```",
+    "answer": true,
+    "explanation": "`==` compares references, and `new String` always makes a separate object from the literal. `equals` compares the characters, which match."
+  },
+  {
+    "id": 8,
+    "kind": "tf",
+    "difficulty": 1,
+    "text": "Inside `main`, this Java code prints `6`.\n```java\nStringBuilder a = new StringBuilder(\"up\");\nStringBuilder b = a;\nb.append(\"load\");\nSystem.out.println(a.length());\n```",
+    "answer": true,
+    "explanation": "`b = a` copies the reference, so both names point to one `StringBuilder`. Appending through `b` makes it `upload`, which has 6 characters."
+  },
+  {
+    "id": 9,
+    "kind": "tf",
+    "difficulty": 1,
+    "text": "Inside `main`, this Java code prints `6`.\n```java\nint[] scores = {4, 5, 6};\nSystem.out.println(scores[scores.length]);\n```",
+    "answer": false,
+    "explanation": "`scores.length` is 3, but the valid indexes are 0 to 2, so the code throws `ArrayIndexOutOfBoundsException`. The last element is `scores[scores.length - 1]`."
+  },
+  {
+    "id": 10,
+    "kind": "tf",
+    "difficulty": 3,
+    "text": "This Java program prints `0 5`.\n```java\npublic class Demo {\n    static void reset(int[] arr, int n) {\n        arr[0] = 0;\n        n = 0;\n        arr = new int[] {9};\n    }\n\n    public static void main(String[] args) {\n        int[] data = {7, 8};\n        int k = 5;\n        reset(data, k);\n        System.out.println(data[0] + \" \" + k);\n    }\n}\n```",
+    "answer": true,
+    "explanation": "Java passes copies: `arr` is a copy of the reference, so `arr[0] = 0` changes the caller's array, but pointing `arr` at a new array and setting `n` change only the method's own copies."
+  },
+  {
+    "id": 11,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "Inside `main`, this Java code throws an `ArithmeticException`.\n```java\nint x = 0;\nboolean ok = (x != 0) && (10 / x > 1);\nSystem.out.println(ok);\n```",
+    "answer": false,
+    "explanation": "`&&` short-circuits: its left side is false, so the division is never evaluated. The code prints `false`."
+  }
+]

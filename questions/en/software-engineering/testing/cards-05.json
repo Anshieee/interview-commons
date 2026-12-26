@@ -1,0 +1,65 @@
+[
+  {
+    "id": 1,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "How would you test code that calls an external HTTP API, such as a payment gateway?",
+    "explanation": "In unit tests I would not call the real API, because it is slow, may cost money, may be down, and cannot easily produce rare errors. Instead I wrap the API behind my own small client interface and replace it in tests with a stub, or I use a tool that intercepts HTTP calls and returns recorded responses. This lets me test the important cases: success, a declined payment, a timeout, a 500 error and a malformed response. Separately, a small number of integration tests run against the provider's sandbox environment to check that my client still matches the real API. That way most tests are fast and reliable, and the real contract is still checked."
+  },
+  {
+    "id": 2,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "In Python tests, would you replace a dependency by monkeypatching the module or by passing the dependency in through the constructor? Compare them.",
+    "explanation": "Monkeypatching, for example with unittest.mock.patch, replaces a function or class inside a module during the test, so you can test code that was never designed for testing without changing it. Its weaknesses are that you must patch the name where it is looked up, not where it is defined, which trips up many people, and tests break when imports are reorganised. Passing the dependency in makes the need visible in the constructor, lets a test hand in a fake directly, and keeps the test independent of module layout. The cost is a little more wiring in production code. I use patching for legacy code or for things like the clock in a quick script, and constructor injection for code I am designing now."
+  },
+  {
+    "id": 3,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "You must change an old module that has no tests and that nobody fully understands. How do you change it safely?",
+    "explanation": "First I would write characterization tests, which record what the code does today, right or wrong, by calling it with realistic inputs and asserting on the current outputs. These tests are a safety net: if my change alters any behaviour I did not intend to alter, one of them fails. If the code is hard to call in isolation, I would make the smallest possible changes to open a seam, such as passing a dependency in instead of creating it inside. Then I make the real change in small steps, running the tests after each one. If a characterization test captures behaviour that is clearly a bug, I fix it as a separate, visible change rather than silently."
+  },
+  {
+    "id": 4,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Your tests use SQLite for speed, but production runs PostgreSQL, and a bug slipped through that the tests should have caught. What went wrong?",
+    "explanation": "The tests were checking a different database engine from the one that runs in production. SQLite and PostgreSQL differ in type checking, date handling, case sensitivity of comparisons, locking behaviour and many SQL features, so a query can work in one and fail or return different rows in the other. A test double is only useful when it behaves like the real thing in the ways your code depends on. The fix is to run at least the data-layer tests against the same database and version as production, which is easy today with containers. The small extra time is cheaper than bugs that pass every test."
+  },
+  {
+    "id": 5,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "How do you test asynchronous code or code with timeouts without adding fixed sleeps to the tests?",
+    "explanation": "Fixed sleeps make tests both slow and flaky, because the sleep is either longer than needed or occasionally too short on a busy CI machine. For asynchronous code, the test should await the promise or future directly, or wait for a condition with a polling helper that checks repeatedly and gives up after a maximum time. For timeouts and retries, the better approach is a fake clock that the test can move forward instantly, so a thirty-second timeout is tested in a millisecond. Many testing libraries provide fake timers for this. This keeps tests fast and makes the timing deterministic."
+  },
+  {
+    "id": 6,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "You want to know whether your service keeps working when one of its dependencies, such as the cache, goes down. How would you test that?",
+    "explanation": "This is fault injection, and the idea behind chaos engineering is to cause the failure on purpose before reality does. In a test or staging environment I would stop the cache, add network delay to it, or make it return errors, while normal traffic runs. Then I check that the service falls back to the database, keeps its error rate low, and recovers when the cache returns. Each experiment starts with a clear expectation, such as latency stays under 500 milliseconds, so the result is a yes or no. Once confident, teams run small, controlled experiments in production with a quick way to stop them."
+  },
+  {
+    "id": 7,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "What is a flaky test, and how do you deal with one?",
+    "explanation": "A flaky test is one that sometimes passes and sometimes fails on the same code. Typical causes are timing and fixed sleeps, tests that depend on each other's leftover data, the current date or random values, and calls to real network services. Flaky tests are harmful because the team learns to ignore red builds, and then real failures are missed too. The fix is to reproduce it by running it many times, find the source of non-determinism, and remove it, for example by waiting for a condition instead of sleeping or by giving each test its own data; meanwhile it can be quarantined with a ticket, not silently deleted."
+  },
+  {
+    "id": 8,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "Which edge cases do you check for a problem that takes an array of integers?",
+    "explanation": "I check an empty array and an array with a single element, because loops and index arithmetic often break there. I check arrays where every value is the same, and inputs that are already sorted or sorted in reverse. I test negative numbers and zero, since many ideas silently assume positive values. I think about very large values that could overflow a 32-bit integer when added together. Finally I check where the answer sits, such as at the first or last index, because off-by-one mistakes hide at the boundaries."
+  },
+  {
+    "id": 9,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "Your integration tests share one test database, and they pass when run alone but fail randomly when run together. How would you fix this?",
+    "explanation": "The tests are not isolated: rows one test inserts or deletes change what another test sees, so results depend on the order and timing in which they run. A simple, fast fix is to run each test inside a transaction and roll it back at the end, so nothing a test writes survives it. That does not work when the code under test manages its own transactions or uses several connections, and then I would truncate the tables or reload a known fixture before each test. For parallel runs each worker can get its own database or schema, for example created from a template database. I would also avoid tests that depend on fixed IDs or on the total number of rows in a table, since those break as soon as other tests add data."
+  }
+]

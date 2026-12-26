@@ -1,0 +1,156 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Four fixed partitions each hold one process, as shown.\n| Partition size (KB) | Process size (KB) |\n| --- | --- |\n| 200 | 150 |\n| 400 | 380 |\n| 600 | 410 |\n| 800 | 790 |\nWhat is the total internal fragmentation?",
+    "options": [
+      "1,730 KB",
+      "270 KB",
+      "67.5 KB",
+      "190 KB"
+    ],
+    "answer": 1,
+    "explanation": "The unused space in each partition is 50, 20, 190 and 10 KB, and 50 + 20 + 190 + 10 = 270 KB."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "The average process is 1 MB (1,048,576 bytes) and a page table entry takes 8 bytes. Per process, the overhead is its page table plus, on average, half a page wasted at the end. Which of these page sizes gives the smallest overhead?",
+    "options": [
+      "1 KB",
+      "2 KB",
+      "4 KB",
+      "16 KB"
+    ],
+    "answer": 2,
+    "explanation": "With 4 KB pages the table has 256 entries (2,048 bytes) and half a page is 2,048 bytes: 4,096 bytes in all. The others cost more: 8,192 + 512 = 8,704 bytes at 1 KB, 4,096 + 1,024 = 5,120 at 2 KB and 512 + 8,192 = 8,704 at 16 KB."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "25 users run the same text editor. Its code is 480 KB and can be shared between them; each user also needs 60 KB of private data. How much memory does sharing the code pages save, compared with giving every user a full copy?",
+    "options": [
+      "12,000 KB",
+      "13,500 KB",
+      "1,980 KB",
+      "11,520 KB"
+    ],
+    "answer": 3,
+    "explanation": "Without sharing, 25 × (480 + 60) = 13,500 KB is needed. With one shared copy of the code it is 480 + 25 × 60 = 1,980 KB. The saving is 13,500 - 1,980 = 11,520 KB, which is 24 copies of the code."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A buddy system hands out blocks only in power-of-two sizes. What size of block does a 33 KB request receive?",
+    "options": [
+      "64 KB",
+      "33 KB",
+      "32 KB",
+      "48 KB"
+    ],
+    "answer": 0,
+    "explanation": "The block must be a power of two that is at least 33 KB. 32 KB is too small, so the request gets 64 KB."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A 360 MB process is swapped out to a disk that transfers 90 MB per second, and later swapped back in at the same rate. Ignoring all other delays, how much transfer time does the round trip take?",
+    "options": [
+      "8 s",
+      "16 s",
+      "4 s",
+      "2 s"
+    ],
+    "answer": 0,
+    "explanation": "Each direction takes 360 ÷ 90 = 4 seconds, so out and back in take 8 seconds."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A system with fixed partitions loads a 300 KB process into a 512 KB partition. How much internal fragmentation results?",
+    "options": [
+      "0 KB",
+      "512 KB",
+      "300 KB",
+      "212 KB"
+    ],
+    "answer": 3,
+    "explanation": "Internal fragmentation is the space inside an allocated partition that the process does not use: 512 - 300 = 212 KB."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A memory access takes 200 ns and a page fault takes 10 ms to service. The effective access time must not be more than 10% above 200 ns. About how rare must page faults be?",
+    "options": [
+      "At most 1 fault in about 50,000 references",
+      "At most 1 fault in about 1,000 references",
+      "At most 1 fault in about 500,000 references",
+      "At most 1 fault in about 5,000 references"
+    ],
+    "answer": 2,
+    "explanation": "The faults may add at most 20 ns per reference on average. One fault costs 10 ms = 10,000,000 ns, so there may be at most one fault per 10,000,000 ÷ 20 = 500,000 references."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Compaction has to move 300 MB of process memory, and the machine copies memory at 200 MB per second. How long does the move take?",
+    "options": [
+      "3 s",
+      "0.67 s",
+      "60 s",
+      "1.5 s"
+    ],
+    "answer": 3,
+    "explanation": "Time = amount ÷ rate = 300 ÷ 200 = 1.5 seconds."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Three holes of 500 KB, 300 KB and 420 KB are free. Requests for 200 KB, 280 KB and 390 KB arrive in that order, and worst fit is used. Which request cannot be placed, and how much memory is free in total at that moment?",
+    "options": [
+      "The 390 KB request, with 300 KB free in total",
+      "The 280 KB request, with 1,020 KB free in total",
+      "The 390 KB request, with 740 KB free in total",
+      "None: all three requests are placed"
+    ],
+    "answer": 2,
+    "explanation": "Worst fit cuts 200 KB from the 500 KB hole (300 left) and 280 KB from the 420 KB hole (140 left). The holes are then 300, 300 and 140 KB: 740 KB in total, but no single hole holds 390 KB."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A 1,600 KB memory with variable-size partitions has four separate holes of 120 KB, 80 KB, 150 KB and 50 KB. What share of memory is free, and what is the largest block a new process can get without compaction?",
+    "options": [
+      "75% is free, and the largest block is 150 KB",
+      "25% is free, and the largest block is 400 KB",
+      "25% is free, and the largest block is 150 KB",
+      "9.4% is free, and the largest block is 150 KB"
+    ],
+    "answer": 2,
+    "explanation": "The holes total 120 + 80 + 150 + 50 = 400 KB, which is 25% of 1,600 KB. Because the holes are not next to each other, the largest single block is the 150 KB hole: this gap between total free space and usable space is external fragmentation."
+  },
+  {
+    "id": 11,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A free-frame bitmap occupies 2 KB, and each of its bits stands for one 8 KB frame. How much physical memory does the bitmap describe?",
+    "options": [
+      "1 GB",
+      "128 MB",
+      "16 MB",
+      "64 MB"
+    ],
+    "answer": 1,
+    "explanation": "2 KB is 2,048 bytes = 16,384 bits. 16,384 frames of 8 KB make 131,072 KB = 128 MB."
+  }
+]

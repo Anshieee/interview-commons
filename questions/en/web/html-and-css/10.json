@@ -1,0 +1,170 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Aiko leaves the coupon field empty and presses Order. Does `pattern` stop the form from being sent?\n```html\n<form action=\"/order\">\n  <input type=\"text\" name=\"coupon\" pattern=\"[0-9]{6}\">\n  <button>Order</button>\n</form>\n```",
+    "options": [
+      "Yes, but only if she has clicked into the field first",
+      "No: an empty value is not tested against `pattern`; only `required` would make the field compulsory",
+      "No: `pattern` is ignored unless the input has `type=\"tel\"`",
+      "Yes: an empty string does not match six digits"
+    ],
+    "answer": 1,
+    "explanation": "`pattern` is checked only when the field has a value. To demand six digits every time, the field needs `required` as well."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Ji-ho holds a phone upright, with a viewport 390px wide and 844px tall, and then turns it on its side, so that the viewport is 844px wide and 390px tall. When is `.side` hidden?\n```css\n@media (orientation: landscape) { .side { display: none; } }\n```",
+    "options": [
+      "Never: `orientation` applies only to printed pages",
+      "Only after the turn: `landscape` means the viewport is wider than it is tall",
+      "Both before and after: the query asks about the device, not the viewport",
+      "Only before the turn: `landscape` means the viewport is taller than it is wide"
+    ],
+    "answer": 1,
+    "explanation": "`orientation: landscape` matches when the viewport's width is greater than its height, and `portrait` matches otherwise. Upright, 390 by 844 is portrait; turned, 844 by 390 is landscape."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A 'Skip intro' button must be invisible, keep its place in the layout, and still react to a click on that spot. Which declaration does all three?",
+    "options": [
+      "`visibility: hidden`",
+      "`pointer-events: none`",
+      "`opacity: 0`",
+      "`display: none`"
+    ],
+    "answer": 2,
+    "explanation": "An element with `opacity: 0` is fully transparent but is still laid out and is still the target of clicks. `visibility: hidden` keeps the space but receives no clicks, `display: none` removes the box, and `pointer-events: none` leaves the button visible."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "The markup is written exactly as shown. Where does 'Two' end up?\n```html\n<div class=\"pair\">\n  <div class=\"half\">One</div>\n  <div class=\"half\">Two</div>\n</div>\n```\n```css\n.pair { width: 400px; }\n.half { display: inline-block; width: 50%; }\n```",
+    "options": [
+      "Beside 'One', each box exactly 200px wide",
+      "On top of 'One', in the same place",
+      "Beside 'One', with both boxes squeezed to a little under 200px",
+      "On a second line, below 'One': the line break between the two tags is rendered as a space, and 200px + a space + 200px does not fit in 400px"
+    ],
+    "answer": 3,
+    "explanation": "Inline-block boxes sit in a line of text, where the white space between them counts as a space character. The two halves plus that space are wider than 400px, so the second wraps; removing the white space or using flex puts them side by side."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "`.card` is a block. How wide is it in a container 600px wide, and in a container 1200px wide?\n```css\n.card { width: 90%; max-width: 720px; }\n```",
+    "options": [
+      "540px, then 720px",
+      "540px, then 1080px",
+      "600px, then 720px",
+      "720px in both"
+    ],
+    "answer": 0,
+    "explanation": "90% of 600px is 540px, which is under the limit. 90% of 1200px is 1080px, which `max-width` cuts down to 720px."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Ravi clicks into this empty field and types `abcdefgh`. What does the field hold?\n```html\n<input type=\"text\" name=\"tag\" maxlength=\"5\">\n```",
+    "options": [
+      "Nothing: a value that is too long is cleared",
+      "`abcdefgh`, which is reported as too long when the form is sent",
+      "`abcde`: typing is no longer accepted after five characters",
+      "`defgh`: the oldest characters are pushed out"
+    ],
+    "answer": 2,
+    "explanation": "`maxlength` limits what the user can enter: once the field holds five characters, further typing is ignored."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "`.tip` and `.banner` overlap. Which of them is in front?\n```html\n<nav class=\"menu\">\n  <div class=\"tip\">Tip</div>\n</nav>\n<div class=\"banner\">Sale</div>\n```\n```css\n.menu   { position: relative; z-index: 1; }\n.tip    { position: absolute; z-index: 999; top: 0; left: 0; width: 200px; height: 90px; }\n.banner { position: absolute; z-index: 2; top: 0; left: 0; width: 200px; height: 90px; }\n```",
+    "options": [
+      "`.banner`: `.tip` competes only inside `.menu`, and `.menu` as a whole sits at level 1, below level 2",
+      "`.banner`, because `z-index` is ignored on absolutely positioned boxes and the later one wins",
+      "`.tip`, because 999 is the highest `z-index` on the page",
+      "`.tip`, because a child is always drawn above the siblings of its parent"
+    ],
+    "answer": 0,
+    "explanation": "A positioned element with a `z-index` forms a stacking context. `.tip`'s 999 is compared only with other things inside `.menu`; seen from outside, everything in `.menu` counts as level 1, which is below `.banner`'s 2."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Which file is shown in a viewport 1000px wide?\n```html\n<picture>\n  <source media=\"(min-width: 500px)\" srcset=\"mid.jpg\">\n  <source media=\"(min-width: 800px)\" srcset=\"wide.jpg\">\n  <img src=\"small.jpg\" alt=\"Harbour at night\">\n</picture>\n```",
+    "options": [
+      "`wide.jpg`: when several match, the last `<source>` wins, as a later rule does in CSS",
+      "`small.jpg`: the `<img>` is used whenever more than one `<source>` matches",
+      "`mid.jpg`: the first `<source>` whose `media` matches is used, so `wide.jpg` can never be chosen",
+      "`wide.jpg`: the `<source>` with the largest matching `min-width` is used"
+    ],
+    "answer": 2,
+    "explanation": "The browser goes through the `<source>` elements in order and stops at the first one that matches. At 1000px both conditions hold, so `mid.jpg` wins; the 800px source should have been written first."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A page written in Spanish starts with a bare `<html>` tag, and a screen reader reads it with English pronunciation. Which change fixes this?",
+    "options": [
+      "`<body language=\"spanish\">`",
+      "`<html lang=\"es\">`",
+      "`<html translate=\"yes\">`",
+      "`<meta charset=\"es\">`"
+    ],
+    "answer": 1,
+    "explanation": "The `lang` attribute on `<html>` tells browsers and assistive technology which language the page is in, so the right voice and pronunciation rules are used. `charset` names a character encoding, not a language."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Which of these values passes the browser's built-in check?\n```html\n<input type=\"text\" name=\"code\" pattern=\"[A-Z]{3}[0-9]{2}\" required>\n```",
+    "options": [
+      "`KLM47`",
+      "`KLM472`",
+      "`KL47`",
+      "`abc47`"
+    ],
+    "answer": 0,
+    "explanation": "The pattern has to match the whole value: exactly three capital letters followed by exactly two digits. `abc47` has small letters, `KLM472` has an extra digit and `KL47` has only two letters."
+  },
+  {
+    "id": 11,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Wanjiru has switched on the 'reduce motion' setting of her operating system. Which media query lets a stylesheet turn off a spinning animation for her?",
+    "options": [
+      "`@media (animation: none)`",
+      "`@media screen and (reduced: true)`",
+      "`@media (prefers-reduced-motion: reduce)`",
+      "`@media (motion: off)`"
+    ],
+    "answer": 2,
+    "explanation": "`prefers-reduced-motion: reduce` matches when the user has asked the system for less movement. Inside it the stylesheet can remove or shorten animations and transitions."
+  },
+  {
+    "id": 12,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "At which of these viewport widths is the heading's font size exactly 30px?\n```css\nh1 { font-size: clamp(20px, 5vw, 40px); }\n```",
+    "options": [
+      "300px",
+      "600px",
+      "800px",
+      "1000px"
+    ],
+    "answer": 1,
+    "explanation": "5vw is 5% of the viewport's width, kept between 20px and 40px. That gives 15px at 300px (raised to 20px), 30px at 600px, 40px at 800px and 50px at 1000px (cut to 40px)."
+  }
+]

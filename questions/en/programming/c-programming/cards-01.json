@@ -1,0 +1,79 @@
+[
+  {
+    "id": 1,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is the most common off-by-one mistake with strings in C, and why does it happen?",
+    "explanation": "A C string is an array of characters terminated by a zero byte, so storing a string of n visible characters needs n + 1 bytes. A classic bug is char name[5]; strcpy(name, \"hello\"), which writes six bytes into a five-byte array and overflows into neighbouring memory. A related confusion is that strlen returns the number of characters without the terminator, while sizeof on an array gives its full size in bytes. Functions such as strncpy do not always add the terminator when the source is too long, which leads to reading past the end later. Safer habits are to allocate strlen(s) + 1 bytes and to use snprintf, which always terminates the result and reports truncation."
+  },
+  {
+    "id": 2,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "A C program prints different results with -O0 and -O2, and a colleague says the compiler is buggy. The code adds to a signed int and checks if the result overflowed. What is really going on?",
+    "explanation": "In C, signed integer overflow is undefined behaviour, so the compiler may assume it never happens. A check like if (x + 1 < x) can therefore be removed completely at -O2, since under that assumption it is always false. At -O0 the compiler does not apply such reasoning and the check seems to work, which makes the difference look like a compiler bug. The correct way is to test before the operation, for example if (x > INT_MAX - 1), or to use helpers like __builtin_add_overflow in GCC and Clang. Unsigned arithmetic wraps by definition, so it is well defined, and building with -fsanitize=undefined finds such bugs during testing."
+  },
+  {
+    "id": 3,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "A qsort comparator written as return *(int*)a - *(int*)b sorts most arrays correctly but fails on some. Why, and what is the correct version?",
+    "explanation": "Subtracting two ints can overflow when they have opposite signs and large magnitudes, for example a large positive value minus a large negative one goes past INT_MAX. Signed overflow is undefined behaviour in C, and in practice the result usually wraps around to a negative number, so the comparator reports the wrong order and the array ends up wrongly sorted for those inputs. Because typical test data uses small numbers, the bug can stay hidden for a long time. The safe version compares instead of subtracting: int x = *(const int*)a, y = *(const int*)b; return (x > y) - (x < y); which returns -1, 0 or 1 and can never overflow. The same lesson applies to Java's compareTo, where Integer.compare should be used instead of subtraction."
+  },
+  {
+    "id": 4,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What are a memory leak and a dangling pointer in C?",
+    "explanation": "A memory leak happens when memory is allocated on the heap and the program loses every pointer to it without calling free, so it can never be reused; a long-running program then keeps growing. A dangling pointer is the opposite problem: it still holds an address whose memory has already been freed or has gone out of scope. Reading or writing through a dangling pointer, or freeing the same block twice, is undefined behaviour and can corrupt data far away from the bug. Good habits are clear ownership of each allocation, setting a pointer to NULL right after freeing it, and running memory-checking tools during testing."
+  },
+  {
+    "id": 5,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Explain to a junior why void make_buffer(char *p) { p = malloc(100); } leaves the caller's pointer unchanged, and how to fix it.",
+    "explanation": "C passes every argument by value, including pointers, so p inside the function is a copy of the caller's pointer. Assigning the result of malloc to p changes only that local copy, so when the function returns the caller's pointer is still whatever it was before, and the 100 bytes are leaked because nobody holds their address. One fix is to pass the address of the caller's pointer: void make_buffer(char **p) { *p = malloc(100); }, called as make_buffer(&buf), so the function writes into the caller's variable. The other, usually cleaner fix is to return the pointer: char *make_buffer(void) { return malloc(100); }. Either way the caller must check for NULL and free the buffer later."
+  },
+  {
+    "id": 6,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "A C struct with a char, an int and another char takes 12 bytes instead of 6. Why, and when would you reorder the fields?",
+    "explanation": "The compiler inserts padding so that each field sits at an address that is a multiple of its alignment, because aligned access is faster and on some CPUs required. With char, int, char the int must start at offset 4, so three bytes of padding follow the first char, and the struct is padded at the end to a multiple of 4 so that arrays of it stay aligned. Ordering fields from largest to smallest, int then the two chars, brings the size down to 8. This matters when you store millions of structs or send them through caches, since smaller structs mean fewer cache misses. Packing directives remove padding entirely, but they can make access slower and are not portable, so I use them only for exact binary formats."
+  },
+  {
+    "id": 7,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "In C, what is the difference between const int *p, int *const p and const int *const p?",
+    "explanation": "The easy way is to read the declaration from right to left. const int *p means p is a pointer to a constant int: you can make p point somewhere else, but you cannot change the value through p. int *const p means p is a constant pointer to an int: it must be initialised and always points to the same place, but the value there can be changed. const int *const p fixes both the pointer and the value. In practice, function parameters like const char *s are a promise to the caller that the function will only read the data, and the compiler enforces that promise."
+  },
+  {
+    "id": 8,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is the difference between declaring and defining a global variable in C, and why does putting int count = 0; in a header cause a linker error?",
+    "explanation": "A definition creates the variable and reserves storage for it, while a declaration only says that it exists somewhere, which is what extern int count; does. Each .c file is compiled separately, so if a header contains int count = 0; then every .c file that includes it defines its own count. When the linker combines the object files it finds several definitions of the same name and reports a multiple definition error. The correct pattern is to put extern int count; in the header and write int count = 0; in exactly one .c file. If a global is needed only in one file, marking it static gives it internal linkage so it cannot clash with any other file."
+  },
+  {
+    "id": 9,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "A C library must keep a configuration object that many modules read. Would you use a global variable or pass a pointer to a struct, and what does each choice cost?",
+    "explanation": "A global variable is easy to reach from anywhere, but it creates hidden dependencies, makes testing hard because every test shares the same state, and is unsafe when several threads change it. It also stops you from having two configurations at once, for example in a program that uses the library twice. Passing a pointer to a context struct makes every dependency visible in function signatures, allows several independent instances, and lets tests build their own config. The cost is an extra parameter on many functions and a little more typing. Most well-designed C libraries use the context pointer approach, often hiding the struct's fields behind an opaque type so callers can only use the provided functions."
+  },
+  {
+    "id": 10,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "How do malloc, calloc and realloc differ in C?",
+    "explanation": "malloc allocates the given number of bytes and leaves their contents uninitialised, so they hold garbage until you write to them. calloc takes a count and an element size, allocates that many elements and sets every byte to zero. realloc changes the size of an existing block, possibly moving it to a new address and copying the old contents. All three return NULL on failure, which must be checked; with realloc, writing p = realloc(p, n) loses the original block if it fails, so assign the result to a temporary pointer first."
+  },
+  {
+    "id": 11,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "What is a pointer in C?",
+    "explanation": "A pointer is a variable that stores the memory address of another value. The & operator gives the address of a variable and the * operator dereferences a pointer to reach the value it points to. Pointers let a function change the caller's variables, as in a swap function, and they are needed for dynamic memory, arrays, strings and structures such as linked lists. The common pitfall is dereferencing a pointer that is NULL or was never initialised, which is undefined behaviour and often crashes the program."
+  }
+]

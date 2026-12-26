@@ -1,0 +1,72 @@
+[
+  {
+    "id": 1,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "A dashboard shows total sales per district, and the query takes ten seconds. Would you compute it on each request or precompute it, and what are the trade-offs?",
+    "explanation": "Computing on each request always gives exact, current numbers and needs no extra storage, but every visitor pays ten seconds and the database does the same heavy work again and again. Precomputing means a scheduled job, or updates as each sale arrives, stores the totals in a summary table or materialised view, so the dashboard reads a few rows in milliseconds. The costs are staleness, since totals may be minutes old, plus extra storage and a job that must be monitored and re-run if it fails. For a management dashboard, totals that are five minutes old are usually fine, so precomputing is the better choice. If someone needs live numbers, you can keep running totals updated incrementally with each sale."
+  },
+  {
+    "id": 2,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "For live updates in a web app, when would you choose Server-Sent Events and when WebSockets?",
+    "explanation": "Server-Sent Events give a one-way stream from server to browser over an ordinary HTTP response, and the browser reconnects automatically and can resume from the last event ID. That makes them a good fit when only the server talks, such as live scores, notifications or a progress bar for a long job. WebSockets open a full two-way channel, so they suit chat, multiplayer games or collaborative editing, where the client also sends a steady stream of messages. The cost of WebSockets is more work: you handle reconnection, heartbeats and your own message format yourself, and some proxies need extra setup for the upgrade. So I pick SSE when traffic is mostly server to client, and WebSockets when both sides talk often."
+  },
+  {
+    "id": 3,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is the difference between cache-aside and write-through caching?",
+    "explanation": "In cache-aside, the application checks the cache first; on a miss it reads the database, stores the result in the cache and returns it, and on a write it updates the database and deletes the cached entry. Only data that is actually requested gets cached, but the first read is slow and a stale value can be served if invalidation is missed. In write-through, every write goes to the cache and the database together, so the cache is always fresh, but writes are slower and data that is never read still takes cache space. In both cases, giving entries an expiry time is a useful safety net against stale data."
+  },
+  {
+    "id": 4,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "A payment request times out and the client retries it. How do you make sure the customer is not charged twice?",
+    "explanation": "The danger is that the first request may have succeeded on the server even though its response was lost, so a blind retry repeats a non-idempotent action. The usual fix is an idempotency key: the client generates a unique key for each payment and sends it with every attempt. The server stores the key together with the result, and if the same key arrives again it returns the stored result instead of charging again. The key should be saved under a unique constraint so two retries arriving at the same moment cannot both pass, and keys can expire after a reasonable time; the same idea protects consumers of message queues that may deliver a message twice."
+  },
+  {
+    "id": 5,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "You want to cache user profiles in Redis. There are 10 million users, each profile is about 1 KB, and about 20 percent of users are active on a given day. How much memory would you plan for?",
+    "explanation": "Caching everyone would take 10 million times 1 KB, which is about 10 GB, but we only need the active ones. Twenty percent is 2 million profiles, which is about 2 GB of data. Redis adds overhead for keys, pointers and expiry information, which can be roughly 50 to 100 percent for small values, so I would plan for about 3 to 4 GB. Then I would leave headroom so memory never fills, which points to a node of around 6 to 8 GB, or two smaller nodes if we also want a replica. Setting an eviction policy like allkeys-lru is a safety net, so if we guessed low, old entries are dropped instead of writes failing."
+  },
+  {
+    "id": 6,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "What is hexagonal architecture, also called ports and adapters?",
+    "explanation": "Hexagonal architecture puts the business logic at the centre and makes it depend on nothing technical. The core defines ports, which are interfaces for what it needs or offers, such as a PaymentGateway or an OrderRepository. Adapters at the edge implement those ports for specific technologies, such as a REST controller, a PostgreSQL repository or a real payment provider, and they depend on the core rather than the other way round. This means you can test the core with in-memory adapters, and swap a database or add a command-line interface without touching business rules. The cost is more interfaces and mapping code, so it pays off for long-lived applications with real business logic, not for simple CRUD screens."
+  },
+  {
+    "id": 7,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "Explain the difference between latency and throughput to a junior developer, with an example.",
+    "explanation": "Latency is how long one request takes from start to finish, and throughput is how many requests the system completes per second. A highway is a good picture: latency is how long one car takes to drive from Ashford to Brookfield, and throughput is how many cars arrive per hour. Adding lanes raises throughput but does not make any single car faster. In software, adding servers usually raises throughput, while making each request faster, for example with an index or a cache, lowers latency. The two can trade against each other, because batching raises throughput but makes each item wait a little longer."
+  },
+  {
+    "id": 8,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "Beyond the CAP theorem, what trade-off between latency and consistency remains when the network is working normally?",
+    "explanation": "CAP only talks about what happens during a network partition, but partitions are rare. The PACELC idea adds that even when there is no partition, a replicated system must choose between low latency and strong consistency. To be strongly consistent, a write must wait for other replicas, possibly in another region, to confirm, which can add tens or hundreds of milliseconds. A system that replies after writing to one replica is faster, but other replicas briefly serve old data. So for a bank balance I would accept the extra latency, while for a like count or a view counter I would choose speed."
+  },
+  {
+    "id": 9,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "When should one service call another directly over HTTP, and when should it put a message on a queue instead?",
+    "explanation": "A direct HTTP call is right when the caller needs the answer to continue, such as checking stock before confirming an order, because the user is waiting for that result. It is simple to build and debug, but it couples the two services: if the callee is slow or down, the caller is slow or fails too. A queue is right when the work can happen later, such as sending a receipt or updating analytics; the caller only needs to know the message was stored. The queue absorbs bursts and lets the consumer be down for a while without losing work. The costs are an extra system to run, delayed results, and the need to handle duplicate messages and monitor queue length."
+  },
+  {
+    "id": 10,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "An order needs to reserve stock in one service and charge payment in another. How do you choose between a two-phase commit and a saga?",
+    "explanation": "A two-phase commit uses a coordinator that first asks every participant to prepare, and only if all say yes tells them to commit, so the result is truly all or nothing. Its costs are that resources stay locked while waiting, it is slow across networks, and if the coordinator fails at the wrong moment participants can be stuck holding locks. A saga instead runs a chain of local transactions, such as reserve stock, then charge payment, and if a later step fails it runs compensating steps, like releasing the stock. Sagas fit independent services and do not block, but the system is briefly inconsistent and every step needs a correct undo action. For microservices sagas are the usual choice, while two-phase commit fits a few databases that support it inside one trusted system."
+  }
+]

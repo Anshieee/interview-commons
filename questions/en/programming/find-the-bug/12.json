@@ -1,0 +1,156 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "`squeeze` takes a sorted list and should return it with the repeated values removed.\n```python\ndef squeeze(xs):\n    out = []\n    for i in range(len(xs) - 1):\n        if xs[i] != xs[i + 1]:\n            out.append(xs[i])\n    return out\n```\nWhat does `squeeze([1, 1, 2, 3, 3])` return?",
+    "options": [
+      "`[1, 2, 3]`",
+      "`[1, 2]`",
+      "`[2]`",
+      "`[1, 1, 2, 3]`"
+    ],
+    "answer": 1,
+    "explanation": "A value is kept only when the next one differs, and the loop stops one short of the end, so the final value is never added. 1 and 2 are kept and 3 is lost; the last element must be appended after the loop."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "`digits(n)` should return how many decimal digits the whole number `n` has, for `n` from 0 upwards; `div` is whole-number division.\n```text\nfunction digits(n)\n    count ← 0\n    while n > 0\n        count ← count + 1\n        n ← n div 10\n    return count\n```\nFor which `n` is the result wrong?",
+    "options": [
+      "10",
+      "999",
+      "7",
+      "0"
+    ],
+    "answer": 3,
+    "explanation": "For 0 the loop body never runs, so the function returns 0, yet the number 0 is written with one digit. Every positive number is counted correctly."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "`rotate` should move each value one place to the left, so that `rotate(1, 2, 3)` prints 2 3 1.\n```text\nprocedure rotate(x, y, z)\n    x ← y\n    y ← z\n    z ← x\n    print x, y, z\n```\nWhat does `rotate(1, 2, 3)` print as written?",
+    "options": [
+      "2 2 2",
+      "3 1 2",
+      "2 3 2",
+      "2 3 1"
+    ],
+    "answer": 2,
+    "explanation": "After `x ← y` the old value of x (1) is gone, so `z ← x` copies the new x, which is 2. The values end as 2, 3, 2; the old x has to be saved in a temporary variable first."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "`evaluate` works out an expression in postfix form, in which `9 4 -` means 9 minus 4.\n```python\ndef evaluate(tokens):\n    stack = []\n    for tok in tokens:\n        if tok in (\"+\", \"-\"):\n            a = stack.pop()\n            b = stack.pop()\n            stack.append(a + b if tok == \"+\" else a - b)\n        else:\n            stack.append(int(tok))\n    return stack.pop()\n```\nWhat does `evaluate([\"9\", \"4\", \"-\"])` return?",
+    "options": [
+      "5",
+      "13",
+      "-5",
+      "4"
+    ],
+    "answer": 2,
+    "explanation": "The first pop takes the most recent value, so `a` is 4 and `b` is 9, and `a - b` is 4 - 9 = -5. For subtraction the earlier value must come first: `b - a`."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "`has_pair` should say whether two DIFFERENT positions of a sorted list hold values that add up to `goal`.\n```python\ndef has_pair(sorted_nums, goal):\n    p, q = 0, len(sorted_nums) - 1\n    while p <= q:\n        s = sorted_nums[p] + sorted_nums[q]\n        if s == goal:\n            return True\n        if s < goal:\n            p += 1\n        else:\n            q -= 1\n    return False\n```\nFor which `goal` does `has_pair([1, 3, 6], goal)` give the wrong answer?",
+    "options": [
+      "9",
+      "5",
+      "6",
+      "7"
+    ],
+    "answer": 2,
+    "explanation": "The loop keeps going when `p` and `q` meet, so one element is added to itself. For 6 the pointers meet at the value 3 and 3 + 3 = 6 is accepted, although no two different positions add up to 6; the test should be `p < q`."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "`index_of` should return the position of `who` in the list, or -1 when the name is not there.\n```python\ndef index_of(names, who):\n    for i in range(len(names)):\n        if names[i] == who:\n            return i\n        else:\n            return -1\n```\nWhich call returns the wrong answer?",
+    "options": [
+      "`index_of([\"Aiko\", \"Bram\", \"Chidi\"], \"Bram\")`",
+      "`index_of([\"Aiko\", \"Bram\", \"Chidi\"], \"Zed\")`",
+      "`index_of([\"Aiko\", \"Bram\", \"Chidi\"], \"Aiko\")`",
+      "`index_of([\"Bram\"], \"Bram\")`"
+    ],
+    "answer": 0,
+    "explanation": "The `else` branch returns -1 as soon as the first name fails to match, so only position 0 is ever examined. \"Bram\" at position 1 is reported as -1; the `return -1` belongs after the loop."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "`encode` should write each block of equal letters as the letter followed by the block's length, so that `\"aab\"` becomes `\"a2b1\"`.\n```python\ndef encode(s):\n    out = \"\"\n    run = 1\n    for i in range(1, len(s)):\n        if s[i] == s[i - 1]:\n            run += 1\n        else:\n            out += s[i - 1] + str(run)\n            run = 1\n    return out\n```\nWhat does `encode(\"aaabcc\")` return?",
+    "options": [
+      "`\"a3b1c2\"`",
+      "`\"a3c2\"`",
+      "`\"a3b1c1\"`",
+      "`\"a3b1\"`"
+    ],
+    "answer": 3,
+    "explanation": "A block is written out only when a different letter follows it. The final block, `cc`, has nothing after it, so it is counted and then never added; one more write is needed after the loop."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "The rule for a test is: 90 or more is band A, 75 to 89 is band B, anything lower is band C.\n```text\nfunction band(score)\n    if score > 90 then return \"A\"\n    if score > 75 then return \"B\"\n    return \"C\"\n```\nWhich score is put in the wrong band?",
+    "options": [
+      "76",
+      "90",
+      "74",
+      "91"
+    ],
+    "answer": 1,
+    "explanation": "`score > 90` is false for exactly 90, so 90 falls through to band B although the rule says A. Both comparisons should be `≥`; 91, 76 and 74 are not on a boundary and come out right."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "In this selection sort, `low` should start each pass as the index `i` of the first unsorted element, but it is set only once, before the outer loop.\n```python\ndef selection_sort(a):\n    n = len(a)\n    low = 0\n    for i in range(n):\n        for j in range(i + 1, n):\n            if a[j] < a[low]:\n                low = j\n        a[i], a[low] = a[low], a[i]\n    return a\n```\nWhat does `selection_sort([1, 2, 3])` return?",
+    "options": [
+      "`[1, 2, 3]`",
+      "`[3, 1, 2]`",
+      "`[2, 1, 3]`",
+      "`[3, 2, 1]`"
+    ],
+    "answer": 1,
+    "explanation": "`low` stays at 0 throughout because no later value is smaller than `a[0]`. With `i = 1` the swap therefore exchanges `a[1]` and `a[0]`, giving `[2, 1, 3]`, and with `i = 2` it exchanges `a[2]` and `a[0]`, giving `[3, 1, 2]`."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "`distinct` should return how many different values a list holds, whatever order they come in.\n```python\ndef distinct(xs):\n    if not xs:\n        return 0\n    count = 1\n    for i in range(1, len(xs)):\n        if xs[i] != xs[i - 1]:\n            count += 1\n    return count\n```\nWhich call returns the wrong count?",
+    "options": [
+      "`distinct([3, 3, 3])`",
+      "`distinct([1, 1, 3])`",
+      "`distinct([1, 2, 3])`",
+      "`distinct([3, 1, 3])`"
+    ],
+    "answer": 3,
+    "explanation": "Comparing each value with the one before it only spots repeats that are next to each other. In `[3, 1, 3]` the two 3s are apart, so the function counts 3 where the answer is 2; it is right only for lists whose equal values are grouped."
+  },
+  {
+    "id": 11,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "`tally` takes a non-empty list of whole numbers from 0 upwards; `counts[v]` should end as the number of times `v` appears. `tally([2, 0, 2])` raises an `IndexError`.\n```python\ndef tally(xs):\n    counts = [0] * max(xs)\n    for v in xs:\n        counts[v] += 1\n    return counts\n```\nWhich smallest change fixes it?",
+    "options": [
+      "Create the list as `[0] * (max(xs) + 1)`",
+      "Loop over `xs[1:]` instead of `xs`",
+      "Count with `counts[v - 1] += 1`",
+      "Create the list as `[0] * len(xs)`"
+    ],
+    "answer": 0,
+    "explanation": "Values from 0 to the maximum need max + 1 slots, with indexes 0 to max. A list of length `max(xs)` has no slot for the largest value itself."
+  }
+]

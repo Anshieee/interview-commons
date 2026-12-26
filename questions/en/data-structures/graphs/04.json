@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A simple undirected graph has 6 vertices and 9 edges. Five of its vertices have the degrees 4, 3, 3, 2 and 2. What is the degree of the sixth vertex?",
+    "options": [
+      "5",
+      "3",
+      "4",
+      "2"
+    ],
+    "answer": 2,
+    "explanation": "The degrees of a graph add up to twice the number of edges, here 18. The five known degrees add up to 14, so the sixth is 18 - 14 = 4."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Dijkstra's algorithm starts at A on the undirected graph A-B (2), A-C (9), A-D (14), B-C (6), B-E (10), C-D (2), C-E (3), D-F (9), E-F (4). Consider the moment just after the second vertex has been finalised (A counts as the first) and its edges relaxed. What are the tentative distances of D and E at that moment?",
+    "options": [
+      "D = 14, E = infinity",
+      "D = 10, E = 11",
+      "D = 10, E = 12",
+      "D = 14, E = 12"
+    ],
+    "answer": 3,
+    "explanation": "After A, the nearest vertex is B at 2. Relaxing B's edges gives C = 8 and E = 2 + 10 = 12, while D still holds 14 from the direct edge. Only later, through C, do they drop to their final values 10 and 11."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "The minimum spanning tree of the undirected graph A-B (3), B-C (8), C-D (2), D-E (6), A-E (9), C-E (7) has been computed. A new edge A-D is then added. What is the largest whole-number weight of A-D for which the minimum spanning tree becomes lighter?",
+    "options": [
+      "2",
+      "8",
+      "12",
+      "7"
+    ],
+    "answer": 3,
+    "explanation": "The tree is A-B, B-C, C-D, D-E with weight 19. Adding A-D closes the cycle A, B, C, D, whose heaviest tree edge is B-C (8). Swapping A-D for B-C helps only if A-D weighs less than 8, so the largest such whole number is 7."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A build system has the dependencies lint → compile, compile → test, compile → docs, test → package, docs → package and package → deploy, where x → y means x must finish before y. Kahn's algorithm has already removed lint. Which targets reach in-degree 0 at the moment compile is removed?",
+    "options": [
+      "test only",
+      "test and docs",
+      "package only",
+      "test, docs and package"
+    ],
+    "answer": 1,
+    "explanation": "Test and docs each depend only on compile, so both drop to in-degree 0 when it is removed. Package still waits for test and docs."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A metro map has the stations K, L, M, N, O and P and the direct links K-L, L-M, M-N, K-O, O-N, N-P. What is the smallest number of links a rider must travel along to get from K to P?",
+    "options": [
+      "4",
+      "3",
+      "5",
+      "2"
+    ],
+    "answer": 1,
+    "explanation": "The route K, O, N, P uses 3 links. The other route, through L and M, uses 4, and no route is shorter than 3."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A simple undirected graph has the six vertices A to F and the edges A-B, A-C, A-F, B-C, B-D, C-E, D-E, E-F. How many more edges can be added before every pair of vertices is joined?",
+    "options": [
+      "28",
+      "13",
+      "7",
+      "22"
+    ],
+    "answer": 2,
+    "explanation": "Six vertices form 6 × 5 / 2 = 15 pairs. 8 pairs are already joined, so 15 - 8 = 7 edges can still be added."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Tariq draws a figure whose corners are joined by the lines A-B, A-C, A-D, B-C, C-D, D-E. At how many corners does an odd number of lines meet?",
+    "options": [
+      "4",
+      "5",
+      "3",
+      "2"
+    ],
+    "answer": 0,
+    "explanation": "Three lines meet at each of A, C and D and one line at E, while B has two. That makes 4 corners of odd degree; the count is always even, because the degrees add up to twice the number of lines."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "The connected undirected graph with edges A-B, A-C, B-C, B-D, C-D, C-E, D-E, D-F, E-F contains several cycles. What is the smallest number of edges that must be deleted so that no cycle is left?",
+    "options": [
+      "5",
+      "2",
+      "4",
+      "3"
+    ],
+    "answer": 2,
+    "explanation": "A connected graph on 6 vertices with no cycle is a tree and keeps exactly 5 edges. The graph has 9, so 9 - 5 = 4 must go, and deleting all the edges outside any spanning tree achieves it."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Kruskal's algorithm keeps the vertices in disjoint sets. For the undirected graph A-B (1), E-G (2), B-E (3), C-D (4), A-G (5), D-F (6), C-E (7), which vertices are in the same set as E once the four lightest edges have been processed?",
+    "options": [
+      "E, G",
+      "A, B, E, G",
+      "A, B, C, D, E, G",
+      "B, E, G"
+    ],
+    "answer": 1,
+    "explanation": "A-B (1) and E-G (2) make the sets A, B and E, G. B-E (3) merges them into A, B, E, G. C-D (4) forms a separate set, and F is still alone."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Dijkstra's algorithm is started at H on the undirected graph H-I (7), H-J (3), H-K (5), J-I (1), K-L (2). Which vertex is finalised immediately after H?",
+    "options": [
+      "J",
+      "K",
+      "I",
+      "L"
+    ],
+    "answer": 0,
+    "explanation": "After H is finalised the tentative distances are I = 7, J = 3 and K = 5. The smallest is J, so J is finalised next."
+  }
+]

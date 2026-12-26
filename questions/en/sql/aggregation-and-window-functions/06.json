@@ -1,0 +1,128 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Table `results`:\n| id | club | pts |\n| --- | --- | --- |\n| 1 | hawks | 90 |\n| 2 | hawks | 85 |\n| 3 | hawks | 85 |\n| 4 | hawks | 70 |\n| 5 | owls | 88 |\n| 6 | owls | 88 |\n| 7 | owls | 80 |\nWhat does this query return?\n```sql\nSELECT COUNT(*)\nFROM (SELECT RANK() OVER (PARTITION BY club\n                          ORDER BY pts DESC) AS rk\n      FROM results) AS x\nWHERE rk <= 2;\n```",
+    "options": [
+      "4",
+      "5",
+      "3",
+      "6"
+    ],
+    "answer": 1,
+    "explanation": "In hawks the ranks are 1, 2, 2, 4, so three rows have a rank of 2 or less. In owls the ranks are 1, 1, 3, so two rows qualify. That is 3 + 2 = 5 rows, not 2 per club, because RANK keeps ties."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Table `refills`:\n| printer | day_no | pages |\n| --- | --- | --- |\n| P1 | 1 | 200 |\n| P1 | 4 | 150 |\n| P1 | 9 | 300 |\n| P2 | 2 | 120 |\n| P2 | 6 | 90 |\n| P3 | 5 | 400 |\nWhat does this query return?\n```sql\nSELECT COUNT(*)\nFROM (SELECT LAG(pages) OVER (PARTITION BY printer\n                              ORDER BY day_no) AS prev\n      FROM refills) AS x\nWHERE prev IS NULL;\n```",
+    "options": [
+      "0",
+      "1",
+      "3",
+      "6"
+    ],
+    "answer": 2,
+    "explanation": "LAG does not reach across partitions, so the first row of every printer has no previous row and gets NULL. There are three printers (P1, P2, P3), so three rows have a NULL `prev`."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Table `gym`:\n| member | branch | visits |\n| --- | --- | --- |\n| Arjun | east | 12 |\n| Bea | east | 18 |\n| Callum | west | 9 |\n| Dina | west | 15 |\n| Ebo | east | 7 |\nWhich query, in standard SQL, lists the member with the most visits in each branch (here Bea and Dina)?",
+    "options": [
+      "`SELECT member, MAX(visits) FROM gym GROUP BY branch`",
+      "`SELECT member FROM (SELECT member, RANK() OVER (PARTITION BY branch ORDER BY visits DESC) AS rk FROM gym) AS t WHERE rk = 1`",
+      "`SELECT member FROM gym GROUP BY branch HAVING visits = MAX(visits)`",
+      "`SELECT member FROM gym WHERE RANK() OVER (PARTITION BY branch ORDER BY visits DESC) = 1`"
+    ],
+    "answer": 1,
+    "explanation": "A window function is worked out after WHERE, so it cannot be tested in the same query's WHERE; it has to be computed in a subquery and filtered outside. The two GROUP BY versions are invalid because `member` and `visits` are neither grouped nor aggregated."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Table `bonus`:\n| id | tier | pts |\n| --- | --- | --- |\n| 1 | a | 5 |\n| 2 | a | 7 |\n| 3 | b | 4 |\n| 4 | b | 6 |\nWhat are `r1` and `r2` for the row with `id` 1 in the result of this query?\n```sql\nSELECT id,\n       SUM(pts) OVER (ORDER BY tier) AS r1,\n       SUM(pts) OVER (ORDER BY tier, id) AS r2\nFROM bonus;\n```",
+    "options": [
+      "r1 = 22, r2 = 5",
+      "r1 = 5, r2 = 5",
+      "r1 = 12, r2 = 12",
+      "r1 = 12, r2 = 5"
+    ],
+    "answer": 3,
+    "explanation": "Ordering by `tier` alone makes rows 1 and 2 tie, and the default frame includes all ties, so `r1` is 5 + 7 = 12 for both. Adding `id` to the ordering breaks the tie, so `r2` for row 1 covers only itself: 5."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Table `replies`:\n| msg | answer |\n| --- | --- |\n| 1 | yes |\n| 2 | NULL |\n| 3 | no |\n| 4 | NULL |\n| 5 | yes |\nWhat is `seen` for message 4 in the result of this query?\n```sql\nSELECT msg,\n       COUNT(answer) OVER (ORDER BY msg) AS seen\nFROM replies;\n```",
+    "options": [
+      "3",
+      "NULL",
+      "4",
+      "2"
+    ],
+    "answer": 3,
+    "explanation": "This is a running count of the non-NULL answers up to the current row. Up to message 4 there are two answers (messages 1 and 3); the NULLs in messages 2 and 4 are not counted."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Table `carts`:\n| id | shopper | items |\n| --- | --- | --- |\n| 1 | Imogen | 3 |\n| 2 | Jabari | 5 |\n| 3 | Imogen | 2 |\n| 4 | Keanu | 7 |\n| 5 | Imogen | 4 |\n| 6 | Jabari | 1 |\nHow many rows do query A and query B return?\n```sql\n-- A\nSELECT shopper, SUM(items) OVER (PARTITION BY shopper)\nFROM carts;\n-- B\nSELECT shopper, SUM(items)\nFROM carts\nGROUP BY shopper;\n```",
+    "options": [
+      "A returns 6 rows and B returns 3",
+      "A returns 3 rows and B returns 3",
+      "A returns 3 rows and B returns 6",
+      "A returns 6 rows and B returns 6"
+    ],
+    "answer": 0,
+    "explanation": "A window function adds a value to every row and never folds rows together, so A keeps all 6 rows. GROUP BY folds each shopper's rows into one, so B returns one row for each of the 3 shoppers."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Table `medals`:\n| id | pts |\n| --- | --- |\n| 1 | 50 |\n| 2 | 50 |\n| 3 | 50 |\n| 4 | 50 |\nWhat are `a` and `b` in the result of this query?\n```sql\nSELECT COUNT(DISTINCT rn) AS a,\n       COUNT(DISTINCT rk) AS b\nFROM (SELECT ROW_NUMBER() OVER (ORDER BY pts) AS rn,\n             RANK() OVER (ORDER BY pts) AS rk\n      FROM medals) AS t;\n```",
+    "options": [
+      "a = 1, b = 1",
+      "a = 4, b = 4",
+      "a = 1, b = 4",
+      "a = 4, b = 1"
+    ],
+    "answer": 3,
+    "explanation": "ROW_NUMBER never repeats a number, even for ties, so the four rows get 1, 2, 3 and 4. RANK gives all four tied rows the rank 1, so only one different value appears."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Table `deposits`:\n| day_no | amount |\n| --- | --- |\n| 1 | 50 |\n| 2 | NULL |\n| 3 | 20 |\n| 4 | NULL |\n| 5 | 30 |\nWhat is `run` for day 4 in the result of this query?\n```sql\nSELECT day_no,\n       SUM(amount) OVER (ORDER BY day_no) AS run\nFROM deposits;\n```",
+    "options": [
+      "NULL",
+      "70",
+      "20",
+      "100"
+    ],
+    "answer": 1,
+    "explanation": "A windowed SUM skips NULLs just as an ordinary SUM does. Up to day 4 the non-NULL amounts are 50 and 20, so the running total is 70 even though day 4's own amount is NULL."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Table `menu`:\n| dish | course | kcal |\n| --- | --- | --- |\n| soup | starter | 180 |\n| salad | starter | 120 |\n| curry | main | 640 |\n| pasta | main | 720 |\n| stew | main | 590 |\nWhat is `best` for the dish `stew` in the result of this query?\n```sql\nSELECT dish,\n       FIRST_VALUE(dish) OVER (PARTITION BY course\n                               ORDER BY kcal DESC) AS best\nFROM menu;\n```",
+    "options": [
+      "pasta",
+      "curry",
+      "stew",
+      "soup"
+    ],
+    "answer": 0,
+    "explanation": "Stew is in the `main` partition, which is ordered by falling kcal: pasta 720, curry 640, stew 590. FIRST_VALUE returns the first row of that order, pasta, for every main dish."
+  }
+]

@@ -1,0 +1,214 @@
+[
+  {
+    "id": 1,
+    "kind": "multi",
+    "difficulty": 3,
+    "text": "A photo service receives 2 million uploads a day, 1.5 MB each on average, and stores 3 copies of every photo. Take 1 TB as 1,000,000 MB and a day as 86,400 seconds. Which statements are true?",
+    "options": [
+      "A 365-day year of uploads, with the copies, needs 3,285 TB",
+      "Uploads arrive at about 230 per second on average",
+      "With the copies, storage grows by 9 TB a day",
+      "A 365-day year of uploads, with the copies, fits in 1,000 TB",
+      "New photos add 3 TB a day before the extra copies"
+    ],
+    "answer": [
+      0,
+      2,
+      4
+    ],
+    "explanation": "2,000,000 × 1.5 MB = 3,000,000 MB = 3 TB a day, 9 TB with three copies, and 9 × 365 = 3,285 TB a year. The rate is 2,000,000 ÷ 86,400, about 23 uploads per second."
+  },
+  {
+    "id": 2,
+    "kind": "multi",
+    "difficulty": 1,
+    "text": "A cache is full and must pick an entry to throw out. Which of these are policies for making that choice?",
+    "options": [
+      "Two-phase commit",
+      "Least frequently used (LFU)",
+      "Least recently used (LRU)",
+      "Least connections",
+      "First in, first out (FIFO)"
+    ],
+    "answer": [
+      1,
+      2,
+      4
+    ],
+    "explanation": "LRU, LFU and FIFO each name a rule for choosing the entry to evict. Least connections is a way of choosing a server in load balancing, and two-phase commit is a protocol for distributed transactions."
+  },
+  {
+    "id": 3,
+    "kind": "multi",
+    "difficulty": 3,
+    "text": "A service reports a median (p50) response time of 40 ms and a p99 of 800 ms. Which statements are true?",
+    "options": [
+      "A page that makes 100 such calls, each with an independent 1% chance of being that slow, meets at least one slow call more often than not",
+      "Most requests took about 800 ms",
+      "Half of the requests took about 40 ms or less",
+      "A p99 can never be lower than the p50 of the same data",
+      "The mean response time must be 800 ms",
+      "About 1 request in 100 took 800 ms or longer"
+    ],
+    "answer": [
+      0,
+      2,
+      3,
+      5
+    ],
+    "explanation": "The p50 splits the requests in half and the p99 leaves 1% above it, so it cannot be below the p50 and says little about the mean. With 100 calls the chance of at least one slow one is $1 - 0.99^{100} \\approx 0.63$."
+  },
+  {
+    "id": 4,
+    "kind": "multi",
+    "difficulty": 1,
+    "text": "Which of these responses are good candidates for a CDN to keep at its edge for a year?",
+    "options": [
+      "The home page's HTML, which is edited several times a day and keeps the same URL",
+      "`app.3f9a1c.js`, a script whose file name changes whenever its content changes",
+      "The answer to `POST /orders`",
+      "A font file that is published under a new name if it is ever changed",
+      "The answer to `GET /account/balance` for a logged-in user"
+    ],
+    "answer": [
+      1,
+      3
+    ],
+    "explanation": "A file whose name changes with its content can be kept for any length of time, because the old name never needs new content. A page that changes under one URL would go stale, a personal balance changes and is private, and the answer to a `POST` belongs to that one request."
+  },
+  {
+    "id": 5,
+    "kind": "multi",
+    "difficulty": 3,
+    "text": "An autoscaling group adds a server once average CPU has stayed above 70% for 5 minutes in a row; a new server needs 4 minutes to boot and warm up before it takes traffic. Traffic triples within seconds and CPU goes straight above 70%. Which statements are true?",
+    "options": [
+      "Autoscaling adds capacity the instant traffic rises, so no request is slowed",
+      "Adding servers ahead of an expected event avoids that wait",
+      "The first extra server takes traffic about 9 minutes after the surge begins",
+      "An image with the application already installed, which shortens the boot, shortens the wait",
+      "Requiring only 1 minute above 70% would bring the first extra server about 1 minute after the surge begins"
+    ],
+    "answer": [
+      1,
+      2,
+      3
+    ],
+    "explanation": "The rule needs 5 minutes of high CPU and the server 4 more to be ready: 9 minutes. A 1-minute rule would still leave 1 + 4 = 5 minutes, so only scaling in advance or a faster boot closes the gap."
+  },
+  {
+    "id": 6,
+    "kind": "multi",
+    "difficulty": 1,
+    "text": "Which of these are examples of scaling out (horizontal scaling), as opposed to scaling up?",
+    "options": [
+      "Moving the database to a machine with twice the memory",
+      "Adding three more web servers behind the load balancer",
+      "Adding read replicas of the database",
+      "Swapping a server's processor for a faster one"
+    ],
+    "answer": [
+      1,
+      2
+    ],
+    "explanation": "Scaling out adds machines that share the work. More memory or a faster processor makes one machine bigger, which is scaling up."
+  },
+  {
+    "id": 7,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "Hye-jin wants any request to be served by any of her application servers, so that servers can be added or removed freely. Which choices make that possible?",
+    "options": [
+      "Save uploaded files to shared object storage",
+      "Put the session data in a signed token that the client sends with each request",
+      "Keep each user's session in the memory of the server that logged them in",
+      "Write each user's cart to a file on the local disk of whichever server handled the request",
+      "Keep sessions in a store shared by all the servers"
+    ],
+    "answer": [
+      0,
+      1,
+      4
+    ],
+    "explanation": "A server is interchangeable only if it holds no state of its own: sessions and files must live in a shared store or travel with the request. State in one server's memory or on its disk ties the user to that server."
+  },
+  {
+    "id": 8,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "Product prices are stored on a database primary and may change at any moment. In which of these setups can a read return a price that was already out of date on the primary when the read was made?",
+    "options": [
+      "Reads served by a replica that is updated asynchronously",
+      "Cache-aside with a 10-minute expiry, where a write updates only the database",
+      "A browser that reuses a response sent with `Cache-Control: max-age=300`",
+      "Responses sent with `Cache-Control: no-store`, each one built from a query to the primary",
+      "A CDN that keeps the price response for 60 seconds",
+      "No cache anywhere: every read is a query to the primary"
+    ],
+    "answer": [
+      0,
+      1,
+      2,
+      4
+    ],
+    "explanation": "Any copy kept for a time, in a cache, a CDN, a browser or a lagging replica, can be older than the primary. A read that always queries the primary and is never stored cannot."
+  },
+  {
+    "id": 9,
+    "kind": "multi",
+    "difficulty": 1,
+    "text": "Which of these jobs are commonly given to a load balancer placed in front of a group of web servers?",
+    "options": [
+      "Ending TLS, so that the servers behind it receive plain HTTP",
+      "Building the application from its source code",
+      "Spreading incoming requests over the servers",
+      "Checking each server's health and skipping the ones that fail",
+      "Keeping the application's relational data on disk"
+    ],
+    "answer": [
+      0,
+      2,
+      3
+    ],
+    "explanation": "A load balancer distributes requests, watches the health of its servers and often terminates TLS. Storing data is the database's job and building the code belongs to the build pipeline."
+  },
+  {
+    "id": 10,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "Yuki's API resizes each uploaded image before it answers, and it times out during bursts. She puts a message queue between the API and a pool of resizing workers. Which effects follow?",
+    "options": [
+      "A burst waits in the queue while the workers go on at their own pace",
+      "The resized image still comes back in the body of the upload response",
+      "Workers can be added without adding API servers",
+      "The API can answer before the image has been resized",
+      "With at-least-once delivery, a worker can never be handed the same message twice"
+    ],
+    "answer": [
+      0,
+      2,
+      3
+    ],
+    "explanation": "The queue separates accepting an upload from resizing it, so the API answers early, bursts are buffered and the two sides scale apart. The resized image is ready only later, and at-least-once delivery means a message may come more than once."
+  },
+  {
+    "id": 11,
+    "kind": "multi",
+    "difficulty": 3,
+    "text": "A service handles 12,000 reads per second through a cache with a 90% hit ratio; every miss becomes one database query. A cache lookup takes 1 ms on every read, and a miss adds a 20 ms database query. Which statements are true?",
+    "options": [
+      "The mean time of a read is 21 ms",
+      "Raising the hit ratio to 95% halves the database's queries",
+      "If the cache is lost, the database gets 10 times its usual queries",
+      "The database gets 1,200 queries per second",
+      "The mean time of a read is 3 ms",
+      "Raising the hit ratio from 90% to 99% cuts the database's queries by 9%"
+    ],
+    "answer": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "explanation": "Misses are 10% of 12,000, which is 1,200 per second; at 95% they are 600, at 99% only 120 (a cut of 90%), and with no cache all 12,000. The mean read takes 1 + 0.10 × 20 = 3 ms."
+  }
+]

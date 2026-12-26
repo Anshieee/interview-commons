@@ -1,0 +1,74 @@
+[
+  {
+    "id": 1,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "If the dependency AB → C holds in a relation, then A → C and B → C must hold as well.",
+    "answer": false,
+    "explanation": "A left side cannot be split. For example, (student, course) → grade does not mean that a student alone, or a course alone, determines the grade."
+  },
+  {
+    "id": 2,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "The relation R(A, B, C) with key A and the dependencies A → B and B → C is in 3NF, because its key is a single attribute.",
+    "answer": false,
+    "explanation": "A single-attribute key guarantees 2NF only. Here C depends on the key through B (A → B → C), and B is not a superkey, so this transitive dependency breaks 3NF."
+  },
+  {
+    "id": 3,
+    "kind": "tf",
+    "difficulty": 3,
+    "text": "The relation R(A, B, C) with the dependencies AB → C and C → B is in 3NF but not in BCNF.",
+    "answer": true,
+    "explanation": "The candidate keys are AB and AC, so every attribute is prime and 3NF holds. BCNF fails because in C → B the left side, C, is not a superkey."
+  },
+  {
+    "id": 4,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "A foreign key can reference only the primary key of the parent table, never any other column.",
+    "answer": false,
+    "explanation": "A foreign key may reference any column set of the parent table that is declared unique, that is, any candidate key. The primary key is just the most common choice."
+  },
+  {
+    "id": 5,
+    "kind": "tf",
+    "difficulty": 3,
+    "text": "The relation R(A, B, C, D) with the dependencies AB → C, C → D and D → A has exactly three candidate keys: AB, BC and BD.",
+    "answer": true,
+    "explanation": "B appears on no right side, so it is in every key, and B alone determines nothing. AB gives C, then D; BC gives D, then A; BD gives A, then C; each closure is the whole relation, and no other minimal set does this."
+  },
+  {
+    "id": 6,
+    "kind": "tf",
+    "difficulty": 3,
+    "text": "In R(A, B, C, D, E) with the dependencies A → B, BC → D and D → E, the set {A, C} is a candidate key.",
+    "answer": true,
+    "explanation": "From {A, C}: A → B adds B, BC → D adds D, and D → E adds E, so the closure is the whole relation. Neither part is enough alone, since the closure of {A} is {A, B} and that of {C} is {C}."
+  },
+  {
+    "id": 7,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "Every superkey of a relation contains at least one candidate key.",
+    "answer": true,
+    "explanation": "A superkey is any attribute set that identifies each tuple. Removing attributes from it for as long as it still identifies them ends at a minimal superkey, which is by definition a candidate key."
+  },
+  {
+    "id": 8,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "In a table `Enrol(student, course, grade, student_name)` with the key (student, course) and the dependency student → student_name, the table is in 2NF but breaks 3NF.",
+    "answer": false,
+    "explanation": "It already breaks 2NF: `student_name` depends on `student` alone, which is only part of the key. That is a partial dependency, removed by moving the name to a table keyed by student."
+  },
+  {
+    "id": 9,
+    "kind": "tf",
+    "difficulty": 1,
+    "text": "If {A} is a candidate key of R(A, B, C), then {A, B} is a candidate key too, since it also identifies every row.",
+    "answer": false,
+    "explanation": "{A, B} is a superkey but not a candidate key: a candidate key must be minimal, and B can be removed from {A, B} without losing uniqueness."
+  }
+]

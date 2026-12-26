@@ -1,0 +1,72 @@
+[
+  {
+    "id": 1,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "The Single Responsibility Principle says a class should have one reason to change. What does 'reason to change' actually mean?",
+    "explanation": "A reason to change means a source of requirements, usually a group of people or a concern, that can ask for the class to be modified. An Invoice class that calculates tax, formats a PDF and saves itself to the database has three reasons to change: the accountants changing tax rules, the designers changing the layout and the team changing the database. When these live in one class, a change for one group can break the others and every change needs retesting of everything. It does not mean a class should have only one method; a class with ten methods that all serve tax calculation still has one responsibility. A practical test is to describe the class in one sentence without using the word 'and'."
+  },
+  {
+    "id": 2,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "You see a call like createUser('ram', true, false, true) in a code review. What is the problem, and how would you improve it?",
+    "explanation": "A reader cannot tell what the three booleans mean without opening the method, and it is easy to swap two of them by mistake with no compiler error. Boolean flags also often mean the method does two different things depending on the flag, which hurts the single responsibility idea. Depending on the case, I would split the method into clearly named ones such as createAdmin and createStudent, replace a flag with an enum such as Role.ADMIN, or pass a small options object with named fields. In languages with named arguments, simply naming them at the call site also helps a lot. The goal is that a call can be understood without reading the method's code."
+  },
+  {
+    "id": 3,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "What is an aggregate root in domain-driven design, and why does it matter?",
+    "explanation": "An aggregate is a cluster of objects that must stay consistent together, such as an Order with its OrderLines, and the aggregate root is the one object, here the Order, through which all outside access goes. Other code may hold a reference to the root but not to the lines directly, and every change goes through the root's methods, so it can enforce rules like 'the order total cannot exceed the credit limit'. Each transaction should usually change only one aggregate, which keeps locking small and makes the boundaries clear. References to other aggregates are kept by id rather than by object. Designing aggregates too large causes lock contention and slow loading, while designing them too small means rules that span several aggregates cannot be enforced in one place."
+  },
+  {
+    "id": 4,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is refactoring, and how do you refactor safely?",
+    "explanation": "Refactoring is changing the internal structure of code without changing its external behaviour, to make it easier to understand and modify. Examples are renaming a variable, extracting a method, removing duplication or replacing a conditional with polymorphism. The key to doing it safely is a good set of automated tests run before and after every small step, so any change in behaviour is caught at once. It also helps to use the IDE's automated refactorings and to keep refactoring commits separate from feature changes so reviewers can check them easily. Refactoring without tests, or mixed with new features, is how regressions slip in."
+  },
+  {
+    "id": 5,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Every controller in your project inherits from a BaseController that has grown to forty helper methods, and changing one helper breaks unrelated pages. What went wrong, and how would you fix it?",
+    "explanation": "Inheritance was used to share code rather than to model a real is-a relationship, so the base class became a dumping ground that every page depends on. Each helper is now coupled to every subclass, which is the fragile base class problem in practice, and nobody can tell which page uses which helper. I would move groups of helpers into small focused classes, such as a pagination helper or a file upload service, and give each controller only the ones it needs through its constructor. This can be done gradually: move one group at a time, keep a thin delegating method in the base class for a while, and delete it when no caller is left. The result is a little more wiring, but a change to one helper now affects only the controllers that actually use it."
+  },
+  {
+    "id": 6,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "A reporting module uses only two methods of a large StudentService interface, yet it has to be rebuilt and retested every time anyone adds a method to that interface. How would you fix this?",
+    "explanation": "The module depends on far more than it uses, which is what the Interface Segregation Principle warns against. I would split the large interface by the needs of its clients, for example a StudentReader with the two lookup methods and a separate StudentEnrolment interface for changes. The concrete service can still implement both, so nothing changes at runtime, but the reporting module now depends only on StudentReader. Changes to enrolment no longer touch it, and its test doubles become tiny because they implement only two methods. The cost is a few more interface names, so I would split along real client groups rather than giving every method its own interface."
+  },
+  {
+    "id": 7,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "What is temporal coupling in a class, and how do you remove it?",
+    "explanation": "Temporal coupling means methods must be called in a particular order for the object to work, but nothing in the code forces that order. For example, a ReportGenerator might need setDataSource, then loadData, then generate, and calling generate first gives a null pointer error at runtime. The caller has to know a hidden protocol, which is easy to get wrong. You remove it by making wrong orders impossible: pass required data into the constructor, have each step return the object needed for the next step, or merge the steps into one method. A builder or a small state check that throws a clear error is a weaker fix, but it at least fails fast with a useful message."
+  },
+  {
+    "id": 8,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "An object holds a large lookup table that takes two seconds to load. Would you load it eagerly in the constructor or lazily on first use?",
+    "explanation": "Eager loading at start-up makes the cost predictable and surfaces errors early, for example a missing file stops the app at launch instead of failing for the first unlucky user. It also avoids thread-safety problems, because the table is ready before anyone can use it. Lazy loading saves the time and memory when many runs never need the table, such as a command-line tool where most commands do not touch it. Its costs are that the first caller pays the two seconds, errors show up later, and with several threads you need careful synchronisation so the table is not loaded twice or seen half-built. For a long-running server I would usually load eagerly, and for short scripts or rarely used features I would go lazy."
+  },
+  {
+    "id": 9,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "What is the difference between the shotgun surgery and divergent change code smells?",
+    "explanation": "Divergent change is when one class has to be edited for many unrelated reasons, for example a Product class that changes whenever the pricing rules, the database or the display format changes; it points to a class with too many responsibilities, and the fix is to split it. Shotgun surgery is the opposite problem: one small change, such as adding a new currency, forces edits in many different classes spread across the code. That points to a responsibility that has been scattered, and the fix is to gather it into one place, for example a Money class. A simple way to remember it is that divergent change is one class, many reasons, while shotgun surgery is one reason, many classes. Both make changes slow and error-prone."
+  },
+  {
+    "id": 10,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What does 'tell, don't ask' mean in object-oriented design?",
+    "explanation": "Tell, don't ask means you should tell an object to do something rather than ask it for its data and then make the decision yourself. Asking spreads the object's rules into its callers, so the same logic gets copied in many places and the object's state can be put into invalid combinations. For example, instead of reading an account's balance, checking it and then setting a new balance, the caller should simply call account.withdraw(amount) and let the account enforce the rule about overdrafts. This keeps behaviour next to the data it depends on, which is the core idea of encapsulation."
+  }
+]

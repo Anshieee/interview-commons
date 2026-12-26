@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "What does this print?\n```python\nclass Rect:\n    def __init__(self, w, h):\n        self.w, self.h = w, h\n    @property\n    def area(self):\n        return self.w * self.h\n\nr = Rect(3, 4)\nr.w = 10\nprint(r.area)\n```",
+    "options": [
+      "`14`",
+      "Nothing: it raises `TypeError`, as `area` is not called",
+      "`40`",
+      "`12`"
+    ],
+    "answer": 2,
+    "explanation": "A property is read like an attribute, without brackets, and its function runs on every read. It therefore uses the current width: 10 * 4 = 40."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "What does this print?\n```python\nclass Meters:\n    def __init__(self, n):\n        self.n = n\n    def __add__(self, other):\n        return Meters(self.n + other)\n    def __radd__(self, other):\n        return Meters(other * 10 + self.n)\n\nm = Meters(5)\nprint((m + 2).n, (2 + m).n)\n```",
+    "options": [
+      "`7 25`",
+      "`7 7`",
+      "`7 52`",
+      "`25 7`"
+    ],
+    "answer": 0,
+    "explanation": "`m + 2` calls `m.__add__(2)`: 5 + 2 = 7. For `2 + m` the integer does not know how to add a `Meters`, so Python tries the reflected method `m.__radd__(2)`: 2 * 10 + 5 = 25."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "What does this print?\n```python\nimport io\n\nwith io.StringIO(\"line\") as buf:\n    text = buf.read()\nprint(text, buf.closed)\n```",
+    "options": [
+      "`line False`",
+      "`line True`",
+      "Nothing: it raises `ValueError`, as `text` came from a closed buffer",
+      "Nothing: it raises `NameError`, as `buf` exists only inside the block"
+    ],
+    "answer": 1,
+    "explanation": "Leaving the `with` block closes the buffer, so `buf.closed` is `True`. The names `buf` and `text` remain, and the string that was read earlier is unaffected by the closing."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this print?\n```python\nclass Base:\n    def __init__(self):\n        self.ready = True\n\nclass Child(Base):\n    def __init__(self):\n        self.name = \"child\"\n\nc = Child()\nprint(hasattr(c, \"name\"), hasattr(c, \"ready\"))\n```",
+    "options": [
+      "`False True`",
+      "`True False`",
+      "`True True`",
+      "`False False`"
+    ],
+    "answer": 1,
+    "explanation": "`Child.__init__` replaces `Base.__init__` and never calls `super().__init__()`, so the line that sets `ready` does not run. Only `name` exists on the object."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "What does this print?\n```python\ndef show(*args, **kwargs):\n    print(args, kwargs)\n\nshow(1, 2, z=3)\n```",
+    "options": [
+      "`[1, 2] {'z': 3}`",
+      "`(1, 2, 3) {}`",
+      "`(1, 2) {'z': 3}`",
+      "`(1, 2) ('z', 3)`"
+    ],
+    "answer": 2,
+    "explanation": "Extra positional arguments are collected into a tuple and extra keyword arguments into a dictionary."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this print?\n```python\ntests = []\nfor k in range(3):\n    tests.append(lambda v, k=k: v * k)\nk = 10\nprint([t(2) for t in tests])\n```",
+    "options": [
+      "`[4, 4, 4]`",
+      "`[0, 1, 2]`",
+      "`[0, 2, 4]`",
+      "`[20, 20, 20]`"
+    ],
+    "answer": 2,
+    "explanation": "`k=k` stores the value `k` has at that moment as the lambda's own default, so the three functions multiply by 0, 1 and 2. Setting `k = 10` afterwards changes none of the stored defaults: 2 * 0, 2 * 1, 2 * 2."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this print?\n```python\nclass Config:\n    retries = 3\n\nc1 = Config()\nc2 = Config()\nc1.retries = 5\nConfig.retries = 7\nprint(c1.retries, c2.retries)\n```",
+    "options": [
+      "`5 7`",
+      "`5 5`",
+      "`5 3`",
+      "`7 7`"
+    ],
+    "answer": 0,
+    "explanation": "`c1` has its own instance attribute, 5, which is found before the class is consulted. `c2` has none, so the lookup falls through to the class attribute, which is now 7."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this print?\n```python\ndef join(*parts, sep=\"-\"):\n    return sep.join(parts)\n\nprint(join(\"a\", \"b\", \"+\"), join(\"a\", \"b\", sep=\"+\"))\n```",
+    "options": [
+      "`a-b a+b`",
+      "`a-b-+ a-b-+`",
+      "`a+b a+b`",
+      "`a-b-+ a+b`"
+    ],
+    "answer": 3,
+    "explanation": "A parameter written after `*parts` can only be given by keyword. In the first call \"+\" is just a third item of `parts`, joined with the default \"-\"; in the second `sep=\"+\"` really sets the separator."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What happens when this runs?\n```python\ndef connect(host, *, port=80, secure=False):\n    return f\"{host}:{port}:{secure}\"\n\nprint(connect(\"db\", 5432))\n```",
+    "options": [
+      "It raises `TypeError`, because `port` can only be passed by keyword",
+      "It prints `db:5432:True`, as 5432 fills both parameters",
+      "It prints `db:80:False`, and the extra value is ignored",
+      "It prints `db:5432:False`, with 5432 taken as the port"
+    ],
+    "answer": 0,
+    "explanation": "A bare `*` in the parameter list ends the positional parameters: everything after it is keyword-only. The function accepts one positional argument and is given two, so the call raises `TypeError`."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "What does this print?\n```python\ndef parse(raw):\n    try:\n        return int(raw)\n    except (TypeError, ValueError):\n        return -1\n\nprint(parse(\"7\"), parse(\"seven\"), parse(None), parse(7.9))\n```",
+    "options": [
+      "`7 -1 -1 -1`",
+      "`7 -1 0 7`",
+      "`7 -1 -1 8`",
+      "`7 -1 -1 7`"
+    ],
+    "answer": 3,
+    "explanation": "`int(\"seven\")` raises `ValueError` and `int(None)` raises `TypeError`; the tuple catches both, giving -1. `int(7.9)` is valid and cuts off the fraction, giving 7."
+  }
+]

@@ -1,0 +1,178 @@
+[
+  {
+    "id": 1,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "Which of these methods does the HTTP standard define as idempotent, meaning that repeating the same request leaves the server in the same state as sending it once?",
+    "options": [
+      "GET",
+      "PUT",
+      "POST",
+      "PATCH",
+      "DELETE"
+    ],
+    "answer": [
+      0,
+      1,
+      4
+    ],
+    "explanation": "GET changes nothing, PUT stores the same content each time, and DELETE leaves the resource gone however often it is sent. POST and PATCH are not defined as idempotent: a repeated POST may create a second record."
+  },
+  {
+    "id": 2,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "A browser sends a request to https://shop.example.com/cart and gets a response. Which of these are hidden from someone who captures the packets between the browser and the server?",
+    "options": [
+      "The request body",
+      "The `Cookie` header",
+      "The server's IP address",
+      "The status code of the response",
+      "The path `/cart`",
+      "The destination port, 443"
+    ],
+    "answer": [
+      0,
+      1,
+      3,
+      4
+    ],
+    "explanation": "TLS encrypts the whole HTTP message in both directions: request line, headers, body and status line. The IP and TCP headers stay readable so that the packets can be routed and delivered."
+  },
+  {
+    "id": 3,
+    "kind": "multi",
+    "difficulty": 3,
+    "text": "A page loaded from https://app.example.com uses fetch to send a PUT request with a JSON body to https://api.example.net. Which statements are true?",
+    "options": [
+      "The browser first sends an OPTIONS request, the preflight, to the API",
+      "The preflight names the method the page wants to use in `Access-Control-Request-Method`",
+      "The page's script may read the reply only if the API's response allows the page's origin in `Access-Control-Allow-Origin`",
+      "The two URLs have the same origin, because both host names contain the word example",
+      "The rule is enforced by the API server, so it also stops requests from programs that are not browsers"
+    ],
+    "answer": [
+      0,
+      1,
+      2
+    ],
+    "explanation": "The hosts differ, so the request is cross-origin, and PUT with a JSON body is not a simple request: the browser asks first with OPTIONS and then checks the `Access-Control-Allow-Origin` it gets back. The check is made by the browser, so other clients are not held back by it."
+  },
+  {
+    "id": 4,
+    "kind": "multi",
+    "difficulty": 1,
+    "text": "Which of these status codes belong to the client-error class?",
+    "options": [
+      "404",
+      "400",
+      "302",
+      "429",
+      "500",
+      "410"
+    ],
+    "answer": [
+      0,
+      1,
+      3,
+      5
+    ],
+    "explanation": "Every code from 400 to 499 says that the fault lies with the request. 500 is a server error and 302 is a redirect."
+  },
+  {
+    "id": 5,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "A browser holds a cached copy of a page, saved with the page's `ETag` and `Last-Modified` values. It wants the server to send the page again only if it has changed. Which request headers can it use to ask this?",
+    "options": [
+      "`Expires`",
+      "`If-None-Match`",
+      "`If-Modified-Since`",
+      "`Accept-Language`",
+      "`Content-Length`"
+    ],
+    "answer": [
+      1,
+      2
+    ],
+    "explanation": "`If-None-Match` sends back the saved `ETag` and `If-Modified-Since` sends back the saved date; either lets the server answer 304 when nothing changed. `Expires` is a response header, `Content-Length` gives a body's size and `Accept-Language` asks for a language."
+  },
+  {
+    "id": 6,
+    "kind": "multi",
+    "difficulty": 1,
+    "text": "Which of these HTTP methods are defined as safe, meaning that they only read and ask for no change on the server?",
+    "options": [
+      "HEAD",
+      "DELETE",
+      "POST",
+      "OPTIONS",
+      "GET",
+      "PUT"
+    ],
+    "answer": [
+      0,
+      3,
+      4
+    ],
+    "explanation": "GET, HEAD and OPTIONS only fetch a resource, its headers, or the choices on offer. POST, PUT and DELETE exist to change something on the server."
+  },
+  {
+    "id": 7,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "An app sends an HTTP/1.1 POST request with a JSON body of 87 bytes, sent whole and not chunked, to an API that asks for a bearer token. Which of these headers belong in the request?",
+    "options": [
+      "`Content-Length: 87`",
+      "`Set-Cookie`",
+      "`WWW-Authenticate`",
+      "`Authorization` with the word `Bearer` and the token",
+      "`Host`",
+      "`Content-Type: application/json`"
+    ],
+    "answer": [
+      0,
+      3,
+      4,
+      5
+    ],
+    "explanation": "Every HTTP/1.1 request needs `Host`; a body needs its type and, when not chunked, its length; and a bearer token travels in `Authorization`. `Set-Cookie` and `WWW-Authenticate` are headers a server puts in a response."
+  },
+  {
+    "id": 8,
+    "kind": "multi",
+    "difficulty": 3,
+    "text": "A client sends an HTTP/1.1 request. Its request line is `POST /orders?draft=1 HTTP/1.1`; its headers are `Host: api.example.com`, `Content-Type: application/json` and `Content-Length: 17`; then comes a blank line and the body `{\"item\":\"pen-12\"}`. Which statements are true?",
+    "options": [
+      "The `Content-Length` value matches the body, which is 17 bytes long",
+      "The request would still be valid HTTP/1.1 without the `Host` header",
+      "The path is `/orders` and the query string is `draft=1`",
+      "The blank line marks the end of the headers",
+      "The body is sent as form fields, `name=value` pairs joined by `&`"
+    ],
+    "answer": [
+      0,
+      2,
+      3
+    ],
+    "explanation": "The target splits at the question mark into path and query, and an empty line ends the header section. The body has 17 characters, all one byte each, and is JSON as `Content-Type` says. HTTP/1.1 requires `Host`, and a server answers 400 without it."
+  },
+  {
+    "id": 9,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "Which of these URLs have the same origin as https://shop.example.com/cart?",
+    "options": [
+      "https://shop.example.com/pay?id=4",
+      "http://shop.example.com/cart",
+      "https://shop.example.com:443/help",
+      "https://shop.example.com:8443/cart",
+      "https://www.example.com/cart"
+    ],
+    "answer": [
+      0,
+      2
+    ],
+    "explanation": "An origin is the scheme, the host and the port; the path and query do not count, and 443 is already the default port for https. Changing the scheme to http, the host to www.example.com or the port to 8443 gives a different origin."
+  }
+]

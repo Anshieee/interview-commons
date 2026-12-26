@@ -1,0 +1,128 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "In the five-state process model (new, ready, running, waiting, terminated), which of these transitions never happens directly?",
+    "options": [
+      "Running to ready",
+      "Running to waiting",
+      "Waiting to running",
+      "Ready to running"
+    ],
+    "answer": 2,
+    "explanation": "A waiting process whose event occurs becomes ready first, and must then be chosen by the scheduler. The other three are the normal preemption, blocking and dispatch transitions."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "On a time-sharing system, a process is still computing when its time slice runs out and the timer interrupt fires. Which transition takes place?",
+    "options": [
+      "Running to waiting",
+      "Ready to running",
+      "Running to ready",
+      "Running to terminated"
+    ],
+    "answer": 2,
+    "explanation": "The process is still able to run; it has only lost the CPU. It therefore goes back to the ready queue, not to the waiting state."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "The table lists, in order, what happens to process P on a single-CPU system.\n| Step | Event |\n| --- | --- |\n| 1 | The scheduler dispatches P |\n| 2 | P reads from an empty pipe |\n| 3 | Another process writes into the pipe |\n| 4 | The scheduler dispatches P |\n| 5 | P's time slice expires |\nIn which state is P after step 5?",
+    "options": [
+      "Terminated",
+      "Ready",
+      "Waiting",
+      "Running"
+    ],
+    "answer": 1,
+    "explanation": "Step 2 blocks P (waiting), step 3 makes it ready, and step 4 runs it. The expired time slice in step 5 sends it back to ready, because it could still run."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A single-core machine has 9 processes that have been admitted and have not terminated. 4 of them are blocked on I/O and the CPU is busy. How many processes are in the ready state?",
+    "options": [
+      "4",
+      "9",
+      "3",
+      "5"
+    ],
+    "answer": 0,
+    "explanation": "One process is running and 4 are waiting, which leaves 9 - 1 - 4 = 4 in the ready queue."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Assume every call to `fork()` succeeds.\n```c\n#include <unistd.h>\n\nint main(void) {\n    for (int i = 0; i < 4; i++) {\n        fork();\n    }\n    return 0;\n}\n```\nHow many processes in total, counting the original, exist once all the loops have ended and before any process exits?",
+    "options": [
+      "16",
+      "5",
+      "15",
+      "8"
+    ],
+    "answer": 0,
+    "explanation": "Every process that reaches a `fork()` becomes two, so each of the 4 iterations doubles the count: 1, 2, 4, 8, 16."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Process M needs 2 ms of CPU, then 7 ms of disk I/O, then 1 more ms of CPU. Process N needs 3 ms of CPU, then 5 ms of network I/O, then 2 more ms of CPU. Both are ready at time 0, M ahead of N, on one CPU that serves its ready queue first come, first served; the two I/O operations can overlap. For how long does the CPU stand idle before both have finished?",
+    "options": [
+      "5 ms",
+      "0 ms",
+      "12 ms",
+      "4 ms"
+    ],
+    "answer": 3,
+    "explanation": "M runs 0-2 and does I/O until 9. N runs 2-5 and does I/O until 10. Nothing is ready from 5 to 9, so the CPU is idle for 4 ms. M then runs 9-10 and N runs 10-12."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Processes X, Y and Z are in the ready queue of one CPU at time 0, in that order, and the CPU is scheduled first come, first served without preemption. Each process runs a first CPU burst, then does I/O on a device of its own (so I/O never has to queue), then runs a last CPU burst. A process whose I/O ends joins the back of the ready queue. Times are in ms.\n| Process | First CPU burst | I/O | Last CPU burst |\n| --- | --- | --- | --- |\n| X | 2 | 6 | 3 |\n| Y | 4 | 3 | 2 |\n| Z | 3 | 2 | 1 |\nBetween t = 10 and t = 11, what state is each process in?",
+    "options": [
+      "X ready, Y running, Z waiting",
+      "X terminated, Y running, Z waiting",
+      "X running, Y waiting, Z ready",
+      "X running, Y ready, Z waiting"
+    ],
+    "answer": 3,
+    "explanation": "X runs 0-2 and does I/O until 8. Y runs 2-6 and does I/O until 9. Z runs 6-9 and does I/O until 11. X, back in the queue since 8, gets the CPU at 9 and runs to 12, while Y has been ready since 9. So at t = 10 X is running, Y is ready and Z is still waiting for I/O."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A shell creates a child with `fork()`, and the child then calls `exec()` to run a different program. How many new processes does the `exec()` call create?",
+    "options": [
+      "One: the caller ends and a process with a new ID takes its place",
+      "None: it replaces the program inside the existing process, which keeps its process ID",
+      "Two: one for the program and one for its loader",
+      "One: the new program runs as a child of the caller"
+    ],
+    "answer": 1,
+    "explanation": "`exec()` loads a new program into the calling process's address space. No process is created; the process ID stays the same."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A newly created process sits in the new state until the operating system admits it. Into which state is it admitted?",
+    "options": [
+      "Terminated",
+      "Running",
+      "Ready",
+      "Waiting"
+    ],
+    "answer": 2,
+    "explanation": "Admission places the process in the ready queue. It reaches the running state only when the short-term scheduler later picks it."
+  }
+]

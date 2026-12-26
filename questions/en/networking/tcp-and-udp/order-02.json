@@ -1,0 +1,124 @@
+[
+  {
+    "id": 1,
+    "kind": "order",
+    "difficulty": 1,
+    "text": "A UDP header is only 8 bytes long and is made of four 16-bit values. Put them in the order they are sent, first to last.",
+    "options": [
+      "Source port",
+      "Destination port",
+      "Length",
+      "Checksum"
+    ],
+    "explanation": "The UDP header is source port, destination port, length (header plus data) and checksum, two bytes each."
+  },
+  {
+    "id": 2,
+    "kind": "order",
+    "difficulty": 3,
+    "text": "A busy server is listening on port 443. Put the steps by which one new connection reaches the server application in order, first to last.",
+    "options": [
+      "The client's SYN arrives and the kernel records a half-open connection",
+      "The kernel sends a SYN-ACK",
+      "The client's ACK arrives and the connection moves to the queue of completed connections",
+      "The application calls `accept()` and is given a socket for the connection"
+    ],
+    "explanation": "The kernel completes the three-way handshake by itself. Only a fully opened connection is put in the queue from which `accept()` takes it."
+  },
+  {
+    "id": 3,
+    "kind": "order",
+    "difficulty": 1,
+    "text": "Put the stages in the life of one short TCP connection in order, first to last.",
+    "options": [
+      "The three-way handshake",
+      "The client sends its request",
+      "The server sends its reply",
+      "FIN segments are exchanged"
+    ],
+    "explanation": "TCP is connection-oriented: the handshake comes before any data, and the FIN exchange that closes the connection comes after the data."
+  },
+  {
+    "id": 4,
+    "kind": "order",
+    "difficulty": 2,
+    "text": "A TCP sender transmits a single segment, which is lost; no other data is in flight. Put the events in order, first to last.",
+    "options": [
+      "The sender transmits the segment and starts its retransmission timer",
+      "The timer expires with no ACK received",
+      "The sender retransmits the segment and doubles the timeout",
+      "The receiver gets the segment and returns an ACK",
+      "The sender stops the timer for that segment"
+    ],
+    "explanation": "With no later segments there can be no duplicate ACKs, so only the timer reveals the loss. On expiry TCP retransmits and backs the timeout off, and the ACK for the retransmission ends the matter."
+  },
+  {
+    "id": 5,
+    "kind": "order",
+    "difficulty": 3,
+    "text": "A server waits for connections, accepts one, and later receives the client's FIN before closing its own side. Put the states of the standard TCP state diagram that the server's end goes through in order, first to last.",
+    "options": [
+      "LISTEN",
+      "SYN_RCVD",
+      "ESTABLISHED",
+      "CLOSE_WAIT",
+      "LAST_ACK"
+    ],
+    "explanation": "A passive open goes LISTEN, SYN_RCVD (SYN received, SYN-ACK sent), ESTABLISHED. Receiving the FIN first gives CLOSE_WAIT, and after the server sends its own FIN it waits in LAST_ACK for the final acknowledgement."
+  },
+  {
+    "id": 6,
+    "kind": "order",
+    "difficulty": 2,
+    "text": "A small UDP time service waits for one datagram and answers it. Put the calls its code makes on the socket in order, first to last.",
+    "options": [
+      "`socket()`",
+      "`bind()`",
+      "`recvfrom()`",
+      "`sendto()`"
+    ],
+    "explanation": "UDP has no connections, so there is no listen or accept: the service creates a socket, binds it to its port, receives a datagram together with the sender's address, and sends the answer to that address."
+  },
+  {
+    "id": 7,
+    "kind": "order",
+    "difficulty": 2,
+    "text": "A client opens a TCP connection, uses it, and is then the first to close it; the server's ACK and FIN arrive as separate segments. Put the states that the client's end passes through in order, first to last.",
+    "options": [
+      "SYN_SENT",
+      "ESTABLISHED",
+      "FIN_WAIT_1",
+      "FIN_WAIT_2",
+      "TIME_WAIT"
+    ],
+    "explanation": "After sending SYN the client is in SYN_SENT until the handshake completes. Sending FIN puts it in FIN_WAIT_1, the server's ACK moves it to FIN_WAIT_2, and the server's FIN moves it to TIME_WAIT."
+  },
+  {
+    "id": 8,
+    "kind": "order",
+    "difficulty": 3,
+    "text": "A client has sent its whole upload and closes its sending side, but the server still has 3,000 bytes of results to return before it closes too. Put the segments in order, first to last.",
+    "options": [
+      "FIN from the client",
+      "ACK of that FIN from the server",
+      "3,000 bytes of data from the server",
+      "ACK of that data from the client",
+      "FIN from the server",
+      "ACK of that FIN from the client"
+    ],
+    "explanation": "A FIN closes only one direction. After acknowledging the client's FIN the server can still send data, which the client acknowledges, and the connection ends only when the server's own FIN has been acknowledged."
+  },
+  {
+    "id": 9,
+    "kind": "order",
+    "difficulty": 2,
+    "text": "A server decides to close an idle TCP connection. The client has nothing more to send, and its TCP sends its acknowledgement and its own FIN as separate segments. Put the four segments in order, first to last.",
+    "options": [
+      "FIN from the server",
+      "ACK from the client",
+      "FIN from the client",
+      "ACK from the server"
+    ],
+    "explanation": "Each direction is closed by a FIN that the other side acknowledges. The side that closes first, here the server, sends the first FIN and the last ACK."
+  }
+]

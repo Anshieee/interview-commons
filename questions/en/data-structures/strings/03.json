@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "The window below never holds the same character twice. What does the code print for this string?\n```python\ns = \"pqrqsprt\"\nlast, lo, best = {}, 0, 0\nfor hi, ch in enumerate(s):\n    if ch in last and last[ch] >= lo:\n        lo = last[ch] + 1\n    last[ch] = hi\n    best = max(best, hi - lo + 1)\nprint(best, lo)\n```",
+    "options": [
+      "`6 2`",
+      "`5 3`",
+      "`5 2`",
+      "`4 3`"
+    ],
+    "answer": 1,
+    "explanation": "The window grows to `pqr`, restarts as `rq` at the second q, grows to `rqsp`, and drops its r when r repeats, becoming `qspr` and then `qsprt`. That last window has length 5 and starts at index 3."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A rolling hash treats a = 1, b = 2, ... as digits in base 10 and keeps the result mod 17. After hashing `cab`, the last statement slides the window one place to the right. What is printed?\n```python\nB, M = 10, 17\n\ndef val(c):\n    return ord(c) - ord(\"a\") + 1\n\nh = 0\nfor c in \"cab\":\n    h = (h * B + val(c)) % M\nh = ((h - val(\"c\") * B * B) * B + val(\"f\")) % M\nprint(h)\n```",
+    "options": [
+      "6",
+      "7",
+      "10",
+      "15"
+    ],
+    "answer": 1,
+    "explanation": "`cab` hashes as 312 mod 17 = 6. The update removes the leading c (3 × 100), shifts by one place and adds f (6), which gives the hash of `abf`: 126 mod 17 = 7."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A Rabin-Karp search looks for the pattern 26 in the digit string 3141592653. The hash of a two-digit window is its value mod 11. A spurious hit is a window whose hash equals the pattern's although the window is not the pattern. How many spurious hits occur over the whole text?",
+    "options": [
+      "3",
+      "1",
+      "4",
+      "0"
+    ],
+    "answer": 0,
+    "explanation": "26 mod 11 = 4. The nine windows 31, 14, 41, 15, 59, 92, 26, 65, 53 leave remainders 9, 3, 8, 4, 4, 4, 4, 10, 9. The windows 15, 59 and 92 match the hash without being 26, so there are 3 spurious hits and one real match."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "The set collects every non-empty substring of the word. How many different ones are there?\n```python\ns = \"abcab\"\nprint(len({s[i:j] for i in range(len(s)) for j in range(i + 1, len(s) + 1)}))\n```",
+    "options": [
+      "15",
+      "10",
+      "12",
+      "13"
+    ],
+    "answer": 2,
+    "explanation": "A string of length 5 has 5 × 6 / 2 = 15 substrings by position. In `abcab` the substrings `a`, `b` and `ab` each occur twice, so 15 - 3 = 12 are different."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Two pointers swap vowels only and step over every consonant. What word comes out?\n```python\ns = list(\"education\")\ni, j = 0, len(s) - 1\nwhile i < j:\n    if s[i] not in \"aeiou\":\n        i += 1\n    elif s[j] not in \"aeiou\":\n        j -= 1\n    else:\n        s[i], s[j] = s[j], s[i]\n        i, j = i + 1, j - 1\nprint(\"\".join(s))\n```",
+    "options": [
+      "`odicatuen`",
+      "`noitacude`",
+      "`oducatien`",
+      "`idocutaen`"
+    ],
+    "answer": 0,
+    "explanation": "The vowels in order are e, u, a, i, o. The pointers exchange e with o, then u with i, and leave the a in the middle alone; every consonant keeps its place."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "This C loop swaps characters through two pointers that move toward each other, but it is limited to two rounds. What does the program print?\n```c\n#include <stdio.h>\n#include <string.h>\n\nint main(void) {\n    char s[] = \"pointer\";\n    char *a = s, *b = s + strlen(s) - 1;\n    for (int k = 0; k < 2 && a < b; k++) {\n        char t = *a;\n        *a++ = *b;\n        *b-- = t;\n    }\n    printf(\"%s\\n\", s);\n    return 0;\n}\n```",
+    "options": [
+      "`retniop`",
+      "`rointep`",
+      "`pointer`",
+      "`reintop`"
+    ],
+    "answer": 3,
+    "explanation": "The first round exchanges p and r, giving `rointep`; the second exchanges o and e, giving `reintop`. A third round would be needed to exchange i and t and finish the reversal."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A plain substring search tries every starting position in turn and counts each character comparison. What does it print?\n```python\nt, p = \"aaaaaab\", \"aab\"\ncomps = 0\nfor i in range(len(t) - len(p) + 1):\n    j = 0\n    while j < len(p):\n        comps += 1\n        if t[i + j] != p[j]:\n            break\n        j += 1\n    if j == len(p):\n        break\nprint(i, comps)\n```",
+    "options": [
+      "`4 12`",
+      "`5 15`",
+      "`4 7`",
+      "`4 15`"
+    ],
+    "answer": 3,
+    "explanation": "At each of the starts 0, 1, 2 and 3 the first two characters match and the third (a against b) fails: 3 comparisons each. Start 4 matches with 3 more, so the match is at index 4 after 5 × 3 = 15 comparisons."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A C program stores a word in a character array sized by its initialiser. What does it print?\n```c\n#include <stdio.h>\n#include <string.h>\n\nint main(void) {\n    char s[] = \"queue\";\n    printf(\"%zu %zu\\n\", sizeof s, strlen(s));\n    return 0;\n}\n```",
+    "options": [
+      "`6 6`",
+      "`6 5`",
+      "`8 5`",
+      "`5 5`"
+    ],
+    "answer": 1,
+    "explanation": "The array holds the five letters and the terminating zero byte, so `sizeof s` is 6. `strlen` counts the characters before the terminator, which is 5."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "The code packs runs of equal characters. What string does it print?\n```python\ns = \"aaabccddddde\"\nout, i = [], 0\nwhile i < len(s):\n    j = i\n    while j < len(s) and s[j] == s[i]:\n        j += 1\n    out.append(s[i] + (str(j - i) if j - i > 1 else \"\"))\n    i = j\nprint(\"\".join(out))\n```",
+    "options": [
+      "`a3b1c2d5e1`",
+      "`3ab2c5de`",
+      "`a3bc2d4e`",
+      "`a3bc2d5e`"
+    ],
+    "answer": 3,
+    "explanation": "The runs are aaa, b, cc, ddddd, e. A run of length 1 is written without a number, so the pieces are a3, b, c2, d5, e."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "One string is a rotation of another exactly when it can be found inside the other written twice. What does this print?\n```python\ns, t = \"rotator\", \"atorrot\"\nprint((s + s).find(t))\n```",
+    "options": [
+      "4",
+      "-1",
+      "3",
+      "0"
+    ],
+    "answer": 2,
+    "explanation": "`s + s` is `rotatorrotator`, and `atorrot` begins at index 3 of it: the last four letters of the first copy followed by the first three of the second. A result of -1 would mean it is not a rotation."
+  }
+]

@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What is the smallest whole number n for which $n!$ is larger than $2^n$?",
+    "options": [
+      "3",
+      "10",
+      "6",
+      "4"
+    ],
+    "answer": 3,
+    "explanation": "At n = 3 the values are 6 and 8; at n = 4 they are 24 and 16. From there on $n!$ is multiplied by more than 4 at each step and $2^n$ only by 2, so the gap keeps widening."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "For a string of n characters, what is the tightest worst-case bound on the running time of `palindromes`?\n```python\ndef palindromes(s):\n    n = len(s)\n    found = 0\n    for i in range(n):\n        for j in range(i, n):\n            piece = s[i:j + 1]\n            if piece == piece[::-1]:\n                found += 1\n    return found\n```",
+    "options": [
+      "$O(n^3)$",
+      "$O(n^2)$",
+      "$O(n^2 \\log n)$",
+      "$O(2^n)$"
+    ],
+    "answer": 0,
+    "explanation": "There are about $n^2/2$ pairs (i, j), and for each one the slice, the reversal and the comparison take time proportional to the length of the piece, up to n. That gives $O(n^3)$."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "`gcd_steps` counts the passes of Euclid's algorithm. What is printed?\n```python\ndef gcd_steps(a, b):\n    steps = 0\n    while b:\n        a, b = b, a % b\n        steps += 1\n    return steps\n\nprint(gcd_steps(89, 55), gcd_steps(1000, 10))\n```",
+    "options": [
+      "9 2",
+      "9 1",
+      "34 100",
+      "10 1"
+    ],
+    "answer": 1,
+    "explanation": "89 and 55 shrink only slowly: after each pass `b` is 34, 21, 13, 8, 5, 3, 2, 1 and then 0, which is nine passes. 1000 % 10 is 0 straight away, so the second call needs one pass."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "In this Java fragment `n` and `m` are both at least 1. How does its running time grow?\n```java\nint count = 0;\nfor (int i = 0; i < n; i++) {\n    for (int j = 0; j < m; j++) {\n        count++;\n    }\n}\nfor (int k = 0; k < m; k++) {\n    count++;\n}\n```",
+    "options": [
+      "$\\Theta(nm^2)$",
+      "$\\Theta(nm)$",
+      "$\\Theta(n + m)$",
+      "$\\Theta(n^2)$"
+    ],
+    "answer": 1,
+    "explanation": "`count++` runs $nm + m = m(n + 1)$ times. The extra m is swallowed by nm, so the time is $\\Theta(nm)$."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "The outer counter is tripled and the inner one moves in steps of `i`. What does this JavaScript print?\n```js\nlet ops = 0;\nfor (let i = 1; i <= 100; i *= 3) {\n  for (let j = i; j <= 100; j += i) {\n    ops++;\n  }\n}\nconsole.log(ops);\n```",
+    "options": [
+      "148",
+      "500",
+      "121",
+      "5"
+    ],
+    "answer": 0,
+    "explanation": "`i` takes the values 1, 3, 9, 27 and 81, and the inner loop then runs 100, 33, 11, 3 and 1 times. 100 + 33 + 11 + 3 + 1 = 148."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "`sorted_xs` holds n sorted values and `queries` holds m values. How does the running time of `count_found` grow?\n```python\nfrom bisect import bisect_left\n\ndef count_found(sorted_xs, queries):\n    hits = 0\n    for q in queries:\n        k = bisect_left(sorted_xs, q)        # a binary search\n        if k < len(sorted_xs) and sorted_xs[k] == q:\n            hits += 1\n    return hits\n```",
+    "options": [
+      "$\\Theta(mn)$",
+      "$\\Theta(n \\log m)$",
+      "$\\Theta(m \\log n)$",
+      "$\\Theta(m + n)$"
+    ],
+    "answer": 2,
+    "explanation": "There is one binary search of the n sorted values, costing $\\Theta(\\log n)$, for each of the m queries."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "`nbrs` is a dictionary that maps each of the n vertices of an undirected graph to the list of its neighbours; the graph has e edges. Which expression gives the running time for every such graph?\n```python\ndef degree_total(nbrs):\n    seen = 0\n    for v in nbrs:\n        for w in nbrs[v]:\n            seen += 1\n    return seen\n```",
+    "options": [
+      "$\\Theta(n^2)$",
+      "$\\Theta(n + e)$",
+      "$\\Theta(e^2)$",
+      "$\\Theta(ne)$"
+    ],
+    "answer": 1,
+    "explanation": "The outer loop runs n times, and the inner loop runs 2e times in all because each edge appears in two neighbour lists. That is n + 2e steps."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "The inner loop doubles `j` until it reaches the square of `n`. Which is the tightest bound on the value returned by `squared_limit(n)`?\n```python\ndef squared_limit(n):\n    ticks = 0\n    for i in range(n):\n        j = 1\n        while j < n * n:\n            j *= 2\n            ticks += 1\n    return ticks\n```",
+    "options": [
+      "$O(n \\log^2 n)$",
+      "$O(n^2 \\log n)$",
+      "$O(n^2)$",
+      "$O(n \\log n)$"
+    ],
+    "answer": 3,
+    "explanation": "Doubling reaches $n^2$ after $\\log_2 (n^2) = 2 \\log_2 n$ steps: squaring n only doubles the logarithm. Repeating that n times gives about $2n \\log_2 n$."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A matrix method makes seven recursive calls on matrices of half the side and does about $n^2$ further work: $T(n) = 7T(n/2) + n^2$. What does this solve to?",
+    "options": [
+      "$\\Theta(n^3)$",
+      "$\\Theta(n^2 \\log n)$",
+      "$\\Theta(n^2)$",
+      "$\\Theta(n^{\\log_2 7})$, about $n^{2.81}$"
+    ],
+    "answer": 3,
+    "explanation": "$\\log_2 7$ is about 2.81, so $n^{\\log_2 7}$ grows faster than the $n^2$ of extra work and the leaves dominate."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "`subsets` builds its answer from the answer for a list one item shorter. What is printed?\n```python\ndef subsets(items):\n    if not items:\n        return [[]]\n    rest = subsets(items[1:])\n    return rest + [[items[0]] + s for s in rest]\n\nprint(len(subsets(list(\"abcdefg\"))))\n```",
+    "options": [
+      "5040",
+      "49",
+      "128",
+      "127"
+    ],
+    "answer": 2,
+    "explanation": "Each extra item doubles the number of subsets, because every earlier subset appears once without it and once with it. Seven items give $2^7 = 128$, counting the empty one."
+  }
+]

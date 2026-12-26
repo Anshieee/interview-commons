@@ -1,0 +1,72 @@
+[
+  {
+    "id": 1,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "What is the listen backlog of a TCP server socket, and what happens when it fills up?",
+    "explanation": "When a server calls listen, the kernel completes the three-way handshake for incoming clients by itself and puts each finished connection in a queue until the program calls accept. The backlog is the size of that queue. If the application is slow to accept, for example because all its worker threads are busy, the queue fills and the kernel starts dropping new SYNs or final ACKs. The client does not get a clean error; its SYN is simply retransmitted after one second, again at about three seconds, and so on, so users see sudden multi-second delays rather than failures. That is why a server under a traffic spike can show a strange latency pattern of exactly one or three seconds, and why the fix is to accept faster or raise both the backlog and the kernel limit such as somaxconn."
+  },
+  {
+    "id": 2,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "A production server shows thousands of TCP connections stuck in the CLOSE_WAIT state, and it slowly stops accepting new clients. What does that tell you?",
+    "explanation": "CLOSE_WAIT means the other side has already closed its half of the connection and our kernel has acknowledged it, but our application has not yet called close on its socket. The kernel cannot finish the connection until the program does, so these sockets stay forever and keep using file descriptors and memory. So unlike TIME_WAIT, which is normal and clears by itself, a large CLOSE_WAIT count is almost always a bug in our own code. Typical causes are an error path that returns without closing the socket, a connection pool that never releases broken connections, or threads stuck so they never reach the close call. I would look up which process owns the sockets with ss or netstat, then review that code and make sure every path closes the connection, for example with try-finally or a with block."
+  },
+  {
+    "id": 3,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "What is the Spanning Tree Protocol, and why is it needed?",
+    "explanation": "Spanning Tree Protocol stops loops in a switched network that has redundant links between switches. Without it, a broadcast frame would circle the loop forever, because Ethernet frames have no hop limit, and the copies would multiply into a broadcast storm that brings the network down. The switches elect a root bridge, work out the lowest-cost path from every switch to it, and put the extra links into a blocking state. If an active link fails, a blocked link is brought back into use, so you keep redundancy without the loop. The trade-off is that the classic protocol can take tens of seconds to converge, which is why faster variants are used in practice."
+  },
+  {
+    "id": 4,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Users of your chat app say the connection drops if nobody types for about a minute. The server is fine. What is happening and how do you fix it?",
+    "explanation": "Most likely a proxy, load balancer or NAT device on the path has an idle timeout, and it silently forgets a connection that carries no data for that long. The next message then goes nowhere or gets a reset, and the client only notices later. The fix is to send a small heartbeat more often than the shortest idle timeout on the path, for example a WebSocket ping every 25 to 30 seconds, and to have the client reconnect automatically when a heartbeat goes unanswered. Where you control the load balancer, you can also raise its idle timeout. TCP keepalive alone often does not help, because its default interval is two hours and some middle boxes ignore it."
+  },
+  {
+    "id": 5,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "How does TCP choose how long to wait before retransmitting a segment?",
+    "explanation": "TCP measures the round-trip time of segments as acknowledgements come back and keeps a smoothed average plus a measure of how much it varies. The retransmission timeout is set to the average plus about four times the variation, with a minimum such as 200 milliseconds or one second depending on the system. If it fixed the value instead, a short timeout would cause needless resends on slow paths and a long one would leave fast paths idle after a loss. Karn's rule says that a segment which had to be retransmitted is not used for measurement, because you cannot tell which copy the acknowledgement belongs to. After each timeout the value is doubled, called exponential backoff, so a congested network is not made worse by repeated resends."
+  },
+  {
+    "id": 6,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "How does TCP make sure data arrives reliably and in order?",
+    "explanation": "TCP numbers every byte with a sequence number, so the receiver can put segments back in the right order and spot duplicates. The receiver sends acknowledgements saying which byte it expects next, and the sender keeps a timer for unacknowledged data and retransmits it if no acknowledgement arrives in time. Several duplicate acknowledgements also trigger a fast retransmit without waiting for the timer. Every segment carries a checksum, and corrupted segments are discarded and later resent. All of this sits on top of IP, which itself makes no promises, so the reliability comes entirely from the endpoints."
+  },
+  {
+    "id": 7,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "What is NAT, and why is it widely used?",
+    "explanation": "Network Address Translation lets many devices with private IP addresses, such as 192.168.x.x, share one public IP address. The router rewrites the source address and port of outgoing packets and keeps a table so it can send the replies back to the right internal device. It is widely used because public IPv4 addresses are scarce. A side effect is that outside hosts cannot start connections to internal devices unless ports are forwarded."
+  },
+  {
+    "id": 8,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "Behind a load balancer, a small fraction of requests fail with 502 Bad Gateway even when the servers are healthy and lightly loaded. What subtle cause would you check?",
+    "explanation": "A common cause is a mismatch in keep-alive timeouts between the load balancer and the application server. The load balancer reuses idle connections to the backend, and if the app server closes an idle connection after, say, 5 seconds while the load balancer keeps it for 60, the load balancer sometimes sends a new request on a connection the backend is closing at that very moment. That request gets a reset, and the load balancer reports it as a 502. The fix is to set the app server's keep-alive timeout a little longer than the load balancer's idle timeout. I would confirm it by checking that the failures are random, spread across servers, and happen on connections that had been idle."
+  },
+  {
+    "id": 9,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "What is a VLAN, and why would you use one?",
+    "explanation": "A VLAN, or virtual LAN, splits one physical switch, or a set of switches, into several separate logical networks. Devices in different VLANs cannot talk to each other directly at layer 2, even when plugged into the same switch, and traffic between them must go through a router or layer 3 switch. Each VLAN is its own broadcast domain, which cuts down broadcast traffic and improves security, for example by keeping a college's student Wi-Fi apart from its accounts office. Links between switches carry several VLANs at once using 802.1Q tags in the Ethernet frame, and such links are called trunk links, with trunk ports at each end. VLANs let you reorganise networks in software instead of rewiring cables."
+  },
+  {
+    "id": 10,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Your app cannot reach an external API, and you see 'connection timed out'. How would you narrow down where the problem is?",
+    "explanation": "I would go layer by layer. First check DNS with nslookup or dig, since a wrong or failing lookup sends you nowhere. Then check whether the host and port are reachable, for example with curl or nc from the same machine, because a timeout usually means packets are silently dropped by a firewall or security group, while 'connection refused' means the host answered but nothing listens on that port. If curl works from my laptop but not from the server, the difference is in that server's network rules, proxy settings or outbound access. Finally I would check whether the API provider requires my IP address to be allow-listed."
+  }
+]

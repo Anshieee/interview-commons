@@ -1,0 +1,200 @@
+[
+  {
+    "id": 1,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "A script runs on the page `https://app.example.com/home`. Under the same-origin policy, which of these addresses have the same origin as that page?",
+    "options": [
+      "`http://app.example.com/home`",
+      "`https://app.example.com/home?tab=2#top`",
+      "`https://app.example.com:443/reports`",
+      "`https://api.example.com/home`",
+      "`https://app.example.com:8443/home`",
+      "`https://app.example.com/admin/users`"
+    ],
+    "answer": [
+      1,
+      2,
+      5
+    ],
+    "explanation": "An origin is the scheme, the host and the port together; the path, query and fragment play no part, and 443 is the default port for `https`. A different scheme, host or port makes a different origin."
+  },
+  {
+    "id": 2,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "Which of these statements about validating the input to a web application are true?",
+    "options": [
+      "Accepting only values that match an expected pattern is safer than trying to list every dangerous pattern",
+      "Values read back from the site's own database are safe to write into a page without encoding",
+      "Once input has been validated, it needs no encoding when it is written into an HTML page",
+      "Input should be decoded to its final form before it is checked, not after",
+      "Checks made by JavaScript in the browser must be repeated on the server, because a request can be sent without the browser"
+    ],
+    "answer": [
+      0,
+      3,
+      4
+    ],
+    "explanation": "Only the server's checks bind an attacker, an allow-list cannot be outwitted by a pattern nobody thought of, and checking before decoding lets encoded input through. Validation does not replace output encoding: a valid name such as `O'Neil & Co` still needs it, and stored data may have come from an attacker."
+  },
+  {
+    "id": 3,
+    "kind": "multi",
+    "difficulty": 3,
+    "text": "An API at `https://api.example` is called by scripts on other sites. Which of these statements about cross-origin requests and CORS are true?",
+    "options": [
+      "Without CORS headers from the API, a script on another origin cannot read the API's responses",
+      "Echoing any `Origin` back in `Access-Control-Allow-Origin` together with `Access-Control-Allow-Credentials: true` tells browsers to let every website read responses to requests made with the user's credentials",
+      "A browser refuses to give a script a response marked `Access-Control-Allow-Origin: *` if the script sent the request with credentials included",
+      "Correct CORS headers make it unnecessary for the API to check who the caller is",
+      "CORS headers stop command-line tools such as `curl` from calling the API",
+      "A cross-origin `POST` sent by an HTML form still reaches the API and is processed, whatever CORS headers the API returns"
+    ],
+    "answer": [
+      0,
+      1,
+      2,
+      5
+    ],
+    "explanation": "CORS only tells browsers which other origins may read a response; it does not stop a request from being sent or processed, and tools outside a browser ignore it. The wildcard is not accepted for credentialed requests, which is why echoing every origin with credentials allowed is dangerous."
+  },
+  {
+    "id": 4,
+    "kind": "multi",
+    "difficulty": 3,
+    "text": "A page on `https://app.example` is served with the header below. Which of these does the browser allow?\n```http\nContent-Security-Policy: default-src 'self'; script-src 'self' https://cdn.example; img-src *\n```",
+    "options": [
+      "Loading `<img src=\"https://photos.example/cat.png\">`",
+      "Loading `<script src=\"/js/app.js\"></script>`",
+      "Running the handler in `<button onclick=\"startApp()\">Start</button>`",
+      "Loading `<link rel=\"stylesheet\" href=\"https://cdn.example/site.css\">`",
+      "Loading `<script src=\"https://cdn.example/chart.js\"></script>`",
+      "Running `<script>startApp()</script>`"
+    ],
+    "answer": [
+      0,
+      1,
+      4
+    ],
+    "explanation": "Scripts may come from the page's own origin or from `cdn.example`, and images from anywhere. Inline scripts and inline event handlers would need `'unsafe-inline'`, a nonce or a hash, and stylesheets fall back to `default-src 'self'`, which does not include `cdn.example`."
+  },
+  {
+    "id": 5,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "In browser JavaScript, `s` holds text taken from the page's address. Which of these lines hand `s` to the HTML parser or to the JavaScript engine, so that markup or code inside it takes effect?",
+    "options": [
+      "`el.setAttribute(\"title\", s);`",
+      "`el.innerHTML = s;`",
+      "`el.textContent = s;`",
+      "`document.write(s);`",
+      "`eval(s);`",
+      "`el.insertAdjacentHTML(\"beforeend\", s);`"
+    ],
+    "answer": [
+      1,
+      3,
+      4,
+      5
+    ],
+    "explanation": "`innerHTML`, `document.write` and `insertAdjacentHTML` parse the string as HTML, and `eval` runs it as code. `textContent` and a `title` attribute keep the string as plain text."
+  },
+  {
+    "id": 6,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "Kwabena reviews lines taken from a web application's log. Which of these lines put a secret into the log?",
+    "options": [
+      "`GET /reset?token=4f9a1c77b2e0 status=200`",
+      "`POST /logout user_id=52 status=204`",
+      "`GET /api/orders authorization=\"Bearer 8c1f0e5a9d3b77aa\" status=200`",
+      "`GET /orders/118 user_id=52 status=403 time_ms=12`",
+      "`POST /login user=lena password=Vt9!rQ2x status=401`",
+      "`POST /login user=lena status=401 reason=bad_password`"
+    ],
+    "answer": [
+      0,
+      2,
+      4
+    ],
+    "explanation": "A password, a reset token and a bearer token each let whoever reads the log act as the user. User names, ids, status codes and timings are ordinary audit data."
+  },
+  {
+    "id": 7,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "A site sends the header below on its HTTPS responses. Which of these statements about it are true?\n```http\nStrict-Transport-Security: max-age=31536000; includeSubDomains\n```",
+    "options": [
+      "The rule also covers the host's subdomains",
+      "A browser obeys the header even when it arrives in a plain HTTP response",
+      "If the host's certificate is invalid during that time, the browser offers the user no way to continue anyway",
+      "For the next 31,536,000 seconds the browser turns `http://` addresses for this host into `https://` before sending anything",
+      "The header marks every cookie from the site as `Secure`"
+    ],
+    "answer": [
+      0,
+      2,
+      3
+    ],
+    "explanation": "The header makes the browser use HTTPS only for the host, and here its subdomains, for 365 days, and makes certificate errors final. It is ignored over plain HTTP, where an attacker could have forged it, and it does not change cookies."
+  },
+  {
+    "id": 8,
+    "kind": "multi",
+    "difficulty": 1,
+    "text": "A site sets its session cookie with the header below. Which of these statements about adding attributes to it are true?\n```http\nSet-Cookie: sid=81fe02c4; Path=/\n```",
+    "options": [
+      "`Secure` keeps scripts on the page from reading the cookie",
+      "`Secure` keeps the browser from sending the cookie over plain HTTP",
+      "`HttpOnly` encrypts the cookie's value",
+      "`HttpOnly` keeps scripts on the page from reading the cookie through `document.cookie`",
+      "`SameSite=Strict` keeps the cookie off requests that another site starts"
+    ],
+    "answer": [
+      1,
+      3,
+      4
+    ],
+    "explanation": "`HttpOnly` hides the cookie from scripts, `Secure` limits it to HTTPS and `SameSite=Strict` limits it to requests that start on the site itself. None of them encrypts the value, and `Secure` says nothing about scripts."
+  },
+  {
+    "id": 9,
+    "kind": "multi",
+    "difficulty": 1,
+    "text": "A web shop reviews how its application is set up. Which of these arrangements follow the principle of least privilege?",
+    "options": [
+      "The image-resizing service has an API key that reads and writes the uploads store and nothing else",
+      "The reporting page connects with a database account that can only `SELECT` from the two tables it reads",
+      "The application runs as `root` so that it never meets a permission error",
+      "Every developer knows the production database's administrator password, to save time during incidents",
+      "The web server process runs as an unprivileged user that cannot write to the application's code folder"
+    ],
+    "answer": [
+      0,
+      1,
+      4
+    ],
+    "explanation": "Least privilege gives each account or process exactly the rights its job needs, so that a flaw in it can do little damage. Running as `root` and sharing an administrator password give far more than any one job needs."
+  },
+  {
+    "id": 10,
+    "kind": "multi",
+    "difficulty": 1,
+    "text": "In an injection flaw, data supplied by a user ends up being run as code or as part of a command. Which of these are injection flaws?",
+    "options": [
+      "Cross-site request forgery",
+      "Clickjacking",
+      "Password guessing against a login form",
+      "Cross-site scripting",
+      "SQL injection",
+      "OS command injection"
+    ],
+    "answer": [
+      3,
+      4,
+      5
+    ],
+    "explanation": "In SQL injection, cross-site scripting and command injection, the attacker's text is interpreted by a database, a browser or a shell. Request forgery and clickjacking abuse the victim's own valid actions, and password guessing only tries many inputs."
+  }
+]

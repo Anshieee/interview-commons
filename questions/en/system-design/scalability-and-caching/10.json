@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Nikos's file service keeps private files, and downloads come from all over the world. He wants the speed of a CDN without showing files to other people. Which approach fits?",
+    "options": [
+      "Let the CDN cache the files for everyone, and check the session only at the origin",
+      "Give every file a long, random, public address that is hard to guess and never expires",
+      "Keep private files off the CDN altogether, and serve them only from the origin",
+      "Give the owner a signed address that expires in minutes, and have the CDN check it"
+    ],
+    "answer": 3,
+    "explanation": "A short-lived signature lets the edge serve the file while proving that the service approved this download. A permanent secret address cannot be taken back once it is shared, skipping the CDN gives up the speed, and a cached copy is served without ever reaching the origin's check."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Mina's feed cache stores lists of post ids, and the posts themselves live in a separate post store. An author with 2 million followers deletes a post, which must vanish from feeds within seconds. What is the best way?",
+    "options": [
+      "Remove the id from all 2 million stored feeds before confirming the delete to the author",
+      "Empty the feed cache of every user, so that all feeds are rebuilt without the post",
+      "Remove the post from the post store, and have feed reads skip any id whose post is gone",
+      "Leave everything as it is, and let a nightly job clean deleted posts out of feeds"
+    ],
+    "answer": 2,
+    "explanation": "One delete in the post store takes effect in every feed at once, because a feed read has to load the post anyway and can drop the missing one. Rewriting 2 million lists inside one request is slow, a nightly job leaves the post visible for hours, and emptying the cache sends every user's next read to the database."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "One link in Felipe's shortener goes viral and takes 30,000 of the 40,000 lookups per second. It is already in the distributed cache, but the one cache node that owns its key is at its CPU limit. Which change helps most?",
+    "options": [
+      "Add more nodes to the cache cluster, so that the load is spread over more machines",
+      "Keep the hottest entries for a few seconds in a cache inside each application server",
+      "Split the database into more shards, so that the link's row has a shard to itself",
+      "Give the entry a much longer lifetime in the distributed cache, so that it never expires"
+    ],
+    "answer": 1,
+    "explanation": "The load is cache hits on one key, and a key lives on one node however many nodes there are. A copy inside each application server answers most of those hits locally; a longer lifetime changes nothing for an entry that is already cached, and the database is not involved."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "During a sale, the seat map on Zane's ticket site is viewed 30,000 times per second while seats sell every second. Can the map be cached?",
+    "options": [
+      "Yes, for a second or two, and the booking can then trust the cached map",
+      "Yes, for a second or two, as long as the booking itself is checked in the database",
+      "Yes, for ten minutes, as long as the booking itself is checked in the database",
+      "No: seat data changes too fast for any caching to be safe"
+    ],
+    "answer": 1,
+    "explanation": "A slightly old map only means a buyer is sometimes told that a seat has just gone, as long as the real decision is made in the database. Ten minutes shows mostly sold seats as free, trusting the cache sells seats twice, and no caching puts 30,000 reads per second on the database."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Only 20% of Lars's 100 million users open the app in a given week, yet every new post is copied into the stored feed of every follower. What is the best saving?",
+    "options": [
+      "Keep stored feeds for everyone, but with a much shorter list for inactive users",
+      "Keep stored feeds only for recently active users, and build the others on demand",
+      "Keep no stored feeds at all, and build every feed on demand when it is opened",
+      "Keep stored feeds only for the users with the most followers, since they matter most"
+    ],
+    "answer": 1,
+    "explanation": "About 80% of the copying is for feeds nobody reads, and skipping inactive users removes it at the cost of one slower load when such a user returns. A shorter list still pays for every write, follower counts say nothing about who reads, and building every feed on demand slows the active users."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Rosa's API gateway has 20 nodes and takes 80,000 requests per second. Each request makes a 1 ms call to a central counter store to enforce per-client limits. The team will accept a few percent of overshoot to take that call out of the request path. Which design fits?",
+    "options": [
+      "Each node enforces the full limit by itself and never contacts the central store",
+      "Each node keeps the central call, but makes it from two threads at once to halve the wait",
+      "Each node enforces one twentieth of the limit by itself and never contacts the store",
+      "Each node counts locally and exchanges totals with the central store about every 100 ms"
+    ],
+    "answer": 3,
+    "explanation": "Local counting with a frequent sync removes the call from each request and lets nodes overshoot only by what arrives between syncs. Twenty independent full limits allow up to 20 times the limit, a fixed twentieth refuses a client whose traffic lands on a few nodes, and two calls double the store's load."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Hiroshi's chat service holds 3 million open connections on 60 servers. A deploy restarts all 60 at the same moment, and every client reconnects at once, which overloads the sign-in path. Which plan avoids this?",
+    "options": [
+      "Restart a few servers at a time, with clients waiting a random, growing delay to reconnect",
+      "Restart all servers together, and have clients reconnect in a tight loop until they succeed",
+      "Restart all servers together, at the hour when the fewest users are connected",
+      "Restart all servers together, and have every client wait exactly 5 seconds before reconnecting"
+    ],
+    "answer": 0,
+    "explanation": "A rolling restart disconnects only a small share of clients at a time, and random delays spread their return. A fixed delay moves the whole wave 5 seconds later, a tight loop makes it worse, and a quiet hour still drops everyone who is connected in one instant."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "About 40% of the files uploaded to Katya's storage service are exact copies of files that someone has already uploaded. How can the service avoid storing the copies?",
+    "options": [
+      "Treat two files with the same name as the same file, and keep only the first",
+      "Treat two files with the same size in bytes as the same file, and keep only the first",
+      "Store each file under a hash of its content, with a count of the uploads sharing it",
+      "Compress every file as it arrives, so that the copies take up less room"
+    ],
+    "answer": 2,
+    "explanation": "Identical bytes give an identical content hash, so copies are found whatever they are called, and the count says when the last owner has deleted the file. Names and sizes can match for different files, and compression still stores every copy."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Keiko's feed cache keeps 500 entries for each of 50 million users. A post id takes 8 bytes, and a whole post takes about 1 KB (1,000 bytes). What should each entry be?",
+    "options": [
+      "The post id only: about 200 GB in all, and an edited post is changed in one place",
+      "The whole post: about 25 TB in all, and an edit then reaches every feed by itself",
+      "The whole post: about 200 GB in all, and no second lookup is needed",
+      "The post id only: about 25 TB in all, which is the price of consistency"
+    ],
+    "answer": 0,
+    "explanation": "There are 50 million × 500 = 25 billion entries: at 8 bytes that is 200 GB, at 1,000 bytes it is 25 TB. Storing ids is 125 times smaller, and an edit or delete touches the single stored post, not every copy in every feed."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Chloe's link shortener takes 40 new links per second and 40,000 lookups per second on one database server, which is at its limit. Which step deals with the real bottleneck?",
+    "options": [
+      "Add a cache and read replicas, because the load is almost all reads",
+      "Collect new links and insert them into the database 100 at a time",
+      "Add a second primary, so that two servers can accept writes",
+      "Put a queue in front of link creation, to smooth out the writes"
+    ],
+    "answer": 0,
+    "explanation": "Reads outnumber writes 1,000 to 1, so only read capacity matters here. The other three steps all tune the 40 writes per second, which are not the problem."
+  }
+]

@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "When the database is down, a site shows its visitors this page.\n```text\nOperationalError: could not connect to server \"db-prod-2.internal\"\nport 5432, user \"shop_admin\"\n  File \"/srv/shop/orders/views.py\", line 88\n```\nWhat is the right way to handle such errors?",
+    "options": [
+      "Show nothing and write nothing, so that no trace of the error exists anywhere",
+      "Show the details only to visitors who are logged in, since they are known customers",
+      "Show the same details, but in small print at the foot of the page, where few will look",
+      "Show visitors a plain message with a reference number, and log the details on the server"
+    ],
+    "answer": 3,
+    "explanation": "Host names, account names and file paths help an attacker and are of no use to a visitor. The details belong in a log that only the team can read, linked to the visitor's message by a reference number."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A page builds a search link as `/search?q=` followed by a product name. The name `Salt & Pepper` is HTML-encoded for the page but not percent-encoded for the URL, so the browser requests `/search?q=Salt%20&%20Pepper`. What does the server receive as the value of `q`?",
+    "options": [
+      "`Salt & Pepper`, because HTML encoding protects the query string of a link as well",
+      "`Salt` followed by a space, because `&` separates one parameter from the next",
+      "An empty value, because a query string with a bare `&` in it is refused by the server",
+      "`Salt &amp; Pepper`, because the browser sends the HTML form of the name"
+    ],
+    "answer": 1,
+    "explanation": "In a query string `&` ends one parameter and starts another, so `q` stops after `Salt%20`. The name needed the encoding of its context, percent-encoding, which gives `Salt%20%26%20Pepper`; HTML encoding is for HTML only."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A site's \"Log out\" button only tells the browser to delete the session cookie; the server keeps the session record until it expires 12 hours later. Before Farrukh logged out on a café computer, malware copied his cookie value. What can the copy do after he logs out?",
+    "options": [
+      "Nothing: once the browser deletes the cookie, its value stops being valid everywhere",
+      "Nothing, provided the cookie was marked `Secure` and `HttpOnly` when it was set",
+      "Keep using his session for up to 12 hours, since the server still accepts the ID",
+      "Only read pages that Farrukh had already opened before he logged out, and change nothing"
+    ],
+    "answer": 2,
+    "explanation": "The server decides whether a session ID is valid, and here it never learned about the logout. A real logout removes or marks the session record on the server, so that the ID is refused wherever it is presented."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A web server's access log contains this line.\n```text\nGET /api/report?year=2030&api_key=k_live_8f2a91c4d7 200 0.113s\n```\nWhat is the problem, and the usual remedy?",
+    "options": [
+      "The response time is visible; round it to whole seconds before logging",
+      "The year is visible; encrypt the `year` parameter before sending it",
+      "The status `200` shows that the key is valid; answer requests that carry valid keys with `404`",
+      "The key is saved with every logged request; send it in a request header instead"
+    ],
+    "answer": 3,
+    "explanation": "Addresses are recorded in server logs, proxies and browser history, so a secret placed in the query string is copied to all of them. Headers such as `Authorization` are not normally logged."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A permission check is written like this, and a new role `auditor`, meant to be read-only, is added later.\n```python\ndef can_delete(role):\n    if role == \"viewer\":\n        return False\n    return True\n```\nWhat does `can_delete(\"auditor\")` return, and which version is safe by default?",
+    "options": [
+      "`False`; unknown roles are refused already, so nothing needs to change",
+      "`True`; the safe version is `return role in {\"admin\", \"editor\"}`",
+      "`True`; the safe version is `return role != \"viewer\"`, which is shorter",
+      "`None`; the safe version raises an error for `viewer`"
+    ],
+    "answer": 1,
+    "explanation": "The function refuses only the one role it names, so every role invented later is allowed to delete. Listing the roles that may delete, and refusing all others, means a new role starts with no rights until someone grants them."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A handler accepts a user name only if this test passes. Which name passes, although it contains characters other than small letters and digits?\n```python\nimport re\n\ndef ok(name):\n    return re.match(r\"[a-z0-9]+\", name) is not None\n```",
+    "options": [
+      "`bob<script>`",
+      "`-bob`",
+      "`<script>bob`",
+      "`BOB`"
+    ],
+    "answer": 0,
+    "explanation": "`re.match` only asks for a match at the start of the string, and `bob` satisfies it, so whatever follows is never looked at. `re.fullmatch` tests the whole string and would reject this name."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A contact form copies the visitor's `name` into the `From:` line of an outgoing email. A visitor submits a name that contains a line break followed by `Bcc: list@example.net`. Which validation stops this header injection?",
+    "options": [
+      "HTML-encode the value before placing it in the header, so that `<` and `>` are harmless",
+      "Limit the value to 200 characters, so that no second header fits",
+      "Reject a value meant for a header if it contains a carriage return or line feed",
+      "Reject a value meant for a header if it contains the `@` character anywhere"
+    ],
+    "answer": 2,
+    "explanation": "Email headers are separated by line breaks, so a value that carries one can start a header of its own. A single-line field has no reason to contain those two characters, and refusing them closes the hole."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A proxy logs request headers, including this one.\n```text\nAuthorization: Basic b3BzOnRpZGUtNDQ=\n```\nA teammate says the value is safe to log because it is encoded. Decoding `b3BzOnRpZGUtNDQ=` from Base64 gives `ops:tide-44`. What does the log line reveal?",
+    "options": [
+      "The user name `ops` and the password `tide-44`",
+      "Only the user name `ops`; the part after the colon is a checksum",
+      "A one-time token that stopped working after that request",
+      "Nothing usable, since decoding Base64 needs the server's key"
+    ],
+    "answer": 0,
+    "explanation": "Basic authentication sends `name:password` in Base64, which anyone can decode without a key. Logging the header is the same as logging the password for every reader of the log."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A mail worker writes this line each time it sends a password reset.\n```text\nINFO sent reset link https://app.example/reset?token=9f1c27ab66d0 to dana@example.org\n```\nThe link is valid for one hour. What does the line give to anyone who can read the log?",
+    "options": [
+      "A working link with which to set a new password on that account during the hour",
+      "The user's current password, which is contained in the token",
+      "Only proof that an email was sent, which is harmless",
+      "Nothing, because a reset link works only when it is opened from the user's mailbox"
+    ],
+    "answer": 0,
+    "explanation": "A reset token is a temporary key to the account, and it works for whoever presents it. The log should record that a reset was sent and to which account, without the token."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "To silence a certificate error during testing, a developer writes `requests.get(url, verify=False)` in a Python service, and the line reaches production. What does the service lose?",
+    "options": [
+      "The check that it is talking to the real server and not to someone posing as it",
+      "Encryption: with the check switched off, the request and the reply travel as plain text",
+      "Nothing: certificate checks matter only in browsers",
+      "Only speed: unverified connections are slower"
+    ],
+    "answer": 0,
+    "explanation": "With `verify=False` the connection is still encrypted, but to whoever answers, since the certificate is no longer checked; someone on the network path can then read or change the traffic. The right fix for the test error is to trust the correct certificate authority, not to switch the check off."
+  }
+]

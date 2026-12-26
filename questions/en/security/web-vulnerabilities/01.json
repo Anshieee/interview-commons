@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A filter tries to stop script injection by deleting every `<script>` it finds in one pass. What does this print?\n```python\ndef clean(s):\n    return s.replace(\"<script>\", \"\")\n\nprint(clean(\"<scr<script>ipt>alert(1)</script>\"))\n```",
+    "options": [
+      "`alert(1)</script>`",
+      "`<script>alert(1)</script>`",
+      "`<scr<script>ipt>alert(1)</script>`",
+      "`<script>ipt>alert(1)</script>`"
+    ],
+    "answer": 1,
+    "explanation": "Removing the inner `<script>` joins `<scr` and `ipt>` into a new `<script>` tag. Deleting bad strings is unreliable; encoding the output for its context is the dependable fix."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A template writes `user_json` into the page as it is. It holds the output of a JSON encoder that leaves `<`, `>` and `/` unchanged. A user sets their display name to `</script><script>alert(1)</script>`. Why does the alert run, although the name sits inside a JSON string?\n```html\n<script>\n  var user = {{ user_json }};\n</script>\n```",
+    "options": [
+      "JSON strings cannot hold the `<` character, so the encoder leaves the string open",
+      "The HTML parser ends the script element at the first `</script>`, before any JavaScript is parsed",
+      "JavaScript runs any HTML tag that it finds inside a string",
+      "Inline scripts treat the right-hand side of `var` as HTML"
+    ],
+    "answer": 1,
+    "explanation": "The browser splits the page into elements first, and it knows nothing about JavaScript strings while doing so. The first block is cut short and the attacker's text starts a second script element; escaping `<` as `\\u003c` inside the JSON prevents this."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A forum must let users post limited formatting such as bold text and links, so encoding every `<` is not an option. Which approach is the sound one?",
+    "options": [
+      "Check the HTML with JavaScript in the browser before the form is submitted",
+      "Accept the HTML only when it arrives over HTTPS",
+      "Delete every `<script>` tag with a regular expression and keep the rest",
+      "Pass the HTML through a well-tested sanitiser that keeps only an allow-list of tags and attributes"
+    ],
+    "answer": 3,
+    "explanation": "An allow-list sanitiser parses the markup and drops everything not known to be harmless, including event-handler attributes and `javascript:` links. Blocklists miss variants, and checks in the browser can be bypassed by sending the request directly."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "This function guards an admin action. Zanele is logged in but is not an admin. Which request lets her run `admin_action()`?\n```python\ndef guard(request, user):\n    if request.method == \"GET\" and not user.is_admin:\n        abort(403)\n    return admin_action()\n```",
+    "options": [
+      "A `GET` request sent twice in quick succession",
+      "A `GET` request with `?is_admin=1` added",
+      "A `POST` request to the same URL",
+      "A `GET` request with the header `X-Admin: true`"
+    ],
+    "answer": 2,
+    "explanation": "The refusal applies only when the method is GET, so any other method skips it. The rule should refuse every non-admin, whatever the method: `if not user.is_admin: abort(403)`."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Any logged-in user can read any order by guessing its id. Which change fixes this?\n```js\napp.get(\"/api/orders/:id\", requireLogin, async (req, res) => {\n  const order = await Order.findOne({ _id: req.params.id });\n  res.json(order);\n});\n```",
+    "options": [
+      "Move the id from the URL path into a POST body",
+      "Look the order up by its id and the logged-in user together, `{ _id: req.params.id, userId: req.user.id }`, and answer `404` when nothing matches",
+      "Base64-encode the order id in every link",
+      "Remove the links to other users' orders from the page"
+    ],
+    "answer": 1,
+    "explanation": "The server has to check ownership on every request. Encoding the id, moving it or hiding links only makes the id less visible; anyone who sends the right value still gets the record."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Browsers that follow the current cookie standard refuse the cookie below. Which attribute has to be added?\n```http\nSet-Cookie: widget=7b2; SameSite=None\n```",
+    "options": [
+      "`Secure`",
+      "`Domain`",
+      "`Max-Age`",
+      "`HttpOnly`"
+    ],
+    "answer": 0,
+    "explanation": "A cookie that asks to be sent on cross-site requests with `SameSite=None` must also be marked `Secure`, so that it travels over HTTPS only. Without it the cookie is rejected."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A code reviewer sees this function, where `name` comes straight from a web form. Which vulnerability does it have?\n```python\ndef find_user(conn, name):\n    query = \"SELECT id, email FROM users WHERE name = '\" + name + \"'\"\n    return conn.execute(query).fetchall()\n```",
+    "options": [
+      "SQL injection",
+      "Insecure deserialisation",
+      "Cross-site request forgery",
+      "Path traversal"
+    ],
+    "answer": 0,
+    "explanation": "The form value is glued into the SQL text, so a value containing a quote can change the structure of the query. Passing it as a bound parameter keeps it as data."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A help-desk product serves many companies from one database, and each logged-in user belongs to one company. What is wrong here?\n```python\ntenant = request.args[\"tenant_id\"]\ntickets = db.execute(\n    \"SELECT subject FROM tickets WHERE tenant_id = ?\", (tenant,)).fetchall()\n```",
+    "options": [
+      "The placeholder should be written `%s` instead of `?`",
+      "The query must have an `ORDER BY` clause to be safe",
+      "The query is open to SQL injection through `tenant_id`",
+      "The tenant comes from the request, so a user can read another company's tickets; it must come from the logged-in session"
+    ],
+    "answer": 3,
+    "explanation": "The query is parameterised, so this is not injection. The flaw is one of access control: which company's data a user may see is decided by a value the user supplies."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "An internal admin panel at `http://10.0.0.5:8080/` cannot be reached from the internet. A public web server in the same network has an endpoint `/fetch?url=...` that downloads the given address and returns the body. How can an outsider read the admin panel?",
+    "options": [
+      "By sending the panel's address in a `Referer` header",
+      "By changing their own cookie on the public site to an admin value",
+      "By asking `/fetch` for `http://10.0.0.5:8080/`, since the request is then made by the server from inside the network",
+      "By adding `../` to the path of the public site"
+    ],
+    "answer": 2,
+    "explanation": "The firewall trusts the web server, and the web server will fetch any address it is given. This is server-side request forgery; the endpoint should fetch only from an allow-list of hosts."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A shop identifies users by a session cookie. What makes this route easy to trigger from another website?\n```python\n@app.route(\"/account/delete\")\ndef delete_account():\n    db.delete_user(session[\"user_id\"])\n    return redirect(\"/goodbye\")\n```",
+    "options": [
+      "It changes data in response to a GET request, which a plain link on another site can make the browser send",
+      "It redirects after the action instead of before it",
+      "It does not HTML-encode the user id",
+      "It reads `user_id` from the session instead of from the URL"
+    ],
+    "answer": 0,
+    "explanation": "A GET that changes state can be fired by a link or a redirect, with the cookie attached; even a `SameSite=Lax` cookie is sent when a link is followed. State changes belong in POST requests protected by a CSRF token."
+  }
+]

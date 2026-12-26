@@ -1,0 +1,200 @@
+[
+  {
+    "id": 1,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "A table has one B-tree index on the two columns `(surname, given_name)`, in that order. For which of these conditions can the database go straight to the matching part of the index instead of reading all of it?",
+    "options": [
+      "`WHERE surname LIKE '%for'`",
+      "`WHERE surname = 'Okafor'`",
+      "`WHERE surname = 'Okafor' AND given_name = 'Amara'`",
+      "`WHERE surname >= 'M' AND surname < 'P'`",
+      "`WHERE given_name = 'Amara'`"
+    ],
+    "answer": [
+      1,
+      2,
+      3
+    ],
+    "explanation": "The index is sorted by surname first and by given_name only within one surname. So it can be searched by surname alone, by a range of surnames, or by both columns. Given names are scattered all through the index, and a pattern that starts with a wildcard fixes no starting point."
+  },
+  {
+    "id": 2,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "Which of these statements about optimistic and pessimistic concurrency control are true?",
+    "options": [
+      "Pessimistic control locks the data before changing it, so that others have to wait",
+      "Optimistic control lets a transaction work without locking and checks for a conflict when it tries to save",
+      "Comparing a version number stored in the row is a common way to do the optimistic check",
+      "Pessimistic control cannot lead to a deadlock",
+      "With optimistic control a transaction never has to be retried",
+      "Optimistic control suits workloads in which conflicts are rare"
+    ],
+    "answer": [
+      0,
+      1,
+      2,
+      5
+    ],
+    "explanation": "Optimistic control assumes conflicts are rare: it reads freely and verifies at write time, often with a version column, and the loser of a conflict must retry. Pessimistic control takes locks first, which avoids retries but makes others wait and, as with any locking, can deadlock."
+  },
+  {
+    "id": 3,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "A database protects rows with shared and exclusive locks. Which of these statements take an exclusive lock on the rows they touch?",
+    "options": [
+      "`UPDATE account SET balance = 0 WHERE id = 5`",
+      "`SELECT * FROM account WHERE id = 5 FOR UPDATE`",
+      "`SELECT * FROM account WHERE id = 5 FOR SHARE`",
+      "`SELECT COUNT(*) FROM account`",
+      "`DELETE FROM account WHERE id = 5`"
+    ],
+    "answer": [
+      0,
+      1,
+      4
+    ],
+    "explanation": "Changing or deleting a row needs an exclusive lock, and `FOR UPDATE` asks for the same lock ahead of a change the transaction means to make. `FOR SHARE` takes a shared lock, which other readers can hold too, and a plain SELECT takes at most shared locks."
+  },
+  {
+    "id": 4,
+    "kind": "multi",
+    "difficulty": 3,
+    "text": "A database takes a checkpoint, at which every changed page is written to disk. Transaction T1 committed before the checkpoint. T2 started and committed after it. T3 started after it and was still running when the server crashed. Which of these statements about recovery are true?",
+    "options": [
+      "T3 is finished and committed by the recovery process",
+      "T2's changes are redone from the log",
+      "T1's changes are undone, because they are older than the checkpoint",
+      "T2's changes are lost, because it committed after the checkpoint",
+      "T3's changes are undone",
+      "T1 needs neither redo nor undo"
+    ],
+    "answer": [
+      1,
+      4,
+      5
+    ],
+    "explanation": "Everything T1 did was on disk at the checkpoint, so recovery can skip it. T2 committed later, so its logged changes are redone in case their pages never reached the disk. T3 never committed, so whatever it wrote is undone."
+  },
+  {
+    "id": 5,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "Transaction T1 updates row 1 and then tries to update row 2. Meanwhile transaction T2 has updated row 2 and now tries to update row 1. Neither has committed. Which of these statements are true in a database that uses row locks?",
+    "options": [
+      "The victim's changes are rolled back, and the other transaction can then go on",
+      "The database will normally detect the cycle and abort one transaction as the victim",
+      "If both transactions always updated row 1 before row 2, this deadlock could not happen",
+      "Running both transactions at the SERIALIZABLE level would prevent this deadlock",
+      "Each transaction is waiting for a lock that the other holds: a deadlock"
+    ],
+    "answer": [
+      0,
+      1,
+      2,
+      4
+    ],
+    "explanation": "Each transaction holds one row lock and waits for the other's, a cycle that cannot clear by itself. The database breaks it by rolling one transaction back. Taking locks in one agreed order removes the cycle; a stricter isolation level does not, since it holds at least as many locks."
+  },
+  {
+    "id": 6,
+    "kind": "multi",
+    "difficulty": 3,
+    "text": "Relations R and S have the same attributes. R holds 4 tuples and S holds 3 tuples. Which of these statements are true whatever the tuples are?",
+    "options": [
+      "R ∪ S has exactly 7 tuples",
+      "R ∪ S has at most 7 tuples",
+      "R − S has at least 1 tuple",
+      "R − S has at most 3 tuples",
+      "The Cartesian product of R and S has exactly 12 tuples",
+      "R ∩ S has at most 3 tuples"
+    ],
+    "answer": [
+      1,
+      2,
+      4,
+      5
+    ],
+    "explanation": "A product pairs every tuple of R with every tuple of S: $4 \\times 3 = 12$. A relation is a set, so tuples common to both count once in the union: between 4 and 7 tuples. The intersection cannot be larger than S, and the difference removes at most the 3 tuples of S from R, leaving between 1 and 4."
+  },
+  {
+    "id": 7,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "Every employee belongs to exactly one department, and a department can have many employees. The designer declares `employee.dept_id INT NOT NULL REFERENCES department(id)` with no ON DELETE clause. Which of these statements are true?",
+    "options": [
+      "Deleting an employee also deletes that employee's department",
+      "The department table needs one column for each of its employees",
+      "Deleting a department that still has employees is rejected",
+      "Many employee rows may hold the same dept_id",
+      "Inserting an employee whose dept_id matches no department is rejected"
+    ],
+    "answer": [
+      2,
+      3,
+      4
+    ],
+    "explanation": "The foreign key sits on the \"many\" side, so any number of employees can point at one department. With no ON DELETE clause the default is to refuse a delete that would leave employees pointing at nothing, and an insert must point at an existing department. Deleting a row on the employee side never touches the department."
+  },
+  {
+    "id": 8,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "Table `t` has one column and starts empty. These statements run in order in one session.\n```sql\nBEGIN;\nINSERT INTO t VALUES (1);\nSAVEPOINT s;\nINSERT INTO t VALUES (2);\nROLLBACK TO SAVEPOINT s;\nINSERT INTO t VALUES (3);\nCOMMIT;\n```\nWhich of these statements are true afterwards?",
+    "options": [
+      "The row with 2 is in the table",
+      "The row with 1 is in the table",
+      "ROLLBACK TO SAVEPOINT ended the transaction, so the COMMIT had nothing to commit",
+      "The row with 3 is in the table"
+    ],
+    "answer": [
+      1,
+      3
+    ],
+    "explanation": "Rolling back to a savepoint undoes only the work done after it, here the insert of 2, and leaves the transaction open. The inserts of 1 and 3 are then made permanent by COMMIT."
+  },
+  {
+    "id": 9,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "Which of these statements about a B+ tree index are true?",
+    "options": [
+      "Inner nodes hold keys only to guide the search",
+      "The tree gets taller only when the root splits",
+      "Finding one key takes time proportional to the number of rows",
+      "Every lookup goes from the root down to a leaf",
+      "The leaves are linked together, so a range of keys can be read in order",
+      "Leaves can end up at different depths, depending on the order of the inserts"
+    ],
+    "answer": [
+      0,
+      1,
+      3,
+      4
+    ],
+    "explanation": "In a B+ tree all entries are in the leaves, which sit at the same depth and are chained for range scans; inner nodes only route the search. Splits move upward and the height grows only when the root itself splits, which keeps the tree balanced and a lookup logarithmic in the number of rows."
+  },
+  {
+    "id": 10,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "Transaction T1 changes a balance from 100 to 50 and has not committed. Transaction T2 reads the balance and sees 50. T1 then rolls back. Which of these statements are true?",
+    "options": [
+      "T2 has made a dirty read",
+      "T1's rollback fails, because T2 has already read the row",
+      "After the rollback the stored balance is 50",
+      "After the rollback the stored balance is 100",
+      "By the SQL standard, this can happen only if T2 runs at READ UNCOMMITTED",
+      "Had T2 run at READ COMMITTED, it could not have seen 50"
+    ],
+    "answer": [
+      0,
+      3,
+      4,
+      5
+    ],
+    "explanation": "T2 read a value that was never committed, which is a dirty read; of the standard levels only READ UNCOMMITTED allows it. The rollback goes ahead whatever others have read and restores 100, so T2 is left holding a value that never officially existed."
+  }
+]

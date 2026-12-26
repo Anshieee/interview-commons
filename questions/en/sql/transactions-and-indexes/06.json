@@ -1,0 +1,128 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "An index is defined on `readings (sensor_id, taken_at)`. A query is written as `WHERE taken_at = '2024-05-02 10:00' AND sensor_id = 12`, with the two conditions in the opposite order to the index columns. Can the index be used for a seek on both columns?",
+    "options": [
+      "Yes: the order in which conditions are written in WHERE does not matter",
+      "Only on `sensor_id`, because `taken_at` is written first",
+      "Only if the query adds a hint that names the index",
+      "No: the conditions must be written in the same order as the index columns"
+    ],
+    "answer": 0,
+    "explanation": "The optimiser matches conditions to index columns whatever order they are written in. What matters is which columns have conditions, and here both columns of the index do."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Inside a transaction, a session has inserted five rows, set `SAVEPOINT s2`, and then deleted two other rows. It now runs `ROLLBACK TO SAVEPOINT s2`. What is true straight afterwards?",
+    "options": [
+      "The transaction is still open; the two deletes are undone and the five inserts are still pending",
+      "The transaction has ended, and all of its work has been undone",
+      "The transaction has ended; the five inserts were committed and the two deletes undone",
+      "The transaction is still open, and both the inserts and the deletes are still pending"
+    ],
+    "answer": 0,
+    "explanation": "ROLLBACK TO SAVEPOINT undoes only what came after the savepoint and leaves the transaction running. The earlier inserts wait for a later COMMIT or ROLLBACK."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A table is created and filled as below.\n```sql\nCREATE TABLE slots (\n  room_id INT,\n  period VARCHAR(10),\n  UNIQUE (room_id, period)\n);\nINSERT INTO slots VALUES (1, 'am'), (1, 'pm'), (2, 'am');\n```\nWhich further INSERT is rejected?",
+    "options": [
+      "`INSERT INTO slots VALUES (1, 'eve')`",
+      "`INSERT INTO slots VALUES (2, 'am')`",
+      "`INSERT INTO slots VALUES (2, 'pm')`",
+      "`INSERT INTO slots VALUES (3, 'am')`"
+    ],
+    "answer": 1,
+    "explanation": "A composite unique index forbids a repeat of the whole pair, not of either column alone. Only (2, 'am') is already in the table."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "The query below runs very often.\n```sql\nSELECT sku, qty FROM pallets WHERE warehouse = 3 AND sku >= 'M';\n```\nWhich index lets the database both seek on the two conditions and answer without reading the table?",
+    "options": [
+      "`(sku, qty, warehouse)`",
+      "`(qty, warehouse, sku)`",
+      "`(warehouse, sku, qty)`",
+      "`(warehouse, sku)`"
+    ],
+    "answer": 2,
+    "explanation": "`warehouse` (equality) then `sku` (range) gives a tight seek, and adding `qty` makes the index hold every column the query reads. `(warehouse, sku)` seeks as well but must fetch `qty` from the table."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "In PostgreSQL, the `amount` column of `payments` adds up to 900.\n```sql\nB: BEGIN ISOLATION LEVEL SERIALIZABLE;\nB: SELECT SUM(amount) FROM payments;        -- 900\nA: BEGIN;\nA: INSERT INTO payments (amount) VALUES (100);\nA: UPDATE payments SET amount = amount + 50 WHERE id = 1;\nA: COMMIT;\nB: SELECT SUM(amount) FROM payments;\n```\nWhat does B's second SUM return?",
+    "options": [
+      "1000",
+      "900",
+      "1050",
+      "950"
+    ],
+    "answer": 1,
+    "explanation": "A SERIALIZABLE transaction in PostgreSQL reads from the snapshot taken at its first query, as REPEATABLE READ does. Neither A's new row nor A's update is visible to B, so the sum is still 900."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "`queue_items` is empty at the start.\n```sql\nBEGIN;\nSAVEPOINT s;\nINSERT INTO queue_items (id) VALUES (1);\nROLLBACK TO SAVEPOINT s;\nINSERT INTO queue_items (id) VALUES (2);\nROLLBACK TO SAVEPOINT s;\nINSERT INTO queue_items (id) VALUES (3);\nCOMMIT;\n```\nWhich ids does the table hold at the end?",
+    "options": [
+      "None, because the second ROLLBACK TO fails and ends the transaction",
+      "2 and 3",
+      "1, 2 and 3",
+      "3 only"
+    ],
+    "answer": 3,
+    "explanation": "A savepoint stays in place after ROLLBACK TO, so it can be rolled back to again. Each ROLLBACK TO undoes the insert before it; only row 3 remains to be committed."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "An index is created with `CREATE INDEX ix_posts ON posts (created_on, id)`, both columns ascending. Which ORDER BY can NOT be produced by simply reading this index forwards or backwards?",
+    "options": [
+      "`ORDER BY created_on ASC, id ASC`",
+      "`ORDER BY created_on DESC`",
+      "`ORDER BY created_on DESC, id DESC`",
+      "`ORDER BY created_on ASC, id DESC`"
+    ],
+    "answer": 3,
+    "explanation": "Read forwards the index gives both columns ascending, and read backwards both descending. A mixed order, one column up and one down, matches neither direction, so it needs a sort or an index declared with that mix."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "`matches.score` has a B-tree index and the table has 3 million rows. How can the database answer `SELECT MAX(score) FROM matches` with the least work?",
+    "options": [
+      "By reading every table row, because aggregate functions cannot use indexes",
+      "By sorting the table on `score` and taking the last row",
+      "By reading the entry at the high end of the index",
+      "By reading every index entry and keeping the largest"
+    ],
+    "answer": 2,
+    "explanation": "A B-tree keeps its keys in order, so the largest key is at one end of the index and can be reached by walking down one side of the tree."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "`wallets` holds X with 300 coins and Y with 100 coins.\n```sql\nBEGIN;\nUPDATE wallets SET coins = coins - 80 WHERE name = 'X';\nUPDATE wallets SET coins = coins + 80 WHERE name = 'Y';\nCOMMIT;\nBEGIN;\nUPDATE wallets SET coins = coins - 50 WHERE name = 'Y';\nUPDATE wallets SET coins = coins + 50 WHERE name = 'X';\nROLLBACK;\n```\nWhat do X and Y hold at the end?",
+    "options": [
+      "X 270 and Y 130",
+      "X 220 and Y 130",
+      "X 300 and Y 100",
+      "X 220 and Y 180"
+    ],
+    "answer": 3,
+    "explanation": "The first transfer is committed: $300 - 80 = 220$ and $100 + 80 = 180$. The second is rolled back as a whole, so both of its updates are undone."
+  }
+]

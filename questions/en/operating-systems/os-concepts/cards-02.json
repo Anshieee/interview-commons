@@ -1,0 +1,72 @@
+[
+  {
+    "id": 1,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is the difference between a monolithic kernel and a microkernel?",
+    "explanation": "In a monolithic kernel, almost all operating system services, such as the file system, device drivers, networking and memory management, run together in kernel mode in one large program. This is fast because components call each other directly, but a bug in one driver can crash the whole system. A microkernel keeps only the bare minimum in kernel mode, such as scheduling, memory mapping and message passing, and runs drivers and file systems as separate user-space servers. That gives better isolation and reliability, but every service request needs messages and extra context switches, which costs performance. Linux is monolithic though it supports loadable modules, MINIX and QNX are microkernels, and Windows and macOS use hybrid designs."
+  },
+  {
+    "id": 2,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "A program that reads a 500 MB file is very slow, and strace shows millions of read calls that each return just one byte. What is wrong, and how do you fix it?",
+    "explanation": "Every read call is a system call, which means switching into the kernel and back, costing on the order of a microsecond or more, so reading one byte at a time spends almost all the time on overhead rather than on copying data. Five hundred million system calls will take minutes even though the data is in the page cache. The fix is buffering: read large blocks of, say, 64 KB into a buffer in user space and then take bytes or lines from that buffer, which cuts the number of system calls by tens of thousands of times. Most languages already offer this, such as a buffered reader in Java or fopen and fgets in C, so the bug is usually someone using an unbuffered low-level call directly. The same applies to writing, where small writes should be collected and flushed in larger chunks."
+  },
+  {
+    "id": 3,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "What is priority inversion, and how is it solved?",
+    "explanation": "Priority inversion happens when a high-priority task waits for a lock held by a low-priority task, and a medium-priority task keeps preempting the low-priority one. The high-priority task is then effectively blocked by a medium-priority task that has nothing to do with the lock. The usual fix is priority inheritance: while the low-priority task holds a lock that a higher-priority task needs, it temporarily runs at that higher priority, finishes its critical section quickly and releases the lock. Another fix is the priority ceiling protocol, where a lock raises its holder to a preset high priority. A well-known example is the Mars Pathfinder lander, which kept resetting until priority inheritance was turned on."
+  },
+  {
+    "id": 4,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Explain the FIFO, LRU and Optimal page replacement algorithms.",
+    "explanation": "When a page fault happens and memory is full, the operating system must choose a page to evict. FIFO removes the page that has been in memory the longest, which is simple but may throw out a page that is still heavily used. LRU removes the page that has not been used for the longest time, on the idea that the recent past predicts the near future; it works well but exact tracking is costly, so real systems approximate it with a reference bit, as in the clock algorithm. Optimal removes the page that will not be used for the longest time in the future, which gives the fewest faults but cannot be built because the future is unknown. It is used as a benchmark to judge the other algorithms."
+  },
+  {
+    "id": 5,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "Explain the difference between a library call like printf and a system call like write, using that example.",
+    "explanation": "printf is an ordinary function in the C standard library that runs in user mode; it formats your values into text and usually stores the result in a buffer inside your program. Only when the buffer fills, a newline reaches a terminal, or the program exits does the library call write, which is a system call. A system call switches the CPU into kernel mode so the kernel can do privileged work, here sending the bytes to the terminal or file. That switch costs much more than a normal function call, which is why the library buffers output and makes fewer system calls. It also explains why output from a program that crashes may be lost: it was still sitting in the buffer."
+  },
+  {
+    "id": 6,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is a TLB, and why is it needed with paging?",
+    "explanation": "A TLB, or translation lookaside buffer, is a small and very fast cache inside the CPU that stores recent translations from virtual page numbers to physical frame numbers. Without it, every memory access would first need one or more extra memory reads to walk the page table, which would make programs several times slower. On a TLB hit the address is translated almost instantly; on a miss the hardware or the operating system walks the page table and stores the result in the TLB. Because programs tend to reuse nearby addresses, hit rates are usually very high. A context switch to another process may require flushing the TLB unless entries are tagged with an address-space ID."
+  },
+  {
+    "id": 7,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What three requirements must a solution to the critical section problem meet?",
+    "explanation": "The first is mutual exclusion: at most one process can be inside its critical section at a time. The second is progress: if no one is in the critical section, the choice of who enters next cannot be postponed forever, and only processes that want to enter take part in that choice. The third is bounded waiting: after a process asks to enter, there is a limit on how many times others can enter before it gets its turn, so it cannot starve. A simple lock gives mutual exclusion, but a careless design can still break bounded waiting. Peterson's solution is the classic two-process algorithm that meets all three."
+  },
+  {
+    "id": 8,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Explain to a junior what a context switch costs and why too many threads can make a program slower.",
+    "explanation": "When the CPU switches from one thread to another, the kernel saves the registers and program counter of the old thread and loads those of the new one, which by itself takes around a microsecond or a few. The hidden cost is bigger: the new thread's data is probably not in the CPU caches or the TLB, so it runs slowly for a while as it refills them, and switching between processes may also need address translations to be flushed. If you start 500 threads on an 8-core machine for CPU work, the scheduler keeps switching among them, and that switching plus cache misses eats time that would have gone to real work. That is why running about as many CPU-bound threads as there are cores is usually fastest."
+  },
+  {
+    "id": 9,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is a file descriptor in Unix?",
+    "explanation": "A file descriptor is a small non-negative integer that a process uses to refer to an open file, pipe, socket or device. When a program opens something, the kernel creates an entry in that process's table of open files and returns its index; later calls such as read, write and close take that number. By convention 0 is standard input, 1 is standard output and 2 is standard error, which is how a shell redirects output by changing what descriptor 1 points to. A common pitfall is forgetting to close descriptors in a long-running server, which slowly uses up the per-process limit until new connections fail."
+  },
+  {
+    "id": 10,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "A Linux server shows a load average of 40, yet the CPUs are almost idle, and some processes cannot be stopped even with kill -9. What is going on?",
+    "explanation": "On Linux, load average counts not only processes that are running or ready to run but also those in uninterruptible sleep, shown as state D. A process enters that state while waiting inside the kernel for certain I/O, and signals, even SIGKILL, are not acted on until the wait ends, which is why kill -9 seems to do nothing. So high load with idle CPUs usually means many processes stuck on I/O, very often a hung NFS or network mount, or a failing disk. I would list the D state processes with ps, look at what they are waiting on through /proc/PID/stack or the wchan column, and check dmesg for disk or NFS errors. The fix is to repair or remount the storage; once the I/O completes or fails, the processes wake up and can be killed."
+  }
+]

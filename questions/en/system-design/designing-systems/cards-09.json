@@ -1,0 +1,65 @@
+[
+  {
+    "id": 1,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is the backend-for-frontend pattern, and when is it useful?",
+    "explanation": "In the backend-for-frontend pattern, each type of client, such as the web app and the mobile app, gets its own thin server layer that sits in front of the shared backend services. That layer calls the internal services, combines and trims the data, and returns exactly what its screens need, so the mobile app gets small payloads and fewer round trips. It also keeps client-specific concerns, like handling tokens for a browser or adapting to old app versions, out of the core services. It is useful when clients have very different needs or are owned by different teams. The cost is extra code and duplicated logic across the frontend backends, so a small project with one client usually does not need it."
+  },
+  {
+    "id": 2,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "What is Little's law, and how can you use it to decide how many requests a server must handle at the same time?",
+    "explanation": "Little's law says that the average number of items in a system equals the arrival rate times the average time each item spends inside it. For a web service, concurrent requests equal requests per second times average response time. If a service receives 500 requests per second and each takes 200 milliseconds, then about 500 times 0.2, which is 100 requests, are in progress at any moment. That tells me how big the thread pool, the worker count or the database connection pool must be. It also shows why a slow downstream call is dangerous: if latency rises to two seconds at the same traffic, the system suddenly needs room for 1,000 requests in flight."
+  },
+  {
+    "id": 3,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "What is graceful degradation? Give an example.",
+    "explanation": "Graceful degradation means that when part of a system fails, the product keeps working with reduced features instead of failing completely. For example, if the recommendation service of a shopping site is down, the product page can show a fixed list of popular items, and the user can still browse and buy. Similarly, if the search index is slow, the site might show cached results or a simple database search. To do this, each page must separate its critical parts from its optional ones and call optional services with short timeouts and fallbacks. The key point is that a failure in a nice-to-have feature should never block the core action users came for."
+  },
+  {
+    "id": 4,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "What is the transactional outbox pattern, and what problem does it solve?",
+    "explanation": "A common need is to update the database and also publish an event, for example save an order and notify the delivery service through a message queue. If you commit the database first and then publish, a crash in between loses the event; if you publish first and the commit fails, others act on an order that does not exist. The outbox pattern writes the event as a row into an outbox table in the same database transaction as the business change, so both are saved or neither is. A separate process then reads new outbox rows, publishes them to the queue and marks them as sent. Because that process may publish an event twice after a crash, the consumers must be idempotent, for example by ignoring event ids they have already handled."
+  },
+  {
+    "id": 5,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "How would you build a leaderboard that shows the top 100 scorers and any user's rank in real time?",
+    "explanation": "Sorting the whole table in the database on every request is too slow when scores change often and many people view the board. A common solution is a sorted set in Redis, which keeps members ordered by score, usually using a skip list. Adding or updating a score takes O of log n time, reading the top 100 is a single range query, and finding one user's rank is also O of log n. The database remains the source of truth, and the sorted set can be rebuilt from it if lost. For a very large board, I could keep exact ranks only for the top players and show approximate percentiles for everyone else."
+  },
+  {
+    "id": 6,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "How does a load balancer find out that a backend server is unhealthy, and what is the difference between liveness and readiness checks?",
+    "explanation": "The load balancer usually calls a health endpoint on each server every few seconds, and if several checks in a row fail or time out, it stops sending traffic there until checks pass again. It can also detect failures passively by watching for errors and timeouts on real requests. A liveness check answers whether the process is alive at all; if it fails, the platform restarts the process. A readiness check answers whether the server can serve traffic right now, for example whether it has finished loading and can reach its database. A server that is starting up or temporarily overloaded should fail readiness but pass liveness, so it is taken out of rotation without being killed."
+  },
+  {
+    "id": 7,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Compare the cache-aside and write-through caching patterns.",
+    "explanation": "In cache-aside, the application first looks in the cache, and on a miss it reads the database, stores the result in the cache and returns it, and on an update it writes the database and deletes the cache entry. It is simple and only caches data that is actually read, but the first read after each change is slow and there is a small window where a stale value can be put back. In write-through, every write goes to the cache and the database together, so the cache always has the latest value and reads right after a write are fast. The cost is slower writes and a cache filled with data that may never be read. Cache-aside is the common default for read-heavy web apps, and write-through suits data that is read immediately after it is written, such as a user's session or profile."
+  },
+  {
+    "id": 8,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is a message queue, and when would you use one?",
+    "explanation": "A message queue lets one part of a system, the producer, drop messages that another part, the consumer, processes later and at its own pace. It decouples the two sides, absorbs sudden spikes in load, and lets failed work be retried. For example, when a user uploads a video, the web server can queue a processing job and reply at once while background workers do the slow conversion. The trade-offs are that work finishes later rather than immediately, messages may be delivered more than once so consumers must handle duplicates, and queue length must be monitored."
+  },
+  {
+    "id": 9,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is a write-back cache, and what risk does it carry?",
+    "explanation": "In a write-back, or write-behind, cache, writes go only to the cache at first and are copied to the database later, often in batches. This makes writes very fast and can combine many updates to the same item into one database write, which is useful for things like view counters. The risk is data loss: if the cache node crashes before flushing, the writes it held are gone. There is also a window where the database holds old data, so any other system reading the database directly sees stale values. So I would use it only for data where losing a few seconds of updates is acceptable, or with a replicated, persistent cache."
+  }
+]

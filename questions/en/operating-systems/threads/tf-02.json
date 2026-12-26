@@ -1,0 +1,58 @@
+[
+  {
+    "id": 1,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "A mutex and a binary semaphore are interchangeable in every respect, since each has just two states.",
+    "answer": false,
+    "explanation": "A mutex has an owner: the thread that locked it is the one that must unlock it. A semaphore has no owner and may be signalled by a different thread, so it can also be used for signalling between threads."
+  },
+  {
+    "id": 2,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "Each thread of a process has its own private table of open file descriptors.",
+    "answer": false,
+    "explanation": "The descriptor table belongs to the process. A file opened by one thread can be read, written or closed by any other thread of the same process."
+  },
+  {
+    "id": 3,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "With purely user-level threads all mapped to one kernel thread, the threads of a process cannot run in parallel on a multicore machine.",
+    "answer": true,
+    "explanation": "The kernel schedules kernel threads onto cores. With only one kernel thread for the process, at most one of its user-level threads can be executing at a time."
+  },
+  {
+    "id": 4,
+    "kind": "tf",
+    "difficulty": 3,
+    "text": "Waiting on a condition variable releases the associated mutex and blocks the thread as one atomic step, and the mutex is reacquired before the wait returns.",
+    "answer": true,
+    "explanation": "If release and sleep were separate steps, a signal sent between them would be missed. Reacquiring the mutex lets the woken thread safely recheck the shared state."
+  },
+  {
+    "id": 5,
+    "kind": "tf",
+    "difficulty": 1,
+    "text": "Threads of one process share its global variables and heap, while each thread has its own stack.",
+    "answer": true,
+    "explanation": "All threads live in one address space, so globals and heap objects are common to them. Each thread needs its own stack and registers to keep its own chain of function calls."
+  },
+  {
+    "id": 6,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "When two threads run `counter++` on a shared integer without synchronisation, an update can be lost, because the statement is a read, an add and a write, not one atomic step.",
+    "answer": true,
+    "explanation": "Both threads can read the same old value, each add one, and each write back the same result, so two increments raise the counter by only one."
+  },
+  {
+    "id": 7,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "On a single-core machine, threads that update a shared variable need no lock, because only one of them runs at any instant.",
+    "answer": false,
+    "explanation": "A thread can be preempted in the middle of an update, after reading the old value and before writing the new one. Another thread then works on stale data, so a lock is still needed."
+  }
+]

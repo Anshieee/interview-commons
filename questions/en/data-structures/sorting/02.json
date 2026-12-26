@@ -1,0 +1,128 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Selection sort repeatedly finds the smallest value in the unsorted part and swaps it with the first unsorted position. What is [29, 64, 13, 37, 21, 50] after three passes?",
+    "options": [
+      "[13, 21, 29, 37, 50, 64]",
+      "[13, 21, 29, 37, 64, 50]",
+      "[13, 29, 37, 64, 21, 50]",
+      "[13, 64, 29, 37, 21, 50]"
+    ],
+    "answer": 1,
+    "explanation": "Pass one swaps 13 with 29, pass two swaps 21 with 64, and pass three finds 29 already in place, leaving [13, 21, 29, 37, 64, 50]. The last two values have not been touched yet."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A top-down merge sort splits a list of length n into parts of length n // 2 and n - n // 2, and stops splitting at length 1. How many merges of two lists does it perform on 10 elements?",
+    "options": [
+      "10",
+      "4",
+      "9",
+      "5"
+    ],
+    "answer": 2,
+    "explanation": "Every merge joins two lists into one, so the number of separate lists falls by one each time. Going from 10 single elements to 1 list takes 10 - 1 = 9 merges."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Two sorted runs hold 6 and 9 records. In the worst case, how many key comparisons does a two-way merge need to combine them into one run?",
+    "options": [
+      "54",
+      "15",
+      "14",
+      "9"
+    ],
+    "answer": 2,
+    "explanation": "Every comparison sends one record to the output, and the last record can always be placed without a comparison, so the most is 6 + 9 - 1 = 14."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Bottom-up merge sort first merges neighbouring single elements into sorted pairs, then pairs into runs of four, and so on. What is [52, 31, 76, 18, 44, 9, 63, 27] after the pass that produces runs of four?",
+    "options": [
+      "[18, 31, 52, 76, 9, 27, 44, 63]",
+      "[18, 31, 52, 76, 9, 44, 27, 63]",
+      "[9, 18, 27, 31, 44, 52, 63, 76]",
+      "[31, 52, 18, 76, 9, 44, 27, 63]"
+    ],
+    "answer": 0,
+    "explanation": "The first pass gives the pairs [31, 52, 18, 76, 9, 44, 27, 63]. Merging pairs two at a time gives [18, 31, 52, 76] and [9, 27, 44, 63], which are sorted separately but not yet merged with each other."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "What is the smallest number of comparisons the standard two-way merge can make on sorted lists of 5 and 8 elements?",
+    "options": [
+      "5",
+      "13",
+      "12",
+      "8"
+    ],
+    "answer": 0,
+    "explanation": "If every element of the shorter list is smaller than the first element of the longer one, the short list empties after 5 comparisons and the other 8 elements are copied without comparing."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A comparison sort can be drawn as a decision tree with at least one leaf for every possible ordering of the input. What is the smallest number of comparisons that can guarantee sorting 4 distinct items in the worst case?",
+    "options": [
+      "3",
+      "4",
+      "6",
+      "5"
+    ],
+    "answer": 3,
+    "explanation": "Four items have 4! = 24 orderings. A tree of height 4 has at most 16 leaves, which is too few, while height 5 allows 32, so at least 5 comparisons are needed, and 5 are in fact enough."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A stable sort arranges these rows by score, lowest first.\n| Name | Score |\n| --- | --- |\n| Aiko | 72 |\n| Bram | 85 |\n| Chidi | 72 |\n| Dana | 85 |\n| Emre | 60 |\nIn what order do the names come out?",
+    "options": [
+      "Aiko, Bram, Chidi, Dana, Emre",
+      "Emre, Aiko, Chidi, Bram, Dana",
+      "Emre, Chidi, Aiko, Dana, Bram",
+      "Emre, Aiko, Chidi, Dana, Bram"
+    ],
+    "answer": 1,
+    "explanation": "Emre has the lowest score. A stable sort keeps rows with equal scores in their original order, so Aiko stays ahead of Chidi and Bram stays ahead of Dana."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "What does this print?\n```python\ndef bubble(a):\n    passes = 0\n    swapped = True\n    while swapped:\n        swapped = False\n        passes += 1\n        for j in range(len(a) - 1):\n            if a[j] > a[j + 1]:\n                a[j], a[j + 1] = a[j + 1], a[j]\n                swapped = True\n    return passes\n\nprint(bubble([15, 22, 31, 48, 9]))\n```",
+    "options": [
+      "1",
+      "5",
+      "2",
+      "4"
+    ],
+    "answer": 1,
+    "explanation": "The small value 9 sits at the far right and moves only one place left per pass, so four passes each make a swap. A fifth pass with no swap is needed before the loop can stop, so it prints 5."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "An LSD (least significant digit first) radix sort in base 10 is run on [472, 815, 293, 641, 358, 126, 903]. What is the array after its first pass?",
+    "options": [
+      "[903, 815, 126, 641, 358, 472, 293]",
+      "[126, 293, 358, 472, 641, 815, 903]",
+      "[641, 472, 903, 293, 815, 126, 358]",
+      "[641, 472, 293, 903, 815, 126, 358]"
+    ],
+    "answer": 3,
+    "explanation": "The first pass is a stable sort on the units digit alone: 641, 472, then 293 and 903 (both end in 3, kept in their original order), 815, 126, 358."
+  }
+]

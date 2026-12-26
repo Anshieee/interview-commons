@@ -1,0 +1,128 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A team's coding rule says: every lock has a number, and a thread may ask for a lock only if its number is higher than that of every lock the thread already holds. Which deadlock condition can no longer arise?",
+    "options": [
+      "Mutual exclusion",
+      "No preemption",
+      "Circular wait",
+      "Hold and wait"
+    ],
+    "answer": 2,
+    "explanation": "In a cycle of waiting threads, lock numbers would have to keep rising all the way round and come back to the start, which is impossible. Threads still hold locks while waiting, and locks are still exclusive and never taken away."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A deadlock-detection run starts with Available = (0, 0, 0) for resource types A, B and C.\n| Process | Allocation | Request |\n| --- | --- | --- |\n| P1 | 1 0 0 | 0 1 0 |\n| P2 | 0 1 0 | 1 0 0 |\n| P3 | 0 0 1 | 0 0 0 |\n| P4 | 0 0 1 | 0 0 1 |\nWhich processes does the algorithm report as deadlocked?",
+    "options": [
+      "No process is deadlocked",
+      "P1 and P2 only",
+      "P1, P2 and P4",
+      "P1, P2, P3 and P4"
+    ],
+    "answer": 1,
+    "explanation": "P3 requests nothing, so it can finish and Work becomes (0,0,1). That satisfies P4, and Work becomes (0,0,2). P1 still needs a B that P2 holds and P2 needs an A that P1 holds, so neither request can ever be met."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does deadlock avoidance need that deadlock prevention does not?",
+    "options": [
+      "A periodic search of the wait-for graph for cycles",
+      "Advance knowledge of the most each process may ever request",
+      "A way to take resources away from a process by force",
+      "A fixed global order in which all resources must be requested"
+    ],
+    "answer": 1,
+    "explanation": "Avoidance tests whether a safe sequence still exists after a request, and that test needs every process's maximum claim. Forced removal and fixed ordering are prevention methods, and searching for cycles is detection."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Three processes compete for identical units of one resource. Their maximum demands are 3, 4 and 6 units; each asks for one unit at a time and gives nothing back until it has its maximum. What is the smallest number of units that makes deadlock impossible?",
+    "options": [
+      "6",
+      "13",
+      "11",
+      "10"
+    ],
+    "answer": 2,
+    "explanation": "The worst case leaves every process one unit short: 2 + 3 + 5 = 10 units handed out and everyone waiting. With an 11th unit one process must reach its maximum, finish and release, so deadlock cannot happen."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Processes A, B, C and D share two resource types. Available is (2, 1).\n| Process | Allocation | Max |\n| --- | --- | --- |\n| A | 1 0 | 3 2 |\n| B | 2 1 | 4 2 |\n| C | 1 1 | 2 3 |\n| D | 0 2 | 2 3 |\nProcess A requests (1, 0). Under the Banker's algorithm, what is the outcome?",
+    "options": [
+      "The request is rejected as an error, because it exceeds A's declared maximum",
+      "The request is granted, because (1, 0) is within both A's need and Available",
+      "The request is granted, because B can still finish first exactly as before",
+      "A is made to wait: granting would leave (1, 1) free, which covers no process's remaining need"
+    ],
+    "answer": 3,
+    "explanation": "The request passes the two simple tests, so the algorithm tries it: Available becomes (1, 1) and the needs are A (1,2), B (2,1), C (1,2), D (2,1). None fits in (1, 1), so the state would be unsafe and the request is postponed. Before the request B could finish with (2, 1); afterwards it cannot."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Instead of letting programs open the printer directly, an operating system has them write their output to a spool directory, and a single daemon alone drives the printer. For the printer, which deadlock condition has been designed away?",
+    "options": [
+      "Hold and wait",
+      "No preemption",
+      "Circular wait",
+      "Mutual exclusion"
+    ],
+    "answer": 3,
+    "explanation": "No user process ever holds the printer exclusively: any number can spool output at once, and only the daemon touches the device. A resource that processes never own exclusively cannot be part of a deadlock among them."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A desktop operating system does nothing to prevent, avoid or detect deadlocks among user programs, on the grounds that they are rare and a restart clears them. What is this approach commonly called?",
+    "options": [
+      "Priority inheritance",
+      "The ostrich algorithm",
+      "Two-phase locking",
+      "The Banker's algorithm"
+    ],
+    "answer": 1,
+    "explanation": "Pretending the problem does not exist is called the ostrich algorithm. It is a deliberate trade-off: the cost of prevention or detection is judged higher than the cost of an occasional deadlock."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "In a resource-allocation graph, what does an edge drawn from a resource R to a process P mean?",
+    "options": [
+      "An instance of R is currently allocated to P",
+      "P has just released R",
+      "P may request R at some time in the future",
+      "P has requested R and is waiting for it"
+    ],
+    "answer": 0,
+    "explanation": "An assignment edge runs from the resource to the process that holds it. A request edge runs the other way, from the waiting process to the resource."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "The Banker's algorithm examines each request and grants it only if the system stays in a safe state. Which way of dealing with deadlocks is this?",
+    "options": [
+      "Deadlock avoidance",
+      "Deadlock prevention",
+      "Ignoring deadlocks",
+      "Deadlock detection and recovery"
+    ],
+    "answer": 0,
+    "explanation": "Avoidance lets all four conditions remain possible but decides at run time, request by request, using the declared maximum claims. Prevention instead builds in a rule that makes one of the four conditions impossible."
+  }
+]

@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "`last_items(items, n)` should return the final `n` items of a list, so an `n` of 0 gives an empty list.\n```python\ndef last_items(items, n):\n    return items[-n:]\n```\nWhich call returns the wrong list?",
+    "options": [
+      "`last_items([4, 5, 6], 1)`",
+      "`last_items([], 2)`",
+      "`last_items([4, 5, 6], 3)`",
+      "`last_items([4, 5, 6], 0)`"
+    ],
+    "answer": 3,
+    "explanation": "`-0` is just 0, so `items[-0:]` is `items[0:]`, the whole list, where an empty list was wanted. Writing the start as `len(items) - n` handles 0 correctly."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "`factorial(n)` should return the product of the whole numbers from 1 to `n`.\n```js\nfunction factorial(n) {\n  if (n <= 1) {\n    return 1;\n  }\n  return n * factorial(n--);\n}\n```\nWhat happens when `factorial(4)` is called?",
+    "options": [
+      "It throws a `RangeError`, because the recursion never ends",
+      "It returns `NaN`",
+      "It returns `16`",
+      "It returns `24`"
+    ],
+    "answer": 0,
+    "explanation": "`n--` passes the old value of `n` and only afterwards lowers it, so every call is `factorial(4)` again and the base case is never reached; the call stack overflows. `factorial(n - 1)` gives 24."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "`total` should add up all the values in a list.\n```python\ndef total(values):\n    result = 0\n    for v in values:\n        result += v\n        return result\n```\nWhat does `total([4, 5, 6])` return?",
+    "options": [
+      "`None`",
+      "`0`",
+      "`15`",
+      "`4`"
+    ],
+    "answer": 3,
+    "explanation": "The `return` is indented inside the loop, so the function leaves during the first pass with `result` equal to 4. Moving `return result` out of the loop gives 15."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "`average` should return the mean of a list of marks and keep any fractional part, so `average([7, 8])` should be 7.5.\n```python\ndef average(marks):\n    return sum(marks) // len(marks)\n```\nWhich change makes it correct?",
+    "options": [
+      "Change `sum(marks)` to `float(sum(marks))`",
+      "Change `//` to `/`",
+      "Change `//` to `%`",
+      "Change `len(marks)` to `len(marks) - 1`"
+    ],
+    "answer": 1,
+    "explanation": "`//` is floor division, so 15 // 2 gives 7 and the half is lost; `/` gives 7.5. Converting the sum to a float first does not help, because `//` still rounds down, to 7.0."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "`mean_of_evens` should return the mean of the even numbers in a list.\n```python\ndef mean_of_evens(values):\n    evens = (v for v in values if v % 2 == 0)\n    return sum(evens) / len(list(evens))\n```\nWhat happens when `mean_of_evens([2, 3, 6])` is called?",
+    "options": [
+      "It returns `4.0`",
+      "It raises `ZeroDivisionError`",
+      "It raises `TypeError`, because a generator has no length",
+      "It returns `0.0`"
+    ],
+    "answer": 1,
+    "explanation": "`evens` is a generator, which can be read only once: `sum` uses it up, so `list(evens)` is empty and the division is 8 / 0. Building a list with square brackets instead lets it be read twice and gives 4.0."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "`make_grid` should build a grid of zeros whose rows are separate lists.\n```python\ndef make_grid(rows, cols):\n    return [[0] * cols] * rows\n\ngrid = make_grid(2, 3)\ngrid[0][1] = 5\nprint(grid)\n```\nWhat does this print?",
+    "options": [
+      "`[[5, 5, 5], [0, 0, 0]]`",
+      "`[[0, 5, 0], [0, 5, 0]]`",
+      "`[[0, 5, 0]]`",
+      "`[[0, 5, 0], [0, 0, 0]]`"
+    ],
+    "answer": 1,
+    "explanation": "`[row] * rows` repeats a reference to one and the same inner list, so a change to `grid[0][1]` shows up in every row. `[[0] * cols for _ in range(rows)]` builds a separate list for each row."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "`isRecord` should return `true` for objects and arrays, and `false` for everything else, `null` included.\n```js\nfunction isRecord(value) {\n  return typeof value === 'object';\n}\n```\nWhich call returns the wrong answer?",
+    "options": [
+      "`isRecord(undefined)`",
+      "`isRecord([1, 2])`",
+      "`isRecord(null)`",
+      "`isRecord('text')`"
+    ],
+    "answer": 2,
+    "explanation": "`typeof null` is `'object'`, a long-standing quirk of the language, so `null` passes the test. Putting `value !== null &&` in front fixes it; a string and `undefined` have other `typeof` results."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "`biggest` should return the largest number in an array without changing the array.\n```js\nfunction biggest(nums) {\n  const sorted = [...nums].sort();\n  return sorted[sorted.length - 1];\n}\n```\nWhat does `biggest([5, 100, 30])` return?",
+    "options": [
+      "`undefined`",
+      "`30`",
+      "`100`",
+      "`5`"
+    ],
+    "answer": 3,
+    "explanation": "Without a compare function `sort` compares the items as strings, so the order is 100, 30, 5 and the final item is 5. `sort((a, b) => a - b)` orders them as numbers and returns 100."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "`doubled` should return a new list in which every value is multiplied by 2.\n```python\ndef doubled(values):\n    result = []\n    for v in values:\n        result.append(v * 2)\n```\nWhat does `doubled([1, 2, 3])` evaluate to?",
+    "options": [
+      "`[1, 2, 3]`",
+      "`[2, 4, 6]`",
+      "`None`",
+      "`[]`"
+    ],
+    "answer": 2,
+    "explanation": "The list is built but never returned, and a function that ends without a `return` gives `None`. Adding `return result` after the loop gives `[2, 4, 6]`."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "`inRange` should be `true` only for numbers strictly between 1 and 10.\n```js\nfunction inRange(n) {\n  return 1 < n < 10;\n}\n```\nWhich call returns the wrong answer?",
+    "options": [
+      "`inRange(25)`",
+      "`inRange(5)`",
+      "`inRange(2)`",
+      "`inRange(9.5)`"
+    ],
+    "answer": 0,
+    "explanation": "`1 < n < 10` is worked out from left to right: `1 < 25` is `true`, and `true < 10` compares 1 with 10, which is `true`. The test must be written `1 < n && n < 10`."
+  }
+]

@@ -1,0 +1,65 @@
+[
+  {
+    "id": 1,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is the difference between static and dynamic application security testing, and why would a team use both?",
+    "explanation": "Static testing, or SAST, scans the source code without running it, looking for patterns such as user input flowing into an SQL query or a hard-coded secret. It runs early, even on every pull request, and points to the exact line, but it often reports false positives and cannot see configuration problems on the live server. Dynamic testing, or DAST, attacks the running application from the outside like a real attacker, sending crafted requests and watching the responses. It finds real, exploitable issues such as missing security headers or a working injection, but only in the pages it can reach, and it cannot tell you which line of code is at fault. Using both, along with a scan of third-party dependencies, covers more ground than either alone."
+  },
+  {
+    "id": 2,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is ransomware, and how should an organisation protect itself against it?",
+    "explanation": "Ransomware is malware that encrypts a victim's files and demands payment for the decryption key, and some variants also steal the data and threaten to publish it. It usually gets in through phishing emails, exposed remote access services or unpatched software. The most important defence is regular backups kept offline or otherwise separated, so that the ransomware cannot encrypt them too, and restores that are actually tested. Patching, least privilege, multi-factor authentication and network segmentation then limit how far it can spread. Paying is risky, because there is no guarantee of getting the data back."
+  },
+  {
+    "id": 3,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What does defence in depth mean?",
+    "explanation": "Defence in depth means protecting a system with several independent layers of security, so that if one layer fails, the others still stop or slow the attacker. A typical set for a web application is a firewall, patched servers, input validation, parameterised queries, least-privilege accounts, encryption of stored data, and monitoring with alerts. No single control is perfect, and layering means one mistake does not become a full breach. The layers should be truly independent; several controls that all rely on the same password do not count as depth."
+  },
+  {
+    "id": 4,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "Your certificate works for www.example.com, but visitors to example.com get a name-mismatch error. Why, and would a wildcard certificate fix it?",
+    "explanation": "A browser checks that the exact host name it connected to appears in the certificate's Subject Alternative Name list, and www.example.com and example.com are two different names. So the certificate must list both, or the server must use a second certificate for the bare domain. A wildcard such as *.example.com would not help here, because the wildcard covers exactly one label, so it matches www.example.com but not example.com itself, and not a.b.example.com either. The simple fix is to issue one certificate with both names in it, which free authorities like Let's Encrypt do easily. It is also good practice to redirect one form to the other so users and search engines see a single address."
+  },
+  {
+    "id": 5,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Why is ECB mode considered insecure for encrypting data?",
+    "explanation": "In Electronic Codebook mode each block of plaintext is encrypted on its own with the same key, so two identical 16 byte blocks always give two identical ciphertext blocks. This means patterns in the data survive encryption. The famous example is a bitmap image of a penguin encrypted with ECB, where the outline of the penguin is still clearly visible in the encrypted output. An attacker can also notice repeated records, or cut and paste blocks between messages to change their meaning, without knowing the key. Proper modes such as CBC with a random IV or, better, an authenticated mode like GCM make each encryption different even for the same plaintext."
+  },
+  {
+    "id": 6,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Many people say NAT keeps a home network safe. Why is NAT not really a firewall?",
+    "explanation": "NAT was designed to let many devices share one public IP address, and as a side effect an unsolicited packet from the internet has no mapping, so the router does not know which inside device to send it to and drops it. That gives some protection, but only by accident. NAT does nothing about traffic that an inside device starts itself, which is exactly how most malware calls home. Features like UPnP let devices open ports automatically, and port forwarding rules can expose services without anyone noticing. With IPv6 there is usually no NAT at all, so a real stateful firewall policy of allowing replies and denying unsolicited inbound traffic is what actually provides the protection."
+  },
+  {
+    "id": 7,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "What is a padding oracle attack, and why is authenticated encryption the real fix?",
+    "explanation": "In CBC mode the last block is padded, and on decryption the server checks the padding before using the data. If the server responds differently when the padding is wrong, for example a different error message or a slightly slower reply, it acts as an oracle. By changing ciphertext bytes and watching the replies, an attacker can recover the plaintext one byte at a time, without ever knowing the key, which is how attacks like POODLE and the ASP.NET padding oracle worked. Hiding error messages helps but timing differences often still leak. The real fix is authenticated encryption, such as AES-GCM or encrypt-then-MAC, where any tampered ciphertext is rejected by the integrity check before decryption or padding is even looked at."
+  },
+  {
+    "id": 8,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "A teammate wants to protect an API by keeping its URL secret instead of adding authentication. What does Kerckhoffs's principle say about that?",
+    "explanation": "Kerckhoffs's principle says a system should stay secure even if everything about it except the key is public. A secret URL is security through obscurity: it can leak through browser history, logs, proxy records, a screenshot or a shared link, and once it leaks, it protects nothing and is hard to change everywhere. Real security should depend on secrets that are designed to be kept and rotated, like passwords, API keys or tokens, and on checks done by the server. That is also why strong encryption algorithms such as AES are published and studied openly. Obscurity is fine as an extra layer, such as not advertising software versions, but it must never be the only protection."
+  },
+  {
+    "id": 9,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "How does a SYN port scan tell whether a port is open, closed or filtered?",
+    "explanation": "In a SYN scan the scanner sends just a SYN to each port, like the first step of a handshake. If the port is open, the target replies with SYN-ACK, and the scanner sends a reset instead of completing the connection, which is why it is called a half-open scan and why many applications never log it. If the port is closed, the target's operating system replies with a reset straight away. If there is no reply at all, or an ICMP unreachable message comes back, a firewall is probably dropping the packets, so the port is reported as filtered. Defenders reduce what a scan reveals by closing unused services and having the firewall drop rather than reject, and an IDS can spot the pattern of one source touching many ports."
+  }
+]

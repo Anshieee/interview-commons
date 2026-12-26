@@ -1,0 +1,193 @@
+[
+  {
+    "id": 1,
+    "kind": "multi",
+    "difficulty": 3,
+    "text": "A class overrides `equals` but not `hashCode`, and one point is put in a `HashSet`.\n```java\nclass Point {\n    final int x, y;\n    Point(int x, int y) { this.x = x; this.y = y; }\n    @Override public boolean equals(Object o) {\n        return o instanceof Point p && p.x == x && p.y == y;\n    }\n}\n// in a method:\nSet<Point> set = new HashSet<>();\nset.add(new Point(1, 2));\n```\nWhich of these are true?",
+    "options": [
+      "`new Point(1, 2) == new Point(1, 2)` is `true`",
+      "Equal points are not guaranteed to have equal hash codes",
+      "Adding `public int hashCode() { return 31 * x + y; }` makes `set.contains(new Point(1, 2))` `true`",
+      "`set.contains(new Point(1, 2))` is guaranteed to be `true`",
+      "`new Point(1, 2).equals(new Point(1, 2))` is `true`"
+    ],
+    "answer": [
+      1,
+      2,
+      4
+    ],
+    "explanation": "`equals` compares the coordinates, but the inherited `hashCode` is based on object identity, so two equal points usually hash differently and a `HashSet` looks in the wrong bucket. A `hashCode` computed from `x` and `y` gives equal points the same hash, and the lookup then succeeds."
+  },
+  {
+    "id": 2,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "One constructor of `B` calls another, and then `new B();` is run.\n```java\nclass A {\n    A() { System.out.print(\"A\"); }\n}\nclass B extends A {\n    B() {\n        this(1);\n        System.out.print(\"B\");\n    }\n    B(int n) { System.out.print(\"N\"); }\n}\n```\nWhich of these are true?",
+    "options": [
+      "It prints `NAB`",
+      "It prints `ANB`",
+      "If `A` declared only the constructor `A(int x)`, `B(int)` as written would not compile",
+      "`B(int)` calls `A()` implicitly before it prints `N`",
+      "`B()` also calls `A()` itself, so `A` is printed twice"
+    ],
+    "answer": [
+      1,
+      2,
+      3
+    ],
+    "explanation": "A constructor that starts with `this(...)` hands the superclass call to the constructor it chains to, so `A()` runs once, at the start of `B(int)`: `A`, then `N`, then `B`. That implicit `super()` needs a no-argument constructor in `A`."
+  },
+  {
+    "id": 3,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "A method changes its four parameters.\n```java\nstatic void change(int n, int[] arr, StringBuilder sb, String s) {\n    n = 99;\n    arr[0] = 99;\n    sb.append(\"!\");\n    s = s + \"!\";\n    arr = new int[] {7};\n}\n// in another method:\nint n = 1;\nint[] arr = {1};\nStringBuilder sb = new StringBuilder(\"hi\");\nString s = \"hi\";\nchange(n, arr, sb, s);\n```\nWhich of these are true in the caller after the call?",
+    "options": [
+      "`arr[0]` is 99",
+      "`sb.toString()` is `\"hi!\"`",
+      "`s` is `\"hi!\"`",
+      "`arr[0]` is 7",
+      "`n` is still 1"
+    ],
+    "answer": [
+      0,
+      1,
+      4
+    ],
+    "explanation": "Java passes copies of values, and for objects the value is a reference. Changing the object a reference points to (the array slot, the builder) is seen by the caller, but assigning a new value to a parameter (`n`, `s`, and `arr` at the end) changes only the method's own copy."
+  },
+  {
+    "id": 4,
+    "kind": "multi",
+    "difficulty": 1,
+    "text": "A `String` and a `StringBuilder` both start as `abc`.\n```java\nString s = \"abc\";\ns.toUpperCase();\nString t = s.concat(\"d\");\nStringBuilder sb = new StringBuilder(\"abc\");\nsb.append(\"d\").reverse();\n```\nWhich of these are true afterwards?",
+    "options": [
+      "`t` is `\"abcd\"`",
+      "`sb.length()` is 3",
+      "`s.length() == t.length()` is `true`",
+      "`s` is still `\"abc\"`",
+      "`sb.toString()` is `\"dcba\"`",
+      "The call `s.toUpperCase()` returns `\"ABC\"`, which is discarded"
+    ],
+    "answer": [
+      0,
+      3,
+      4,
+      5
+    ],
+    "explanation": "A `String` never changes: `toUpperCase` and `concat` return new strings, and the result of `toUpperCase` is thrown away here. A `StringBuilder` is changed in place, so it holds `abcd` and then its reverse, four characters long."
+  },
+  {
+    "id": 5,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "A `Dog` object is stored in a variable of type `Animal`.\n```java\nclass Animal {\n    String name = \"animal\";\n    String sound() { return \"...\"; }\n    static String kind() { return \"A\"; }\n}\nclass Dog extends Animal {\n    String name = \"dog\";\n    @Override String sound() { return \"woof\"; }\n    static String kind() { return \"D\"; }\n}\n// in a method:\nAnimal pet = new Dog();\n```\nWhich of these are true?",
+    "options": [
+      "`pet.kind()` returns `\"D\"`",
+      "`((Dog) pet).name` is `\"dog\"`",
+      "`pet.sound()` returns `\"woof\"`",
+      "`pet instanceof Animal` is `true`",
+      "`pet instanceof Dog` is `true`",
+      "`pet.name` is `\"dog\"`"
+    ],
+    "answer": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "explanation": "Only instance methods are chosen by the object's real class at run time. Fields and static methods are chosen by the declared type of the expression, so through an `Animal` variable they give `\"animal\"` and `\"A\"`, and through the cast to `Dog` the field is `\"dog\"`. The object itself is a `Dog`, which is also an `Animal`."
+  },
+  {
+    "id": 6,
+    "kind": "multi",
+    "difficulty": 3,
+    "text": "Two generic lists are declared.\n```java\nList<Number> nums = new ArrayList<>();\nList<Integer> ints = new ArrayList<>();\n```\nWhich of these statements compile?",
+    "options": [
+      "`nums.add(3);`",
+      "`nums.add(2.5);`",
+      "`ints.add(2.5);`",
+      "`List<? extends Number> view = ints;`",
+      "`List<Number> other = ints;`",
+      "`List<? super Integer> sink = nums;`"
+    ],
+    "answer": [
+      0,
+      1,
+      3,
+      5
+    ],
+    "explanation": "Generic types are invariant: a `List<Integer>` is not a `List<Number>`, although an `Integer` is a `Number`. Wildcards give the flexibility, since `Integer` extends `Number` and `Number` is a supertype of `Integer`; 3 and 2.5 box to an `Integer` and a `Double`, which are both `Number`s, but a `Double` is not an `Integer`."
+  },
+  {
+    "id": 7,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "A class counts its objects in a static field.\n```java\nclass Counter {\n    static int total = 0;\n    final int id;\n    Counter() {\n        total++;\n        id = total;\n    }\n}\n// in a method:\nCounter a = new Counter();\nCounter b = new Counter();\n```\nWhich of these are true?",
+    "options": [
+      "`Counter.total` is 2",
+      "The statement `b.id = 5;` compiles",
+      "`a.total` is 1",
+      "`b.id` is 2"
+    ],
+    "answer": [
+      0,
+      3
+    ],
+    "explanation": "There is one `total` for the whole class, raised by each constructor call, so it is 2 whichever way it is read. Each object keeps its own `id`, and a `final` field cannot be assigned again after the constructor."
+  },
+  {
+    "id": 8,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "A loop uses both `continue` and `break`.\n```java\nint sum = 0;\nfor (int i = 0; i < 10; i++) {\n    if (i % 2 == 0) continue;\n    if (i > 7) break;\n    sum += i;\n}\n```\nWhich of these are true?",
+    "options": [
+      "`sum` ends at 25",
+      "`continue` runs 5 times",
+      "`break` runs when `i` is 8",
+      "`sum` ends at 16"
+    ],
+    "answer": [
+      1,
+      3
+    ],
+    "explanation": "The even values 0, 2, 4, 6 and 8 are skipped by `continue`, and the odd values 1, 3, 5 and 7 are added: 1 + 3 + 5 + 7 = 16. The loop breaks at 9, the first odd value above 7."
+  },
+  {
+    "id": 9,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "Two `remove` calls are made on a list of `Integer` values.\n```java\nList<Integer> xs = new ArrayList<>(List.of(5, 10, 15));\nxs.remove(1);\nxs.remove(Integer.valueOf(5));\n```\nWhich of these are true?",
+    "options": [
+      "`xs.contains(5)` is `true` at the end",
+      "`xs.get(0)` ends at 15",
+      "`xs.remove(1)` removes nothing, because no element equals 1",
+      "`xs.remove(1)` removes the element at index 1, the value 10"
+    ],
+    "answer": [
+      1,
+      3
+    ],
+    "explanation": "With an `int` argument the overload `remove(int index)` is chosen, so the element at index 1 goes, leaving 5 and 15. With an `Integer` argument `remove(Object)` is chosen, which removes the value 5 and leaves only 15."
+  },
+  {
+    "id": 10,
+    "kind": "multi",
+    "difficulty": 3,
+    "text": "A method indexes an array and divides, with one `catch` and a `finally`. It is called with `int[] xs = {4, 6};`.\n```java\nstatic int f(int[] xs, int i) {\n    try {\n        return xs[i] / i;\n    } catch (ArithmeticException e) {\n        return -1;\n    } finally {\n        System.out.print(\"F\");\n    }\n}\n```\nWhich of these are true?",
+    "options": [
+      "`f(xs, 0)` returns -1",
+      "`f(xs, 1)` returns 6",
+      "`f(null, 1)` returns -1",
+      "`f(xs, 2)` returns -1",
+      "`F` is printed only when an exception is thrown",
+      "`f(xs, 2)` prints `F`, and then an exception reaches the caller"
+    ],
+    "answer": [
+      0,
+      1,
+      5
+    ],
+    "explanation": "Dividing 4 by 0 throws `ArithmeticException`, which the handler turns into -1, while `xs[1] / 1` is 6. An index of 2 or a `null` array throws a different exception that this `catch` does not handle, and `finally` prints `F` on every path."
+  }
+]

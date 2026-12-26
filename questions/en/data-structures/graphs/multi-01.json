@@ -1,0 +1,157 @@
+[
+  {
+    "id": 1,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "Prim's algorithm starts at A and grows a minimum spanning tree of this undirected graph, each time adding the lightest edge that joins a new vertex to the tree.\n| Edge | Weight |\n| --- | --- |\n| A-B | 7 |\n| A-C | 2 |\n| B-C | 5 |\n| B-D | 3 |\n| C-D | 8 |\n| C-E | 6 |\n| D-E | 4 |\n| D-F | 9 |\n| E-F | 1 |\nWhich statements are true?",
+    "options": [
+      "The finished tree has total weight 15",
+      "E-F, the lightest edge of all, is the last one added",
+      "The second edge added is B-C",
+      "The finished tree has six edges",
+      "A-B is part of the tree"
+    ],
+    "answer": [
+      0,
+      1,
+      2
+    ],
+    "explanation": "The edges are added in the order A-C (2), B-C (5), B-D (3), D-E (4), E-F (1), for a total of 15. E-F waits until E has been reached, A-B is never the lightest edge leaving the tree, and a spanning tree on six vertices has five edges."
+  },
+  {
+    "id": 2,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "An undirected graph has the edges A-B, A-C, B-D, C-D, C-E, D-F, E-F. Aroha runs breadth-first search from A; the unvisited neighbours of a vertex may be taken in any order. Which of these are possible orders in which the vertices are visited?",
+    "options": [
+      "A, B, D, C, E, F",
+      "A, C, B, D, E, F",
+      "A, B, C, E, D, F",
+      "A, B, C, D, E, F",
+      "A, C, E, B, D, F",
+      "A, C, B, E, D, F"
+    ],
+    "answer": [
+      1,
+      3,
+      5
+    ],
+    "explanation": "After A come B and C in either order, then the new neighbours of whichever came first, then those of the other. With B first, D (found from B) must come before E (found from C); with C first, D and E are both found from C and may come in either order. B and C, the neighbours of A, are always visited before D and E, which rules out the orders that put D ahead of C or E ahead of B."
+  },
+  {
+    "id": 3,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "An undirected graph has the edges S-A, S-B, S-H, A-C, A-G, B-C, B-D, C-E, D-F, E-F, G-H. Which vertices are exactly two edges from S along a shortest path?",
+    "options": [
+      "E",
+      "H",
+      "C",
+      "G",
+      "D"
+    ],
+    "answer": [
+      2,
+      3,
+      4
+    ],
+    "explanation": "A, B and H are neighbours of S, at distance 1. Their other neighbours C, G and D are at distance 2. E is reached only through C, so it is three edges away."
+  },
+  {
+    "id": 4,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "A graph with V vertices and E edges is stored as a V by V adjacency matrix. Which statements are true?",
+    "options": [
+      "Breadth-first search takes time proportional to V + E, even when E is far smaller than V squared",
+      "Testing whether two given vertices are joined takes O(1) time",
+      "The matrix takes memory proportional to V squared, whatever E is",
+      "Listing all neighbours of one vertex takes time proportional to V",
+      "Adding an edge between two existing vertices takes time proportional to V"
+    ],
+    "answer": [
+      1,
+      2,
+      3
+    ],
+    "explanation": "One cell answers an edge test and one write adds an edge, both O(1). The matrix always has V squared cells, and finding a vertex's neighbours means reading its whole row of V cells, so breadth-first search reads the whole matrix: time proportional to V squared."
+  },
+  {
+    "id": 5,
+    "kind": "multi",
+    "difficulty": 3,
+    "text": "A simple undirected graph (no loops, no repeated edges) has 6 vertices. Which of these lists can be the degrees of its vertices?",
+    "options": [
+      "5, 1, 1, 1, 1, 1",
+      "5, 3, 3, 3, 2, 2",
+      "3, 3, 3, 3, 3, 2",
+      "4, 4, 4, 4, 1, 1",
+      "3, 3, 3, 3, 3, 3",
+      "5, 5, 5, 1, 1, 1"
+    ],
+    "answer": [
+      0,
+      1,
+      4
+    ],
+    "explanation": "Two groups of three with every cross edge give all 3s; one hub joined to a path of five gives 5, 3, 3, 3, 2, 2; a star gives 5, 1, 1, 1, 1, 1. A degree sum of 17 is odd, which is impossible; three vertices of degree 5 would give every other vertex degree at least 3; and four vertices of degree 4 each need an edge to one of the two degree-1 vertices, which have only two edge ends between them."
+  },
+  {
+    "id": 6,
+    "kind": "multi",
+    "difficulty": 3,
+    "text": "An undirected graph has the edges P-Q, P-R, Q-S, R-S, S-T, R-U. A depth-first search starts at P. It always moves on to an unvisited neighbour of the current vertex when there is one, chosen freely, and backs up only when there is none. Which of these are possible orders of first visits?",
+    "options": [
+      "P, R, S, U, Q, T",
+      "P, Q, S, T, R, U",
+      "P, R, U, S, Q, T",
+      "P, Q, R, S, U, T",
+      "P, Q, S, R, U, T"
+    ],
+    "answer": [
+      1,
+      2,
+      4
+    ],
+    "explanation": "From Q the search must go on to S, not back to R, so P, Q, R is impossible. After P, R, S the current vertex S still has the unvisited neighbours Q and T, so U cannot come next. The other three orders always step to an unvisited neighbour or back up only from a dead end."
+  },
+  {
+    "id": 7,
+    "kind": "multi",
+    "difficulty": 1,
+    "text": "A directed graph has some negative edge weights but no negative cycle. Which algorithms still compute correct shortest-path distances on it?",
+    "options": [
+      "Bellman-Ford",
+      "Floyd-Warshall",
+      "Breadth-first search that counts edges",
+      "Dijkstra's algorithm",
+      "Prim's algorithm"
+    ],
+    "answer": [
+      0,
+      1
+    ],
+    "explanation": "Bellman-Ford and Floyd-Warshall keep relaxing and stay correct with negative weights as long as there is no negative cycle. Dijkstra fixes a vertex's distance too early when a later negative edge could shorten it, breadth-first search ignores weights, and Prim's algorithm builds a spanning tree, not shortest paths."
+  },
+  {
+    "id": 8,
+    "kind": "multi",
+    "difficulty": 1,
+    "text": "A connected undirected graph with n vertices (n at least 2) has no cycle. Which statements must be true?",
+    "options": [
+      "Adding any new edge between two of its vertices creates a cycle",
+      "At most one vertex has a single neighbour",
+      "It has exactly n - 1 edges",
+      "Any two vertices are joined by exactly one simple path",
+      "Every vertex has at least two neighbours",
+      "Removing any one edge disconnects it"
+    ],
+    "answer": [
+      0,
+      2,
+      3,
+      5
+    ],
+    "explanation": "Such a graph is a tree: n - 1 edges, one path between any two vertices, so a new edge closes a cycle and every edge is a bridge. A tree with two or more vertices always has at least two vertices with a single neighbour (leaves)."
+  }
+]

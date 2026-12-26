@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this program log?\n```js\nconst train = [\"engine\", \"coach\", \"van\"];\nconst copy = train.slice().reverse();\nconst same = train.reverse();\nconsole.log(copy[0], train[0], same === train, copy === train);\n```",
+    "options": [
+      "`engine van true false`",
+      "`van van false false`",
+      "`van van true false`",
+      "`van engine true false`"
+    ],
+    "answer": 2,
+    "explanation": "`reverse` turns the array round in place and returns that same array. `slice()` first made a separate copy, so `copy` is a different array that was reversed by itself."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this snippet log?\n```js\nconst names = [\"mango\", \"Kiwi\", \"apple\", \"Fig\"];\nnames.sort();\nconsole.log(names.join(\" \"));\n```",
+    "options": [
+      "`Fig Kiwi apple mango`",
+      "`mango Kiwi apple Fig`",
+      "`apple mango Fig Kiwi`",
+      "`apple Fig Kiwi mango`"
+    ],
+    "answer": 0,
+    "explanation": "The default sort compares character codes, and every capital letter has a smaller code than every small letter. So the capitalised words come first, then the others."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this code log?\n```js\nfunction pour(cups = 3) {\n  return cups;\n}\nconsole.log(pour(), pour(0), pour(null), pour(undefined));\n```",
+    "options": [
+      "`3 0 null 3`",
+      "`3 3 3 3`",
+      "`3 0 null undefined`",
+      "`3 0 3 3`"
+    ],
+    "answer": 0,
+    "explanation": "A default value is used only when the argument is missing or `undefined`. `0` and `null` are real values and pass through unchanged, although both are falsy."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "What does this snippet log?\n```js\nconst squad = [{ pts: 1 }, { pts: 2 }];\nconst shallow = squad.slice();\nconst fresh = squad.map((p) => ({ ...p }));\nshallow[0].pts = 10;\nfresh[1].pts = 20;\nshallow.push({ pts: 3 });\nconsole.log(squad[0].pts, squad[1].pts, squad.length);\n```",
+    "options": [
+      "`10 20 2`",
+      "`10 2 3`",
+      "`1 2 2`",
+      "`10 2 2`"
+    ],
+    "answer": 3,
+    "explanation": "`slice()` makes a new array that holds the same objects, so changing `shallow[0]` changes `squad[0]`, while the push affects only the new array. `fresh` holds copies of the objects, so `squad[1]` is untouched."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this snippet log?\n```js\nconst shop = {\n  city: \"Port\",\n  desk: {\n    city: \"Annex\",\n    where() {\n      return this.city;\n    },\n  },\n};\nconst ask = shop.desk.where;\nconsole.log(shop.desk.where(), ask.call(shop));\n```",
+    "options": [
+      "`Annex Port`",
+      "`Annex undefined`",
+      "`Annex Annex`",
+      "`Port Port`"
+    ],
+    "answer": 0,
+    "explanation": "In `shop.desk.where()` `this` is the object just before the call, `shop.desk`. `ask.call(shop)` runs the same function with `this` set to `shop`."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this code log?\n```js\nconst reading = typeof 42;\nconsole.log(typeof reading, typeof (1 / 0), typeof (\"7\" * 1), typeof (7 + \"\"));\n```",
+    "options": [
+      "`number number number string`",
+      "`string undefined number string`",
+      "`string number number string`",
+      "`string number string string`"
+    ],
+    "answer": 2,
+    "explanation": "`typeof` always returns a string, so `typeof reading` is `\"string\"`. `1 / 0` is `Infinity`, which is a number; `\"7\" * 1` is the number 7; `7 + \"\"` is the string `\"7\"`."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What is logged?\n```js\nlet gauge = \"outer\";\nfunction measure() {\n  try {\n    console.log(gauge);\n  } catch (err) {\n    console.log(err.name);\n  }\n  let gauge = \"inner\";\n}\nmeasure();\n```",
+    "options": [
+      "`undefined`",
+      "`ReferenceError`",
+      "`outer`",
+      "`inner`"
+    ],
+    "answer": 1,
+    "explanation": "The `let gauge` inside the function shadows the outer one for the whole function body. Reading it before its declaration line is reached throws a `ReferenceError` (the temporal dead zone)."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "What does this program log?\n```js\nfunction run() {\n  var pick = 1;\n  function pick() {\n    return 2;\n  }\n  return typeof pick;\n}\nconsole.log(run());\n```",
+    "options": [
+      "`undefined`",
+      "`number`",
+      "Nothing: a SyntaxError is thrown",
+      "`function`"
+    ],
+    "answer": 1,
+    "explanation": "Inside `run`, the function declaration is hoisted first, so `pick` starts as a function. Then the assignment `pick = 1` runs where it stands and replaces the function with a number."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "What does this program log?\n```js\nconst joined = [1, 2] + [3];\nconst product = [4] * [5];\nconsole.log(joined, product, typeof joined);\n```",
+    "options": [
+      "`1,2,3 20 object`",
+      "`6 20 number`",
+      "`1,23 NaN string`",
+      "`1,23 20 string`"
+    ],
+    "answer": 3,
+    "explanation": "`+` turns each array into a string (`\"1,2\"` and `\"3\"`) and joins them into `\"1,23\"`. `*` needs numbers, so `\"4\"` and `\"5\"` become 4 and 5, giving 20."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this program log?\n```js\nfunction vault() {\n  let coins = 5;\n  return {\n    add: (n) => {\n      coins += n;\n    },\n    peek: () => coins,\n  };\n}\nconst safe = vault();\nsafe.add(4);\nsafe.coins = 100;\nconsole.log(safe.peek(), safe.coins);\n```",
+    "options": [
+      "`100 100`",
+      "`9 undefined`",
+      "`9 100`",
+      "`104 100`"
+    ],
+    "answer": 2,
+    "explanation": "`add` and `peek` share the private variable `coins`, which becomes `5 + 4 = 9`. `safe.coins = 100` only creates an unrelated property on the returned object."
+  }
+]

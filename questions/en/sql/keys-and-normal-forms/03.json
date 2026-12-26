@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Relation R(A, B, C, D, E) has only the dependencies A → B and C → D. What is its candidate key?",
+    "options": [
+      "ACD",
+      "AC",
+      "ABCDE",
+      "ACE"
+    ],
+    "answer": 3,
+    "explanation": "A, C and E never appear on the right of any dependency, so all three must be in the key, and ACE gives B and D as well; E is easy to forget because it is in no dependency."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Which of these functional dependencies is trivial?",
+    "options": [
+      "B → AB",
+      "AB → C",
+      "AB → A",
+      "A → B"
+    ],
+    "answer": 2,
+    "explanation": "A dependency is trivial when the right side is part of the left side; A is part of AB, so AB → A always holds."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Relation R(A, B, C, D) has the dependencies AB → CD and C → A. Which attribute is the only non-prime attribute?",
+    "options": [
+      "B",
+      "D",
+      "C",
+      "A"
+    ],
+    "answer": 1,
+    "explanation": "The keys are AB and BC (BC gives A through C → A, then D), so A, B and C are all prime and only D is in no key."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A college table Course(course, teacher, teacher_phone) has one row per course, and teacher → teacher_phone holds. One teacher takes 6 courses. When her phone number changes, how many rows must be updated?",
+    "options": [
+      "7",
+      "6",
+      "1",
+      "12"
+    ],
+    "answer": 1,
+    "explanation": "Her phone number is repeated in each of her 6 course rows, so all 6 must change; this update anomaly is why teacher_phone belongs in a separate Teacher table."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "R(A, B, C) has the functional dependencies AB → C and C → B. What is the highest normal form R is in?",
+    "options": [
+      "2NF",
+      "3NF",
+      "BCNF",
+      "1NF"
+    ],
+    "answer": 1,
+    "explanation": "The candidate keys are AB and AC, so B is a prime attribute and C → B is allowed in 3NF. C is not a superkey, so BCNF fails."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What is the main reason a designer deliberately denormalises some tables?",
+    "options": [
+      "To enforce referential integrity",
+      "To remove update anomalies",
+      "To cut the number of joins in frequent read queries",
+      "To reduce the storage space used"
+    ],
+    "answer": 2,
+    "explanation": "Denormalising adds controlled redundancy so reads need fewer joins; it usually increases storage and the risk of anomalies."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Which statement about primary keys is NOT correct?",
+    "options": [
+      "A table may have several UNIQUE constraints besides its primary key",
+      "A table has at most one primary key",
+      "A primary key may be made of two or more columns",
+      "A primary key column may hold NULL in one row"
+    ],
+    "answer": 3,
+    "explanation": "A primary key is unique and NOT NULL in every row; the other three statements are true."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "In a hospital database, Patient.ward_id refers to Ward.id with ON DELETE SET NULL. A ward with 4 patients is deleted. What happens to those 4 patients?",
+    "options": [
+      "Their rows are deleted too",
+      "Their ward_id keeps the old value",
+      "The delete is refused",
+      "Their rows stay, with ward_id set to NULL"
+    ],
+    "answer": 3,
+    "explanation": "SET NULL keeps the child rows but clears the foreign key value, so the 4 patients remain with ward_id NULL."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A Customer table stores several phone numbers as one comma-separated value in a single Phone column. Which normal form does this design break first?",
+    "options": [
+      "First normal form (1NF)",
+      "Third normal form (3NF)",
+      "Second normal form (2NF)",
+      "Boyce-Codd normal form (BCNF)"
+    ],
+    "answer": 0,
+    "explanation": "1NF requires every column value to be atomic; a list of numbers in one cell breaks it."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A telecom's SIM table uses sim_no as its primary key. What happens if a row is inserted with sim_no NULL?",
+    "options": [
+      "The insert is rejected",
+      "The row is stored with sim_no 0",
+      "The row is stored and sim_no is filled later",
+      "The table's key is dropped"
+    ],
+    "answer": 0,
+    "explanation": "A primary key must be unique and not NULL, so the database refuses the row."
+  }
+]

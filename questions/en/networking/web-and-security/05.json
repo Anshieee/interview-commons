@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Which cookie attribute stops page scripts from reading a session cookie through document.cookie?",
+    "options": [
+      "Expires",
+      "Secure",
+      "SameSite",
+      "HttpOnly"
+    ],
+    "answer": 3,
+    "explanation": "HttpOnly hides the cookie from JavaScript; Secure only limits it to HTTPS and SameSite controls cross-site sending."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A login page builds its SQL query by joining the user's input into the query text, and someone types ' OR '1'='1 as the password. What is the best defence?",
+    "options": [
+      "Serve the page over HTTPS",
+      "Hide the database error messages",
+      "Use parameterised queries (prepared statements)",
+      "Store the passwords as hashes"
+    ],
+    "answer": 2,
+    "explanation": "This is SQL injection; parameterised queries send the input as data, so it can never change the shape of the query."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Typing ' OR '1'='1 into a login form lets an attacker into an office portal. What is the best fix in the server code?",
+    "options": [
+      "Hide the database error messages",
+      "Switch the site to HTTPS",
+      "Use parameterised (prepared) queries",
+      "Check the input only with browser JavaScript"
+    ],
+    "answer": 2,
+    "explanation": "This is SQL injection; parameterised queries keep user input as data so it cannot change the SQL."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "An exam-result API lets each client make 60 requests a minute. A client sends its 61st request in the same minute. Which status code should it get?",
+    "options": [
+      "503 Service Unavailable",
+      "429 Too Many Requests",
+      "403 Forbidden",
+      "400 Bad Request"
+    ],
+    "answer": 1,
+    "explanation": "429 is the code for rate limiting: the client has sent too many requests in a given time."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A SHA-256 hash is written as hexadecimal text. How many hex characters long is it?",
+    "options": [
+      "256",
+      "128",
+      "32",
+      "64"
+    ],
+    "answer": 3,
+    "explanation": "SHA-256 gives 256 bits, and each hex character stands for 4 bits: 256 / 4 = 64 characters."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A POST request to an API successfully creates a new user record. Which status code fits this response best?",
+    "options": [
+      "201 Created",
+      "204 No Content",
+      "200 OK",
+      "202 Accepted"
+    ],
+    "answer": 0,
+    "explanation": "201 Created means the request worked and a new resource was made, usually with its address in the Location header."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A head office signs a document digitally before sending it to a branch. Which keys are used to sign and to check the signature?",
+    "options": [
+      "Sign with the receiver's public key, check with the receiver's private key",
+      "Sign with the sender's public key, check with the sender's private key",
+      "Sign and check with one shared secret key",
+      "Sign with the sender's private key, check with the sender's public key"
+    ],
+    "answer": 3,
+    "explanation": "Only the sender holds the private key, so a signature made with it and checked with the matching public key proves who sent it."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A browser asks for a page it already has cached, and the server replies 304 Not Modified. What does the browser do?",
+    "options": [
+      "Shows its cached copy",
+      "Clears its cache",
+      "Shows an error page",
+      "Downloads the page again"
+    ],
+    "answer": 0,
+    "explanation": "304 means the resource has not changed since the cached version, so the browser reuses its copy without a fresh download."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Which of these HTTP methods is NOT idempotent?",
+    "options": [
+      "PUT",
+      "GET",
+      "POST",
+      "DELETE"
+    ],
+    "answer": 2,
+    "explanation": "Sending the same POST twice can create two records, while repeating PUT, DELETE or GET leaves the server in the same state as doing it once."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Which defence is designed specifically against cross-site request forgery (CSRF)?",
+    "options": [
+      "Hashing passwords with a salt",
+      "A secret per-session token that every state-changing form must send back",
+      "Escaping user output in HTML pages",
+      "Using parameterised SQL queries"
+    ],
+    "answer": 1,
+    "explanation": "CSRF makes a logged-in browser send a forged request; an anti-CSRF token that the attacker cannot read stops the forged request being accepted."
+  }
+]

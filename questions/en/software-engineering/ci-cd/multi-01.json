@@ -1,0 +1,181 @@
+[
+  {
+    "id": 1,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "A pipeline needs a credential to deploy to the cloud. Which of these are sound ways to handle it?",
+    "options": [
+      "Make it available to builds of pull requests from forks",
+      "Write it into the pipeline file, since the repository is private",
+      "Use short-lived tokens issued for each job",
+      "Give it only the permissions the deployment needs",
+      "Keep it in the CI system's secret store and inject it at run time, masked in the logs",
+      "Print it in the build log to help with debugging"
+    ],
+    "answer": [
+      2,
+      3,
+      4
+    ],
+    "explanation": "Secrets belong in a secret store, should expire quickly and should have the least privilege that does the job. A committed or logged secret is readable by anyone with access, and code from a fork can simply print it."
+  },
+  {
+    "id": 2,
+    "kind": "multi",
+    "difficulty": 1,
+    "text": "Which of these are core parts of continuous integration?",
+    "options": [
+      "Every push starts an automated build and test run",
+      "The tests are run by hand once a quarter",
+      "A broken build on the main line is fixed or reverted before other work",
+      "Each developer keeps a private branch for months and merges just before the release",
+      "Developers merge small changes into the shared main line often, at least daily"
+    ],
+    "answer": [
+      0,
+      2,
+      4
+    ],
+    "explanation": "Continuous integration means integrating often, checking every change automatically and keeping the main line working. Long-lived private branches and rare manual testing are what it replaces."
+  },
+  {
+    "id": 3,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "In a blue-green deployment, version 1 runs live in the blue environment and version 2 is installed in an identical green environment. Which statements are right?",
+    "options": [
+      "Users are moved to version 2 a few percent at a time over several days",
+      "Rolling back means pointing the traffic at blue again, as long as blue is kept running",
+      "The release is made by pointing the router or load balancer from blue to green",
+      "Version 1 must be stopped before version 2 can be started",
+      "For a time the team needs about twice the capacity",
+      "If both environments share one database, its schema must work with both versions"
+    ],
+    "answer": [
+      1,
+      2,
+      4,
+      5
+    ],
+    "explanation": "Blue-green keeps two full environments and switches all traffic at once, which makes rollback a second switch. Moving users over gradually is a canary release, and stopping the old version first is a recreate deployment."
+  },
+  {
+    "id": 4,
+    "kind": "multi",
+    "difficulty": 3,
+    "text": "A service runs on 12 instances. A rolling update replaces them in batches with at most 25% unavailable at a time and no extra instances, and each batch takes 4 minutes. Which statements are right?",
+    "options": [
+      "At least 9 instances are serving at every moment",
+      "The whole rollout takes 16 minutes",
+      "At some point during the rollout no instance is serving",
+      "Each batch replaces 3 instances",
+      "The rollout takes 48 minutes",
+      "Old and new versions serve users side by side during the rollout, so they must be compatible"
+    ],
+    "answer": [
+      0,
+      1,
+      3,
+      5
+    ],
+    "explanation": "25% of 12 is 3 instances per batch, so there are 12 / 3 = 4 batches and 4 x 4 = 16 minutes. With 3 out at a time, 9 keep serving, and for most of the rollout both versions are live together."
+  },
+  {
+    "id": 5,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "Which of these practices follow the rule 'build once, deploy the same artifact everywhere'?",
+    "options": [
+      "Differences between environments, such as the database address, are supplied as configuration at deploy time",
+      "The code is rebuilt from source separately for each environment",
+      "The pipeline builds one versioned image and promotes that same image from staging to production",
+      "The artifact is labelled with the commit ID it was built from",
+      "The production database password is baked into the image"
+    ],
+    "answer": [
+      0,
+      2,
+      3
+    ],
+    "explanation": "One artifact, tested and then promoted unchanged, means production runs exactly what was tested. Rebuilding per environment can give different results, and a secret inside the image ties it to one environment and exposes the secret."
+  },
+  {
+    "id": 6,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "In one month a team deployed 40 times. 6 of the deployments caused a failure that had to be fixed, and restoring service after those 6 took 9 hours in total. Which statements are right?",
+    "options": [
+      "The mean time to restore is 90 minutes",
+      "The change failure rate is 15%",
+      "The change failure rate is about 17.6%",
+      "34 deployments caused no failure",
+      "The mean time to restore is 9 hours"
+    ],
+    "answer": [
+      0,
+      1,
+      3
+    ],
+    "explanation": "6 / 40 = 15%, and 9 hours / 6 = 1.5 hours = 90 minutes. The figure 17.6% wrongly divides the 6 failures by the 34 good deployments, and 9 hours is the total, not the mean."
+  },
+  {
+    "id": 7,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "A half-finished redesign of the checkout page is merged to the main branch behind a feature flag that is switched off. Which statements are right?",
+    "options": [
+      "Flags that stay in the code for ever cost nothing",
+      "The flag can later be switched on for a small group of users first",
+      "If the redesign misbehaves once it is on, it can be switched off without a new deployment",
+      "Because of the flag, the new code path needs no testing",
+      "The code can be deployed to production without users seeing the redesign"
+    ],
+    "answer": [
+      1,
+      2,
+      4
+    ],
+    "explanation": "A flag separates deploying code from releasing a feature, which allows gradual exposure and a quick off switch. Old flags pile up as dead branches that must be cleaned out, and both sides of a flag need testing."
+  },
+  {
+    "id": 8,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "A library uses semantic versioning and its current release is 2.4.7. Which of these next version numbers follow the rules for the change described?",
+    "options": [
+      "A change that breaks existing callers: 3.0.0",
+      "A bug fix that stays compatible with existing callers: 3.0.0",
+      "A change that breaks existing callers: 2.5.0",
+      "A bug fix that changes no public behaviour for callers: 2.4.8",
+      "A new feature that stays compatible with existing callers: 2.5.0",
+      "A new feature that stays compatible with existing callers: 2.5.7"
+    ],
+    "answer": [
+      0,
+      3,
+      4
+    ],
+    "explanation": "The version is MAJOR.MINOR.PATCH: compatible fixes raise PATCH, compatible features raise MINOR and reset PATCH to 0, and breaking changes raise MAJOR and reset the others."
+  },
+  {
+    "id": 9,
+    "kind": "multi",
+    "difficulty": 3,
+    "text": "A canary receives 5% of a service's 40,000 requests per minute. The old version's error rate is 0.2%, and the rule is to roll back if the canary's error rate goes above 1%. In one minute the canary returned 30 errors. Which statements are right?",
+    "options": [
+      "The rule does not call for a rollback",
+      "The canary's error rate was 0.075%, well under the limit",
+      "The canary handled 2,000 requests in that minute",
+      "The canary's error rate was 1.5%",
+      "The rule calls for a rollback",
+      "At the old version's rate, about 4 errors would be expected from the canary's requests"
+    ],
+    "answer": [
+      2,
+      3,
+      4,
+      5
+    ],
+    "explanation": "5% of 40,000 is 2,000 requests, and 30 / 2,000 = 1.5%, which is above 1%. The old rate would give 0.2% of 2,000 = 4 errors. The figure 0.075% wrongly divides by all 40,000 requests."
+  }
+]

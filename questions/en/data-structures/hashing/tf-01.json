@@ -1,0 +1,106 @@
+[
+  {
+    "id": 1,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "Linear probing is free of primary clustering, while quadratic probing is the scheme known for it.",
+    "answer": false,
+    "explanation": "It is the other way round. Linear probing builds long runs of filled slots that keep growing (primary clustering); quadratic probing avoids those runs but keys with the same home slot still follow the same probe sequence (secondary clustering)."
+  },
+  {
+    "id": 2,
+    "kind": "tf",
+    "difficulty": 1,
+    "text": "A hash table that uses separate chaining with 8 slots can hold 20 keys, which gives it a load factor of 2.5.",
+    "answer": true,
+    "explanation": "Each slot holds a chain that can grow without limit, so there may be more keys than slots: $20 / 8 = 2.5$."
+  },
+  {
+    "id": 3,
+    "kind": "tf",
+    "difficulty": 1,
+    "text": "For a hash table to work, keys that compare equal must have the same hash value, but keys with the same hash value need not be equal.",
+    "answer": true,
+    "explanation": "Equal keys must lead to the same slot or a lookup would miss them. Different keys sharing a hash value is simply a collision, which every hash table has to handle."
+  },
+  {
+    "id": 4,
+    "kind": "tf",
+    "difficulty": 3,
+    "text": "With double hashing in a table of 10 slots, a key whose step size is 4 can only ever probe 5 different slots.",
+    "answer": true,
+    "explanation": "The probes are $h, h + 4, h + 8, h + 12, \\dots$ taken mod 10, and since 4 and 10 share the factor 2 they cycle through $10 / 2 = 5$ slots. A step size with no common factor with the table size reaches all of them."
+  },
+  {
+    "id": 5,
+    "kind": "tf",
+    "difficulty": 3,
+    "text": "In a table of 8 slots, the quadratic probe sequence $(h + i^2) \\bmod 8$ for $i = 0, 1, 2, \\dots$ eventually visits every slot.",
+    "answer": false,
+    "explanation": "A square leaves a remainder of only 0, 1 or 4 when divided by 8, so the sequence reaches just three slots: $h$, $h + 1$ and $h + 4$."
+  },
+  {
+    "id": 6,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "With $h(k) = k \\bmod 7$ and linear probing in an empty table of 7 slots, inserting 10, 17, 24 and 3 in that order puts the key 3 in slot 6.",
+    "answer": true,
+    "explanation": "All four keys hash to slot 3. They take slots 3, 4 and 5 in turn, so the key 3 probes 3, 4, 5 and settles in slot 6."
+  },
+  {
+    "id": 7,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "In a hash table with separate chaining, keeping the load factor below 1 guarantees that a lookup takes $O(1)$ time in the worst case.",
+    "answer": false,
+    "explanation": "The load factor is only an average. All $n$ keys can still hash to the same slot, and searching that one chain takes $O(n)$ time; $O(1)$ is the expected time under a good hash function."
+  },
+  {
+    "id": 8,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "A table uses $h(k) = k \\bmod m$. When it grows from $m = 8$ to $m = 16$ slots and its keys are rehashed, the key 27 stays at slot index 3.",
+    "answer": false,
+    "explanation": "$27 \\bmod 8 = 3$ but $27 \\bmod 16 = 11$. Growing the table changes the hash function, which is why every key has to be placed again."
+  },
+  {
+    "id": 9,
+    "kind": "tf",
+    "difficulty": 1,
+    "text": "A hash table that uses linear probing with 10 slots can hold 12 keys.",
+    "answer": false,
+    "explanation": "With open addressing every key lives in a slot of the table itself, one key per slot, so 10 slots hold at most 10 keys. The table must grow before more are added."
+  },
+  {
+    "id": 10,
+    "kind": "tf",
+    "difficulty": 3,
+    "text": "This Python code prints `3`, because the three keys have different types.\n```python\na = {1: \"x\", 1.0: \"y\", True: \"z\"}\nprint(len(a))\n```",
+    "answer": false,
+    "explanation": "It prints `1`. `1`, `1.0` and `True` compare equal and so have the same hash, which makes them one and the same key; each later assignment only replaces the value."
+  },
+  {
+    "id": 11,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "In a hash table that uses linear probing, a key can be deleted safely by just marking its slot as empty.",
+    "answer": false,
+    "explanation": "A search stops at the first empty slot, so emptying one in the middle of a run hides the keys that were placed after it. The slot is marked as deleted (a tombstone) instead, or the keys after it are re-inserted."
+  },
+  {
+    "id": 12,
+    "kind": "tf",
+    "difficulty": 1,
+    "text": "In the Python code below, the second line works and the third raises a `TypeError`.\n```python\nd = {}\nd[(1, 2)] = \"a\"\nd[[1, 2]] = \"b\"\n```",
+    "answer": true,
+    "explanation": "A dictionary key must be hashable. A tuple of integers is immutable and hashable; a list can change after it is stored, so Python gives it no hash and refuses it as a key."
+  },
+  {
+    "id": 13,
+    "kind": "tf",
+    "difficulty": 3,
+    "text": "If 23 keys are hashed independently and uniformly at random into 365 slots, the chance that at least two of them share a slot is more than one half.",
+    "answer": true,
+    "explanation": "The chance of no collision is $\\frac{365}{365} \\cdot \\frac{364}{365} \\cdots \\frac{343}{365} \\approx 0.493$, so a collision has probability about 0.507. Collisions turn up long before a table is full."
+  }
+]

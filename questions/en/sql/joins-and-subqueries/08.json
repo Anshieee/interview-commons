@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Tables `sites(id, name)` and `checks(inspector, site_id)`, with one row per inspection; an inspector may inspect the same site many times. Which query lists the inspectors who have inspected every site?",
+    "options": [
+      "`SELECT inspector FROM checks GROUP BY inspector HAVING COUNT(DISTINCT site_id) = (SELECT COUNT(*) FROM sites)`",
+      "`SELECT inspector FROM checks GROUP BY inspector HAVING COUNT(*) = (SELECT COUNT(*) FROM sites)`",
+      "`SELECT inspector FROM checks GROUP BY inspector HAVING COUNT(DISTINCT site_id) = COUNT(*)`",
+      "`SELECT DISTINCT inspector FROM checks WHERE site_id IN (SELECT id FROM sites)`"
+    ],
+    "answer": 0,
+    "explanation": "An inspector has seen every site when the number of different sites inspected equals the number of rows in `sites`. `COUNT(*)` also counts repeat inspections, comparing the two counts with each other only finds inspectors with no repeats, and the `IN` test is true for any inspection."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "In table `agents(id, name, boss_id)` the column `boss_id` holds the `id` of the agent's boss, or NULL for an agent with no boss. Which query shows every agent's name beside the boss's name, keeping the agents who have no boss?",
+    "options": [
+      "`SELECT a.name, b.name FROM agents a LEFT JOIN agents b ON b.id = a.boss_id`",
+      "`SELECT a.name, b.name FROM agents a LEFT JOIN agents b ON b.boss_id = a.id`",
+      "`SELECT a.name, b.name FROM agents a LEFT JOIN agents b ON b.id = a.id`",
+      "`SELECT a.name, b.name FROM agents a JOIN agents b ON b.id = a.boss_id`"
+    ],
+    "answer": 0,
+    "explanation": "The boss is the row whose `id` equals the agent's `boss_id`, and a left join keeps the agents with no boss, showing NULL. An inner join drops them, `b.boss_id = a.id` lists an agent's subordinates instead, and `b.id = a.id` pairs each agent with themselves."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Tables `growers(id, name)` and `deliveries(id, grower_id)`, where every delivery names its grower. Which query lists the growers who have made no delivery at all?",
+    "options": [
+      "`SELECT g.name FROM growers g LEFT JOIN deliveries d ON d.grower_id = g.id AND d.id IS NULL`",
+      "`SELECT g.name FROM growers g LEFT JOIN deliveries d ON d.grower_id = g.id WHERE d.id IS NULL`",
+      "`SELECT g.name FROM growers g LEFT JOIN deliveries d ON d.grower_id <> g.id`",
+      "`SELECT g.name FROM growers g JOIN deliveries d ON d.grower_id = g.id WHERE d.id IS NULL`"
+    ],
+    "answer": 1,
+    "explanation": "The left join keeps every grower and fills the delivery columns with NULL where there is no match, so `d.id IS NULL` picks the growers without deliveries. An inner join has no such rows, and with `d.id IS NULL` inside the `ON` clause no delivery can match, so every grower is returned."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Table `films(id, title, minutes)`. Which query returns the titles of the films that run longer than the average length of all the films?",
+    "options": [
+      "`SELECT title FROM films WHERE minutes > AVG(minutes)`",
+      "`SELECT title FROM films WHERE minutes > (SELECT MAX(minutes) FROM films)`",
+      "`SELECT title FROM films WHERE minutes > (SELECT AVG(minutes) FROM films)`",
+      "`SELECT title, AVG(minutes) FROM films GROUP BY title`"
+    ],
+    "answer": 2,
+    "explanation": "An aggregate cannot be used in `WHERE`, so the average is worked out in a subquery and each row is compared with it. Grouping by title only shows each film's own length, and no film is longer than the maximum."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Tables `consignments(id)` and `boxes(consignment_id, shipped)`, where `shipped` is 1 or 0 and every consignment has at least one box. Which query lists the consignments in which every box has been shipped?",
+    "options": [
+      "`SELECT c.id FROM consignments c WHERE c.id NOT IN (SELECT consignment_id FROM boxes WHERE shipped = 1)`",
+      "`SELECT c.id FROM consignments c WHERE NOT EXISTS (SELECT 1 FROM boxes b WHERE b.consignment_id = c.id AND b.shipped = 0)`",
+      "`SELECT c.id FROM consignments c WHERE EXISTS (SELECT 1 FROM boxes b WHERE b.consignment_id = c.id AND b.shipped = 1)`",
+      "`SELECT c.id FROM consignments c WHERE NOT EXISTS (SELECT 1 FROM boxes b WHERE b.shipped = 0)`"
+    ],
+    "answer": 1,
+    "explanation": "Every box shipped means that no unshipped box exists for the consignment, which is the `NOT EXISTS` test linked by `consignment_id`. `EXISTS` with `shipped = 1` accepts a consignment with only one box shipped, the unlinked subquery fails as soon as any box anywhere is unshipped, and the `NOT IN` version returns the consignments with nothing shipped."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Table `payments(id, paid_on, amount)` has many payments on each date. Which query returns the largest total taken on any single date?",
+    "options": [
+      "`SELECT MAX(amount) FROM payments GROUP BY paid_on`",
+      "`SELECT SUM(amount) FROM payments GROUP BY paid_on`",
+      "`SELECT MAX(amount) FROM payments`",
+      "`SELECT MAX(day_total) FROM (SELECT SUM(amount) AS day_total FROM payments GROUP BY paid_on) t`"
+    ],
+    "answer": 3,
+    "explanation": "The inner query totals each date, and the outer query takes the largest of those totals. `MAX(amount)` with `GROUP BY paid_on` returns the largest single payment of each date, `MAX(amount)` alone is the largest single payment of all, and the grouped `SUM` alone returns the total of every date."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Tables `warehouses(id, label)` and `pallets(id, warehouse_id)`; some warehouses hold no pallets. Which query returns every warehouse, the empty ones included, beside the `id` of each pallet it holds?",
+    "options": [
+      "`SELECT w.label, p.id FROM warehouses w JOIN pallets p ON p.warehouse_id = w.id`",
+      "`SELECT w.label, p.id FROM pallets p LEFT JOIN warehouses w ON p.warehouse_id = w.id`",
+      "`SELECT w.label, p.id FROM warehouses w LEFT JOIN pallets p ON p.warehouse_id = w.id`",
+      "`SELECT w.label, p.id FROM warehouses w LEFT JOIN pallets p ON p.id = w.id`"
+    ],
+    "answer": 2,
+    "explanation": "A left join keeps every row of the table on its left, here `warehouses`, with NULL for a warehouse that has no pallet. An inner join drops the empty warehouses, starting the left join from `pallets` keeps every pallet instead, and `p.id = w.id` compares unrelated ids."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Tables `classes(room, slot, subject)` and `repairs(room, slot)`; a repair blocks one room for one time slot. Which query lists the subjects of the classes that are timetabled in a room during a slot when that same room is under repair?",
+    "options": [
+      "`SELECT c.subject FROM classes c JOIN repairs r ON r.room = c.room`",
+      "`SELECT c.subject FROM classes c JOIN repairs r ON r.room = c.room OR r.slot = c.slot`",
+      "`SELECT subject FROM classes WHERE room IN (SELECT room FROM repairs) AND slot IN (SELECT slot FROM repairs)`",
+      "`SELECT c.subject FROM classes c JOIN repairs r ON r.room = c.room AND r.slot = c.slot`"
+    ],
+    "answer": 3,
+    "explanation": "A class is affected only when one repair row has both its room and its slot, so both columns go in the same `ON` clause with `AND`. Matching the room alone ignores the slot, `OR` accepts either, and two separate `IN` tests can take the room from one repair and the slot from another."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Tables `tenants(id, name)` and `flats(no, tenant_id)`, where `tenant_id` is NULL while a flat stands empty. Which query lists the tenants who rent no flat, and still works when some flats are empty?",
+    "options": [
+      "`SELECT name FROM tenants t WHERE NOT EXISTS (SELECT 1 FROM flats f WHERE f.tenant_id = t.id)`",
+      "`SELECT name FROM tenants t WHERE EXISTS (SELECT 1 FROM flats f WHERE f.tenant_id <> t.id)`",
+      "`SELECT name FROM tenants WHERE id IN (SELECT tenant_id FROM flats WHERE tenant_id IS NULL)`",
+      "`SELECT name FROM tenants WHERE id NOT IN (SELECT tenant_id FROM flats)`"
+    ],
+    "answer": 0,
+    "explanation": "`NOT EXISTS` only asks whether a matching flat exists, so the NULLs do no harm. `NOT IN` against a list that contains NULL is never true and returns no rows, and `EXISTS` with `<>` accepts any tenant as long as somebody else rents a flat."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Tables `depts(id, name)` and `clerks(id, dept_id, pay)`; some departments have no clerks. Which query shows every department with its total pay, giving 0 for a department with no clerks?",
+    "options": [
+      "`SELECT d.name, SUM(c.pay) FROM depts d LEFT JOIN clerks c ON c.dept_id = d.id GROUP BY d.id, d.name`",
+      "`SELECT d.name, COALESCE(SUM(c.pay), 0) FROM depts d JOIN clerks c ON c.dept_id = d.id GROUP BY d.id, d.name`",
+      "`SELECT d.name, COALESCE(SUM(c.pay), 0) FROM clerks c LEFT JOIN depts d ON c.dept_id = d.id GROUP BY d.id, d.name`",
+      "`SELECT d.name, COALESCE(SUM(c.pay), 0) FROM depts d LEFT JOIN clerks c ON c.dept_id = d.id GROUP BY d.id, d.name`"
+    ],
+    "answer": 3,
+    "explanation": "The left join from `depts` keeps a department with no clerks, and `COALESCE` turns its NULL sum into 0. Without `COALESCE` that department shows NULL, and an inner join, or a left join that starts from `clerks`, drops it."
+  }
+]

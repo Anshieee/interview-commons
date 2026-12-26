@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "What is printed when this code runs?\n```python\nimport json\n\ndoc = json.loads('{\"n\": 3, \"x\": 3.0, \"s\": \"3\", \"list\": [1, 2], \"flag\": false}')\nkinds = [type(v).__name__ for v in doc.values()]\nprint(kinds, doc[\"n\"] == doc[\"x\"], doc[\"n\"] == doc[\"s\"])\n```",
+    "options": [
+      "`['int', 'float', 'str', 'list', 'bool'] True False`",
+      "`['int', 'int', 'str', 'list', 'bool'] True False`",
+      "`['float', 'float', 'str', 'list', 'bool'] True False`",
+      "`['int', 'float', 'str', 'tuple', 'bool'] True False`"
+    ],
+    "answer": 0,
+    "explanation": "A JSON number with no fraction or exponent becomes an `int`, one with a decimal point becomes a `float`, an array becomes a list and `false` becomes `False`. 3 equals 3.0 in Python, but a number never equals a string."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "What does this print?\n```python\nmenu = {\"soup\": 4, \"rice\": 3, \"tea\": 1}\nmenu[\"rice\"] = 5\nmenu[\"cake\"] = 6\ndel menu[\"soup\"]\nmenu[\"soup\"] = 2\nprint(list(menu))\n```",
+    "options": [
+      "`['soup', 'rice', 'tea', 'cake']`",
+      "`['cake', 'rice', 'soup', 'tea']`",
+      "`['tea', 'rice', 'cake', 'soup']`",
+      "`['rice', 'tea', 'cake', 'soup']`"
+    ],
+    "answer": 3,
+    "explanation": "Assigning to an existing key keeps its position, a new key goes to the end, and a key that is deleted and then added again counts as new. So the order is rice, tea, cake, soup."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What is the output of this program?\n```python\ncfg = {\"mode\": \"fast\"}\na = cfg.setdefault(\"mode\", \"slow\")\nb = cfg.setdefault(\"depth\", 3)\nc = cfg.get(\"width\", 80)\nprint(a, b, c, cfg)\n```",
+    "options": [
+      "`slow 3 80 {'mode': 'slow', 'depth': 3}`",
+      "`fast 3 80 {'mode': 'fast', 'depth': 3}`",
+      "`fast None 80 {'mode': 'fast', 'depth': 3}`",
+      "`fast 3 80 {'mode': 'fast', 'depth': 3, 'width': 80}`"
+    ],
+    "answer": 1,
+    "explanation": "`setdefault` returns the existing value when the key is present; otherwise it stores the default and returns it, so `depth` is added. `get` only returns its default and never changes the dictionary."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this print?\n```python\nname = \"Mia\"\ndelta = 4\nprint(f\"{name!r} {delta:+d} {-delta:+d} {delta=} {name!r:*>7}\")\n```",
+    "options": [
+      "`'Mia' +4 -4 4 **'Mia'`",
+      "`Mia +4 -4 delta=4 ****Mia`",
+      "`'Mia' +4 -4 delta=4 **'Mia'`",
+      "`'Mia' 4 -4 delta=4 **'Mia'`"
+    ],
+    "answer": 2,
+    "explanation": "`!r` uses `repr`, which keeps the quotes, `+d` always shows a sign, and `{delta=}` prints the text of the expression followed by its value. In the last field the repr `'Mia'`, five characters long, is right-aligned in seven with `*`."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this print?\n```python\nfrom collections import defaultdict\n\nlinks = defaultdict(set)\nfor a, b in [(\"x\", \"y\"), (\"y\", \"z\"), (\"x\", \"y\"), (\"z\", \"x\")]:\n    links[a].add(b)\n    links[b].add(a)\nprint(len(links[\"x\"]), sorted(links[\"y\"]), len(links))\n```",
+    "options": [
+      "`2 ['x', 'z'] 3`",
+      "`3 ['x', 'z'] 3`",
+      "`2 ['x', 'z'] 4`",
+      "`1 ['z'] 3`"
+    ],
+    "answer": 0,
+    "explanation": "Each pair is recorded in both directions, and a set ignores the repeated pair. `x` is linked to y and z, `y` to x and z, and `z` to y and x, so there are three keys."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What happens when this code runs?\n```python\nfrom dataclasses import dataclass\n\n@dataclass\nclass Team:\n    name: str\n    members: list = []\n\na = Team(\"red\")\nprint(a.members)\n```",
+    "options": [
+      "It raises `TypeError` at the call `Team(\"red\")`",
+      "It prints `[]`, and every `Team` object shares that one list",
+      "It prints `[]`, and every `Team` object gets a new list of its own",
+      "It raises `ValueError` while the class is being defined"
+    ],
+    "answer": 3,
+    "explanation": "A dataclass refuses a list, dictionary or set as a plain default and raises `ValueError` while the class is being created, because one object would be shared by every instance. The fix is `field(default_factory=list)`."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this print?\n```python\nwords = [\"fig\", \"apple\", \"kiwi\", \"date\", \"plum\", \"yam\"]\nranked = sorted(words, key=lambda w: (-len(w), w))\nprint(ranked)\n```",
+    "options": [
+      "`['fig', 'yam', 'date', 'kiwi', 'plum', 'apple']`",
+      "`['apple', 'kiwi', 'date', 'plum', 'fig', 'yam']`",
+      "`['apple', 'date', 'kiwi', 'plum', 'fig', 'yam']`",
+      "`['apple', 'plum', 'kiwi', 'date', 'yam', 'fig']`"
+    ],
+    "answer": 2,
+    "explanation": "The negated length puts longer words first, and the second part of the key puts words of equal length in alphabetical order. `apple` (5 letters) leads, then date, kiwi, plum, then fig and yam."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "What does this print?\n```python\nfrom dataclasses import dataclass, field\n\n@dataclass(order=True)\nclass Ticket:\n    priority: int\n    title: str = field(compare=False)\n\nqueue = [Ticket(2, \"b\"), Ticket(1, \"z\"), Ticket(2, \"a\"), Ticket(1, \"c\")]\nqueue.sort()\nprint([t.title for t in queue], Ticket(3, \"x\") == Ticket(3, \"y\"))\n```",
+    "options": [
+      "`['z', 'c', 'b', 'a'] False`",
+      "`['z', 'c', 'b', 'a'] True`",
+      "`['c', 'z', 'a', 'b'] True`",
+      "`['c', 'z', 'a', 'b'] False`"
+    ],
+    "answer": 1,
+    "explanation": "`order=True` compares instances field by field, and `compare=False` leaves `title` out, so only `priority` counts. The stable sort keeps z before c and b before a, and two tickets with priority 3 are equal."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this print?\n```python\nimport json\n\nrecord = {\"name\": \"Ola\", \"skills\": {\"sql\", \"go\"}}\ntry:\n    out = json.dumps(record)\nexcept TypeError:\n    out = json.dumps(record, default=sorted)\nprint(out)\n```",
+    "options": [
+      "`{\"name\": \"Ola\", \"skills\": \"['go', 'sql']\"}`",
+      "`{\"name\": \"Ola\", \"skills\": {\"go\", \"sql\"}}`",
+      "`{\"name\": \"Ola\", \"skills\": [\"go\", \"sql\"]}`",
+      "Nothing: the second call raises `TypeError` as well"
+    ],
+    "answer": 2,
+    "explanation": "A set cannot be written as JSON, so the first call raises `TypeError`. In the second call `default=sorted` is called with the set and returns a sorted list, which is written as an array."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What is printed when this code runs?\n```python\nfrom dataclasses import dataclass, field\n\n@dataclass\nclass Cart:\n    owner: str\n    items: list = field(default_factory=list)\n\nx = Cart(\"Hana\")\ny = Cart(\"Idris\")\nx.items.append(\"pen\")\ny.items += [\"ink\", \"cap\"]\nprint(len(x.items), len(y.items), x.items is y.items)\n```",
+    "options": [
+      "`1 2 False`",
+      "`3 2 False`",
+      "`1 2 True`",
+      "`3 3 True`"
+    ],
+    "answer": 0,
+    "explanation": "`default_factory=list` calls `list()` for every new instance, so the two carts have separate lists: one item in `x` and two in `y`."
+  }
+]

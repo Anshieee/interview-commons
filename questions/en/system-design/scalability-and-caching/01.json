@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A new thumbnail is requested by users through 40 CDN edge locations. Each location has its own cache, there is no shared tier between them, and nothing expires. At least how many times is the origin asked for the thumbnail?",
+    "options": [
+      "40",
+      "80",
+      "1",
+      "0"
+    ],
+    "answer": 0,
+    "explanation": "An edge location can serve only what is in its own cache, so each of the 40 must fetch the thumbnail once. A shared middle tier between the edges and the origin is what brings this number down."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A service keeps one bit for each of 8 billion user ids, to mark whether the id has been seen. About how much memory does this bitmap need?",
+    "options": [
+      "About 64 GB",
+      "About 1 GB",
+      "About 8 GB",
+      "About 125 MB"
+    ],
+    "answer": 1,
+    "explanation": "8 billion bits / 8 = 1 billion bytes, which is about 1 GB."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "One image is requested 1,000,000 times through a single CDN edge. Each request carries one of 50,000 different `?ref=` values, and the CDN treats every different query string as a different cache entry. Nothing expires. At least how many times is the origin asked for the image?",
+    "options": [
+      "50,000 times",
+      "20 times",
+      "Once",
+      "1,000,000 times"
+    ],
+    "answer": 0,
+    "explanation": "Each of the 50,000 distinct URLs is its own cache key and must be fetched once before it can be served from the edge. Leaving the `ref` value out of the cache key would bring this down to one fetch."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A cache cluster has 4 nodes numbered 0 to 3 and stores each key on node `hash mod 4`. On which node is a key whose hash is 58?",
+    "options": [
+      "Node 1",
+      "Node 3",
+      "Node 0",
+      "Node 2"
+    ],
+    "answer": 3,
+    "explanation": "58 = 14 × 4 + 2, so the remainder is 2 and the key is on node 2."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A ring has the whole-number positions 0 to 99, and a key belongs to the first node at or after its position, clockwise with wrap-around. Three nodes sit at 10, 20 and 30, with no virtual nodes. If keys are spread evenly over the 100 positions, what share of the keys does the node at 10 hold?",
+    "options": [
+      "70%",
+      "33%",
+      "80%",
+      "10%"
+    ],
+    "answer": 2,
+    "explanation": "The node at 10 owns positions 31 to 99 (69 of them) and 0 to 10 (11 of them), 80 in all, so 80% of the keys. The nodes at 20 and 30 own 10 positions each, which is the unevenness that virtual nodes are meant to smooth out."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A site gets 50,000 requests per second. 85% are for static files that go through a CDN whose hit ratio is 96%; the other 15% are dynamic and always reach the origin. How many requests per second reach the origin?",
+    "options": [
+      "7,500",
+      "9,500",
+      "9,200",
+      "1,700"
+    ],
+    "answer": 2,
+    "explanation": "The dynamic 15% is 7,500 requests per second. Of the 42,500 static requests, the 4% that miss at the CDN are 1,700, so the origin sees 7,500 + 1,700 = 9,200."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A service receives 43.2 million requests per day, spread evenly. About how many requests per second is that?",
+    "options": [
+      "500",
+      "1,800",
+      "5,000",
+      "30,000"
+    ],
+    "answer": 0,
+    "explanation": "A day has 24 × 3,600 = 86,400 seconds, and 43,200,000 / 86,400 = 500 requests per second."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "An LRU cache has room for 3 keys; both `get` and `put` count as a use, and a `get` that misses stores nothing. The calls, in order, are: put a1, put a2, put a3, get a1, put a4, get a2, get a3, put a5, get a1, get a4. Which of the `get` calls miss?",
+    "options": [
+      "`get a2` and `get a3`",
+      "Only `get a2`",
+      "`get a2`, the second `get a1` and `get a4`",
+      "`get a2` and the second `get a1`"
+    ],
+    "answer": 3,
+    "explanation": "The first `get a1` saves a1, so `put a4` evicts a2 and `get a2` misses. After `get a3`, a1 is the least recently used, so `put a5` evicts it and the second `get a1` misses; a3 and a4 are still there."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A workload needs 64 CPU cores. One 64-core machine costs USD 9,000 a month. An 8-core machine costs USD 700 a month, and the team would run one extra 8-core machine so that losing a machine does not cut capacity. Which choice is cheaper each month, and by how much?",
+    "options": [
+      "The small machines, by USD 8,300",
+      "The small machines, by USD 2,700",
+      "The small machines, by USD 3,400",
+      "The large machine, by USD 2,700"
+    ],
+    "answer": 1,
+    "explanation": "64 cores need 8 small machines, plus 1 spare makes 9: 9 × 700 = USD 6,300. That is 9,000 − 6,300 = USD 2,700 less than the large machine."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A cache of customer records holds 3 entries and evicts the least recently used. Starting empty, records are requested in this order: 17, 23, 31, 17, 42, 23, 58. Every record that is missing is loaded and stored. Which records are in the cache at the end?",
+    "options": [
+      "17, 23 and 58",
+      "17, 42 and 58",
+      "23, 42 and 58",
+      "31, 42 and 58"
+    ],
+    "answer": 2,
+    "explanation": "After 17, 23, 31 and a hit on 17, storing 42 evicts 23. Record 23 is then missing, so it is loaded again and evicts 31, and 58 evicts 17, leaving 42, 23 and 58."
+  }
+]

@@ -1,0 +1,72 @@
+[
+  {
+    "id": 1,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "How does layer caching work when building a Docker image, and how should you order a Dockerfile?",
+    "explanation": "Each instruction in a Dockerfile creates a layer, and Docker reuses a cached layer if that instruction and everything before it are unchanged. As soon as one layer changes, every layer after it must be rebuilt. So instructions that change rarely, such as installing system packages and copying the dependency list then installing dependencies, should come before copying the application source code, which changes on every commit. If you copy all the source first, any one-line code change forces a full reinstall of dependencies and builds become slow."
+  },
+  {
+    "id": 2,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "During a short database slowdown, the load balancer marked every API server unhealthy and the whole site went down. The health check queries the database. What was the design mistake?",
+    "explanation": "The health check depended on a shared resource, so when the database became slow every server failed the check at the same moment, and the load balancer removed all of them, turning a partial slowdown into a total outage. A health check used for routing should mostly answer whether this particular instance can work, for example that the process is running and not stuck. It is useful to separate liveness, which decides whether to restart a process, from readiness, which decides whether to send it traffic, and neither should fail just because a shared dependency is slow. Problems with the database should be handled by timeouts, error responses and alerts, not by pulling every server out. Health checks should also be cheap and have sensible timeouts."
+  },
+  {
+    "id": 3,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "Your users are spread across Asia and Europe. How would you choose between one region with a CDN and a full multi-region deployment?",
+    "explanation": "One region with a CDN keeps the database and all writes in one place, which is simple and consistent, while the CDN serves static files and cacheable pages from nearby edge servers. Users far away still pay a long round trip, perhaps 150 to 250 milliseconds, on every dynamic API call and write. A multi-region deployment puts servers, and usually database copies, in each region, so most requests stay local and the system survives losing a whole region. The cost is large: data replication across regions, conflict handling or routing users to a home region, and roughly double the infrastructure and operations work. I would start with one region plus a CDN and move to multi-region only when latency, legal data rules or uptime targets really demand it."
+  },
+  {
+    "id": 4,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Users upload private documents such as citizenship scans that only they and staff may view. Should the app serve the files through its own server or give out signed storage URLs, and what are the trade-offs?",
+    "explanation": "Streaming every file through the app server lets you check permissions on every access and log it, but it uses the server's bandwidth and connections and makes it a bottleneck. Signed URLs let the app check permission once and then hand out a link that lets the client download straight from private object storage, which scales much better. The cost is that anyone holding the link can use it until it expires, so the expiry should be short, a few minutes, and the links should never be cached publicly or written to logs. In both designs the storage bucket itself must stay private. For sensitive documents I would use signed URLs with short expiry and still log each time a link is issued."
+  },
+  {
+    "id": 5,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "A small team of three developers must host a web app and an API. Would you choose managed Kubernetes or a platform-as-a-service, and why?",
+    "explanation": "For a team of three I would usually start with a platform-as-a-service, where you push code or an image and the platform handles servers, scaling, TLS and deploys. That lets the team spend its time on the product instead of on cluster upgrades, networking and monitoring. Managed Kubernetes gives more control and portability and suits many services with complex needs, but even the managed version requires real knowledge to run safely. The trade-off is that a PaaS can cost more per unit of compute at large scale and limits what you can customise. A sensible plan is to start on a PaaS and move when the limits are actually reached."
+  },
+  {
+    "id": 6,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "After a deploy, your pods show ImagePullBackOff. What are the usual causes?",
+    "explanation": "ImagePullBackOff means the node tried to download the container image and failed, and it is now waiting longer between retries. The most common cause is a wrong image name or a tag that was never pushed, often a typo or a build that failed before the push. Another is that the registry is private and the cluster has no valid pull secret, or the credentials have expired. Less often, the node cannot reach the registry because of network rules or rate limits on a public registry. kubectl describe pod shows the exact error message from the pull, which points to which of these it is."
+  },
+  {
+    "id": 7,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "What is the difference between Terraform and Ansible, and would you use one or both?",
+    "explanation": "Terraform is mainly a provisioning tool: you declare the infrastructure you want, such as networks, servers, databases and DNS records, and it compares that with its state file and creates, changes or deletes resources to match. Ansible is mainly a configuration management tool: it connects to existing machines over SSH and runs ordered tasks, such as installing packages, writing config files and restarting services. Terraform is declarative and tracks what it created, while Ansible runs steps and relies on each task being written so that running it twice is safe. Many teams use both, with Terraform creating the servers and Ansible configuring them. With containers and immutable images, much of the Ansible part disappears, because software is baked into the image instead of installed on a running server."
+  },
+  {
+    "id": 8,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "A new pod in Kubernetes stays in the Pending state and never starts. How do you find out why?",
+    "explanation": "Pending means the pod has been accepted but its containers are not running yet. A pod that never leaves Pending has usually not been placed on any node by the scheduler, although a pod that is scheduled but still pulling a large image also shows Pending for a while. Running kubectl describe pod shows the events at the bottom, which usually state the reason directly. Common scheduling reasons are that no node has enough free CPU or memory for the pod's requests, that a node selector, affinity rule or taint excludes every node, or that a persistent volume claim cannot be bound. The fix depends on the cause: lower requests that are set too high, add nodes or let the cluster autoscaler add them, or correct the label or storage class. Looking at events first saves a lot of guessing."
+  },
+  {
+    "id": 9,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "Your app connects to a database at localhost and works on your laptop, but inside a Docker container it cannot connect. Why?",
+    "explanation": "Inside a container, localhost means the container itself, not your laptop, so the app is looking for a database in its own isolated network namespace where none exists. If the database runs as another container in Docker Compose, the app should use the service name, such as db, as the host name, because Compose provides DNS for that. If the database runs on the host machine, Docker Desktop provides a special name, host.docker.internal, that points to the host. The address should come from an environment variable rather than being hard-coded, so each environment can set it. It is also worth checking that the database listens on a network address and not only on its own loopback."
+  },
+  {
+    "id": 10,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "How do containers keep data that must survive a restart, such as a database's files?",
+    "explanation": "A container's own writable layer is temporary and is lost when the container is removed, so persistent data must live outside it. Volumes are storage managed by the container platform and mounted into the container at a path, and they survive container restarts and replacements. A bind mount maps a folder on the host machine into the container, which is handy in development for live code changes. A common mistake is running a database in a container without a volume, then losing all the data when the container is recreated during an upgrade."
+  }
+]

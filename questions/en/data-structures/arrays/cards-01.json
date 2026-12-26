@@ -1,0 +1,65 @@
+[
+  {
+    "id": 1,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "A Python program stores ten million true or false flags in a list and uses far more memory than expected. Why, and what would you use instead?",
+    "explanation": "A Python list stores a pointer of 8 bytes in each slot, even though True and False are shared objects, so ten million flags take about 80 MB. A bytearray stores one byte per flag, about 10 MB, and a bitset stores one bit per flag, about 1.25 MB, which is 64 times less than the list. A bitset is easy to build from an integer array with shifts and masks, or with a library such as bitarray, and it also lets you combine sets with fast bitwise operations. The cost is a little more work per access, and updating single bits from several threads needs care because neighbouring flags share a word. In Java the same choice is between a boolean array, which uses a byte per flag, and java.util.BitSet."
+  },
+  {
+    "id": 2,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "How would you answer many queries asking for the sum of values inside a rectangle of a fixed two-dimensional grid?",
+    "explanation": "I would build a 2D prefix-sum table where P[i][j] holds the sum of all cells in rows above i and columns left of j, with an extra row and column of zeros to avoid edge cases. Each entry is computed as the cell value plus the entry above plus the entry to the left minus the entry diagonally above-left, which was counted twice. The sum of rows r1 to r2 and columns c1 to c2 is then P[r2+1][c2+1] minus P[r1][c2+1] minus P[r2+1][c1] plus P[r1][c1]: you subtract the strip above and the strip to the left, and add back the corner that was subtracted twice. Building takes O(rows times columns) once, and every query becomes O(1) instead of O(area). The things to watch are off-by-one errors and overflow, since the totals can exceed a 32-bit integer for large grids."
+  },
+  {
+    "id": 3,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "How would you count the number of contiguous subarrays whose sum equals a given value k, when the array may contain negative numbers?",
+    "explanation": "Walk through the array keeping a running prefix sum, and store in a hash map how many times each prefix sum has appeared so far, starting with the sum 0 seen once. At each position, if the current prefix sum minus k has been seen before, every earlier occurrence marks the start of a subarray ending here whose sum is k, so add that count to the answer. This runs in O(n) time with O(n) extra space. A sliding window does not work here, because with negative numbers the window sum does not grow or shrink predictably as you move its ends."
+  },
+  {
+    "id": 4,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "Why does reading an array element by its index take constant time?",
+    "explanation": "An array keeps its elements in one contiguous block of memory, and every element has the same size. So the address of element i is simply the base address plus i times the element size, which the machine works out with one multiplication and one addition. That makes access O(1) no matter how long the array is. A linked list cannot do this, because it has to follow pointers from the head, which costs O(n) to reach the i-th node."
+  },
+  {
+    "id": 5,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "A recommendation system holds ratings from 100,000 users on 100,000 products in a two-dimensional array, but almost all cells are zero and it does not fit in memory. How should it be stored?",
+    "explanation": "A full matrix has ten billion cells, which is 80 GB as doubles, even if users have rated only a few products each. A sparse format stores only the non-zero cells. While building, a dictionary keyed by the user and product pair is convenient. For fast computing, the compressed sparse row format keeps three arrays: the values, the column index of each value, and where each row starts. Ten million ratings then take about 120 MB, and reading one user's ratings is a single contiguous slice. The cost is that random updates are slow in compressed form and reading by column needs the transposed form, so you pick the layout that matches the access pattern."
+  },
+  {
+    "id": 6,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Given an array, how would you build an output array where each position holds the product of all the other elements, without using division?",
+    "explanation": "Do two passes. In the first pass from left to right, store in each position the product of all elements before it. In the second pass from right to left, keep a running product of the elements after the current position and multiply it into the stored value. That gives O(n) time and, apart from the output array, only O(1) extra space. Avoiding division matters because the array may contain a zero, and dividing a total product by an element would then fail or give wrong answers."
+  },
+  {
+    "id": 7,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "Explain the two-pointer technique to a junior using the problem of removing duplicates from a sorted array in place.",
+    "explanation": "Because the array is sorted, equal values sit next to each other, so you only need to compare each value with the last kept one. You use a slow pointer that marks where the next unique value should be written and a fast pointer that scans every element. When the fast pointer finds a value different from the one just before the slow pointer, you copy it to the slow position and move slow forward. For 1, 1, 2, 3, 3 the array becomes 1, 2, 3 at the front and the function returns 3 as the new length. This is O(n) time and O(1) extra space, compared with building a new list or using a set, which costs O(n) memory."
+  },
+  {
+    "id": 8,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "How would you find the contiguous subarray with the largest sum?",
+    "explanation": "I would use Kadane's algorithm. Walking through the array, I keep the best sum of a subarray that ends at the current position: it is either the current element alone or the current element added to the previous best ending sum, whichever is larger. I also keep the overall best seen so far. This takes one pass, O(n) time and O(1) space, compared with O(n^2) for checking every pair of start and end. A common pitfall is starting the best value at zero, which gives a wrong answer when every element is negative; it should start at the first element."
+  },
+  {
+    "id": 9,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "You have a fixed array and must answer many queries asking for the sum of elements from index i to index j. How would you make each query fast?",
+    "explanation": "Build a prefix-sum array once, where prefix[k] holds the sum of the first k elements. This takes O(n) time and O(n) extra space. After that, the sum from i to j is just prefix[j + 1] minus prefix[i], which is O(1) per query instead of O(n) for adding the elements each time. The trade-off is that the trick suits a fixed array; if elements keep changing, every update would force the prefix sums to be rebuilt, and a structure such as a Fenwick tree or segment tree fits better."
+  }
+]

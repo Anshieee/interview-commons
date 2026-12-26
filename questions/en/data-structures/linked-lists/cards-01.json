@@ -1,0 +1,58 @@
+[
+  {
+    "id": 1,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "How do you merge two sorted linked lists into one sorted list?",
+    "explanation": "Create a dummy head node and a tail pointer, then repeatedly compare the front nodes of the two lists, attach the smaller one to the tail and move forward in that list. When one list runs out, attach the rest of the other list in one step, since it is already sorted. This takes O(m + n) time, and because it only relinks existing nodes it needs O(1) extra space. The dummy node is the useful trick: without it you need special code for choosing the first node of the result. This is also the merge step of merge sort on linked lists."
+  },
+  {
+    "id": 2,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "How would you remove the n-th node from the end of a singly linked list in one pass?",
+    "explanation": "Use two pointers with a gap of n nodes between them. Move the first pointer n steps ahead, then move both together until the first one reaches the last node; the second pointer is now just before the node to remove, so you link around it. This is O(length) time and O(1) space. The usual pitfall is when the node to remove is the head itself; starting both pointers at a dummy node placed before the head handles that case without extra checks."
+  },
+  {
+    "id": 3,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "How would you detect a cycle in a linked list, and why does the two-pointer method work?",
+    "explanation": "The simple method stores every visited node in a hash set and reports a cycle if a node appears twice, which is O(n) time and O(n) extra space. Floyd's method uses a slow pointer that moves one step and a fast pointer that moves two steps at a time. If there is no cycle, the fast pointer reaches the end. If there is a cycle, once both are inside it the fast pointer gains one node on the slow one every step, so the gap shrinks by one each time and they must meet. That gives O(n) time with O(1) extra space. I would test an empty list, a single node pointing to itself, and a list whose last node points back to the head."
+  },
+  {
+    "id": 4,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "You are given only a pointer to a node in a singly linked list, not the head. How can you delete that node?",
+    "explanation": "You cannot reach the previous node, so copy the value of the next node into the current node and then unlink the next node by pointing the current node past it. The effect is that the current node's value disappears from the list in O(1) time. The trick fails for the last node, because there is no next node to copy from. It also means a different physical node is freed, which can surprise other code that holds a reference to that next node."
+  },
+  {
+    "id": 5,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "When you reverse a singly linked list in an interview, how do you explain and test the pointer changes?",
+    "explanation": "I keep three references: previous, starting as null, current, starting at the head, and next, which I save before changing any link. In each step I save current's next, point current back to previous, then move previous and current forward by one. I explain that saving next first is essential, because once I redirect the link I lose the rest of the list. When the loop ends, previous is the new head. I trace it on a list of three nodes, then check an empty list and a single node, and I state that it runs in O(n) time with O(1) extra space."
+  },
+  {
+    "id": 6,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "Explain to a junior developer what a dummy head node is in linked list code, and why it helps.",
+    "explanation": "A dummy head, or sentinel, is an extra node placed before the real first node that holds no real data. Its purpose is that every real node now has a node before it, so the code never needs a special case for an empty list or for changing the head. For example, to remove every node with value 7 from the list 7, 7, 3, without a dummy you need extra code to skip the leading 7s and move the head, but with a dummy you start a previous pointer at the dummy, run one simple loop, and return dummy.next at the end. The same trick keeps the code short when merging two sorted lists, where the tail of the result starts at the dummy. The cost is a single extra node, so it is almost always worth it."
+  },
+  {
+    "id": 7,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "Two singly linked lists join at some node and share their tail after that. How would you find the node where they meet?",
+    "explanation": "One way is to find both lengths, advance the pointer in the longer list by the difference, and then move both pointers together until they point to the same node. A neater way uses two pointers that each walk their own list and, on reaching the end, jump to the head of the other list; after at most m + n steps they arrive at the meeting node together, or both become null if the lists never meet. Both approaches take O(m + n) time and O(1) extra space, while a hash set of visited nodes also works but needs O(m) memory. The comparison must be of node identity, not of the values stored, since two different nodes can hold equal values."
+  },
+  {
+    "id": 8,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Both an array and a linked list can be scanned in O(n). Why is scanning a linked list often much slower in practice?",
+    "explanation": "Big-O ignores how memory is laid out. Array elements sit next to each other, so when the processor loads one element into its cache it brings its neighbours too, and the hardware can prefetch the next block. Linked list nodes can be scattered across memory, so following each pointer may cause a cache miss that costs far more than the arithmetic itself. Each node also carries pointer overhead, so less useful data fits in the cache. That is why arrays or dynamic arrays are usually the default choice unless you need cheap insertion and removal in the middle."
+  }
+]

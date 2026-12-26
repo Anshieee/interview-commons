@@ -1,0 +1,9 @@
+[
+  {
+    "id": 1,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "A program stores prices as floating-point keys in a hash map, and a lookup for 0.3 fails even though the map was filled with values computed as 0.1 + 0.2. Why, and what is the fix?",
+    "explanation": "Most decimal fractions cannot be stored exactly in binary floating point, so 0.1 + 0.2 gives 0.30000000000000004, which is a different number from 0.3. A hash map compares keys exactly, so the two values have different hashes and are not equal, and the lookup misses. NaN is even worse as a key in some languages, because it is not equal to itself. The fix is to avoid floats as keys: store money as an integer number of cents, use a decimal type, or round to a fixed number of places and use that as the key. The same problem appears when you test floats with == anywhere, not only in hash maps."
+  }
+]

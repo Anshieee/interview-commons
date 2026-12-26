@@ -1,0 +1,66 @@
+[
+  {
+    "id": 1,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "After a crash, a journaling file system can recover by replaying its log instead of checking every structure on the disk.",
+    "answer": true,
+    "explanation": "Changes are recorded in the log before they are applied. Recovery completes the logged operations that were committed and ignores the unfinished ones, which takes time in proportion to the log, not the disk."
+  },
+  {
+    "id": 2,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "When `write()` returns successfully, the data is guaranteed to be on the disk already.",
+    "answer": false,
+    "explanation": "The data has normally been copied only into the kernel's cache in memory and is written to disk later. A call such as `fsync` is needed to force it onto the disk."
+  },
+  {
+    "id": 3,
+    "kind": "tf",
+    "difficulty": 1,
+    "text": "Renaming a file within the same directory makes the file system copy the file's data blocks to a new place.",
+    "answer": false,
+    "explanation": "A rename changes only the directory entry. The inode and the data blocks stay where they are, which is why renaming a huge file is as quick as renaming a tiny one."
+  },
+  {
+    "id": 4,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "A hard link cannot point to a file on a different file system, because it refers to an inode number that has meaning only inside one file system.",
+    "answer": true,
+    "explanation": "A hard link is a directory entry holding an inode number, and each file system numbers its own inodes. A symbolic link stores a path, so it can cross file systems."
+  },
+  {
+    "id": 5,
+    "kind": "tf",
+    "difficulty": 3,
+    "text": "With 4 KiB blocks and 4-byte block pointers, an inode holding 12 direct pointers and one single-indirect pointer can map at most 1036 data blocks.",
+    "answer": true,
+    "explanation": "The indirect block holds $4096 \\div 4 = 1024$ pointers. Together with the 12 direct pointers that is $12 + 1024 = 1036$ data blocks."
+  },
+  {
+    "id": 6,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "A journaling file system guarantees that no data written shortly before a crash is ever lost.",
+    "answer": false,
+    "explanation": "Journaling keeps the file system's structures consistent after a crash. Writes that had not yet reached the disk when the crash came are still lost."
+  },
+  {
+    "id": 7,
+    "kind": "tf",
+    "difficulty": 3,
+    "text": "A sparse file can report a size in bytes much larger than the disk space it actually occupies.",
+    "answer": true,
+    "explanation": "Blocks that were never written are not allocated and read back as zeros. The size counts the whole range up to the last byte, while disk usage counts only the blocks that exist."
+  },
+  {
+    "id": 8,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "Removing one hard link to a file frees the file's data blocks, even if another hard link to it remains.",
+    "answer": false,
+    "explanation": "Removing a link only deletes one name and lowers the inode's link count. The blocks are freed when the count reaches zero and no process has the file open."
+  }
+]

@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "This binary search looks for 39 in a sorted list of 15 values. What does it print?\n```python\nxs = list(range(3, 48, 3))   # 3, 6, 9, ..., 45\nlo, hi, steps = 0, len(xs) - 1, 0\nwhile lo <= hi:\n    steps += 1\n    mid = (lo + hi) // 2\n    if xs[mid] == 39:\n        break\n    if xs[mid] < 39:\n        lo = mid + 1\n    else:\n        hi = mid - 1\nprint(steps)\n```",
+    "options": [
+      "13",
+      "4",
+      "3",
+      "2"
+    ],
+    "answer": 1,
+    "explanation": "The loop probes index 7 (value 24), then 11 (36), then 13 (42) and finally 12 (39), so its body runs 4 times."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "What does this print?\n```python\ncount = 0\nfor i in range(6):\n    for j in range(4):\n        count += 1\n    count += 1\nprint(count)\n```",
+    "options": [
+      "24",
+      "10",
+      "25",
+      "30"
+    ],
+    "answer": 3,
+    "explanation": "The inner line runs 6 × 4 = 24 times and the extra line once per outer pass, 6 times: 24 + 6 = 30."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Here the outer counter is multiplied by 3 on each pass. What is printed?\n```python\nn = 81\ncount = 0\ni = 1\nwhile i < n:\n    for j in range(n):\n        count += 1\n    i *= 3\nprint(count)\n```",
+    "options": [
+      "324",
+      "243",
+      "405",
+      "6561"
+    ],
+    "answer": 0,
+    "explanation": "i takes the values 1, 3, 9 and 27; at 81 the test `i < n` fails. The inner loop of 81 steps therefore runs 4 times: 4 × 81 = 324."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "How many times does the line `count += 1` run in this program?\n```python\ncount = 0\nfor i in range(10):\n    for j in range(i, 10):\n        count += 1\nprint(count)\n```",
+    "options": [
+      "45",
+      "55",
+      "50",
+      "100"
+    ],
+    "answer": 1,
+    "explanation": "For i = 0 the inner loop runs 10 times, then 9, then 8, and so on down to 1: 10 + 9 + ... + 1 = 55."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A routine scans its whole input once and then calls itself on one half of it, throwing the other half away: $T(n) = T(n/2) + n$. What is its running time?",
+    "options": [
+      "$O(n \\log n)$",
+      "$O(n)$",
+      "$O(\\log n)$",
+      "$O(n^2)$"
+    ],
+    "answer": 1,
+    "explanation": "The work is $n + n/2 + n/4 + \\dots$, which stays below $2n$. There is only one call per level, unlike merge sort's two."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A recurrence is defined by $T(1) = 1$ and $T(n) = 2T(n/2) + n$ for larger powers of two. What is the exact value of $T(16)$?",
+    "options": [
+      "64",
+      "96",
+      "80",
+      "48"
+    ],
+    "answer": 2,
+    "explanation": "T(2) = 4, T(4) = 12, T(8) = 32 and T(16) = 2 × 32 + 16 = 80, which agrees with the closed form $n \\log_2 n + n$."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "The outer loop below halves `i` on every pass. What value is printed at the end?\n```python\ncount = 0\ni = 64\nwhile i > 0:\n    for j in range(i):\n        count += 1\n    i //= 2\nprint(count)\n```",
+    "options": [
+      "384",
+      "127",
+      "448",
+      "64"
+    ],
+    "answer": 1,
+    "explanation": "The inner loop runs 64 + 32 + 16 + 8 + 4 + 2 + 1 = 127 times. The outer loop makes 7 passes, but the passes shrink, so the total stays under twice the starting value."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Solve the recurrence $T(n) = 2T(n/4) + \\sqrt{n}$.",
+    "options": [
+      "$O(n)$",
+      "$O(\\sqrt{n})$",
+      "$O(n \\log n)$",
+      "$O(\\sqrt{n} \\log n)$"
+    ],
+    "answer": 3,
+    "explanation": "$n^{\\log_4 2} = \\sqrt{n}$ is the same size as the extra work, so each of the $\\log_4 n$ levels of the recursion tree costs about $\\sqrt{n}$, giving $\\sqrt{n} \\log n$ in total."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Three loops are nested so that `i < j < k` always holds. What does the program print?\n```python\ncount = 0\nfor i in range(8):\n    for j in range(i + 1, 8):\n        for k in range(j + 1, 8):\n            count += 1\nprint(count)\n```",
+    "options": [
+      "336",
+      "84",
+      "56",
+      "512"
+    ],
+    "answer": 2,
+    "explanation": "Each run of the innermost line corresponds to one way of choosing three different values i < j < k from the 8 values 0 to 7: C(8, 3) = 56."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A recurrence has $T(1) = 1$ and $T(n) = T(n/2) + 1$. What is $T(1024)$?",
+    "options": [
+      "11",
+      "512",
+      "10",
+      "1024"
+    ],
+    "answer": 0,
+    "explanation": "Halving 1024 down to 1 takes 10 steps, and each step adds 1 to T(1) = 1, so T(1024) = 11."
+  }
+]

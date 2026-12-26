@@ -1,0 +1,128 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Nodes have `val` and `next`.\n```python\ndef show(node):\n    if node is None:\n        return\n    print(node.val, end=\" \")\n    show(node.next.next if node.next else None)\n    print(node.val, end=\" \")\n```\nWhat does `show(head)` print for 1 -> 2 -> 3 -> 4 -> 5?",
+    "options": [
+      "1 3 5",
+      "5 3 1 1 3 5",
+      "1 2 3 4 5 5 4 3 2 1",
+      "1 3 5 5 3 1"
+    ],
+    "answer": 3,
+    "explanation": "Each call prints its value, recurses two nodes ahead, and prints its value again on the way back. The calls visit 1, 3 and 5, so the output is 1 3 5 going down and 5 3 1 coming back."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A list has 9 nodes, and the `next` pointer of the 9th node points to the 4th node. How many nodes are on the cycle?",
+    "options": [
+      "9",
+      "6",
+      "4",
+      "5"
+    ],
+    "answer": 1,
+    "explanation": "The cycle is made of nodes 4, 5, 6, 7, 8 and 9: 9 - 4 + 1 = 6 nodes. Nodes 1 to 3 only lead into it."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "The list 1 -> 2 -> 3 -> 4 -> 5 -> 6 -> 7 -> 8 is reversed in groups of 3 nodes, and a final group with fewer than 3 nodes is left as it is. What is the result?",
+    "options": [
+      "1 -> 2 -> 3 -> 6 -> 5 -> 4 -> 7 -> 8",
+      "8 -> 7 -> 6 -> 5 -> 4 -> 3 -> 2 -> 1",
+      "3 -> 2 -> 1 -> 6 -> 5 -> 4 -> 7 -> 8",
+      "3 -> 2 -> 1 -> 6 -> 5 -> 4 -> 8 -> 7"
+    ],
+    "answer": 2,
+    "explanation": "The groups are 1 2 3, 4 5 6 and 7 8. The first two are reversed to 3 2 1 and 6 5 4; the last has only two nodes and stays 7 8."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Two sorted lists, 1 -> 4 -> 9 and 2 -> 3 -> 10 -> 12, are merged by repeatedly comparing their front nodes and moving the smaller one to the result. When one list runs out, the rest of the other is attached with no more comparing. How many comparisons are made?",
+    "options": [
+      "7",
+      "5",
+      "6",
+      "4"
+    ],
+    "answer": 1,
+    "explanation": "The comparisons are 1 with 2, 4 with 2, 4 with 3, 4 with 10 and 9 with 10. After the fifth, the first list is empty and 10 -> 12 is attached as it is."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A cache holding at most 3 keys keeps them in a doubly linked list with the most recently used key at the head; a miss on a full cache removes the tail before adding the new key at the head. Starting empty, keys are requested in the order A, B, C, A, D, B. What is the list from head to tail at the end?",
+    "options": [
+      "B, A, D",
+      "B, D, A",
+      "B, D, C",
+      "D, C, B"
+    ],
+    "answer": 1,
+    "explanation": "After A, B, C the list is C, B, A, and the hit on A makes it A, C, B. D evicts the tail B, giving D, A, C. B is then a miss that evicts C, giving B, D, A."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "`Node(v, nxt)` makes a node with value `v` whose `next` is `nxt`.\n```python\ndef cut(head, n):\n    dummy = Node(0, head)\n    lead = trail = dummy\n    for _ in range(n):\n        lead = lead.next\n    while lead.next:\n        lead = lead.next\n        trail = trail.next\n    trail.next = trail.next.next\n    return dummy.next\n```\nWhat does `cut(head, 3)` return for 7 -> 1 -> 8 -> 2 -> 9?",
+    "options": [
+      "7 -> 8 -> 2 -> 9",
+      "7 -> 1 -> 8 -> 2",
+      "7 -> 1 -> 8 -> 9",
+      "7 -> 1 -> 2 -> 9"
+    ],
+    "answer": 3,
+    "explanation": "`lead` starts 3 nodes ahead of `trail`. When `lead` reaches the last node, `trail` is on the node just before the 3rd node from the end, so 8 is unlinked."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Zanele writes this to insert `new` right after `node` in a doubly linked list whose nodes have `prev` and `next`.\n```python\ndef insert_after(node, new):\n    node.next = new\n    new.prev = node\n    new.next = node.next\n    if new.next:\n        new.next.prev = new\n```\nThe list is A <-> B, and she calls `insert_after(A, X)`. What is true afterwards?",
+    "options": [
+      "`X.next` is X itself, and B can no longer be reached from A by following `next`",
+      "`X.next` is `None`, so the list simply ends at X",
+      "`A.next` is still B, so X is never linked in",
+      "The list is A <-> X <-> B, as intended"
+    ],
+    "answer": 0,
+    "explanation": "`node.next` is overwritten with X before it is read, so `new.next = node.next` makes X point to itself and the link to B is lost. The old `node.next` must be saved, or copied into `new.next`, first."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "`Node(v, nxt)` makes a node with value `v` whose `next` is `nxt`.\n```python\nhead = None\nfor v in [3, 1, 4, 1, 5]:\n    head = Node(v, head)\n    if v % 2 == 0:\n        head = head.next\n```\nWhat are the values from `head` onward after the loop?",
+    "options": [
+      "5 -> 1 -> 1 -> 3",
+      "5 -> 1 -> 3",
+      "3 -> 1 -> 1 -> 5",
+      "5 -> 1 -> 4 -> 1 -> 3"
+    ],
+    "answer": 0,
+    "explanation": "Each value becomes the new head, so the list is built in reverse. The even value 4 is added and at once skipped by `head = head.next`, so it never stays in the list."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "```c\nstruct Node { int val; struct Node *next; };\n\nint count(struct Node *p) {\n    int c = 0;\n    while (p != NULL && p->val != 0) {\n        c++;\n        p = p->next;\n    }\n    return c;\n}\n```\nWhat does `count` return when `p` points to the first node of 30 -> 50 -> 0 -> 20?",
+    "options": [
+      "4",
+      "0",
+      "3",
+      "2"
+    ],
+    "answer": 3,
+    "explanation": "The loop counts 30 and 50 and then stops at the node holding 0, because of the test `p->val != 0`. The node holding 20 is never reached."
+  }
+]

@@ -1,0 +1,106 @@
+[
+  {
+    "id": 1,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "If an inorder traversal of a binary tree with distinct keys lists them in ascending order, the tree satisfies the binary search tree property.",
+    "answer": true,
+    "explanation": "Inorder lists a node's whole left subtree before the node and its whole right subtree after it. If that list is ascending, everything on the left is smaller and everything on the right is larger, at every node."
+  },
+  {
+    "id": 2,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "A binary tree is a binary search tree whenever every node's key is larger than its left child's key and smaller than its right child's key.",
+    "answer": false,
+    "explanation": "The rule must hold for whole subtrees, not just children. A root 10 with left child 5, where 5 has right child 12, passes every parent-child test, yet 12 sits in the left subtree of 10."
+  },
+  {
+    "id": 3,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "In a binary min-heap stored in an array, the largest key always sits in the last array position.",
+    "answer": false,
+    "explanation": "The largest key is at some leaf, but any leaf will do. The array 1, 9, 2 is a valid min-heap with its largest key in the middle."
+  },
+  {
+    "id": 4,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "Inserting the keys 1, 2, 3, ..., 1000 in that order into an empty binary search tree that does no rebalancing gives a tree whose height is about 10.",
+    "answer": false,
+    "explanation": "Each new key is larger than all before it, so it becomes the right child of the previous one. The tree is a chain of height 999; a height near 10 needs a balanced tree."
+  },
+  {
+    "id": 5,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "The preorder and postorder traversals of a binary tree, taken together, always determine the tree uniquely.",
+    "answer": false,
+    "explanation": "A root A with only a left child B and a root A with only a right child B both give preorder A B and postorder B A. An inorder traversal is needed to tell left from right."
+  },
+  {
+    "id": 6,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "A binary max-heap returns its largest key in $O(1)$ time, but finding its smallest key takes $\\Theta(n)$ time in the worst case.",
+    "answer": true,
+    "explanation": "The smallest key must be at a leaf, but the heap keeps no order among its leaves, and about half of the $n$ nodes are leaves. All of them have to be looked at."
+  },
+  {
+    "id": 7,
+    "kind": "tf",
+    "difficulty": 3,
+    "text": "When a binary search tree node with two children is deleted by putting its inorder successor in its place, that successor may itself have a left child.",
+    "answer": false,
+    "explanation": "The inorder successor is the leftmost node of the right subtree. If it had a left child, that child would be further left, so the successor has at most a right child and is easy to unlink."
+  },
+  {
+    "id": 8,
+    "kind": "tf",
+    "difficulty": 3,
+    "text": "An AVL tree that holds 7 keys can have a height of 3, counting the edges on the longest path from the root to a leaf.",
+    "answer": true,
+    "explanation": "The fewest nodes an AVL tree of height $h$ can have is $N(h) = N(h-1) + N(h-2) + 1$ with $N(0) = 1$ and $N(1) = 2$, giving $N(2) = 4$ and $N(3) = 7$."
+  },
+  {
+    "id": 9,
+    "kind": "tf",
+    "difficulty": 1,
+    "text": "A binary tree with 40 nodes has exactly 40 edges.",
+    "answer": false,
+    "explanation": "Every node except the root has exactly one edge to its parent, so a tree with 40 nodes has $40 - 1 = 39$ edges."
+  },
+  {
+    "id": 10,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "A complete binary tree with 100 nodes has height 6, counting edges from the root to the deepest leaf.",
+    "answer": true,
+    "explanation": "Levels 0 to 5 hold $1 + 2 + 4 + 8 + 16 + 32 = 63$ nodes, and the remaining 37 fit on level 6, which has room for 64."
+  },
+  {
+    "id": 11,
+    "kind": "tf",
+    "difficulty": 1,
+    "text": "Any array sorted in ascending order is already a valid binary min-heap.",
+    "answer": true,
+    "explanation": "A parent always sits at a smaller index than its children, and in a sorted array a smaller index means a key that is no larger. So every parent is at most its children."
+  },
+  {
+    "id": 12,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "In a binary heap of 10 items stored in an array with the root at index 0, the items at indices 5 to 9 are exactly the leaves.",
+    "answer": true,
+    "explanation": "The left child of index $i$ is at $2i + 1$, which is within the array only for $i \\le 4$. So indices 0 to 4 have children and indices 5 to 9 have none."
+  },
+  {
+    "id": 13,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "A binary tree in which every node has either no children or two children, and which has 20 leaves, has exactly 19 internal nodes.",
+    "answer": true,
+    "explanation": "With $i$ internal nodes there are $2i$ child links, and every node but the root hangs from one: $2i = (i + 20) - 1$, so $i = 19$."
+  }
+]

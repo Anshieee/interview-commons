@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Under an `<h2>`, Aroha needs a sub-heading and picks `<h5>` because it looks small enough. What is the better choice?",
+    "options": [
+      "Use a `<p>` with `font-weight: bold`",
+      "Keep `<h5>`: the number only sets the size",
+      "Use another `<h2>` with a smaller `font-size`",
+      "Use `<h3>` and set its size with CSS"
+    ],
+    "answer": 3,
+    "explanation": "Heading levels describe the outline of the page, which screen-reader users move through, so the next level down from `<h2>` is `<h3>`. How large it looks is a matter for CSS."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Yuki presses Send without typing anything. What is sent for `city`?\n```html\n<form action=\"/trip\" method=\"get\">\n  <input type=\"text\" name=\"city\" placeholder=\"Paris\">\n  <button>Send</button>\n</form>\n```",
+    "options": [
+      "Nothing: the browser refuses to send the form",
+      "Nothing: the field is left out of the request",
+      "An empty value: `city=`",
+      "`city=Paris`"
+    ],
+    "answer": 2,
+    "explanation": "A placeholder is only a hint shown in an empty field; it is never the field's value. The field has a name and an empty value, so `city=` is sent, and without `required` nothing stops the form."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "How many `<header>` elements may one valid HTML page contain?",
+    "options": [
+      "Exactly one, as the first child of `<body>`",
+      "Several: for example one for the page and one inside each `<article>`",
+      "None, if the page already has a `<nav>`",
+      "At most two: one in `<head>` and one in `<body>`"
+    ],
+    "answer": 1,
+    "explanation": "`<header>` holds introductory content for its nearest section, so the page, an `<article>` and a `<section>` may each have their own. It is unrelated to `<head>`, which holds metadata."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "How wide is the content area of `.panel`?\n```css\n.panel {\n  box-sizing: border-box;\n  width: 300px;\n  padding: 25px;\n  border: 5px solid gray;\n}\n```",
+    "options": [
+      "300px",
+      "250px",
+      "240px",
+      "360px"
+    ],
+    "answer": 2,
+    "explanation": "With `border-box` the 300px includes padding and border, so the content gets 300 − 2 × 25 − 2 × 5 = 240px."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What is the specificity of the selector `ul#menu li.active a:hover`, written as (IDs, classes and pseudo-classes, element types)?",
+    "options": [
+      "(1,1,4)",
+      "(1,2,3)",
+      "(0,3,3)",
+      "(1,1,3)"
+    ],
+    "answer": 1,
+    "explanation": "There is one ID (`#menu`), two in the middle group (`.active` and the pseudo-class `:hover`) and three element types (`ul`, `li`, `a`)."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "The two links are inline, and there is no space between their tags. How wide is the horizontal gap between 'One' and 'Two'?\n```html\n<nav><a href=\"/a\">One</a><a href=\"/b\">Two</a></nav>\n```\n```css\na { margin: 20px; }\n```",
+    "options": [
+      "10px",
+      "20px",
+      "40px",
+      "0"
+    ],
+    "answer": 2,
+    "explanation": "Horizontal margins never collapse, so the right margin of the first link and the left margin of the second add up: 20 + 20 = 40px."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "What line height does the `h2` get?\n```html\n<div class=\"post\">\n  <h2>Sale</h2>\n</div>\n```\n```css\n.post { font-size: 20px; line-height: 150%; }\n.post h2 { font-size: 40px; }\n```",
+    "options": [
+      "30px",
+      "40px",
+      "45px",
+      "60px"
+    ],
+    "answer": 0,
+    "explanation": "A percentage `line-height` is worked out on `.post` (150% of 20px = 30px) and that fixed length is what children inherit. The unitless `line-height: 1.5` would be inherited as a factor and give 60px."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "The browser's default font size is 16px. How large is the `h1` text?\n```css\nhtml { font-size: 62.5%; }\nh1 { font-size: 2.4rem; }\n```",
+    "options": [
+      "15px",
+      "38.4px",
+      "10px",
+      "24px"
+    ],
+    "answer": 3,
+    "explanation": "62.5% of 16px makes the root font size 10px, and `rem` is measured against the root: 2.4 × 10 = 24px."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "`.col` is a block in a container 1000px wide. What width does it end up with?\n```css\n.col {\n  width: 80%;\n  max-width: 600px;\n  min-width: 700px;\n}\n```",
+    "options": [
+      "800px",
+      "600px",
+      "650px",
+      "700px"
+    ],
+    "answer": 3,
+    "explanation": "80% gives 800px, `max-width` cuts that to 600px, and then `min-width` raises it to 700px. When the two limits conflict, `min-width` wins."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "What colour is `.title` in a viewport 1000px wide?\n```css\n.title { color: black; }\n@media (min-width: 900px) { .title { color: red; } }\n@media (min-width: 500px) { .title { color: blue; } }\n```",
+    "options": [
+      "blue",
+      "black",
+      "It differs from one browser to another",
+      "red"
+    ],
+    "answer": 0,
+    "explanation": "Both media queries match at 1000px. A media query adds nothing to specificity, so among the three equal `.title` rules the last one wins: blue. Writing the wider breakpoint last would fix it."
+  }
+]

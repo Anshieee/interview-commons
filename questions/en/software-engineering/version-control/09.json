@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "The stash list holds exactly one entry. Kwame runs `git stash apply`, and it applies cleanly. How many entries are in the stash list now?",
+    "options": [
+      "None: the list is emptied whenever the working tree changes",
+      "None: `apply` removes the entry it used",
+      "Two: `apply` saves a copy of the entry",
+      "One: `apply` leaves the entry in the list"
+    ],
+    "answer": 3,
+    "explanation": "`git stash apply` reapplies the changes and keeps the entry. `git stash pop` is the form that also removes it."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A teammate deleted the branch `old-ui` on the server. Carlos still sees `origin/old-ui` in `git branch -r`, and he also has his own local branch `old-ui`. He runs `git fetch --prune`. What is removed?",
+    "options": [
+      "His local branch `old-ui` only",
+      "Nothing: `--prune` only compresses stored objects",
+      "Both `origin/old-ui` and his local branch `old-ui`",
+      "The remote-tracking branch `origin/old-ui` only; his local branch `old-ui` stays"
+    ],
+    "answer": 3,
+    "explanation": "`--prune` deletes remote-tracking branches whose branch no longer exists on the server. Local branches are never deleted by a fetch."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "On `main`, Leilani merged `feature` by mistake and pushed the merge commit M. Its first parent is the old tip of `main` and its second parent is the tip of `feature`. She runs `git revert -m 1 M`. What does `-m 1` tell Git?",
+    "options": [
+      "To revert only the first commit of `feature`",
+      "To keep what came in from `feature` and undo the commits that were on `main`",
+      "To treat the first parent as the line to keep, so that the new commit undoes what came in from `feature`",
+      "To delete M and move `main` back to its first parent"
+    ],
+    "answer": 2,
+    "explanation": "A merge has two parents, so Git must be told which side is the mainline. With `-m 1` the difference between M and its first parent is reversed in a new commit; nothing is deleted."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "The branch `docs` was merged into `main` once (commit M, with parents C and E), and work went on in both branches afterwards:\n```text\nA---B---C---M---G  main\n     \\     /\n      D---E---F  docs\n```\nIf `docs` is merged into `main` a second time now, which commit does Git use as the common ancestor?",
+    "options": [
+      "C",
+      "M",
+      "E",
+      "B"
+    ],
+    "answer": 2,
+    "explanation": "The common ancestor is the newest commit reachable from both tips. F reaches E, D, B and A; G reaches all of those too, through M, so E is chosen and only F is new work to merge."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Tariq has staged his change to `core.c` and has an unstaged change to `util.c`. To run the tests against exactly what he is about to commit, he runs `git stash --keep-index`. What does the working tree contain now?",
+    "options": [
+      "The change to `util.c` only; the staged change is put away",
+      "Both changes; `--keep-index` stashes nothing",
+      "The staged change to `core.c` only; the change to `util.c` is put away",
+      "Neither change; both files are as in the last commit"
+    ],
+    "answer": 2,
+    "explanation": "`--keep-index` stashes the changes but leaves whatever is in the index in place. The working tree then shows exactly what is staged."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "`settings.local` was committed long ago. Today Priya adds the line `settings.local` to `.gitignore`, commits that, and then edits `settings.local`. What does `git status` report?",
+    "options": [
+      "`settings.local` as modified",
+      "Nothing: the file is ignored from now on",
+      "`settings.local` as untracked",
+      "`settings.local` as deleted"
+    ],
+    "answer": 0,
+    "explanation": "Ignore rules apply only to files that Git does not track yet. A file that is already tracked keeps being tracked, and its changes keep showing, until it is removed from the index."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "With Git's default settings, Kofi creates a branch from his local `main` with `git switch -c audit`, commits once, and runs a plain `git push`. What happens?",
+    "options": [
+      "Git stops with a message that `audit` has no upstream branch and suggests `git push --set-upstream origin audit`",
+      "Git pushes every local branch to the server",
+      "Git pushes the commit to `main` on the server, because `audit` was created from `main`",
+      "Git creates `audit` on the server and sets it as the upstream"
+    ],
+    "answer": 0,
+    "explanation": "A branch created from a local branch has no upstream. By default a plain `git push` needs one, so Git stops and shows the command that pushes and sets it."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "On `main`, `git merge redesign` stops with a conflict in `style.css`. Sina wants the whole file exactly as it is on `redesign`. Which commands resolve the conflict that way?",
+    "options": [
+      "`git restore --staged style.css`, then `git commit`",
+      "`git checkout --theirs style.css`, then `git add style.css`",
+      "`git checkout --ours style.css`, then `git add style.css`",
+      "`git merge --abort`, then `git add style.css`"
+    ],
+    "answer": 1,
+    "explanation": "In a merge, \"theirs\" is the branch being merged in, here `redesign`, and \"ours\" is the branch checked out. The chosen version must then be staged to mark the file as resolved."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "```text\nA---B---E  main\n     \\\n      C---D  report\n```\nOn `main`, Sofia runs `git merge --ff-only report`. What happens?",
+    "options": [
+      "Git creates a merge commit with parents E and D",
+      "Git drops E and moves `main` to D",
+      "Git replays C and D on top of E and moves `main` to the last of them",
+      "Git refuses and changes nothing, because `main` has a commit (E) that `report` does not contain"
+    ],
+    "answer": 3,
+    "explanation": "A fast-forward is only possible when the current branch is an ancestor of the other one. Here E makes the histories diverge, and `--ff-only` tells Git to stop in that case instead of making a merge commit."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Ana wrote and committed E on the branch `labs`. Later Jamal cherry-picks E onto `main`, which creates the commit E'. By default, which of these is the same in E and E'?",
+    "options": [
+      "The commit hash",
+      "The author and the commit message",
+      "The parent commit",
+      "The committer"
+    ],
+    "answer": 1,
+    "explanation": "Cherry-pick copies the change, the message and the author. E' has a different parent, and Jamal is its committer, so its hash is different too."
+  }
+]

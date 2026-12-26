@@ -1,0 +1,128 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Event delegation puts one listener on a parent instead of one on every child. Which behaviour of DOM events makes that work?",
+    "options": [
+      "An event fired on a child bubbles up through its ancestors",
+      "A listener on a parent is copied to every child that is added later",
+      "A child element cannot have listeners of its own",
+      "An event is always delivered to the nearest element that has an id"
+    ],
+    "answer": 0,
+    "explanation": "A click on a child bubbles to the parent, where one listener can inspect `event.target` to see which child was clicked. Nothing is copied to the children."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this code log?\n```html\n<div id=\"hero\" level=\"3\" title=\"Ada\"></div>\n```\n```js\nconst hero = document.getElementById('hero');\nconsole.log(hero.title, hero.level, hero.getAttribute('level'));\n```",
+    "options": [
+      "`Ada 3 3`",
+      "`Ada undefined 3`",
+      "`Ada undefined null`",
+      "`undefined undefined 3`"
+    ],
+    "answer": 1,
+    "explanation": "Only standard attributes such as `title` get a matching property. The made-up attribute `level` exists in the markup, so `getAttribute` finds it, but the element has no `level` property."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "The page contains `<ol id=\"steps\"><li>Mix</li></ol>`. What does this code log?\n```js\nconst list = document.querySelector('#steps');\nlist.firstElementChild.addEventListener('click', () => console.log('mix'));\nlist.innerHTML += '<li>Bake</li>';\nlist.firstElementChild.click();\nconsole.log(list.children.length);\n```",
+    "options": [
+      "`mix`, then `2`",
+      "Only `1`",
+      "`mix`, then `1`",
+      "Only `2`"
+    ],
+    "answer": 3,
+    "explanation": "`innerHTML +=` reads the markup as a string and builds every child again from it. The new first `<li>` is a different element with no listener, so the click logs nothing; the list now has two items."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "What does this code log?\n```html\n<article>\n  <h2>Title</h2>\n  <p>one</p>\n  <p>two</p>\n</article>\n```\n```js\nconst q = (s) => document.querySelector(s)?.textContent;\nconsole.log(q('p:nth-child(2)'), q('p:nth-of-type(2)'), q('p:nth-child(1)'));\n```",
+    "options": [
+      "`one two one`",
+      "`one two undefined`",
+      "`two two one`",
+      "`two two undefined`"
+    ],
+    "answer": 1,
+    "explanation": "`nth-child` counts all siblings: the second child is the paragraph `one`, and the first child is the `<h2>`, which is not a `<p>`, so nothing matches. `nth-of-type(2)` counts paragraphs only and finds `two`."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "What does this code log?\n```html\n<div id=\"outer\">\n  <p id=\"inner\"><span>hi</span></p>\n</div>\n```\n```js\nconst inner = document.getElementById('inner');\nconsole.log(\n  inner.querySelectorAll('div span').length,\n  inner.querySelectorAll(':scope div span').length\n);\n```",
+    "options": [
+      "`0 1`",
+      "`1 0`",
+      "`1 1`",
+      "`0 0`"
+    ],
+    "answer": 1,
+    "explanation": "The selector is tested against the whole document and only the results are limited to descendants of `inner`, so the span matches `div span` through the outer div. `:scope` ties the selector to `inner`, which has no `<div>` inside it."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "What does passing `true` as the third argument of `addEventListener` do?",
+    "options": [
+      "The listener runs only once and is then removed",
+      "The listener is not allowed to call `preventDefault()`",
+      "The listener runs in the capturing phase, on the way down to the target",
+      "The event stops bubbling after this listener has run"
+    ],
+    "answer": 2,
+    "explanation": "The third argument is the capture flag: `true` registers the listener for the capturing phase. Running once is `{ once: true }` and giving up `preventDefault()` is `{ passive: true }`."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "`field` is inside `row`, and `row` is inside `signup`. Each variable holds the element whose id is its name. What is logged when `field` is clicked?\n```js\nconst chain = [signup, row, field]; // outermost first\nfor (const el of chain) {\n  el.addEventListener('click', () => console.log(el.id + ':c'), true);\n  el.addEventListener('click', () => console.log(el.id + ':b'));\n}\n```",
+    "options": [
+      "`field:c`, `field:b`, `row:c`, `row:b`, `signup:c`, `signup:b`",
+      "`field:c`, `row:c`, `signup:c`, `signup:b`, `row:b`, `field:b`",
+      "`signup:c`, `signup:b`, `row:c`, `row:b`, `field:c`, `field:b`",
+      "`signup:c`, `row:c`, `field:c`, `field:b`, `row:b`, `signup:b`"
+    ],
+    "answer": 3,
+    "explanation": "Capturing listeners run from the outermost ancestor down to the target, then bubbling listeners run from the target back up. So the `:c` logs go outside-in and the `:b` logs go inside-out."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this code log?\n```html\n<ul><li>A</li><li>B</li></ul>\n<ol><li>C</li><li>D</li></ol>\n```\n```js\nconst found = document.querySelectorAll('li:nth-child(2)');\nconsole.log(found.length, found[0].textContent);\n```",
+    "options": [
+      "`2 B`",
+      "`2 A`",
+      "`4 B`",
+      "`1 B`"
+    ],
+    "answer": 0,
+    "explanation": "`:nth-child(2)` matches every `<li>` that is the second child of its own parent, so B and D both match. The first in document order is B."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "What does `document.querySelector('.tip').textContent` return for this page?\n```html\n<p class=\"tip\">Save often</p>\n<p class=\"tip\">Use keys</p>\n<p class=\"tip\">Rest</p>\n```",
+    "options": [
+      "`'Rest'`",
+      "`'Save oftenUse keysRest'`",
+      "`'Save often'`",
+      "A NodeList of three paragraphs"
+    ],
+    "answer": 2,
+    "explanation": "`querySelector` returns only the first element in document order that matches the selector, here the first paragraph. `querySelectorAll` is the call that returns every match."
+  }
+]

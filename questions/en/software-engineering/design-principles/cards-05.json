@@ -1,0 +1,65 @@
+[
+  {
+    "id": 1,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "Explain the idea of 'functional core, imperative shell' to a junior developer with a small example.",
+    "explanation": "The idea is to put the decisions in pure functions that only take data and return data, and keep all side effects, like reading the database, the clock or sending messages, in a thin outer layer. For example, a late-fee function takes the due date, today's date and the amount and returns the fee, while the shell loads the invoice, calls the function and saves the result. The core can then be tested with hundreds of quick cases and no mocks, because it never touches the outside world. The shell stays so simple that a few integration tests are enough. The cost is that you sometimes load more data up front than a step-by-step version would, and some workflows with many back-and-forth calls do not split cleanly."
+  },
+  {
+    "id": 2,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "What does 'program to an interface, not an implementation' mean?",
+    "explanation": "It means the code that uses an object should depend on an abstract type describing what the object can do, not on the concrete class that does it. For example, a method should accept a List or a PaymentGateway interface rather than an ArrayList or a specific bank's gateway class. Then the concrete class can be swapped, for a faster list, another payment provider or a fake in a unit test, without changing the calling code. The cost is an extra type to maintain, so it is most valuable at boundaries where change or testing is likely, not for every small helper class."
+  },
+  {
+    "id": 3,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is Command-Query Separation, and how is it related to CQRS?",
+    "explanation": "Command-Query Separation, from Bertrand Meyer, says a method should either change state and return nothing, which is a command, or return a value without changing state, which is a query, but not both. This makes code easier to reason about because you can call any query as many times as you like, for example in a log or a debugger, without side effects. A familiar exception is a stack's pop, which both removes and returns an item for convenience. CQRS, Command Query Responsibility Segregation, applies the same idea at the architecture level by using separate models, and sometimes separate databases, for writes and for reads. CQRS adds real complexity and eventual consistency, so it is worth it only when read and write needs are very different, while CQS is a cheap habit for everyday methods."
+  },
+  {
+    "id": 4,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is the Law of Demeter?",
+    "explanation": "The Law of Demeter, also called the principle of least knowledge, says a method should talk only to its close friends: its own object, its parameters, objects it creates and its own fields. It should not reach through one object to get another and then call methods on that. A typical violation is a chain such as order.getCustomer().getAddress().getCity(), which ties the caller to the internal structure of three classes. If Customer later stores addresses differently, every such chain breaks. The fix is usually to ask the nearest object for what you need, for example order.getShippingCity(), though simple data structures and fluent builders are reasonable exceptions."
+  },
+  {
+    "id": 5,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "Your company publishes a Java library with a public interface that other teams implement. You need to add a new method to it. How do you do that without breaking everyone?",
+    "explanation": "Adding an abstract method to a public interface breaks every existing implementation, because those classes no longer compile until they add it. In Java 8 and later the usual fix is a default method with a sensible behaviour, such as a fallback built on the existing methods or an 'unsupported' result the caller can check. Another option is to add a new extended interface, so only implementers that want the feature implement it, and callers check for it. If the change is truly incompatible, it should go into a new major version with a clear migration note, following semantic versioning. The broader lesson is that a published interface is a contract, so keep it small, since every method you add is one you must support for a long time."
+  },
+  {
+    "id": 6,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "What is a circular dependency between modules, why is it harmful, and how do you break one?",
+    "explanation": "A circular dependency exists when module A uses module B and B, directly or through others, also uses A. Then neither can be built, tested or reused on its own, a change in either can ripple into the other, and some languages fail at import or initialisation time, as with Python modules importing each other at the top. The Acyclic Dependencies Principle says the module dependency graph should have no cycles. You can break a cycle by moving the shared part into a third module that both depend on, or by applying dependency inversion: B defines an interface it needs, and A implements it, so the arrow from B to A disappears. Events or callbacks are another way, where B announces something and A listens without B knowing about A."
+  },
+  {
+    "id": 7,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "What rules about preconditions, postconditions and exceptions must an overriding method follow to respect the Liskov Substitution Principle?",
+    "explanation": "An overriding method may accept the same or a wider range of inputs, so it must not strengthen the preconditions of the parent. It must give at least the guarantees the parent promised, so it must not weaken the postconditions. It must also keep the class invariants true, and it should not throw new kinds of exceptions that callers of the parent have no reason to expect. For example, if a parent save method accepts any non-empty name, a child that rejects names longer than ten characters breaks callers that were correct for the parent. These rules come from design by contract and are what make it safe to pass a child object wherever the parent is expected."
+  },
+  {
+    "id": 8,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "What is the rule of three, and how does it help avoid premature abstraction?",
+    "explanation": "The rule of three says that the first time you write something you just write it, the second time you notice the duplication and tolerate it, and the third time you extract a shared abstraction. The reason is that two examples are rarely enough to see what is truly common and what only looks similar by accident. An abstraction made too early often grows boolean flags and special cases as the uses drift apart, which is worse than the duplication it replaced. This problem is sometimes described as the wrong abstraction being more costly than duplication. The rule is a guideline, not a law: duplicated business rules, such as a tax rate, should be shared at once because they must always change together."
+  },
+  {
+    "id": 9,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Why do people say 'favour composition over inheritance', and when is inheritance still the right choice?",
+    "explanation": "Inheritance ties the child to the parent's internal details, is fixed at compile time and lets a class reuse only one parent in most languages. Composition, where an object holds another object and delegates work to it, lets you swap the part at runtime, test it separately and combine several behaviours without deep hierarchies. For example, a Car that holds an Engine can switch from a petrol engine to an electric one, while a Car that extends PetrolEngine cannot. Inheritance is still right when there is a true and stable is-a relationship and the child really is substitutable for the parent, such as a custom exception extending a standard exception type, or when a framework is designed around extending its base classes. The cost of composition is some extra forwarding code."
+  }
+]

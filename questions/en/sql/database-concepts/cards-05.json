@@ -1,0 +1,72 @@
+[
+  {
+    "id": 1,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "Your accountant complains that invoice numbers taken from an auto-increment column have gaps, such as 1041 followed by 1043. Why does this happen, and how would you give gapless numbers?",
+    "explanation": "Sequences and auto-increment counters are deliberately not transactional: once a number is handed out it is never given back, even if the transaction that took it rolls back. That is what lets many sessions take numbers at once without waiting for each other, so gaps after failed inserts, rollbacks or a server restart are normal. For a truly gapless series I would keep the invoice number separate from the primary key and store the last used number in a counter table, one row per series, for example per fiscal year. Each new invoice locks that row with SELECT ... FOR UPDATE, adds one, and inserts the invoice in the same transaction, so a rollback also undoes the increment. The cost is that every invoice creation is serialised on that one row, which is acceptable for invoices but would be a bottleneck for something created thousands of times a second."
+  },
+  {
+    "id": 2,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "A migration that only added a nullable column hung, and within seconds every query on that table was stuck too. The ALTER itself should take milliseconds. What happened?",
+    "explanation": "Even a quick ALTER TABLE needs an exclusive lock on the table for a moment, and it has to wait for that lock behind any transaction already using the table, such as a long report or a session left idle in a transaction. The lock queue is first come, first served, so every new SELECT and UPDATE that arrives after the ALTER also waits behind it, even though they would not conflict with the long-running query. A change of a few milliseconds therefore blocks the whole table for as long as that old transaction lives. The fix is to set a short lock_timeout, such as a few seconds, before running migrations, so the ALTER gives up instead of blocking everyone, and to retry it. I would also find and end the old transaction, and set idle_in_transaction_session_timeout so such sessions do not linger."
+  },
+  {
+    "id": 3,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "What is the difference between optimistic and pessimistic locking?",
+    "explanation": "Pessimistic locking assumes conflicts are likely, so it locks the row when reading it, for example with SELECT ... FOR UPDATE, and other writers wait until the transaction ends. Optimistic locking assumes conflicts are rare, so it takes no lock while reading and instead checks at write time that nobody else changed the row. A common way is a version column: UPDATE accounts SET balance = 500, version = 4 WHERE id = 1 AND version = 3, and if zero rows are updated, someone else got there first and the application retries or reports a conflict. Optimistic locking suits web forms where a user may take minutes to edit, while pessimistic locking suits short, highly contended operations."
+  },
+  {
+    "id": 4,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "In a sharded database, what is a hot partition, and how do you deal with one?",
+    "explanation": "A hot partition is a shard that receives far more traffic than the others, because the shard key sends a popular item there, such as a celebrity's account or a viral post. That shard becomes the bottleneck even though the cluster as a whole has spare capacity. A better shard key with more spread helps, for example hashing the key instead of sharding by date, since all of today's writes would otherwise hit one shard. For a single very hot key, you can split it, for example storing a like counter as ten sub-counters with random suffixes and adding them up on read. Caching the hot item's reads in front of the shard also removes much of the load."
+  },
+  {
+    "id": 5,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "Every like on a popular post runs UPDATE posts SET like_count = like_count + 1, and when a post goes viral the database shows long lock waits on that one row. How would you redesign it?",
+    "explanation": "Each update needs an exclusive lock on the same row until its transaction commits, so thousands of likes a minute are forced to queue one after another, and any slow transaction holding the lock stalls all the others. One fix is to insert a row into a likes table for each like, which spreads the writes across many rows and also stops a user liking twice through a unique key, and then compute or cache the count. Another is to split the counter into, say, ten slot rows per post, have each like update a random slot, and read the total as the SUM of the slots. A third is to count in a fast in-memory store such as Redis and write the total back to the database every few seconds. Each choice trades exactness or freshness of the displayed number for less contention, which is fine for likes but not for stock or money."
+  },
+  {
+    "id": 6,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is the difference between an INNER JOIN and a LEFT JOIN in SQL?",
+    "explanation": "Both combine rows from two tables using a join condition, but they treat unmatched rows differently. An INNER JOIN returns only the rows for which the condition is satisfied in both tables. A LEFT JOIN (also called a LEFT OUTER JOIN) returns every row from the left table together with the matching rows from the right table; where there is no match, the columns of the right table are filled with NULL. For example, joining customers to orders with an INNER JOIN lists only the customers who have placed at least one order, while a LEFT JOIN from customers lists all customers, including those with no orders."
+  },
+  {
+    "id": 7,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "Two users clicked 'buy' on the last item in stock at the same moment and both orders went through. What went wrong, and how do you prevent it?",
+    "explanation": "This is a race condition of the read-then-write kind: both requests read stock as one, both decided it was enough, and both wrote stock as zero. Each request was correct on its own, but the check and the update were not atomic. One fix is to do the check inside the update itself, like UPDATE items SET stock = stock minus one WHERE id = x AND stock greater than zero, and treat zero rows changed as sold out. Another is to lock the row with SELECT FOR UPDATE inside a transaction, so the second buyer waits until the first commits. A database CHECK constraint that stock never goes below zero is a good extra safety net."
+  },
+  {
+    "id": 8,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "What is normalisation in a relational database?",
+    "explanation": "Normalisation is the process of organising the tables of a relational database to reduce redundant data and to avoid insertion, update and deletion anomalies. It works by splitting large tables into smaller, related tables that are linked by keys, following rules called normal forms. First normal form (1NF) requires each column to hold atomic values, with no repeating groups. Second normal form (2NF) additionally requires every non-key column to depend on the whole primary key, not on just part of a composite key. Third normal form (3NF) further requires that non-key columns do not depend on other non-key columns, that is, there are no transitive dependencies. The trade-off is that a highly normalised design needs more joins when the data is queried."
+  },
+  {
+    "id": 9,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "You are building a SaaS app for many schools. Would you give each school its own database, its own schema, or share tables with a school_id column?",
+    "explanation": "Shared tables with a school_id column are the cheapest to run: one schema to migrate, good use of resources and easy reporting across schools, but every query must filter by school_id, and one very large school can slow down the others. A schema or database per school gives strong isolation, easy per-school backup and restore, and the option to move a big customer to its own server, but each migration must run once per tenant, and connections and monitoring grow with the number of tenants. For hundreds or thousands of small schools I would choose shared tables, with school_id leading the important indexes. I would keep separate databases for the few large or regulated customers who demand isolation. The decision mostly comes down to how many tenants there are versus how strict the isolation must be."
+  },
+  {
+    "id": 10,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "A stock report shows some products with negative stock, even though the application checks for that before every sale. How did it happen, and what would you add in the database?",
+    "explanation": "An application check usually reads the stock, compares it and then updates, and two concurrent sales can both pass the check before either updates, pushing the stock below zero. Other paths may skip the check altogether, such as an admin script, a bulk import or a second service written by another team. The database should enforce the rule itself with a CHECK constraint such as stock >= 0, so any update that would break it fails no matter which code sent it. The sale itself is better written as one conditional statement, UPDATE products SET stock = stock - 1 WHERE id = ? AND stock >= 1, with the code checking that exactly one row was updated. Before adding the constraint I would correct the existing negative rows, because the database validates existing data when the constraint is added."
+  }
+]

@@ -1,0 +1,58 @@
+[
+  {
+    "id": 1,
+    "kind": "tf",
+    "difficulty": 1,
+    "text": "A recreate deployment, which stops every old instance before starting the new ones, causes downtime between the stop and the start.",
+    "answer": true,
+    "explanation": "With nothing running in the gap, no requests can be served. Rolling, blue-green and canary strategies exist to avoid that gap."
+  },
+  {
+    "id": 2,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "Continuous delivery means that every change which passes the pipeline goes to production automatically, with no human decision.",
+    "answer": false,
+    "explanation": "That is continuous deployment. Continuous delivery keeps every passing build ready to release, but the release itself may be a manual decision."
+  },
+  {
+    "id": 3,
+    "kind": "tf",
+    "difficulty": 1,
+    "text": "Under continuous integration, developers merge to a shared mainline often, and an automated build and test run checks each merge.",
+    "answer": true,
+    "explanation": "Frequent small merges, each verified automatically, keep integration problems small and found early."
+  },
+  {
+    "id": 4,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "'Build once, deploy many' means the same built artifact is promoted through test, staging and production instead of being rebuilt for each environment.",
+    "answer": true,
+    "explanation": "Rebuilding per environment risks shipping something different from what was tested. Only the configuration should differ between environments."
+  },
+  {
+    "id": 5,
+    "kind": "tf",
+    "difficulty": 3,
+    "text": "A service handles 2,000 requests a minute, and a canary receives 5% of the traffic. If the canary fails every request it receives, about 1,000 requests a minute fail.",
+    "answer": false,
+    "explanation": "The canary sees 5% of 2,000, which is 100 requests a minute. Limiting the damage to that small share is the reason for a canary."
+  },
+  {
+    "id": 6,
+    "kind": "tf",
+    "difficulty": 3,
+    "text": "A database schema change shipped together with a rolling update must work with both the old and the new application version.",
+    "answer": true,
+    "explanation": "Both versions are live against the same database while the update is in progress. A change that the old code cannot handle, such as dropping a column it reads, breaks the instances not yet replaced."
+  },
+  {
+    "id": 7,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "A blue-green deployment needs no more servers than running a single copy of the application.",
+    "answer": false,
+    "explanation": "Two full production environments exist side by side during a release, so the capacity needed is roughly double. That cost is the main drawback of the strategy."
+  }
+]

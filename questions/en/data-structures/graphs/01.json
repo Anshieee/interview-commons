@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Bellman-Ford runs from S on a directed graph, relaxing the edges in this fixed order in every pass and using updated values at once: R → T (2), P → T (9), Q → R (1), S → Q (5), P → Q (1), S → P (1). It stops after the first pass in which nothing changes. How many passes change at least one distance?",
+    "options": [
+      "4",
+      "2",
+      "3",
+      "5"
+    ],
+    "answer": 0,
+    "explanation": "Pass 1 sets Q = 5 and P = 1. Pass 2 sets T = 10, R = 6 and Q = 2. Pass 3 sets T = 8 and R = 3. Pass 4 sets T = 5. Pass 5 changes nothing, so 4 passes did work."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Recursive depth-first search is called on A for the undirected graph with edges A-B, A-F, B-C, B-D, D-E, E-F, F-G, taking neighbours alphabetically. Counting the call for A itself, what is the largest number of calls that are active on the call stack at the same moment?",
+    "options": [
+      "7",
+      "5",
+      "3",
+      "6"
+    ],
+    "answer": 3,
+    "explanation": "The search goes A, B, C and returns to B, then follows B, D, E, F, G. While G is being visited the calls for A, B, D, E, F and G are all active, which is 6."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Olga wants the route of least total weight from A to F in this undirected graph.\n| Edge | Weight |\n| --- | --- |\n| A-B | 3 |\n| A-C | 6 |\n| B-C | 2 |\n| B-D | 7 |\n| C-D | 3 |\n| C-E | 9 |\n| D-E | 2 |\n| D-F | 8 |\n| E-F | 4 |\nHow many edges does that route use?",
+    "options": [
+      "2",
+      "4",
+      "5",
+      "3"
+    ],
+    "answer": 2,
+    "explanation": "The lightest route is A, B, C, D, E, F with weight 3 + 2 + 3 + 2 + 4 = 14, and it uses 5 edges. The three-edge route A, C, D, F weighs 17."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A project has six tasks. A task can start as soon as all the tasks it depends on are finished, and any number of tasks may run at the same time.\n| Task | Days | Depends on |\n| --- | --- | --- |\n| A | 3 | nothing |\n| B | 2 | nothing |\n| C | 4 | A, B |\n| D | 1 | B |\n| E | 5 | C, D |\n| F | 2 | D |\nWhat is the shortest time in which the whole project can be finished?",
+    "options": [
+      "9 days",
+      "17 days",
+      "12 days",
+      "11 days"
+    ],
+    "answer": 2,
+    "explanation": "C can start on day 3, when A is done, and ends on day 7. E must wait for C and ends on day 7 + 5 = 12. F ends on day 5, so the longest chain A, C, E fixes the finish at 12 days."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Diego applies Prim's algorithm, starting from U, to this undirected graph.\n| Edge | Weight |\n| --- | --- |\n| U-V | 5 |\n| U-W | 2 |\n| V-W | 6 |\n| V-X | 1 |\n| W-X | 7 |\n| W-Y | 4 |\n| X-Y | 8 |\n| X-Z | 3 |\n| Y-Z | 9 |\nWhich edge is the third one added to the tree?",
+    "options": [
+      "V-X",
+      "U-V",
+      "W-Y",
+      "X-Z"
+    ],
+    "answer": 1,
+    "explanation": "From U the lightest edge is U-W (2); from the tree U, W it is W-Y (4); from U, W, Y it is U-V (5), which beats V-W (6), W-X (7) and the rest. The light edges V-X and X-Z cannot be used until V is in the tree."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Yuki stores an undirected graph as adjacency lists.\n| Vertex | Adjacent to |\n| --- | --- |\n| P | Q, R, T |\n| Q | P, R, S, T |\n| R | P, Q, T |\n| S | Q, T |\n| T | P, Q, R, S, U |\n| U | T |\nWhich vertex has the largest degree, and what is that degree?",
+    "options": [
+      "T, with degree 4",
+      "Q, with degree 4",
+      "T, with degree 5",
+      "Q, with degree 5"
+    ],
+    "answer": 2,
+    "explanation": "The degree of a vertex is the length of its list. T is adjacent to P, Q, R, S and U, which is 5; Q comes next with 4."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "The program below uses a union-find structure to group seven vertices by the edges in its list. What does it print?\n```python\nparent = list(range(7))\n\ndef find(x):\n    while parent[x] != x:\n        x = parent[x]\n    return x\n\nfor a, b in [(0, 1), (2, 3), (1, 3), (4, 5), (0, 2), (5, 4)]:\n    ra, rb = find(a), find(b)\n    if ra != rb:\n        parent[ra] = rb\n\nprint(len({find(x) for x in range(7)}), find(0))\n```",
+    "options": [
+      "`3 3`",
+      "`4 3`",
+      "`2 3`",
+      "`3 0`"
+    ],
+    "answer": 0,
+    "explanation": "The edges join 0, 1, 2, 3 into one group and 4, 5 into another, and vertex 6 stays alone, so there are 3 groups. Each union hangs the first root under the second, so 0 points to 1 and 1 points to 3, which makes 3 the root of 0."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Sofia must connect six offices with cable at the least total cost. The possible cables are:\n| Cable | Cost |\n| --- | --- |\n| A-B | 2 |\n| A-C | 3 |\n| B-C | 4 |\n| D-E | 5 |\n| E-F | 1 |\n| D-F | 6 |\n| C-D | 8 |\n| B-D | 7 |\n| C-E | 9 |\nWhat is the least total cost that connects all six?",
+    "options": [
+      "22",
+      "18",
+      "15",
+      "19"
+    ],
+    "answer": 1,
+    "explanation": "Kruskal's algorithm takes E-F (1), A-B (2), A-C (3), D-E (5), B-D (7) and skips B-C and D-F, which would close cycles. The total is 1 + 2 + 3 + 5 + 7 = 18; the five cheapest cables (15) do not connect everything."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A directed graph has the vertices 1 to 7 and the edges 1 → 2, 1 → 5, 2 → 3, 2 → 4, 4 → 6, 5 → 4, 5 → 7, 3 → 6. Depth-first search starts at vertex 1 and always tries the smaller-numbered neighbour first. Which vertex is discovered last?",
+    "options": [
+      "5",
+      "4",
+      "6",
+      "7"
+    ],
+    "answer": 3,
+    "explanation": "The discovery order is 1, 2, 3, 6, 4, 5, 7: the search exhausts everything below 2 before it ever reaches 5, and 7 is found only from 5."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Hana traces breadth-first search by hand on the undirected graph A-B, A-C, A-D, B-E, C-E, C-F, D-G, E-G, starting at A. Neighbours are added in alphabetical order and a vertex is marked as soon as it is added to the queue. Right after the third vertex has been removed and its unmarked neighbours added, what does the queue hold, front first?",
+    "options": [
+      "E, F, G",
+      "D, E, F",
+      "D, E, E, F",
+      "C, D, E"
+    ],
+    "answer": 1,
+    "explanation": "Removing A leaves B, C, D. Removing B adds E, giving C, D, E. Removing C adds only F, because E is already marked, so the queue holds D, E, F."
+  }
+]

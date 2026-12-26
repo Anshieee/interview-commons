@@ -1,0 +1,91 @@
+[
+  {
+    "id": 1,
+    "kind": "num",
+    "difficulty": 1,
+    "text": "Two hexadecimal masks are XORed. What decimal number is printed?\n```python\nprint(0xF0 ^ 0x3C)\n```",
+    "answer": 204,
+    "explanation": "11110000 XOR 00111100 = 11001100, which is 0xCC. In decimal that is 12 * 16 + 12 = 204."
+  },
+  {
+    "id": 2,
+    "kind": "num",
+    "difficulty": 2,
+    "text": "A multiplication is written with shifts only. What number does this print?\n```python\nx = 13\nprint((x << 4) - (x << 1) + x)\n```",
+    "answer": 195,
+    "explanation": "`x << 4` is 16x and `x << 1` is 2x, so the expression is 16x - 2x + x = 15x. For x = 13 that is 208 - 26 + 13 = 195."
+  },
+  {
+    "id": 3,
+    "kind": "num",
+    "difficulty": 2,
+    "text": "In Python, `>>` on a negative whole number rounds down, like floor division. What does this print? Give the number with its sign.\n```python\nprint(-50 >> 3)\n```",
+    "answer": -7,
+    "explanation": "Shifting right by 3 is floor division by 8. -50 / 8 = -6.25, and rounding down gives -7."
+  },
+  {
+    "id": 4,
+    "kind": "num",
+    "difficulty": 2,
+    "text": "Two bytes are XORed and the 1 bits of the result are counted, which tells in how many bit positions they differ. What is printed?\n```python\nprint(bin(0x5E ^ 0x3B).count(\"1\"))\n```",
+    "answer": 4,
+    "explanation": "0x5E is 01011110 and 0x3B is 00111011. They differ in four places: their XOR is 01100101, which has four 1 bits."
+  },
+  {
+    "id": 5,
+    "kind": "num",
+    "difficulty": 2,
+    "text": "A checker counts the bytes that hold an odd number of 1 bits. What does it print?\n```python\ndata = [0x1F, 0x22, 0x7E, 0x80, 0x55]\nodd = 0\nfor b in data:\n    if bin(b).count(\"1\") % 2:\n        odd += 1\nprint(odd)\n```",
+    "answer": 2,
+    "unit": "bytes",
+    "explanation": "The bytes have 5, 2, 6, 1 and 4 one-bits in turn. Only 0x1F (five) and 0x80 (one) have an odd count, so 2 is printed."
+  },
+  {
+    "id": 6,
+    "kind": "num",
+    "difficulty": 2,
+    "text": "Mind the order in which Python applies the two operators here. What is printed?\n```python\nprint(5 | 3 << 2)\n```",
+    "answer": 13,
+    "explanation": "A shift binds more tightly than `|`, so `3 << 2` = 12 is found first. Then 5 | 12 is 0101 OR 1100 = 1101 = 13."
+  },
+  {
+    "id": 7,
+    "kind": "num",
+    "difficulty": 1,
+    "text": "Bits are numbered from 0 at the right. A byte has bits 0, 4 and 6 set to 1 and every other bit 0. What is the byte's value in decimal?",
+    "answer": 81,
+    "explanation": "Bit k is worth 2 to the power k, so the byte is 1 + 16 + 64 = 81 (binary 01010001)."
+  },
+  {
+    "id": 8,
+    "kind": "num",
+    "difficulty": 3,
+    "text": "The loop tests every 6-bit number against a copy of itself shifted one place. What count is printed?\n```python\nmasks = 0\nfor m in range(64):\n    if m & (m >> 1) == 0:\n        masks += 1\nprint(masks)\n```",
+    "answer": 21,
+    "explanation": "`m & (m >> 1)` is 0 exactly when `m` has no two 1 bits side by side. The number of such patterns of length k follows 2, 3, 5, 8, 13, 21 (each is the sum of the two before it), so for 6 bits it is 21."
+  },
+  {
+    "id": 9,
+    "kind": "num",
+    "difficulty": 1,
+    "text": "XOR flips the bits chosen by a mask. What decimal number is printed?\n```python\nx = 0b101101\nx ^= 0b011110\nprint(x)\n```",
+    "answer": 51,
+    "explanation": "Bit by bit, 101101 XOR 011110 = 110011, because XOR gives 1 where the bits differ. 110011 is 32 + 16 + 2 + 1 = 51."
+  },
+  {
+    "id": 10,
+    "kind": "num",
+    "difficulty": 3,
+    "text": "Eight times over, the lowest bit of `x` is moved onto the right end of `rev`. What number is printed?\n```python\nx = 0b00101101\nrev = 0\nfor _ in range(8):\n    rev = (rev << 1) | (x & 1)\n    x >>= 1\nprint(rev)\n```",
+    "answer": 180,
+    "explanation": "The loop writes the eight bits of `x` in reverse order. 00101101 read backwards is 10110100, which is 128 + 32 + 16 + 4 = 180."
+  },
+  {
+    "id": 11,
+    "kind": "num",
+    "difficulty": 2,
+    "text": "Every value in the list is folded into `r` with XOR. What does the program print?\n```python\nr = 0\nfor v in [12, 7, 30, 7, 12, 19, 5, 19]:\n    r ^= v\nprint(r)\n```",
+    "answer": 27,
+    "explanation": "A value XORed with itself gives 0, so 12, 7 and 19, which each appear twice, cancel. What is left is 30 ^ 5 = 11110 ^ 00101 = 11011 = 27."
+  }
+]

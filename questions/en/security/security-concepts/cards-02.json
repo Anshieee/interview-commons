@@ -1,0 +1,72 @@
+[
+  {
+    "id": 1,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "What is a DNS rebinding attack?",
+    "explanation": "DNS rebinding lets a malicious web page reach services on the victim's own network, such as a router admin page or a development server on localhost. The attacker's domain first resolves to the attacker's server, which serves the JavaScript. Then, using a very short TTL, the same domain is made to resolve to an internal address like 192.168.1.1 or 127.0.0.1. Because the browser still sees the same origin, the same-origin policy lets the script send requests and read responses from the internal device. Defences are for local services to check the Host header and require authentication, for resolvers to refuse public names that resolve to private addresses, and for browsers' newer private network access checks."
+  },
+  {
+    "id": 2,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is mutual TLS, and where would you use it?",
+    "explanation": "In normal TLS only the server proves its identity with a certificate, and the client stays anonymous at the TLS level and usually logs in later with a password or token. In mutual TLS the server also asks the client for a certificate and checks that it was issued by a CA the server trusts, so both sides are authenticated during the handshake. It is common between services inside a company, for example in a service mesh, for IoT devices and for bank or payment APIs where partners connect machine to machine. The benefit is strong identity that cannot be phished like a password. The cost is managing certificates for every client, including issuing, rotating and revoking them, which is why it is rare for ordinary users in browsers."
+  },
+  {
+    "id": 3,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Some users get \"token expired\" or \"token not yet valid\" errors right after logging in, but only when their request reaches one particular server. What would you check?",
+    "explanation": "Signed tokens such as JWTs carry issue and expiry times, and every server compares them with its own clock. If one server's clock has drifted by a few minutes, it will consider fresh tokens not yet valid or already expired. I would compare that server's time with a reliable source and check whether its time sync service, such as NTP or chrony, is running. Fixing the sync solves the root cause, and adding monitoring for clock offset catches it next time. Many libraries also allow a small leeway of around a minute when checking times, which absorbs tiny differences without weakening security much."
+  },
+  {
+    "id": 4,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "You turn on gzip compression for all API responses to save bandwidth, and a security reviewer mentions the BREACH attack. What is the concern, and when should you be careful?",
+    "explanation": "Compression makes a response shorter when the same text appears twice, so its size leaks something about the content even when it is encrypted with TLS. In BREACH, an attacker who can make the victim's browser send requests and can watch the encrypted sizes puts guesses of a secret into the request, which the page reflects, and when a guess matches the secret, such as a CSRF token, the response compresses better and gets a little shorter. Repeating this lets them recover the secret one character at a time. The risk only exists when a response contains both a secret and data the attacker controls. Common defences are to mask secret tokens with a random value on every response, keep secrets out of responses that reflect user input, or disable compression just for those responses rather than everywhere."
+  },
+  {
+    "id": 5,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "Soon after you put a CDN in front of your site, a user reports seeing another person's name and account page. How did that happen, and how do you stop it?",
+    "explanation": "The CDN cached a personalised response, served to one logged-in user, and then handed that same copy to everyone else who requested the URL. This happens when the page is sent without Cache-Control private or no-store, or when the CDN is configured to ignore cookies and cache everything for a path. The first step is to purge the CDN cache at once, because it is a data leak. Then mark every response that depends on the user with Cache-Control private or no-store, and configure the CDN to bypass the cache for requests carrying a session cookie or an Authorization header. A good habit is to cache only paths you have deliberately listed as public, rather than caching everything and listing exceptions."
+  },
+  {
+    "id": 6,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is a man-in-the-middle attack, and how is it prevented?",
+    "explanation": "In a man-in-the-middle attack, the attacker secretly sits between two parties, relaying and possibly changing their messages while each side believes it is talking directly to the other. It often happens on open public Wi-Fi or through ARP or DNS spoofing on a local network. The main defence is encryption with authentication, such as TLS, where the server proves its identity with a certificate the client verifies. Encryption without checking identity is not enough, because the attacker could simply set up encrypted sessions with both sides. Users clicking through certificate warnings is the classic way this protection is defeated."
+  },
+  {
+    "id": 7,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "What is the difference between an idle timeout and an absolute timeout for a user session?",
+    "explanation": "An idle timeout ends the session after a period with no activity, such as fifteen minutes, and every request pushes the deadline forward. It protects a user who walks away from a shared computer in a cyber cafe or college lab. An absolute timeout ends the session a fixed time after login, such as eight hours, no matter how active the user is. It limits how long a stolen session ID can be abused, because an attacker who keeps the session busy would otherwise keep it alive forever. Sensitive applications such as banking use both, with short values, while ordinary apps often use a long idle timeout plus remember-me tokens for convenience."
+  },
+  {
+    "id": 8,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "What is the difference between signing a JWT with HS256 and with RS256, and when would you choose each?",
+    "explanation": "HS256 uses one shared secret key both to sign and to verify the token, which is simple and fast. The weakness is that every service that needs to verify tokens must hold the secret, and any of them could then also create valid tokens. RS256 uses a private key to sign and a public key to verify, so only the authentication server can issue tokens while many other services verify them using a published public key. That makes RS256 the usual choice when tokens cross service or company boundaries, as with an identity provider publishing its keys at a JWKS URL. Its costs are larger signatures and slower signing, which rarely matter in practice."
+  },
+  {
+    "id": 9,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "On your office laptop, Python scripts and git fail with 'certificate verify failed', while browsers work. A colleague suggests turning off verification. What would you do instead?",
+    "explanation": "Browsers working while command-line tools fail usually means something on the path, such as a corporate proxy or antivirus web shield, is decrypting HTTPS and re-signing it with its own root certificate. That root is installed in the Windows certificate store, which browsers use, but tools like Python and git carry their own CA bundles and do not trust it. Turning off verification would make the tools accept any certificate, including an attacker's, so it removes the protection completely. The right fix is to export the inspection root certificate and add it to a CA bundle that each tool is configured to use, for example through settings like REQUESTS_CA_BUNDLE or git's http.sslCAInfo. That keeps full verification while trusting the one extra authority you actually rely on."
+  },
+  {
+    "id": 10,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is OS command injection, and how do you avoid it?",
+    "explanation": "Command injection happens when an application builds a shell command from user input, for example running ping followed by an address typed into a form. If the input is 8.8.8.8; rm -rf /, the shell sees the semicolon as the end of one command and runs the second one with the application's privileges. The best defence is not to call the shell at all and to use a library function instead. If you must run a program, pass the arguments as a list to something like subprocess.run without shell=True, so no shell interprets special characters. On top of that, validate input against a strict allow-list, such as a pattern for an IP address, and run the service with minimal privileges."
+  }
+]

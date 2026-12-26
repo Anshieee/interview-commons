@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "What does this print?\n```python\nit = iter([10, 20, 30, 40])\nprint(20 in it, 10 in it, list(it))\n```",
+    "options": [
+      "`True True [30, 40]`",
+      "`True False []`",
+      "`True True []`",
+      "`True False [30, 40]`"
+    ],
+    "answer": 1,
+    "explanation": "`in` on an iterator consumes items until it finds a match. `20 in it` uses up 10 and 20. `10 in it` then reads 30 and 40 without finding 10, which empties the iterator, so `list(it)` is `[]`."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "What does this print?\n```python\nit = iter(\"ab\")\nprint(next(it), next(it), next(it, \"?\"))\n```",
+    "options": [
+      "`a b None`",
+      "`a b`, then a `StopIteration` error",
+      "`a b b`",
+      "`a b ?`"
+    ],
+    "answer": 3,
+    "explanation": "The iterator gives `a` and `b` and is then exhausted. `next` with a second argument returns that default instead of raising `StopIteration`."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "What does this print?\n```python\nlevel = 10\n\ndef raise_level():\n    level = 20\n    return level\n\nraise_level()\nprint(level)\n```",
+    "options": [
+      "`20`",
+      "`10`",
+      "`30`",
+      "`None`"
+    ],
+    "answer": 1,
+    "explanation": "The assignment inside the function creates a local `level` that disappears when the function returns. The module-level `level` is untouched."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "What does this print?\n```python\ndef letters():\n    for ch in \"xyz\":\n        yield ch\n\np = letters()\nq = letters()\nprint(next(p), next(p), next(q))\n```",
+    "options": [
+      "`x x x`",
+      "`x y y`",
+      "`x y x`",
+      "`x y z`"
+    ],
+    "answer": 2,
+    "explanation": "Each call to `letters()` makes an independent generator with its own position. `p` has moved to `y`, while `q` is still at its first item, `x`."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this print?\n```python\nbase = {\"size\": 1, \"color\": \"red\"}\nmerged = {**base, \"size\": 9}\nprint(merged)\n```",
+    "options": [
+      "Nothing: it raises `TypeError` for the repeated key",
+      "`{'size': 1, 'color': 'red'}`",
+      "`{'color': 'red', 'size': 9}`",
+      "`{'size': 9, 'color': 'red'}`"
+    ],
+    "answer": 3,
+    "explanation": "In a dictionary display a later key replaces the value of an earlier equal key, so `size` becomes 9. The key keeps the position where it was first inserted, so `size` still comes before `color`."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this print?\n```python\ndef loud():\n    print(\"start\", end=\" \")\n    yield 1\n    print(\"end\", end=\" \")\n\ng = loud()\nprint(\"made\", end=\" \")\nnext(g)\nprint(\"done\")\n```",
+    "options": [
+      "`made start done`",
+      "`start made end done`",
+      "`start made done`",
+      "`made start end done`"
+    ],
+    "answer": 0,
+    "explanation": "Calling `loud()` only creates the generator; none of its body runs yet, so `made` comes first. `next(g)` runs up to the `yield`, printing `start`. The code after the `yield` would need another `next`, so `end` is never printed."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this print?\n```python\nwords = [\"tea\", \"milk\"]\nlens = map(len, words)\nwords.append(\"water\")\nprint(list(lens), list(lens))\n```",
+    "options": [
+      "`[3, 4] []`",
+      "`[3, 4, 5] [3, 4, 5]`",
+      "`[3, 4] [3, 4, 5]`",
+      "`[3, 4, 5] []`"
+    ],
+    "answer": 3,
+    "explanation": "`map` is lazy and holds the list itself, not a copy, so the word added before it is consumed is included: 3, 4, 5. Once consumed, the `map` object is empty, so the second `list` gives `[]`."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this print?\n```python\ndef repeat(times):\n    def deco(fn):\n        def run(word):\n            return [fn(word) for _ in range(times)]\n        return run\n    return deco\n\n@repeat(3)\ndef tag(word):\n    return word + \"!\"\n\nprint(tag(\"go\"))\n```",
+    "options": [
+      "`['go!']`",
+      "`['go!', 'go!', 'go!']`",
+      "`go!go!go!`",
+      "`['go!!!']`"
+    ],
+    "answer": 1,
+    "explanation": "`repeat(3)` is called first and returns the real decorator `deco`, which wraps `tag` in `run`. `run` calls the original three times and collects the three results in a list."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "What does this print?\n```python\ndef polite(fn):\n    def wrapper(name):\n        return fn(name) + \", welcome\"\n    return wrapper\n\n@polite\ndef greet(name):\n    return \"hi \" + name\n\nprint(greet(\"Mei\"))\n```",
+    "options": [
+      "`hi Mei, welcome`",
+      "`welcome, hi Mei`",
+      "`hi Mei`",
+      "`Mei, welcome`"
+    ],
+    "answer": 0,
+    "explanation": "`@polite` replaces `greet` with `wrapper`, which calls the original function and adds to its result: \"hi Mei\" followed by \", welcome\"."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "What does this print?\n```python\nsize = \"module\"\n\nclass Box:\n    size = \"class\"\n    def get(self):\n        return size\n\nprint(Box().get(), Box.size)\n```",
+    "options": [
+      "`class class`",
+      "Nothing: `get` raises `NameError`",
+      "`module class`",
+      "`module module`"
+    ],
+    "answer": 2,
+    "explanation": "A class body is not an enclosing scope for the methods defined in it. Inside `get` the bare name `size` is looked up locally, then in the module, where it is \"module\"; the class attribute needs `self.size` or `Box.size`."
+  }
+]

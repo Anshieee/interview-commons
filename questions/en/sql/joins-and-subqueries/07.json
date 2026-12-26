@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Table `speakers(id, name)` has one row per speaker in a debating league. Which query lists every pairing of two different speakers once, so that a pair never appears again in the opposite order?",
+    "options": [
+      "`SELECT a.name, b.name FROM speakers a JOIN speakers b ON a.id <> b.id`",
+      "`SELECT a.name, b.name FROM speakers a JOIN speakers b ON a.id <= b.id`",
+      "`SELECT a.name, b.name FROM speakers a JOIN speakers b ON a.id < b.id`",
+      "`SELECT a.name, b.name FROM speakers a CROSS JOIN speakers b`"
+    ],
+    "answer": 2,
+    "explanation": "`a.id < b.id` keeps each pair in one order only and never pairs a speaker with themselves. `<>` returns every pair twice, `<=` adds each speaker paired with themselves, and a cross join does both."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Tables `players(id, name, team_id)` and `teams(id, title)`. Which query shows each player's name beside the title of that player's own team?",
+    "options": [
+      "`SELECT p.name, t.title FROM players p JOIN teams t ON t.id = p.team_id`",
+      "`SELECT p.name, t.title FROM players p CROSS JOIN teams t`",
+      "`SELECT p.name, t.title FROM players p JOIN teams t ON t.id = p.id`",
+      "`SELECT p.name, t.title FROM players p JOIN teams t ON p.team_id = p.team_id`"
+    ],
+    "answer": 0,
+    "explanation": "A player's team is the row of `teams` whose `id` equals the player's `team_id`. A cross join pairs every player with every team, `t.id = p.id` matches on the player's own id, and `p.team_id = p.team_id` is true for every pair."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Tables `baskets(id, total)` and `tiers(label, low, high)`; the tiers do not overlap, and each covers the totals from `low` to `high`, both included. Which query shows each basket beside the label of the one tier that its total falls in?",
+    "options": [
+      "`SELECT b.id, t.label FROM baskets b JOIN tiers t ON b.total > t.low AND b.total < t.high`",
+      "`SELECT b.id, t.label FROM baskets b JOIN tiers t ON b.total = t.low`",
+      "`SELECT b.id, t.label FROM baskets b JOIN tiers t ON b.total >= t.low`",
+      "`SELECT b.id, t.label FROM baskets b JOIN tiers t ON b.total BETWEEN t.low AND t.high`"
+    ],
+    "answer": 3,
+    "explanation": "The join condition is a range test: the total lies from `low` to `high`, both included, which is what `BETWEEN` means. `>= t.low` alone also matches every lower tier, `=` matches only a total equal to a lower limit, and strict `>` and `<` lose a total that sits exactly on a limit."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Tables `projects(id, name)`, `tasks(id, project_id, hours)` and `bills(id, project_id, cost)`; a project has several tasks and several bills. Which query gives each project's total hours and total cost correctly?",
+    "options": [
+      "`SELECT p.name, (SELECT SUM(hours) FROM tasks t WHERE t.project_id = p.id), (SELECT SUM(cost) FROM bills b WHERE b.project_id = p.id) FROM projects p`",
+      "`SELECT p.name, SUM(DISTINCT t.hours), SUM(DISTINCT b.cost) FROM projects p JOIN tasks t ON t.project_id = p.id JOIN bills b ON b.project_id = p.id GROUP BY p.id, p.name`",
+      "`SELECT p.name, (SELECT SUM(hours) FROM tasks), (SELECT SUM(cost) FROM bills) FROM projects p`",
+      "`SELECT p.name, SUM(t.hours), SUM(b.cost) FROM projects p JOIN tasks t ON t.project_id = p.id JOIN bills b ON b.project_id = p.id GROUP BY p.id, p.name`"
+    ],
+    "answer": 0,
+    "explanation": "Joining both child tables to a project pairs every task with every bill, so each hour is counted once per bill and each cost once per task. Separate subqueries total each table by itself; `SUM(DISTINCT ...)` wrongly merges equal values, and subqueries without the link to `p.id` put the grand totals on every row."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Tables `teachers(id, name)` and `lessons(id, teacher_id, term)`. Which query shows every teacher with the number of lessons that teacher gives in term 2, with 0 for a teacher who gives none in that term?",
+    "options": [
+      "`SELECT t.name, COUNT(l.id) FROM teachers t LEFT JOIN lessons l ON l.teacher_id = t.id WHERE l.term = 2 GROUP BY t.id, t.name`",
+      "`SELECT t.name, COUNT(l.id) FROM teachers t LEFT JOIN lessons l ON l.teacher_id = t.id GROUP BY t.id, t.name`",
+      "`SELECT t.name, COUNT(l.id) FROM teachers t JOIN lessons l ON l.teacher_id = t.id AND l.term = 2 GROUP BY t.id, t.name`",
+      "`SELECT t.name, COUNT(l.id) FROM teachers t LEFT JOIN lessons l ON l.teacher_id = t.id AND l.term = 2 GROUP BY t.id, t.name`"
+    ],
+    "answer": 3,
+    "explanation": "The term condition must be part of the `ON` clause, so that a teacher with no term 2 lessons still keeps one row of NULLs and is counted as 0. In `WHERE` it removes those rows, an inner join does the same, and without the term test the lessons of every term are counted."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "In table `crew(id, name, lead_id, pay)` the column `lead_id` holds the `id` of the member's team lead. Which query lists the members who are paid more than their own team lead?",
+    "options": [
+      "`SELECT m.name FROM crew m JOIN crew l ON l.id = m.lead_id WHERE m.pay > l.pay`",
+      "`SELECT m.name FROM crew m WHERE m.pay > (SELECT AVG(pay) FROM crew)`",
+      "`SELECT m.name FROM crew m WHERE m.pay > (SELECT pay FROM crew WHERE id = m.id)`",
+      "`SELECT m.name FROM crew m JOIN crew l ON l.lead_id = m.id WHERE m.pay > l.pay`"
+    ],
+    "answer": 0,
+    "explanation": "The self join puts each member `m` beside the lead `l` whose `id` is `m.lead_id`, and the `WHERE` compares their pay. With `l.lead_id = m.id` the query finds leads who are paid more than someone in their team, and the other two compare with the average of the crew or with the member's own pay."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Table `nurses(id, name, ward, pay)`. Which query lists the nurses who are paid more than the average pay of their own ward?",
+    "options": [
+      "`SELECT name FROM nurses n WHERE pay > (SELECT AVG(pay) FROM nurses x WHERE x.id = n.id)`",
+      "`SELECT name FROM nurses n WHERE pay > (SELECT AVG(pay) FROM nurses x WHERE x.ward = n.ward)`",
+      "`SELECT name FROM nurses WHERE pay > (SELECT AVG(pay) FROM nurses)`",
+      "`SELECT name FROM nurses n WHERE pay > (SELECT AVG(pay) FROM nurses x WHERE x.ward <> n.ward)`"
+    ],
+    "answer": 1,
+    "explanation": "The subquery is tied to the outer row by `x.ward = n.ward`, so each nurse is compared with the average of that nurse's own ward. Without the link the comparison is with the average of all nurses, `<>` uses the other wards, and linking on `id` compares a nurse with their own pay."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Tables `makers(id, name, region)` and `parts(id, label, maker_id)`; several makers are in the region 'east'. Which query returns the labels of the parts made by makers in the region 'east'?",
+    "options": [
+      "`SELECT p.label FROM parts p JOIN makers m ON m.region = 'east'`",
+      "`SELECT label FROM parts WHERE maker_id = (SELECT id FROM makers WHERE region = 'east')`",
+      "`SELECT label FROM parts WHERE EXISTS (SELECT 1 FROM makers WHERE region = 'east')`",
+      "`SELECT label FROM parts WHERE maker_id IN (SELECT id FROM makers WHERE region = 'east')`"
+    ],
+    "answer": 3,
+    "explanation": "The subquery returns several maker ids, so the test must be `IN`. `=` expects a single value, the `EXISTS` test has no link to the part and is true for every part, and the join with no key condition pairs every part with every east maker."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Table `trips(id, driver_id)` has one row per trip. Which query returns a single number: how many drivers have made more than two trips?",
+    "options": [
+      "`SELECT COUNT(*) FROM trips GROUP BY driver_id HAVING COUNT(*) > 2`",
+      "`SELECT COUNT(DISTINCT driver_id) FROM trips`",
+      "`SELECT COUNT(*) FROM (SELECT driver_id FROM trips GROUP BY driver_id HAVING COUNT(*) > 2) t`",
+      "`SELECT COUNT(DISTINCT driver_id) FROM trips WHERE COUNT(*) > 2`"
+    ],
+    "answer": 2,
+    "explanation": "The inner query returns one row for each driver with more than two trips, and the outer `COUNT(*)` counts those rows. Without the outer query the result is one count per such driver, an aggregate cannot be used in `WHERE`, and `COUNT(DISTINCT driver_id)` counts all the drivers."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Table `gigs(id, band, fee)`, in a system that supports `LIMIT`; several gigs share the top fee. Which query returns the second highest fee, meaning the highest fee below the top one?",
+    "options": [
+      "`SELECT MAX(fee) FROM gigs WHERE fee <= (SELECT MAX(fee) FROM gigs)`",
+      "`SELECT MAX(fee) FROM gigs WHERE fee < (SELECT MAX(fee) FROM gigs)`",
+      "`SELECT fee FROM gigs ORDER BY fee DESC LIMIT 1 OFFSET 1`",
+      "`SELECT MIN(fee) FROM gigs WHERE fee < (SELECT MAX(fee) FROM gigs)`"
+    ],
+    "answer": 1,
+    "explanation": "The inner query finds the top fee, and the outer one takes the highest fee strictly below it. `OFFSET 1` returns the top fee again when two gigs share it, `MIN` gives the lowest fee, and `<=` lets the top fee back in."
+  }
+]

@@ -1,0 +1,65 @@
+[
+  {
+    "id": 1,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "To let callers optionally pass a page size, would you write overloaded methods or one method with a default parameter value? What are the trade-offs?",
+    "explanation": "In languages like Python, Kotlin or C#, a default parameter such as pageSize equals 20 is simpler, because there is only one method body and the default is visible right in the signature. Overloading, as in Java, needs a short method that calls the full one with the default, which is more code and can confuse readers when there are many variants. Defaults have their own trap: in some languages the default value is compiled into the caller, so changing it in a library does not affect already-built callers until they recompile. Overloads are also useful when the variants take genuinely different types, such as findStudent by id or by email. So I use defaults for optional values of the same meaning, and overloads for genuinely different kinds of input."
+  },
+  {
+    "id": 2,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "Explain the Adapter and Decorator design patterns and how they differ.",
+    "explanation": "Both patterns wrap an existing object, but for different reasons. An Adapter changes an object's interface so it fits what the client expects, like a plug adapter that lets a two-pin charger fit a three-pin socket; in code you might wrap a third-party SMS library so it matches your own Notifier interface. A Decorator keeps the same interface but adds behaviour around the calls, such as wrapping a data stream with buffering or compression, and decorators can be stacked. So an adapter is about compatibility while a decorator is about extending behaviour without subclassing. Choosing decorators over subclasses avoids an explosion of classes for every combination of features."
+  },
+  {
+    "id": 3,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "What is a constructor, and can a class have more than one?",
+    "explanation": "A constructor is a special method that runs automatically when an object is created and sets up its initial state, such as assigning field values. In languages like Java and C++ a class can have several constructors with different parameter lists, which is constructor overloading. If you do not write one, the language usually provides a default constructor with no parameters. Python has a single __init__ method, but default argument values give a similar effect."
+  },
+  {
+    "id": 4,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is the difference between compile-time and runtime polymorphism?",
+    "explanation": "Compile-time polymorphism, also called static binding, is when the compiler decides which method to call, mainly through method overloading where methods share a name but differ in parameters. Runtime polymorphism, or dynamic binding, is when the decision is made while the program runs based on the actual type of the object, which happens with method overriding. For example, if a Shape variable holds a Circle, calling area runs the Circle version even though the variable's declared type is Shape. This is implemented with a lookup such as a virtual method table. Runtime polymorphism is what lets you write code against a base type and add new subclasses later without changing that code."
+  },
+  {
+    "id": 5,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "Why do we use getters and setters instead of making fields public?",
+    "explanation": "Getters and setters keep the field private so the class controls how its data is read and changed, which is the practical side of encapsulation. A setter can validate input, for example refusing a negative age, and a getter can compute or format a value without callers knowing how it is stored. Because callers depend only on the methods, you can later change the internal representation without breaking them. A pitfall is generating a getter and setter for every field automatically, which exposes the internals anyway; it is often better to offer meaningful methods such as deposit and withdraw rather than setBalance."
+  },
+  {
+    "id": 6,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "What are try, catch and finally used for, and what is a common mistake in exception handling?",
+    "explanation": "Code that might fail goes in the try block, the catch block handles a specific kind of exception if one is thrown, and the finally block runs whether or not an exception happened. Finally is used for clean-up such as closing a file or releasing a database connection; many languages also offer try-with-resources or a with statement that does this automatically. A common mistake is catching a very general exception and doing nothing with it, which hides the real error and makes bugs very hard to find. You should catch only what you can actually handle, log useful context, and let the rest propagate."
+  },
+  {
+    "id": 7,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Why is composition often preferred over inheritance?",
+    "explanation": "Inheritance models an is-a relationship and ties the child class tightly to the parent, so a change in the parent can break every subclass. Composition models a has-a relationship: a class holds other objects and delegates work to them, such as a Car having an Engine. This keeps classes smaller and lets you swap parts, even at run time, without building deep class hierarchies. Inheritance is still the right choice when the subclass really is a specialised version of the parent and can be used anywhere the parent is expected."
+  },
+  {
+    "id": 8,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "A physics simulation uses immutable vector objects and creates a new one for every small change, millions per second, and profiling shows most time spent in garbage collection. When is immutability the wrong choice?",
+    "explanation": "Immutability gives safety, easy sharing between threads and simpler reasoning, but each change costs a new allocation, and in a very hot loop those allocations can dominate the run time. Here the objects live for a moment and are thrown away, so the collector is kept busy for little benefit. Options include keeping the immutable type in the public API but using mutable arrays or primitive fields inside the inner loop, or using value types where the language supports them, such as structs in C#, which avoid heap allocation. Some runtimes can remove short-lived allocations through escape analysis, so I would measure before and after rather than guess. The rule is to default to immutability for domain objects and to relax it only in measured hot paths, keeping the mutable part private."
+  },
+  {
+    "id": 9,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "What is the difference between a class and an object?",
+    "explanation": "A class is a blueprint or template that defines the attributes (data) and methods (behaviour) that its objects will have. An object is an instance of a class: a concrete entity created from that blueprint, with its own values for the attributes. For example, Student can be a class with a name and a roll number, while one particular student named Sita with roll number 12 is an object of that class. Defining a class does not by itself create any object; memory for an object's data is allocated when the object is created, and many objects can be created from one class."
+  }
+]

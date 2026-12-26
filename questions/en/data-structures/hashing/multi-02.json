@@ -1,0 +1,140 @@
+[
+  {
+    "id": 1,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "In Java, a class whose objects are used as `HashMap` keys overrides `equals`. Which statements about `equals` and `hashCode` are true?",
+    "options": [
+      "Two objects that are not equal may still return the same `hashCode`",
+      "If `hashCode` is not overridden as well, a lookup with an equal but separate key object can fail",
+      "Two objects with the same `hashCode` must be equal by `equals`",
+      "Two objects that are equal by `equals` must return the same `hashCode`",
+      "`hashCode` must return a different number for every object ever created"
+    ],
+    "answer": [
+      0,
+      1,
+      3
+    ],
+    "explanation": "The contract says equal objects have equal hash codes; unequal objects may collide. Without a matching `hashCode`, two equal keys usually get different inherited hash codes, so the map looks in the wrong bucket and misses the entry."
+  },
+  {
+    "id": 2,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "A hash table with 7 buckets uses chaining and h(k) = k mod 7. The keys 9, 14, 23, 5, 30, 21, 11, 26 are inserted. Which statements are true?",
+    "options": [
+      "The longest chain holds 3 keys",
+      "Exactly three buckets are empty",
+      "A search for the absent key 37 compares it with two stored keys",
+      "The load factor is greater than 1",
+      "Bucket 5 holds a single key"
+    ],
+    "answer": [
+      0,
+      1,
+      3
+    ],
+    "explanation": "Bucket 0 holds 14 and 21, bucket 2 holds 9, 23 and 30, bucket 4 holds 11 and bucket 5 holds 5 and 26; buckets 1, 3 and 6 are empty. The load factor is 8 / 7, and 37 mod 7 = 2, so a search for 37 walks the whole chain of three keys."
+  },
+  {
+    "id": 3,
+    "kind": "multi",
+    "difficulty": 1,
+    "text": "Which of these Python values can be used as a key of a `dict`?",
+    "options": [
+      "`\"34\"`",
+      "`(3, 4)`",
+      "`(3, [4])`",
+      "`frozenset({3, 4})`",
+      "`{3, 4}`",
+      "`[3, 4]`"
+    ],
+    "answer": [
+      0,
+      1,
+      3
+    ],
+    "explanation": "A key must be hashable. Tuples of hashable items, strings and frozensets are; lists and sets are mutable and unhashable, and a tuple that contains a list is unhashable too."
+  },
+  {
+    "id": 4,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "Which statements about handling collisions in a hash table are true?",
+    "options": [
+      "With open addressing, the number of keys can never exceed the number of slots",
+      "Linear probing tends to build long runs of occupied slots, known as primary clustering",
+      "Double hashing uses a second hash function to choose the step between probes",
+      "With chaining, the load factor can be greater than 1",
+      "With chaining, an insertion fails once every bucket holds a key",
+      "Quadratic probing removes clustering of every kind"
+    ],
+    "answer": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "explanation": "Chains can grow without limit, so a chained table never fills, while open addressing keeps at most one key per slot. Linear probing suffers primary clustering; quadratic probing avoids that but keys with the same home slot still follow the same probe sequence (secondary clustering), which double hashing avoids."
+  },
+  {
+    "id": 5,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "A hash table has 11 slots numbered 0 to 10, uses h(k) = k mod 11, and resolves collisions by linear probing: try the next slot, wrapping round from 10 to 0. The keys 27, 18, 29, 40, 7, 51, 20 are inserted in that order. Which statements are true?",
+    "options": [
+      "20 is stored in slot 1",
+      "40 is stored in slot 7",
+      "29 is stored in slot 8",
+      "51 is stored in slot 0",
+      "Slot 6 stays empty",
+      "7 is stored in slot 8"
+    ],
+    "answer": [
+      0,
+      2,
+      3,
+      4
+    ],
+    "explanation": "27 goes to slot 5 and 18 to slot 7. 29, 40, 7 and 51 all hash to 7 and take slots 8, 9, 10 and, wrapping round, 0. 20 hashes to 9 and probes 9, 10, 0 before landing in slot 1. Nothing reaches slot 6."
+  },
+  {
+    "id": 6,
+    "kind": "multi",
+    "difficulty": 1,
+    "text": "This Python code runs.\n```python\nwords = [\"tree\", \"heap\", \"tree\", \"trie\", \"heap\", \"tree\", \"hash\"]\ncount = {}\nfor w in words:\n    count[w] = count.get(w, 0) + 1\n```\nWhich statements are true afterwards?",
+    "options": [
+      "`count.get(\"trie\", 0)` is 0",
+      "`len(count)` is 4",
+      "`\"stack\" in count` is `True`",
+      "`sum(count.values())` is 7",
+      "`count[\"tree\"]` is 3"
+    ],
+    "answer": [
+      1,
+      3,
+      4
+    ],
+    "explanation": "The dictionary ends as tree: 3, heap: 2, trie: 1, hash: 1. That is 4 keys whose counts add up to the 7 words; \"stack\" was never added, and \"trie\" is present with the value 1."
+  },
+  {
+    "id": 7,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "A hash table with chaining holds n keys in m buckets. Which statements are true?",
+    "options": [
+      "If n is at most m, no two keys can share a bucket",
+      "Keeping n / m below 1 makes the worst-case lookup O(1)",
+      "If n is greater than m, some bucket holds at least two keys",
+      "The average chain length is n / m",
+      "In the worst case all n keys share one bucket and a lookup takes time proportional to n"
+    ],
+    "answer": [
+      2,
+      3,
+      4
+    ],
+    "explanation": "n keys over m buckets average n / m per bucket, and with more keys than buckets two must share one. Nothing stops keys from colliding when n is small, and a bad set of keys can still put everything in one chain, so the worst case stays proportional to n."
+  }
+]

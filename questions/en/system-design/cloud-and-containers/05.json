@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A service with 8 replicas is updated by a rolling update that lasts several minutes. The new version expects a database column to be called `full_name`; the old version reads and writes the same data as `name`. Which plan avoids errors during the update?",
+    "options": [
+      "Have the load balancer send each user to replicas of one version only",
+      "Rename the column at the moment when the first new replica starts",
+      "Rename the column just after the last old replica has stopped",
+      "Change the schema in steps that both versions can use: add the new column, and drop the old one only when no old replica is left"
+    ],
+    "answer": 3,
+    "explanation": "During a rolling update old and new replicas serve at the same time against one database. A rename at any single moment breaks one of the two versions, so the schema has to stay usable by both until the old one is gone."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "In a trace, the root span of service A lasts 480 ms. Inside it, A calls service B (a span of 120 ms) and, after B has answered, service C (a span of 200 ms). How much of the 480 ms did A spend on its own work?",
+    "options": [
+      "160 ms",
+      "280 ms",
+      "320 ms",
+      "800 ms"
+    ],
+    "answer": 0,
+    "explanation": "The two calls run one after the other and take 120 + 200 = 320 ms. What remains for A itself is 480 - 320 = 160 ms."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "When an orchestrator removes a replica, it first sends the replica a termination signal, then waits a grace period before killing it. What should a well-behaved service do on receiving the signal?",
+    "options": [
+      "Stop taking new requests, finish those in progress, then exit",
+      "Start a second copy of itself before exiting",
+      "Exit at once, dropping the requests in progress",
+      "Ignore the signal, so that it serves for as long as possible"
+    ],
+    "answer": 0,
+    "explanation": "A graceful shutdown lets work in progress finish within the grace period, so that no request is cut off. Ignoring the signal only leads to a hard kill when the period ends."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Whichever model a customer buys (IaaS, PaaS or SaaS), which task stays with the customer?",
+    "options": [
+      "Patching the hypervisor that separates customers",
+      "Replacing failed disks and power supplies",
+      "Guarding the buildings that house the servers",
+      "Deciding which of its people may see and change its data"
+    ],
+    "answer": 3,
+    "explanation": "The provider always looks after the physical sites, the hardware and the virtualization layer. The customer always remains responsible for its own data and for who is given access to it."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "In cloud terms, what is an availability zone?",
+    "options": [
+      "A small site near users that only caches static files",
+      "A private network inside one customer's account",
+      "A group of regions on the same continent",
+      "One or more data centres inside a region, with power and networking independent of the region's other zones"
+    ],
+    "answer": 3,
+    "explanation": "A region is a geographic area made up of several availability zones. Each zone is built to fail independently of the others, while being close enough for fast links between them."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A service needs 90 seconds to start, every time. Its liveness check begins 10 seconds after the start, repeats every 10 seconds, fails until startup is complete, and causes a restart after 3 failures in a row. What happens?",
+    "options": [
+      "It runs, but receives no traffic for its first 90 seconds",
+      "It is restarted about 30 seconds after every start, so it never finishes starting",
+      "It is restarted once, and then starts normally",
+      "It starts normally, because failures during startup are not counted"
+    ],
+    "answer": 1,
+    "explanation": "The checks at 10, 20 and 30 seconds all fail, so the restart comes at about 30 seconds, long before the 90 seconds are up, and the same repeats for ever. The liveness check must wait until startup can be over."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A company rents virtual machines, disks and networks from a cloud provider, then installs and patches the operating system and everything above it by itself. Which service model is this?",
+    "options": [
+      "Infrastructure as a service (IaaS)",
+      "Software as a service (SaaS)",
+      "Platform as a service (PaaS)",
+      "Functions as a service (serverless functions)"
+    ],
+    "answer": 0,
+    "explanation": "IaaS provides the basic computing, storage and network resources. The customer manages everything from the operating system upwards."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "In a Dockerfile, which instruction names the image that the build starts from?",
+    "options": [
+      "`ENTRYPOINT`",
+      "`FROM`",
+      "`WORKDIR`",
+      "`COPY`"
+    ],
+    "answer": 1,
+    "explanation": "`FROM` sets the base image for the instructions that follow. `COPY` adds files, `WORKDIR` sets the working folder and `ENTRYPOINT` sets the program that a container runs."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Each replica of a service can handle 250 requests per second, and the peak is 1,800 requests per second. Replicas are spread equally over three availability zones. How many replicas are needed in total so that the peak can still be carried after any one zone is lost?",
+    "options": [
+      "24",
+      "8",
+      "12",
+      "9"
+    ],
+    "answer": 2,
+    "explanation": "The peak needs 1,800 / 250 = 7.2, so 8 replicas. They must fit in the two surviving zones, 4 each, so every zone holds 4: 12 in total."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Consider this Dockerfile.\n```dockerfile\nFROM python:3.12-slim\nRUN pip install flask\nCOPY app.py /srv/app.py\nCMD [\"python\", \"/srv/app.py\"]\n```\nAfter a first build, only the first line is changed, to `FROM python:3.13-slim`. Which steps are built again?",
+    "options": [
+      "No step, since none of the later lines changed",
+      "Only the `RUN` step, since it is the only one that runs a program",
+      "Every step, since each later layer is built on top of the base image",
+      "Only the `COPY` step, since files are compared by content"
+    ],
+    "answer": 2,
+    "explanation": "A cached layer can be reused only on top of the same parent layer. A new base image changes the parent of everything after it, so every step is rebuilt."
+  }
+]

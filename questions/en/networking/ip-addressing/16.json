@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Which range holds exactly the usable host addresses of 10.10.10.72/29?",
+    "options": [
+      "10.10.10.72 to 10.10.10.79",
+      "10.10.10.73 to 10.10.10.78",
+      "10.10.10.73 to 10.10.10.79",
+      "10.10.10.65 to 10.10.10.78"
+    ],
+    "answer": 1,
+    "explanation": "A /29 holds 8 addresses, 72 to 79. Taking away the network address (72) and the broadcast (79) leaves the hosts 73 to 78."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Yusuf's PC is set to 192.168.20.45/28. Which default gateway address is a usable host on the PC's own subnet?",
+    "options": [
+      "192.168.20.49",
+      "192.168.20.47",
+      "192.168.20.33",
+      "192.168.20.1"
+    ],
+    "answer": 2,
+    "explanation": "/28 subnets step by 16, so 45 is in the block 32 to 47, with usable hosts 33 to 46. 192.168.20.33 is inside it; 47 is the broadcast and the others are on other subnets."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "With a /26 prefix, which of these is a network address (all host bits zero)?",
+    "options": [
+      "10.1.1.192",
+      "10.1.1.160",
+      "10.1.1.96",
+      "10.1.1.32"
+    ],
+    "answer": 0,
+    "explanation": "A /26 has 6 host bits, so a network address ends in a multiple of 64: 0, 64, 128 or 192. Of the four, only 10.1.1.192 does."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "From the start of 172.20.0.0/16, Aroha assigns one /18 and then two /20 blocks, one after another. At which address does the next free block start?",
+    "options": [
+      "172.20.96.0",
+      "172.20.128.0",
+      "172.20.80.0",
+      "172.20.112.0"
+    ],
+    "answer": 0,
+    "explanation": "The /18 spans 64 values of the third octet (0 to 63) and each /20 spans 16 (64 to 79, then 80 to 95). The next free address is 172.20.96.0."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Tomasz keeps the last /30 of 10.1.1.0/24 for a WAN link. Which two addresses can the routers on that link use?",
+    "options": [
+      "10.1.1.252 and 10.1.1.253",
+      "10.1.1.253 and 10.1.1.254",
+      "10.1.1.249 and 10.1.1.250",
+      "10.1.1.254 and 10.1.1.255"
+    ],
+    "answer": 1,
+    "explanation": "The last /30 is 10.1.1.252/30, holding 252 to 255. 252 is its network address and 255 its broadcast, so the routers use 253 and 254."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A prefix of /20 leaves how many bits for the host part of an IPv4 address?",
+    "options": [
+      "20",
+      "16",
+      "10",
+      "12"
+    ],
+    "answer": 3,
+    "explanation": "An IPv4 address has 32 bits. With 20 used for the network, 32 − 20 = 12 are left for hosts."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "The sixteen networks 10.1.16.0/24 to 10.1.31.0/24 are to be advertised as one route that covers exactly them. Which route?",
+    "options": [
+      "10.1.16.0/21",
+      "10.1.16.0/28",
+      "10.1.0.0/19",
+      "10.1.16.0/20"
+    ],
+    "answer": 3,
+    "explanation": "Sixteen /24 networks need $16 = 2^4$, so 4 bits fewer in the prefix: 24 − 4 = 20. 16 is a multiple of 16, so the block starts cleanly at 10.1.16.0/20."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Which single prefix is the same set of addresses as 172.16.8.0/23 and 172.16.10.0/23 together?",
+    "options": [
+      "172.16.10.0/22",
+      "172.16.8.0/22",
+      "172.16.8.0/24",
+      "172.16.8.0/21"
+    ],
+    "answer": 1,
+    "explanation": "The two /23 blocks cover third-octet values 8 to 9 and 10 to 11. Together they are 8 to 11, which is the /22 that starts at 172.16.8.0."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Host A is 10.0.5.200 with mask 255.255.254.0. Host B is 10.0.4.10 with mask 255.255.255.0. Each compares the other's address with its own mask. What does each conclude?",
+    "options": [
+      "B sees A as local, but A sees B as remote",
+      "Each sees the other as local",
+      "Each sees the other as remote",
+      "A sees B as local, but B sees A as remote"
+    ],
+    "answer": 3,
+    "explanation": "A's /23 subnet is 10.0.4.0 to 10.0.5.255, which contains 10.0.4.10, so A treats B as local. B's /24 subnet is 10.0.4.0 to 10.0.4.255, which does not contain 10.0.5.200, so B treats A as remote."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Four hosts all use a /22 prefix. Which one is NOT on the same subnet as the other three?",
+    "options": [
+      "10.8.15.254",
+      "10.8.12.5",
+      "10.8.16.1",
+      "10.8.14.200"
+    ],
+    "answer": 2,
+    "explanation": "/22 subnets step by 4 in the third octet, so 12, 14 and 15 all lie in 10.8.12.0/22 (12 to 15). 10.8.16.1 is in the next subnet, 10.8.16.0/22."
+  }
+]

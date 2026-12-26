@@ -1,0 +1,72 @@
+[
+  {
+    "id": 1,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "How does the difference between aggregation and composition actually show up in code, beyond the UML diagram?",
+    "explanation": "In composition, the whole owns its parts: it creates them, nobody else holds them, and they die with it, like an Invoice and its line items. In code that means the Invoice builds its line items internally, does not hand out references that others can keep, and deleting an invoice deletes its lines, often with a cascade in the database. In aggregation, the parts have their own life and can be shared, like a Department that refers to Teachers who exist before and after the department. There the department receives existing teacher objects and removing the department must not delete the teachers. Getting this wrong causes real bugs, such as a cascade delete that removes shared records or orphaned rows that nobody cleans up."
+  },
+  {
+    "id": 2,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "In C#, how do you decide whether a small type such as Point or Money should be a struct or a class?",
+    "explanation": "A struct is a value type: assigning it copies the whole value, it can live inline on the stack or inside an array, and it puts no separate object on the garbage-collected heap. That makes small, immutable values such as a coordinate or an amount with currency cheap to create in large numbers. A class is a reference type, so assignment copies only a reference, and several variables can point to the same object. Structs become a problem when they are large, because every assignment and method call copies all the bytes, or when they are mutable, because you end up changing a copy instead of the original. So I use structs for small immutable values, roughly a few fields, and classes for anything with identity, large state or inheritance."
+  },
+  {
+    "id": 3,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "What do the access modifiers public, private and protected mean?",
+    "explanation": "They control which code can see a class member. A public member can be used from anywhere, a private member only from inside its own class, and a protected member from its own class and its subclasses (in Java, also from the same package). Keeping fields private and exposing only the methods others need is how encapsulation is put into practice. It lets you change the inside of a class without breaking code that uses it."
+  },
+  {
+    "id": 4,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "What is the diamond problem in multiple inheritance, and how do languages deal with it?",
+    "explanation": "The diamond problem appears when class D inherits from both B and C, and both B and C inherit from A and override the same method. A call to that method on a D object is then ambiguous, and D may also end up with two copies of A's data. Java avoids it for classes by allowing only single inheritance of classes, while letting a class implement many interfaces; if two interfaces give conflicting default methods, the class must override the method itself. C++ allows multiple inheritance and uses virtual inheritance to keep a single shared copy of A. Python resolves it with a fixed method resolution order computed by the C3 linearisation algorithm."
+  },
+  {
+    "id": 5,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "Why is it hard to write a correct equals method when a subclass adds a new field?",
+    "explanation": "Suppose Point has x and y, and ColorPoint extends it and adds a colour. If ColorPoint's equals compares colour too, then a Point equals a ColorPoint with the same coordinates but not the other way round, which breaks symmetry. If you instead ignore colour when comparing with a plain Point, then a red point equals a plain point, which equals a blue point, but red does not equal blue, which breaks transitivity. There is no way to add a value field in a subclass and keep the equals contract while still allowing the subclass to stand in for the parent. The usual answer is to use composition, giving ColorPoint a Point field instead of extending it, or to make value classes final. Checking the exact class with getClass in equals keeps the contract but breaks substitutability."
+  },
+  {
+    "id": 6,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "When would you model something as a plain data record, such as a Java record or a Python dataclass, instead of a class that hides its fields behind behaviour?",
+    "explanation": "A record is right when the object is just data moving across a boundary, such as a request body, an API response or a row read for a report, and it has no rules of its own to protect. Records give you equality, hashing and printing for free and make the shape of the data obvious. A class with private fields and methods is right when there are rules that must always hold, for example a fee account whose balance changes only through pay and refund operations. If you use a record there, any code can build an invalid combination of fields and the rules leak into many services. So I use records for data in transit and behaviour-rich classes for the core objects whose consistency matters."
+  },
+  {
+    "id": 7,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is dependency injection, and why is it useful?",
+    "explanation": "Dependency injection means an object receives the things it depends on, such as a database connection or a mail sender, from outside, usually through its constructor, instead of creating them itself. This loosens the coupling between classes, because a class depends on an interface rather than a specific implementation. The biggest practical benefit is testing: you can pass in a fake or mock object instead of the real service. It also makes it easy to swap implementations later."
+  },
+  {
+    "id": 8,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "A hotel booking's start date changes mysteriously after a different booking is edited. Both bookings were created from the same date object. What is happening?",
+    "explanation": "This is aliasing: both bookings hold a reference to the same mutable date object, so changing it through one booking changes what the other one sees. It is common with older mutable types such as java.util.Date, or any date class with setter methods. The best fix is to use immutable date types, such as LocalDate in Java, whose operations return new objects instead of changing the old one. If a mutable type cannot be avoided, the class should make a defensive copy when the date comes in through the constructor and again when it is returned from a getter. The general lesson is that a mutable object shared by two owners is a hidden channel between them."
+  },
+  {
+    "id": 9,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "In a game, the class tree has Bird, Fish and Duck, and every new ability such as flying, swimming or burrowing forces more subclasses like SwimmingFlyingBird. How would you redesign it?",
+    "explanation": "Abilities combine freely, but a single inheritance tree can express only one way of grouping, so the number of subclasses grows with every combination. I would use composition instead: a character holds a list of ability or movement objects, such as Flying and Swimming, each with its own behaviour and data. A duck is then simply a character with both abilities, and a new ability is one new class that any character can use. Many games go further with an entity-component design, where entities are just IDs and systems process every entity that has a given component. The cost is that the type alone no longer tells you what a character can do, so you check for a component at runtime."
+  },
+  {
+    "id": 10,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "What is the Liskov Substitution Principle? Give an example of breaking it.",
+    "explanation": "It says that an object of a subclass should be usable anywhere an object of its parent class is expected, without the program behaving incorrectly. The classic violation is a Square class extending Rectangle: code that sets a rectangle's width to 5 and height to 4 expects an area of 20, but a Square that forces both sides equal gives 16. The subclass satisfies the type but breaks the parent's expected behaviour. The fix is usually to rethink the hierarchy rather than force the inheritance."
+  }
+]

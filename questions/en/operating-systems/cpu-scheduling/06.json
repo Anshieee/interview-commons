@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Four processes reach a single CPU that schedules first come, first served.\n| Process | Arrival time (ms) | Burst time (ms) |\n| --- | --- | --- |\n| P1 | 0 | 6 |\n| P2 | 2 | 4 |\n| P3 | 3 | 2 |\n| P4 | 7 | 5 |\nWhat is the average turnaround time?",
+    "options": [
+      "7.75 ms",
+      "4 ms",
+      "11.25 ms",
+      "8.25 ms"
+    ],
+    "answer": 3,
+    "explanation": "Gantt chart: P1 0-6, P2 6-10, P3 10-12, P4 12-17. Turnaround is completion minus arrival: 6, 8, 9 and 10 ms, so the average is 33 / 4 = 8.25 ms."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A long process P1 shares a CPU with three short ones under shortest remaining time first.\n| Process | Arrival time (ms) | Burst time (ms) |\n| --- | --- | --- |\n| P1 | 0 | 12 |\n| P2 | 1 | 2 |\n| P3 | 4 | 3 |\n| P4 | 9 | 1 |\nHow many times is P1 preempted before it completes?",
+    "options": [
+      "2",
+      "3",
+      "4",
+      "1"
+    ],
+    "answer": 1,
+    "explanation": "Gantt chart: P1 0-1, P2 1-3, P1 3-4, P3 4-7, P1 7-9, P4 9-10, P1 10-18. Each short arrival finds P1 with more time left than its own burst, so P1 is pushed off the CPU at 1, 4 and 9."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A multilevel feedback queue has three levels: Q0 with a 4 ms quantum, Q1 with an 8 ms quantum, and Q2 served first come, first served. A process starts in Q0 and drops one level each time it uses a whole quantum without finishing. A CPU-bound process with a 30 ms burst is alone in the system. How much of its burst is executed in Q2?",
+    "options": [
+      "14 ms",
+      "26 ms",
+      "18 ms",
+      "22 ms"
+    ],
+    "answer": 2,
+    "explanation": "It runs 4 ms in Q0 and is demoted, runs 8 ms in Q1 and is demoted again. The remaining 30 - 4 - 8 = 18 ms is executed in Q2."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A long process is already on the CPU when three short ones arrive. The scheduler is shortest job first and does not preempt.\n| Process | Arrival time (ms) | Burst time (ms) |\n| --- | --- | --- |\n| P1 | 0 | 8 |\n| P2 | 1 | 2 |\n| P3 | 2 | 4 |\n| P4 | 3 | 1 |\nWhat is the average waiting time?",
+    "options": [
+      "5.5 ms",
+      "2.75 ms",
+      "6.5 ms",
+      "2.25 ms"
+    ],
+    "answer": 0,
+    "explanation": "P1 cannot be interrupted, so the chart is P1 0-8, P4 8-9, P2 9-11, P3 11-15. The waits are 0, 8, 9 and 5 ms, and 22 / 4 = 5.5 ms."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A non-preemptive shortest-job-first scheduler receives five processes.\n| Process | Arrival time (ms) | Burst time (ms) |\n| --- | --- | --- |\n| P1 | 0 | 4 |\n| P2 | 1 | 7 |\n| P3 | 5 | 3 |\n| P4 | 6 | 6 |\n| P5 | 9 | 2 |\nWhich process is the third one to be given the CPU?",
+    "options": [
+      "P3",
+      "P4",
+      "P2",
+      "P5"
+    ],
+    "answer": 3,
+    "explanation": "P1 runs 0-4. Only P2 is waiting at time 4, so it runs 4-11 although it is long. At 11, P3, P4 and P5 are all waiting and P5 has the shortest burst, so it goes third."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A print server prints jobs strictly in the order they were submitted. Three jobs were submitted at the same moment, in the order listed.\n| Job | Printing time (s) |\n| --- | --- |\n| Report | 12 |\n| Poster | 3 |\n| Invoice | 6 |\nWhat is the average time a job waits before its printing starts?",
+    "options": [
+      "4 s",
+      "9 s",
+      "16 s",
+      "27 s"
+    ],
+    "answer": 1,
+    "explanation": "Report starts at 0, Poster at 12 and Invoice at 15, so the waits are 0, 12 and 15 s. The average is 27 / 3 = 9 s."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A scheduler estimates CPU bursts with the rule: estimate after a burst = 0.8 × (that burst) + 0.2 × (estimate before it). The starting estimate for a process is 10 ms, and it then runs bursts of 5, 15 and 10 ms in that order. What is the estimate after the third burst?",
+    "options": [
+      "13.2 ms",
+      "10 ms",
+      "10.16 ms",
+      "10.64 ms"
+    ],
+    "answer": 3,
+    "explanation": "The estimates are 0.8 × 5 + 0.2 × 10 = 6, then 0.8 × 15 + 0.2 × 6 = 13.2, then 0.8 × 10 + 0.2 × 13.2 = 10.64 ms."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A multilevel feedback queue has Q0 (2 ms quantum), Q1 (4 ms quantum) and Q2 (first come, first served). New processes enter Q0; a process that uses its whole quantum without finishing moves down one level; a lower queue is served only when every higher queue is empty. Process A (burst 6 ms) and process B (burst 15 ms) arrive at time 0, A first. At what time does A finish?",
+    "options": [
+      "8 ms",
+      "6 ms",
+      "10 ms",
+      "12 ms"
+    ],
+    "answer": 0,
+    "explanation": "In Q0, A runs 0-2 and B runs 2-4; both drop to Q1. There A runs 4-8, which uses its last 4 ms, so it finishes at 8 ms. B then runs 8-12 in Q1 and its last 9 ms in Q2."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A batch machine with one CPU runs jobs in order of arrival and never interrupts a job.\n| Job | Arrives at (s) | Run time (s) |\n| --- | --- | --- |\n| J1 | 0 | 3 |\n| J2 | 1 | 2 |\n| J3 | 9 | 4 |\n| J4 | 10 | 1 |\nAt what time does J4 finish?",
+    "options": [
+      "At 13 s",
+      "At 14 s",
+      "At 10 s",
+      "At 11 s"
+    ],
+    "answer": 1,
+    "explanation": "J1 runs 0-3 and J2 3-5. The CPU then stands idle until J3 arrives at 9; J3 runs 9-13 and J4 runs 13-14."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A priority scheduler (smaller number = higher priority) uses aging: for every 5 ms a process spends in the ready queue, its priority number drops by 1. Process X joins the ready queue at time 0 with priority number 9. From then on, fresh processes with priority number 4 keep arriving, so one is always ready. At what time does X first have a strictly higher priority than a fresh arrival?",
+    "options": [
+      "25 ms",
+      "20 ms",
+      "30 ms",
+      "45 ms"
+    ],
+    "answer": 2,
+    "explanation": "X must reach priority number 3 to beat a fresh 4. That is a drop of 6, which takes 6 × 5 = 30 ms; at 25 ms it has only drawn level at 4."
+  }
+]

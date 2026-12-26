@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Only insertions and deletions are allowed, with no replacing of one letter by another. What is the fewest number of operations that turns SILENT into LISTEN?",
+    "options": [
+      "6",
+      "9",
+      "3",
+      "4"
+    ],
+    "answer": 0,
+    "explanation": "The longest common subsequence has length 3 (for example SEN). Keep those letters, delete the other 6 - 3 = 3 letters of SILENT and insert the 3 missing letters of LISTEN: 3 + 3 = 6. The usual edit distance, with replacements, would be 4."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A 0/1 knapsack table is built for these items, where K[i][c] is the best value using only items 1 to i with capacity c.\n| Item | Weight | Value |\n| --- | --- | --- |\n| 1 | 4 | 40 |\n| 2 | 3 | 27 |\n| 3 | 5 | 48 |\n| 4 | 2 | 15 |\nWhat is K[3][8]?",
+    "options": [
+      "90",
+      "67",
+      "75",
+      "88"
+    ],
+    "answer": 2,
+    "explanation": "With items 1 to 3 and capacity 8, items 2 and 3 fit exactly (3 + 5 = 8) and give 27 + 48 = 75. Items 1 and 2 give only 67, and items 1 and 3 weigh 9, which is too much."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "An LCS table is filled for X = MARBLE and Y = AMBER, where L[i][j] is the length of the longest common subsequence of the first i letters of X and the first j letters of Y. What is L[4][3]?",
+    "options": [
+      "2",
+      "3",
+      "1",
+      "4"
+    ],
+    "answer": 0,
+    "explanation": "L[4][3] compares MARB with AMB. They share AB or MB (length 2), but not all of A, M and B, because M comes before A in MARB and after it in AMB."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "In the edit-distance table for turning CART into ARC, D[i][j] is the fewest single-letter insertions, deletions and replacements that turn the first i letters of CART into the first j letters of ARC. What is D[2][3]?",
+    "options": [
+      "4",
+      "1",
+      "2",
+      "3"
+    ],
+    "answer": 3,
+    "explanation": "D[2][3] turns CA into ARC. Keeping the A means deleting the C in front of it and inserting R and C behind it, which is 3 edits; replacing C by A and A by R and then inserting C is also 3, and nothing cheaper exists."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "An edit-distance table (an insertion, a deletion and a replacement each cost 1) is being filled. At cell D[i][j] the two letters differ, and the neighbours are D[i-1][j-1] = 4, D[i-1][j] = 3 and D[i][j-1] = 5. What is D[i][j]?",
+    "options": [
+      "3",
+      "5",
+      "6",
+      "4"
+    ],
+    "answer": 3,
+    "explanation": "When the letters differ, the cell is 1 plus the smallest of its three neighbours: 1 + min(4, 3, 5) = 4."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A bag holds at most 8 kg and each item is either taken whole or left.\n| Item | Weight (kg) | Value |\n| --- | --- | --- |\n| 1 | 1 | 4 |\n| 2 | 3 | 9 |\n| 3 | 4 | 14 |\n| 4 | 6 | 20 |\nTracing back through the finished 0/1 knapsack table, which items make up the best load?",
+    "options": [
+      "Items 3 and 4",
+      "Items 2 and 3",
+      "Items 1, 2 and 3",
+      "Items 1 and 4"
+    ],
+    "answer": 2,
+    "explanation": "Items 1, 2 and 3 weigh 1 + 3 + 4 = 8 kg and are worth 4 + 9 + 14 = 27. The best load that includes item 4 is items 1 and 4, worth 24, so the traceback from K[4][8] = 27 moves up a row without taking item 4."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "What does this program print?\n```python\nINF = float(\"inf\")\n\ndef fewest(coins, amount):\n    best = [0] + [INF] * amount\n    for a in range(1, amount + 1):\n        for c in coins:\n            if c <= a and best[a - c] + 1 < best[a]:\n                best[a] = best[a - c] + 1\n    return -1 if best[amount] == INF else best[amount]\n\nprint(fewest([4, 9], 23), fewest([4, 9], 30))\n```",
+    "options": [
+      "`-1 -1`",
+      "`5 5`",
+      "`-1 6`",
+      "`-1 5`"
+    ],
+    "answer": 3,
+    "explanation": "23 cannot be made: after zero, one or two 9s the remainders 23, 14 and 5 are not multiples of 4, so its cell stays infinite and -1 is returned. 30 = 9 + 9 + 4 + 4 + 4 is the only way to make 30, and it uses 5 coins."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "With coins of 1, 4 and 6 units, a dynamic-programming table stores the fewest coins needed for each amount. What are its entries for the amounts 8 and 9?",
+    "options": [
+      "3 and 3",
+      "2 and 3",
+      "2 and 2",
+      "3 and 4"
+    ],
+    "answer": 1,
+    "explanation": "8 = 4 + 4 needs 2 coins and 9 = 4 + 4 + 1 needs 3. Starting with the 6 would give 6 + 1 + 1 (3 coins) and 6 + 1 + 1 + 1 (4 coins)."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "An edit-distance table is set up for turning a source word into ROBOT. What does its top row, the row for the empty source prefix, hold from left to right?",
+    "options": [
+      "0 0 0 0 0 0",
+      "0 1 2 3 4 5",
+      "1 2 3 4 5 6",
+      "5 4 3 2 1 0"
+    ],
+    "answer": 1,
+    "explanation": "Turning nothing into the first j letters of ROBOT takes j insertions, so the row counts 0, 1, 2, 3, 4, 5. A row of zeros is the base row of an LCS table, not of this one."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "An array holds 90, 81, 72, 63, 54, 45, 36, 27, 18. Each cell of the LIS table stores the length of the longest strictly increasing subsequence that ends at that position. What is the largest value anywhere in the table?",
+    "options": [
+      "1",
+      "9",
+      "2",
+      "0"
+    ],
+    "answer": 0,
+    "explanation": "The numbers only fall, so no element has a smaller one before it and every cell keeps its starting value of 1."
+  }
+]

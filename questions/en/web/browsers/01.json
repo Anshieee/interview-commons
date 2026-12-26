@@ -1,0 +1,156 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A response from `https://app.example.com` sets `Set-Cookie: sid=9; Path=/` with no `Domain` attribute. To which of these requests does the browser attach the cookie?",
+    "options": [
+      "`https://app.example.com/reports`",
+      "`https://beta.app.example.com/reports`",
+      "`https://example.com/reports`",
+      "`https://api.example.com/reports`"
+    ],
+    "answer": 0,
+    "explanation": "Without a `Domain` attribute a cookie is host-only: it goes back to the exact host that set it, and to no parent, sibling or subdomain. Adding `Domain=example.com` would share it with all subdomains."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "The page has no other scripts and loads normally. What are the three values logged, in order?\n```html\n<body>\n  <script>\n    const show = () => console.log(document.readyState);\n    show();\n    document.addEventListener('DOMContentLoaded', show);\n    window.addEventListener('load', show);\n  </script>\n</body>\n```",
+    "options": [
+      "`interactive`, `complete`, `complete`",
+      "`loading`, `complete`, `complete`",
+      "`loading`, `interactive`, `complete`",
+      "`loading`, `loading`, `complete`"
+    ],
+    "answer": 2,
+    "explanation": "While the parser is still working, the state is `loading`. It becomes `interactive` when parsing ends, just before `DOMContentLoaded`, and `complete` when all resources have loaded, just before `load`."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A page has several external scripts, each marked `async`. In what order do they run?",
+    "options": [
+      "All together, after the `load` event",
+      "In whatever order their downloads finish",
+      "In the order they appear in the HTML",
+      "In alphabetical order of their file names"
+    ],
+    "answer": 1,
+    "explanation": "Each `async` script runs as soon as it has arrived, independent of the others, so the order depends on the network. `defer` is the attribute that keeps document order."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "What does this page log?\n```html\n<body>\n  <script defer>console.log('one');</script>\n  <script>console.log('two');</script>\n</body>\n```",
+    "options": [
+      "`two`, then `one`",
+      "Only `one`",
+      "`one`, then `two`",
+      "Only `two`"
+    ],
+    "answer": 2,
+    "explanation": "`defer` works only on classic scripts that have a `src`. On an inline script it is ignored, so both scripts run in place, in document order."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A script on `http://notes.example` runs `localStorage.setItem('draft', 'hi')`. Later the user opens `https://notes.example`, where a script calls `localStorage.getItem('draft')`. What does it get?",
+    "options": [
+      "`'hi'`, but only if the first page was opened in the same tab",
+      "An error: a secure page may not use `localStorage`",
+      "`'hi'`: storage is shared by every page on the same host",
+      "`null`: the two pages have different origins, so each has its own storage"
+    ],
+    "answer": 3,
+    "explanation": "`localStorage` is kept per origin, and `http` and `https` are different schemes, so they are different origins. The key was never set in the second origin's storage, and `getItem` returns `null`."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "In the browser's rendering path, which step works out the size and position of every box on the page?",
+    "options": [
+      "Paint",
+      "Style calculation",
+      "Layout",
+      "Compositing"
+    ],
+    "answer": 2,
+    "explanation": "Layout (also called reflow) computes geometry. Style calculation decides which CSS rules apply, paint fills in pixels, and compositing puts the painted layers together on screen."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A script on `https://a.example` calls `fetch('https://b.example/stats')`, a plain GET. The server answers with status 200 and JSON, but sends no `Access-Control-Allow-Origin` header. What happens?",
+    "options": [
+      "The server refuses the request with status 403",
+      "The server receives and answers the request, but the browser does not let the script read the response",
+      "The browser never sends the request",
+      "The script reads the JSON, but cookies are stripped from the response"
+    ],
+    "answer": 1,
+    "explanation": "A simple cross-origin GET is sent without a preflight, so the server handles it. The browser then finds no permission header and withholds the response: the `fetch` promise rejects."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does the script in the `<head>` log?\n```html\n<head>\n  <script>\n    console.log(document.body, document.getElementById('app'));\n  </script>\n</head>\n<body>\n  <div id=\"app\"></div>\n</body>\n```",
+    "options": [
+      "The `<body>` element, then `null`",
+      "`null null`",
+      "`null`, then the `<div>` element",
+      "The `<body>` element, then the `<div>` element"
+    ],
+    "answer": 1,
+    "explanation": "An inline script runs at the point where the parser meets it. The parser has not reached `<body>` yet, so neither the body nor the div exists in the DOM."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A session cookie is set with the `HttpOnly` attribute. What does that attribute change?",
+    "options": [
+      "The cookie is left out of requests made with `fetch`",
+      "The cookie is sent only over HTTPS connections",
+      "The cookie is deleted as soon as the tab is closed",
+      "Scripts cannot read the cookie through `document.cookie`, but the browser still sends it with requests"
+    ],
+    "answer": 3,
+    "explanation": "`HttpOnly` hides the cookie from JavaScript, which limits what an injected script can steal. It is still attached to matching requests; HTTPS-only sending is the job of `Secure`."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Which cross-origin `fetch` makes the browser send a preflight `OPTIONS` request first?",
+    "options": [
+      "A `GET` with no extra headers",
+      "A `POST` with `Content-Type: text/plain`",
+      "A `POST` with `Content-Type: application/x-www-form-urlencoded`",
+      "A `POST` with `Content-Type: application/json`"
+    ],
+    "answer": 3,
+    "explanation": "Only three content types count as simple: `application/x-www-form-urlencoded`, `multipart/form-data` and `text/plain`. A JSON body falls outside them, so the browser asks permission first."
+  },
+  {
+    "id": 11,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "`bar` is a block element with no padding or border. What does this code log, and how many times must layout be calculated to answer?\n```js\nbar.style.width = '100px';\nbar.style.width = '300px';\nbar.style.width = '200px';\nconsole.log(bar.offsetWidth);\n```",
+    "options": [
+      "`200`, after one layout calculation",
+      "`200`, after three layout calculations",
+      "`100`, after one layout calculation",
+      "`0`, with no layout calculation"
+    ],
+    "answer": 0,
+    "explanation": "Style writes only mark the layout as stale; the browser does not lay out after each one. Reading `offsetWidth` forces one layout with the final value, 200 px."
+  }
+]

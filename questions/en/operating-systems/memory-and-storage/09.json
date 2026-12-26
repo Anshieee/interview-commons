@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "One disk of a RAID 5 array has failed and its replacement is still being rebuilt. Before the rebuild finishes, a second disk fails. What is the result?",
+    "options": [
+      "The array carries on, because the parity blocks can rebuild both disks",
+      "The rebuild simply starts again from the beginning, with no data lost",
+      "The array's data is lost, because single parity can make up for only one missing disk",
+      "Only the files that lay wholly on the second disk are lost"
+    ],
+    "answer": 2,
+    "explanation": "With one disk missing, every stripe already needs all its remaining blocks to work out the lost one. A second loss leaves two unknowns per stripe and only one parity equation."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Three 6 TB disks are set up as a three-way mirror (RAID 1 with three copies). What usable capacity does this give, and how many disk failures can it survive?",
+    "options": [
+      "6 TB, two failures",
+      "6 TB, one failure",
+      "12 TB, one failure",
+      "18 TB, no failures"
+    ],
+    "answer": 0,
+    "explanation": "Every disk holds the same data, so the capacity is that of one disk, 6 TB. Any one surviving disk still has everything, so two failures are survived."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A disk head is at cylinder 70, and the queue in arrival order is 78, 20, 85, 45, 150, 30. Which policy gives the smallest total head movement for this queue?",
+    "options": [
+      "LOOK, moving first toward lower cylinders",
+      "FCFS",
+      "LOOK, moving first toward higher cylinders",
+      "SSTF"
+    ],
+    "answer": 0,
+    "explanation": "LOOK going down first travels (70 − 20) + (150 − 20) = 180 cylinders. SSTF is drawn upward to 78 and 85 first and travels 210, LOOK going up first also travels 80 + 130 = 210, and FCFS travels 396."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "In a RAID array, what is a hot spare?",
+    "options": [
+      "A disk that holds a second copy of all the parity blocks",
+      "A disk that can be pulled out and replaced without switching the machine off",
+      "The fastest disk in the array, used as a cache for frequently read blocks",
+      "An idle disk kept connected and powered so that a rebuild can start automatically as soon as a member disk fails"
+    ],
+    "answer": 3,
+    "explanation": "A hot spare takes no part in normal operation; it waits so that the array spends as little time as possible in its degraded state. Replacing disks without powering down is called hot swapping, a different idea."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "RAID 4 keeps all parity on one dedicated disk, while RAID 5 spreads parity over all the disks. Why does RAID 5 cope better with many small writes?",
+    "options": [
+      "RAID 5 writes each block to two disks, so one of the two writes can be skipped",
+      "RAID 5 does not need to update parity when a data block changes",
+      "RAID 5 stores two parity blocks per stripe, so writes can be acknowledged sooner",
+      "Parity updates land on different disks, so the writes do not all queue for a single parity disk"
+    ],
+    "answer": 3,
+    "explanation": "Every write must also update the stripe's parity. In RAID 4 that is always the same disk, which becomes a bottleneck; rotating the parity position spreads the load."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A disk's cylinders are numbered 0 to 199. The head is at 120, moving toward higher numbers, and the queue holds 33, 160, 97, 145, 12, 188, 76. SCAN is used, and the head travels all the way to cylinder 199 before turning back. What is the total head movement?",
+    "options": [
+      "266",
+      "308",
+      "244",
+      "375"
+    ],
+    "answer": 0,
+    "explanation": "The head climbs from 120 to 199 (79 cylinders), then comes down to the lowest request, 12 (187 cylinders): 79 + 187 = 266."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Six 2 TB disks are combined into one RAID 5 array. What usable capacity does it offer, and how many disks can fail at once without data loss?",
+    "options": [
+      "10 TB, two disks",
+      "8 TB, two disks",
+      "10 TB, one disk",
+      "12 TB, no disk"
+    ],
+    "answer": 2,
+    "explanation": "RAID 5 spends one disk's worth of space on parity: (6 − 1) × 2 TB = 10 TB. One parity block per stripe can rebuild only one missing disk."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Oluwaseun has eight 3 TB disks. How much more usable space does RAID 5 give than RAID 6 on these disks?",
+    "options": [
+      "No more: both give 21 TB",
+      "3 TB",
+      "1.5 TB",
+      "6 TB"
+    ],
+    "answer": 1,
+    "explanation": "RAID 5 gives (8 − 1) × 3 = 21 TB and RAID 6 gives (8 − 2) × 3 = 18 TB. The second parity costs one more disk's worth: 3 TB."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A RAID 0 array stripes data over four disks numbered 0 to 3, one block at a time: logical block 0 goes to disk 0, block 1 to disk 1, and so on, round and round. Each disk numbers its own blocks from 0. Where is logical block 22 stored?",
+    "options": [
+      "Disk 2, as that disk's block 5",
+      "Disk 2, as that disk's block 6",
+      "Disk 3, as that disk's block 5",
+      "Disk 1, as that disk's block 7"
+    ],
+    "answer": 0,
+    "explanation": "22 ÷ 4 = 5 remainder 2. The remainder picks the disk (2) and the quotient is the position on it (block 5)."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "The head is at cylinder 210 on a disk numbered 0 to 299 and is moving toward higher cylinders. The queue is 95, 260, 180, 40, 290, 225, 130. Under LOOK (the head turns round at the last request in its direction, not at the edge of the disk), how many cylinders does it move in total?",
+    "options": [
+      "420",
+      "470",
+      "348",
+      "330"
+    ],
+    "answer": 3,
+    "explanation": "The head rises from 210 to the highest request, 290 (80 cylinders), then falls to the lowest, 40 (250 cylinders): 80 + 250 = 330."
+  }
+]

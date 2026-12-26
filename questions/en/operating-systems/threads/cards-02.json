@@ -1,0 +1,65 @@
+[
+  {
+    "id": 1,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "What are the many-to-one, one-to-one and many-to-many threading models?",
+    "explanation": "These models describe how user threads map onto kernel threads. In many-to-one, all user threads of a process run on a single kernel thread, which makes switching cheap but means one blocking call stops all of them and there is no parallelism. In one-to-one, each user thread has its own kernel thread, which allows true parallelism and independent blocking at the cost of a kernel thread per user thread; this is the model most common operating systems use. In many-to-many, a large number of user threads are multiplexed over a smaller pool of kernel threads, combining cheap creation with parallelism, but it is more complex to implement and is mostly seen in language runtimes with lightweight threads."
+  },
+  {
+    "id": 2,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "A Python script starts a background thread that uploads results, marked as a daemon thread. When the main program ends, the last uploads are often missing. Why, and what should change?",
+    "explanation": "The interpreter does not wait for daemon threads when the main thread finishes; it simply exits and the daemon threads are stopped wherever they are, without running their cleanup. So any uploads still in the queue or halfway through are lost. Daemon threads suit work that is safe to abandon, such as a heartbeat or a cache refresher. For work that must complete, make it a normal thread, or keep it a daemon but have the main program signal it to finish, for example by putting a stop marker in its queue, and then join it before exiting. A timeout on the join is wise so that a hung upload cannot keep the program alive forever."
+  },
+  {
+    "id": 3,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Compare a CountDownLatch with a CyclicBarrier, or more generally a latch with a barrier. When do you use each?",
+    "explanation": "A latch starts with a count, threads count it down as they finish something, and any thread waiting on it is released once the count reaches zero; after that it stays open and cannot be reset. It suits one-time events, like the main thread waiting until five worker threads have finished loading data. A barrier makes a fixed group of threads wait for each other: each thread calls await at a meeting point, and when the last one arrives they are all released together, after which the barrier resets for the next round. That suits step-by-step parallel algorithms, such as a simulation where every thread must finish step one before any starts step two. So a latch waits for events, and a barrier waits for peers, repeatedly."
+  },
+  {
+    "id": 4,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "What does it mean to join a thread?",
+    "explanation": "Joining a thread means the calling thread waits until that thread has finished, and then usually collects its result. It is how a main thread makes sure workers are done before using their output or before the program exits. If you never join a thread that is not marked as detached, its resources may not be released until the process ends, similar to a zombie process. On the other hand, joining a thread that never ends blocks the caller forever, so workers need a clear way to be told to stop."
+  },
+  {
+    "id": 5,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "For a server handling ten thousand mostly idle connections, would you use one thread per connection or an event loop with epoll? Explain the trade-off.",
+    "explanation": "One thread per connection is simple to write because each handler reads and writes in a straight line and blocks when it has to wait. But ten thousand threads each need their own stack and kernel structures, and the scheduler has to manage them all, so memory use and context switching grow with the number of connections even when they are idle. An event loop uses one or a few threads that ask the kernel, through epoll, which sockets are ready, and handle only those, so idle connections cost only a small record each. The price is harder code: every handler must be non-blocking and broken into callbacks or async functions, and one slow CPU-bound handler stalls everyone. Many servers such as Nginx and Node.js use event loops for this reason, often with a thread pool for blocking work."
+  },
+  {
+    "id": 6,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "A recursive function parses deeply nested input without trouble on the main thread, but crashes when the same code runs in a worker thread. Why might that be?",
+    "explanation": "Each thread has its own stack, and secondary threads often get a much smaller stack than the main thread; on Linux the main thread commonly has 8 MB, while a runtime or thread library may give workers 1 MB or less. Deep recursion uses one stack frame per level, so input that fits on the main stack can overflow the smaller worker stack and crash with a stack overflow or a segmentation fault. To confirm, test with deeper and shallower input and look at the crash point. Fixes are to set a larger stack size when creating the thread, or better, to rewrite the recursion as a loop with an explicit stack on the heap. A depth limit on untrusted input is also wise, because otherwise an attacker can crash the service on purpose."
+  },
+  {
+    "id": 7,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "You need two thread pools: one that resizes images and one that calls a slow external API. How would you choose the number of threads for each?",
+    "explanation": "Image resizing is CPU-bound, so more threads than cores only adds context switches; a pool of about the number of cores, maybe one extra, keeps every core busy. Calling a slow API is I/O-bound, because each thread spends most of its time waiting for the response, so the pool can be much larger than the core count. A common rule is threads equal cores times one plus wait time divided by compute time, so if a call waits 200 milliseconds and computes 10, you could use around twenty threads per core. For the API pool, the real limit is often what the other service allows, so I would also cap concurrency there. Keeping the two pools separate stops slow API calls from taking all the threads that image work needs."
+  },
+  {
+    "id": 8,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Tasks submitted to a thread pool sometimes fail, but nothing ever appears in the logs and the work just silently does not happen. What is likely going on?",
+    "explanation": "When you submit a task and get back a future, any exception thrown by the task is caught and stored inside that future instead of being printed. If the code never calls get or result on the future, nobody ever sees the exception, so the failure is silent. This happens with Java's ExecutorService.submit and Python's concurrent.futures, among others. The fix is to always check each future's result, which re-raises the stored exception, or to wrap every task body in a try block that logs the error before rethrowing. Adding a completion callback that logs failures works well for fire-and-forget tasks, and it is a good habit to count failed tasks in your metrics so problems are visible."
+  },
+  {
+    "id": 9,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What are coroutines or green threads, and how do they differ from operating system threads?",
+    "explanation": "Green threads and coroutines are lightweight threads managed by a language runtime or library in user space, not by the kernel. Switching between them is just saving a few registers in user space, so it is far cheaper than a kernel context switch, and each needs only a small stack, or none at all for stackless coroutines, so a program can have hundreds of thousands of them. Examples are goroutines in Go, async functions in Python and JavaScript, and virtual threads in Java. The catch is that if one of them makes a blocking system call that the runtime does not handle, it can block the whole underlying OS thread. Good runtimes therefore turn I/O into non-blocking calls and spread coroutines over several OS threads to use multiple cores."
+  }
+]

@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A disk head sits at cylinder 30 with requests for cylinders 44, 5, 71, 18, 90 and 39 waiting. Under SSTF, which request is served immediately after cylinder 44?",
+    "options": [
+      "18",
+      "71",
+      "5",
+      "90"
+    ],
+    "answer": 0,
+    "explanation": "SSTF goes 30 → 39 → 44. From 44 the nearest request still waiting is 18 (26 cylinders away), just closer than 71 (27 away)."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Lucia traces SCAN on a disk with cylinders 0 to 199. The head starts at 75 and is moving toward cylinder 0, which it reaches before reversing. The queue is 20, 180, 95, 40, 130, 62. How far does the head travel in all?",
+    "options": [
+      "255 cylinders",
+      "303 cylinders",
+      "215 cylinders",
+      "265 cylinders"
+    ],
+    "answer": 0,
+    "explanation": "The head goes down from 75 to 0 (75 cylinders), serving 62, 40 and 20 on the way, then up to the highest request, 180 (180 cylinders): 75 + 180 = 255."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "New requests keep arriving for cylinders close to 40, where the head is working, while one older request waits at cylinder 190. Under which disk-scheduling policy can the request at 190 be put off indefinitely?",
+    "options": [
+      "C-SCAN",
+      "FCFS",
+      "SCAN",
+      "SSTF"
+    ],
+    "answer": 3,
+    "explanation": "SSTF always picks the request nearest the head, so a steady supply of nearby requests can starve a distant one. FCFS serves in arrival order, and SCAN and C-SCAN sweep the whole disk, so each reaches cylinder 190 in bounded time."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Under C-LOOK the head serves requests while moving upward, then jumps straight from the highest pending request to the lowest one, and the jump counts as movement. The head is at cylinder 64 and the requests are 10, 99, 51, 120, 70 and 33. What is the total head movement?",
+    "options": [
+      "97",
+      "207",
+      "241",
+      "166"
+    ],
+    "answer": 1,
+    "explanation": "Up from 64 to 120 is 56 cylinders, the jump from 120 down to 10 is 110, and the climb from 10 to 51 is 41: 56 + 110 + 41 = 207."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A disk has cylinders 0 to 199 and its head is at cylinder 60. Requests arrive in the order 25, 110, 72, 8, 151, 43, 130. How many cylinders does the head cross in total under first-come, first-served (FCFS)?",
+    "options": [
+      "560",
+      "219",
+      "525",
+      "473"
+    ],
+    "answer": 0,
+    "explanation": "FCFS follows the arrival order: 60 → 25 → 110 → 72 → 8 → 151 → 43 → 130. The moves are 35 + 85 + 38 + 64 + 143 + 108 + 87 = 560 cylinders."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "SCAN is running on a disk with cylinders 0 to 199. The head is at 80, heading toward cylinder 0, and the queue is 15, 142, 67, 101, 38, 190, 88. Which request is the fifth to be served?",
+    "options": [
+      "142",
+      "15",
+      "88",
+      "101"
+    ],
+    "answer": 3,
+    "explanation": "Going down, the head serves 67, 38 and 15; after turning at cylinder 0 it serves 88, 101, 142 and 190. The fifth request served is 101."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A disk has cylinders 0 to 199. Its SCAN head always sweeps from one edge to the other at 1 cylinder per millisecond, and the time spent serving requests is ignored. A request for cylinder 10 arrives just after the head has passed cylinder 10 on its way up. About how long does that request wait?",
+    "options": [
+      "398 ms",
+      "378 ms",
+      "199 ms",
+      "189 ms"
+    ],
+    "answer": 1,
+    "explanation": "The head must go on up from 10 to 199 (189 cylinders) and then come back down from 199 to 10 (189 more): 189 + 189 = 378 cylinders, which takes 378 ms."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A team needs 24 TB of usable space from 4 TB disks and insists on RAID 6. What is the smallest number of disks that will do?",
+    "options": [
+      "6",
+      "7",
+      "12",
+      "8"
+    ],
+    "answer": 3,
+    "explanation": "RAID 6 gives (n − 2) × 4 TB. For 24 TB, n − 2 = 6, so n = 8 disks."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A disk head is at cylinder 500 and is moving toward lower cylinders. The waiting requests are 120, 740, 460, 905, 310 and 655. In which order does LOOK serve them?",
+    "options": [
+      "655, 740, 905, 460, 310, 120",
+      "460, 310, 120, 905, 740, 655",
+      "460, 310, 120, 655, 740, 905",
+      "460, 655, 310, 740, 120, 905"
+    ],
+    "answer": 2,
+    "explanation": "LOOK keeps its direction until no request is left ahead: it serves 460, 310 and 120 on the way down, then turns and serves 655, 740 and 905 on the way up."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "What is the smallest number of disks from which a RAID 6 array can be built?",
+    "options": [
+      "6",
+      "3",
+      "4",
+      "2"
+    ],
+    "answer": 2,
+    "explanation": "RAID 6 keeps two parity blocks per stripe and needs at least two data blocks beside them, so the minimum is four disks."
+  }
+]

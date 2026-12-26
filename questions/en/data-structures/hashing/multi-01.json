@@ -1,0 +1,159 @@
+[
+  {
+    "id": 1,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "A hash function adds up the alphabet positions of a word's letters (a = 1, b = 2, ..., z = 26) and takes the sum mod 7. Which of these words land in the same slot as \"cab\"?",
+    "options": [
+      "age",
+      "bad",
+      "feed",
+      "ace",
+      "he"
+    ],
+    "answer": [
+      0,
+      2,
+      4
+    ],
+    "explanation": "\"cab\" gives 3 + 1 + 2 = 6, slot 6. \"age\" gives 13, \"feed\" gives 20 and \"he\" gives 13, all leaving remainder 6. \"bad\" gives 7 (slot 0) and \"ace\" gives 9 (slot 2)."
+  },
+  {
+    "id": 2,
+    "kind": "multi",
+    "difficulty": 1,
+    "text": "A hash table stores keys drawn from a set far larger than its number of slots. Which properties can and should its hash function have?",
+    "options": [
+      "It gives the same hash value every time it is given the same key",
+      "It gives two different keys two different slots in every case",
+      "It is quick to compute",
+      "The key can be worked back from its hash value",
+      "It spreads typical keys evenly over the slots"
+    ],
+    "answer": [
+      0,
+      2,
+      4
+    ],
+    "explanation": "A hash function must be repeatable, should spread keys evenly to keep collisions rare, and should be cheap because it runs on every operation. With more possible keys than slots some keys must share a slot, so it can be neither collision-free nor reversible, and it does not need to be."
+  },
+  {
+    "id": 3,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "A hash table with chaining has 5 buckets, uses h(k) = k mod 5 and holds the keys 12, 7, 22, 15, 9. It is rebuilt with 10 buckets and h(k) = k mod 10. Which statements are true after the rebuild?",
+    "options": [
+      "12 and 22 still share a bucket",
+      "7 is in bucket 7",
+      "15 is still in bucket 0",
+      "9 is still in bucket 4",
+      "No two keys share a bucket",
+      "The longest chain has shrunk from 3 keys to 2"
+    ],
+    "answer": [
+      0,
+      1,
+      5
+    ],
+    "explanation": "Before, bucket 2 held 12, 7 and 22, bucket 0 held 15 and bucket 4 held 9. Mod 10 the keys go to 2, 7, 2, 5 and 9: 12 and 22 still collide in bucket 2, while 7, 15 and 9 each move to a bucket of their own."
+  },
+  {
+    "id": 4,
+    "kind": "multi",
+    "difficulty": 3,
+    "text": "A hash table has 7 slots and h(k) = k mod 7. On a collision it uses quadratic probing: attempt number i (i = 0, 1, 2, ...) tries slot (h(k) + i × i) mod 7. The keys 15, 22, 8, 29, 4 are inserted in that order. Which statements are true?",
+    "options": [
+      "29 is stored in slot 3",
+      "8 is stored in slot 3",
+      "22 is stored in slot 2",
+      "4 is stored in slot 4, its home slot",
+      "8 is stored in slot 5",
+      "29 is placed on its second attempt"
+    ],
+    "answer": [
+      0,
+      2,
+      3,
+      4
+    ],
+    "explanation": "15, 22, 8 and 29 all hash to slot 1, and the attempts go to slots 1, 2, 5 and 3 (offsets 0, 1, 4 and 9). So 15 takes 1, 22 takes 2, 8 takes 5 and 29 needs four attempts to reach 3. Slot 4 is still free for 4."
+  },
+  {
+    "id": 5,
+    "kind": "multi",
+    "difficulty": 1,
+    "text": "A hash table with chaining, a good hash function and a bounded load factor holds n keys. Which operations take O(1) time on average?",
+    "options": [
+      "Looking up a given key",
+      "Deleting a given key",
+      "Listing the keys in ascending order",
+      "Inserting a new key",
+      "Finding the smallest key"
+    ],
+    "answer": [
+      0,
+      1,
+      3
+    ],
+    "explanation": "Lookup, insertion and deletion each hash the key and work on one short chain. The table keeps no order among keys, so finding the smallest means scanning all n and listing them in order means sorting them."
+  },
+  {
+    "id": 6,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "Mateus makes one pass over a list of n integers. For each number he may test whether any number of his choosing is in a hash set, and then he adds the number to the set. Which questions can this pass alone answer in O(n) expected time?",
+    "options": [
+      "What is the median of the numbers?",
+      "How many different numbers are there?",
+      "Do two of the numbers add up to a given target?",
+      "What is the list in ascending order?",
+      "Does any number appear more than once?"
+    ],
+    "answer": [
+      1,
+      2,
+      4
+    ],
+    "explanation": "A repeat is a number already in the set, the count of different numbers is the count of numbers not already there, and a pair summing to the target shows up when target minus the current number is in the set. A hash set keeps no order, so the pass gives neither the median nor a sorted list."
+  },
+  {
+    "id": 7,
+    "kind": "multi",
+    "difficulty": 3,
+    "text": "A hash table starts empty with 16 slots. Just before each insertion it checks: if adding the key would make keys ÷ slots greater than 0.75, it first doubles the number of slots. After 30 keys have been inserted, which statements are true?",
+    "options": [
+      "Its load factor is below 0.5",
+      "It has doubled exactly twice",
+      "The table has 64 slots",
+      "The second doubling happened when the 24th key was inserted",
+      "The table has 32 slots",
+      "The first doubling happened when the 13th key was inserted"
+    ],
+    "answer": [
+      0,
+      1,
+      2,
+      5
+    ],
+    "explanation": "12 / 16 = 0.75 is allowed but 13 / 16 is not, so the 13th key doubles the table to 32. 24 / 32 = 0.75 is allowed but 25 / 32 is not, so the 25th key doubles it to 64. The load factor ends at 30 / 64, about 0.47."
+  },
+  {
+    "id": 8,
+    "kind": "multi",
+    "difficulty": 3,
+    "text": "A hash table has 8 slots, h(k) = k mod 8 and linear probing. The keys 10, 18, 26, 3 are inserted in that order. Then 18 is deleted by simply marking its slot as empty, and a search gives up as soon as it reaches an empty slot. Which statements are true?",
+    "options": [
+      "A search for 26 now reports that it is absent",
+      "A search for 3 now reports that it is absent",
+      "A search for 10 still finds it",
+      "3 had been stored in slot 3, its home slot",
+      "A search for 26 finds it after examining three slots"
+    ],
+    "answer": [
+      0,
+      1,
+      2
+    ],
+    "explanation": "10, 18 and 26 all hash to 2 and took slots 2, 3 and 4; 3 found slots 3 and 4 full and went to slot 5. Emptying slot 3 breaks both probe chains: a search for 26 stops at the empty slot 3 after seeing 10, and a search for 3 stops at once. This is why open addressing marks deleted slots with a tombstone."
+  }
+]

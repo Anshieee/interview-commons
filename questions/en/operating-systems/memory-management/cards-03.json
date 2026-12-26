@@ -1,0 +1,72 @@
+[
+  {
+    "id": 1,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "How does CPython manage memory: what does reference counting do, and why is a separate garbage collector still needed?",
+    "explanation": "Every CPython object carries a reference count, the number of names, containers and other objects that point to it. When the count drops to zero the object is freed immediately, which makes memory use predictable and releases files and sockets as soon as they are no longer used. Reference counting alone cannot free cycles, for example two objects that refer to each other but are no longer reachable from the program, because their counts never reach zero. So CPython also runs a generational cycle collector, in the gc module, that periodically looks for groups of container objects reachable only from each other and frees them. Note that del x only removes a name and lowers the count; the object is freed only if nothing else still refers to it."
+  },
+  {
+    "id": 2,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "Why do 64-bit systems use multi-level page tables instead of one flat page table per process?",
+    "explanation": "A flat page table needs one entry for every possible virtual page, whether used or not. With 48-bit virtual addresses and 4 KB pages that is 2 to the power 36 entries, and at 8 bytes each the table would take 512 GB per process, which is impossible. A multi-level table splits the page number into parts, four levels of 9 bits each on x86-64, and only allocates lower-level tables for regions the process actually uses, so a small program needs only a few pages of tables. The cost is that a translation miss must walk several levels, which is why the TLB and caches of the upper levels are so important. Some systems use a hashed or inverted page table instead, which is sized by physical memory rather than virtual space."
+  },
+  {
+    "id": 3,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "A team is choosing between C and Java for a service that must answer within a few milliseconds every time. How do manual memory management and garbage collection affect that choice?",
+    "explanation": "With manual memory management in C, allocation and freeing happen exactly where the code says, so there are no surprise pauses, and the latency is very predictable. The cost is risk: leaks, use-after-free and buffer overflows are easy to make and can be security holes, and development is slower. Java's garbage collector removes most of those bugs and makes development faster, but collection can pause the program, and older collectors could pause for hundreds of milliseconds on large heaps. Modern collectors such as ZGC keep pauses around a millisecond, at the price of extra CPU and memory headroom. So I would ask how strict the deadline really is, and choose Java with a low-pause collector unless the limit is hard, in which case C, C++ or Rust are safer bets."
+  },
+  {
+    "id": 4,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "A long-running Python web service slowly uses more and more memory until it is killed. How would you find the leak?",
+    "explanation": "First I would confirm it is a real leak and not just a cache warming up, by watching memory over hours and checking that it never levels off. Then I would compare snapshots of what objects are alive, for example with tracemalloc, taking one snapshot early and one later and looking at which line of code allocated the growth. Typical causes in Python are a module-level list or dictionary used as a cache with no size limit, objects stored in a global registry and never removed, or callbacks and closures registered on long-lived objects that keep large data alive. The fix is usually to bound the cache, for example with an LRU of fixed size, or to remove entries when they are no longer needed. As a stopgap, a worker can be restarted after a fixed number of requests, but that hides the bug rather than fixing it."
+  },
+  {
+    "id": 5,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "A Python program loads a large read-only dataset and then forks worker processes to use it. You expected copy-on-write to keep memory low, but each worker slowly grows to the full size of the dataset. Why?",
+    "explanation": "After fork, the parent and child share pages until one of them writes to a page, which then gets copied. Python objects hold a reference count in the object itself, so simply reading an object, or the garbage collector scanning it, changes that count and writes to the page. That triggers a copy, and over time every page the worker touches becomes private, so memory use grows towards a full copy per worker. Ways around it include storing the data in a form without per-object counts, such as a NumPy array, a memory-mapped file or a shared memory block, and calling gc.freeze before forking so the collector leaves those objects alone. The general lesson is that copy-on-write saves memory only if the shared pages are truly never written."
+  },
+  {
+    "id": 6,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "Compare the buddy allocator and the slab allocator used inside an operating system kernel.",
+    "explanation": "The buddy allocator manages physical memory in blocks whose sizes are powers of two; to satisfy a request it splits a larger block in halves until the size fits, and when a block is freed it merges with its free buddy. This makes splitting and merging fast and keeps large contiguous regions available, but a request for 33 KB gets a 64 KB block, so internal fragmentation can be large. The slab allocator sits on top for small objects the kernel creates constantly, like process descriptors or inodes. It keeps caches of pages pre-divided into slots of exactly that object's size, so allocation is just taking a free slot and there is almost no waste. Linux uses both: the buddy system for pages, and slab-style allocators for objects."
+  },
+  {
+    "id": 7,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Compare swapping whole processes out to disk with demand paging. Why do modern systems prefer demand paging?",
+    "explanation": "With whole-process swapping, the OS moves an entire process image between RAM and disk, so a process is either fully in memory or not at all. That is simple, but bringing back a 2 GB process means reading 2 GB from disk before it can run again. With demand paging, pages are loaded only when the process first touches them and evicted one at a time when memory is short, so a process can start running with only the pages it needs and can even be larger than physical memory. Most programs use only a small part of their memory at any moment, so demand paging moves far less data. The cost is a page fault, which takes milliseconds on a hard disk, each time a needed page is missing."
+  },
+  {
+    "id": 8,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "Why do systems use multi-level page tables instead of one flat page table?",
+    "explanation": "A flat page table needs one entry for every possible page in the address space, whether the process uses it or not. With 32-bit addresses and 4 KB pages that is about a million entries, roughly 4 MB per process, and with 64-bit addresses a flat table would be impossibly large. A multi-level page table splits the page number into parts: the first part indexes an outer table, which points to inner tables, and inner tables are created only for regions the process actually uses. Since most processes use a small, scattered part of their address space, this saves a great deal of memory. The cost is that a translation needs several memory reads, one per level, which is why the TLB is so important."
+  },
+  {
+    "id": 9,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "Why is allocating memory on the stack faster than allocating it on the heap?",
+    "explanation": "Allocating on the stack only means moving the stack pointer by the size of the local variables, which is a single instruction, and freeing is just moving it back when the function returns. Heap allocation with malloc or new has to search a free list or size classes for a suitable block, may need a lock in a multithreaded program, and sometimes asks the kernel for more memory. Freeing a heap block also takes work, such as merging it with neighbouring free blocks, or garbage collection in managed languages. The stack is also almost always hot in the cache. The limitation is that stack memory only lives until the function returns and the stack is small, often around 8 MB on Linux, so large or long-lived data must go on the heap."
+  },
+  {
+    "id": 10,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "What is a segmentation fault?",
+    "explanation": "A segmentation fault is the error a process gets when it tries to access memory it is not allowed to, such as an address that is not mapped at all or a read-only page it tries to write. The memory hardware detects the illegal access and traps to the kernel, which normally terminates the process. Common causes are dereferencing a null or uninitialised pointer, using memory after freeing it, writing past the end of an array, and very deep recursion that overflows the stack. Running the program under a debugger or a memory checking tool usually points to the exact line that made the bad access."
+  }
+]

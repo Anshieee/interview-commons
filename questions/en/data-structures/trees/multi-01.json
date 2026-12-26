@@ -1,0 +1,156 @@
+[
+  {
+    "id": 1,
+    "kind": "multi",
+    "difficulty": 3,
+    "text": "Which of these lists can be the preorder traversal of a binary search tree with different keys?",
+    "options": [
+      "9, 4, 6, 2, 14, 11",
+      "20, 10, 5, 15, 30, 25",
+      "9, 4, 2, 6, 5, 14",
+      "20, 10, 15, 5, 30, 25",
+      "6, 3, 8, 7, 9, 2"
+    ],
+    "answer": [
+      1,
+      2
+    ],
+    "explanation": "Once a preorder has moved into a node's right subtree, no key smaller than that node may appear. 5 comes after 15 (to the right of 10), 2 comes after 6 (to the right of 4), and 2 comes after 8 (to the right of 6), so those three fail; inserting the keys of the other two lists in the order given reproduces them as preorders."
+  },
+  {
+    "id": 2,
+    "kind": "multi",
+    "difficulty": 1,
+    "text": "Which statements are true for every binary search tree with different keys?",
+    "options": [
+      "The smallest key is always in a leaf",
+      "The smallest key is reached by following left links from the root until there is none",
+      "An inorder traversal lists the keys in ascending order",
+      "The root holds the median key",
+      "A search never needs more than about log2 n steps"
+    ],
+    "answer": [
+      1,
+      2
+    ],
+    "explanation": "The ordering rule makes inorder ascending and puts the minimum at the end of the left spine. That node may still have a right child, an unbalanced tree can be a chain needing n steps, and the root is simply the first key inserted."
+  },
+  {
+    "id": 3,
+    "kind": "multi",
+    "difficulty": 3,
+    "text": "A binary tree has the preorder traversal K, A, D, C, B, E and the inorder traversal D, A, C, K, E, B. Which statements are true?",
+    "options": [
+      "A is a leaf",
+      "B is the right child of K",
+      "Its postorder traversal is D, C, A, E, B, K",
+      "Its height is 3 edges",
+      "E is the left child of B",
+      "It has three leaves"
+    ],
+    "answer": [
+      1,
+      2,
+      4,
+      5
+    ],
+    "explanation": "K is the root; the inorder puts D, A, C in its left subtree and E, B in its right. On the left, A is the root with children D and C; on the right, B is the root and E, coming before it in inorder, is its left child. The leaves are D, C and E and the height is 2 edges."
+  },
+  {
+    "id": 4,
+    "kind": "multi",
+    "difficulty": 1,
+    "text": "A perfect binary tree has 4 levels, every one of them full. Which statements are true?",
+    "options": [
+      "It has 15 nodes",
+      "It has 16 nodes",
+      "Its last level holds 4 nodes",
+      "It has 8 leaves",
+      "It has 14 edges"
+    ],
+    "answer": [
+      0,
+      3,
+      4
+    ],
+    "explanation": "The levels hold 1, 2, 4 and 8 nodes, which is 15 in all, with the 8 on the last level as leaves. A tree always has one edge fewer than nodes, so 14 edges."
+  },
+  {
+    "id": 5,
+    "kind": "multi",
+    "difficulty": 3,
+    "text": "Sipho searches a binary search tree for the key 43 and writes down every key the search examines, in order. Which of these lists could he have written?",
+    "options": [
+      "10, 70, 25, 65, 30, 43",
+      "30, 70, 50, 60, 43",
+      "50, 30, 35, 45, 43",
+      "60, 20, 50, 30, 43",
+      "80, 15, 40, 90, 43"
+    ],
+    "answer": [
+      0,
+      2,
+      3
+    ],
+    "explanation": "Each key examined narrows the range that can still hold 43, and every later key must lie inside it. After 80, 15, 40 the range is 40 to 80, so 90 cannot follow; after 30, 70, 50 the range is 30 to 50, so 60 cannot follow. The other three lists stay inside their ranges."
+  },
+  {
+    "id": 6,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "A binary heap of 10 items is stored in an array with the root at index 0, so that the children of index i are at 2i + 1 and 2i + 2. Which statements are true?",
+    "options": [
+      "The heap has 5 levels",
+      "The parent of index 7 is index 3",
+      "Indices 5 to 9 are the leaves",
+      "The children of index 3 are indices 6 and 7",
+      "Index 4 has exactly one child"
+    ],
+    "answer": [
+      1,
+      2,
+      4
+    ],
+    "explanation": "The parent of 7 is (7 - 1) // 2 = 3, whose children are 7 and 8. Index 4 has a child at 9 but index 10 does not exist, and from index 5 on 2i + 1 is past the end, so 5 to 9 are leaves. The levels hold 1, 2, 4 and 3 items: 4 levels."
+  },
+  {
+    "id": 7,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "The keys 45, 20, 70, 10, 30, 60, 90, 25, 65 are inserted in that order into an empty binary search tree. Which statements are true?",
+    "options": [
+      "The height of the tree is 3 edges",
+      "A postorder traversal ends with 90",
+      "It has four leaves",
+      "The inorder successor of 30 is 45",
+      "25 is the left child of 30",
+      "60 has a left child"
+    ],
+    "answer": [
+      0,
+      2,
+      3,
+      4
+    ],
+    "explanation": "45 is the root with children 20 and 70; 20 has 10 and 30, 70 has 60 and 90, 25 goes left of 30 and 65 goes right of 60. The leaves are 10, 25, 65 and 90, the longest path 45, 20, 30, 25 has 3 edges, and 30 is the largest key of the left subtree, so 45 follows it. Postorder ends with the root, 45."
+  },
+  {
+    "id": 8,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "Which statements are true for every binary tree with n nodes (n at least 1)?",
+    "options": [
+      "It has more leaves than nodes with children",
+      "If every node has either 0 or 2 children, the leaves outnumber the other nodes by exactly one",
+      "It has exactly n - 1 edges",
+      "Its height, counted in edges, is at most log2 n",
+      "Its height, counted in edges, is at most n - 1"
+    ],
+    "answer": [
+      1,
+      2,
+      4
+    ],
+    "explanation": "Every node except the root has one edge to its parent, giving n - 1 edges, and the tallest shape is a single chain of height n - 1. In a tree where each node has 0 or 2 children the leaves number one more than the internal nodes. A chain of n nodes has height n - 1 and only one leaf."
+  }
+]

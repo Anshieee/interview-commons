@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "`makeCounter()` should return a function that gives 1, 2, 3, ... on successive calls.\n```js\nfunction makeCounter() {\n  return function () {\n    let count = 0;\n    count++;\n    return count;\n  };\n}\n```\nAfter `const next = makeCounter();`, `next()` is called three times. What does the third call return?",
+    "options": [
+      "`1`",
+      "`2`",
+      "`0`",
+      "`3`"
+    ],
+    "answer": 0,
+    "explanation": "`count` is declared inside the returned function, so every call starts again from 0 and returns 1. Declaring `let count = 0;` in `makeCounter`, outside the inner function, lets the value survive between calls, and the third call returns 3."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "`round_half_up` should round a positive number to the nearest whole number, with a half always going up, so 0.5 becomes 1.\n```python\ndef round_half_up(x):\n    return round(x)\n```\nWhat is the value of `[round_half_up(v) for v in (0.5, 1.5, 2.5)]`?",
+    "options": [
+      "`[1, 2, 3]`",
+      "`[0, 2, 2]`",
+      "`[1, 2, 2]`",
+      "`[0, 1, 2]`"
+    ],
+    "answer": 1,
+    "explanation": "Python's `round` sends an exact half to the nearest even number, so 0.5 becomes 0 and 2.5 becomes 2, while 1.5 becomes 2. For positive numbers `int(x + 0.5)` always sends a half up and gives `[1, 2, 3]`."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "`label_all` should number the items from 1, so three items give `['1. ink', '2. pen', '3. cap']`.\n```python\ndef label_all(items):\n    out = []\n    for i, item in enumerate(items, 1):\n        out.append(str(i) + '. ' + items[i])\n    return out\n```\nWhat happens when `label_all(['ink', 'pen', 'cap'])` is called?",
+    "options": [
+      "It returns `['1. ink', '2. pen', '3. cap']`",
+      "It raises `IndexError`",
+      "It returns `['1. pen', '2. cap']`",
+      "It returns `['0. ink', '1. pen', '2. cap']`"
+    ],
+    "answer": 1,
+    "explanation": "`i` starts at 1 because of `enumerate(items, 1)`, so `items[i]` is always one place ahead, and on the final pass `items[3]` is past the end. Using `item` instead of `items[i]` gives the intended list."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "`countLong` should count the words that have more than three letters. For `['kiwi', 'fig', 'mango', 'grape']` it should give 3, but it gives 2.\n```js\nfunction countLong(words) {\n  let count = 0;\n  for (let i = 0; i < words.length - 1; i++) {\n    if (words[i].length > 3) {\n      count++;\n    }\n  }\n  return count;\n}\n```\nWhich line holds the bug?",
+    "options": [
+      "`let count = 0;`",
+      "`if (words[i].length > 3) {`",
+      "`return count;`",
+      "`for (let i = 0; i < words.length - 1; i++) {`"
+    ],
+    "answer": 3,
+    "explanation": "`i < words.length - 1` stops one short, so the final word, `'grape'`, is never checked. The condition should be `i < words.length`."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "`summary(3)` should return the text `'Items: 3'`. As written it raises `TypeError`.\n```python\ndef summary(count):\n    return 'Items: ' + count\n```\nWhich change makes it correct?",
+    "options": [
+      "Change `'Items: ' + count` to `'Items: ', count`",
+      "Change `+ count` to `+ int(count)`",
+      "Change `'Items: ' + count` to `'Items: ' * count`",
+      "Change `+ count` to `+ str(count)`"
+    ],
+    "answer": 3,
+    "explanation": "A string and an integer cannot be joined with `+`; the number has to be turned into text first with `str(count)`. A comma would build a tuple, and `*` would repeat the text three times."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "`drop_empty` should delete every item whose stock is 0 and return the dictionary.\n```python\ndef drop_empty(stock):\n    for item in stock:\n        if stock[item] == 0:\n            del stock[item]\n    return stock\n```\nWhat happens when `drop_empty({'pens': 0, 'ink': 4})` is called?",
+    "options": [
+      "It raises `RuntimeError`",
+      "It returns `{'ink': 4}`",
+      "It returns `{'pens': 0, 'ink': 4}`",
+      "It raises `KeyError`"
+    ],
+    "answer": 0,
+    "explanation": "Deleting a key while a `for` loop is walking over the same dictionary makes the loop's next step fail with `RuntimeError: dictionary changed size during iteration`. Looping over `list(stock)` instead returns `{'ink': 4}`."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "`totalPrice` should add up the prices of all the ids it is given.\n```js\nasync function priceOf(id) {\n  return id * 10;\n}\n\nasync function totalPrice(ids) {\n  let total = 0;\n  ids.forEach(async (id) => {\n    total += await priceOf(id);\n  });\n  return total;\n}\n```\nWhat does `await totalPrice([1, 2, 3])` produce?",
+    "options": [
+      "`undefined`",
+      "`60`",
+      "`0`",
+      "`30`"
+    ],
+    "answer": 2,
+    "explanation": "`forEach` does not wait for its async callbacks: each one pauses at its `await`, and `return total` runs while `total` is still 0. A `for...of` loop with the `await` inside adds 10 + 20 + 30 = 60 before returning."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "`mentions(text, word)` should return `True` exactly when `word` occurs somewhere in `text`.\n```python\ndef mentions(text, word):\n    if text.find(word):\n        return True\n    return False\n```\nWhich change makes it correct?",
+    "options": [
+      "Change `text.find(word)` to `text.find(word) > 0`",
+      "Change `text.find(word)` to `not text.find(word)`",
+      "Change `text.find(word)` to `word in text`",
+      "Change `text.find(word)` to `text.find(word) != 0`"
+    ],
+    "answer": 2,
+    "explanation": "`find` returns the index of the match, or -1 when there is none: a match at index 0 counts as false and -1 counts as true, the opposite of what is wanted. `word in text` asks the question directly."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "`isLucky(n)` should return `'lucky'` only when `n` is 7, and `'plain'` otherwise.\n```js\nfunction isLucky(n) {\n  if (n = 7) {\n    return 'lucky';\n  }\n  return 'plain';\n}\n```\nWhat does `isLucky(3)` return?",
+    "options": [
+      "`'plain'`",
+      "`'lucky'`",
+      "`undefined`",
+      "Nothing: the code is rejected with a `SyntaxError`"
+    ],
+    "answer": 1,
+    "explanation": "`n = 7` is an assignment, not a comparison: it stores 7 in `n`, and its value, 7, is truthy, so the first branch always runs. With `n === 7`, `isLucky(3)` returns `'plain'`."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "`clamp(x, low, high)` should return `x` when it lies between `low` and `high`, `low` when `x` is smaller and `high` when `x` is larger. Assume `low` is less than `high`.\n```python\ndef clamp(x, low, high):\n    return max(high, min(low, x))\n```\nWhat does the code return instead?",
+    "options": [
+      "`low`, whatever `x` is",
+      "`x` unchanged, whatever its value",
+      "`low` when `x` is too large and `high` when `x` is too small",
+      "`high`, whatever `x` is"
+    ],
+    "answer": 3,
+    "explanation": "`min(low, x)` can never be more than `low`, and the `max` of `high` and something no larger than `low` is always `high`: `clamp(7, 0, 10)` gives 10. The bounds are swapped; it should be `max(low, min(high, x))`."
+  }
+]

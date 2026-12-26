@@ -1,0 +1,174 @@
+[
+  {
+    "id": 1,
+    "kind": "multi",
+    "difficulty": 1,
+    "text": "Which of these pairings of a letter in SOLID with its principle are correct?",
+    "options": [
+      "D: Don't Repeat Yourself",
+      "S: Single Responsibility Principle",
+      "L: Law of Demeter",
+      "O: Open/Closed Principle",
+      "I: Interface Segregation Principle"
+    ],
+    "answer": [
+      1,
+      3,
+      4
+    ],
+    "explanation": "The L stands for the Liskov Substitution Principle and the D for the Dependency Inversion Principle. The Law of Demeter and Don't Repeat Yourself are separate principles outside SOLID."
+  },
+  {
+    "id": 2,
+    "kind": "multi",
+    "difficulty": 1,
+    "text": "Which of these are signs of a well-structured module?",
+    "options": [
+      "High cohesion: everything in it serves one clear purpose",
+      "Many other modules read and write its private fields directly",
+      "It must be edited whenever an unrelated module changes",
+      "Low coupling: it depends on few other modules, through narrow interfaces",
+      "Its internal data is hidden behind a small public interface"
+    ],
+    "answer": [
+      0,
+      3,
+      4
+    ],
+    "explanation": "Good modules are cohesive inside, loosely coupled outside and hide their details. Direct access to private data and changes that ripple in from unrelated modules are signs of tight coupling."
+  },
+  {
+    "id": 3,
+    "kind": "multi",
+    "difficulty": 3,
+    "text": "Which statements about this Java code are true?\n```java\nclass Rectangle {\n    protected int w, h;\n    void setWidth(int w) { this.w = w; }\n    void setHeight(int h) { this.h = h; }\n    int area() { return w * h; }\n}\n\nclass Square extends Rectangle {\n    void setWidth(int s) { w = s; h = s; }\n    void setHeight(int s) { w = s; h = s; }\n}\n\nclass Client {\n    static int stretch(Rectangle r) {\n        r.setWidth(4);\n        r.setHeight(5);\n        return r.area();\n    }\n}\n```",
+    "options": [
+      "The design breaks the Liskov Substitution Principle: `stretch` relies on width and height being set separately",
+      "`Client.stretch(new Square())` returns 16",
+      "`Client.stretch(new Square())` returns 25",
+      "The code does not compile, because `Square` redefines `setWidth`",
+      "`Client.stretch(new Rectangle())` returns 20"
+    ],
+    "answer": [
+      0,
+      2,
+      4
+    ],
+    "explanation": "For a `Rectangle` the area is 4 x 5 = 20. For a `Square`, `setHeight(5)` also sets the width to 5, so the area is 25, which surprises code written for `Rectangle`. Overriding a method is legal Java."
+  },
+  {
+    "id": 4,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "Which statements about this Java design are right?\n```java\nclass Account {\n    private long balance;\n    long getBalance() { return balance; }\n    void setBalance(long b) { balance = b; }\n}\n\nclass Bank {\n    void withdraw(Account a, long amount) {\n        if (a.getBalance() >= amount) {\n            a.setBalance(a.getBalance() - amount);\n        }\n    }\n}\n```",
+    "options": [
+      "`Bank.withdraw` shows feature envy: it works mostly with `Account`'s data",
+      "Moving the check into an `Account.withdraw(amount)` method follows 'tell, don't ask'",
+      "The rule that a balance may not go below zero lives outside `Account`, so other code can call `setBalance(-100)`",
+      "The code breaks the Liskov Substitution Principle",
+      "Making `balance` public would improve the encapsulation"
+    ],
+    "answer": [
+      0,
+      1,
+      2
+    ],
+    "explanation": "A getter and setter pair leaves the rule unguarded, because any caller can set any value. Putting the behaviour next to the data fixes both the feature envy and the weak encapsulation. There is no subclass here, so Liskov does not come into it."
+  },
+  {
+    "id": 5,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "A `Billing` module and an `Inventory` module are tightly coupled. Which of these changes reduce the coupling between them?",
+    "options": [
+      "`Billing` is passed only the item price it needs, not the whole `Inventory` object",
+      "`Inventory` publishes a 'stock changed' event, and `Billing` subscribes to it with no direct call",
+      "`Billing` uses reflection to read `Inventory`'s private fields",
+      "`Billing` calls `Inventory` through a small interface in place of reading its database tables directly",
+      "The two modules pass data through a shared global variable that both may change"
+    ],
+    "answer": [
+      0,
+      1,
+      3
+    ],
+    "explanation": "Narrow interfaces, events and passing only what is needed all shrink what one module knows about the other. Reflection into private fields and shared mutable globals are among the tightest forms of coupling."
+  },
+  {
+    "id": 6,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "The Law of Demeter lets a method call methods on its own object, its fields, its parameters and objects it creates. Inside `checkout(Customer c)` of a class `Cart` that has a field `items`, which calls keep to the law?",
+    "options": [
+      "`this.total()`",
+      "`c.getWallet().getCard().charge(amount)`",
+      "`new Receipt().print()`",
+      "`c.getName()`",
+      "`items.size()`",
+      "`c.getAddress().getCity().getName()`"
+    ],
+    "answer": [
+      0,
+      2,
+      3,
+      4
+    ],
+    "explanation": "Calls on `this`, on a parameter, on a field and on a newly created object are all allowed. The two chains reach through the customer into objects the cart was never given, which ties `Cart` to their structure."
+  },
+  {
+    "id": 7,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "A developer writes `class Stack<T> extends ArrayList<T>` in Java and adds `push` and `pop` methods. Which statements are right?",
+    "options": [
+      "Inheritance makes it impossible to implement `push` correctly here",
+      "Holding a private list and exposing only `push`, `pop` and `peek` avoids the problem",
+      "With composition, the stack would have to copy the whole source code of `ArrayList`",
+      "Callers can use inherited methods such as `add(0, x)` or `remove(3)` and break the last-in, first-out order",
+      "The stack's public interface now includes many methods that have nothing to do with a stack"
+    ],
+    "answer": [
+      1,
+      3,
+      4
+    ],
+    "explanation": "Inheriting from a list exposes every list operation, so the stack cannot protect its own rule. Composition keeps the list private and delegates to it; no code is copied."
+  },
+  {
+    "id": 8,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "An interface `Machine` declares `print()`, `scan()` and `fax()`. The class `BasicPrinter` implements `Machine` but throws an 'unsupported' error from `scan()` and `fax()`. Which statements are right?",
+    "options": [
+      "The main fault is that the Don't Repeat Yourself principle is broken",
+      "Code that receives a `Machine` and calls `scan()` can fail at run time when it is handed a `BasicPrinter`",
+      "Splitting `Machine` into separate printer, scanner and fax interfaces removes the problem",
+      "The design breaks the Interface Segregation Principle: `BasicPrinter` is forced to carry methods it cannot support",
+      "Declaring `BasicPrinter` as `final` removes the problem"
+    ],
+    "answer": [
+      1,
+      2,
+      3
+    ],
+    "explanation": "A fat interface forces implementers to fake methods, and callers that trust the interface then fail at run time. Small role interfaces fix it; `final` only stops subclassing, and nothing is duplicated here."
+  },
+  {
+    "id": 9,
+    "kind": "multi",
+    "difficulty": 1,
+    "text": "A method `setAge(int age)` is called with -5. Which responses follow the fail-fast principle?",
+    "options": [
+      "Store -5 and let later code deal with it",
+      "Check input at the point where it enters the system and reject it there",
+      "Throw an error at once that names the bad value",
+      "Wrap the call in a `try` with an empty `catch` block",
+      "Quietly replace it with 0 and carry on"
+    ],
+    "answer": [
+      1,
+      2
+    ],
+    "explanation": "Fail fast means reporting a problem as early and as loudly as possible, close to its cause. Storing, silently correcting or swallowing the error hides the fault until it shows up somewhere far away."
+  }
+]

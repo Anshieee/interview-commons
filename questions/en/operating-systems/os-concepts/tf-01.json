@@ -1,0 +1,66 @@
+[
+  {
+    "id": 1,
+    "kind": "tf",
+    "difficulty": 3,
+    "text": "Under priority scheduling, a high-priority thread waiting for a lock held by a low-priority thread can be delayed by medium-priority threads that never use that lock.",
+    "answer": true,
+    "explanation": "This is priority inversion: the medium-priority threads preempt the low-priority lock holder, so it cannot release the lock and the high-priority thread keeps waiting."
+  },
+  {
+    "id": 2,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "Every C library function, including `strlen`, makes a system call each time it is called.",
+    "answer": false,
+    "explanation": "`strlen` only reads memory the process already owns, so it runs entirely in user mode. Only functions that need a kernel service, such as reading a file, end in a system call."
+  },
+  {
+    "id": 3,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "First-come-first-served scheduling cannot starve a process, as long as every CPU burst ahead of it in the queue is finite.",
+    "answer": true,
+    "explanation": "Nothing can jump the queue, so a process waits only for the fixed set of processes that arrived before it, and each of those finishes its burst."
+  },
+  {
+    "id": 4,
+    "kind": "tf",
+    "difficulty": 1,
+    "text": "A system call switches the CPU from user mode to kernel mode so that the kernel can carry out a privileged operation on the process's behalf.",
+    "answer": true,
+    "explanation": "User code cannot touch devices or kernel data directly. The system call traps into the kernel, which does the work in kernel mode and then returns to user mode."
+  },
+  {
+    "id": 5,
+    "kind": "tf",
+    "difficulty": 3,
+    "text": "A system call is made with an ordinary function-call instruction that jumps straight to the address of the kernel routine.",
+    "answer": false,
+    "explanation": "User code may not jump into kernel memory. A special trap instruction switches the CPU to kernel mode and enters the kernel at a fixed entry point, where the call number selects the routine."
+  },
+  {
+    "id": 6,
+    "kind": "tf",
+    "difficulty": 3,
+    "text": "With 5 processes that are always ready and a 20 ms quantum, round robin lets no process wait more than 80 ms between two of its turns, ignoring switch overhead.",
+    "answer": true,
+    "explanation": "After its turn a process waits for the other 4 processes to take at most one quantum each: $4 \\times 20 = 80$ ms."
+  },
+  {
+    "id": 7,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "In a monolithic kernel, file systems and device drivers run as separate user-mode server processes that the kernel reaches by message passing.",
+    "answer": false,
+    "explanation": "That describes a microkernel. In a monolithic kernel the file systems and drivers are part of the kernel and run in kernel mode, called by ordinary function calls."
+  },
+  {
+    "id": 8,
+    "kind": "tf",
+    "difficulty": 1,
+    "text": "A non-preemptive scheduler may take the CPU away from a running process as soon as a higher-priority process becomes ready.",
+    "answer": false,
+    "explanation": "Under non-preemptive scheduling a process keeps the CPU until it blocks, yields or finishes. Taking the CPU away from it is what makes a scheduler preemptive."
+  }
+]

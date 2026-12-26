@@ -1,0 +1,156 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "This function is meant to reverse a list in place.\n```python\ndef reverse(a):\n    n = len(a)\n    for i in range(n // 2):\n        a[i] = a[n - 1 - i]\n        a[n - 1 - i] = a[i]\n    return a\n```\nWhat does `reverse([1, 2, 3, 4])` return?",
+    "options": [
+      "`[4, 3, 3, 4]`",
+      "`[1, 2, 2, 1]`",
+      "`[4, 3, 2, 1]`",
+      "`[1, 2, 3, 4]`"
+    ],
+    "answer": 0,
+    "explanation": "The first assignment overwrites `a[i]` before its old value is saved, so the second line only copies the new value back. The front half is replaced by the back half and the original front values are lost: `[4, 3, 3, 4]`."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "`flip` is meant to reverse a list in place, yet `flip([1, 2, 3, 4, 5])` returns `[1, 2, 3, 4, 5]`.\n```python\ndef flip(values):\n    size = len(values)\n    for i in range(size):\n        j = size - 1 - i\n        values[i], values[j] = values[j], values[i]\n    return values\n```\nWhich smallest change fixes it?",
+    "options": [
+      "Loop over `range(size - 1)`",
+      "Set `j = size - i`",
+      "Loop over `range(size // 2)`",
+      "Loop over `range(1, size)`"
+    ],
+    "answer": 2,
+    "explanation": "Each swap itself is right, but running `i` over the whole list swaps every pair twice, which puts the values back. Stopping at the middle swaps each pair exactly once."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "`is_prime` should say whether a whole number from 1 upwards is prime.\n```python\ndef is_prime(n):\n    for d in range(2, n):\n        if n % d == 0:\n            return False\n    return True\n```\nWhich call returns the wrong answer?",
+    "options": [
+      "`is_prime(2)`",
+      "`is_prime(1)`",
+      "`is_prime(9)`",
+      "`is_prime(13)`"
+    ],
+    "answer": 1,
+    "explanation": "For 1 the range from 2 to 1 is empty, the loop never runs and the function returns `True`, but 1 is not a prime. The function needs an early `if n < 2: return False`."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Tomasz's function should count the even numbers in a list.\n```python\ndef count_even(xs):\n    count = 0\n    i = 0\n    while i < len(xs):\n        if xs[i] % 2 == 0:\n            count += 1\n            i += 1\n    return count\n```\nWhich call never returns?",
+    "options": [
+      "`count_even([])`",
+      "`count_even([6, 0, 2])`",
+      "`count_even([2, 3, 4])`",
+      "`count_even([2, 4, 6])`"
+    ],
+    "answer": 2,
+    "explanation": "`i += 1` sits inside the `if`, so the index only moves on after an even value. At the odd value 3 the index stays at 1 for ever; the increment belongs outside the `if`."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "`pairs` should count the pairs of DIFFERENT positions whose values add up to `target`.\n```python\ndef pairs(xs, target):\n    count = 0\n    for i in range(len(xs)):\n        for j in range(i, len(xs)):\n            if xs[i] + xs[j] == target:\n                count += 1\n    return count\n```\nWhat does `pairs([5, 3, 7], 10)` return?",
+    "options": [
+      "3",
+      "0",
+      "2",
+      "1"
+    ],
+    "answer": 2,
+    "explanation": "The inner loop starts at `i` itself, so the 5 is paired with itself (5 + 5 = 10) as well as the real pair 3 + 7. That makes 2; starting `j` at `i + 1` gives the intended 1."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "`best_window(xs, k)` should return the largest sum of `k` neighbouring values.\n```python\ndef best_window(xs, k):\n    best = sum(xs[:k])\n    for start in range(1, len(xs) - k):\n        s = sum(xs[start:start + k])\n        if s > best:\n            best = s\n    return best\n```\nWhich call returns a value that is too small?",
+    "options": [
+      "`best_window([1, 9, 3, 2], 2)`",
+      "`best_window([4, 4, 4, 4], 2)`",
+      "`best_window([9, 3, 2, 1], 2)`",
+      "`best_window([1, 2, 3, 9], 2)`"
+    ],
+    "answer": 3,
+    "explanation": "The final window starts at index `len(xs) - k`, but `range(1, len(xs) - k)` stops one before it. The function is wrong only when that final window is the best one: in `[1, 2, 3, 9]` it returns 5 and misses 3 + 9 = 12."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "`is_sorted` should return `True` exactly when no element is larger than the one after it.\n```python\ndef is_sorted(seq):\n    for k in range(len(seq) - 1):\n        if seq[k] <= seq[k + 1]:\n            return True\n    return False\n```\nWhich call returns the wrong answer?",
+    "options": [
+      "`is_sorted([2, 2])`",
+      "`is_sorted([1, 2, 0])`",
+      "`is_sorted([1, 2, 3])`",
+      "`is_sorted([3, 2, 1])`"
+    ],
+    "answer": 1,
+    "explanation": "The function answers `True` at the first pair that is in order, without looking at the rest: for `[1, 2, 0]` the pair (1, 2) is enough, although 2 > 0 follows. The loop should return `False` on a bad pair and `True` only after every pair has passed."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "`merge` should combine two sorted lists into one sorted list that holds every element of both.\n```python\ndef merge(a, b):\n    out = []\n    i = j = 0\n    while i < len(a) and j < len(b):\n        if a[i] <= b[j]:\n            out.append(a[i])\n            i += 1\n        else:\n            out.append(b[j])\n            j += 1\n    return out\n```\nWhat does `merge([1, 4, 9], [2, 3])` return?",
+    "options": [
+      "`[1, 2, 3]`",
+      "`[1, 2, 3, 4, 9]`",
+      "`[1, 4, 9, 2, 3]`",
+      "`[1, 2, 3, 4]`"
+    ],
+    "answer": 0,
+    "explanation": "The loop stops as soon as one list is used up. After 1, 2 and 3 are taken, `b` is finished, and the 4 and 9 still waiting in `a` are never copied; the leftovers of both lists must be appended after the loop."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "`averages` should return the mean of each group of scores.\n```python\ndef averages(groups):\n    result = []\n    count = 0\n    for g in groups:\n        total = 0\n        for score in g:\n            total += score\n            count += 1\n        result.append(total / count)\n    return result\n```\nWhat does `averages([[4, 6], [9, 3], [8]])` return?",
+    "options": [
+      "`[5.0, 11.0, 30.0]`",
+      "`[5.0, 3.0, 1.6]`",
+      "`[5.0, 6.0, 8.0]`",
+      "`[5.0, 5.5, 6.0]`"
+    ],
+    "answer": 1,
+    "explanation": "`total` starts again for each group but `count` does not, so the divisors are 2, 4 and 5: 10 / 2 = 5.0, 12 / 4 = 3.0 and 8 / 5 = 1.6. Resetting `count` beside `total` gives the intended `[5.0, 6.0, 8.0]`."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "`shift_right([1, 2, 3, 4])` should return `[4, 1, 2, 3]`, but it returns `[4, 1, 1, 1]`.\n```python\ndef shift_right(a):\n    last = a[-1]\n    for i in range(1, len(a)):\n        a[i] = a[i - 1]\n    a[0] = last\n    return a\n```\nWhich smallest change fixes it?",
+    "options": [
+      "Move `a[0] = last` above the loop",
+      "Start the loop at 0: `range(0, len(a))`",
+      "Save `last = a[0]` instead of `a[-1]`",
+      "Run the loop backwards: `for i in range(len(a) - 1, 0, -1)`"
+    ],
+    "answer": 3,
+    "explanation": "Going left to right, each element is overwritten before it has been copied onward, so the first value spreads along the list. Working from the right end copies every value before it is overwritten."
+  },
+  {
+    "id": 11,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "For whole numbers `n` from 0 upwards, `is_even(n)` should say whether `n` is even. It works for even numbers only.\n```python\ndef is_even(n):\n    if n == 0:\n        return True\n    return is_even(n - 2)\n```\nWhich smallest change makes it right for odd numbers too?",
+    "options": [
+      "Change `n - 2` to `n - 1`",
+      "Change `return True` to `return n % 2 == 0`",
+      "Change `n == 0` to `n <= 0`",
+      "Add a second base case, `if n == 1: return False`, before the recursive call"
+    ],
+    "answer": 3,
+    "explanation": "An odd `n` steps 5, 3, 1, -1, ... and jumps over 0, so the recursion never ends. Stopping at 1 with `False` catches every odd number; the other changes either answer `True` for odd numbers or still never stop."
+  }
+]

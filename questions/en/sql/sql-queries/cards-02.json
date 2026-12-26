@@ -1,0 +1,72 @@
+[
+  {
+    "id": 1,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Why can WHERE order_date BETWEEN '2024-01-01' AND '2024-01-31' miss some orders?",
+    "explanation": "BETWEEN is inclusive at both ends, which is fine for plain dates but becomes a trap when the column also stores a time. If order_date is a timestamp, the upper bound '2024-01-31' means midnight at the start of the 31st, so any order placed later that day is left out. The safe pattern is a half-open range: order_date >= '2024-01-01' AND order_date < '2024-02-01'. This works for both date and timestamp columns, never counts a boundary moment twice when you query consecutive months, and can still use an index on order_date. Wrapping the column in a function to strip the time also works but usually stops the index from being used."
+  },
+  {
+    "id": 2,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "After joining two tables, a SUM comes out larger than expected. What could be the reason?",
+    "explanation": "The most likely cause is fan-out: the join matched each row of one table with several rows of the other, so the values you are summing were repeated. For example, joining orders to order_items and to payments at the same time pairs every item with every payment of that order, so summing payment amounts counts each payment once per item. The fix is to aggregate each child table separately, in a subquery or CTE, down to one row per order, and then join those summaries. A quick check is to compare COUNT(*) before and after the join; if the row count grows unexpectedly, the join is multiplying rows. Adding DISTINCT inside the SUM is not a real fix, because two genuine payments of the same amount would then be counted once."
+  },
+  {
+    "id": 3,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "What is the difference between SELECT DISTINCT and GROUP BY?",
+    "explanation": "Both can return the unique combinations of the selected columns, so SELECT DISTINCT city FROM customers and SELECT city FROM customers GROUP BY city give the same list. DISTINCT is meant only for removing duplicate rows from the result. GROUP BY is meant for forming groups so you can compute an aggregate for each one, such as the number of customers per city, and it can be combined with HAVING to filter those groups. A common mistake is adding DISTINCT to hide duplicate rows caused by a wrong join; the duplicates disappear but the real bug, and the wasted work, remain."
+  },
+  {
+    "id": 4,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "A page that lists orders for one customer has become slow as the orders table grew to millions of rows. How would you find out why and fix it?",
+    "explanation": "First I would run the exact query with EXPLAIN, or EXPLAIN ANALYZE, to see the plan the database chose. If it shows a full table scan on orders, the database is reading every row to find the few that match the customer, so the work grows with the table. The usual fix is an index on customer_id, or a composite index on customer_id and order_date if the page also sorts by date, so the database can jump straight to the matching rows in already sorted order. After adding it I would run EXPLAIN again to confirm the plan now uses the index, and compare the timing. I would also check that the query does not wrap the column in a function, because that can stop the index from being used."
+  },
+  {
+    "id": 5,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "How would you find duplicate email addresses in a users table?",
+    "explanation": "Group the rows by email and keep only the groups that contain more than one row: SELECT email, COUNT(*) FROM users GROUP BY email HAVING COUNT(*) > 1. GROUP BY collapses all rows with the same email into one group, and HAVING filters the groups after counting, which WHERE cannot do because it runs before grouping. If emails may differ only in letter case, group by LOWER(email) instead. Once the duplicates are cleaned up, adding a UNIQUE constraint on email stops new ones from appearing."
+  },
+  {
+    "id": 6,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Your API makes one query to fetch fifty blog posts and then one more query per post to fetch its author. What is this problem called, and how do you fix it?",
+    "explanation": "This is the N plus one query problem: one query for the list and then N extra queries, one per item, so fifty posts cost fifty-one round trips to the database. Each round trip has network and parsing overhead, so the page gets slower as the list grows even though each query is fast. I would usually spot it by turning on query logging and seeing the same query repeated with different ids. The fix is to fetch the authors in one go, either with a join or with a second query that uses WHERE id IN the list of author ids. Most ORMs have an eager-loading option, such as select_related or include, that does exactly this."
+  },
+  {
+    "id": 7,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "What does the COALESCE function do?",
+    "explanation": "COALESCE takes a list of values and returns the first one that is not NULL, or NULL if all of them are NULL. It is mostly used to replace a missing value with a sensible default, for example SELECT name, COALESCE(phone, 'not given') FROM customers. It also helps in calculations, because any arithmetic with NULL gives NULL: salary + COALESCE(bonus, 0) gives the salary even when the bonus is missing. COALESCE is part of standard SQL and works in all major databases."
+  },
+  {
+    "id": 8,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is a CASE expression in SQL? Give an example.",
+    "explanation": "CASE is SQL's if-then-else: it checks conditions in order and returns the value for the first one that is true, or the ELSE value, or NULL if there is no ELSE. For example, SELECT name, CASE WHEN marks >= 80 THEN 'Distinction' WHEN marks >= 40 THEN 'Pass' ELSE 'Fail' END AS result FROM students. It can be used in SELECT, WHERE, ORDER BY and inside aggregates. A common trick is counting several categories in one pass, such as SUM(CASE WHEN status = 'paid' THEN 1 ELSE 0 END) to count paid orders per customer."
+  },
+  {
+    "id": 9,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "How would you turn rows into columns, for example showing each student's marks in Maths, Physics and English on a single row?",
+    "explanation": "This is called pivoting, and the portable way is conditional aggregation with CASE. You group by the student and write one aggregate per subject, such as MAX(CASE WHEN subject = 'Maths' THEN marks END) AS maths, and the same for Physics and English. For each student, the CASE keeps only that subject's mark and returns NULL for the other rows, and MAX picks the single remaining value. Some databases have a PIVOT keyword, but the CASE method works everywhere. The limitation is that the column list is fixed in the query, so if new subjects appear you need dynamic SQL or should do the pivot in the application or reporting tool instead."
+  },
+  {
+    "id": 10,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "How would you count the employees in each department, including departments that have no employees?",
+    "explanation": "Start from the departments table and LEFT JOIN employees, so departments with nobody still appear, then group by department: SELECT d.name, COUNT(e.id) FROM departments d LEFT JOIN employees e ON e.dept_id = d.id GROUP BY d.id, d.name. The key detail is COUNT(e.id) rather than COUNT(*). For an empty department the LEFT JOIN produces one row with NULLs on the employee side, so COUNT(*) would wrongly show 1, while COUNT(e.id) ignores the NULL and shows 0. Grouping by d.id as well as the name also keeps two departments with the same name apart."
+  }
+]

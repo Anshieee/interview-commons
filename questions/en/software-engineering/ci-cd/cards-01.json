@@ -1,0 +1,72 @@
+[
+  {
+    "id": 1,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "Why should a team fix a broken build on the main branch immediately?",
+    "explanation": "When main is broken, every developer who pulls it gets failing code, and new changes cannot be verified because the tests were already red. Problems also pile up: a second and third failure hide behind the first, and finding which change caused what becomes much harder. So the usual rule is that fixing or reverting the breaking commit takes priority over new work. Reverting first and fixing calmly afterwards is often the fastest way to make main green again."
+  },
+  {
+    "id": 2,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "What is a merge queue, and what problem does it solve?",
+    "explanation": "Normally a pull request is tested against the main branch as it was when the tests ran. If two pull requests both pass separately and are merged one after the other, their combination may still break main, because neither was tested with the other. A merge queue fixes this by lining up approved pull requests and testing each one on top of main plus everything ahead of it in the queue, merging only if that combined state passes. This keeps main green even in busy repositories with many merges a day. The cost is some waiting time and extra CI runs, which queues reduce by testing several changes together in batches."
+  },
+  {
+    "id": 3,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "The same Docker image must run in staging and production, but they need different database addresses and API keys. How do you handle that?",
+    "explanation": "The configuration should live outside the image, so the image built and tested once is the exact one promoted to production. Each environment provides its own values at runtime, usually as environment variables or mounted config files set by the deployment platform. Secrets such as API keys come from a secret manager or the platform's secret store, never from the image or the Git repository. The application reads its settings at startup and fails fast with a clear message if a required one is missing. Baking values into separate images per environment would mean production runs something that was never tested."
+  },
+  {
+    "id": 4,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "What stages would a typical CI pipeline have?",
+    "explanation": "A typical pipeline starts when code is pushed: it checks out the code and installs dependencies. It then runs fast checks such as linting and formatting, followed by compiling or building and running the unit tests. Later stages run integration tests, security and dependency scans, and package the result as an artifact such as a container image. Ordering fast, cheap checks first means developers learn about simple mistakes within minutes instead of waiting for the whole pipeline."
+  },
+  {
+    "id": 5,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "Your CI pipeline takes 40 minutes. How would you make it faster?",
+    "explanation": "First measure where the time goes, because the slowest stage is not always the one people assume. Common improvements are caching dependencies and build layers between runs, running independent jobs and test groups in parallel, and running only the tests affected by a change where that is reliable. You can also move slow end-to-end and performance suites to a later stage or a scheduled run, keeping the main feedback loop to the fast checks. Replacing fixed sleeps in tests and using lighter test databases also helps; the goal is feedback within roughly ten minutes so developers do not switch context while waiting."
+  },
+  {
+    "id": 6,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "Tests pass on your laptop but fail in the CI pipeline. What are common reasons?",
+    "explanation": "The CI machine is a clean environment, so anything my laptop has by accident is missing there. Common causes are a dependency installed locally but not listed in the requirements file, different versions of the language or libraries, missing environment variables or secrets, and tests that rely on files or a database that exist only on my machine. Time zone, locale and file-path case sensitivity also differ between operating systems. Tests that depend on running order or timing may fail only when CI runs them in parallel. Pinning dependency versions and running the tests locally inside the same container image as CI removes most of these differences."
+  },
+  {
+    "id": 7,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "Explain to a junior what a matrix build in CI is, with an example.",
+    "explanation": "A matrix build runs the same job several times, once for each combination of values you list, such as language versions and operating systems. For example, a Python library might list Python 3.11, 3.12 and 3.13 and the operating systems Linux and Windows, and CI then runs the test job six times in parallel. This catches bugs that appear only in one combination, such as a path that uses a forward slash and fails on Windows. The cost is CI minutes, because each combination is a full run, and the number grows quickly when you add another dimension. So you include the combinations your users really use, and you can exclude or add single entries rather than testing every possible pair."
+  },
+  {
+    "id": 8,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "One team deploys many times a day while another ships one big release every two weeks. What are the trade-offs between these approaches?",
+    "explanation": "Frequent small deploys mean each change is small, so if something breaks it is easy to find the cause and quick to roll back, and users get fixes sooner. They need strong automated tests, good monitoring and feature flags, because there is no time for long manual checks. A fortnightly release train is easier to coordinate with marketing, mobile app stores or customers who need notice, and allows a manual test cycle. The downside is that many changes ship together, so a failure is harder to trace and rollback removes good work along with bad. Most teams find that smaller and more frequent releases lower risk once the automation is in place."
+  },
+  {
+    "id": 9,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Would you run your CI jobs on the CI provider's hosted runners or on self-hosted runners? What are the trade-offs?",
+    "explanation": "Hosted runners are machines the CI provider manages, so you get a fresh, patched machine for every job with no maintenance, and you pay per minute. Self-hosted runners are your own machines or cloud instances, which helps when builds need special hardware such as a GPU, access to a private network, or very long runs that would be expensive per minute. The cost of self-hosting is that you now patch, scale and secure those machines yourself. The big security risk is that a runner reused between jobs can keep files or credentials from earlier jobs, so a self-hosted runner must never run code from untrusted pull requests. I would start with hosted runners and add self-hosted ones only for the jobs that clearly need them."
+  },
+  {
+    "id": 10,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "After a bad release, when is rolling forward with a fix better than rolling back?",
+    "explanation": "Rolling back means redeploying the previous version, which is usually the fastest and safest choice when the cause is unclear. Rolling forward means quickly shipping a new version that fixes the problem. Rolling forward is better when the release changed data in a way the old version cannot handle, for example a migration that already transformed records, or when the bug is tiny and clearly understood. It is also needed when the old version had a serious security hole. The danger of rolling forward is a rushed fix that adds a new bug, so the fix should still pass the normal pipeline."
+  }
+]

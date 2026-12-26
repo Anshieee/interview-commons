@@ -1,0 +1,72 @@
+[
+  {
+    "id": 1,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "Naive substring search can take O(n times m) time. How does the KMP algorithm do better?",
+    "explanation": "KMP first builds a table for the pattern that stores, for each prefix, the length of the longest proper prefix that is also a suffix of it. During the search, when a mismatch happens after some characters have matched, the table tells you how much of the pattern is already known to match, so you shift the pattern without moving back in the text. Each text character is examined a constant number of times in amortised terms, so the search takes O(n + m) including building the table. It helps most with repetitive patterns and text, where the naive method keeps rechecking the same characters."
+  },
+  {
+    "id": 2,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "A diff tool that compares two versions of a file using the textbook longest common subsequence table runs out of memory on files with 100,000 lines. Why, and how do real diff tools cope?",
+    "explanation": "The textbook LCS table has one cell for every pair of lines, which here is ten billion cells, far too much memory and time. Real tools use algorithms whose cost depends on how different the files are: Myers' algorithm runs in O((n + m) times D), where D is the number of lines added or removed, and for two versions of the same file D is usually small. Tools also first hash each line, so lines are compared as numbers, and they strip the identical start and end of the two files before doing any real work. A variant using divide and conquer brings memory down to linear while still finding the edit script. The cost is that on two completely different files, D is large and the tool becomes slow again."
+  },
+  {
+    "id": 3,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "A spell checker suggests corrections by computing the edit distance between a typed word and all 100,000 dictionary words, and it is too slow. How would you speed it up?",
+    "explanation": "Each edit distance costs O(m times n) for two words, and doing it for every dictionary word on every typo adds up. If you only suggest words within distance one, you can instead generate every string one edit away from the typed word, which is only a few hundred candidates for a short word, and look each one up in a hash set. For distance two the candidates grow to tens of thousands, so tools such as SymSpell precompute deletions of the dictionary words instead. Another idea is a BK-tree, which uses the triangle inequality of edit distance to skip whole branches of the dictionary. A cheap filter also helps: two words whose lengths differ by more than k cannot be within distance k. These ideas can be combined, and frequency counts are then used to rank the remaining suggestions."
+  },
+  {
+    "id": 4,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "You sort n strings, each of length up to L. Explain why the cost is not simply O(n log n).",
+    "explanation": "The O(n log n) bound counts comparisons, and it assumes each comparison takes constant time. Comparing two strings can take up to L character checks when they share a long common prefix. So sorting n strings costs O(n log n) comparisons times O(L) each, which is O(L n log n) in the worst case. For example, sorting 100,000 long URLs that all start with the same domain does much more work than sorting 100,000 integers. Mentioning this shows you understand what the bound counts, and for very long keys a radix-style or trie-based approach can avoid repeated prefix comparisons."
+  },
+  {
+    "id": 5,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "How would you reverse the order of words in a sentence, for example turning \"I love coding\" into \"coding love I\"?",
+    "explanation": "The simple way is to split the sentence into words on spaces, reverse the list of words and join them with single spaces, which is O(n) time and O(n) space. If the sentence is in a character array and you must work in place, reverse the whole array first and then reverse each word back, which also takes O(n) but O(1) extra space. Watch for leading, trailing or repeated spaces, and confirm with the interviewer whether they should be kept or collapsed."
+  },
+  {
+    "id": 6,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "A validation regular expression containing the nested group (a+)+ makes a server hang on certain inputs. Why does this happen, and how do you prevent it?",
+    "explanation": "Most regex engines in Java, Python and JavaScript work by backtracking: when a match fails they go back and try another way of matching the earlier parts. A nested quantifier like (a+)+ can split a run of a's into groups in exponentially many ways, so an input of thirty a's followed by an exclamation mark makes the engine try about two to the thirty splits before it gives up. This is called catastrophic backtracking, and attackers use it in a denial-of-service attack known as ReDoS. To prevent it, rewrite patterns to avoid nested or overlapping quantifiers, so (a+)+ becomes simply a+, limit the input length and add timeouts where the platform allows. For untrusted patterns or input, use an engine such as RE2 that guarantees linear time with automata, at the cost of features like backreferences."
+  },
+  {
+    "id": 7,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "A simple editor keeps the whole document as one string, and typing near the start of a large file is laggy. Why, and what structures do real editors use?",
+    "explanation": "Strings are usually immutable or stored in one contiguous block, so inserting a character in the middle copies everything after it, which is O(n) for every keystroke. A gap buffer keeps an empty gap at the cursor, so typing just fills the gap in O(1), and only moving the cursor far away costs a copy proportional to the distance. A rope stores the text as a balanced tree of small pieces, giving O(log n) inserts and deletes anywhere at the cost of slower simple scanning. A piece table keeps the original file unchanged and records edits as a list of pieces pointing into it and into an add buffer, which also makes undo easy; Visual Studio Code uses a tree-based version of this. The right choice depends on whether edits are local, like typing, or scattered, like a search and replace."
+  },
+  {
+    "id": 8,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "For an autocomplete feature that must find all words starting with a prefix, compare a trie with a hash set of words.",
+    "explanation": "A hash set answers whether a full word exists in average O(L) time for a word of length L, but it has no idea of prefixes, so finding words starting with a prefix means scanning every stored word. A trie stores words character by character along paths from the root, so you walk the prefix in O(P) steps and then collect every word below that node. Shared prefixes are stored once, though each node carries child pointers, so a trie can use more memory than a set for words with little overlap. A sorted list with binary search is a lighter middle option, because all words with one prefix sit next to each other. For heavy prefix queries I would choose the trie and explain that cost."
+  },
+  {
+    "id": 9,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "How does the Rabin-Karp algorithm search for a pattern in text, and what can make it slow?",
+    "explanation": "Rabin-Karp computes a hash of the pattern and a rolling hash of each window of the same length in the text. When the window slides by one character, the hash is updated in O(1) by removing the leading character's contribution and adding the new one, instead of rehashing the whole window. Only when the hashes match does it compare the actual characters, so the expected time is O(n plus m). The danger is spurious hits, where different strings share a hash; with a poor modulus or adversarial input, almost every window can collide and the time degrades to O(n times m). Using a large prime modulus, or two different hashes, makes collisions rare, and its real strength is searching for many patterns of the same length at once."
+  },
+  {
+    "id": 10,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "Explain the difference between a fixed-size and a variable-size sliding window to a junior, with one example of each.",
+    "explanation": "In a fixed-size window the length is given, so you move both ends together by one each step: add the new element on the right and remove the one leaving on the left. Finding the largest sum of any 3 consecutive days of sales is a fixed window, and it costs O(n) instead of recomputing each sum. In a variable-size window the right end grows to include new elements and the left end shrinks only when a condition is broken. The longest substring without repeating characters is a variable window: you shrink from the left whenever a repeat enters. Recognising which type you have tells you whether the left pointer moves every step or only when a rule is violated."
+  }
+]

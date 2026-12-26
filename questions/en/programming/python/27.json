@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "What does this program print?\n```python\nfrom pathlib import PurePosixPath\n\np = PurePosixPath(\"/srv/data/report.final.csv\")\nprint(p.name, p.stem, p.suffix, p.parent.name)\n```",
+    "options": [
+      "`report.final.csv report.final .csv /srv/data`",
+      "`report.final.csv report .final.csv data`",
+      "`report.final.csv report.final csv data`",
+      "`report.final.csv report.final .csv data`"
+    ],
+    "answer": 3,
+    "explanation": "`name` is the last part of the path, `suffix` is only the final extension `.csv`, and `stem` is the name without that suffix. `parent` is `/srv/data`, whose own name is `data`."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "What is the output of this program?\n```python\nfrom dataclasses import dataclass, asdict, replace\n\n@dataclass\nclass Rect:\n    w: int\n    h: int\n    area: int = 0\n\n    def __post_init__(self):\n        self.area = self.w * self.h\n\nr = Rect(2, 3)\ns = replace(r, w=10)\nprint(asdict(r), s.area, r.w)\n```",
+    "options": [
+      "`{'w': 2, 'h': 3, 'area': 6} 30 2`",
+      "`{'w': 10, 'h': 3, 'area': 30} 30 10`",
+      "`{'w': 2, 'h': 3, 'area': 6} 6 2`",
+      "`{'w': 2, 'h': 3, 'area': 0} 30 2`"
+    ],
+    "answer": 0,
+    "explanation": "`__post_init__` runs after the generated `__init__`, so `r.area` is 2 × 3 = 6. `replace` makes a new object through `__init__` with `w=10`, which runs `__post_init__` again and gives 10 × 3 = 30; `r` itself is unchanged."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this program print?\n```python\nfrom dataclasses import dataclass, FrozenInstanceError\n\n@dataclass(frozen=True)\nclass Pin:\n    x: int\n    y: int\n\np = Pin(1, 2)\ntry:\n    p.x = 5\nexcept FrozenInstanceError:\n    pass\nprint(p.x, len({p, Pin(1, 2), Pin(2, 1)}), p == (1, 2))\n```",
+    "options": [
+      "`1 2 True`",
+      "`5 2 False`",
+      "`1 3 False`",
+      "`1 2 False`"
+    ],
+    "answer": 3,
+    "explanation": "A frozen dataclass rejects attribute assignment, so `x` stays 1. With `frozen=True` and the generated `__eq__` the class is hashable by its fields, so the two `Pin(1, 2)` objects count once in the set. A dataclass instance never equals a plain tuple."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "What is the output of this program?\n```python\nprint(f\"{2.5:.0f} {3.5:.0f} {0.125:.2f} {'python':.3} {7:.2f}\")\n```",
+    "options": [
+      "`2 4 0.12 python 7.00`",
+      "`2 3 0.12 pyt 7.00`",
+      "`2 4 0.12 pyt 7.00`",
+      "`3 4 0.13 pyt 7.00`"
+    ],
+    "answer": 2,
+    "explanation": "These three floats are stored exactly, so each is an exact tie, and formatting sends a tie to the even digit: 2.5 gives 2, 3.5 gives 4 and 0.125 gives 0.12. For a string `.3` cuts it to three characters, and an integer accepts `.2f`."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "What does this program print?\n```python\nfrom collections import deque\n\nwindow = deque(maxlen=3)\nsums = []\nfor n in [4, 1, 7, 2, 9]:\n    window.append(n)\n    if len(window) == window.maxlen:\n        sums.append(sum(window))\nprint(sums, window)\n```",
+    "options": [
+      "`[12, 10, 18] deque([7, 2, 9], maxlen=3)`",
+      "`[12, 14, 23] deque([4, 1, 7, 2, 9], maxlen=3)`",
+      "`[5, 12, 10, 18] deque([7, 2, 9], maxlen=3)`",
+      "`[12, 10, 18] deque([7, 2, 9])`"
+    ],
+    "answer": 0,
+    "explanation": "The deque keeps only the last three numbers, and a sum is recorded once it is full: 4 + 1 + 7 = 12, 1 + 7 + 2 = 10 and 7 + 2 + 9 = 18. The repr of a bounded deque shows its `maxlen`."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "What does this print?\n```python\ndef total(*nums, start=0):\n    return start + sum(nums)\n\nevens = (n for n in range(1, 8) if n % 2 == 0)\nprint(total(*evens), total(*evens, start=5), total(*{3: \"a\", 4: \"b\"}))\n```",
+    "options": [
+      "Nothing: it raises `TypeError`, because a generator cannot be unpacked with `*`",
+      "`12 5 7`",
+      "`12 17 7`",
+      "`12 5 0`"
+    ],
+    "answer": 1,
+    "explanation": "The first call unpacks 2, 4 and 6 and uses the generator up, so the second call receives no positional values and returns only `start`, which is 5. Unpacking a dictionary with one star passes its keys, 3 and 4."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "What does this program print?\n```python\nimport json\n\nmixed = {1: \"int\", \"1\": \"str\", True: \"bool\"}\ntext = json.dumps(mixed)\nback = json.loads(text)\nprint(len(mixed), text.count(\":\"), back)\n```",
+    "options": [
+      "`2 2 {'1': 'bool'}`",
+      "`2 1 {'1': 'str'}`",
+      "`2 2 {'1': 'str'}`",
+      "`3 3 {'1': 'str', 'true': 'bool'}`"
+    ],
+    "answer": 2,
+    "explanation": "`True` equals 1 and has the same hash, so the dictionary has two keys: 1 (now holding `bool`) and `\"1\"`. `dumps` writes both as the key `\"1\"`, so the text has two colons, and `loads` keeps the last value of a repeated key."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this program print?\n```python\nfrom collections import defaultdict\n\nseen = defaultdict(int)\nseen[\"a\"] += 1\nx = seen[\"b\"]\ny = seen.get(\"c\", 7)\nz = \"d\" in seen\nprint(x, y, z, sorted(seen))\n```",
+    "options": [
+      "`0 7 False ['a']`",
+      "`0 0 False ['a', 'b', 'c']`",
+      "`0 7 False ['a', 'b']`",
+      "`0 7 False ['a', 'b', 'c', 'd']`"
+    ],
+    "answer": 2,
+    "explanation": "`seen[\"b\"]` is a lookup with square brackets, so the factory `int` runs and stores `b` with the value 0. `get` and `in` never call the factory, so `c` and `d` are not added."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What is printed when this code runs?\n```python\nfrom collections import defaultdict\n\ntotals = defaultdict(int, {\"north\": 5})\nfor region, amount in [(\"south\", 2), (\"north\", 1), (\"south\", 4)]:\n    totals[region] += amount\nprint(dict(totals), totals[\"west\"], len(totals))\n```",
+    "options": [
+      "`{'south': 6, 'north': 6} 0 3`",
+      "`{'north': 6, 'south': 6} 0 2`",
+      "`{'north': 1, 'south': 6} 0 3`",
+      "`{'north': 6, 'south': 6} 0 3`"
+    ],
+    "answer": 3,
+    "explanation": "The dictionary passed as the second argument is the starting data, so `north` goes from 5 to 6, while `south` starts at 0 and reaches 2 + 4 = 6. Reading `totals[\"west\"]` returns 0 and also stores that key, which makes the length 3."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What is the output of this program?\n```python\nfrom pathlib import PurePosixPath\n\nsrc = PurePosixPath(\"notes/week3/plan.tar.gz\")\nprint(src.with_suffix(\".zip\"), src.with_name(\"todo.md\"), src.parents[1], src.suffixes)\n```",
+    "options": [
+      "`notes/week3/plan.tar.zip notes/week3/todo.md notes/week3 ['.tar', '.gz']`",
+      "`notes/week3/plan.tar.zip notes/week3/todo.md notes ['.tar', '.gz']`",
+      "`notes/week3/plan.tar.zip todo.md notes ['.tar', '.gz']`",
+      "`notes/week3/plan.zip notes/week3/todo.md notes ['.tar', '.gz']`"
+    ],
+    "answer": 1,
+    "explanation": "`with_suffix` replaces only the last suffix, so `.gz` becomes `.zip` and `.tar` stays. `with_name` replaces the last part of the path, `parents[1]` is two levels up, which is `notes`, and `suffixes` lists every extension."
+  }
+]

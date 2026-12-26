@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A recursive sum is started part-way into an array. What is printed?\n```c\n#include <stdio.h>\n\nint total(const int *v, int n) {\n    return n == 0 ? 0 : *v + total(v + 1, n - 1);\n}\n\nint main(void) {\n    int load[] = {2, 4, 6, 8, 10};\n    printf(\"%d\\n\", total(load + 1, 3));\n    return 0;\n}\n```",
+    "options": [
+      "18",
+      "12",
+      "30",
+      "28"
+    ],
+    "answer": 0,
+    "explanation": "`load + 1` points at the 4, and the count of 3 means three elements are added: 4 + 6 + 8 = 18. Each call adds the element it points at and passes on a pointer to the next one."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Every node of a singly linked list came from `malloc`, and the list is released like this. What is the mistake?\n```c\nstruct Node { int val; struct Node *next; };\n\nvoid release(struct Node *head) {\n    for (struct Node *at = head; at != NULL; at = at->next)\n        free(at);\n}\n```",
+    "options": [
+      "Every node is freed twice",
+      "`at->next` is read after `at` has been freed: a use after free",
+      "Only the first node is freed, so the rest of the list leaks",
+      "Nothing: this is the correct way to free a list"
+    ],
+    "answer": 1,
+    "explanation": "The loop's step `at = at->next` runs after `free(at)`, so it reads a member of a freed node. The next pointer has to be saved in a variable before the node is freed."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A global counts the calls of a naive Fibonacci function. What does the program print?\n```c\n#include <stdio.h>\n\nint calls = 0;\n\nint fib(int n) {\n    calls++;\n    return n < 2 ? n : fib(n - 1) + fib(n - 2);\n}\n\nint main(void) {\n    int value = fib(5);\n    printf(\"%d %d\\n\", value, calls);\n    return 0;\n}\n```",
+    "options": [
+      "`8 25`",
+      "`5 15`",
+      "`5 9`",
+      "`5 6`"
+    ],
+    "answer": 1,
+    "explanation": "The values are 0, 1, 1, 2, 3, 5, so `fib(5)` is 5. The number of calls C(n) is 1 + C(n-1) + C(n-2) with C(0) = C(1) = 1, giving 3, 5, 9 and then 15 for n = 5."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Both calls to `malloc` succeed. Which mistake does this C code make?\n```c\nint *series = malloc(4 * sizeof *series);\nseries = malloc(8 * sizeof *series);\nfree(series);\n```",
+    "options": [
+      "A buffer overflow: the second block is larger than the first",
+      "A double free: the same block is released twice",
+      "A use after free: `series` is read after it was released",
+      "A memory leak: the address of the first block is overwritten, so it can never be freed"
+    ],
+    "answer": 3,
+    "explanation": "The second assignment replaces the only copy of the first block's address. Nothing can pass that address to `free` any more, so the block is leaked."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "`ptr` is a pointer to a struct that has a member `len`. Which expression means the same as `ptr->len`?",
+    "options": [
+      "`ptr.len`",
+      "`*ptr.len`",
+      "`(*ptr).len`",
+      "`(&ptr).len`"
+    ],
+    "answer": 2,
+    "explanation": "`->` dereferences the pointer and then selects the member. The brackets are needed because `.` binds tighter than `*`: `*ptr.len` would mean `*(ptr.len)`."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Both parameters of `add_twice` are given the address of the same variable. What is printed?\n```c\n#include <stdio.h>\n\nvoid add_twice(int *dst, const int *src) {\n    *dst += *src;\n    *dst += *src;\n}\n\nint main(void) {\n    int coins = 3;\n    add_twice(&coins, &coins);\n    printf(\"%d\\n\", coins);\n    return 0;\n}\n```",
+    "options": [
+      "9",
+      "6",
+      "3",
+      "12"
+    ],
+    "answer": 3,
+    "explanation": "`dst` and `src` alias the same `int`. The first line doubles it to 6, and the second line reads the new value and doubles it again to 12, not 3 + 3 + 3 = 9."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A function with a `static` local is called three times. What is printed?\n```c\n#include <stdio.h>\n\nint next_id(void) {\n    static int id = 100;\n    return id++;\n}\n\nint main(void) {\n    next_id();\n    next_id();\n    printf(\"%d\\n\", next_id());\n    return 0;\n}\n```",
+    "options": [
+      "103",
+      "100",
+      "102",
+      "101"
+    ],
+    "answer": 2,
+    "explanation": "A `static` local is initialised once and keeps its value between calls. The calls return 100, 101 and 102, each time leaving `id` one higher."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "`malloc` succeeds. What is wrong with this C code?\n```c\nchar *draft = malloc(16);\nchar *alias = draft;\nfree(draft);\nfree(alias);\n```",
+    "options": [
+      "A memory leak: only one of two blocks is released",
+      "A double free: both pointers refer to the same block",
+      "Nothing: every pointer to a block needs its own call to `free`",
+      "A null pointer is passed to `free`"
+    ],
+    "answer": 1,
+    "explanation": "Copying a pointer does not copy the block: `draft` and `alias` hold the same address. The block must be freed exactly once, so the second call is undefined behaviour."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "`malloc` succeeds. Which mistake does this C code make?\n```c\nint *owner = malloc(sizeof *owner);\nint *guest = owner;\n*owner = 1;\nfree(owner);\nowner = NULL;\nif (guest != NULL)\n    *guest = 2;\n```",
+    "options": [
+      "A memory leak, because the block was never freed through `guest`",
+      "A null pointer dereference through `guest`",
+      "None: setting `owner` to NULL also makes `guest` NULL, so the write is skipped",
+      "`guest` still holds the freed address, so `*guest = 2` is a use after free"
+    ],
+    "answer": 3,
+    "explanation": "Setting `owner` to NULL changes that one variable only. `guest` is a separate copy of the address, it is not NULL, and the block it points at has been freed."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A character constant and a `char` variable are both measured. In C (not C++), with a 4-byte `int`, what does this program print?\n```c\n#include <stdio.h>\n\nint main(void) {\n    char letter = 'a';\n    printf(\"%zu %zu\\n\", sizeof('a'), sizeof letter);\n    return 0;\n}\n```",
+    "options": [
+      "`4 1`",
+      "`4 4`",
+      "`1 4`",
+      "`1 1`"
+    ],
+    "answer": 0,
+    "explanation": "In C a character constant such as `'a'` has type `int`, so its size is 4. The variable `letter` is a `char`, whose size is 1 by definition."
+  }
+]

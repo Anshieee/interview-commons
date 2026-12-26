@@ -1,0 +1,65 @@
+[
+  {
+    "id": 1,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "How would you detect a cycle in an undirected graph?",
+    "explanation": "Run DFS and remember each node's parent. If you reach a neighbour that is already visited and is not the node you just came from, there is a cycle. Another way is union-find: process edges one by one, and if an edge joins two nodes that are already in the same set, it closes a cycle. Both take about O(V + E). The parent check is the key difference from directed graphs, where you instead look for an edge back to a node still on the recursion stack."
+  },
+  {
+    "id": 2,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "In a grid, you need each empty cell's distance to the nearest of several hospitals. Why is running a BFS from each hospital wasteful, and what is better?",
+    "explanation": "Running a separate BFS from each of k hospitals costs O(k times the number of cells), and you still have to take a minimum afterwards. A multi-source BFS instead puts all the hospitals into the queue at the start, each with distance zero, and then runs one ordinary BFS. Because BFS processes cells in increasing order of distance, the first time any cell is reached, it is reached from its nearest hospital. So every cell's answer is found in a single pass of O(rows times columns). The same trick solves problems like spreading fire or rotting fruit, where several starting points spread at the same speed."
+  },
+  {
+    "id": 3,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "You use union-find to answer whether two computers on a network are connected, but now cables can also be removed. Why is that a problem, and what can you do?",
+    "explanation": "Union-find only supports merging sets; once two sets are joined there is no cheap way to split them, because the structure does not remember which edge joined them. If all the removals are known in advance, you can process them offline in reverse order: start from the final network, and each removal in the original order becomes an addition when you go backwards, which union-find handles well. If the network is small or removals are rare, you can rebuild the structure or run a BFS after each change. Fully dynamic connectivity with arbitrary additions and removals needs far more complex structures, which are rarely worth it in practice. So the first question to ask is whether the updates can be processed offline."
+  },
+  {
+    "id": 4,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "How can you find shortest paths from one source in a directed acyclic graph in linear time, even when some edge weights are negative?",
+    "explanation": "First sort the vertices topologically, then process them in that order, relaxing every edge that leaves the current vertex. When a vertex is reached in this order, every edge coming into it has already been relaxed, because all its predecessors come earlier, so its distance is already final. The whole method costs O(V + E), one topological sort plus one pass over the edges. Negative weights cause no trouble because there are no cycles, whereas Dijkstra's algorithm can give wrong answers with negative edges and Bellman-Ford would cost O(V times E). The same pass with maximum instead of minimum gives the longest path, which is how the critical path of a project schedule is found."
+  },
+  {
+    "id": 5,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "In breadth-first search, why should you mark a node as visited when you add it to the queue rather than when you take it out?",
+    "explanation": "If you mark nodes only when you take them out, a node can be added to the queue many times by different neighbours before it is processed, because none of them sees it as visited yet. On a dense graph or a grid this can push the queue size towards the number of edges and repeat work; in a complete graph of 1,000 nodes the queue could hold close to a million entries. Marking on enqueue guarantees that each node enters the queue once, so the queue never exceeds V entries and the total time is O(V + E). The distances still come out right with either approach, so the difference is purely about wasted time and memory. Dijkstra's algorithm is the exception: it finalises a node when it is removed, because a shorter distance may still be found while the node waits."
+  },
+  {
+    "id": 6,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "A graph never changes, and you must answer a million queries asking whether two nodes are connected. Would you run BFS per query, label components once, or use union-find?",
+    "explanation": "Running BFS for each query costs O(V + E) every time, which is far too slow for a million queries on a large graph. Since the graph is fixed, I would run one BFS or DFS over the whole graph and give every node the number of its component, which costs O(V + E) once, after which each query just compares two labels in O(1). Union-find would also work, with nearly constant time per operation, and it is the better choice when edges keep arriving between queries, because it merges components without a fresh traversal. For a static graph, though, the single labelling pass is simpler and faster. Neither approach handles removed edges well, which needs a different structure."
+  },
+  {
+    "id": 7,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "Edges of a graph arrive one at a time and after each you must say whether two nodes are connected. Would you use union-find or repeated BFS?",
+    "explanation": "Running BFS or DFS after each new edge costs O(V plus E) per query, so over many edges it becomes quadratic and too slow. Union-find, also called disjoint set union, keeps each component as a tree with a representative; adding an edge merges two trees and asking about connectivity compares the two representatives. With path compression and union by rank, each operation is nearly constant time in practice. Its limitation is that it only supports adding edges, not deleting them, and it cannot tell you the actual path between nodes. So for a growing graph with connectivity questions I would pick union-find, and BFS when I need the path itself or the graph is built once and queried rarely."
+  },
+  {
+    "id": 8,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "How do you recognise that a problem should be modelled as a graph even when it never mentions graphs?",
+    "explanation": "I look for things connected by relations: states that can turn into other states, items that depend on others, or cells that neighbour each other. Course prerequisites are a directed graph, and asking whether all courses can be finished is cycle detection or a topological sort. Changing one word into another by one letter at a time is a shortest-path problem where each word is a node, so breadth-first search fits. Once I name the nodes and edges aloud, I can reuse known algorithms and their complexity, O(V plus E) for a traversal. I also check how many nodes and edges there will be, because building the graph itself can be the expensive part."
+  },
+  {
+    "id": 9,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Given a grid of land and water cells, how would you count the number of separate islands?",
+    "explanation": "Treat each land cell as a vertex connected to its land neighbours up, down, left and right. Scan the grid; whenever you find a land cell that has not been visited, increase the island count and run BFS or DFS from it to mark every land cell connected to it as visited. Each cell is visited a constant number of times, so the cost is O(rows times columns). A pitfall with recursive DFS is stack overflow on a very large island, so an iterative BFS with a queue is safer for big grids. This is the same idea as counting connected components in any graph."
+  }
+]

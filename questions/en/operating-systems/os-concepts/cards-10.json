@@ -1,0 +1,65 @@
+[
+  {
+    "id": 1,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is a spinlock, and when is it better than a lock that puts the thread to sleep?",
+    "explanation": "A spinlock is a lock where a waiting thread keeps checking in a tight loop until the lock becomes free, which is called busy waiting. A blocking lock instead puts the waiting thread to sleep and wakes it later, which costs two context switches. Spinning wastes CPU time, so it only pays off when the lock is held for a very short time and the threads run on different cores. That is why operating system kernels use spinlocks to protect small data structures on multi-core machines. On a single core, spinning is pointless because the lock holder cannot run while the waiter is spinning."
+  },
+  {
+    "id": 2,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "Explain the SSTF and SCAN disk scheduling algorithms and their trade-offs.",
+    "explanation": "On a hard disk the slowest part of a request is moving the head to the right track, so the scheduler reorders pending requests to reduce that movement. Shortest Seek Time First always serves the request closest to the current head position, which gives low average seek time but can starve requests at the far edges if new nearby requests keep arriving. SCAN, also called the elevator algorithm, sweeps the head from one end to the other serving requests on the way and then reverses, so no request can starve: one the head has just passed is served at the latest on the way back. C-SCAN improves fairness further by serving only in one direction and jumping back, which gives more uniform waiting times. On solid-state drives there is no moving head, so these algorithms matter much less."
+  },
+  {
+    "id": 3,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "Should a program check a device by polling or wait for an interrupt? Explain when each makes sense.",
+    "explanation": "With polling the CPU keeps reading a device's status register to see whether it is ready, and with interrupts the device signals the CPU when something happens, so the CPU can do other work meanwhile. Interrupts are better when events are rare or unpredictable, like key presses, because polling would waste almost all its checks. Each interrupt does have a fixed cost to save state and run the handler, so when events arrive extremely fast, as on a busy 10 gigabit network card, polling can actually be cheaper. That is why Linux network drivers use a hybrid: an interrupt wakes the driver, which then polls a batch of packets before turning interrupts back on."
+  },
+  {
+    "id": 4,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "You time a slow program and get real 10 seconds, user 1 second and sys 8 seconds. What does that tell you, and what would you look at next?",
+    "explanation": "User time is CPU spent in your own code, and sys time is CPU spent inside the kernel on the program's behalf. Here eight of the ten seconds went to the kernel, so the program is mostly making system calls or causing kernel work such as page faults, not computing. Common causes are tiny reads and writes without buffering, opening and closing files in a loop, polling with very short timeouts, or allocating and freeing large memory blocks repeatedly. I would run strace with its summary option to see which calls happen most and how long they take, or perf to see where kernel time goes. If instead real time were large but user plus sys were small, the program would be waiting, on disk, network, locks or sleep, rather than using the CPU."
+  },
+  {
+    "id": 5,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What are the main ways an operating system can deal with deadlock?",
+    "explanation": "There are four broad approaches: prevention, avoidance, detection with recovery, and simply ignoring the problem. Prevention breaks one of the four necessary conditions, which are mutual exclusion, hold and wait, no preemption and circular wait; for example, making every thread take locks in one fixed global order removes circular wait. Avoidance checks each resource request in advance and grants it only if the system stays in a safe state, as the Banker's algorithm does. Detection lets deadlocks happen, finds cycles in a wait-for graph and recovers by killing or rolling back a process. Most general-purpose systems such as Linux and Windows largely ignore deadlock in the kernel and leave lock ordering to programmers, because the other methods cost too much."
+  },
+  {
+    "id": 6,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "What is the page cache, and why is reading a file the second time usually much faster?",
+    "explanation": "The page cache is the part of RAM where the kernel keeps copies of file data that has recently been read or written. When a program reads a file, the kernel first checks the page cache, and only goes to the disk on a miss. The first read of a large file pays the full disk cost, but a second read finds the pages in memory and runs at memory speed, which can be hundreds of times faster. Linux uses almost all free RAM for this cache, which is why free memory looks low on a healthy system; the cache is dropped automatically when programs need memory. This is also why benchmarks of disk speed must account for whether the cache was warm or cold."
+  },
+  {
+    "id": 7,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "After a power cut, your app's settings file was found empty, so the app would not start. How should the app save the file so this cannot happen?",
+    "explanation": "The app was probably opening the file with truncation and writing the new content, so a crash between the truncate and the write left it empty or half written. The safe pattern is to write the new content to a temporary file in the same directory, call fsync on it so the data is really on disk, and then rename it over the old file. On POSIX file systems rename within one file system is atomic, so after a crash you see either the complete old file or the complete new one, never a mix. For full safety you also fsync the directory so the rename itself is recorded. The cost is a little extra disk I/O and a temporary file, which is nothing for a small settings file."
+  },
+  {
+    "id": 8,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "Why does a server handling thousands of connections use epoll instead of select or a thread per connection?",
+    "explanation": "A thread per connection costs memory for each stack and scheduler work for each thread, so ten thousand mostly idle connections means ten thousand mostly sleeping threads. The select call lets one thread wait on many sockets, but every call passes the whole set of descriptors to the kernel and the kernel scans them all, so the cost is O(n) per call even if only one socket is ready, and the set is limited in size. With epoll, the program registers its sockets once, and the kernel keeps a ready list, so each wait returns only the ready sockets at a cost proportional to the active ones. That makes it scale to very large numbers of idle connections. BSD systems offer kqueue for the same reason."
+  },
+  {
+    "id": 9,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "Explain to a junior why first-come-first-served scheduling can give bad waiting times, using a short example.",
+    "explanation": "Suppose three jobs arrive at the same moment in the order A, B, C, where A needs 24 milliseconds of CPU and B and C need 3 each. Under first-come-first-served, A runs first, so B waits 24 and C waits 27, an average wait of 17 milliseconds. If we run the short jobs first, as shortest-job-first does, B waits 0, C waits 3 and A waits 6, an average of only 3. This is called the convoy effect: short jobs get stuck behind one long job. The catch with shortest-job-first is that the OS rarely knows how long a job will run, so real schedulers estimate it from past behaviour."
+  }
+]

@@ -1,0 +1,65 @@
+[
+  {
+    "id": 1,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is the difference between preemptive and non-preemptive CPU scheduling?",
+    "explanation": "In non-preemptive scheduling a process keeps the CPU until it finishes or blocks, for example in first-come-first-served. In preemptive scheduling the operating system can take the CPU away, for example when a time slice ends or a higher-priority process arrives. Round robin is a common preemptive method that gives each process a fixed time quantum in turn. Preemption improves responsiveness for interactive systems but adds context-switch overhead."
+  },
+  {
+    "id": 2,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Students on a shared college lab server complain that their quick test programs wait behind other people's long simulations. You can change the scheduling policy. What would you choose, and what is the cost?",
+    "explanation": "The aim is to favour short jobs without knowing in advance how long each job is. A multilevel feedback queue does this: every new job starts in a high-priority queue with a short time slice, and a job that keeps using its whole slice is moved down to lower queues with longer slices. Quick test programs finish while still near the top, so they barely wait, while the long simulations sink to the bottom and run whenever the CPU is free. To stop the bottom queues from starving, all jobs are periodically boosted back to the top. The costs are a more complex scheduler with several settings to tune, and long jobs finish somewhat later than they would under first-come, first-served, which is usually a fair price on a shared machine."
+  },
+  {
+    "id": 3,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "How does the Linux Completely Fair Scheduler decide which task runs next?",
+    "explanation": "The Completely Fair Scheduler gives every runnable task a virtual runtime, which grows while the task runs and grows more slowly for tasks with a higher weight, that is a lower nice value. It always picks the task with the smallest virtual runtime, because that task has had the least fair share of the CPU so far. The tasks are kept in a red-black tree sorted by virtual runtime, so finding the leftmost task is cheap and inserting or removing a task costs O(log n). A task that sleeps for I/O does not build up runtime, so when it wakes it is near the left of the tree and gets the CPU quickly, which keeps interactive programs responsive. Since kernel 6.6 Linux uses a successor called EEVDF, but it keeps the same idea of tracking how much service each task has received."
+  },
+  {
+    "id": 4,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Why does a successful write() not guarantee that the data is on disk, and what does fsync() do?",
+    "explanation": "For speed, write() normally just copies the data into the kernel's page cache, marks those pages dirty and returns; the kernel writes them to disk later in the background, often within some seconds. If the power fails before that, the data is lost even though the program was told the write succeeded. fsync() forces the kernel to flush that file's dirty data and metadata to the storage device and waits until the device confirms it. Databases call it when committing a transaction, which is why durable commits are much slower than plain writes. A subtle point is that after creating a new file you may also need to fsync its directory so that the file's name itself survives a crash."
+  },
+  {
+    "id": 5,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is the convoy effect in First-Come, First-Served scheduling?",
+    "explanation": "First-Come, First-Served runs processes in the order they arrive and never preempts them. If a long CPU-bound process arrives first, many short processes must wait behind it, like small cars stuck behind a slow truck. This makes the average waiting time high even though each short job needs only a little CPU time. It also leaves I/O devices idle, because the I/O-bound jobs are stuck in the ready queue and cannot get the CPU to issue their next I/O request. Preemptive policies such as round robin or shortest remaining time first reduce this effect."
+  },
+  {
+    "id": 6,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "An inode has 12 direct pointers, one single indirect, one double indirect and one triple indirect pointer. With 4 KB blocks and 4-byte block addresses, roughly what is the largest file it can describe?",
+    "explanation": "Each 4 KB block holds 4096 divided by 4, which is 1024 block addresses. The 12 direct pointers cover 12 blocks, which is 48 KB. The single indirect pointer gives 1024 blocks, which is 4 MB, the double indirect gives 1024 times 1024 blocks, which is 4 GB, and the triple indirect gives 1024 to the power 3 blocks, which is 4 TB. Adding them up, the maximum file size is a little over 4 TB, dominated by the triple indirect part. The design is clever because small files, which are most files, are reached with no extra block reads, while large files pay one to three extra reads, often avoided by caching."
+  },
+  {
+    "id": 7,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "What is the kernel, and how is it different from the shell?",
+    "explanation": "The kernel is the core of the operating system that runs in privileged mode and manages the CPU, memory, devices and files on behalf of every program. The shell is an ordinary user program that reads commands from the user and asks the kernel, through system calls, to run them. So the shell is only an interface, and you can replace it with another shell or a graphical desktop without changing the kernel. For example, when you type a command to list a folder, the shell starts a process for it, but it is the kernel that actually reads the directory from the disk."
+  },
+  {
+    "id": 8,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is the difference between internal and external fragmentation?",
+    "explanation": "Internal fragmentation is wasted space inside an allocated block, for example when a process needs 18 KB but receives a fixed 20 KB block. External fragmentation is when enough total free memory exists but it is split into small separate gaps, so a large request cannot be met. Paging removes external fragmentation because any free frame can be used, though it can still cause some internal fragmentation in the last page."
+  },
+  {
+    "id": 9,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "For a desktop system where users click and type, would you choose round-robin or strict priority scheduling, and why?",
+    "explanation": "Round-robin gives every ready process a fixed time slice in turn, so no process waits longer than roughly the number of processes times the slice, which keeps response times fair and predictable. Strict priority scheduling always runs the highest-priority ready process, which lets you favour important work but can starve low-priority processes forever. For an interactive desktop neither is ideal alone, so real schedulers mix them: they give interactive tasks a boost and still share the CPU in slices. If I had to pick one, round-robin is safer for interactivity because nothing starves, provided the slice is short enough, say 10 to 20 milliseconds, that a click feels instant but long enough that context switches do not eat the CPU."
+  }
+]

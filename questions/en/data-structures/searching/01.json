@@ -1,0 +1,128 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A plain binary search (inclusive bounds, midpoint rounded down) returns the index as soon as the probed value equals the target. Which index does it return for 20 in [5, 12, 20, 20, 20, 20, 33, 41, 47]?",
+    "options": [
+      "4",
+      "5",
+      "2",
+      "3"
+    ],
+    "answer": 0,
+    "explanation": "The first midpoint is (0 + 8) // 2 = 4, and that position already holds 20, so the search returns 4. It is neither the first copy (index 2) nor the last (index 5)."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A binary search with inclusive bounds and `mid = (lo + hi) // 2` looks for 40 in [6, 13, 21, 34, 48, 55] and fails. What are lo and hi when its loop `while lo <= hi` ends?",
+    "options": [
+      "lo = 4, hi = 4",
+      "lo = 3, hi = 4",
+      "lo = 5, hi = 4",
+      "lo = 4, hi = 3"
+    ],
+    "answer": 3,
+    "explanation": "It probes index 2 (21), then index 4 (48), then index 3 (34), which sets lo to 4 while hi is 3. On failure lo ends at the place where the target would be inserted and hi is one less."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Binary search with `mid = (lo + hi) // 2` looks for 36 in [4, 9, 13, 18, 22, 27, 31, 36, 40, 45, 52]. Which indices does it probe, in order?",
+    "options": [
+      "5, 8, 6, 7",
+      "5, 8, 7",
+      "5, 7",
+      "5, 8, 6"
+    ],
+    "answer": 0,
+    "explanation": "With lo = 0 and hi = 10 it probes index 5 (27, too small), then index 8 (40, too big), then index 6 (31, too small), and finally index 7, which holds 36."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "The lower bound of x in a sorted array is the first index whose value is not less than x. What is the lower bound of 25 in [10, 15, 25, 25, 25, 30, 42]?",
+    "options": [
+      "4",
+      "5",
+      "2",
+      "3"
+    ],
+    "answer": 2,
+    "explanation": "Indices 0 and 1 hold 10 and 15, which are less than 25. Index 2 holds the first 25, so the lower bound is 2."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A linear search looks for a value that is not present in an unsorted list of 250 items. How many items does it compare with the target?",
+    "options": [
+      "250",
+      "8",
+      "249",
+      "125"
+    ],
+    "answer": 0,
+    "explanation": "With no order to exploit, the search cannot rule anything out early, so it must look at all 250 items before reporting that the value is missing."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "The upper bound of x in a sorted array is the first index whose value is greater than x. What is the upper bound of 40 in [8, 16, 40, 40, 57, 63, 71, 90]?",
+    "options": [
+      "5",
+      "2",
+      "4",
+      "3"
+    ],
+    "answer": 2,
+    "explanation": "The copies of 40 sit at indices 2 and 3. The first value greater than 40 is 57 at index 4."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Binary search with `mid = (lo + hi) // 2` runs on a sorted array with indices 0 to 14. The values at which two indices are found on exactly the second probe?",
+    "options": [
+      "1 and 13",
+      "6 and 8",
+      "0 and 14",
+      "3 and 11"
+    ],
+    "answer": 3,
+    "explanation": "The first probe is index 7. If the target is smaller the range becomes 0 to 6 with midpoint 3; if larger it becomes 8 to 14 with midpoint 11."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "`a` is a sorted Python list and `low <= high`. Which expression counts the elements `v` of `a` with `low <= v <= high`?",
+    "options": [
+      "`bisect_left(a, high) - bisect_right(a, low)`",
+      "`bisect_left(a, high) - bisect_left(a, low)`",
+      "`bisect_right(a, high) - bisect_left(a, low)`",
+      "`bisect_right(a, high) - bisect_right(a, low)`"
+    ],
+    "answer": 2,
+    "explanation": "`bisect_left(a, low)` is the index of the first element not less than `low`, and `bisect_right(a, high)` is the index just past the last element not greater than `high`. Their difference counts everything in between, copies of both ends included."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Builds of a program are numbered 1 to 100. From some build onward every build is broken, and build 100 is known to be broken. Testing one build shows whether it is broken. Using binary search, how many builds must be tested at most to find the first broken one?",
+    "options": [
+      "10",
+      "7",
+      "6",
+      "50"
+    ],
+    "answer": 1,
+    "explanation": "Each test halves the range of builds that could be the first broken one: 100, 50, 25, 13, 7, 4, 2, 1. That takes 7 tests, since $2^6 = 64 < 100 \\le 128 = 2^7$."
+  }
+]

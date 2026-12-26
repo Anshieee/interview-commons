@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Three hubs are chained one after another, and each has 4 PCs. No other device is present. How many collision domains and broadcast domains does this network have?",
+    "options": [
+      "12 and 1",
+      "1 and 1",
+      "3 and 3",
+      "3 and 1"
+    ],
+    "answer": 1,
+    "explanation": "Hubs only repeat signals, so chaining them makes one bigger shared medium. All 12 PCs are in one collision domain and one broadcast domain."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A frame carrying an IP packet passes first through a layer-2 switch and then through a router. How does each device treat the headers?",
+    "options": [
+      "Both remove the frame and read the IP header",
+      "The switch reads the IP header; the router reads only the frame header",
+      "The switch reads only the frame header; the router removes the frame, reads the IP header and builds a new frame",
+      "Both read only the frame header and pass the frame on unchanged"
+    ],
+    "answer": 2,
+    "explanation": "A switch works at the data link layer and forwards the frame as it is. A router works at the network layer, so it strips the arriving frame, decides by the IP destination and wraps the packet in a fresh frame for the next link."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A PC and a switch port are joined by a link working in full duplex. What is true of collisions on that link?",
+    "options": [
+      "They happen only to broadcast frames",
+      "None can happen, so CSMA/CD is not used",
+      "They happen when both ends send at once, and CSMA/CD recovers from them",
+      "They are as common as on a hub, since the cable is the same"
+    ],
+    "answer": 1,
+    "explanation": "In full duplex each end has its own path for sending, so the two directions never meet. With nothing to collide with, collision detection is switched off."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Each line names a device and the highest OSI layer at which it reads headers. Which line is wrong?",
+    "options": [
+      "Bridge: network layer",
+      "Layer-2 switch: data link layer",
+      "Router: network layer",
+      "Repeater: physical layer"
+    ],
+    "answer": 0,
+    "explanation": "A bridge forwards by MAC address, just as a switch does, so it works at the data link layer. The other three lines are right."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Which field of an Ethernet frame tells the receiver that the payload is an IPv4 packet and not, for example, an ARP message?",
+    "options": [
+      "The EtherType field",
+      "The preamble",
+      "The frame check sequence",
+      "The destination MAC address"
+    ],
+    "answer": 0,
+    "explanation": "The two-byte EtherType after the source address names the protocol carried in the payload, so the receiver knows which network-layer handler to pass it to."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Routers R1 and R2 are joined by an Ethernet link. R1 also has 2 LAN interfaces and R2 has 3, each LAN being a single switch with PCs. How many broadcast domains are there in all?",
+    "options": [
+      "7",
+      "5",
+      "6",
+      "2"
+    ],
+    "answer": 2,
+    "explanation": "Each router interface ends a broadcast domain. The 2 + 3 = 5 LANs are five domains, and the link between the routers is a sixth."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Two switches are joined by one cable, and each has 6 PCs on its other ports. No VLANs are set up. Counting the cable between the switches as one collision domain, how many collision domains and broadcast domains are there?",
+    "options": [
+      "12 and 2",
+      "13 and 2",
+      "2 and 1",
+      "13 and 1"
+    ],
+    "answer": 3,
+    "explanation": "Each PC link is its own collision domain (12) and the link between the switches is one more, so 13. Switches pass broadcasts on, so the whole network is 1 broadcast domain."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A plain wireless access point passes frames between Wi-Fi stations and the wired Ethernet without looking at any IP address. Which is the highest OSI layer it works at?",
+    "options": [
+      "Network layer",
+      "Physical layer",
+      "Transport layer",
+      "Data link layer"
+    ],
+    "answer": 3,
+    "explanation": "The access point reads MAC addresses and converts between Wi-Fi and Ethernet frames, acting as a bridge between the two. That is data link layer work."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Eight PCs share a hub, and one PC sends a frame addressed to one of the others. Later the hub is replaced by a switch that has learned every address, and the same frame is sent. How many other PCs' network cards receive the frame in each case?",
+    "options": [
+      "7 with the hub, 7 with the switch",
+      "8 with the hub, 1 with the switch",
+      "1 with the hub, 1 with the switch",
+      "7 with the hub, 1 with the switch"
+    ],
+    "answer": 3,
+    "explanation": "A hub repeats the signal to all 7 other PCs, and 6 of them discard the frame after reading the address. A switch that knows the destination sends it out of that one port only."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Inside what is an ARP message carried on an Ethernet LAN?",
+    "options": [
+      "Inside an IP packet, with no transport header",
+      "Inside a UDP datagram, inside an IP packet",
+      "Inside a TCP segment, inside an IP packet",
+      "Straight inside an Ethernet frame, with no IP header"
+    ],
+    "answer": 3,
+    "explanation": "ARP has its own EtherType and sits directly in the frame's payload. It cannot ride inside IP, since its job is to find the address needed before an IP packet can be framed."
+  }
+]

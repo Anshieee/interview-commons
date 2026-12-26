@@ -1,0 +1,79 @@
+[
+  {
+    "id": 1,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "What problem do include guards solve in C headers, and how do they compare with #pragma once?",
+    "explanation": "If a header is included twice in the same source file, for example directly and through another header, its struct and typedef definitions appear twice and the compiler reports a redefinition error. An include guard wraps the header in #ifndef CONFIG_H, #define CONFIG_H and #endif, so the second time the macro is already defined and the contents are skipped. #pragma once does the same job in one line, avoids clashes between two headers that pick the same guard name, and is supported by GCC, Clang and MSVC, but it is not part of the C standard and can be confused when the same file is reached through different paths or links. Neither one prevents a global variable defined in a header from being defined in several source files, which is a separate linker problem. Many projects use the standard guards for full portability, and #pragma once is a fine choice when the compilers are known."
+  },
+  {
+    "id": 2,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "In C, when should you use plain int and when the fixed-width types from stdint.h, such as int32_t and uint8_t?",
+    "explanation": "The C standard only guarantees that int is at least 16 bits and long at least 32 bits, so their exact sizes depend on the platform; long is 32 bits on 64-bit Windows but 64 bits on 64-bit Linux. For ordinary loop counters and small arithmetic, int is fine because it is the natural, fast size for the machine. When the exact size matters, such as reading a binary file format, building a network packet or talking to hardware registers, use int32_t, uint16_t or uint8_t so the layout is identical on every compiler. For sizes and array indexes, use size_t, which matches what sizeof and strlen return. The small costs of fixed-width types are the special printf macros such as PRId32 and occasional sign or promotion surprises when mixing them with int."
+  },
+  {
+    "id": 3,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What are the pitfalls of using #define macros in C, and what can you use instead?",
+    "explanation": "A #define macro is plain text substitution done by the preprocessor before compilation, with no type checking and no respect for operator precedence. For example, #define SQUARE(x) x * x turns SQUARE(1 + 2) into 1 + 2 * 1 + 2, which is 5, not 9; wrapping every use in brackets as ((x) * (x)) fixes that. Even then, SQUARE(i++) increments i twice because the argument text appears twice. For constants prefer const variables or enums, and for small functions prefer inline functions, keeping macros for include guards and conditional compilation."
+  },
+  {
+    "id": 4,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is a function pointer in C, and where is it useful? Give an example from the standard library.",
+    "explanation": "A function pointer stores the address of a function so that the function to call can be chosen at runtime. It is declared with the full signature, for example int (*cmp)(const void *, const void *), and called like a normal function. The standard qsort uses one: you pass a comparison function, and qsort can sort any type because it calls your function to compare two elements. Function pointers are also used for callbacks, for tables of handlers indexed by a command code, and to build object-like interfaces in C, as device drivers do. A common pitfall in a qsort comparator is returning a - b for ints, which can overflow, so it is safer to return (a > b) - (a < b)."
+  },
+  {
+    "id": 5,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "In C, what is the difference between char *s = \"hello\"; and char s[] = \"hello\"; and why does s[0] = 'H' crash with one of them?",
+    "explanation": "With char *s = \"hello\", s is a pointer to a string literal, which is usually stored in read-only memory and shared by the program. Modifying it is undefined behaviour, and on most systems s[0] = 'H' causes a segmentation fault. With char s[] = \"hello\", the compiler creates a six-byte array, on the stack for a local variable, and copies the characters into it, so changing it is perfectly fine. Also, sizeof gives 6 for the array but only the pointer size for the pointer. To make the first form safe, declare it as const char *s, so the compiler rejects any attempt to write through it."
+  },
+  {
+    "id": 6,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "What is the difference between a structure and a union in C?",
+    "explanation": "In a structure, every member has its own storage, so the size is at least the sum of the members' sizes, often a little more because of padding for alignment. In a union, all members share the same memory, so the size is that of the largest member and only one member holds a meaningful value at a time. A structure suits a record such as a student with a name, roll number and marks. A union saves memory when a value can be one of several types, and it is usually paired with a separate tag field that records which member is currently in use."
+  },
+  {
+    "id": 7,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Should a C function take a large struct by value or by pointer? Explain the cost of each.",
+    "explanation": "Passing by value copies the whole struct onto the stack for every call, so a 400-byte struct means 400 bytes copied each time, and any change inside the function affects only the copy. Passing a pointer copies just eight bytes on a 64-bit machine, and the function works on the caller's original, so it can modify it. When the function only needs to read, I pass a const pointer, such as const struct Config *cfg, which gives the speed of a pointer and tells both the reader and the compiler that nothing will change. For small structs of two or three fields, like a point with x and y, passing by value is fine and can even be faster because the fields may travel in registers. The extra risk with pointers is NULL, so the function should document or check that."
+  },
+  {
+    "id": 8,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "In C, why does double avg = sum / n; give a wrong answer when sum and n are integers?",
+    "explanation": "The type of an expression depends on its operands, not on the variable that receives the result. When both sum and n are ints, sum / n is integer division, so 7 / 2 gives 3, and only afterwards is that 3 converted to 3.0 and stored in avg. To get 3.5 at least one operand must be floating point before the division, as in (double)sum / n. Since C99, integer division always truncates toward zero, so -7 / 2 is -3 and -7 % 2 is -1. A related point is that char and short values are promoted to int before any arithmetic, which is why adding two chars never overflows a char inside the expression itself."
+  },
+  {
+    "id": 9,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "C has no exceptions. Compare returning an error code, setting errno, and using an output parameter as ways for a C function to report failure.",
+    "explanation": "Returning an error code, such as 0 for success and a negative number for each failure, is explicit and easy to test, but then the real result needs another channel. A common pattern is to return the status and write the result through an output parameter, as in int parse_age(const char *s, int *out), which keeps the error path clear. The standard library often returns a special value like -1 or NULL and puts the reason in errno, a per-thread variable; the pitfall is that errno is meaningful only right after a call has failed, because successful calls may leave old values in it, and any later call such as printf can overwrite it. The biggest risk with all three styles is that nothing forces the caller to check, so ignored return values are a classic source of bugs. I prefer a status return plus output parameters for my own code, and I check errno immediately after a library call fails."
+  },
+  {
+    "id": 10,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "A loop for (unsigned int i = n - 1; i >= 0; i--) never ends. Why, and how would you write it correctly?",
+    "explanation": "An unsigned integer can never be negative, so the condition i >= 0 is always true. When i is 0 and the loop decrements it, the value wraps around to the largest unsigned value, about 4.29 billion for 32 bits, and the loop continues, usually reading far outside the array. If n is 0, the problem starts at once because n - 1 wraps too. One correct form is for (size_t i = n; i-- > 0; ), which tests before decrementing and stops cleanly at zero. Another is to use a signed index when counting down. Compilers warn that the comparison is always true if you enable -Wextra."
+  },
+  {
+    "id": 11,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "What is undefined behaviour in C? Give some examples.",
+    "explanation": "Undefined behaviour is any operation for which the C standard sets no requirements at all, so the program may crash, give wrong results, or appear to work perfectly. Common examples are reading outside an array, dereferencing a NULL or freed pointer, overflowing a signed integer, using an uninitialised variable, and modifying a variable twice in one expression as in i = i++ + 1. Compilers optimise on the assumption that undefined behaviour never happens, so a safety check written after the fact can be removed entirely. That is why code that works on one machine or one optimisation level can fail on another; compiler warnings and runtime sanitisers help catch these bugs."
+  }
+]

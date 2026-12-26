@@ -1,0 +1,128 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Here the `finally` block assigns a new value to the local variable named in the `return` statement.\n```java\nstatic int stock() {\n    int units = 10;\n    try {\n        return units;\n    } finally {\n        units = 20;\n        System.out.print(units + \" \");\n    }\n}\n```\nWhat appears on the console when `System.out.println(stock());` runs?",
+    "options": [
+      "`10 20`",
+      "`20 10`",
+      "`20 20`",
+      "`10 10`"
+    ],
+    "answer": 1,
+    "explanation": "The value to return, 10, is fixed when `return units` is evaluated. The `finally` block then changes the local variable and prints 20, but the saved return value stays 10."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "What happens when this class is compiled? (`java.util.*` is imported.)\n```java\nclass Mailer {\n    void send(List<String> names) { }\n    void send(List<Integer> ids) { }\n}\n```",
+    "options": [
+      "It fails: after type erasure both methods have the same signature, `send(List)`",
+      "It fails: a method parameter cannot have a generic type",
+      "It compiles; the overload is chosen from the list's element type at run time",
+      "It compiles; the overload is chosen from the list's element type at compile time"
+    ],
+    "answer": 0,
+    "explanation": "Type arguments are erased by the compiler, so both parameters become the raw type `List`. Two methods with the same name and the same erased parameter types clash."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "An `instanceof` test with a pattern variable guards the first branch. What does this fragment print?\n```java\nObject o = \"kiwi\";\nif (o instanceof String s && s.length() > 3) {\n    System.out.println(s.toUpperCase());\n} else {\n    System.out.println(\"no\");\n}\n```",
+    "options": [
+      "Nothing: it does not compile, because `s` is never declared",
+      "`4`",
+      "`KIWI`",
+      "`no`"
+    ],
+    "answer": 2,
+    "explanation": "The pattern `o instanceof String s` tests the type and, on success, binds `s` to the object as a `String`. \"kiwi\" has length 4, which is greater than 3, so the first branch prints it in capitals."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A `HashSet<Point>` holds `new Point(1, 2)`, yet `set.contains(new Point(1, 2))` normally returns false. Which change fixes this?\n```java\nclass Point {\n    final int x, y;\n    Point(int x, int y) { this.x = x; this.y = y; }\n    @Override\n    public boolean equals(Object o) {\n        return o instanceof Point p && p.x == x && p.y == y;\n    }\n}\n```",
+    "options": [
+      "Remove `final` from the fields `x` and `y`",
+      "Override `hashCode()` so that equal points return the same value, for example `31 * x + y`",
+      "Override `toString()` to return the two coordinates",
+      "Make `Point` implement `Comparable<Point>`"
+    ],
+    "answer": 1,
+    "explanation": "A hash set looks first at the hash code to decide where to search. Without an override, two equal points get unrelated hash codes from `Object`, so the search never reaches the `equals` test."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "The body of a try-with-resources statement throws, and the statement also has `catch` and `finally` blocks. In what order are the words printed?\n```java\nclass Pipe implements AutoCloseable {\n    @Override\n    public void close() { System.out.print(\"shut \"); }\n}\n\ntry (Pipe p = new Pipe()) {\n    System.out.print(\"flow \");\n    throw new IllegalStateException();\n} catch (IllegalStateException e) {\n    System.out.print(\"caught \");\n} finally {\n    System.out.print(\"end\");\n}\n```",
+    "options": [
+      "`flow caught shut end`",
+      "`flow caught end shut`",
+      "`flow shut caught end`",
+      "`flow caught end`"
+    ],
+    "answer": 2,
+    "explanation": "In a try-with-resources statement the resource is closed as soon as the `try` block is left, before any `catch` or `finally` block of the same statement runs."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "An array-backed list is compared with a linked list holding the same numbers, and with a list holding them in another order. What is printed? (`java.util.*` is imported.)\n```java\nList<Integer> a = new ArrayList<>(List.of(1, 2));\nList<Integer> b = new LinkedList<>(List.of(1, 2));\nList<Integer> c = new ArrayList<>(List.of(2, 1));\nSystem.out.println(a.equals(b) + \" \" + a.equals(c));\n```",
+    "options": [
+      "`false true`",
+      "`true true`",
+      "`true false`",
+      "`false false`"
+    ],
+    "answer": 2,
+    "explanation": "Two lists are equal when they hold equal elements in the same order, whatever their implementing classes. `a` and `b` match; `c` has the same elements in a different order."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "For two non-null references, `x.equals(y)` returns true but `y.equals(x)` returns false. Which rule of the `equals` contract is broken?",
+    "options": [
+      "Transitivity",
+      "Consistency",
+      "Reflexivity",
+      "Symmetry"
+    ],
+    "answer": 3,
+    "explanation": "Symmetry requires `x.equals(y)` and `y.equals(x)` to give the same result. Reflexivity is about `x.equals(x)`, transitivity about three objects, and consistency about repeated calls."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Two resources are opened in a single try-with-resources statement. What is printed?\n```java\nclass Res implements AutoCloseable {\n    private final String name;\n    Res(String name) {\n        this.name = name;\n        System.out.print(\"open-\" + name + \" \");\n    }\n    @Override\n    public void close() { System.out.print(\"close-\" + name + \" \"); }\n}\n\ntry (Res a = new Res(\"a\"); Res b = new Res(\"b\")) {\n    System.out.print(\"work \");\n}\n```",
+    "options": [
+      "`open-a open-b work close-b close-a`",
+      "`open-a open-b work`",
+      "`open-a open-b work close-a close-b`",
+      "`open-a open-b close-b close-a work`"
+    ],
+    "answer": 0,
+    "explanation": "A try-with-resources statement closes its resources automatically when the block ends, in the reverse of the order in which they were opened."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Two different retrieval methods are called on an empty queue. What does this fragment do? (`java.util.*` is imported.)\n```java\nQueue<Integer> q = new LinkedList<>();\nSystem.out.print(q.poll() + \" \");\nSystem.out.print(q.remove());\n```",
+    "options": [
+      "It throws `NullPointerException` before printing anything",
+      "It throws `NoSuchElementException` before printing anything",
+      "It prints `null null`",
+      "It prints `null` and then throws `NoSuchElementException`"
+    ],
+    "answer": 3,
+    "explanation": "On an empty queue `poll()` returns `null`, which is printed as text. `remove()` does the same job but signals an empty queue by throwing `NoSuchElementException`."
+  }
+]

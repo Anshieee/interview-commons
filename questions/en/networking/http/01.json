@@ -1,0 +1,156 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A shared cache stores a gzip-compressed copy of a page and later hands it to a client that never said it accepts gzip; that client shows garbage. Which response header from the origin server would have prevented this?",
+    "options": [
+      "`Vary: Accept-Encoding`",
+      "`Cache-Control: public`",
+      "`Accept-Encoding: gzip`",
+      "`Content-Length`"
+    ],
+    "answer": 0,
+    "explanation": "`Vary: Accept-Encoding` tells caches that the response depends on the request's `Accept-Encoding` header, so they keep separate copies for clients that accept gzip and clients that do not."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A page needs 30 small files from one host. Each request and its response take one round trip of 100 ms; connection setup and bandwidth can be ignored. Over HTTP/1.1 the browser uses 6 connections, each handling one request at a time. Over HTTP/2 it sends all 30 requests at once on one connection. How long does each take to fetch the 30 files?",
+    "options": [
+      "500 ms over HTTP/1.1 and 500 ms over HTTP/2",
+      "600 ms over HTTP/1.1 and 100 ms over HTTP/2",
+      "3000 ms over HTTP/1.1 and 500 ms over HTTP/2",
+      "500 ms over HTTP/1.1 and 100 ms over HTTP/2"
+    ],
+    "answer": 3,
+    "explanation": "HTTP/1.1 fetches 6 files per round trip, so it needs $30 \\div 6 = 5$ round trips, which is 500 ms. HTTP/2 sends all 30 requests together and gets the replies in one round trip, 100 ms."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A request to remove a bookmark succeeds, and the server has nothing to send back in the body. Which status code says exactly that?",
+    "options": [
+      "201 Created",
+      "304 Not Modified",
+      "404 Not Found",
+      "204 No Content"
+    ],
+    "answer": 3,
+    "explanation": "204 No Content means the request succeeded and the reply has no body. 304 is used only to answer conditional requests about cached copies."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Fatima is signed in with a valid session, but her account is not an administrator's. She requests `/admin/users`. Which status code should the server return?",
+    "options": [
+      "407 Proxy Authentication Required",
+      "403 Forbidden",
+      "405 Method Not Allowed",
+      "401 Unauthorized"
+    ],
+    "answer": 1,
+    "explanation": "The server knows who she is and refuses anyway, which is 403 Forbidden. 401 means credentials are missing or invalid, and signing in again would not help her here."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "On which transport does HTTP/3 run?",
+    "options": [
+      "QUIC, which runs over UDP",
+      "Raw IP packets, with no transport protocol",
+      "TCP with TLS on top, like HTTP/2",
+      "TCP without TLS"
+    ],
+    "answer": 0,
+    "explanation": "HTTP/3 replaces TCP with QUIC, a transport built on UDP that has encryption and multiplexed streams of its own."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A browser holds a cached copy of a page that came with `ETag: \"v7\"`, and it sends `If-None-Match: \"v7\"`. The page has changed since then, and on the server its ETag is now `\"v8\"`. What does the server send?",
+    "options": [
+      "412 Precondition Failed with no body",
+      "409 Conflict with a copy of the old page",
+      "304 Not Modified with no body",
+      "200 OK with the full new page and `ETag: \"v8\"`"
+    ],
+    "answer": 3,
+    "explanation": "`If-None-Match` asks for the page only if its ETag differs from the one given. The tags differ, so the server sends the new page in full; 304 is sent only when they match."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Leila wants a session cookie never to travel over an unencrypted connection. Which cookie attribute tells the browser to send it over HTTPS only?",
+    "options": [
+      "`Domain`",
+      "`Secure`",
+      "`SameSite=Lax`",
+      "`HttpOnly`"
+    ],
+    "answer": 1,
+    "explanation": "A cookie with the `Secure` attribute is sent only on HTTPS requests. `HttpOnly` hides a cookie from scripts and has nothing to do with encryption."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "After a checkout form is submitted with POST, the server wants the browser to load the receipt page with GET, so that pressing refresh does not submit the form again. Which status code is made for this?",
+    "options": [
+      "201 Created",
+      "307 Temporary Redirect",
+      "303 See Other",
+      "304 Not Modified"
+    ],
+    "answer": 2,
+    "explanation": "303 See Other tells the client to fetch the URL in `Location` with GET, whatever method the first request used. 307 would make the browser repeat the POST at the new URL."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Through a CDN, a browser receives a response with the headers `Cache-Control: max-age=300` and `Age: 240`. For how much longer may the browser treat it as fresh?",
+    "options": [
+      "60 seconds",
+      "540 seconds",
+      "240 seconds",
+      "300 seconds"
+    ],
+    "answer": 0,
+    "explanation": "`Age` says the response has already spent 240 seconds in a cache. What is left of its freshness is $300 - 240 = 60$ seconds."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "An API allows each client 100 requests per minute. A script sends 250 in one minute. Which status code, with which helpful header, should the extra requests receive?",
+    "options": [
+      "429 Too Many Requests, with `Retry-After`",
+      "403 Forbidden, with `Allow`",
+      "408 Request Timeout, with `Retry-After`",
+      "503 Service Unavailable, with `Location`"
+    ],
+    "answer": 0,
+    "explanation": "429 Too Many Requests is the code for rate limiting, and `Retry-After` tells the client how long to wait before trying again."
+  },
+  {
+    "id": 11,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A page needs 60 small files from one host. Over HTTP/1.1 the browser queues them behind a handful of connections; over HTTP/2 it asks for all of them at once. Which feature of HTTP/2 allows this?",
+    "options": [
+      "Connection fan-out: the browser opens one TCP connection for every file",
+      "Multiplexing: many request and response streams share one connection at the same time",
+      "Bundling: the server joins the 60 files into a single compressed archive",
+      "Pipelining: requests are sent in a row and answered strictly in the order sent"
+    ],
+    "answer": 1,
+    "explanation": "HTTP/2 splits messages into frames tagged with a stream number, so many requests and responses can be interleaved on one connection. An HTTP/1.1 connection carries one exchange at a time."
+  }
+]

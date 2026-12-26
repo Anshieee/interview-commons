@@ -1,0 +1,72 @@
+[
+  {
+    "id": 1,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "A search method takes from date, to date, district, minimum score and page number. Would you group these into a parameter object or a builder?",
+    "explanation": "A parameter object, such as a ResultSearch class with those fields, gives the group a name, shortens the method signature and lets you add a field later without changing every caller. It is also a natural home for rules like 'from date must be before to date', and the same object can be passed through several layers. A builder is a way to create such an object conveniently, so it is not really an alternative but an addition. If most fields are required, or the language has named arguments, a plain parameter object with a constructor is enough. I add a builder only when there are many optional fields and callers usually set just a few of them."
+  },
+  {
+    "id": 2,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What are the benefits and the costs of a fluent interface, where methods return the object so calls can be chained?",
+    "explanation": "A fluent interface reads almost like a sentence, for example query.where('district', 'Ashford').orderBy('name').limit(10), which suits builders, query APIs and test setup. It cuts repeated variable names and shows the steps in order. The costs appear when something fails, because a long chain on one line makes stack traces and breakpoints less precise. It also hides whether each call changes the original object or returns a new one, which causes bugs when people reuse a half-built chain. Finally, returning this clashes with methods that should return a meaningful value, and it breaks Command-Query Separation, so I use fluent style for configuration and construction, not for core business objects."
+  },
+  {
+    "id": 3,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "What is the DRY principle, and is duplicated code always bad?",
+    "explanation": "DRY stands for Don't Repeat Yourself: every piece of knowledge, such as a business rule or a calculation, should live in one place. If a VAT rate is written in five places, a change of rate means five edits and an easy bug when one is missed. However, DRY is about duplicated knowledge, not duplicated-looking code. Two pieces of code that look alike today but represent different rules may need to change separately, and forcing them into one shared function creates the wrong abstraction, full of flags and special cases. A common rule of thumb is to tolerate duplication until you see it a third time and understand what really is shared."
+  },
+  {
+    "id": 4,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "A Payment class has fields status, transactionId and failureReason, and bugs come from objects that are marked Failed but have a transactionId. How would you redesign it?",
+    "explanation": "The problem is that the class allows combinations that make no sense, so every user of it has to remember which fields are valid for which status. The idea of 'making illegal states unrepresentable' is to give each state its own type with only its own fields: PendingPayment with nothing extra, SuccessfulPayment with a transactionId, and FailedPayment with a failureReason. In Java or Kotlin this can be a sealed interface with records, and in TypeScript a union type with a tag. Code that handles a payment then checks the type once, and the compiler stops it from reading a transactionId on a failed payment. The cost is a few more types and some mapping at the database boundary, but a whole class of bugs disappears."
+  },
+  {
+    "id": 5,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is inversion of control?",
+    "explanation": "Inversion of control means that instead of your code calling a library and controlling the flow, a framework controls the flow and calls your code at the right moments. It is sometimes summed up as the Hollywood principle: don't call us, we'll call you. Event handlers in a GUI, request handlers in a web framework and test methods run by a test runner are all examples. Dependency injection is one specific form of it, where the framework also creates and supplies an object's dependencies. The benefit is that general plumbing is written once in the framework; the cost is that the flow of the program is less obvious when reading your own code."
+  },
+  {
+    "id": 6,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is a code smell? Give some examples.",
+    "explanation": "A code smell is a surface sign in the code that usually points to a deeper design problem, even though the code works. Common smells are long methods, very large classes, long parameter lists, duplicated code and deeply nested conditionals. Others are feature envy, where a method uses another class's data more than its own, and primitive obsession, where things such as phone numbers or money are passed around as plain strings and numbers. A smell is not automatically a bug, but it makes the code harder to change and is a hint about where to refactor. For example, the same switch on a payment type appearing in several places often means polymorphism is missing."
+  },
+  {
+    "id": 7,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "What is design by contract?",
+    "explanation": "Design by contract treats each method as a formal agreement between the caller and the code being called. Preconditions are what must be true before the call, which the caller must ensure; postconditions are what the method guarantees afterwards; and class invariants are conditions that must hold for every object whenever it is visible to outside code. For example, a withdraw method might require a positive amount, guarantee that the balance drops by exactly that amount, and keep the invariant that the balance is never negative. Checking contracts with assertions makes bugs fail close to their cause. It also clarifies inheritance, because a subclass may weaken preconditions or strengthen postconditions but never the reverse, which is the Liskov principle in contract form."
+  },
+  {
+    "id": 8,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is primitive obsession, and how do you fix it?",
+    "explanation": "Primitive obsession is the code smell of using basic types such as strings, ints and doubles for ideas that have their own rules, like a phone number, an email address, money or a date range. The rules then get scattered: every place that receives a phone number as a string has to check its length and format again, and it is easy to pass a citizenship number where a phone number was expected because both are strings. The fix is to create small value types, such as a PhoneNumber class that validates itself in its constructor and is immutable. After that, an invalid phone number cannot exist in the system and method signatures document themselves. The cost is a few extra small classes, which is usually worth it for important domain values."
+  },
+  {
+    "id": 9,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Should a class receive the whole application config object, or only the two values it actually needs? Why?",
+    "explanation": "Passing only the needed values, such as maxRetries and the SMS gateway URL, makes the class's dependencies obvious from its constructor. Tests then need just those two values instead of building a full config, and the class cannot quietly start depending on unrelated settings. Passing the whole config is convenient at first, but every class becomes coupled to its structure, so renaming a section breaks code all over the project. The trade-off is that a class needing many settings would get a long parameter list. The usual solution is a small, focused settings object for that component, filled from the main config at start-up."
+  },
+  {
+    "id": 10,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Your fee-calculation logic imports the MySQL driver and runs SQL directly, so its tests need a real database and take minutes. How would you restructure it?",
+    "explanation": "The business rules depend on a low-level detail, the database, which is the reverse of what the Dependency Inversion Principle suggests. I would let the fee logic define what it needs as a small interface in its own terms, for example a StudentRecords with a method to load a student's enrolled courses. A MySQL class in the data layer then implements that interface, and the fee code never imports the driver. In unit tests I pass a simple in-memory fake, so the fee rules run in milliseconds, and a few separate integration tests check that the MySQL implementation really works. The cost is one interface and some mapping code, which is well worth it for logic that changes often."
+  }
+]

@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "An undirected graph has the vertices 1 to 8 and the edges 1-2, 2-3, 4-5, 6-7, 7-8, 6-8. How many connected components does it have?",
+    "options": [
+      "3",
+      "4",
+      "6",
+      "2"
+    ],
+    "answer": 0,
+    "explanation": "The vertices fall into the groups 1, 2, 3 and 4, 5 and 6, 7, 8, with no edge between groups, so there are 3 components."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "The Floyd-Warshall algorithm processes the directed graph C → A (2), A → B (3), B → D (1), C → D (9), A → D (8), C → B (7), allowing the intermediate vertices A, B, C, D one at a time in that order. What is the entry for the distance from C to D after A alone has been allowed, and then after A and B have been allowed?",
+    "options": [
+      "10, then 6",
+      "9, then 6",
+      "9, then 8",
+      "6, then 6"
+    ],
+    "answer": 1,
+    "explanation": "With A as the only intermediate, C → A → D costs 2 + 8 = 10, which does not beat the direct 9; but the entry from C to B drops to 2 + 3 = 5. Allowing B then gives C to B to D = 5 + 1 = 6."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "An undirected graph has the weighted edges S-A (4), A-T (9), S-B (6), B-T (5), A-B (1). The weight of A-T is then lowered from 9 to 3. By how much does the shortest distance from S to T fall?",
+    "options": [
+      "4",
+      "2",
+      "3",
+      "6"
+    ],
+    "answer": 2,
+    "explanation": "Before the change the best route is S, A, B, T = 4 + 1 + 5 = 10. Afterwards S, A, T = 4 + 3 = 7 is best, a fall of 3, not the full 6 by which the edge changed."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Zanele runs Kruskal's algorithm on this undirected graph and it stops when the tree is complete.\n| Edge | Weight |\n| --- | --- |\n| H-I | 2 |\n| I-J | 3 |\n| H-J | 4 |\n| J-K | 5 |\n| I-K | 6 |\n| K-L | 7 |\n| H-L | 9 |\nWhat is the total weight of the edges it rejected before stopping?",
+    "options": [
+      "17",
+      "19",
+      "9",
+      "10"
+    ],
+    "answer": 3,
+    "explanation": "H-I (2) and I-J (3) are accepted, H-J (4) is rejected, J-K (5) is accepted, I-K (6) is rejected and K-L (7) completes the tree. The rejected edges weigh 4 + 6 = 10; H-L is never examined."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Depth-first search with three colours (unvisited, in progress, finished) starts at A on the directed graph A → B, B → C, C → D, D → B, C → E, E → A, taking out-neighbours alphabetically. A cycle is reported when an edge leads to a vertex that is still in progress. Which edge triggers the first report?",
+    "options": [
+      "C → E",
+      "D → B",
+      "E → A",
+      "C → D"
+    ],
+    "answer": 1,
+    "explanation": "The search goes A, B, C, D. From D the edge D → B leads to B, which is still in progress, so the cycle B → C → D → B is reported. E → A also closes a cycle, but it is examined later."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Shortest-path distances are measured from M in the undirected weighted graph M-R (2), M-N (5), R-N (1), N-P (6), R-Q (12), P-Q (2), P-O (1), Q-O (4). Which vertex is furthest from M, and at what distance?",
+    "options": [
+      "Q, at distance 14",
+      "Q, at distance 11",
+      "O, at distance 15",
+      "O, at distance 10"
+    ],
+    "answer": 1,
+    "explanation": "The distances are R = 2, N = 3, P = 9, O = 10, Q = 11. Q is reached through N and P (3 + 6 + 2), not by the heavy edge from R."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Kruskal's algorithm processes these undirected edges in order of weight.\n| Edge | Weight |\n| --- | --- |\n| A-B | 1 |\n| C-D | 2 |\n| E-F | 3 |\n| B-C | 4 |\n| A-D | 5 |\n| A-C | 6 |\n| D-E | 7 |\n| C-F | 8 |\nWhich edge is the first one it rejects?",
+    "options": [
+      "A-C",
+      "C-F",
+      "A-D",
+      "D-E"
+    ],
+    "answer": 2,
+    "explanation": "A-B, C-D, E-F and B-C are all accepted, which puts A, B, C and D in one component. A-D (5) then joins two vertices of that component and is rejected; A-C is rejected after it."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A directed graph is the single path S → A → B → C, each edge of weight 2. Bellman-Ford from S uses updated values immediately. With the edge order S → A, A → B, B → C, and then with the reverse order B → C, A → B, S → A, how many passes are needed before every distance is final?",
+    "options": [
+      "1 pass, then 1 pass",
+      "3 passes, then 3 passes",
+      "3 passes, then 1 pass",
+      "1 pass, then 3 passes"
+    ],
+    "answer": 3,
+    "explanation": "In the first order each edge starts from a vertex that was just fixed, so one pass sets A = 2, B = 4, C = 6. In the reverse order each pass can only extend the known part by one edge, so three passes are needed."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A directed graph is stored as lists of out-neighbours.\n| From | To |\n| --- | --- |\n| A | B, C |\n| B | D |\n| C | D, E |\n| D | F |\n| E | F, G |\n| F | none |\n| G | A |\nRecursive depth-first search is called on A and follows each list from left to right. In what order are the vertices discovered?",
+    "options": [
+      "A, B, C, D, E, F, G",
+      "A, C, E, G, F, D, B",
+      "A, B, D, F, C, E, G",
+      "F, D, B, G, E, C, A"
+    ],
+    "answer": 2,
+    "explanation": "The search dives A, B, D, F, then returns to A and takes C, whose list leads to E (D is already done) and then G: A, B, D, F, C, E, G."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A depth-first search is run over every vertex of the undirected graph with edges A-B, A-C, B-C, C-D, E-F, F-G, E-G, G-H, restarting from an unvisited vertex whenever it runs out. An edge along which a new vertex is discovered is a tree edge. How many tree edges are there in total?",
+    "options": [
+      "6",
+      "8",
+      "2",
+      "7"
+    ],
+    "answer": 0,
+    "explanation": "The graph has 8 vertices in 2 connected pieces. Each piece of k vertices gives k - 1 tree edges, so there are 8 - 2 = 6; the other 2 edges close cycles."
+  }
+]

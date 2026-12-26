@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Farid means to override `toString()` in a Java class but types `tostring()`, and he has put `@Override` on the line above. What happens?",
+    "options": [
+      "The code compiles, and `@Override` renames the method to `toString()`",
+      "The compiler reports an error, because the method overrides nothing",
+      "The code compiles, and the mistake shows only when an object is printed",
+      "The code compiles, but an exception is thrown when the class is loaded"
+    ],
+    "answer": 1,
+    "explanation": "`@Override` asks the compiler to check that the method really overrides one from a supertype. Without the annotation, `tostring()` would silently become a new, unrelated method."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "The list `items` is defined on the class, not in a constructor. What does this Python code print?\n```python\nclass Basket:\n    items = []\n\n    def add(self, x):\n        self.items.append(x)\n\na = Basket()\nb = Basket()\na.add(\"pen\")\nb.add(\"ink\")\nprint(len(a.items), a.items is b.items)\n```",
+    "options": [
+      "`2 False`",
+      "`1 True`",
+      "`1 False`",
+      "`2 True`"
+    ],
+    "answer": 3,
+    "explanation": "`self.items.append(x)` never assigns to `self.items`; it changes the one list that the class holds, which every object sees. Both baskets therefore share a list with two entries."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Hoang writes a method `recalculateTotals()` that is called only by other methods of its own class. Which access level should it get, and why?",
+    "options": [
+      "Private, so that it can be renamed or removed later without breaking any other class",
+      "Public, so that it can be reused from anywhere in the program",
+      "Static, because it is not called from outside the class",
+      "Protected, so that every class in the program can still reach it"
+    ],
+    "answer": 0,
+    "explanation": "Giving each member the narrowest access that works keeps the public interface small. A private helper can change freely because no code outside the class can depend on it."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "In Java, class `Base` in package `core` declares `protected int level;`. Class `Ext` in package `app` extends `Base`, and class `Tool` in package `app` does not. Which access does the compiler reject?",
+    "options": [
+      "`Ext` reading `other.level` on another `Ext` object `other`",
+      "`Ext` reading `this.level` in one of its own methods",
+      "A class in package `core` reading `b.level` on a `Base` object `b`",
+      "`Tool` reading `e.level` on an `Ext` object `e`"
+    ],
+    "answer": 3,
+    "explanation": "A protected member is visible in its own package (`core`) and in subclasses, which may use it through references of their own type. `Tool` is neither in `core` nor a subclass of `Base`; sharing a package with `Ext` does not help."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "In Java, class `Parcel` in package `depot` declares a field with no access modifier: `int weight;`. Which classes can read `weight` directly?",
+    "options": [
+      "Every class in package `depot`, and no class outside it",
+      "Every class in the program",
+      "Only `Parcel` itself",
+      "Every class in package `depot`, and subclasses of `Parcel` in other packages"
+    ],
+    "answer": 0,
+    "explanation": "No modifier means package-private access: the member is visible throughout its own package and nowhere else. Reaching it from a subclass in another package would need `protected`."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "An interface `Worker` declares `work()` and `takeBreak()`. A new class `RobotArm` implements `work()` properly, but its `takeBreak()` can only throw an 'unsupported' error. Which change removes the problem at its root?",
+    "options": [
+      "Turn `Worker` into an abstract class with the same two abstract methods",
+      "Leave the body of `RobotArm.takeBreak()` empty, so that it no longer throws",
+      "Split the interface into `Workable` and `Restable`, so that `RobotArm` implements only the first",
+      "Make `RobotArm` extend a human worker class, to inherit a `takeBreak()` that works"
+    ],
+    "answer": 2,
+    "explanation": "The interface forces a class to promise something it cannot do. Two small interfaces let each class promise exactly what it supports, and code that needs breaks asks for `Restable` only."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this Python code print?\n```python\nclass Notifier:\n    def send(self):\n        return \"N\"\n\nclass Email(Notifier):\n    def send(self):\n        return \"E\"\n\nclass Sms(Notifier):\n    pass\n\nclass Push(Sms):\n    def send(self):\n        return \"P\"\n\nqueue = [Email(), Sms(), Push(), Notifier()]\nprint(\"\".join(n.send() for n in queue))\n```",
+    "options": [
+      "`ENNN`",
+      "`EPPN`",
+      "`ENPN`",
+      "`NNNN`"
+    ],
+    "answer": 2,
+    "explanation": "Each call runs the version found first when searching from the object's own class upwards. `Email` and `Push` have their own `send`; `Sms` has none and inherits the one in `Notifier`."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "`Tag` does not override `equals`. What does the last line print?\n```java\nclass Tag {\n    final String name;\n    Tag(String name) { this.name = name; }\n}\n\nTag a = new Tag(\"red\");\nTag b = new Tag(\"red\");\nTag c = a;\nSystem.out.println((a == b) + \" \" + a.equals(b) + \" \" + a.equals(c));\n```",
+    "options": [
+      "`true true true`",
+      "`false false true`",
+      "`false true true`",
+      "`false false false`"
+    ],
+    "answer": 1,
+    "explanation": "`a` and `b` are different objects, so `==` is false, and the `equals` inherited from `Object` also compares identity, so it is false too. `c` refers to the same object as `a`, so `a.equals(c)` is true."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "What happens when this Java class is compiled?\n```java\nclass Circle {\n    double radius;\n\n    static double area() {\n        return 3.14 * radius * radius;\n    }\n}\n```",
+    "options": [
+      "It compiles, and `area()` always returns `0.0`",
+      "It fails: a static method runs without an object, so it cannot read the instance field `radius`",
+      "It compiles, and `area()` uses the radius of the most recently created circle",
+      "It fails: a class that has a static method may not have instance fields"
+    ],
+    "answer": 1,
+    "explanation": "A static method belongs to the class and has no `this`. `radius` exists once per object, so inside `area()` there is no object whose radius could be meant."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What happens when this Java code is compiled and run?\n```java\nclass Animal {\n    void eat() { }\n}\nclass Bird extends Animal {\n    void fly() { }\n}\n\nAnimal a = new Bird();\na.fly();\n```",
+    "options": [
+      "It compiles and does nothing, because `Animal` is given an empty `fly()` automatically",
+      "It compiles, and throws `ClassCastException` at run time",
+      "It compiles and runs `Bird.fly()`, because the object is a `Bird`",
+      "It does not compile: the declared type `Animal` has no method `fly()`"
+    ],
+    "answer": 3,
+    "explanation": "The compiler checks a call against the declared type of the variable, and `Animal` declares no `fly()`. The actual class decides only which version of a method that the declared type does have is run."
+  }
+]

@@ -1,0 +1,72 @@
+[
+  {
+    "id": 1,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "How would you test code that depends on the current time or on random numbers?",
+    "explanation": "The key is to make the hidden input explicit so the test can control it. Instead of calling the system clock or random generator directly deep inside the logic, the code receives a clock or a random source as a parameter or dependency. In tests you pass a fixed clock set to a chosen date, or a random generator with a fixed seed, so the result is the same on every run. For example, a function that decides whether a subscription has expired can be tested for the last day, the expiry day and the day after without waiting for real dates; without this, such tests become flaky around midnight or month ends."
+  },
+  {
+    "id": 2,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What does it mean to test behaviour rather than implementation details, and why does it matter?",
+    "explanation": "Testing behaviour means checking what a unit does from the outside, its outputs, return values and visible side effects, rather than which private methods it calls or in what order. For example, a test for a discount function should check the final price for given inputs, not that a helper was called twice. Tests tied to implementation break whenever you refactor, even if the behaviour is still correct, which makes developers afraid to improve the code. Tests based on behaviour survive refactoring and fail only when something a user would notice actually changes. Heavy use of mocks for internal collaborators is the usual way tests drift towards implementation details."
+  },
+  {
+    "id": 3,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is the difference between a mock, a stub and a fake in testing?",
+    "explanation": "All three are test doubles that stand in for a real dependency so a unit can be tested in isolation. A stub returns fixed answers to calls, for example a payment service that always says 'approved'. A mock is set up with expectations and the test checks that it was called in a certain way, such as 'send email was called once with this address'. A fake is a simple working implementation, such as an in-memory database used instead of a real one. Overusing mocks is a pitfall, because tests then check how the code is written rather than what it does, and break on every refactor."
+  },
+  {
+    "id": 4,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "What is mutation testing, and what does it tell you that code coverage does not?",
+    "explanation": "Mutation testing deliberately introduces small bugs into the code, called mutants, such as changing a greater-than into greater-or-equal, replacing a plus with a minus or deleting a return statement. Then it runs the test suite against each mutant. If some test fails, the mutant is killed, which is good; if all tests still pass, the mutant survived, meaning the tests would not notice that bug. Coverage only says a line was executed, while mutation testing shows whether the tests actually check the result. It is slow because the suite runs once per mutant, so teams usually run it on important modules or only on changed code."
+  },
+  {
+    "id": 5,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "You must run a migration that changes a column on a table with 50 million rows. How would you test it before running it in production?",
+    "explanation": "I would restore a recent copy of the production data, with personal data masked if needed, into a staging database of similar size and run the exact migration there. That shows how long it takes and whether it locks the table, which a tiny test database never reveals. I would also run the application's tests and a few real queries against the migrated copy to confirm the code works with the new shape. If it locks writes for too long, I would change the plan, for example add a new column, backfill it in small batches, and switch over later. Finally I would write and test the rollback step, and check that a fresh backup exists before the real run."
+  },
+  {
+    "id": 6,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "After you finish writing your code, how do you choose test cases beyond the example given in the question?",
+    "explanation": "The given example usually shows only the normal case, so I add tests that target where my code could break. I pick the smallest inputs, such as empty and single-element, then inputs at the boundaries of my loops and conditions, such as an answer at the first or last position. I add cases that challenge my assumptions, such as duplicates, negative numbers or a target that does not exist. Then I think about the largest allowed input to confirm the complexity is acceptable and nothing overflows. I say the expected output of each test before tracing it, so I am checking the code rather than being led by it."
+  },
+  {
+    "id": 7,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "Explain to a junior what a parameterised, or table-driven, test is, with a small example.",
+    "explanation": "A parameterised test is one test function that runs once for each row in a table of inputs and expected outputs. For example, to test a function that checks whether a year is a leap year, you could list the pairs 2024 true, 2023 false, 1900 false and 2000 true, and the test framework runs the same assertion for every pair. In pytest you write this with the parametrize decorator, and in Go it is the usual style with a slice of test cases and a loop. Compared with copying the same test four times, it is shorter, adding a new case takes one line, and the report still shows exactly which row failed. The catch is to keep the cases similar; if each row needs different setup, separate tests are clearer."
+  },
+  {
+    "id": 8,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "One test in your suite fails about one time in ten without any code change. How do you deal with a flaky test?",
+    "explanation": "A flaky test is dangerous because people learn to ignore red builds, so I would treat it as a real bug rather than just rerunning. I would first try to reproduce it by running it many times in a loop and noting the conditions under which it fails. Common causes are timing assumptions like a fixed sleep instead of waiting for a condition, tests sharing data or depending on run order, randomness without a fixed seed, and calls to real external services or the current date. The fix depends on the cause, for example waiting on events, isolating test data, or mocking the clock and network. If it cannot be fixed at once, I would quarantine it with a ticket rather than leave it failing randomly."
+  },
+  {
+    "id": 9,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "A user reports a bug, and you think you already know the fix. Why should you write a failing test before changing the code?",
+    "explanation": "A test that fails before the fix proves that you have actually reproduced the problem, not some other problem that looks similar. When it passes after the change, you know your fix addressed that exact case. The test then stays in the suite and guards against the bug returning later, which is common when someone refactors the same area. It also documents the case for the next developer who wonders why the code handles it. The extra effort is usually minutes, while debugging the same bug a second time in production costs much more."
+  },
+  {
+    "id": 10,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "What is property-based testing, and when is it better than example-based tests?",
+    "explanation": "In example-based tests you write specific inputs and expected outputs. In property-based testing you state a rule that must hold for all inputs, and a tool generates hundreds of random inputs to try to break it. For example, for a sort function the properties are that the output has the same elements as the input and every element is less than or equal to the next. When the tool finds a failing input, it shrinks it to the smallest failing case, which makes debugging easy. It is very good at finding edge cases people forget, such as empty lists, duplicates or very large values, but it needs clear properties to work."
+  }
+]

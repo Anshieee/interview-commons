@@ -1,0 +1,91 @@
+[
+  {
+    "id": 1,
+    "kind": "num",
+    "difficulty": 2,
+    "text": "A packet of 8,000 bits crosses three links joined by two store-and-forward routers. Every link runs at 2 Mbit/s and has a propagation delay of 5 ms. Ignoring queueing and processing, what is the end-to-end delay in milliseconds?",
+    "answer": 27,
+    "unit": "ms",
+    "explanation": "Sending the packet onto a link takes 8,000 ÷ 2,000,000 = 4 ms, and crossing it takes 5 ms more. The packet is sent three times: 3 × (4 + 5) = 27 ms."
+  },
+  {
+    "id": 2,
+    "kind": "num",
+    "difficulty": 2,
+    "text": "A 3,000 km fibre link carries a steady 50 Mbit/s, and signals travel along it at $2 \\times 10^8$ m/s. How many bits are in transit on the fibre at any moment?",
+    "answer": 750000,
+    "unit": "bits",
+    "explanation": "At 200,000 km each second, a bit spends 3,000 ÷ 200,000 = 0.015 s on the fibre. In that time the sender puts out 50,000,000 × 0.015 = 750,000 bits."
+  },
+  {
+    "id": 3,
+    "kind": "num",
+    "difficulty": 3,
+    "text": "Five packets of 10,000 bits each are sent back to back over three links in a row, each running at 1 Mbit/s, through store-and-forward routers. Ignoring propagation delay, how many milliseconds after the first bit is sent has the last packet fully arrived?",
+    "answer": 70,
+    "unit": "ms",
+    "explanation": "One packet takes 10 ms on each link. The first packet arrives after 3 × 10 = 30 ms, and the other four follow it one packet time apart: 30 + 4 × 10 = 70 ms."
+  },
+  {
+    "id": 4,
+    "kind": "num",
+    "difficulty": 2,
+    "text": "Two ground stations talk through a geostationary satellite that is 36,000 km from each of them, and radio signals travel at $3 \\times 10^8$ m/s. Station A sends a question and station B answers at once. Counting propagation delay only, how many milliseconds pass between A sending the question and A receiving the answer?",
+    "answer": 480,
+    "unit": "ms",
+    "explanation": "At $3 \\times 10^8$ m/s a signal covers 300,000 km each second, so one leg of 36,000 km takes 36,000 ÷ 300,000 = 0.12 s = 120 ms. The question goes up and down, and so does the answer: 4 × 120 = 480 ms."
+  },
+  {
+    "id": 5,
+    "kind": "num",
+    "difficulty": 3,
+    "text": "A sender protects the six data bits 110101 with a CRC whose generator is 1011. It appends three zero bits and divides by the generator using modulo-2 (XOR) division; the three-bit remainder is the check value. What is the remainder, written as a decimal number (for example, binary 101 would be 5)?",
+    "answer": 7,
+    "explanation": "Dividing 110101000 by 1011 with XOR subtraction leaves the remainder 111, which is 7 in decimal; the frame sent is 110101111."
+  },
+  {
+    "id": 6,
+    "kind": "num",
+    "difficulty": 3,
+    "text": "A stop-and-wait sender uses 8,000-bit frames on a 1 Mbit/s link whose one-way propagation delay is 16 ms. Acknowledgements are so short that their sending time can be ignored, and nothing is lost. How many frames does it deliver per second?",
+    "answer": 25,
+    "unit": "frames",
+    "explanation": "Sending a frame takes 8 ms; the frame and then its acknowledgement each take 16 ms to cross the link. One cycle is 8 + 16 + 16 = 40 ms, so 1,000 ÷ 40 = 25 frames per second."
+  },
+  {
+    "id": 7,
+    "kind": "num",
+    "difficulty": 2,
+    "text": "A full-size Ethernet frame is 1,518 bytes, including a 14-byte header and a 4-byte trailer. It carries an IPv4 packet with a 20-byte header holding a UDP datagram with an 8-byte header. How many bytes of application data are inside?",
+    "answer": 1472,
+    "unit": "bytes",
+    "explanation": "1,518 - 14 - 4 = 1,500 bytes of payload; taking off the IP and UDP headers leaves 1,500 - 20 - 8 = 1,472."
+  },
+  {
+    "id": 8,
+    "kind": "num",
+    "difficulty": 2,
+    "text": "An Ethernet frame has a 14-byte header and a 4-byte trailer, and a payload shorter than 46 bytes is padded up to 46. A terminal program sends one typed character, 1 byte, in a TCP segment with a 20-byte TCP header inside an IPv4 packet with a 20-byte header. How many bytes long is the frame, leaving out the preamble?",
+    "answer": 64,
+    "unit": "bytes",
+    "explanation": "The IP packet is 1 + 20 + 20 = 41 bytes, so 5 bytes of padding bring the payload to 46. The frame is 14 + 46 + 4 = 64 bytes, the Ethernet minimum."
+  },
+  {
+    "id": 9,
+    "kind": "num",
+    "difficulty": 2,
+    "text": "A channel has a bandwidth of 3 kHz and a signal-to-noise power ratio of 1,023. By Shannon's formula, what is its capacity in bit/s?",
+    "answer": 30000,
+    "unit": "bit/s",
+    "explanation": "Shannon: capacity = bandwidth × $\\log_2(1 + S/N)$ = 3,000 × $\\log_2 1024$ = 3,000 × 10 = 30,000 bit/s."
+  },
+  {
+    "id": 10,
+    "kind": "num",
+    "difficulty": 1,
+    "text": "A modem sends 2,400 symbols per second, and each symbol carries 4 bits. What is its bit rate in bit/s?",
+    "answer": 9600,
+    "unit": "bit/s",
+    "explanation": "Bit rate = symbol rate × bits per symbol = 2,400 × 4 = 9,600 bit/s."
+  }
+]

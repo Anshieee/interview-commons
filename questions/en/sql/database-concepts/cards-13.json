@@ -1,0 +1,72 @@
+[
+  {
+    "id": 1,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "After saving an order, your service publishes an 'order created' message to a message queue. Sometimes the order exists but the message never went out. Why, and how would you keep the two consistent?",
+    "explanation": "This is the dual-write problem: the database commit and the publish go to two separate systems, and no transaction covers both. If the process crashes or the broker is down after the commit but before the publish, the order exists with no message, and publishing first has the opposite problem. The usual fix is the transactional outbox pattern: in the same transaction that inserts the order, also insert the message into an outbox table. A separate relay process reads unsent rows from the outbox, publishes them and marks them sent, or a change-data-capture tool reads them from the database log. If the relay crashes after publishing but before marking a row, the message goes out twice, so consumers must be idempotent, for example by remembering the message IDs they have already handled."
+  },
+  {
+    "id": 2,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is denormalisation, and why would you do it?",
+    "explanation": "Denormalisation deliberately adds redundant data to a database, for example storing a customer's name in the orders table as well as in the customers table. It is done to make frequent reads faster by avoiding expensive joins, which is common in reporting systems and read-heavy applications. The cost is extra storage and the risk that copies of the same fact get out of step, so updates must be handled carefully."
+  },
+  {
+    "id": 3,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is the difference between EXPLAIN and EXPLAIN ANALYZE, and when is each safe to use?",
+    "explanation": "EXPLAIN shows the plan the optimiser has chosen and its estimated costs and row counts, without running the query. EXPLAIN ANALYZE actually runs the query and reports the real time and real row counts for each step next to the estimates. The real numbers are what you need to find the problem, because a big gap between estimated and actual rows usually points to bad statistics or a wrong join order. The catch is that EXPLAIN ANALYZE executes the statement fully, so on an UPDATE or DELETE it really changes data. To analyse a write safely, wrap it in BEGIN and ROLLBACK, and avoid running it on production for a query that takes minutes."
+  },
+  {
+    "id": 4,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Would you store a customer's address as columns in the customers table or in a separate addresses table? Explain the choice.",
+    "explanation": "If each customer has exactly one address and it is always read with the customer, columns in the customers table are simplest and need no join. A separate addresses table becomes the right choice when a customer can have several addresses, such as home, office and delivery, or when orders must point to the exact address used at the time. For example, an online shop usually needs an addresses table with a customer_id and a type, and each order stores a copy or a reference to the delivery address. The cost is one more join and a little more code. Putting address1, address2, address3 columns in the customers table is the worst of both, because it limits the count and makes searching across them awkward."
+  },
+  {
+    "id": 5,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is the difference between a full, a differential and an incremental backup?",
+    "explanation": "A full backup copies the entire database and can be restored on its own, but it takes the most time and space. A differential backup copies everything that changed since the last full backup, so a restore needs the full backup plus only the latest differential. An incremental backup copies only what changed since the last backup of any kind, which is fastest to take, but a restore needs the full backup plus every incremental in order. Many databases also keep transaction log backups, which allow point-in-time recovery, for example to the minute before someone ran a wrong DELETE. A backup is only trustworthy if restores are tested regularly."
+  },
+  {
+    "id": 6,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Users report that right after updating their profile, the page sometimes shows the old data. The app reads from database replicas. What is the likely cause?",
+    "explanation": "This is replication lag: the write goes to the primary database, but the next read goes to a replica that has not yet received the change. Asynchronous replication is usually milliseconds behind, but under heavy load it can be seconds. One fix is read-your-own-writes: after a user changes something, route that user's reads to the primary for a short time, or for that one page. Another is to pass the write's log position and have the read wait until the replica has caught up to it. I would also monitor replica lag, because a lag that keeps growing points to a replica that is too small or a long-running query blocking replay."
+  },
+  {
+    "id": 7,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What are the ACID properties of a transaction?",
+    "explanation": "Atomicity means all the steps of a transaction happen or none do, so a failed money transfer does not debit one account without crediting the other. Consistency means a transaction moves the database from one valid state to another, respecting all rules and constraints. Isolation means transactions running at the same time do not see each other's unfinished changes. Durability means that once a transaction is committed, its changes survive a crash or power failure."
+  },
+  {
+    "id": 8,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "When would you create a hash index instead of a B-tree index on a database column?",
+    "explanation": "A hash index answers equality lookups such as WHERE token = 'abc' in about constant time, but because hashing scatters the values it cannot help with range conditions, ORDER BY, or prefix searches like LIKE 'ab%'. A B-tree index answers equality in a few page reads, O(log n) with a very large fan-out, and also supports ranges, sorting and prefix matching, which is why it is the default index type in common databases. So I would consider a hash index only for a column that is searched purely by equality and never by range, for example long session tokens or API keys. Even then the gain over a B-tree is often small, so I would check that the engine supports hash indexes well and measure before switching."
+  },
+  {
+    "id": 9,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "What is the difference between a clustered and a non-clustered index?",
+    "explanation": "A clustered index decides the physical order in which the table's rows are stored, so a table can have only one. A non-clustered index is a separate structure that holds the indexed column values with pointers to the rows, and a table can have several. Range queries on the clustered key are fast because matching rows sit together. A lookup through a non-clustered index may need an extra step to fetch the full row."
+  },
+  {
+    "id": 10,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Your web app stores login sessions in a sessions table in PostgreSQL, and that table now gets more writes than all the business tables together. Would you move sessions elsewhere?",
+    "explanation": "Sessions suit a key-value store such as Redis well: they are looked up only by session ID, they are small, they expire on their own, and they never need joins or complex queries. In PostgreSQL every update of a session creates a new row version, which adds write-ahead log, vacuum work and replication traffic, and expired sessions need a cleanup job. In Redis a read or write by key is an in-memory operation, and a TTL on each key removes expired sessions automatically. The cost is another system to run, and if Redis is not persisted or replicated, a restart logs everyone out, which is usually acceptable for sessions but should be a conscious choice. Another option is signed stateless tokens, which remove server-side storage but make immediate logout or revoking a session harder."
+  }
+]

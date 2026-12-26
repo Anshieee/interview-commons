@@ -1,0 +1,91 @@
+[
+  {
+    "id": 1,
+    "kind": "num",
+    "difficulty": 1,
+    "text": "A status word is built with the expression `(1 << 6) | (1 << 3) | 1`. What is its value in decimal?",
+    "answer": 73,
+    "explanation": "The three parts are 64, 8 and 1, and no bit is shared, so OR simply adds them: 64 + 8 + 1 = 73."
+  },
+  {
+    "id": 2,
+    "kind": "num",
+    "difficulty": 3,
+    "text": "An 8-bit value is rotated: the bits pushed off one end come back in at the other. What does the program print?\n```python\nx = 0xC5\nrot = ((x >> 3) | (x << 5)) & 0xFF\nprint(rot)\n```",
+    "answer": 184,
+    "explanation": "This rotates 11000101 right by three places. The low bits 101 move to the top and the other five bits slide down, giving 10111000 = 128 + 32 + 16 + 8 = 184."
+  },
+  {
+    "id": 3,
+    "kind": "num",
+    "difficulty": 2,
+    "text": "The loop looks at the lowest bit, then shifts it away. What number is printed?\n```python\nn = 0xB7C\nones = 0\nwhile n:\n    ones += n & 1\n    n >>= 1\nprint(ones)\n```",
+    "answer": 8,
+    "explanation": "The loop counts the 1 bits. 0xB7C is 1011 0111 1100 in binary, which has 3 + 3 + 2 = 8 ones."
+  },
+  {
+    "id": 4,
+    "kind": "num",
+    "difficulty": 1,
+    "text": "Two binary literals are combined with bitwise AND. What decimal number is printed?\n```python\nprint(0b101100 & 0b011011)\n```",
+    "answer": 8,
+    "explanation": "AND keeps a 1 only where both numbers have a 1. 101100 and 011011 share only the bit worth 8, so the result is 001000 = 8."
+  },
+  {
+    "id": 5,
+    "kind": "num",
+    "difficulty": 2,
+    "text": "A flags byte has one bit set, one bit cleared and one bit toggled, in that order. Bits are numbered from 0 at the right. What is printed?\n```python\nflags = 0b1001_0110\nflags |= 1 << 3\nflags &= ~(1 << 7)\nflags ^= 1 << 1\nprint(flags)\n```",
+    "answer": 28,
+    "explanation": "Setting bit 3 gives 10011110, clearing bit 7 gives 00011110, and toggling bit 1 (which was 1) gives 00011100. That is 16 + 8 + 4 = 28."
+  },
+  {
+    "id": 6,
+    "kind": "num",
+    "difficulty": 2,
+    "text": "In Python, `&` is applied before `==`, so the test below needs no extra brackets. What count is printed?\n```python\ncount = 0\nfor n in range(1, 200):\n    if n & (n - 1) == 0:\n        count += 1\nprint(count)\n```",
+    "answer": 8,
+    "explanation": "`n & (n - 1)` clears the lowest 1 bit, so it is 0 only for powers of two. Below 200 these are 1, 2, 4, 8, 16, 32, 64 and 128: 8 numbers."
+  },
+  {
+    "id": 7,
+    "kind": "num",
+    "difficulty": 3,
+    "text": "Each value of `mask` picks a subset of four weights: bit `i` of the mask says whether weight `i` is taken. What is printed?\n```python\nweights = [3, 5, 6, 8]\ncount = 0\nfor mask in range(1 << 4):\n    total = sum(w for i, w in enumerate(weights) if mask >> i & 1)\n    if total == 14:\n        count += 1\nprint(count)\n```",
+    "answer": 2,
+    "unit": "subsets",
+    "explanation": "The loop tries all 16 subsets and counts those that weigh 14. Only two do: 6 + 8 and 3 + 5 + 6."
+  },
+  {
+    "id": 8,
+    "kind": "num",
+    "difficulty": 2,
+    "text": "A raw byte is turned into a signed value by testing its top bit. What does this print? Give the number with its sign.\n```python\nraw = 0xE4\nvalue = raw - 256 if raw & 0x80 else raw\nprint(value)\n```",
+    "answer": -28,
+    "explanation": "0xE4 is 228, and its top bit (0x80) is set, so it stands for a negative number in 8-bit two's complement: 228 - 256 = -28."
+  },
+  {
+    "id": 9,
+    "kind": "num",
+    "difficulty": 2,
+    "text": "A byte is inverted with `~` and then masked back to eight bits. What number is printed?\n```python\nprint(~37 & 0xFF)\n```",
+    "answer": 218,
+    "explanation": "`~37` is -38, whose lowest eight bits are those of 37 flipped: 00100101 becomes 11011010. Masking with 0xFF keeps just those bits, 255 - 37 = 218."
+  },
+  {
+    "id": 10,
+    "kind": "num",
+    "difficulty": 3,
+    "text": "`n ^ (n >> 1)` turns a number into its Gray code. The program adds up the Gray codes of 0 to 7. What total is printed?\n```python\ntotal = 0\nfor n in range(8):\n    total += n ^ (n >> 1)\nprint(total)\n```",
+    "answer": 28,
+    "explanation": "The Gray codes of 0 to 7 are 0, 1, 3, 2, 6, 7, 5, 4: the same eight numbers in another order. Their sum is therefore 0 + 1 + ... + 7 = 28."
+  },
+  {
+    "id": 11,
+    "kind": "num",
+    "difficulty": 2,
+    "text": "A 24-bit colour holds red in its top byte, green in the middle byte and blue in the low byte. What does this print?\n```python\ncolor = 0x3FA7C5\ngreen = (color >> 8) & 0xFF\nprint(green)\n```",
+    "answer": 167,
+    "explanation": "Shifting right by 8 bits drops the blue byte C5, and the mask 0xFF keeps the next byte, A7. In decimal A7 is 10 * 16 + 7 = 167."
+  }
+]

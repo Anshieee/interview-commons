@@ -1,0 +1,88 @@
+[
+  {
+    "id": 1,
+    "kind": "num",
+    "difficulty": 1,
+    "text": "A TCP connection is identified by the IP addresses and port numbers of its two ends. How many separate values is that in all?",
+    "answer": 4,
+    "explanation": "Source address, source port, destination address and destination port: 4 values, so two connections to the same server port are told apart by the client's address or port."
+  },
+  {
+    "id": 2,
+    "kind": "num",
+    "difficulty": 1,
+    "text": "A system picks the source port of each outgoing connection from 49,152 to 65,535, both ends included. How many ports is that?",
+    "answer": 16384,
+    "unit": "ports",
+    "explanation": "65,535 - 49,152 + 1 = 16,384, which is $2^{14}$."
+  },
+  {
+    "id": 3,
+    "kind": "num",
+    "difficulty": 3,
+    "text": "Hana's server must push 100 equal segments to a client. It sends 1 segment in the first round trip and, with slow start and no loss, twice as many in each round trip as in the one before; the receiver's window is never the limit. A round trip takes 60 ms. How many milliseconds after the first segment leaves does the acknowledgement of the last one arrive?",
+    "answer": 420,
+    "unit": "ms",
+    "explanation": "Six round trips carry 1 + 2 + 4 + 8 + 16 + 32 = 63 segments, and the remaining 37 fit in the seventh, whose window is 64. Seven round trips take 7 × 60 = 420 ms."
+  },
+  {
+    "id": 4,
+    "kind": "num",
+    "difficulty": 2,
+    "text": "Carlos sends a 500,000-byte file over TCP with an MSS of 1,200 bytes, filling every segment but the last. How many bytes of the file does the last segment carry?",
+    "answer": 800,
+    "unit": "bytes",
+    "explanation": "500,000 ÷ 1,200 = 416 full segments, which carry 499,200 bytes. The remaining 800 bytes go in the last segment."
+  },
+  {
+    "id": 5,
+    "kind": "num",
+    "difficulty": 3,
+    "text": "A receiver never advertises a window above 64,000 bytes, and the round-trip time is 80 ms. A sender can deliver at most one full window per round trip. What is the highest throughput the connection can reach, in Mbit/s (1 Mbit = 1,000,000 bits), to one decimal place?",
+    "answer": 6.4,
+    "unit": "Mbit/s",
+    "explanation": "One window is 64,000 × 8 = 512,000 bits, sent at most once every 0.08 s: 512,000 ÷ 0.08 = 6,400,000 bit/s = 6.4 Mbit/s."
+  },
+  {
+    "id": 6,
+    "kind": "num",
+    "difficulty": 3,
+    "text": "A sender's congestion window is 36 MSS when its retransmission timer expires: the threshold becomes half of that and the window restarts at 1 MSS. Each round trip the window doubles, but it stops at the threshold if doubling would pass it, and from the threshold on it grows by 1 MSS per round trip. What is the window 8 round trips after the restart?",
+    "answer": 21,
+    "unit": "MSS",
+    "explanation": "The threshold is 18 MSS. The window goes 2, 4, 8, 16, then 18 (held at the threshold), then 19, 20, 21: after the eighth round trip it is 21 MSS."
+  },
+  {
+    "id": 7,
+    "kind": "num",
+    "difficulty": 1,
+    "text": "The Data Offset field of a TCP header gives the header's length in 32-bit words. What value does it hold when the header has no options?",
+    "answer": 5,
+    "explanation": "Without options the header is 20 bytes, and 20 ÷ 4 bytes per word = 5."
+  },
+  {
+    "id": 8,
+    "kind": "num",
+    "difficulty": 3,
+    "text": "A voice call sends one UDP datagram with 160 bytes of audio every 20 ms. Each datagram has an 8-byte UDP header and a 20-byte IPv4 header. What bit rate does the call need at the IP level, in kbit/s (1 kbit = 1,000 bits), to one decimal place?",
+    "answer": 75.2,
+    "unit": "kbit/s",
+    "explanation": "Each packet is 160 + 8 + 20 = 188 bytes = 1,504 bits, and 50 packets leave every second: 1,504 × 50 = 75,200 bit/s = 75.2 kbit/s."
+  },
+  {
+    "id": 9,
+    "kind": "num",
+    "difficulty": 3,
+    "text": "A client's initial sequence number is 500. It opens a connection with a SYN, sends 2,000 bytes of data in all, and then closes with a FIN that carries no data. What acknowledgement number comes back for the FIN?",
+    "answer": 2502,
+    "explanation": "The SYN takes number 500, the data takes 501 to 2,500 and the FIN takes 2,501. The acknowledgement names the next number expected, 2,502."
+  },
+  {
+    "id": 10,
+    "kind": "num",
+    "difficulty": 2,
+    "text": "A receiver holds every byte up to and including 45,299. Three segments then arrive in this order: sequence number 45,300 with 800 bytes, 46,900 with 400 bytes, and 46,100 with 800 bytes. Which acknowledgement number does it send after the third?",
+    "answer": 47300,
+    "explanation": "The first segment brings the data up to byte 46,099. The second is kept but leaves a gap; the third fills the gap from 46,100 to 46,899, so everything up to 47,299 is in order and the next byte expected is 47,300."
+  }
+]

@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "What does this program print?\n```cpp\n#include <iostream>\n\nint main() {\n    int apples = 4;\n    int& ref = apples;\n    ref += 3;\n    int pears = 10;\n    ref = pears;\n    pears = 20;\n    std::cout << apples << \" \" << ref;\n}\n```",
+    "options": [
+      "`7 20`",
+      "`10 20`",
+      "`10 10`",
+      "`7 10`"
+    ],
+    "answer": 2,
+    "explanation": "A reference cannot be bound again: `ref = pears` copies the value 10 into `apples`. Changing `pears` afterwards touches neither `apples` nor `ref`."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this program print?\n```cpp\n#include <iostream>\n\nstruct Cache {\n    mutable int hits = 0;\n    int value = 7;\n    int get() const { ++hits; return value; }\n};\n\nint main() {\n    const Cache lookup{};\n    lookup.get();\n    lookup.get();\n    int answer = lookup.get();\n    std::cout << lookup.hits << \" \" << answer;\n}\n```",
+    "options": [
+      "`3 7`",
+      "Nothing: it does not compile, because a `const` member function changes `hits`",
+      "`0 7`",
+      "`2 7`"
+    ],
+    "answer": 0,
+    "explanation": "A `mutable` member may be changed even inside a const member function and in a const object. `get` runs three times, so `hits` is 3, and it returns 7."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "What does this program print?\n```cpp\n#include <iostream>\n\nstruct Animal {\n    virtual void speak() const { std::cout << \"silence\"; }\n    void name() const { std::cout << \"animal \"; }\n};\n\nstruct Dog : Animal {\n    void speak() const override { std::cout << \"woof\"; }\n    void name() const { std::cout << \"dog \"; }\n};\n\nint main() {\n    Dog d;\n    Animal* a = &d;\n    a->name();\n    a->speak();\n}\n```",
+    "options": [
+      "`animal silence`",
+      "`dog silence`",
+      "`dog woof`",
+      "`animal woof`"
+    ],
+    "answer": 3,
+    "explanation": "`name` is not virtual, so the call is chosen from the pointer's type, `Animal`. `speak` is virtual, so the call is chosen from the real type of the object, `Dog`."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this program print?\n```cpp\n#include <iostream>\n\nstruct Tag {\n    Tag(int n) { std::cout << n; }\n};\n\nstruct Crate {\n    Tag first;\n    Tag second;\n    Tag third;\n    Crate() : third(3), first(1), second(2) { std::cout << \"!\"; }\n};\n\nint main() {\n    Crate c;\n}\n```",
+    "options": [
+      "`123!`",
+      "`!123`",
+      "`312!`",
+      "`321!`"
+    ],
+    "answer": 0,
+    "explanation": "Members are initialised in the order they are declared in the class, whatever order the initialiser list names them in, and all of them before the constructor body runs."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this program print?\n```cpp\n#include <iostream>\n\nstruct Cell {\n    static int made;\n    int id;\n    Cell() : id(++made) {}\n    ~Cell() { std::cout << id; }\n};\nint Cell::made = 0;\n\nint main() {\n    Cell row[3];\n    Cell extra;\n}\n```",
+    "options": [
+      "`1234`",
+      "`3214`",
+      "`4123`",
+      "`4321`"
+    ],
+    "answer": 3,
+    "explanation": "The array elements get ids 1, 2, 3 in index order and `extra` gets 4. Destruction is the reverse of construction: `extra` first, then the array from its last element to its first."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this program print?\n```cpp\n#include <iostream>\n#include <vector>\n\nint main() {\n    std::vector<int> train = {1, 2, 3, 4, 5};\n    train.erase(train.begin() + 1);\n    train.insert(train.begin(), 9);\n    train.pop_back();\n    std::cout << train.front() << train[1] << train.back() << train.size();\n}\n```",
+    "options": [
+      "`9143`",
+      "`9144`",
+      "`9244`",
+      "`9155`"
+    ],
+    "answer": 1,
+    "explanation": "Erasing the element at index 1 leaves 1 3 4 5. Inserting 9 at the front gives 9 1 3 4 5, and `pop_back` leaves 9 1 3 4: front 9, index 1 holds 1, back 4, size 4."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Which line may be put in place of the comment `// line X`?\n```cpp\n#include <iostream>\n\nstruct Meter {\n    int ticks = 0;\n    void add() { ++ticks; }\n    int read() const { return ticks; }\n};\n\nvoid show(const Meter& m) {\n    // line X\n}\n```",
+    "options": [
+      "`m.ticks = 4;`",
+      "`Meter& other = m;`",
+      "`std::cout << m.read();`",
+      "`m.add();`"
+    ],
+    "answer": 2,
+    "explanation": "Through a reference to const only const member functions such as `read` may be called. `add` is not const, a data member cannot be assigned, and a non-const reference cannot be bound to a const object."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this program print?\n```cpp\n#include <iostream>\n#include <map>\n#include <string>\n\nint main() {\n    std::string word = \"banana\";\n    std::map<char, int> freq;\n    for (char c : word) ++freq[c];\n    for (const auto& p : freq) std::cout << p.first << p.second;\n}\n```",
+    "options": [
+      "`a3b1n2`",
+      "`b1a3n2`",
+      "`b1a1n1`",
+      "`a3n2b1`"
+    ],
+    "answer": 0,
+    "explanation": "`freq[c]` starts each new letter at 0, and `++` counts it: a 3, b 1, n 2. The map is then walked in key order, which is a, b, n."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this program print?\n```cpp\n#include <iostream>\n\nstruct Shape {\n    virtual ~Shape() { std::cout << \"S\"; }\n};\n\nstruct Disc : Shape {\n    ~Disc() override { std::cout << \"D\"; }\n};\n\nint main() {\n    Shape* drawing = new Disc;\n    delete drawing;\n}\n```",
+    "options": [
+      "`D`",
+      "`DS`",
+      "`S`",
+      "`SD`"
+    ],
+    "answer": 1,
+    "explanation": "Because the base destructor is virtual, `delete` through a `Shape*` starts with the destructor of the real type, `Disc`, and then runs the base class destructor."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Which pair of declarations cannot appear together in the same scope?",
+    "options": [
+      "`void put(int);` and `void put(double);`",
+      "`void put(int);` and `void put(int, int);`",
+      "`int get();` and `double get();`",
+      "`void put(int&);` and `void put(const int&);`"
+    ],
+    "answer": 2,
+    "explanation": "Overloads must differ in their parameter lists. Two functions that differ only in return type cannot be told apart at a call, so the second declaration is an error."
+  }
+]

@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "8,000 servers each write 50 log lines per second, averaging 300 bytes a line. The logs are compressed to one sixth of their size and kept for 30 days. About how much storage do the kept logs take? (1 TB = 1,000,000 MB.)",
+    "options": [
+      "About 10 TB",
+      "About 1.7 TB",
+      "About 311 TB",
+      "About 52 TB"
+    ],
+    "answer": 3,
+    "explanation": "8,000 × 50 × 300 bytes = 120 MB per second, and 120 × 86,400 = 10,368,000 MB, about 10.4 TB a day. Thirty days make about 311 TB, and one sixth of that is about 52 TB."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A session store uses a sliding expiry of 20 minutes: each access restarts the 20 minutes. A session is created at minute 0 and accessed at minutes 15, 30 and 55. Which access is the first to find the session gone?",
+    "options": [
+      "The access at minute 15",
+      "The access at minute 55",
+      "None: the session is still alive at minute 55",
+      "The access at minute 30"
+    ],
+    "answer": 1,
+    "explanation": "The access at 15 extends the session to minute 35, and the access at 30 extends it to minute 50. Minute 55 is past that, so the session is gone; with a fixed 20 minutes from creation it would already be gone at minute 30."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "An entry is put in a cache at t = 0 with a TTL of 90 seconds. The TTL is counted from the moment the entry is stored and is not extended by reads; on a miss the application reloads the entry and stores it again with the same TTL. Reads arrive at t = 30, 85, 95 and 100 seconds. Which of them are misses?",
+    "options": [
+      "None of them",
+      "Only the read at t = 95",
+      "The reads at t = 85 and t = 95",
+      "The reads at t = 95 and t = 100"
+    ],
+    "answer": 1,
+    "explanation": "The entry lasts until t = 90, so the reads at 30 and 85 are hits and the read at 95 is a miss. That miss stores a fresh entry lasting until t = 185, so the read at 100 is a hit."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Chat servers hold each user's connection open for hours, and connection lengths vary a lot. After a new, empty server joins the pool, the team wants it to fill up until it carries as many connections as the others, and only then share new ones with them. Which balancing strategy does that?",
+    "options": [
+      "Least connections",
+      "Hashing the client's IP address",
+      "Round robin",
+      "Random choice"
+    ],
+    "answer": 0,
+    "explanation": "Least connections always picks the server with the fewest open connections, so the empty server takes new ones until it has caught up. The other three ignore how many connections each server already holds."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "The cached result of a popular query expires. Rebuilding it takes 2 seconds, and the query is requested 500 times per second. With no protection, each request that misses starts its own rebuild. About how many rebuilds are started before the first one finishes?",
+    "options": [
+      "1,000",
+      "1",
+      "250",
+      "500"
+    ],
+    "answer": 0,
+    "explanation": "For 2 seconds every request misses, and 500 × 2 = 1,000 requests each start a rebuild. A per-key lock, so that one request rebuilds while the rest wait or get the old value, cuts this to 1."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "An LRU cache of 4 assets holds, from least to most recently used: logo, menu, font, icon. Then menu is read, hero is requested, and logo is requested. An asset that is not in the cache is loaded and stored. Which four assets are in the cache afterwards?",
+    "options": [
+      "logo, menu, font and hero",
+      "font, icon, menu and hero",
+      "font, icon, hero and logo",
+      "icon, menu, hero and logo"
+    ],
+    "answer": 3,
+    "explanation": "Reading menu makes logo the least recently used, so storing hero evicts logo. Logo is then missing, so it is loaded again and evicts font, leaving icon, menu, hero and logo."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A user profile is cached under three keys: by id, by username and by email, each with a TTL of 15 minutes. When a profile changes, the code deletes only the key by id. Which lookups can still return the old profile, and for how long?",
+    "options": [
+      "All three kinds of lookup, until the cache is restarted",
+      "Lookups by username or by email, for up to 15 minutes",
+      "Lookups by id, for up to 15 minutes",
+      "None: deleting one key removes every copy of the profile"
+    ],
+    "answer": 1,
+    "explanation": "The cache treats the three keys as unrelated entries, so the copies under username and email stay until their own TTL ends, up to 15 minutes. Only the lookup by id misses and reloads the new profile."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "400,000 drivers are online, and each driver's phone reports its position every 4 seconds. How many position updates per second must the system accept?",
+    "options": [
+      "6,000,000",
+      "25,000",
+      "100,000",
+      "1,600,000"
+    ],
+    "answer": 2,
+    "explanation": "Each phone sends one update per 4 seconds, a quarter of an update per second: 400,000 / 4 = 100,000 updates per second."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A video metadata cache holds 3 entries with LRU eviction. From empty, the requests are v1, v2, v3, v1, v4, v2, v5, v1. How many of the eight requests are misses?",
+    "options": [
+      "6",
+      "4",
+      "7",
+      "5"
+    ],
+    "answer": 2,
+    "explanation": "Only the fourth request (v1) is a hit. After it v4 evicts v2, so v2 misses and evicts v3; v5 then evicts v1, so the last v1 misses too: 7 misses in all."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Which limit applies to vertical scaling but not to horizontal scaling?",
+    "options": [
+      "Data may have to be split or copied between machines",
+      "A load balancer is needed in front of the servers",
+      "The application must be able to run on several machines at once",
+      "Growth stops at the largest machine that can be bought"
+    ],
+    "answer": 3,
+    "explanation": "Scaling up means a bigger single machine, and there is always a largest one. The other three are costs of scaling out over many machines."
+  }
+]

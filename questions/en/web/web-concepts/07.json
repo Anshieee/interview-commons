@@ -1,0 +1,128 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "What is the origin of `http://intranet.example:3000/reports/q2?view=table#totals`?",
+    "options": [
+      "`intranet.example`",
+      "`http://intranet.example:3000`",
+      "`http://intranet.example`",
+      "`http://intranet.example:3000/reports`"
+    ],
+    "answer": 1,
+    "explanation": "An origin is the scheme, the host and the port together. The path, the query and the fragment are not part of it, and port 3000 cannot be left out because it is not the default port of `http`."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "How many bytes does the six-character text `Zoë 日本` take when it is saved as UTF-8? The `ë` is one character, U+00EB, and the last two characters are kanji.",
+    "options": [
+      "6",
+      "9",
+      "11",
+      "12"
+    ],
+    "answer": 2,
+    "explanation": "`Z`, `o` and the space are ASCII and take 1 byte each, 3 in all. `ë` takes 2 bytes and each kanji takes 3, so the total is 3 + 2 + 6 = 11."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Lucía must keep a page's source file in plain ASCII, yet the page has to show the word `café`. What can she type in the HTML text in place of the `é`?",
+    "options": [
+      "`%C3%A9`",
+      "`\\u00e9`",
+      "`\\xe9`",
+      "`&eacute;`"
+    ],
+    "answer": 3,
+    "explanation": "`&eacute;` (or `&#233;`) is an HTML character reference, which the parser turns into `é` whatever the file's encoding. `\\u00e9` and `\\xe9` are escapes for JavaScript strings and `%C3%A9` is for URLs; in HTML text all three are shown as typed."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "The head of `https://www.example.com/shop/item.html` holds `<base href=\"https://static.example.com/v2/\">`, and the body holds `<img src=\"img/chair.png\">`. Which file does the browser ask for?",
+    "options": [
+      "`https://www.example.com/shop/img/chair.png`",
+      "`https://static.example.com/img/chair.png`",
+      "`https://static.example.com/v2/img/chair.png`",
+      "`https://www.example.com/v2/img/chair.png`"
+    ],
+    "answer": 2,
+    "explanation": "`<base>` replaces the page's own address as the starting point of every relative address in the document, so `img/chair.png` is added to `https://static.example.com/v2/`."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "In the address `https://docs.example.org/guide/install.html?lang=en&os=mac#step-3`, which part is the query string?",
+    "options": [
+      "`step-3`",
+      "`docs.example.org`",
+      "`/guide/install.html`",
+      "`lang=en&os=mac`"
+    ],
+    "answer": 3,
+    "explanation": "The query string starts after the `?` and ends before the `#`. `/guide/install.html` is the path, `step-3` is the fragment and `docs.example.org` is the host."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "What does this code log?\n```js\nconst p = new URL('https://example.com/list?a=1&b=&c').searchParams;\nconsole.log(JSON.stringify([p.get('a'), p.get('b'), p.get('c'), p.get('d')]));\n```",
+    "options": [
+      "`[\"1\",\"\",null,null]`",
+      "`[\"1\",null,null,null]`",
+      "`[\"1\",\"\",\"\",\"\"]`",
+      "`[\"1\",\"\",\"\",null]`"
+    ],
+    "answer": 3,
+    "explanation": "`b=` and the bare `c` are both present with an empty value, so `get` returns an empty string for each. `d` does not appear at all, and for a missing name `get` returns `null`."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A text file holds only unaccented English letters, digits and common punctuation. It is saved once as ASCII and once as UTF-8 without a byte order mark. How do the two files differ?",
+    "options": [
+      "Only the bytes for the line breaks differ",
+      "They do not differ: UTF-8 stores every ASCII character as the same single byte",
+      "The UTF-8 file is twice as large, with two bytes for each character",
+      "The UTF-8 file has a zero byte after each character"
+    ],
+    "answer": 1,
+    "explanation": "UTF-8 was designed so that the 128 ASCII characters keep their one-byte codes. Only characters outside ASCII take two to four bytes."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A page at `https://example.com/a/b.html` links to `../../../c.html`, which has more `..` steps than the page has folders above it. What does the browser make of the link?",
+    "options": [
+      "It is invalid, so a click on it does nothing",
+      "It leads to `https://example.com/c.html`: the steps that would climb above the root are ignored",
+      "It leads to `https://c.html`, one level above the host",
+      "It leads to `https://example.com/a/c.html`: after the first `..` the rest are ignored and the folder is kept"
+    ],
+    "answer": 1,
+    "explanation": "The page's folder is `/a/`, and one `..` reaches the root. The root has no parent, so the two extra `..` steps are dropped and `c.html` is added to `/`."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A server sends a page with the header `Content-Type: text/html; charset=ISO-8859-1`, while the page's own head contains `<meta charset=\"utf-8\">`. The file has no byte order mark. Which declaration does the browser follow?",
+    "options": [
+      "The one in the HTTP header, which outranks the `<meta>` tag",
+      "Whichever of the two decodes the first 1024 bytes without an error",
+      "The `<meta>` tag, because a declaration inside the document outranks the header",
+      "Neither: every HTML page is decoded as UTF-8 whatever is declared"
+    ],
+    "answer": 0,
+    "explanation": "When there is no byte order mark, an encoding given in the `Content-Type` header takes precedence over a `<meta charset>` inside the document. The two should always be made to agree."
+  }
+]

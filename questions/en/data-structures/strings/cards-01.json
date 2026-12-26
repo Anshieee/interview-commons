@@ -1,0 +1,72 @@
+[
+  {
+    "id": 1,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "To answer many substring searches in one large fixed text, would you build a suffix array or a tree of the text's suffixes?",
+    "explanation": "A plain trie of all suffixes can need O(n squared) nodes, which is impossible for a large text. A suffix tree compresses this to O(n) nodes and finds a pattern of length m in O(m) time, but each node carries child links and offsets, so it often takes ten to twenty bytes or more per character of text. A suffix array stores only the starting positions of all suffixes in sorted order, about four bytes per character with 32-bit integers, and finds a pattern by binary search in O(m log n), which an extra LCP array can speed up. Both can be built in O(n) or O(n log n) time. I would choose the suffix array for big texts such as genomes or large log files, where memory is the limit, and a suffix tree only when the text is small and I need its richer operations."
+  },
+  {
+    "id": 2,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "How would you find the length of the longest substring without repeating characters?",
+    "explanation": "Use a sliding window with a hash map that stores the last index where each character was seen. Move the right end one character at a time; if the character was seen inside the current window, move the left end to just past that earlier position. After each step, the window holds no repeats, so update the best length. Every character is processed once, giving O(n) time. For \"abcabcbb\" the answer is 3, from \"abc\". A typical bug is letting the left end move backwards when the repeated character's last position is already outside the window; the left end should only ever move forward."
+  },
+  {
+    "id": 3,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Why can building a long string with repeated concatenation in a loop be slow, and what should you do instead?",
+    "explanation": "In languages such as Java and Python, strings are immutable, so each concatenation creates a new string and copies all the characters built so far. Appending n pieces one at a time therefore copies about 1 + 2 + ... + n characters, which is O(n^2) in total. The fix is to collect the pieces in a mutable buffer and join them once: StringBuilder in Java, or appending to a list and calling join in Python, which is O(n) overall. Some runtimes optimise simple cases, but you should not rely on that in code that builds large strings."
+  },
+  {
+    "id": 4,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Why is building a long string with s += piece inside a loop slow in Java and often in Python, and what should you use?",
+    "explanation": "In both Java and Python strings are immutable, so s += piece cannot extend the existing string. It creates a new string and copies all the old characters plus the new piece into it. Over n iterations the total copying grows like 1 + 2 + ... + n, which is O(n squared) time and creates a lot of garbage. In Java you use a StringBuilder, which keeps a growable buffer and appends in amortised constant time, and call toString once at the end. In Python you collect the pieces in a list and call \"\".join(pieces) once; CPython sometimes optimises += in place, but that is not guaranteed, so join is the reliable choice."
+  },
+  {
+    "id": 5,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "Why is building a long string with repeated concatenation in a loop slow in many languages, and what is the better way?",
+    "explanation": "In languages like Java and Python strings are immutable, so s = s + c creates a new string and copies all the old characters every time. Adding n characters one by one therefore copies about 1 plus 2 plus up to n characters, which is O(n squared) work. The better way is to collect pieces in a list and join them once at the end in Python, or to use a StringBuilder in Java, which grows a buffer and gives O(n) total. For a string of 100,000 characters the difference is between about five billion character copies and about a hundred thousand. Some runtimes optimise simple cases, but in an interview it is better not to rely on that and to name the issue yourself."
+  },
+  {
+    "id": 6,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "How would you check whether two strings are anagrams, and what would you ask before you start?",
+    "explanation": "I would ask whether the comparison is case-sensitive, whether spaces and punctuation count, and whether the strings contain only lowercase English letters or any Unicode characters. The quick first idea is to sort both strings and compare, which costs O(n log n). A better approach counts characters: increase a count for each character of the first string, decrease for the second, and check that every count ends at zero. With only 26 letters that is O(n) time and constant extra space, using a fixed array of 26 counters. An early check that the two lengths are equal lets me return false immediately in many cases."
+  },
+  {
+    "id": 7,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is the real time complexity of sorting n strings, and why is it not simply O(n log n)?",
+    "explanation": "The O(n log n) bound counts comparisons, and comparing two strings is not a single step: it walks character by character until they differ, which can take up to L steps for strings of length L. So sorting n strings with a comparison sort costs O(L times n log n) in the worst case, for example when many strings share a long common prefix such as URLs from the same site. The same hidden factor appears in hashing a string key, which reads all L characters, so a hash map with string keys is O(L) per operation, not truly O(1). For large sets of strings with shared prefixes, radix sort or sorting with a trie avoids comparing the same prefix again and again."
+  },
+  {
+    "id": 8,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "A chat app checks each message against a list of 5,000 banned words by searching for each word in turn, and it cannot keep up with the message rate. What algorithm would you use?",
+    "explanation": "Searching for every word separately costs about the message length times the number of words, so 5,000 scans for every message. The Aho-Corasick algorithm builds one trie of all the banned words and adds failure links, which tell the search where to continue after a mismatch, much like KMP does for a single pattern. It then reads each message once and reports every banned word found, in time proportional to the message length plus the number of matches. Building the automaton costs time proportional to the total length of the word list, but that happens once. In practice you also normalize the text first, such as lower case and common letter swaps, since users try to dodge filters."
+  },
+  {
+    "id": 9,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "An autocomplete box checks every one of 200,000 product names with startswith on each keystroke and feels slow. Which structure would you switch to, and what does it cost?",
+    "explanation": "The current code does O(n times L) work per keystroke, because it compares the prefix against every name. The cheapest fix is to sort the names once and use binary search to find the first name that is not less than the prefix; all matches then sit next to each other, so a query costs O(log n + k) for k results. A trie gives O(L + k) per query and lets you store the top few suggestions at each node, so the most popular completions come back instantly. The price of the trie is memory, often several times the size of the raw strings, and extra work on every insert. For a list that changes rarely, the sorted array is simpler and usually fast enough."
+  },
+  {
+    "id": 10,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "How would you check whether a sentence is a palindrome, ignoring spaces, punctuation and letter case?",
+    "explanation": "Use two pointers, one at the start and one at the end. Move each pointer inward past any character that is not a letter or digit, then compare the two characters in lower case; if they differ it is not a palindrome, otherwise move both inward and continue until they meet. This is O(n) time and O(1) extra space. Building a cleaned, reversed copy and comparing also works but uses O(n) extra memory. For example, \"A man, a plan, a canal: Panama\" is a palindrome under these rules."
+  }
+]

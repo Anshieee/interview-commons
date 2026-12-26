@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Why does a container usually start much faster than a virtual machine?",
+    "options": [
+      "It only starts a process on a kernel that is already running, instead of booting an operating system",
+      "It is given faster hardware than a virtual machine",
+      "Its image is always held in memory, ready to run",
+      "It skips loading the application's libraries"
+    ],
+    "answer": 0,
+    "explanation": "Starting a container means starting an ordinary process with an isolated view of the system. A virtual machine must first boot a whole guest operating system."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "To hide the problem of sessions kept in each replica's memory, a team turns on sticky sessions, so that a user always reaches the same replica. Which weakness remains?",
+    "options": [
+      "The load balancer can no longer run health checks",
+      "Every request is now sent to all of the replicas",
+      "Users are logged out whenever any other replica restarts",
+      "When that replica is replaced or removed, its users lose their sessions"
+    ],
+    "answer": 3,
+    "explanation": "Stickiness only routes around the state; the state still lives in one replica's memory. A crash, a deploy or a scale-in of that replica loses it."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Two services have Dockerfiles that begin with the same three instructions: the same base image and the same two package-install commands. Service A's image has just been built on a build machine. What happens when service B's image is built next on that machine?",
+    "options": [
+      "Those three steps come from the cache, but their layers are stored a second time on disk",
+      "Every step runs again, because the cache is kept separately for each image name",
+      "Those three steps come from the cache, and both images share the resulting layers on disk",
+      "The build fails, because two images may not contain identical layers"
+    ],
+    "answer": 2,
+    "explanation": "The cache matches steps by their instruction and parent layer, not by which image they are for. Identical layers are stored once and used by every image that contains them."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "On a platform where every instance gets a fresh, empty disk at each deploy or restart, an app with three instances saves uploaded profile pictures in a local folder. What will users notice?",
+    "options": [
+      "Every upload is refused, because the local disk cannot be written",
+      "Pictures load more slowly, but none is ever lost",
+      "Nothing: the platform copies local folders between instances",
+      "A picture shows only when a request reaches the instance that saved it, and all are gone after a deploy"
+    ],
+    "answer": 3,
+    "explanation": "A local folder is private to one instance and lives only as long as that instance does. Files that must last belong in shared storage outside the instances, such as an object store."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A cloud provider gives Tomas virtual machines, and he runs twenty containers on each one. Which statement describes this setup correctly?",
+    "options": [
+      "The containers on one virtual machine share that machine's guest kernel; the virtual machines are kept apart by the hypervisor",
+      "Containers on different virtual machines share a single kernel through the hypervisor",
+      "Each container boots a kernel of its own inside the virtual machine",
+      "It cannot work, because containers need direct access to physical hardware"
+    ],
+    "answer": 0,
+    "explanation": "The two layers combine: the hypervisor separates the virtual machines, each with its own guest kernel, and all containers on one virtual machine are processes on that guest kernel."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "What happens in a rolling update of a service?",
+    "options": [
+      "All instances are stopped, and then the new version is started",
+      "Instances are replaced by the new version a few at a time, while the others keep serving",
+      "The new version runs in a complete second environment, and all traffic is switched to it at once",
+      "Files are changed inside the running containers without replacing them"
+    ],
+    "answer": 1,
+    "explanation": "A rolling update swaps instances in small batches, so the service stays up throughout. Stopping everything first is a recreate deployment, and switching between two full environments is blue-green."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Three developers with no operations staff want to push their web application's code and have it built, run, scaled and patched for them. They accept the provider's choice of runtimes and limits. Which model fits best?",
+    "options": [
+      "Infrastructure as a service (IaaS)",
+      "Renting bare physical servers",
+      "Platform as a service (PaaS)",
+      "Software as a service (SaaS)"
+    ],
+    "answer": 2,
+    "explanation": "A PaaS takes code and looks after the servers, operating system and scaling. IaaS and bare servers would leave that work to the team, and SaaS is a finished application, not a place to run their own."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Three needs came up during an incident.\n| Need | What is wanted |\n| --- | --- |\n| P | How the error rate changed minute by minute over the last day |\n| Q | The exact error message written when order 8841 failed |\n| R | Which of six services made one particular request slow |\nWhich kind of telemetry serves each need best?",
+    "options": [
+      "P logs, Q traces, R metrics",
+      "P metrics, Q logs, R traces",
+      "P traces, Q metrics, R logs",
+      "P metrics, Q traces, R logs"
+    ],
+    "answer": 1,
+    "explanation": "A rate over time is a metric. The detail of one event is in a log. Where one request spent its time across services is shown by a trace."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "One request passes through five services, and each writes its own log lines. What lets an engineer gather all the lines that belong to that single request?",
+    "options": [
+      "The name of the service written in each line",
+      "The log level, such as INFO or ERROR, written in each line",
+      "The time of day written in each line",
+      "A request ID created where the request enters, passed along to every service and written in each line"
+    ],
+    "answer": 3,
+    "explanation": "A correlation or trace ID that travels with the request is the one value shared by all its log lines, so a search for it returns the whole story. Times and service names are shared with thousands of other requests."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "How should a twelve-factor application handle its logs?",
+    "options": [
+      "Insert each line into its main database",
+      "Write them as a stream to standard output, and leave collecting and routing to the platform",
+      "Send each line by email to the operations team",
+      "Write them to a file in its own folder, and rotate the file itself"
+    ],
+    "answer": 1,
+    "explanation": "A twelve-factor app treats logs as a stream of events and does not concern itself with storing or routing them. The execution environment captures the stream and sends it wherever it is needed."
+  }
+]

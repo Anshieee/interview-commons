@@ -1,0 +1,99 @@
+[
+  {
+    "id": 1,
+    "kind": "num",
+    "difficulty": 2,
+    "text": "A process runs with 4 frames that are empty at first, under first-in, first-out replacement. During the reference string 2 1 5 8 2 9 5 3 2 1 5 3 8, how many times is a page evicted from memory?",
+    "answer": 6,
+    "unit": "evictions",
+    "explanation": "Marking every reference as a fault (F) or a hit (H): 2F 1F 5F 8F 2H 9F 5H 3F 2F 1F 5F 3H 8F, which is 10 faults. The first 4 only fill empty frames and every later fault evicts the oldest page, so there are 10 - 4 = 6 evictions."
+  },
+  {
+    "id": 2,
+    "kind": "num",
+    "difficulty": 2,
+    "text": "To make room, an operating system swaps one 48 MiB process out to disk and then swaps another 48 MiB process in. The disk transfers 96 MiB per second; ignore seek time and rotational delay. How long do the two transfers take together? Answer in ms.",
+    "answer": 1000,
+    "unit": "ms",
+    "explanation": "Each transfer takes 48 / 96 = 0.5 s, so swapping out and swapping in take 1 s together, which is 1,000 ms."
+  },
+  {
+    "id": 3,
+    "kind": "num",
+    "difficulty": 1,
+    "text": "A small machine has 16-bit logical addresses and uses 256-byte pages. How many entries does a single-level page table covering its whole logical address space have?",
+    "answer": 256,
+    "unit": "entries",
+    "explanation": "256 bytes takes 8 offset bits, leaving 16 - 8 = 8 bits of page number, so there are $2^8$ = 256 pages and one entry for each."
+  },
+  {
+    "id": 4,
+    "kind": "num",
+    "difficulty": 1,
+    "text": "A segment's base register holds 4,200 and its limit register holds 900. A program refers to offset 350 in that segment. Which physical address is accessed?",
+    "answer": 4550,
+    "explanation": "The offset 350 is below the limit 900, so the access is legal, and the physical address is base + offset = 4,200 + 350 = 4,550."
+  },
+  {
+    "id": 5,
+    "kind": "num",
+    "difficulty": 3,
+    "text": "A process has 3 frames, empty at the start, and runs the reference string 5 1 8 3 1 5 2 8 1 3 5 2 8 1 5 3. How many more page faults does least-recently-used replacement cause than the optimal policy?",
+    "answer": 5,
+    "unit": "page faults",
+    "explanation": "Least recently used: 5F 1F 8F 3F 1H 5F 2F 8F 1F 3F 5F 2F 8F 1F 5F 3F, which is 15 faults (F). The optimal policy, evicting the page needed furthest in the future: 5F 1F 8F 3F 1H 5H 2F 8F 1H 3H 5F 2F 8H 1H 5F 3F, which is 10 faults. The difference is 5."
+  },
+  {
+    "id": 6,
+    "kind": "num",
+    "difficulty": 1,
+    "text": "Page tables are built from page-sized pieces. With 4 KiB pages and page table entries of 4 bytes, how many entries fit in one piece?",
+    "answer": 1024,
+    "unit": "entries",
+    "explanation": "4 KiB is 4,096 bytes, and 4,096 / 4 = 1,024 entries."
+  },
+  {
+    "id": 7,
+    "kind": "num",
+    "difficulty": 2,
+    "text": "An inverted page table keeps one entry for each frame of physical memory. How many entries does it have on a machine with 4 GiB of RAM and 8 KiB pages?",
+    "answer": 524288,
+    "unit": "entries",
+    "explanation": "4 GiB is $2^{32}$ bytes and a frame is $2^{13}$ bytes, so there are $2^{19}$ = 524,288 frames and the same number of entries."
+  },
+  {
+    "id": 8,
+    "kind": "num",
+    "difficulty": 2,
+    "text": "Pages are 1,024 bytes, and a process's page 5 is held in frame 12. To which physical address, written as a decimal number, does logical address 5,300 map?",
+    "answer": 12468,
+    "explanation": "5,300 = 5 × 1,024 + 180, so the address is on page 5 at offset 180. Frame 12 starts at 12 × 1,024 = 12,288, and 12,288 + 180 = 12,468."
+  },
+  {
+    "id": 9,
+    "kind": "num",
+    "difficulty": 1,
+    "text": "A program makes 20,000 memory references, and its TLB hit ratio is 97%. How many of the references miss the TLB?",
+    "answer": 600,
+    "unit": "references",
+    "explanation": "A 97% hit ratio leaves 3% misses, and 3% of 20,000 is 600."
+  },
+  {
+    "id": 10,
+    "kind": "num",
+    "difficulty": 2,
+    "text": "Virtual addresses are 36 bits, pages are 16 KiB and each page table entry takes 8 bytes. How large is a single-level page table that covers the whole virtual address space? Answer in MiB.",
+    "answer": 32,
+    "unit": "MiB",
+    "explanation": "A 16 KiB page uses 14 offset bits, so there are $2^{36-14} = 2^{22}$ pages. At 8 bytes each the table is $2^{25}$ bytes, which is 32 MiB."
+  },
+  {
+    "id": 11,
+    "kind": "num",
+    "difficulty": 2,
+    "text": "Four frames start empty and the least recently used page is the one replaced. How many page faults occur for the reference string 2 7 2 4 9 7 2 5 4 7 9 2 5 7?",
+    "answer": 9,
+    "unit": "page faults",
+    "explanation": "Once the frames are full, each miss evicts the page whose last use is furthest back. Marking every reference as a fault (F) or a hit (H): 2F 7F 2H 4F 9F 7H 2H 5F 4F 7H 9F 2F 5F 7H. That is 9 faults."
+  }
+]

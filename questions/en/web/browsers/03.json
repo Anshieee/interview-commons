@@ -1,0 +1,156 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "The render tree holds only what will be drawn. Which two structures are combined to build it?",
+    "options": [
+      "The DOM and the JavaScript call stack",
+      "The HTML source text and the browser history",
+      "The CSSOM and the HTTP cache",
+      "The DOM and the CSSOM"
+    ],
+    "answer": 3,
+    "explanation": "The DOM gives the content and the CSSOM gives the styles. Combining them yields the render tree, which leaves out nodes that are not drawn, such as those with `display: none`."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Which of these does the same-origin policy allow without any CORS headers?",
+    "options": [
+      "Showing a cross-origin image with an `<img>` tag",
+      "Reading the body of a cross-origin `fetch` response",
+      "Reading `contentDocument` of a cross-origin `<iframe>`",
+      "Reading the pixels of a cross-origin image drawn on a `<canvas>`"
+    ],
+    "answer": 0,
+    "explanation": "Embedding cross-origin resources such as images, scripts and frames is allowed. What the policy blocks is a script reading their content: response bodies, frame documents or image pixels."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "What does this page log?\n```html\n<body>\n  <script type=\"module\">console.log('module');</script>\n  <script>console.log('classic');</script>\n</body>\n```",
+    "options": [
+      "Only `module`",
+      "`module`, then `classic`",
+      "`classic`, then `module`",
+      "Only `classic`"
+    ],
+    "answer": 2,
+    "explanation": "Module scripts are deferred by default, even when written inline: they run after the document has been parsed. The classic script runs as soon as the parser reaches it."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this code log?\n```js\nlocalStorage.setItem('muted', false);\nif (localStorage.getItem('muted')) {\n  console.log('sound off');\n} else {\n  console.log('sound on');\n}\n```",
+    "options": [
+      "`sound on`, because `getItem` returns `null` for boolean values",
+      "`sound on`, because the value comes back as the boolean `false`",
+      "Nothing: `setItem` throws when the value is not a string",
+      "`sound off`, because the value comes back as the string `'false'`"
+    ],
+    "answer": 3,
+    "explanation": "The boolean is stored as the string `'false'`. Any non-empty string is truthy, so the first branch runs."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "`cards` holds 200 elements. About how many times is the browser forced to calculate layout while this loop runs?\n```js\nfor (const card of cards) {\n  const w = card.parentNode.offsetWidth;\n  card.style.width = w / 2 + 'px';\n}\n```",
+    "options": [
+      "Twice: once for all the reads and once for all the writes",
+      "About 200: every `offsetWidth` read follows a style write that made the layout stale",
+      "Never: layout runs only when a frame is painted",
+      "Once, after the loop has ended"
+    ],
+    "answer": 1,
+    "explanation": "Each write to `style.width` marks the layout as out of date, and the next `offsetWidth` read needs current geometry, so the browser must lay out again on every pass. Reading all the widths first and writing afterwards needs a single layout."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "The page has no cookies yet. What does this code log?\n```js\ndocument.cookie = 'theme=dark';\ndocument.cookie = 'lang=en';\nconsole.log(document.cookie);\n```",
+    "options": [
+      "`theme=dark`",
+      "`theme=dark,lang=en`",
+      "`lang=en`",
+      "`theme=dark; lang=en`"
+    ],
+    "answer": 3,
+    "explanation": "Assigning to `document.cookie` sets or updates one cookie; it does not replace the others. Reading it returns every visible cookie as `name=value` pairs joined by a semicolon and a space."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A page on `https://app.example` runs `fetch('https://api.example/me', { credentials: 'include' })`. The response carries `Access-Control-Allow-Origin: *` and `Access-Control-Allow-Credentials: true`. What happens?",
+    "options": [
+      "The script reads the response as usual",
+      "The browser does not let the script read the response: with credentials, the allowed origin must be named exactly",
+      "The browser asks the user whether cookies may be shared with `api.example`",
+      "The script reads the response, but the browser leaves the cookies out of the request"
+    ],
+    "answer": 1,
+    "explanation": "For a request with credentials the wildcard is not accepted. The server must answer with `Access-Control-Allow-Origin: https://app.example` together with `Access-Control-Allow-Credentials: true`."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this code log?\n```js\nlocalStorage.setItem('user', { name: 'Ana' });\nconsole.log(localStorage.getItem('user'));\n```",
+    "options": [
+      "`[object Object]`",
+      "`{\"name\":\"Ana\"}`",
+      "`{ name: 'Ana' }`",
+      "`null`"
+    ],
+    "answer": 0,
+    "explanation": "Web Storage keeps strings only, so the object is converted with `String()`, which gives `[object Object]`. To keep the data, it has to be saved with `JSON.stringify` and read back with `JSON.parse`."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Which of these browser stores is sent to the server automatically with matching HTTP requests?",
+    "options": [
+      "`localStorage`",
+      "`sessionStorage`",
+      "IndexedDB",
+      "Cookies"
+    ],
+    "answer": 3,
+    "explanation": "The browser attaches matching cookies to each request in the `Cookie` header. The other stores stay in the browser unless a script reads them and sends the data itself."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Which three parts of a URL make up its origin?",
+    "options": [
+      "Host, port and path",
+      "Scheme, host and path",
+      "Scheme, host and port",
+      "Host, path and query string"
+    ],
+    "answer": 2,
+    "explanation": "Two URLs have the same origin when their scheme, host and port all match. The path, query string and fragment play no part."
+  },
+  {
+    "id": 11,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this code log?\n```html\n<div id=\"a\" style=\"width: 120px; display: none\">A</div>\n<div id=\"b\" style=\"width: 120px; visibility: hidden\">B</div>\n```\n```js\nconst a = document.getElementById('a');\nconst b = document.getElementById('b');\nconsole.log(a.offsetWidth, b.offsetWidth);\n```",
+    "options": [
+      "`120 120`",
+      "`0 120`",
+      "`0 0`",
+      "`120 0`"
+    ],
+    "answer": 1,
+    "explanation": "An element with `display: none` has no layout box, so its `offsetWidth` is 0. An element with `visibility: hidden` is laid out as usual and keeps its 120 px."
+  }
+]

@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Valentina runs `git push origin --delete preview`. She also has a local branch named `preview`. What is deleted?",
+    "options": [
+      "Only the commits of `preview`; the branch name stays on the server",
+      "The branch `preview` on the server; her local branch `preview` remains",
+      "Both the server's branch and her local branch",
+      "Her local branch `preview`; the server's branch remains"
+    ],
+    "answer": 1,
+    "explanation": "`git push --delete` removes the branch on the remote. A local branch is deleted separately, with `git branch -d`."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Local `main` and the server's `main` both pointed at C in `A-B-C`. Ilse runs `git reset --hard HEAD~1` in her clone and then a plain `git push`. What happens?",
+    "options": [
+      "The push is rejected as a non-fast-forward, because her `main` (at B) is behind the server's branch (at C)",
+      "The push removes C from the server's branch",
+      "The push uploads a new commit that undoes C",
+      "The push succeeds and creates a second branch on the server for C"
+    ],
+    "answer": 0,
+    "explanation": "A normal push may only move a server branch forward to a descendant. Moving it from C back to B would drop a commit, so Git rejects it unless the push is forced."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A `git cherry-pick` stops with a conflict in `price.js`. Hye-jin fixes the file and runs `git add price.js`. Which command completes the cherry-pick?",
+    "options": [
+      "`git stash pop`",
+      "`git cherry-pick --abort`",
+      "`git cherry-pick --continue`",
+      "`git rebase --continue`"
+    ],
+    "answer": 2,
+    "explanation": "Once the conflicted files are fixed and staged, `--continue` makes the commit and carries on. `--abort` would instead cancel the cherry-pick."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "After `git fetch`, a clone with the single remote `origin` has the remote-tracking branch `origin/reports` but no local branch called `reports`. Nikhil runs `git switch reports`. What does Git do?",
+    "options": [
+      "It creates an empty branch `reports` with no commits",
+      "It fails, because `reports` must first be created with `git branch`",
+      "It creates a local branch `reports` at the same commit, sets `origin/reports` as its upstream, and switches to it",
+      "It checks out `origin/reports` in detached HEAD state"
+    ],
+    "answer": 2,
+    "explanation": "When the name matches a branch on exactly one remote and no local branch has it, `git switch` creates the local branch from the remote-tracking one and sets it to track it."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "On a shared branch `A-B-C-D-E`, commits C and D are both faulty, and D edited some of the same lines that C had edited. E touches other files only. Zainab will revert C and D one at a time. Which order avoids a conflict caused by the overlap between C and D?",
+    "options": [
+      "Revert D first, then C: each revert then starts from the state that its commit produced",
+      "Neither order: overlapping commits can only be undone with `git reset`",
+      "Either order: a revert does not look at the lines around a change",
+      "Revert C first, then D: older commits must be undone first"
+    ],
+    "answer": 0,
+    "explanation": "Undoing changes newest first unwinds them in the reverse of the order they were made. If C were reverted first, the lines it wants to restore would no longer look as C left them, because D changed them afterwards."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "```text\nA---B---C---F---G  main\n     \\\n      D---E  cart\n```\nThandiwe runs these commands, and nothing conflicts:\n```bash\ngit switch cart\ngit rebase main\ngit switch main\ngit merge cart\n```\nHow many commits does `git log main` list afterwards, and is one of them a merge commit?",
+    "options": [
+      "8 commits, one of them a merge commit",
+      "9 commits, none of them a merge commit",
+      "5 commits, none of them a merge commit",
+      "7 commits, none of them a merge commit"
+    ],
+    "answer": 3,
+    "explanation": "The rebase puts D' and E' on top of G, so `main` is now an ancestor of `cart` and the merge is a fast-forward. `main` lists A, B, C, F, G, D', E': 7 commits, and no merge commit."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Besides her edits to tracked files, Paula has a brand-new file that was never added. Which command stashes the new file along with the edits?",
+    "options": [
+      "`git stash -u`",
+      "`git stash --keep-index`",
+      "`git stash --quiet`",
+      "`git stash --staged`"
+    ],
+    "answer": 0,
+    "explanation": "`-u` (`--include-untracked`) also puts untracked files into the stash. By default only changes to tracked files are stashed."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Git merges the branch `payments` into `main` and has to create a merge commit, because both branches have new commits. How many parent commits does that merge commit record?",
+    "options": [
+      "None: a merge commit starts a new line of history",
+      "One: the previous tip of `main`",
+      "One for every commit that was on `payments`",
+      "Two: the previous tip of `main` and the tip of `payments`"
+    ],
+    "answer": 3,
+    "explanation": "A merge commit joins two lines of history, so it records both tips as parents: the commit `main` was on, and the tip of the branch merged in."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Commit H on `develop` fixes a crash. The `release` branch needs that fix, but none of the other new commits on `develop`. Which commands do that?",
+    "options": [
+      "`git switch release`, then `git rebase develop`",
+      "`git switch release`, then `git reset --hard` with the hash of H",
+      "`git switch release`, then `git merge develop`",
+      "`git switch release`, then `git cherry-pick` with the hash of H"
+    ],
+    "answer": 3,
+    "explanation": "Cherry-pick copies one chosen commit onto the current branch. Merging or rebasing onto `develop` would bring all of its new commits, and a hard reset would move `release` onto the `develop` history."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "```text\nK---L  main\n     \\\n      M---N  search\n```\nOn `main`, Arjun runs `git merge --no-ff search`. How many commits can be reached from `main` afterwards?",
+    "options": [
+      "2",
+      "5",
+      "6",
+      "4"
+    ],
+    "answer": 1,
+    "explanation": "`--no-ff` forces a merge commit even though a fast-forward was possible. `main` then reaches K, L, M, N and the new merge commit: 5 commits."
+  }
+]

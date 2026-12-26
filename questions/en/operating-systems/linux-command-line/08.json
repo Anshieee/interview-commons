@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "What does the last command print?\n```bash\necho a > f.txt\necho b >> f.txt\necho c > f.txt\ncat f.txt\n```",
+    "options": [
+      "`a` then `c`",
+      "`c`",
+      "`b` then `c`",
+      "`a`, `b` and `c` on three lines"
+    ],
+    "answer": 1,
+    "explanation": "`>>` adds to the end of a file, but `>` empties it first. The third command wipes out `a` and `b` and leaves only `c`."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "What does this print in bash?\n```bash\nsleep 300 &\nkill -9 $!\nwait $!\necho $?\n```",
+    "options": [
+      "`9`",
+      "`143`",
+      "`1`",
+      "`137`"
+    ],
+    "answer": 3,
+    "explanation": "`$!` is the process ID of the last background job. When a command is ended by signal number n, the shell reports the status 128 + n, and 128 + 9 = 137."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "What does the second command print?\n```bash\nprintf 'a\\nb\\nc' > f.txt\nwc -l < f.txt\n```",
+    "options": [
+      "`3`",
+      "`3 f.txt`",
+      "`2`",
+      "`2 f.txt`"
+    ],
+    "answer": 2,
+    "explanation": "`wc -l` counts newline characters, and `printf` wrote only two because nothing follows the `c`. The file arrives on standard input, so `wc` has no file name to print."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "`t.txt` holds six lines: `x`, `y`, `x`, `z`, `y`, `w`. What do these two commands print?\n```bash\nuniq -u t.txt | wc -l\nsort t.txt | uniq -u | wc -l\n```",
+    "options": [
+      "`2` then `2`",
+      "`6` then `2`",
+      "`6` then `4`",
+      "`4` then `2`"
+    ],
+    "answer": 1,
+    "explanation": "`uniq -u` keeps lines that have no equal neighbour. Unsorted, no two equal lines touch, so all 6 pass. Sorted, only `w` and `z` stand alone, so 2 pass."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "In an empty directory, which files exist after these two commands?\n```bash\nf=\"my notes.txt\"\ntouch $f\n```",
+    "options": [
+      "One file, `my`",
+      "One file, named `$f`",
+      "One file, `my notes.txt`",
+      "Two files, `my` and `notes.txt`"
+    ],
+    "answer": 3,
+    "explanation": "An unquoted variable is split into words at its spaces after it is expanded, so `touch` receives two arguments. Writing `touch \"$f\"` keeps the name in one piece."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "`ping` is running in the foreground of a terminal. Which signal does pressing Ctrl+C send to it?",
+    "options": [
+      "SIGINT",
+      "SIGKILL",
+      "SIGTSTP",
+      "SIGTERM"
+    ],
+    "answer": 0,
+    "explanation": "Ctrl+C makes the terminal send SIGINT, the interrupt signal, to the foreground job. By default that ends the program."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "All three directories exist. What does the final `pwd` print?\n```bash\ncd /var/log\ncd /etc\ncd /tmp\ncd -\ncd -\npwd\n```",
+    "options": [
+      "`/etc`",
+      "`/`",
+      "`/tmp`",
+      "`/var/log`"
+    ],
+    "answer": 2,
+    "explanation": "`cd -` switches to the directory you were in just before. The first one goes from `/tmp` back to `/etc`, and the second returns to `/tmp`."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "In this session, lines starting with `$` are commands. What does the last command print?\n```bash\n$ cat stock.csv\npen,120\nink,15\ntape,9\nglue,40\n$ sort -t, -k2,2n stock.csv | head -n 1\n```",
+    "options": [
+      "`ink,15`",
+      "`pen,120`",
+      "`glue,40`",
+      "`tape,9`"
+    ],
+    "answer": 3,
+    "explanation": "`-t,` splits on commas and `-k2,2n` sorts by the second field as a number, so the order is 9, 15, 40, 120 and the first line is `tape,9`. Compared as text, `120` would have come first."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "In this session, lines starting with `$` are commands. What does the last command print?\n```bash\n$ find . -type f\n./a.txt\n./docs/b.txt\n./docs/old/c.txt\n./docs/d.md\n$ find . -name '*.txt' | wc -l\n```",
+    "options": [
+      "`1`",
+      "`3`",
+      "`4`",
+      "`2`"
+    ],
+    "answer": 1,
+    "explanation": "`find` goes down through every directory below the starting point, so it reaches `a.txt`, `docs/b.txt` and `docs/old/c.txt`. `d.md` does not match the pattern."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "`n.txt` holds four lines: `10`, `9`, `100`, `25`. In what order does plain `sort n.txt` print them, top to bottom?",
+    "options": [
+      "`10`, `100`, `25`, `9`",
+      "`9`, `10`, `25`, `100`",
+      "`100`, `25`, `10`, `9`",
+      "`10`, `9`, `100`, `25`"
+    ],
+    "answer": 0,
+    "explanation": "Without `-n`, `sort` compares lines as text, character by character: `1` comes before `2`, which comes before `9`, and `10` comes before `100` because the shorter line ends first."
+  }
+]

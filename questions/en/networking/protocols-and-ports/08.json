@@ -1,0 +1,114 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A packet arrives at a server with 17 in its IPv4 Protocol field, and the transport header inside it has destination port 123. Which service on the server is this traffic for?",
+    "options": [
+      "NTP, the time service, over TCP",
+      "IMAP, the mail service, over TCP",
+      "SNMP, the management service, over UDP",
+      "NTP, the time service, over UDP"
+    ],
+    "answer": 3,
+    "explanation": "Protocol 17 is UDP, and UDP port 123 is NTP, which keeps clocks in step."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "What does a socket address consist of, so that it names one endpoint of a TCP or UDP conversation?",
+    "options": [
+      "A MAC address and a port number",
+      "A host name and a process ID",
+      "An IP address and a port number",
+      "An IP address and a sequence number"
+    ],
+    "answer": 2,
+    "explanation": "The IP address picks the host and the port number picks the application on it; together they form the socket address."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A client machine's operating system picks temporary source ports from 32,768 to 60,999. With one IP address, how many TCP connections can it hold open at the same time to one server address and port?",
+    "options": [
+      "65,536",
+      "28,231",
+      "28,232",
+      "60,999"
+    ],
+    "answer": 2,
+    "explanation": "Only the source port can differ between these connections, so the limit is the number of ports in the range: 60,999 - 32,768 + 1 = 28,232."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A web server program is already listening on TCP port 8080 on all of a host's addresses. A second, unrelated program tries to listen on the same port with default socket options. What happens?",
+    "options": [
+      "The second program takes over and the first stops receiving connections",
+      "The second program's bind fails with an 'address already in use' error",
+      "The system quietly moves the second program to port 8081",
+      "Both listen, and new connections alternate between them"
+    ],
+    "answer": 1,
+    "explanation": "By default only one socket may be bound to a given protocol, address and port, so the second bind is refused."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "On Unix-like systems a web application started by an ordinary user fails to bind port 80 with 'permission denied', yet binds port 8080 without trouble. Why?",
+    "options": [
+      "Port 80 can be used by only one host on a network",
+      "Ports below 1024 are traditionally reserved for programs with administrator rights",
+      "Port 80 is reserved for UDP services",
+      "Ordinary users may bind only even-numbered ports"
+    ],
+    "answer": 1,
+    "explanation": "The well-known ports, 0 to 1023, are privileged on Unix-like systems: binding one needs root or a special capability. Port 8080 is above that range."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "On one host a program is listening on TCP port 53. Can another socket be bound to UDP port 53 at the same time?",
+    "options": [
+      "Only after the TCP socket has been closed",
+      "No, because a port number can belong to only one transport protocol at a time",
+      "Yes, because TCP and UDP each have their own separate set of port numbers",
+      "Only if the UDP socket uses a different IP address"
+    ],
+    "answer": 2,
+    "explanation": "Port numbers are counted separately for each transport protocol, so TCP port 53 and UDP port 53 are different endpoints. DNS servers use both."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A chat server listens on one TCP port, and 250 clients are connected to it at the same moment. How many sockets does the server process hold open for this service?",
+    "options": [
+      "251",
+      "250",
+      "500",
+      "1"
+    ],
+    "answer": 0,
+    "explanation": "There is one listening socket that takes new connections, plus one connected socket for each of the 250 clients: 251."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Two hosts have one IP address each. Leaving port 0 unused, each end of a TCP connection may use any port from 1 to 65,535. How many different TCP connections between the two hosts can be told apart?",
+    "options": [
+      "4,294,967,296",
+      "65,535",
+      "131,070",
+      "4,294,836,225"
+    ],
+    "answer": 3,
+    "explanation": "With both addresses fixed, a connection is named by its pair of ports. There are 65,535 choices at each end, so 65,535 × 65,535 = 4,294,836,225 pairs."
+  }
+]

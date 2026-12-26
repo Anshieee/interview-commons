@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "An injectable query was found in a reporting page that only ever reads two tables. The page connects with a database account that may also `DROP` and `ALTER` any table. Besides fixing the query, which change most limits what a future injection could do?",
+    "options": [
+      "Connect with an account that has only `SELECT` rights on those two tables",
+      "Move the database to a different port number",
+      "Mark the session cookie `HttpOnly`",
+      "Send a `Strict-Transport-Security` header"
+    ],
+    "answer": 0,
+    "explanation": "Least privilege: an injected statement can do no more than the database account is allowed to do. The other changes do not affect what SQL the account may run."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A product page shows raw database errors such as `syntax error near \"'\"` when `id` contains a quote. The team's only change is to catch the exception and show a plain \"Something went wrong\" page; the query is still built by concatenation. What is the result?",
+    "options": [
+      "The injection remains: an attacker can still tell true conditions from false ones by how the page behaves or how long it takes",
+      "The flaw turns into cross-site scripting, because the error is no longer displayed",
+      "The injection is fixed for reading data, but not for changing it",
+      "The injection is fixed, because these attacks need the error text in order to work"
+    ],
+    "answer": 0,
+    "explanation": "Hiding errors removes a source of hints, not the flaw. Blind SQL injection reads data one yes-or-no question at a time from differences in the response or its timing, so the query still has to be parameterised."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A sign-up form stores the chosen username with a parameterised `INSERT`, so it is saved exactly as typed. A nightly job later runs the code below. Which statement is right?\n```python\nfor (username,) in conn.execute(\"SELECT username FROM users\").fetchall():\n    conn.execute(\n        \"SELECT COUNT(*) FROM logins WHERE who = '\" + username + \"'\")\n```",
+    "options": [
+      "It is safe, because the value now comes from the application's own database",
+      "It is second-order SQL injection: a stored username containing a quote changes the second query",
+      "It is stored cross-site scripting, because the payload is saved before it is used",
+      "It is safe, because the parameterised `INSERT` removed any dangerous characters"
+    ],
+    "answer": 1,
+    "explanation": "A parameterised insert stores the text unchanged, quotes included. Data read back from the database is still untrusted when it is concatenated into new SQL, so the second query needs a placeholder too."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A site decides what a user may do from the `role` value in this request. What is the flaw?\n```http\nGET /admin/users HTTP/1.1\nHost: portal.example\nCookie: sid=41c8e0; role=user\n```",
+    "options": [
+      "The `Host` header reveals the name of the site",
+      "The session id is too short to be accepted as a cookie",
+      "The request uses GET where POST is required",
+      "The client controls the `role` cookie and can change it to `admin`; the role must be looked up on the server"
+    ],
+    "answer": 3,
+    "explanation": "Anything the client sends can be edited by the client. The server should keep the role with the session or in its database and trust only that copy."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A login check builds its query like this. Someone submits the name `admin' --` with any password. In SQL, `--` starts a comment. What happens?\n```python\nquery = (\"SELECT id FROM users WHERE name = '\" + name +\n         \"' AND pw_hash = '\" + pw_hash + \"'\")\nrow = conn.execute(query).fetchone()\n```",
+    "options": [
+      "The query fails with a syntax error, so the login is refused",
+      "The hash comparison still runs, so the login fails as it normally would",
+      "The password condition is commented out, so the row for `admin` comes back without the right password",
+      "The database looks for a user whose name is literally `admin' --` and finds nobody"
+    ],
+    "answer": 2,
+    "explanation": "The text becomes `... WHERE name = 'admin' --' AND pw_hash = '...'`: the quote closes the name and everything after `--` is ignored. A bound parameter would have compared the whole input with the name column."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "This helper is meant to fetch web pages for a preview. Python's `urlopen` also understands other URL schemes. Which of these checks does it need?\n```python\nfrom urllib.request import urlopen\n\ndef fetch(url):\n    return urlopen(url, timeout=5).read()\n```",
+    "options": [
+      "That the URL ends with a file extension",
+      "That the URL contains a query string",
+      "That the scheme is `http` or `https`, so that an address such as `file:///etc/hostname` is refused",
+      "That the URL is written in lower case"
+    ],
+    "answer": 2,
+    "explanation": "`urlopen` will read a local file when given a `file:` URL, which turns a page fetcher into a way to read the server's disk. Allowing only the schemes the feature needs closes that route."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Months after this middleware was written, a developer adds the route `/admin/export` and forgets to add it to the list. Which design would have kept the new route protected?\n```js\nconst PROTECTED = [\"/admin/users\", \"/admin/billing\"];\napp.use((req, res, next) => {\n  if (PROTECTED.includes(req.path) && !req.user?.isAdmin)\n    return res.sendStatus(403);\n  next();\n});\n```",
+    "options": [
+      "Answer `404` instead of `403` for the listed paths",
+      "Deny by default: require an admin for every path under `/admin`, and list any exceptions explicitly",
+      "Move the list into an environment variable",
+      "Keep the `PROTECTED` list sorted alphabetically"
+    ],
+    "answer": 1,
+    "explanation": "A list of protected routes fails open: anything left off it is public. With deny by default, a forgotten route is refused until someone deliberately allows it."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A team adds `'unsafe-inline'` to make an old page work. What protection is lost?\n```http\nContent-Security-Policy: script-src 'self' 'unsafe-inline'\n```",
+    "options": [
+      "Cookies are now sent over plain HTTP as well",
+      "The page may now be shown inside frames on other sites",
+      "Injected inline `<script>` blocks and event-handler attributes are allowed to run again",
+      "Scripts may now be loaded from any website"
+    ],
+    "answer": 2,
+    "explanation": "Blocking inline script is what makes a policy useful against XSS, because injected markup is usually inline. `'unsafe-inline'` gives that up; a per-response nonce or a hash allows chosen inline scripts without it."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Kenji says this Java code is safe because it uses `PreparedStatement`. Is he right?\n```java\nString sql = \"SELECT * FROM accounts WHERE owner = '\" + owner + \"'\";\nPreparedStatement ps = conn.prepareStatement(sql);\nResultSet found = ps.executeQuery();\n```",
+    "options": [
+      "No: `owner` is joined into the SQL before it is prepared; it needs a `?` placeholder and `ps.setString(1, owner)`",
+      "No: the fix is to call `conn.createStatement()` instead of preparing the query",
+      "Yes: `executeQuery()` can only read data, so an injection could do no harm",
+      "Yes: any query run through `PreparedStatement` has its input escaped automatically"
+    ],
+    "answer": 0,
+    "explanation": "A prepared statement protects only the values bound to its placeholders. Here the statement that gets prepared already contains the attacker's text."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A site sends `Content-Security-Policy: script-src 'self'` and has an HTML injection flaw. It also lets users upload files, which it serves from its own origin under `/uploads/`. How can an attacker still run script, and what closes the hole?",
+    "options": [
+      "Inject an inline `<script>` block, which `'self'` allows; remove the header",
+      "Load a script from any other website, which `'self'` allows; add `'unsafe-inline'`",
+      "Inject an `onclick` attribute, which `'self'` allows; rename the uploads folder",
+      "Upload a JavaScript file and inject `<script src=\"/uploads/x.js\">`, which counts as `'self'`; serve uploads from a separate origin"
+    ],
+    "answer": 3,
+    "explanation": "`'self'` trusts every script file on the site's own origin, including files that users put there. Hosting uploads on a different origin keeps them outside what the policy trusts."
+  }
+]

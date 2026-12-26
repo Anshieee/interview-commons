@@ -1,0 +1,72 @@
+[
+  {
+    "id": 1,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is the difference between a layer 4 and a layer 7 load balancer?",
+    "explanation": "A layer 4 load balancer works at the transport level and sees only IP addresses and ports, so it forwards whole TCP connections to a backend without reading the content. That makes it very fast and able to handle any protocol, but it cannot make decisions based on the request itself. A layer 7 load balancer understands HTTP, so it can route by URL path, host name, header or cookie, for example sending slash api to one group of servers and slash images to another. It can also terminate TLS, add headers and retry a failed request on another server. The cost is more CPU per request, because it must decrypt and parse every message."
+  },
+  {
+    "id": 2,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is a VPN, and how does it work?",
+    "explanation": "A VPN, or virtual private network, creates an encrypted tunnel between your device and a VPN server, so your traffic travels across the public internet as if over a private link. Your packets are wrapped and encrypted inside other packets, sent to the VPN server, unwrapped there and forwarded to their destination. Companies use VPNs so staff working remotely can reach internal systems safely, and site-to-site VPNs join branch office networks together. To outside websites your traffic appears to come from the VPN server's address. A VPN protects data in transit, but it does not make you anonymous to the VPN provider, which can see your traffic leave the tunnel."
+  },
+  {
+    "id": 3,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is the difference between a switch and a router?",
+    "explanation": "A switch connects devices within the same local network and forwards frames using MAC addresses, working at layer 2. A router connects different networks, such as a home network and the internet, and forwards packets using IP addresses, working at layer 3. A typical home Wi-Fi box combines a router, a switch and a wireless access point in one device."
+  },
+  {
+    "id": 4,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "After you changed a domain's DNS record to a new server, some users still reach the old server hours later. Why?",
+    "explanation": "DNS answers are cached by resolvers, operating systems and browsers for as long as the record's TTL, the time to live, says. If the old record had a TTL of a day, a resolver that looked it up just before the change will keep giving the old address for up to a day. Some resolvers and applications also keep answers longer than they should. The planned way to do this is to lower the TTL to a few minutes a day or two before the move, make the change, and raise it again afterwards. During the move, keeping the old server running and forwarding traffic to the new one avoids losing users who still have the old answer."
+  },
+  {
+    "id": 5,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "A junior asks why the UDP header is only 8 bytes while the TCP header is at least 20. What would you tell them?",
+    "explanation": "The UDP header holds just four fields: source port, destination port, length and checksum, because UDP only delivers a datagram to the right application and leaves everything else to that application. TCP has to do much more, so its header carries a sequence number and an acknowledgement number for ordering and reliability, a window size for flow control, flag bits like SYN, ACK and FIN for setting up and closing connections, and room for options such as the MSS and timestamps. Those options often push the TCP header to 32 bytes in practice. For bulk transfers this overhead hardly matters, but for tiny messages, like a 20-byte game update, it is a noticeable share of every packet. That is one reason small, frequent messages are often sent over UDP."
+  },
+  {
+    "id": 6,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "A web server listens only on port 443, yet thousands of clients connect to it at the same time. How does the server tell their connections apart?",
+    "explanation": "A TCP connection is identified not by the server port alone but by four values together: the client IP, the client port, the server IP and the server port. All clients share the same server side, 443, but each one has a different client address or a different ephemeral port, so every four-tuple is unique. When a packet arrives, the kernel looks up this tuple to find the right connection and its socket. The listening socket only handles new handshakes, and each call to accept returns a new socket for one particular connection. So the limit on how many clients a server can hold comes from memory, file descriptors and CPU, not from running out of ports on the server."
+  },
+  {
+    "id": 7,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is the difference between a collision domain and a broadcast domain?",
+    "explanation": "A collision domain is the part of a network where two devices sending at the same moment can corrupt each other's frames, while a broadcast domain is the set of devices that all receive a broadcast sent by any one of them. A hub puts every port in one collision domain, whereas a switch gives each port its own collision domain. A switch still forwards broadcasts out of every port, so all its ports stay in one broadcast domain. Only a router or a VLAN boundary splits broadcast domains, which is why large flat networks are divided to keep broadcast traffic under control."
+  },
+  {
+    "id": 8,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "What is a port number, and why is it needed when we already have IP addresses?",
+    "explanation": "An IP address identifies a machine on a network, while a port number identifies a particular service or program on that machine. One server may run a web server, a mail server and a database at once, and the port tells the operating system which program should receive each incoming packet. Well-known examples are port 80 for HTTP, 443 for HTTPS and 22 for SSH."
+  },
+  {
+    "id": 9,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Explain the TCP three-way handshake.",
+    "explanation": "Before data is sent, TCP sets up a connection in three steps. The client sends a SYN with its starting sequence number, the server replies with a SYN-ACK that acknowledges it and gives the server's own sequence number, and the client sends an ACK. After this both sides know the other is reachable and have agreed starting sequence numbers, which TCP uses to order data and detect loss."
+  },
+  {
+    "id": 10,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "How does DNS-based load balancing work, and what are its limits?",
+    "explanation": "The DNS server returns several IP addresses for one name, or returns different addresses to different clients, so users are spread over several servers or data centres. It needs no extra hardware and can send users to the region nearest to them. The main limit is caching: resolvers and browsers keep the answer for the TTL, and some keep it longer, so when a server dies, clients may keep trying the dead address for minutes. DNS also knows nothing about how loaded each server is. That is why DNS is usually used to pick a region or a load balancer, and a real load balancer with health checks spreads traffic inside it."
+  }
+]

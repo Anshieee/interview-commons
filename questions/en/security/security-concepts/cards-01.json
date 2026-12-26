@@ -1,0 +1,72 @@
+[
+  {
+    "id": 1,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "An app must store customers' card or bank account numbers to charge them later. Compare tokenisation with encrypting the numbers in your own database.",
+    "explanation": "If you encrypt the numbers yourself, the real numbers still live in your database, and anyone who gets the database plus the key, which often sits on the same servers, gets everything; your whole system also falls under strict compliance rules. With tokenisation, the real number is sent to a specialised vault, usually the payment provider, and your app stores only a random token that is useless anywhere else. To charge the customer, you send the token to the provider, which maps it back to the real number inside its own secure system. This greatly shrinks what an attacker can steal from you and the scope of audits. The trade-off is dependence on the provider and less freedom, for example switching providers can require moving tokens. For a small team tokenisation through the payment provider is almost always the right choice."
+  },
+  {
+    "id": 2,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Explain session fixation to a junior developer and why an app should issue a new session ID at login.",
+    "explanation": "In session fixation, the attacker gets a valid session ID from your site before logging in, then tricks the victim into using that same ID, for example through a crafted link on a site that accepts session IDs from the URL. The victim logs in, and if the server simply marks the existing session as logged in, the attacker's copy of the ID is now logged in too. The fix is to throw away the old session and create a new random ID whenever the user's privilege changes, especially at login and when switching to an admin role. Most frameworks have a single call for this, such as regenerating the session. It is also why session IDs should only come from cookies, never from URL parameters."
+  },
+  {
+    "id": 3,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Antivirus and intrusion detection tools use signature-based or anomaly-based detection. How do they compare?",
+    "explanation": "Signature-based detection compares files or traffic against a database of known bad patterns, such as the hash of a known malware file or a byte sequence used by an exploit. It is precise, with few false alarms, but it misses brand-new attacks and slightly modified malware until the vendor adds a new signature. Anomaly-based detection learns what normal behaviour looks like, for example a server that usually sends 1 GB a day, and alerts when something differs, such as 50 GB at three in the morning. It can catch unknown attacks, but it produces more false positives, and it needs time to learn a baseline that is not already compromised. Good security tools combine both, using signatures for known threats and anomalies for the unknown."
+  },
+  {
+    "id": 4,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Your order URLs look like /orders/1042, and a competitor can tell how many orders you get each day. Should you switch to random IDs, and what does that cost?",
+    "explanation": "Sequential IDs leak business information, such as order volume, and make it easy to guess other valid IDs, so using a random public ID such as a UUID is reasonable. It is not a replacement for authorization, though: every request must still check that the order belongs to the caller, because a guessed or leaked ID must never be enough to read data. The cost of random UUIDs as a primary key is a larger index and random inserts that spread across the B-tree and slow down writes on big tables. A common compromise is to keep an internal integer primary key and add a separate random public ID with its own unique index, or to use time-ordered IDs such as UUIDv7. That gives unguessable URLs without hurting insert performance much."
+  },
+  {
+    "id": 5,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "After you install a new TLS certificate, your site works in desktop browsers, but the Android app and a curl script fail with certificate errors. What would you check?",
+    "explanation": "The most likely cause is that the server sends only its own certificate without the intermediate certificate that links it to a trusted root. Desktop browsers often hide this mistake because they have cached the intermediate or can fetch it themselves, but many other clients cannot. I would check the full chain with openssl s_client or an online TLS checker and then configure the server with the full chain file, not just the leaf certificate. Other things to check are that the certificate covers the exact host name, including any subdomain, and that the client's clock is correct. To avoid surprises, certificate renewal should be automated and expiry should be monitored with alerts."
+  },
+  {
+    "id": 6,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "What is the alg none attack on JWTs, and how should a server validate a token correctly?",
+    "explanation": "A JWT header contains an alg field that names the signing algorithm, and early libraries trusted that field. An attacker could change it to none, remove the signature and edit the payload, and a careless library would accept the token as valid. A related trick switches RS256 to HS256: the attacker signs the token with HMAC using the server's public key as the secret, and a careless server then verifies it with that same public key, so the forged token passes. The fix is that the server must decide which algorithm and key it expects and never let the token choose. It should also check the expiry, the issuer and the audience claims, because a correctly signed token meant for another service should still be rejected."
+  },
+  {
+    "id": 7,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Compare the synchronizer token pattern with the double-submit cookie pattern for CSRF protection.",
+    "explanation": "In the synchronizer token pattern, the server stores a random CSRF token in the user's server-side session and puts it in each form, and on every state-changing request it checks that the submitted token matches the stored one. It is strong and simple when you already have server sessions, but it needs session storage. In the double-submit pattern, the server sets the token in a cookie and the page copies it into a header or form field, and the server only checks that the two values are equal, so no server state is needed. Its weakness is that an attacker who can set cookies on your domain, for example through a vulnerable subdomain, can plant matching values, so the token should be signed and tied to the session. Both are usually combined today with SameSite cookies as an extra layer."
+  },
+  {
+    "id": 8,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "When you request a TLS certificate, you can choose an RSA key or an ECDSA key. Which would you choose and why?",
+    "explanation": "An ECDSA key on the P-256 curve gives security comparable to an RSA key of about 3072 bits while being only 256 bits long. That makes ECDSA certificates and signatures much smaller, which shortens the handshake, and signing is faster on the server, which helps a busy site. RSA is still the most widely supported, and very old clients, some embedded devices and legacy payment terminals may understand only RSA. So for a modern website I would choose ECDSA, and if I must support old clients I would install both certificates and let the server pick per client, which most servers like nginx can do. RSA keys below 2048 bits should never be used today."
+  },
+  {
+    "id": 9,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "Why is a passkey resistant to phishing when a one-time code from an authenticator app is not?",
+    "explanation": "With a one-time code, the user reads six digits and types them in, and the code does not know which website it is being typed into. A fake login page can pass the password and the code on to the real site within the code's thirty-second lifetime and take over the session. A passkey works differently: the device holds a private key created for one specific domain, and during login the browser tells the device which domain is asking. A phishing site on a look-alike domain gets no signature for the real domain, and the user has nothing to copy across. Since the server stores only the public key, a database leak also exposes nothing that can be used to log in."
+  },
+  {
+    "id": 10,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Compare role-based access control with attribute-based access control. When does RBAC stop being enough?",
+    "explanation": "In role-based access control you give users roles such as teacher, student or admin, and each role has a fixed set of permissions; it is simple to understand and audit. Attribute-based access control decides each request from attributes of the user, the resource and the context, such as allow a teacher to edit marks only for classes they teach and only before the result date. RBAC stops being enough when rules depend on ownership or context, because you end up creating a separate role for every combination, which is called role explosion. ABAC handles those rules naturally but is harder to test and to explain when someone asks why they were denied. Many real systems combine them: roles for broad permissions, plus ownership or attribute checks in the code for specific records."
+  }
+]

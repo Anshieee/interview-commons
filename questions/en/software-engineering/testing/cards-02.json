@@ -1,0 +1,72 @@
+[
+  {
+    "id": 1,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Your team's unit tests mock every collaborator and verify each exact call, and now almost every refactoring breaks dozens of tests even when behaviour has not changed. What is wrong?",
+    "explanation": "The tests check how the code does its job rather than what result it produces, so they are tied to the current implementation. When a method is renamed, calls are reordered or two calls are merged, the tests fail although users would see no difference, and the team learns to distrust them. I would test through the public behaviour and assert on outcomes, such as the returned value or the saved state, and use simple fakes, like an in-memory repository, instead of strict mocks. Mocks are still the right tool at real boundaries where the call itself is the behaviour, such as checking that an email was sent or a payment was requested. A good test should fail when behaviour breaks and keep passing when only the internals change."
+  },
+  {
+    "id": 2,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is snapshot testing, and what are its pitfalls?",
+    "explanation": "Snapshot testing saves the output of a component or function, such as rendered HTML or a JSON response, to a file the first time it runs, and later runs compare the new output with that saved snapshot. It is quick to write and catches unexpected changes in large outputs. The pitfall is that when a snapshot fails, developers often just accept the new output without reading it, so a real bug gets approved. Large snapshots are also hard to review and break on harmless changes like a new CSS class. Snapshots work best when they are small and reviewed carefully in pull requests."
+  },
+  {
+    "id": 3,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "How do you dry-run your code on an example during an interview?",
+    "explanation": "I pick a small input, often four or five elements, that still exercises the interesting case rather than the trivial one. Then I walk through the code line by line and write down the value of each important variable after each iteration, like a small table. I do not read the code as I meant to write it; I follow exactly what is written, because that is how bugs are caught. At the end I compare the result with the answer I worked out by hand earlier. After the normal example, I quickly run one edge case such as an empty input through the same code."
+  },
+  {
+    "id": 4,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Compare the testing pyramid with the testing trophy. Where would you put most of your testing effort?",
+    "explanation": "The testing pyramid says to write many fast unit tests, fewer integration tests and only a handful of end-to-end tests, because lower tests are cheaper to run and point straight at the broken function. The testing trophy, popular for web front ends, puts most of the effort into integration tests, arguing that they check how pieces really work together while still running reasonably fast. Both agree that end-to-end tests should be few and that static checks such as type checking and linting catch a whole class of bugs for free. The right shape depends on where the risk is: a pricing engine full of calculations deserves many unit tests, while a form-heavy web app breaks mostly at the seams between components and the API. I would look at where past bugs actually came from and add tests at that level."
+  },
+  {
+    "id": 5,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "When is manual exploratory testing better than automated tests, and when is it a waste of time?",
+    "explanation": "Exploratory testing means a person uses the software freely, trying unusual inputs and paths and noticing anything that feels wrong, while designing the next test from what they just saw. It is good at finding problems nobody thought to script, such as a confusing screen, a layout that breaks on a small phone, or a strange sequence of clicks that loses data. It is also the right first step for a brand-new feature whose behaviour is still changing. It is a waste when the same checks are repeated by hand before every release, such as logging in and placing an order, because a script does that faster and never gets bored. A good balance is to automate the checks that repeat and spend human time exploring what changed."
+  },
+  {
+    "id": 6,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is an end-to-end test, and why do teams usually keep only a few of them?",
+    "explanation": "An end-to-end test drives the whole application the way a user would, for example opening the browser, logging in, adding an item to the cart and checking out, with the real front end, back end and database. It gives the strongest confidence that the parts work together. However, such tests are slow, need a full environment, and break easily for reasons unrelated to the feature, such as a changed button label or a slow page. So teams cover the main user journeys with a few end-to-end tests and push most checks down to faster unit and integration tests."
+  },
+  {
+    "id": 7,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "What is regression testing?",
+    "explanation": "Regression testing means re-running existing tests after a change to make sure that features which used to work still work. A regression is a bug introduced into something that was previously correct, often in a part of the system the developer did not mean to touch. Because running everything by hand is slow, regression suites are usually automated and run on every change in the CI pipeline. A good habit is to add a new test for every bug you fix, so that the same bug cannot quietly return."
+  },
+  {
+    "id": 8,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Do you prefer test-driven development, or writing the tests after the code? When does each work better?",
+    "explanation": "In test-driven development you write a small failing test, make it pass with the simplest code, then clean up, and repeat. Its main benefit is design pressure: code that must be tested first ends up with small functions and clear inputs and outputs, and every line has a test from the start. It works best when the requirements are clear, such as a tax calculation or a parser with known rules. When you are exploring, for example trying out a new library or building a prototype whose shape keeps changing, writing tests first can waste effort, so writing them once the design settles is reasonable. The real risk with tests-after is that they never get written, or that they only confirm what the code already does instead of what it should do."
+  },
+  {
+    "id": 9,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "How do design choices such as calling new inside methods or using static methods make code hard to unit test?",
+    "explanation": "If a method creates its own collaborators with new, for example new SmtpEmailSender() inside placeOrder, a unit test cannot replace that sender with a fake, so every test of placeOrder really tries to send an email. Static methods and global singletons have the same effect, because a call like Database.query is wired at compile time and cannot be swapped without special tools. The place where you can substitute behaviour in a test is called a seam, and passing dependencies in through the constructor creates one cleanly. Time and randomness are classic hidden dependencies too, so passing in a clock makes a test for 'expires after 30 days' fast and repeatable. In short, code that is easy to test is usually code with explicit, replaceable dependencies."
+  },
+  {
+    "id": 10,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What are equivalence partitioning and boundary value analysis?",
+    "explanation": "Both are ways to choose a small but effective set of test inputs. Equivalence partitioning divides the possible inputs into groups that the program should treat the same way, and tests one value from each group. Boundary value analysis then tests the values at and just around the edges of those groups, because off-by-one mistakes cluster there. For an age field that accepts 18 to 60, you would test one value inside, one below and one above, plus 17, 18, 60 and 61."
+  }
+]

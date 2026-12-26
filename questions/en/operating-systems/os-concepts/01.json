@@ -1,0 +1,156 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Four processes each need at most 3 units of one resource type. What is the fewest number of units the system must have so that deadlock can never occur?",
+    "options": [
+      "8",
+      "12",
+      "9",
+      "4"
+    ],
+    "answer": 2,
+    "explanation": "In the worst case each process holds 2 units and waits for one more, using 4 × 2 = 8 units; one extra unit lets some process finish and free its units, so 9 are enough."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "With 3 frames and FIFO page replacement, how many page faults does the reference string 1, 2, 3, 4, 1, 2, 5, 1, 2, 3 cause?",
+    "options": [
+      "7",
+      "8",
+      "9",
+      "10"
+    ],
+    "answer": 1,
+    "explanation": "The first four pages all fault, then 1, 2 and 5 fault as the oldest pages leave, 1 and 2 hit, and 3 faults: 8 faults."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Processes P1, P2 and P3 arrive at time 0 in that order, needing 4, 6 and 2 ms of CPU time. Under round robin with a 3 ms quantum, what is their average turnaround time?",
+    "options": [
+      "About 9.67 ms",
+      "8 ms",
+      "10 ms",
+      "12 ms"
+    ],
+    "answer": 0,
+    "explanation": "Order: P1 0-3, P2 3-6, P3 6-8 (done), P1 8-9 (done), P2 9-12 (done). Turnaround times 9, 12 and 8 average 29/3 ≈ 9.67 ms."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A low-priority job keeps losing the CPU to newer high-priority jobs and never runs. Which technique fixes this by slowly raising the priority of jobs that have waited long?",
+    "options": [
+      "Aging",
+      "Spooling",
+      "Paging",
+      "Swapping"
+    ],
+    "answer": 0,
+    "explanation": "Aging increases a waiting job's priority over time, so it is eventually scheduled and starvation ends."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A program owns 4 frames, initially free, managed by LRU. It touches pages in the order 2, 5, 2, 7, 5, 2, 7, 5. Count the faults.",
+    "options": [
+      "5",
+      "3",
+      "4",
+      "8"
+    ],
+    "answer": 1,
+    "explanation": "Only three different pages (2, 5 and 7) are used and they all fit in 4 frames, so the only faults are their first uses: 3."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A program calls fork() three times in a row, and every process carries on to the next call. How many processes exist at the end, counting the original?",
+    "options": [
+      "3",
+      "4",
+      "8",
+      "6"
+    ],
+    "answer": 2,
+    "explanation": "Each fork() doubles the number of running processes, so three calls give $2^3 = 8$ processes."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A telecom billing server spends most of its time swapping pages in and out, and real work almost stops. What is this called?",
+    "options": [
+      "Thrashing",
+      "Spooling",
+      "Caching",
+      "Fragmentation"
+    ],
+    "answer": 0,
+    "explanation": "Thrashing happens when processes keep page-faulting because there are too few frames, so paging takes over the CPU."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "The core part of an operating system, which stays in main memory and manages the CPU, memory and devices, is called the",
+    "options": [
+      "shell",
+      "compiler",
+      "kernel",
+      "BIOS"
+    ],
+    "answer": 2,
+    "explanation": "The kernel is the resident core of the OS; the shell is only the interface through which users give commands."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Clerk A holds the ledger and waits for the stamp; clerk B holds the stamp and waits for the ledger. Neither gives up what it holds. What is this situation called in operating systems?",
+    "options": [
+      "Thrashing",
+      "Paging",
+      "Starvation",
+      "Deadlock"
+    ],
+    "answer": 3,
+    "explanation": "Each holds one resource and waits forever for the other's: a circular wait, which is deadlock."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A TLB lookup takes 10 ns and one memory access takes 100 ns. With a TLB hit ratio of 0.8 and a one-level page table, what is the effective memory access time?",
+    "options": [
+      "110 ns",
+      "130 ns",
+      "120 ns",
+      "210 ns"
+    ],
+    "answer": 1,
+    "explanation": "A hit costs 10 + 100 = 110 ns; a miss also reads the page table, 10 + 100 + 100 = 210 ns. Average = 0.8 × 110 + 0.2 × 210 = 88 + 42 = 130 ns."
+  },
+  {
+    "id": 11,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Processes P1, P2 and P3 arrive at time 0 in that order, needing 10, 5 and 3 ms of CPU time. They are run by round-robin scheduling with a time quantum of 4 ms. At what time does P2 finish?",
+    "options": [
+      "18 ms",
+      "12 ms",
+      "13 ms",
+      "16 ms"
+    ],
+    "answer": 3,
+    "explanation": "Order: P1 0-4, P2 4-8, P3 8-11 (done), P1 11-15, P2 15-16 (done), P1 16-18. So P2 finishes at 16 ms."
+  }
+]

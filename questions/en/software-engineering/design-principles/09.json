@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Refactoring changes the structure of a program without changing its observable behaviour. Which commit is therefore NOT a pure refactoring?",
+    "options": [
+      "Replacing a temporary variable by the expression it holds",
+      "Renaming `calc` to `monthly_interest` and updating every caller",
+      "Moving ten lines into a new private method and calling it",
+      "Changing `<` to `<=` in a loop to fix an off-by-one bug while renaming its variables"
+    ],
+    "answer": 3,
+    "explanation": "Fixing a bug changes what the program does, so that commit mixes a behaviour change into a tidy-up. The other three leave every result the same."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Hana extracted `discounted` and says `price_after` is a pure refactoring of `price_before`. For which arguments `(qty, unit)` do the two functions return different results?\n```python\ndef price_before(qty, unit):\n    total = qty * unit\n    if total > 100:\n        total = total * 0.9\n    return total\n\ndef discounted(total):\n    if total >= 100:\n        return total * 0.9\n    return total\n\ndef price_after(qty, unit):\n    return discounted(qty * unit)\n```",
+    "options": [
+      "`(5, 25)`",
+      "`(3, 25)`",
+      "`(10, 10.5)`",
+      "`(4, 25)`"
+    ],
+    "answer": 3,
+    "explanation": "The test changed from `>` to `>=`, so only a total of exactly 100 is treated differently: $4 \\times 25 = 100$ gives 100 before and 90.0 after. Totals of 125, 75 and 105 fall on the same side of both tests."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Which of these is NOT a side effect of a function?",
+    "options": [
+      "Appending to a list that was passed to it",
+      "Changing a module-level variable",
+      "Returning a new list built from its arguments",
+      "Writing a line to a log file"
+    ],
+    "answer": 2,
+    "explanation": "A side effect is any change that can be seen outside the function apart from its return value. Building and returning a fresh value changes nothing that already existed."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Callers of a cache module write `cache._table[key][2]` to read an entry's expiry time. When the module's author changes how entries are laid out, forty call sites break. Which principle did the callers ignore?",
+    "options": [
+      "Don't repeat yourself",
+      "YAGNI",
+      "Information hiding (encapsulation)",
+      "Liskov substitution principle"
+    ],
+    "answer": 2,
+    "explanation": "A module should expose a small stable interface, such as `cache.expiry(key)`, and keep its data layout to itself. Callers that depend on the layout break whenever it changes."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "By the Law of Demeter, a method may call methods of its own object, of its parameters, of objects it creates and of its object's own fields. Inside the method `checkout(self, payment)` of a class `Cart`, which line breaks the rule?",
+    "options": [
+      "`payment.charge(amount)`",
+      "`payment.account.bank.transfer(amount)`",
+      "`Receipt(amount).print()`",
+      "`self.total()`"
+    ],
+    "answer": 1,
+    "explanation": "`payment` is a parameter, but `payment.account.bank` is a stranger reached through two other objects. The other three lines call the cart itself, a parameter, and an object the method has just created."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A caller prints `cart.getTotal()` twice and sees 0 the second time. Which principle does `getTotal` break?\n```java\nclass Cart {\n    private final List<Item> items = new ArrayList<>();\n\n    int getTotal() {\n        int sum = 0;\n        for (Item i : items) sum += i.price;\n        items.clear();          // empties the cart\n        return sum;\n    }\n}\n```",
+    "options": [
+      "Composition over inheritance",
+      "Don't repeat yourself",
+      "Interface segregation principle",
+      "Principle of least astonishment"
+    ],
+    "answer": 3,
+    "explanation": "A method named like a getter is expected only to report a value. Emptying the cart as a hidden side effect surprises every caller, so the clearing belongs in a separate, clearly named method."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A 70-line function contains a 12-line block under the comment `# work out the late fee`. The block reads two local variables and produces one value. Which refactoring fits?",
+    "options": [
+      "Inline Function",
+      "Extract Function: move the block into `late_fee(...)` and call it",
+      "Hide Delegate",
+      "Pull Up Method"
+    ],
+    "answer": 1,
+    "explanation": "A block that needs a comment to say what it does is asking to be a function with that name. The two variables become parameters and the value becomes the result."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Kofi needs to store three fixed settings for a script. He drafts a `SettingsProviderStrategyFactory` made of four classes; a colleague replaces it with one small dictionary that does the same job. Which principle backs the colleague?",
+    "options": [
+      "KISS (keep it simple)",
+      "Interface segregation principle",
+      "Dependency inversion principle",
+      "Liskov substitution principle"
+    ],
+    "answer": 0,
+    "explanation": "KISS favours the simplest design that does the job. Four classes for three constants add reading and upkeep cost without adding any ability."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Three different teams ask for changes to this class: accounting changes how the total is worked out, design changes the page layout, and operations changes how mail is delivered. Which principle does the class break?\n```python\nclass Report:\n    def __init__(self, rows):\n        self.rows = rows\n\n    def total(self):\n        return sum(r.amount for r in self.rows)\n\n    def to_html(self):\n        items = \"\".join(f\"<li>{r.amount}</li>\" for r in self.rows)\n        return \"<ul>\" + items + \"</ul>\"\n\n    def email_to(self, address):\n        smtp_send(address, self.to_html())\n```",
+    "options": [
+      "Interface segregation principle",
+      "Liskov substitution principle",
+      "Single responsibility principle",
+      "Law of Demeter"
+    ],
+    "answer": 2,
+    "explanation": "The class has three separate reasons to change (calculation, presentation and delivery), each driven by a different group of people. The single responsibility principle asks for one such reason per class."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Following KISS, which one-line body gives the same result as this function for every integer `n`?\n```python\ndef is_even(n):\n    if (n % 2 == 0) is True:\n        return True\n    else:\n        return False\n```",
+    "options": [
+      "`return n % 2 == 0`",
+      "`return n // 2 == 0`",
+      "`return n % 2`",
+      "`return bool(n % 2)`"
+    ],
+    "answer": 0,
+    "explanation": "The comparison `n % 2 == 0` is already `True` or `False`, so it can be returned as it stands. `n % 2` and `bool(n % 2)` are truthy for odd numbers, and `n // 2 == 0` tests something else."
+  }
+]

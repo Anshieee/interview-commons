@@ -1,0 +1,72 @@
+[
+  {
+    "id": 1,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "A dashboard must show new orders within a few seconds. Would you use short polling or long polling, and what does each cost?",
+    "explanation": "With short polling the browser asks the server every few seconds whether anything is new, and most of those requests come back empty. It is very simple and works through any proxy, but with 10,000 open dashboards polling every 3 seconds you serve over 3,000 mostly useless requests a second. With long polling the server holds each request open until there is news or a timeout of about 30 seconds, then the client immediately asks again. That gives updates almost at once and far fewer empty replies, but the server now keeps many open connections, so it needs an event-driven server rather than one thread per request. For a small internal dashboard short polling is fine; for many users who need fast updates, long polling or a push channel is the better choice."
+  },
+  {
+    "id": 2,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "How would you generate unique IDs for records when many servers insert data at the same time?",
+    "explanation": "A single auto-increment column works with one database, but with several databases or shards they would hand out the same numbers, and a central counter becomes a bottleneck. One option is a random UUID (version 4), a 128-bit value with 122 random bits that any server can create without coordination, although random IDs are large and scatter inserts across a B-tree index, which slows writes. Another is a Snowflake-style ID: a 64-bit number made of a timestamp, a machine number and a per-machine sequence, so IDs are unique, roughly time ordered and index friendly. Its weakness is that it depends on clocks, so a clock moving backwards must be handled. Newer formats such as UUID version 7 also put the timestamp first for the same reason."
+  },
+  {
+    "id": 3,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is a circuit breaker in a service that calls other services?",
+    "explanation": "A circuit breaker wraps calls to a dependency and counts failures. While things are normal it is closed and calls pass through. When the failure rate crosses a threshold, it opens, and for a while calls fail immediately or return a fallback instead of waiting on a service that is clearly down. After a cool-down it goes half-open and lets a few test calls through; if they succeed it closes again, otherwise it reopens. This protects the caller from tying up all its threads waiting on timeouts and gives the failing service room to recover."
+  },
+  {
+    "id": 4,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Should uploaded images be stored in the database as BLOBs or in object storage such as S3? Explain the trade-off.",
+    "explanation": "Storing images as BLOBs keeps everything in one place with one backup and one transaction, which sounds neat for a small project. But it makes the database large and slow to back up, uses its memory and connections to stream big files, and makes database storage much more expensive per gigabyte. Object storage is built for large files, is cheap, scales almost without limit and can serve files straight to users or through a CDN. The usual design is to store the file in object storage and keep only its key, size and type in a database row. The cost is that the file and the row can get out of step, for example an upload that succeeds while the row insert fails, so you need cleanup for orphaned files."
+  },
+  {
+    "id": 5,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "How would you count page views for popular articles without overloading the database?",
+    "explanation": "The simple approach runs UPDATE articles SET views = views + 1 on every view, but a popular article then gets thousands of writes a second to one row, and they all fight for the same row lock. A better approach increments a counter in Redis, which is fast and atomic, and a background job copies the totals to the database every minute. Another is for each app server to count in memory and send its totals in one batch every few seconds. The cost is that the stored number lags slightly behind and a crash may lose a few seconds of counts, which is acceptable for view counts. For something exact like stock or payments you would not use this shortcut."
+  },
+  {
+    "id": 6,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "After a five-minute outage, your API servers come back up and immediately fall over again, several times in a row. What might be causing this, and how do you break the cycle?",
+    "explanation": "While the service was down, clients kept retrying and queues filled up, so when it returns it faces all the normal traffic plus a flood of retries at the same instant, and cold caches make each request more expensive than usual. To break the cycle, clients should retry with exponential backoff and random jitter, so the retries spread out over time instead of arriving together. On the server side, load shedding helps: reject extra requests quickly with 503 and a Retry-After header instead of trying to serve all of them slowly. Bringing traffic back gradually, warming caches, and using a circuit breaker in callers also help. The goal is that a recovering system gets a manageable load instead of the worst possible spike."
+  },
+  {
+    "id": 7,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "Why do engineers look at p99 latency instead of only the average, and why does it matter more when one page calls many services?",
+    "explanation": "The average hides the slow requests; a service can average 50 milliseconds while one request in a hundred takes two seconds, and those users have a bad experience. The p99 is the time within which 99 percent of requests finish, so it describes the slow tail directly. The tail matters even more with fan-out: if a page needs answers from 100 backend calls and each call has a one percent chance of being slow, the chance that at least one is slow is about 1 minus 0.99 to the power 100, which is about 63 percent. So most page loads end up waiting for some slow call. That is why designs use timeouts, sending a backup request after a delay, and keeping fan-out small."
+  },
+  {
+    "id": 8,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "How is a log-based system such as Kafka different from a traditional message queue?",
+    "explanation": "A traditional queue usually deletes a message once a consumer acknowledges it, and the broker tracks the state of each message. A log-based system appends messages to a partitioned log on disk and keeps them for a configured time, such as seven days, whether or not anyone has read them. Each consumer group simply remembers its offset, the position it has read up to, so many groups can read the same data independently. This allows replaying old events after a bug fix and adding a new consumer that reads history from the start. Order is guaranteed within a partition, and parallelism is limited by the number of partitions."
+  },
+  {
+    "id": 9,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Compare LRU and LFU cache eviction. When would each work better?",
+    "explanation": "When the cache is full, LRU evicts the item that has not been used for the longest time, while LFU evicts the item that has been used the fewest times. LRU adapts quickly to change, so it suits workloads where recent items are likely to be used again, such as recent news or user sessions. Its weakness is that one big scan of rarely used items can push out the truly popular ones. LFU protects items that are popular over a long time, but an item that was popular yesterday can keep its high count and sit in the cache uselessly, so practical LFU versions decay the counts over time. Many real caches use approximations of these to save memory and CPU."
+  },
+  {
+    "id": 10,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "A worker takes a job from a message queue and crashes halfway through. How does the queue make sure the job is not lost?",
+    "explanation": "Good queues do not delete a message when it is handed out; they wait for the worker to acknowledge it after finishing. While the worker holds the message, it is hidden from other workers for a visibility timeout or kept as unacknowledged on that connection. If the worker crashes, or the timeout passes without an acknowledgement, the queue makes the message available again and another worker processes it. The consequence is that a job can run twice, for example if the worker finished the work but crashed just before acknowledging. So the job itself must be safe to repeat."
+  }
+]

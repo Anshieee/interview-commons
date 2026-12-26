@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "The inner loop runs only when `i` is a power of 2. How does the running time of `bursts(n)` grow?\n```python\ndef bursts(n):\n    count = 0\n    for i in range(1, n + 1):\n        if (i & (i - 1)) == 0:        # true only for 1, 2, 4, 8, ...\n            for j in range(i):\n                count += 1\n    return count\n```",
+    "options": [
+      "$\\Theta(n^2)$",
+      "$\\Theta(n)$",
+      "$\\Theta(\\log n)$",
+      "$\\Theta(n \\log n)$"
+    ],
+    "answer": 1,
+    "explanation": "The outer loop takes n steps. The inner loop runs for i = 1, 2, 4, 8, ... only, and those add up to less than 2n, so the whole function is linear."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "This program imitates a dynamic array that doubles its capacity when an append finds it full. `worst` records the largest number of items copied by any one append. What is printed after 1,000 appends?\n```python\ncap, size, worst = 1, 0, 0\nfor _ in range(1000):\n    if size == cap:\n        worst = max(worst, size)\n        cap *= 2\n    size += 1\nprint(worst)\n```",
+    "options": [
+      "1023",
+      "256",
+      "1000",
+      "512"
+    ],
+    "answer": 3,
+    "explanation": "Copies happen when the array is full with 1, 2, 4, ..., 512 items. The last growth within 1,000 appends is at the 513th append, which copies 512 items."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Two counters move towards each other. What does this program print?\n```python\nlow, high, steps = 0, 100, 0\nwhile low < high:\n    low += 3\n    high -= 2\n    steps += 1\nprint(steps)\n```",
+    "options": [
+      "20",
+      "34",
+      "50",
+      "19"
+    ],
+    "answer": 0,
+    "explanation": "The gap starts at 100 and shrinks by 3 + 2 = 5 on every pass, so it closes after 100 / 5 = 20 passes."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Three loops are nested in this JavaScript function. What is the tightest bound on the running time of `scan(n)`?\n```js\nfunction scan(n) {\n  let ops = 0;\n  for (let i = 0; i < n; i++) {\n    for (let j = 0; j < n; j++) {\n      if (i === j) {\n        for (let k = 0; k < n; k++) {\n          ops++;\n        }\n      }\n    }\n  }\n  return ops;\n}\n```",
+    "options": [
+      "$O(n^3)$",
+      "$O(n)$",
+      "$O(n^2)$",
+      "$O(n^2 \\log n)$"
+    ],
+    "answer": 2,
+    "explanation": "The test `i === j` is made $n^2$ times but succeeds only n times, and each success costs n more steps. That is $n^2 + n \\cdot n = 2n^2$ steps, which is $O(n^2)$."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "`paths` counts the routes across a grid without storing any results. What is printed?\n```python\ncalls = 0\n\ndef paths(r, c):\n    global calls\n    calls += 1\n    if r == 0 or c == 0:\n        return 1\n    return paths(r - 1, c) + paths(r, c - 1)\n\nprint(paths(3, 3), calls)\n```",
+    "options": [
+      "20 20",
+      "20 39",
+      "6 39",
+      "20 64"
+    ],
+    "answer": 1,
+    "explanation": "There are 20 routes. Each of the 20 ends in a call that returns 1, and joining 20 results by twos needs 19 calls that add, so 20 + 19 = 39 calls are made."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "This binary search hands a slice to each recursive call, and slicing a Python list copies the selected elements. What is its worst-case running time on a sorted list of n values?\n```python\ndef contains(xs, key):\n    if not xs:\n        return False\n    mid = len(xs) // 2\n    if xs[mid] == key:\n        return True\n    if xs[mid] < key:\n        return contains(xs[mid + 1:], key)\n    return contains(xs[:mid], key)\n```",
+    "options": [
+      "$\\Theta(n^2)$",
+      "$\\Theta(n)$",
+      "$\\Theta(\\log n)$",
+      "$\\Theta(n \\log n)$"
+    ],
+    "answer": 1,
+    "explanation": "The copies have about n/2, n/4, n/8, ... elements, which add up to just under n. That copying outweighs the $\\log_2 n$ comparisons, so the time is linear."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "`out.insert(0, x)` puts `x` at the front of a Python list by moving every element already there one place along. What is the running time of `flipped` on n items?\n```python\ndef flipped(xs):\n    out = []\n    for x in xs:\n        out.insert(0, x)\n    return out\n```",
+    "options": [
+      "$\\Theta(n \\log n)$",
+      "$\\Theta(n)$",
+      "$\\Theta(2^n)$",
+      "$\\Theta(n^2)$"
+    ],
+    "answer": 3,
+    "explanation": "The insert that finds k elements in `out` moves all k of them. Over the whole loop that is $0 + 1 + \\dots + (n-1) = n(n-1)/2$ moves."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "How much memory does the list returned by `squares(n)` take?\n```python\ndef squares(n):\n    return [k * k for k in range(n)]\n```",
+    "options": [
+      "$\\Theta(\\log n)$",
+      "$\\Theta(1)$",
+      "$\\Theta(n)$",
+      "$\\Theta(n^2)$"
+    ],
+    "answer": 2,
+    "explanation": "The list holds one entry for each k from 0 to n - 1, so n entries. Squaring the values does not square the number of entries."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Each call of `trib` either stops at once or makes three more calls. What is printed?\n```python\ncalls = 0\n\ndef trib(n):\n    global calls\n    calls += 1\n    if n < 3:\n        return 1\n    return trib(n - 1) + trib(n - 2) + trib(n - 3)\n\ntrib(7)\nprint(calls)\n```",
+    "options": [
+      "31",
+      "25",
+      "85",
+      "46"
+    ],
+    "answer": 3,
+    "explanation": "With C(n) the number of calls, C(0) = C(1) = C(2) = 1 and C(n) = 1 + C(n-1) + C(n-2) + C(n-3). That gives 4, 7, 13, 25 and then C(7) = 1 + 25 + 13 + 7 = 46."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "This bubble sort stops after the first pass that makes no swap. On which list does it make the most comparisons?\n```python\ndef bubble(xs):\n    comparisons = 0\n    swapped = True\n    while swapped:\n        swapped = False\n        for i in range(len(xs) - 1):\n            comparisons += 1\n            if xs[i] > xs[i + 1]:\n                xs[i], xs[i + 1] = xs[i + 1], xs[i]\n                swapped = True\n    return comparisons\n```",
+    "options": [
+      "`[2, 3, 4, 5, 6, 1]`",
+      "`[1, 2, 3, 4, 5, 6]`",
+      "`[6, 1, 2, 3, 4, 5]`",
+      "`[2, 1, 3, 4, 5, 6]`"
+    ],
+    "answer": 0,
+    "explanation": "A small value at the far end moves only one place left per pass, so the 1 needs five passes with swaps and a sixth clean pass: 6 x 5 = 30 comparisons. The other lists need 10, 10 and 5."
+  }
+]

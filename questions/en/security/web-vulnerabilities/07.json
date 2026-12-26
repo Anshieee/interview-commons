@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Which one-word change makes this code show `msg` as plain text instead of parsing it as HTML?\n```js\nconst msg = decodeURIComponent(location.hash.slice(1));\ndocument.querySelector(\"#banner\").innerHTML = msg;\n```",
+    "options": [
+      "Replace `innerHTML` with `textContent`",
+      "Replace `innerHTML` with `outerHTML`",
+      "Replace `querySelector` with `querySelectorAll`",
+      "Replace `decodeURIComponent` with `decodeURI`"
+    ],
+    "answer": 0,
+    "explanation": "`textContent` inserts the string as text, so tags in it are displayed and never parsed. `outerHTML` parses HTML just as `innerHTML` does."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "An attacker's page loads a bank's \"confirm transfer\" page in an invisible frame placed over a harmless-looking button. Which response header from the bank stops its pages from being framed by other sites?",
+    "options": [
+      "`X-Content-Type-Options: nosniff`",
+      "`Strict-Transport-Security: max-age=31536000`",
+      "`Referrer-Policy: no-referrer`",
+      "`Content-Security-Policy: frame-ancestors 'none'`"
+    ],
+    "answer": 3,
+    "explanation": "This is clickjacking. `frame-ancestors 'none'` (or the older `X-Frame-Options: DENY`) tells the browser not to render the page inside any frame."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Which vulnerability lets a request for `/download?file=../../../etc/hostname` succeed here?\n```python\n@app.get(\"/download\")\ndef download():\n    name = request.args[\"file\"]\n    with open(\"/srv/app/uploads/\" + name, \"rb\") as f:\n        return f.read()\n```",
+    "options": [
+      "SQL injection",
+      "Open redirect",
+      "Cross-site request forgery",
+      "Path traversal"
+    ],
+    "answer": 3,
+    "explanation": "Each `../` climbs one folder, so the final path leaves the uploads folder. The resolved path has to be checked to lie inside the intended folder before the file is opened."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A trusted site has the link `https://shop.example/go?url=https://evil.example/login`, and `/go` redirects to whatever `url` says. What is the main danger to users?",
+    "options": [
+      "The attacker can read the shop's database through the link",
+      "The browser sends the shop's session cookie on to `evil.example`",
+      "The shop's server downloads and runs the attacker's page",
+      "A phishing link can show the trusted site's name and yet land the user on the attacker's page"
+    ],
+    "answer": 3,
+    "explanation": "People and filters judge a link by the domain at its start. An open redirect lends that trust to any destination; cookies stay with the site that set them, and the server itself fetches nothing."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "On a Linux server, a download route builds its path with the call below. What does the call return?\n```python\nos.path.join(\"/srv/app/uploads\", \"/etc/hostname\")\n```",
+    "options": [
+      "`/srv/app/etc/hostname`",
+      "`/etc/hostname`",
+      "`/srv/app/uploads//etc/hostname`",
+      "`/srv/app/uploads/etc/hostname`"
+    ],
+    "answer": 1,
+    "explanation": "When a later part is an absolute path, `os.path.join` throws away everything before it. Joining user input to a base folder is therefore no defence by itself; the result must still be checked."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "An upload feature unpacks archives with the loop below. One archive holds an entry named `../../app/settings.py`. What is the risk, and what stops it?\n```python\nfor entry in archive.entries():\n    target = os.path.join(\"/srv/unpacked\", entry.name)\n    write_file(target, entry.read())\n```",
+    "options": [
+      "The entry's contents run as code while being read; unpack with fewer threads",
+      "The archive is unpacked twice; keep a list of the names already seen",
+      "A file outside `/srv/unpacked` is overwritten; resolve each target and refuse any that falls outside the folder",
+      "The entry is skipped without notice; log every skipped name"
+    ],
+    "answer": 2,
+    "explanation": "Entry names inside an archive are attacker-controlled input, exactly like a file name in a URL. Here the target resolves to `/app/settings.py`, so the application's own file would be replaced."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A site keeps the session id in the address instead of in a cookie. Why is this a poor choice?\n```http\nGET /account?sid=7f2a9c4e HTTP/1.1\nHost: shop.example\n```",
+    "options": [
+      "Addresses end up in browser history, server logs and `Referer` headers, and are passed on when links are shared, so the id leaks easily",
+      "A query string cannot hold more than eight characters",
+      "Servers ignore query strings on GET requests",
+      "HTTPS encrypts cookies but leaves the query string in clear text"
+    ],
+    "answer": 0,
+    "explanation": "A URL is copied, stored and forwarded in many places a cookie never reaches, and whoever obtains the id takes over the session. HTTPS encrypts the whole request, query string included, so that is not the reason."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "This script runs in the browser on a welcome page. The HTML that the server sends is the same for every visitor and does not contain `name`. What kind of flaw is it?\n```js\nconst name = new URLSearchParams(location.search).get(\"name\");\ndocument.getElementById(\"greeting\").innerHTML = \"Hello, \" + name;\n```",
+    "options": [
+      "Stored cross-site scripting",
+      "DOM-based cross-site scripting",
+      "Reflected cross-site scripting by the server",
+      "Cross-site request forgery"
+    ],
+    "answer": 1,
+    "explanation": "The untrusted value goes from the URL to `innerHTML` entirely inside the browser; the server never writes it into a page. That source-to-sink path in client code is DOM-based XSS."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A single-page app keeps its access token in a JavaScript variable and sends it on every API call as shown. No cookies are used. Can a form on another website forge this request?\n```http\nPOST /api/transfer HTTP/1.1\nHost: api.bank.example\nAuthorization: Bearer eyJhbGciOi...\nContent-Type: application/json\n```",
+    "options": [
+      "Yes: any POST request can be forged, whatever it uses for authentication",
+      "No: the browser does not add this `Authorization` header by itself, and the other site cannot read the token to add it",
+      "No: browsers refuse to send any request from one site to another",
+      "Yes: browsers attach bearer tokens to cross-site requests in the same way as cookies"
+    ],
+    "answer": 1,
+    "explanation": "CSRF relies on credentials that the browser sends automatically, such as cookies. A token that page script must add explicitly is absent from a forged request, although a script injection flaw in the app could still steal it."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A site sends `Strict-Transport-Security: max-age=15552000`. `max-age` is counted in seconds. For how many days after receiving the header does the browser insist on HTTPS?",
+    "options": [
+      "90 days",
+      "365 days",
+      "180 days",
+      "4320 days"
+    ],
+    "answer": 2,
+    "explanation": "One day is $24 \\times 3600 = 86400$ seconds, and $15552000 \\div 86400 = 180$ days."
+  }
+]

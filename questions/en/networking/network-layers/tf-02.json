@@ -1,0 +1,58 @@
+[
+  {
+    "id": 1,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "Each router on the path of an HTTP request has to read the HTTP headers in order to decide where to send the packet next.",
+    "answer": false,
+    "explanation": "A router looks only at the IP header, chiefly the destination address, and matches it against its routing table. It does not open the TCP segment or the HTTP message inside."
+  },
+  {
+    "id": 2,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "ICMP messages travel inside IP packets and have no port numbers, which is why a ping is not addressed to a port.",
+    "answer": true,
+    "explanation": "ICMP is carried directly by IP, beside TCP and UDP rather than on top of them. Ports are a TCP and UDP idea, so an echo request names only an IP address."
+  },
+  {
+    "id": 3,
+    "kind": "tf",
+    "difficulty": 3,
+    "text": "Every router that forwards an IPv4 packet must update the header checksum, because it changes the TTL field and the checksum covers that field.",
+    "answer": true,
+    "explanation": "The IPv4 checksum covers the whole header, and each router lowers the TTL by one. The old checksum would then be wrong, so the router adjusts it."
+  },
+  {
+    "id": 4,
+    "kind": "tf",
+    "difficulty": 3,
+    "text": "If one fragment of a fragmented IPv4 packet carrying a UDP datagram is lost, the receiver still passes the data from the other fragments up to the application.",
+    "answer": false,
+    "explanation": "The receiver cannot rebuild the packet, so after a timeout it throws away the fragments it holds. UDP does not retransmit, so the whole datagram is lost."
+  },
+  {
+    "id": 5,
+    "kind": "tf",
+    "difficulty": 1,
+    "text": "Source and destination port numbers are fields of the IP header.",
+    "answer": false,
+    "explanation": "Ports belong to the transport layer and sit in the TCP or UDP header. The IP header carries the two IP addresses and a number saying which transport protocol is inside."
+  },
+  {
+    "id": 6,
+    "kind": "tf",
+    "difficulty": 1,
+    "text": "The TCP/IP model folds the OSI application, presentation and session layers into one application layer.",
+    "answer": true,
+    "explanation": "TCP/IP has no separate presentation or session layer. Encoding, encryption and session handling are left to the application and its libraries."
+  },
+  {
+    "id": 7,
+    "kind": "tf",
+    "difficulty": 1,
+    "text": "In the OSI model a router makes its forwarding decision at the network layer, while an ordinary switch makes its decision at the data link layer.",
+    "answer": true,
+    "explanation": "A router reads the destination IP address (layer 3). A switch reads the destination MAC address of the frame (layer 2)."
+  }
+]

@@ -1,0 +1,58 @@
+[
+  {
+    "id": 1,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What does it mean for a sort to be stable, and when does it actually matter?",
+    "explanation": "A stable sort keeps elements with equal keys in the same relative order they had before sorting. It matters when you sort by one key after already sorting by another. For example, if students are already in alphabetical order and you then stably sort them by marks, students with equal marks stay alphabetical, so you get marks first and name second for free. With an unstable sort that second ordering could be scrambled. Merge sort and insertion sort are stable, while a typical quicksort and heapsort are not; Python's built-in sort and Java's object sort are stable, which is worth knowing when you rely on it."
+  },
+  {
+    "id": 2,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "Quicksort is O(n log n) on average but O(n squared) in the worst case. How would you discuss that in an interview?",
+    "explanation": "Quicksort picks a pivot and splits the array into smaller and larger parts; if the pivot lands near the middle, the depth is about log n and each level does O(n) work. If the pivot is always the smallest or largest element, for example choosing the first element of an already sorted array, each split removes only one element and the work becomes O(n squared). Choosing the pivot randomly or by median of three makes the bad case very unlikely, though not impossible. Many libraries add a fallback to heapsort when recursion becomes too deep, which guarantees O(n log n). So I would give the average, then name the worst case, the input that causes it and how to protect against it."
+  },
+  {
+    "id": 3,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Bucket sort is said to run in O(n) time. When does that promise break down?",
+    "explanation": "Bucket sort spreads the items into buckets by value range, sorts each bucket and joins them, and it is linear only if the keys are spread evenly over a known range, so that every bucket holds a small constant number of items. If the data is skewed, for example most salaries in a company fall in a narrow band, most items land in one or two buckets and the cost becomes that of sorting those buckets, O(n log n) or even O(n squared) if insertion sort is used inside them. A few extreme outliers cause the same problem, because they stretch the range and squeeze the normal values into few buckets. It also needs extra memory for the buckets. A practical fix is to choose bucket boundaries from a sample of the data, such as its quantiles, instead of equal-width ranges."
+  },
+  {
+    "id": 4,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "Why can a simple quicksort become slow on an array where most values are equal, and how does three-way partitioning fix it?",
+    "explanation": "A simple two-way partition, such as Lomuto's scheme, puts elements equal to the pivot on one side, so if every value is the same, each step peels off only one element and the sort degrades to O(n squared). Three-way partitioning, the Dutch national flag idea, splits the range into less than, equal to, and greater than the pivot. The equal block is then already in its final place and is never recursed on again. On an array with only a few distinct values, this makes quicksort close to linear, since each distinct value is settled in one pass. Random pivot choice alone does not help here, because every pivot is the same value anyway."
+  },
+  {
+    "id": 5,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Why do library sort functions often switch to insertion sort for small pieces of the array?",
+    "explanation": "Quicksort and merge sort are O(n log n), but each recursive call has overhead for the call itself, the pivot choice or the merge buffer, and on a piece of ten or twenty elements that overhead is larger than the actual work. Insertion sort has a tiny constant factor, works in place on contiguous memory, is stable, and runs in nearly linear time when the piece is already almost sorted. Its O(n squared) growth does not matter when n is that small. For example, Python's Timsort uses binary insertion sort to build runs of a few dozen elements, and many quicksort implementations stop recursing below about 16 elements. The exact cut-off is chosen by measuring on real hardware, not by theory."
+  },
+  {
+    "id": 6,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Explain the partition step of quicksort. When does quicksort become slow?",
+    "explanation": "Partition chooses a pivot and rearranges the array so that every element smaller than the pivot comes before it and every larger element comes after it, leaving the pivot in its final sorted position; this takes one O(n) pass. Quicksort then sorts the two sides recursively. If the pivot splits the array roughly in half, the depth is about log n and the total is O(n log n). If the pivot is always the smallest or largest element, such as taking the last element of an already sorted array, one side is empty every time and the cost becomes O(n^2). Choosing a random pivot or the median of three elements makes that worst case very unlikely. A simple partition also degrades to O(n^2) when the array holds many equal values, which three-way partitioning (less than, equal to, greater than the pivot) fixes."
+  },
+  {
+    "id": 7,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Given a list of intervals, how would you merge all the overlapping ones?",
+    "explanation": "Sort the intervals by their start time. Then go through them, keeping the last merged interval: if the next interval starts at or before the end of the last one, extend the end to the larger of the two ends; otherwise start a new merged interval. Sorting costs O(n log n) and the scan is O(n). For example, [1, 3], [2, 6] and [8, 10] become [1, 6] and [8, 10]. A common bug is setting the end to the new interval's end instead of the maximum, which breaks when one interval lies inside another."
+  },
+  {
+    "id": 8,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "To sort records by more than one field, would you write a comparator function or sort by a tuple key? Explain the trade-off.",
+    "explanation": "A tuple key, such as sorting students by negative marks and then name, is short and hard to get wrong, because tuples compare field by field automatically. A comparator function gives full control, which you need when the rule cannot be expressed as a key, such as ordering numbers so that their concatenation forms the largest number. Comparators are easier to get wrong: they must be consistent, meaning if a comes before b and b before c, then a must come before c, or the sort can behave strangely. Performance is about the same, O(n log n) comparisons either way, although key functions are computed once per element. So I default to a key and reach for a comparator only when the ordering truly depends on comparing two items together."
+  }
+]

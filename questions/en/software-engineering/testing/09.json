@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "The rule is that a person aged 18 or more is an adult.\n```python\ndef is_adult(age):\n    return age > 18\n\ndef test_adult():\n    assert is_adult(30)\n    assert not is_adult(10)\n```\nThe test passes. What does that show?",
+    "options": [
+      "The function is wrong for every age below 30",
+      "Only that 30 and 10 are handled correctly; the wrong result at age 18 is never tested",
+      "The second assertion never runs, because the first one passes",
+      "The function follows the rule for every age"
+    ],
+    "answer": 1,
+    "explanation": "Both chosen ages lie far from the boundary, where `>` and `>=` agree. A test at 18 would fail and expose the mistake."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "```python\ndef normalise(s):\n    return s.strip().lower()\n```\nWhich property holds for every string `s` of ASCII characters?",
+    "options": [
+      "`normalise(normalise(s)) == normalise(s)`",
+      "`normalise(s) != s`",
+      "`len(normalise(s)) == len(s)`",
+      "`normalise(s + t) == normalise(s) + normalise(t)` for every ASCII string `t`"
+    ],
+    "answer": 0,
+    "explanation": "Once a string is stripped and in lower case, doing it again changes nothing. The others fail: `\" a\"` gets shorter, `\"a\"` is returned unchanged, and `\"a \"` joined to `\"b\"` keeps its inner space."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A module has 200 statements and 40 branch outcomes. The tests run 150 of the statements and 22 of the branch outcomes. What are the statement coverage and the branch coverage?",
+    "options": [
+      "25% and 55%",
+      "75% and 45%",
+      "75% and 55%",
+      "50% and 22%"
+    ],
+    "answer": 2,
+    "explanation": "150 / 200 = 75% of the statements were run, and 22 / 40 = 55% of the branch outcomes were taken."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "```python\ndef first_even(xs):\n    for x in xs:\n        if x % 2 == 0:\n            return x\n    return None\n```\nCount two outcomes for the loop (its body runs, or the loop runs out of items) and two for the `if` (true, or false). Which pair of calls takes all four?",
+    "options": [
+      "`first_even([2])` and `first_even([4, 6])`",
+      "`first_even([1])` and `first_even([3, 5])`",
+      "`first_even([2])` and `first_even([])`",
+      "`first_even([1, 2])` and `first_even([])`"
+    ],
+    "answer": 3,
+    "explanation": "`[1, 2]` runs the loop body, with the `if` false for 1 and true for 2; `[]` makes the loop run out. The other pairs never make the `if` false, never make it true, or never let the loop run out."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "```python\ndef test_sorted_names():\n    names = [\"al\", \"Bo\", \"cy\"]\n    assert sorted(names) == [\"al\", \"Bo\", \"cy\"]\n```\nThe test fails. What does the failure show?",
+    "options": [
+      "`sorted` puts the longest string first",
+      "`sorted` changes `names` in place and returns `None`",
+      "`sorted` reverses a list that is already in order",
+      "`sorted` compares character codes, so `\"Bo\"` comes before `\"al\"`"
+    ],
+    "answer": 3,
+    "explanation": "Capital letters have lower character codes than small letters, so the result is `[\"Bo\", \"al\", \"cy\"]`. Sorting with `key=str.lower` would give the order the test expects."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "```python\ndef label(n):\n    if n < 0:\n        return \"negative\"\n    elif n == 0:\n        return \"zero\"\n    return \"positive\"\n```\nWhat is the smallest number of tests that gives full branch coverage?",
+    "options": [
+      "4",
+      "1",
+      "2",
+      "3"
+    ],
+    "answer": 3,
+    "explanation": "Each call ends at one of three `return` statements, and all three must be reached: a negative number, zero and a positive number. Those 3 tests also take both outcomes of each condition."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Amara's test calls `parse_price(\"12.50\")` directly and checks that it returns 1250. Nothing else is involved: no file, no network, no database. What level of test is this?",
+    "options": [
+      "Integration test",
+      "System test",
+      "Unit test",
+      "End-to-end test"
+    ],
+    "answer": 2,
+    "explanation": "One small function is checked in isolation, with nothing outside it taking part, which is what a unit test is."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A crash that was fixed in March comes back in June, after a change to another part of the code. Which kind of testing exists to catch exactly this?",
+    "options": [
+      "Load testing",
+      "Regression testing",
+      "Smoke testing",
+      "Acceptance testing"
+    ],
+    "answer": 1,
+    "explanation": "Regression testing reruns existing tests after a change to check that behaviour which used to work still works, including old bugs staying fixed."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A bug made `clean(\" abc \")` return the string with its spaces still on. Yuki has fixed it. What best keeps this bug from coming back unnoticed?",
+    "options": [
+      "An automated test with that exact input, kept in the suite that runs on every change",
+      "A higher coverage target for the whole project",
+      "A check of the fix by hand on her machine before this release",
+      "A comment beside the fix that explains the bug"
+    ],
+    "answer": 0,
+    "explanation": "A test that fails when the bug is present, and runs on every change, reports the bug the moment it returns. A comment or a one-off manual check does nothing for later changes."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Equivalence partitioning lets a tester use one value to stand for a whole range of inputs. What assumption makes that reasonable?",
+    "options": [
+      "The program treats every value in the range in the same way",
+      "Invalid inputs never reach the program",
+      "Values in the middle of a range fail more often than values at its edges",
+      "Every range holds the same number of values"
+    ],
+    "answer": 0,
+    "explanation": "If all values in a partition follow the same path through the program, one of them going right suggests the others will too. That is why one representative per partition is enough."
+  }
+]

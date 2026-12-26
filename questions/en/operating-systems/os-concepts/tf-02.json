@@ -1,0 +1,58 @@
+[
+  {
+    "id": 1,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "If the round-robin quantum is made longer than every CPU burst, the schedule becomes the same as first-come-first-served.",
+    "answer": true,
+    "explanation": "No burst is ever cut short by the timer, so each process runs its whole burst in queue order, which is exactly first-come-first-served."
+  },
+  {
+    "id": 2,
+    "kind": "tf",
+    "difficulty": 3,
+    "text": "Halving the round-robin time quantum always raises throughput, since each process reaches the CPU sooner.",
+    "answer": false,
+    "explanation": "A shorter quantum improves response time but causes more context switches, and the time spent switching does no useful work, so throughput can fall."
+  },
+  {
+    "id": 3,
+    "kind": "tf",
+    "difficulty": 1,
+    "text": "Multiprogramming keeps several jobs in memory so that when one waits for I/O the CPU can be given to another.",
+    "answer": true,
+    "explanation": "The aim of multiprogramming is to keep the CPU busy: while one job waits for a device, another job that is already in memory runs."
+  },
+  {
+    "id": 4,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "Because shortest-job-first gives the lowest average waiting time, it also guarantees that every job eventually runs.",
+    "answer": false,
+    "explanation": "A good average says nothing about the worst case. A long job can starve under shortest-job-first if shorter jobs keep arriving ahead of it."
+  },
+  {
+    "id": 5,
+    "kind": "tf",
+    "difficulty": 1,
+    "text": "A hardware interrupt can be delivered only while the CPU is already running in kernel mode.",
+    "answer": false,
+    "explanation": "Interrupts arrive whatever the CPU is running, including user code. The CPU saves the interrupted state, switches to kernel mode and runs the handler."
+  },
+  {
+    "id": 6,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "A trap is raised synchronously by the instruction being executed, while a device interrupt arrives asynchronously, unrelated to the current instruction.",
+    "answer": true,
+    "explanation": "A trap, such as a divide by zero or a system call, is a result of the running instruction. A device interrupt is caused by outside hardware and can come between any two instructions."
+  },
+  {
+    "id": 7,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "In a multilevel feedback queue, demoting processes that use up their whole quantum tends to favour I/O-bound and interactive processes.",
+    "answer": true,
+    "explanation": "Processes that give up the CPU early for I/O stay in the high-priority queues, while CPU-bound processes sink to lower ones and run when the others are waiting."
+  }
+]

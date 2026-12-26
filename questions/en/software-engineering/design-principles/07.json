@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "`class Car(Engine)` was written so that `Car` could reuse `Engine.start()`. Which is the soundest criticism?",
+    "options": [
+      "A subclass is not allowed to call methods of its base class",
+      "`Engine` should inherit from `Car` instead",
+      "Code can be reused only by copying `start()` into `Car`",
+      "A car has an engine but is not an engine, so `Car` should hold an `Engine` object instead"
+    ],
+    "answer": 3,
+    "explanation": "Inheritance models an is-a relationship; a car and its engine are in a has-a relationship. Holding an `Engine` and calling `self.engine.start()` reuses the code without claiming a car can be used wherever an engine is expected."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Which of these functions is pure?",
+    "options": [
+      "`def area(w): return w * HEIGHT`, where other code reassigns the global `HEIGHT`",
+      "`def area(w, h): print(w * h)`",
+      "`def area(w, h): return w * h`",
+      "`def area(w, h): return w * h * random.random()`"
+    ],
+    "answer": 2,
+    "explanation": "A pure function's result depends only on its arguments, and it changes nothing outside itself. The others write to the screen, read changeable global state, or use a random source."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Which statement about `next()` is right under command-query separation?\n```java\nclass Tickets {\n    private int counter = 0;\n\n    int next() { return ++counter; }\n}\n```",
+    "options": [
+      "It follows it, because the field is private",
+      "It breaks it, because a query may not return an `int`",
+      "It breaks it: the method both changes state and returns a value",
+      "It follows it, because the method takes no parameters"
+    ],
+    "answer": 2,
+    "explanation": "Command-query separation says a method should either change state (a command) or return information (a query), not both. Splitting it into `advance()` and `current()` would follow the rule."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this print?\n```python\ndef add_tag(tag, tags=[]):\n    tags.append(tag)\n    return tags\n\nprint(len(add_tag(\"a\")), len(add_tag(\"b\")))\n```",
+    "options": [
+      "1 1",
+      "2 2",
+      "0 1",
+      "1 2"
+    ],
+    "answer": 3,
+    "explanation": "The default list is created once, when the function is defined, and every call that omits `tags` shares it. The second call therefore appends to a list that already holds `\"a\"`."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A service contains this code. Moving the check and the update into one method `account.withdraw(amount)`, so that the service no longer reads the balance, applies which guideline?\n```java\nif (account.getBalance() >= amount) {\n    account.setBalance(account.getBalance() - amount);\n}\n```",
+    "options": [
+      "Tell, Don't Ask",
+      "Interface segregation principle",
+      "Liskov substitution principle",
+      "YAGNI"
+    ],
+    "answer": 0,
+    "explanation": "Instead of asking an object for its data and deciding on its behalf, the caller tells the object what to do and the object applies its own rules. The balance rule then lives in one place, inside `Account`."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Callers pass `mode` only to choose which branch runs. Which kind of coupling does `mode` create between a caller and `export`?\n```python\ndef export(data, mode):\n    if mode == 1:\n        return to_csv(data)\n    elif mode == 2:\n        return to_json(data)\n    else:\n        return to_xml(data)\n```",
+    "options": [
+      "Data coupling",
+      "Content coupling",
+      "Control coupling",
+      "Common coupling"
+    ],
+    "answer": 2,
+    "explanation": "A parameter that tells the callee what to do, not what to work on, is control coupling: the caller must know how `export` is built inside. Three separate functions would leave only data coupling."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Which refactoring flattens the nesting in this function?\n```python\ndef fee(account):\n    if account is not None:\n        if account.active:\n            if account.balance >= 0:\n                return account.balance * 0.01\n            else:\n                return 25\n        else:\n            return 0\n    else:\n        return 0\n```",
+    "options": [
+      "Introduce Parameter Object",
+      "Replace Nested Conditional with Guard Clauses",
+      "Pull Up Method",
+      "Hide Delegate"
+    ],
+    "answer": 1,
+    "explanation": "Each special case is checked first and returns at once, for example `if account is None: return 0`, leaving the main rule unindented at the end. The behaviour is the same and the reader no longer has to hold three conditions in mind."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A base-class method `find(id)` documents this contract: `id` must be positive, and the result is never null. Which override in a subclass keeps to the Liskov substitution principle?",
+    "options": [
+      "One that throws an exception for every even `id`",
+      "One that also accepts `id` 0 and still never returns null",
+      "One that returns null when nothing is found",
+      "One that requires `id` to be greater than 100"
+    ],
+    "answer": 1,
+    "explanation": "Accepting more inputs weakens the precondition, which is allowed, and the promise about the result is kept. The others either demand more of callers or deliver less than the base class promised."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Code written for `Account` withdraws 800 from a balance of 2000. It fails when it is handed a `SavingsAccount`. Which rule of the Liskov substitution principle does the subclass break?\n```java\nclass Account {\n    protected int balance;\n    // accepts any amount from 1 up to the balance\n    void withdraw(int amount) { balance -= amount; }\n}\n\nclass SavingsAccount extends Account {\n    @Override\n    void withdraw(int amount) {\n        if (amount > 500) throw new IllegalArgumentException(\"limit is 500\");\n        balance -= amount;\n    }\n}\n```",
+    "options": [
+      "A subtype must not strengthen a postcondition",
+      "A subtype must not weaken a precondition",
+      "A subtype must not add methods that the supertype lacks",
+      "A subtype must not strengthen a precondition"
+    ],
+    "answer": 3,
+    "explanation": "The base class accepts any amount up to the balance; the subclass demands more of the caller by also requiring the amount to be at most 500. A subtype may ask for less than its supertype, never more."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "This prints `2 9`: a caller has slipped an item underneath the stack. Which redesign prevents that?\n```python\nclass Stack(list):\n    def push(self, x):\n        self.append(x)\n\ns = Stack()\ns.push(1)\ns.push(2)\ns.insert(0, 9)      # allowed: inherited from list\nprint(s.pop(), s[0])\n```",
+    "options": [
+      "Stop inheriting: keep a list in a private attribute and expose only `push`, `pop` and `peek`",
+      "Inherit from `tuple` instead of `list`",
+      "Keep inheriting, and add a comment telling callers not to use `insert`",
+      "Rename `push` to `append` so that the names match"
+    ],
+    "answer": 0,
+    "explanation": "Inheriting from `list` hands callers every list operation, including ones that break last-in-first-out order. A stack that has a list, instead of being one, offers only the operations it chooses to."
+  }
+]

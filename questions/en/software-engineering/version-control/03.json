@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Aroha's local `main` and her `origin/main` are both at B. A teammate pushes C and D to the server. She then runs `git fetch`. What has changed in her clone?",
+    "options": [
+      "`main` points to D; `origin/main` is unchanged",
+      "`main` and `origin/main` both point to D, and her files are updated",
+      "Nothing: `git fetch` only reports what is new on the server",
+      "`origin/main` now points to D; her `main` and her working tree are unchanged"
+    ],
+    "answer": 3,
+    "explanation": "Fetch downloads the new commits and updates the remote-tracking branches. It never touches local branches or the working tree; that takes a merge, a rebase or a pull."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "The branch `main` is `A-B-C`, with HEAD at C and a clean working tree. Min-jun runs `git reset --soft HEAD~1`. What is the state now?",
+    "options": [
+      "`main` points to B; the changes of C are gone from the index and from the working tree",
+      "`main` points to B; the changes of C are still staged in the index and present in the working tree",
+      "`main` points to B; the changes of C are in the working tree but no longer staged",
+      "`main` still points to C; only the index was emptied"
+    ],
+    "answer": 1,
+    "explanation": "`--soft` moves the branch and nothing else. The index and the files still hold the snapshot of C, so compared with the new HEAD (B) the changes of C show as staged."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "The `.gitignore` in the root of a repository holds the single line `/todo.txt`. Two untracked files exist: `todo.txt` in the root, and `docs/todo.txt`. Which of them are ignored?",
+    "options": [
+      "Neither: a pattern may not start with a slash",
+      "Only `docs/todo.txt`",
+      "Both `todo.txt` and `docs/todo.txt`",
+      "Only `todo.txt` in the root"
+    ],
+    "answer": 3,
+    "explanation": "A leading slash ties the pattern to the folder that holds the `.gitignore` file. Without the slash, `todo.txt` would match at every level."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "`notes.txt` has one line in commit A, and each of the later commits B, C and D adds one more line, so on `A-B-C-D` the file has 4 lines. With a clean working tree, Fatima runs `git reset --hard HEAD~2`. How many lines does `notes.txt` have in her working tree?",
+    "options": [
+      "4",
+      "2",
+      "3",
+      "1"
+    ],
+    "answer": 1,
+    "explanation": "`HEAD~2` is B, where the file has 2 lines. `--hard` moves the branch to B and makes both the index and the working tree match it."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "In commit A, `config.txt` holds the line `port=80`. Commit B changes it to `port=8080`. Commit C adds a new file, `README.md`, and does not touch `config.txt`. On `A-B-C`, Mateo runs `git revert` with the hash of B. What is true afterwards?",
+    "options": [
+      "`config.txt` holds `port=80` and `README.md` still exists",
+      "`config.txt` is deleted and `README.md` still exists",
+      "`config.txt` holds `port=8080` and `README.md` is gone",
+      "`config.txt` holds `port=80` and `README.md` is gone"
+    ],
+    "answer": 0,
+    "explanation": "Reverting B applies the opposite of B only: the line goes back to `port=80`. The later commit C is not undone, so `README.md` stays."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Mihai has `main` checked out; it tracks `origin/main`, and he has just run `git fetch`. Which single command now gives the same result that `git pull` would have given when it is set to merge?",
+    "options": [
+      "`git merge origin/main`",
+      "`git merge main`",
+      "`git checkout origin/main`",
+      "`git push origin main`"
+    ],
+    "answer": 0,
+    "explanation": "A pull is a fetch followed by integrating the fetched branch. The fetch is already done, so merging the remote-tracking branch into `main` completes it."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Dalia edits `main.py`, runs `git add main.py`, edits `main.py` again, and finally runs `git commit -m \"update\"` without `-a`. What does the commit contain?",
+    "options": [
+      "Both edits, because the file was added",
+      "Neither edit: editing the file again cancels the staging",
+      "Only the first edit; the second edit is still an unstaged change in the working tree",
+      "Only the second edit, because it is newer"
+    ],
+    "answer": 2,
+    "explanation": "`git add` copies the file's content at that moment into the index, and a commit records the index. Changes made after the `git add` stay in the working tree until they are added too."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "In detached HEAD state at B, Emeka makes two commits, X and Y, and then runs `git switch main` without creating a branch or a tag. What has happened to X and Y?",
+    "options": [
+      "They were added to `main` by the switch",
+      "They were deleted the moment he switched",
+      "They still exist but no branch points to them; they can be found through the reflog until Git eventually cleans them up",
+      "They were turned into stash entries"
+    ],
+    "answer": 2,
+    "explanation": "Commits made on a detached HEAD belong to no branch. After switching away they are unreachable except through the reflog, and garbage collection removes them in time."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Ayesha's local `main` is at B and tracks `origin/main`. After `git fetch`, `origin/main` is at D in `A-B-C-D`. She has no commits of her own. What does `git status` say about her branch?",
+    "options": [
+      "It is up to date with `origin/main`",
+      "It is ahead of `origin/main` by 2 commits",
+      "It and `origin/main` have diverged",
+      "It is behind `origin/main` by 2 commits and can be fast-forwarded"
+    ],
+    "answer": 3,
+    "explanation": "`origin/main` has C and D, which her `main` lacks, and her `main` has nothing extra. So it is 2 behind, and a fast-forward is enough to catch up."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Wanjiru has an uncommitted edit in `routes.py`. A teammate has pushed a commit that also changes `routes.py`. With Git's default settings she runs `git pull`, set to merge. What happens?",
+    "options": [
+      "The new commit is fetched, but the merge is refused with a message that her local changes would be overwritten; her edit is untouched",
+      "Her edit is overwritten by the teammate's version without warning",
+      "Git commits her edit first and then merges",
+      "Git stashes her edit, merges, and puts the edit back automatically"
+    ],
+    "answer": 0,
+    "explanation": "Git will not merge over uncommitted changes to a file that the merge needs to update. The fetch half of the pull still succeeds; she has to commit or stash her edit and pull again."
+  }
+]

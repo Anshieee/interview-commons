@@ -1,0 +1,128 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A game's daily scores are 50, 40, 45, 60, 55, 58, 70. The span of a day is the number of consecutive days ending on that day, itself included, whose scores are less than or equal to that day's score. What are the seven spans?",
+    "options": [
+      "0, 0, 1, 3, 0, 1, 6",
+      "1, 1, 2, 3, 1, 2, 6",
+      "1, 1, 2, 4, 1, 2, 3",
+      "1, 1, 2, 4, 1, 2, 7"
+    ],
+    "answer": 3,
+    "explanation": "45 covers itself and 40, so 2. 60 covers all four days so far. 58 covers itself and 55, so 2. 70 is the highest of all, so its span is the whole run of 7 days."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A queue holds 11, 22, 33, 44, 55 from front to rear. The first three items are dequeued and pushed onto an empty stack. The stack is then popped until it is empty, and each popped item is enqueued. What does the queue hold from front to rear?",
+    "options": [
+      "44, 55, 33, 22, 11",
+      "33, 22, 11, 44, 55",
+      "55, 44, 33, 22, 11",
+      "44, 55, 11, 22, 33"
+    ],
+    "answer": 0,
+    "explanation": "The stack receives 11, 22, 33 and gives them back in the order 33, 22, 11. They join the rear behind 44 and 55."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Tickets A, B, C and D join an empty queue in that order. Two tickets are served, and then ticket E joins. Which ticket is at the front now?",
+    "options": [
+      "Ticket B",
+      "Ticket C",
+      "Ticket E",
+      "Ticket D"
+    ],
+    "answer": 1,
+    "explanation": "A queue serves in arrival order, so A and B leave first. C is now the oldest ticket; E joins at the rear behind D."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this Python program print?\n```python\nstack = []\ntotal = 0\nfor x in [5, 8, 3, 9, 4, 6]:\n    if stack and stack[-1] < x:\n        total += stack.pop()\n    stack.append(x)\nprint(total, stack)\n```",
+    "options": [
+      "12 [9, 6]",
+      "20 [9, 6]",
+      "8 [8, 9, 4, 6]",
+      "12 [8, 9, 6]"
+    ],
+    "answer": 3,
+    "explanation": "The `if` pops at most one item per value: 5 is popped by 8, 3 by 9 and 4 by 6, so the total is 5 + 3 + 4 = 12. The 8 stays under the 9 because only one pop is made for 9."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "In the postfix expression `a b c - d * +`, which two operands does the `*` combine?",
+    "options": [
+      "`b - c` and `d`",
+      "`a + (b - c)` and `d`",
+      "`c` and `d`",
+      "`a` and `d`"
+    ],
+    "answer": 0,
+    "explanation": "When `*` is reached the stack holds a, then the result of `b c -`, then d. The operator takes the top two, which are (b - c) and d; a waits underneath for the final `+`."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "The postfix expression `8 2 5 * + 1 3 2 * + 4 - /` is evaluated with a stack. What is the result, and what is the largest number of values on the stack at any moment?",
+    "options": [
+      "Result 6, with at most 3 values on the stack",
+      "Result 18, with at most 5 values on the stack",
+      "Result 6, with at most 4 values on the stack",
+      "Result 2, with at most 4 values on the stack"
+    ],
+    "answer": 2,
+    "explanation": "8 + 2 * 5 = 18 is left as one value; then 1, 3 and 2 are pushed, making 4 values. They reduce to 1 + 6 = 7 and 7 - 4 = 3, and 18 / 3 = 6."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A queue is made of two stacks, `back` and `front`. Enqueue pushes onto `back`. Dequeue pops from `front`, and it refills `front` from `back` (moving every item across) only when `front` is empty. Starting empty, a program enqueues 5 items, dequeues 2, enqueues 3 and then dequeues 5. How many single-item moves from `back` to `front` happen in all?",
+    "options": [
+      "8",
+      "10",
+      "7",
+      "13"
+    ],
+    "answer": 0,
+    "explanation": "The first dequeue moves all 5 items across. The 3 later items wait in `back` until `front` runs out after three more dequeues, and then those 3 cross: 5 + 3 = 8 moves. Each item is moved at most once."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A checker reads brackets from left to right, pushing every opening bracket and popping when a closing bracket matches the top of the stack. On the input `{ ( [ ] ) [ ( ] ) }`, at which character (counting from 1 and ignoring the spaces) does it first report a mismatch?",
+    "options": [
+      "7",
+      "10",
+      "8",
+      "9"
+    ],
+    "answer": 2,
+    "explanation": "Characters 1 to 5 leave only `{` on the stack. Characters 6 and 7 push `[` and `(`. Character 8 is `]`, but the top is `(`, so the mismatch is reported there."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "For 5, 3, 8, 6, 2, 7, which list gives, for each element, the nearest smaller element on its left (-1 where none exists)?",
+    "options": [
+      "-1, -1, 3, 3, -1, 6",
+      "-1, -1, 3, 3, -1, 2",
+      "-1, 5, 3, 8, 6, 2",
+      "3, 2, 6, 2, -1, -1"
+    ],
+    "answer": 1,
+    "explanation": "Nothing left of 5 or of 3 is smaller. For 8 the nearest smaller value is 3, and for 6 it is again 3 because 8 is skipped. Nothing is smaller than 2, and 7 has 2 next to it."
+  }
+]

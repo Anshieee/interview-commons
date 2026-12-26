@@ -1,0 +1,128 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Scanning 6, 2, 5, 4, 5, 1, 8 from left to right, an algorithm pops its stack while the top is smaller than the current value and then pushes the current value. What does the stack hold, from bottom to top, just after the value 1 has been pushed?",
+    "options": [
+      "6, 5, 1",
+      "6, 5, 5, 1",
+      "6, 5, 4, 5, 1",
+      "5, 5, 1"
+    ],
+    "answer": 1,
+    "explanation": "The first 5 pops 2, and the second 5 pops 4 but not the earlier 5, because 5 is not smaller than 5. Then 1 is pushed on top without popping anything."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A stack is built on a single queue. `push(x)` enqueues x and then, size - 1 times, dequeues the front item and enqueues it again; `pop` is a plain dequeue. After push 4, push 7, pop, push 1, push 9, what does the queue hold from front to rear?",
+    "options": [
+      "9, 1, 4",
+      "1, 9, 4",
+      "4, 1, 9",
+      "9, 1, 7"
+    ],
+    "answer": 0,
+    "explanation": "The rotation after each push brings the new item to the front, so the queue always reads newest to oldest. The pop removes 7, and after 1 and 9 are pushed the queue is 9, 1, 4."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Six players numbered 1 to 6 stand in a queue in that order. Again and again, the front player walks to the rear and then the new front player leaves the game. Who is the last player left?",
+    "options": [
+      "Player 5",
+      "Player 3",
+      "Player 1",
+      "Player 6"
+    ],
+    "answer": 0,
+    "explanation": "The players leave in the order 2, 4, 6, 3, 1. After 2, 4 and 6 go the queue is 1, 3, 5; then 1 moves back and 3 leaves, 5 moves back and 1 leaves, so 5 remains."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A stack that can report its minimum keeps a second stack `mins`. A pushed value also goes onto `mins` when `mins` is empty or the value is less than or equal to the top of `mins`; a popped value is also popped from `mins` when it equals the top of `mins`. After push 5, push 3, push 7, push 3, pop, pop, what does `mins` hold from bottom to top?",
+    "options": [
+      "5, 3",
+      "5, 3, 3",
+      "3",
+      "5"
+    ],
+    "answer": 0,
+    "explanation": "`mins` grows to 5, 3, 3, because 7 is skipped and the second 3 counts as equal. The first pop removes a 3 from both stacks; the second pop removes 7, which is not the top of `mins`."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A stack-based evaluator rejects a postfix expression as soon as an operator finds fewer than two values on the stack. Which of these token sequences does it reject?",
+    "options": [
+      "`3 4 + 5 * 6 -`",
+      "`3 4 5 + * 6 -`",
+      "`3 + 4 5 * 6 -`",
+      "`3 4 5 6 + * -`"
+    ],
+    "answer": 2,
+    "explanation": "In `3 + 4 5 * 6 -` the `+` arrives when only the 3 has been pushed, so there is nothing for it to combine. In the other three sequences every operator finds two values, and one value is left at the end."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A circular queue is stored in an array of 6 slots, indices 0 to 5. `front` is the index of the oldest item and `rear` is the index of the newest. With front = 4 and rear = 1, how many items are in the queue?",
+    "options": [
+      "5",
+      "2",
+      "3",
+      "4"
+    ],
+    "answer": 3,
+    "explanation": "The items sit in slots 4, 5, 0 and 1, wrapping round the end of the array: (1 - 4 + 6) mod 6 + 1 = 4."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What is the smallest number of round brackets that must be inserted into `)(()))((()` to make it balanced?",
+    "options": [
+      "3",
+      "2",
+      "4",
+      "6"
+    ],
+    "answer": 2,
+    "explanation": "Scanning with a counter, the first `)` and the `)` at position 6 have no partner, so each needs a `(`. At the end two `(` are still open and each needs a `)`. That is 2 + 2 = 4."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Two stacks share one array of 10 slots, indices 0 to 9. Stack A starts at index 0 and grows upward; stack B starts at index 9 and grows downward. After 3 pushes on A, 4 pushes on B, 1 pop from A and 2 more pushes on B, how many slots are free, and which index does the next push on B use?",
+    "options": [
+      "2 slots are free, and B's next push uses index 4",
+      "3 slots are free, and B's next push uses index 3",
+      "2 slots are free, and B's next push uses index 3",
+      "1 slot is free, and B's next push uses index 2"
+    ],
+    "answer": 2,
+    "explanation": "A holds 2 items in slots 0 and 1. B holds 6 items in slots 9 down to 4. Slots 2 and 3 are free, and B grows downward into slot 3."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "The numbers 1, 2, 3, 4, 5 are pushed onto a stack in that order, and a pop may happen at any time between pushes. Which sequence of popped values is impossible?",
+    "options": [
+      "2, 1, 4, 3, 5",
+      "3, 2, 1, 5, 4",
+      "1, 5, 4, 3, 2",
+      "3, 1, 2, 4, 5"
+    ],
+    "answer": 3,
+    "explanation": "To pop 3 first, 1 and 2 must already be on the stack with 2 above 1. So 2 has to come out before 1, and 3, 1, 2 cannot happen. The other three sequences can each be produced."
+  }
+]

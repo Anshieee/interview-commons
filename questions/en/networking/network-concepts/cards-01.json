@@ -1,0 +1,72 @@
+[
+  {
+    "id": 1,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "How does a switch learn which port each device is connected to?",
+    "explanation": "A switch builds a MAC address table by reading the source MAC address of every frame that arrives and noting the port it came in on. When a frame arrives for a destination it already knows, it sends the frame only out of that port. If the destination is unknown, or the frame is a broadcast, it floods the frame out of every port except the one it came from. Entries expire after a period of silence, so a laptop moved to another port is learned again from its next frame."
+  },
+  {
+    "id": 2,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What happens if two devices on the same network are given the same IP address?",
+    "explanation": "This is an IP address conflict, and both devices usually get unreliable connectivity. Other hosts use ARP to find which MAC address owns the IP address, and their ARP caches keep switching between the two devices, so traffic goes to one machine, then the other. Many operating systems detect the conflict by sending an ARP probe and show a warning. The common causes are a static address set inside the range a DHCP server also hands out, or two DHCP servers on one network. The fix is to keep static addresses outside the DHCP pool or to use DHCP reservations."
+  },
+  {
+    "id": 3,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is a load balancer, and what methods does it use to spread traffic?",
+    "explanation": "A load balancer sits in front of a group of servers and distributes incoming requests among them, so no single server is overloaded and the service survives if one server fails. Common methods are round robin, which sends each request to the next server in turn, least connections, which picks the server with the fewest active connections, and IP hash, which sends a given client to the same server each time. It also runs health checks and stops sending traffic to servers that do not respond. Layer 4 load balancers decide using IP addresses and ports, while layer 7 balancers can look at HTTP details such as the URL path. A pitfall is keeping session data in one server's memory, which breaks when the next request lands on a different server."
+  },
+  {
+    "id": 4,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "How do distance-vector and link-state routing protocols differ?",
+    "explanation": "In a distance-vector protocol such as RIP, each router tells its neighbours only its distance to each destination, and routers trust what their neighbours report. It is simple, but it converges slowly and can suffer from the count-to-infinity problem after a failure. In a link-state protocol such as OSPF, every router floods a description of its own links to all routers, so each one holds a full map of the network and computes shortest paths itself with Dijkstra's algorithm. Link-state converges faster and avoids routing loops better, but it needs more memory and processing. That is why OSPF is common inside larger networks while RIP is mostly seen in small or teaching setups."
+  },
+  {
+    "id": 5,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What are the common DNS record types?",
+    "explanation": "An A record maps a domain name to an IPv4 address, and an AAAA record maps it to an IPv6 address. A CNAME record makes one name an alias for another name, for example www pointing to the main domain. An MX record says which mail servers accept email for the domain, and an NS record names the authoritative name servers for the zone. TXT records hold free text and are often used for domain verification and email anti-spoofing settings such as SPF. Each record also has a TTL that tells resolvers how long they may cache it, which is why DNS changes can take time to be seen everywhere."
+  },
+  {
+    "id": 6,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "If you run curl -v against an HTTPS URL, what stages of the connection can you see, and what does a failure at each stage tell you?",
+    "explanation": "First curl resolves the host name, so an error like could not resolve host points to DNS, not to the server. Next it connects over TCP to the IP and port, shown by a line such as Connected to the IP on port 443; a timeout here suggests a firewall or routing problem, and connection refused means nothing is listening. Then comes the TLS handshake, where curl prints the protocol version, cipher and certificate details, so certificate errors, expired certificates or name mismatches appear at this step. Finally it sends the HTTP request, with lines starting with a greater-than sign, and prints the response status and headers with lines starting with a less-than sign. Reading these in order lets you say exactly which layer failed instead of just saying the site is down."
+  },
+  {
+    "id": 7,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Users far away from your server say pages load slowly even though the server responds quickly in your tests. What would you look at?",
+    "explanation": "When the server itself is fast, the time is probably going into network round trips, since each one costs the full distance there and back. A new HTTPS connection needs a DNS lookup, the TCP handshake and the TLS handshake before the first byte, and a page that then loads many files one after another multiplies that delay. I would look at the browser's network waterfall from a distant location to see where the time goes. Fixes include serving static files from a CDN close to users, reusing connections and using HTTP/2 so many files share one connection, and reducing the number of requests the page needs. For dynamic content, running the app in a region nearer to the users is the bigger step."
+  },
+  {
+    "id": 8,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is a persistent HTTP connection, and why does it improve performance?",
+    "explanation": "A persistent connection, often called keep-alive, lets a browser send many HTTP requests over the same TCP connection instead of opening a new one for every file. Opening a connection costs a TCP handshake and, for HTTPS, a TLS handshake, which can add several round trips of delay. A web page often needs dozens of images, scripts and stylesheets, so reusing connections saves a lot of time and server work. The cost is that the server must hold idle connections open, so it closes them after a timeout to free resources."
+  },
+  {
+    "id": 9,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is the difference between a recursive and an iterative DNS query?",
+    "explanation": "In a recursive query, the client asks a resolver for the final answer and the resolver does all the work of finding it. In an iterative query, the server asked replies with the best referral it has, such as \"ask this other server\", and the asker follows the chain itself. In practice your computer sends a recursive query to a resolver run by your provider or a public service, and that resolver makes iterative queries to a root server, then a top-level domain server, then the domain's authoritative server. The resolver caches the answers, so later lookups for the same name are fast."
+  },
+  {
+    "id": 10,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "You moved your website to a new server and updated the DNS record, but for hours some users still reach the old server. Why, and how would you plan the next migration?",
+    "explanation": "DNS answers are cached by resolvers, operating systems and browsers for the record's time to live, so anyone who looked up the name before the change keeps the old IP until that TTL runs out, and some resolvers keep it even longer. For the next migration I would lower the TTL to a few minutes a day or two before the move, so caches pick up the short TTL first. During the switch I would keep the old server running and have it proxy or redirect traffic to the new one, so late users are not affected. After the move is stable, the TTL can be raised again to reduce DNS lookups. This turns a DNS change into a gradual and safe cut-over."
+  }
+]

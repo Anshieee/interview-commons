@@ -1,0 +1,65 @@
+[
+  {
+    "id": 1,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "A Python class works fine until you add an __eq__ method, and then putting its objects into a set raises TypeError: unhashable type. Why?",
+    "explanation": "When a class defines __eq__ but not __hash__, Python sets __hash__ to None on purpose, which makes the objects unhashable. The reason is the rule that two objects which are equal must have the same hash; the default hash is based on the object's identity, so after you redefine equality to compare fields, two equal objects would have different hashes and a set or dict would treat them as different keys. To fix it, define __hash__ to hash the same fields that __eq__ compares, for example return hash((self.x, self.y)). Those fields should then never change while the object is inside a set, so the clean choice is to make the class immutable, for example a dataclass with frozen=True, which writes both methods for you."
+  },
+  {
+    "id": 2,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "A colleague catches every exception with a bare except: around a block of code, and now a bug is very hard to find. What is wrong with this, and what would you recommend?",
+    "explanation": "A bare except catches everything, including KeyboardInterrupt and SystemExit, so even Ctrl+C or a normal shutdown can be swallowed. It also hides programming errors such as NameError or TypeError, so the program carries on with bad state and fails somewhere far from the real cause. The better practice is to catch only the specific exceptions you expect and know how to handle, such as FileNotFoundError or ValueError. If you must catch broadly at a top-level boundary, use except Exception and log the full traceback with logging.exception, then re-raise or exit cleanly. That way the bug stays visible and the stack trace points to the line that failed."
+  },
+  {
+    "id": 3,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "Explain to a junior why for i in range(10**9) does not use gigabytes of memory in Python 3.",
+    "explanation": "In Python 3, range does not build a list of numbers. It returns a small range object that stores only three values: start, stop and step. Each time the loop asks for the next number, the object computes it from those three values, so memory stays constant no matter how large the range is. The object is also clever in other ways: len(range(10**9)) and 500 in range(10**9) are answered with arithmetic in O(1) time, without looping. If you write list(range(10**9)) you force all the numbers into memory, which would need many gigabytes and is almost never what you want. Python 2 had range return a real list, which is why old code used xrange for this."
+  },
+  {
+    "id": 4,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "To hold a record with a name, an age and an email in Python, how do you choose between a plain dict, a namedtuple and a dataclass?",
+    "explanation": "A dict is the most flexible and maps directly to JSON, but nothing stops a typo like record['emial'] from silently creating a new key, and every dict carries the memory of its own hash table. A namedtuple gives named, read-only fields with very little memory, and it still behaves like a tuple, so it can be unpacked, compared and used as a dictionary key. A dataclass generates the constructor, the readable repr and equality for you, supports default values and type hints, and is mutable unless you write frozen=True. In practice I use a dict for loose data that comes straight from JSON, a namedtuple for small fixed values returned from a function, and a dataclass for real domain objects that may later grow methods. If memory matters for millions of records, a dataclass with slots=True keeps each object small."
+  },
+  {
+    "id": 5,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Why does funcs = [lambda: i for i in range(3)] give three functions that all return 2, and how do you fix it?",
+    "explanation": "A Python closure captures the variable itself, not the value it had when the function was created. All three lambdas refer to the same i, and they look it up only when they are called, by which time the loop has finished and i is 2. This is called late binding. The usual fix is to bind the current value as a default argument, as in lambda i=i: i, because default values are evaluated once when the function is defined. Another clean fix is functools.partial or a small factory function that takes i as a parameter and returns the inner function."
+  },
+  {
+    "id": 6,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Since Python 3.7, a dict keeps its keys in insertion order. How does CPython do that cheaply, and what does it cost?",
+    "explanation": "CPython uses a compact layout with two parts: a dense array of entries, each holding the hash, key and value, appended in the order they are inserted, and a separate sparse index table of small integers that point into the dense array. A lookup hashes the key, probes the index table and follows the number to the entry, and iteration simply walks the dense array, which gives insertion order and fast iteration. This layout actually saves memory compared with the older design, because the sparse table holds only small integers of one, two, four or eight bytes. The costs are one extra step on every lookup and holes left in the dense array by deleted keys, which waste space until the next resize compacts it. Moving an existing key to the end needs a delete and reinsert, which is why OrderedDict still offers move_to_end for things like LRU caches."
+  },
+  {
+    "id": 7,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "How does Python decide which variable a name refers to? Explain the LEGB rule.",
+    "explanation": "Python looks a name up in four scopes in order: Local (the current function), Enclosing (any outer functions), Global (the module) and Built-in (names like len and print). The important detail is that if a function assigns to a name anywhere in its body, that name is treated as local for the whole function. So a function that does counter += 1 on a module-level counter raises UnboundLocalError, because it reads the local counter before it has a value. The global keyword makes the assignment go to the module variable and nonlocal makes it go to an enclosing function's variable, though passing and returning values is usually cleaner."
+  },
+  {
+    "id": 8,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "In Python, would you define a required interface with an abstract base class or with typing.Protocol? What is the difference?",
+    "explanation": "An abstract base class from the abc module requires implementers to inherit from it, and Python refuses to create an instance that has not implemented every abstract method, which catches mistakes at object creation. It can also share helper code with subclasses. A Protocol describes the methods a type must have, and any class with matching methods counts, without inheriting anything, which is checked by a type checker such as mypy rather than at runtime. Protocols are great for accepting third-party classes you cannot change, and for keeping modules loosely coupled. I choose an ABC when I own the family of classes and want runtime enforcement or shared code, and a Protocol when I just need to describe what a function expects."
+  },
+  {
+    "id": 9,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "You use a custom class as a dictionary key, change one of its fields, and then the dictionary can no longer find the entry. What went wrong?",
+    "explanation": "A dict stores each key in a slot chosen from its hash at the moment it was inserted. If __hash__ depends on a field and you change that field afterwards, the object's new hash points to a different slot, so lookups search in the wrong place and fail, even though the object is still inside the dict. The rule is that an object's hash must not change while it is used as a key, which is why Python's built-in mutable types such as list are unhashable. The fix is to make key objects immutable, for example a frozen dataclass or a tuple of the key fields. Also make sure that objects which compare equal with __eq__ always have equal hashes."
+  }
+]

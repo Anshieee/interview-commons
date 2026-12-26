@@ -1,0 +1,65 @@
+[
+  {
+    "id": 1,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "Your monorepo has 8,000 tests. Would you run all of them on every pull request, or only the tests affected by the change? What are the risks?",
+    "explanation": "Running every test on every pull request is the simplest and safest rule, because nothing can be missed, but with thousands of tests it makes developers wait and costs a lot of CI time. Test selection uses the dependency graph, from a build tool such as Bazel or from import analysis, to run only the tests for code that the change can reach. This can cut a 40-minute run to a few minutes for a typical change. The risk is a hidden dependency the graph does not know about, such as a shared config file or data loaded by name at runtime, so a broken test is skipped and the failure appears later. A common compromise is affected tests on each pull request and the full suite on main or nightly, so anything missed is caught within hours."
+  },
+  {
+    "id": 2,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Blue-green deployment or canary release: how do you choose between them for a new version of a web service?",
+    "explanation": "Blue-green keeps two full environments, sends all traffic to the new one in a single switch, and switches back instantly if something is wrong. It is simple to reason about and gives a fast rollback, but it needs double the capacity during the switch and every user meets the new version at once. A canary sends a small share of traffic, say 5 percent, to the new version, watches error rates and latency, and increases the share step by step. It limits the damage of a bad release to a few users, but it needs good metrics and traffic routing, and two versions run side by side for a while, so both must work with the same database. I would use blue-green for smaller services with simple checks, and canary for busy services where a bug would hurt many users at once."
+  },
+  {
+    "id": 3,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is a canary release?",
+    "explanation": "A canary release sends the new version to a small share of users or servers first, for example five percent, while everyone else stays on the old version. The team watches error rates, latency and business metrics for the canary group, and only increases the share step by step if they look healthy. This limits how many users a bad release can affect, and catches problems that tests missed because they only appear with real traffic. It needs good monitoring and a way to compare the two groups, otherwise a failing canary goes unnoticed."
+  },
+  {
+    "id": 4,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What does 'build once, deploy many' mean in a pipeline?",
+    "explanation": "It means the pipeline builds the application into a single artifact, such as a container image or package, exactly once, and that same artifact is promoted through test, staging and production. Only the configuration changes between environments, never the code or the build. This guarantees that what was tested in staging is exactly what runs in production. Rebuilding for each environment risks subtle differences, such as a dependency resolving to a newer version, so the tested build is not the one you release."
+  },
+  {
+    "id": 5,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "You have rewritten a service and want to see how it behaves under real production traffic before any user depends on it. How would you do it?",
+    "explanation": "One option is shadow traffic, also called a dark launch: a copy of each real request is sent to the new service as well, but users only ever see the old service's response. You can then compare the two responses, the error rate and the latency under real load. It needs care with requests that change data, such as payments or emails, because the shadow must not perform them twice, so those calls are usually stubbed or sent to a test system. The cost is roughly double the load on shared resources, so the share of traffic copied is often limited. Once the results match, the new service can be moved to a canary with real users."
+  },
+  {
+    "id": 6,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What does it mean that a build should be reproducible, and how do you achieve it?",
+    "explanation": "A reproducible build means the same source code always produces the same output, whether it is built today or in six months, on my laptop or on the CI server. To achieve it, you pin exact dependency versions with a lock file, use a fixed base image version instead of latest, and run builds inside a container so the tools are the same everywhere. You also avoid downloading things during the build from sources that can change. Without this, a build that worked yesterday can fail today because a library released a new version, which is very hard to debug."
+  },
+  {
+    "id": 7,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "How does a rolling deployment work, and what must you be careful about?",
+    "explanation": "A rolling deployment replaces instances of the old version with the new one a few at a time, so the service stays available throughout. Each new instance is checked for health before the next batch is updated, and the rollout stops if health checks fail. It needs no duplicate environment, unlike blue-green, so it is cheaper. The catch is that for a while old and new versions serve traffic side by side, so API responses, messages and database changes must be compatible with both versions at once."
+  },
+  {
+    "id": 8,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Your team wants production deploys to be both fast and safe. When would you add a manual approval step to the pipeline, and what does it cost?",
+    "explanation": "A manual approval is useful when a change has high risk that automation cannot judge, such as a database migration, a change that affects billing, or a regulated environment that requires sign-off. It lets a person check timing and context, for example not deploying during peak hours. The cost is delay and a false sense of safety, because approvers often click through without reading, and changes queue up into bigger and riskier batches. For most routine changes, strong automated tests, a canary step and automatic rollback give more real safety. A good compromise is automatic deploys for normal changes and a gate only for tagged risky ones."
+  },
+  {
+    "id": 9,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "When is a recreate deployment, which stops the old version before starting the new one, acceptable instead of a rolling deployment?",
+    "explanation": "A recreate deployment shuts down every old instance and then starts the new ones, so there is a short period of downtime, but there is never a moment when two versions run together. That makes it acceptable for internal tools, batch workers or a staging environment where a minute of downtime does not matter. It is also the safer choice when the old and new versions cannot run side by side, for example when they would both consume the same queue in incompatible formats. A rolling deployment replaces instances a few at a time, so users see no downtime, but for a while both versions serve traffic. For a public, customer-facing service I would use rolling or another zero-downtime method, and make the versions compatible."
+  }
+]

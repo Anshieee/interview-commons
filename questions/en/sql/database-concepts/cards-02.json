@@ -1,0 +1,72 @@
+[
+  {
+    "id": 1,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "After a traffic spike, your web app starts failing with 'too many connections' errors from the database. What is happening and what would you change?",
+    "explanation": "Every database connection uses memory and a process or thread on the server, so the database has a fixed upper limit on how many it accepts. If each request opens its own connection, or if connections are leaked and never closed, a spike quickly reaches that limit and new requests are refused. I would check whether the application uses a connection pool and whether connections are returned to it in every code path, including error paths. The fix is a pool with a sensible maximum size per app instance, sized so that instances times pool size stays under the database limit. If there are many app instances, a separate pooler such as PgBouncer in front of the database lets thousands of clients share a small number of real connections."
+  },
+  {
+    "id": 2,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "A teammate wants to store users' uploaded profile photos and documents as BLOBs in the main database. What would you advise?",
+    "explanation": "It works for a small number of small files, and it has a real benefit: the file and its row are saved in one transaction and backed up together. At scale, though, it makes the database much larger, so backups, restores and new replicas become slow, and every image download uses a database connection and memory that should be serving queries. The usual design is to store files in object storage such as S3 or a file server and keep only the path, size, content type and a checksum in the database. The files can then be served cheaply through a CDN. The cost is that the two can drift apart, for example a row whose upload failed, so I would write the row only after the upload succeeds and run a periodic job that removes orphan files."
+  },
+  {
+    "id": 3,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "What is the difference between a primary key and a foreign key?",
+    "explanation": "A primary key is a column, or a set of columns, that uniquely identifies each row in a table; its values must be unique and cannot be NULL, and a table can have only one primary key. A foreign key is a column, or a set of columns, in one table that refers to the primary key (or another unique key) of a table, usually a different one. The foreign key creates the relationship between the two tables and enforces referential integrity, meaning that a child row cannot point to a parent row that does not exist. For example, in an orders table, customer_id can be a foreign key that refers to the id primary key of the customers table. Unlike a primary key, a foreign key can contain duplicate values and, unless it is declared NOT NULL, NULL values."
+  },
+  {
+    "id": 4,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "How would you store a tree-shaped hierarchy, such as product categories or an organisation chart, in a relational database?",
+    "explanation": "The simplest design is an adjacency list, where each row stores its parent's ID; inserts and moves are easy, and a recursive query can fetch a whole subtree. A materialized path stores the full path in a column, such as '1/4/9', so finding all descendants is a simple prefix search, but moving a subtree means rewriting many paths. A closure table stores every ancestor and descendant pair in a separate table, which makes subtree and ancestor queries fast at the cost of extra rows and more work on every insert. The nested set model numbers each node with left and right values, which suits read-heavy trees but makes inserts expensive. For most applications an adjacency list with recursive queries is the sensible starting point."
+  },
+  {
+    "id": 5,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "What is a dirty read, and how do transaction isolation levels relate to it?",
+    "explanation": "A dirty read happens when one transaction reads data that another transaction has changed but not yet committed; if that transaction rolls back, the reader has used data that never really existed. The SQL standard defines four isolation levels: Read Uncommitted allows dirty reads, Read Committed prevents them, Repeatable Read also prevents non-repeatable reads, and Serializable also prevents phantom reads. Higher levels give stronger guarantees but reduce concurrency."
+  },
+  {
+    "id": 6,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "A nightly job that deletes old rows from a large table locks it for minutes and slows down the live site. How would you change it?",
+    "explanation": "Deleting millions of rows in one statement makes one huge transaction that holds locks, generates a lot of log, and can make replicas fall behind. I would change it to delete in small batches, such as ten thousand rows at a time by primary key, committing after each batch and pausing briefly between them. That keeps each lock short so normal traffic can interleave. I would also make sure there is an index on the date column used to find old rows, otherwise every batch scans the table. If the data is naturally split by time, partitioning the table by month is even better, because dropping an old partition is almost instant."
+  },
+  {
+    "id": 7,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "How can an index help a query with ORDER BY and LIMIT, such as fetching the ten latest posts?",
+    "explanation": "Without a suitable index, the database must read every matching row, sort them all and then throw away everything except the first ten, which costs time and memory proportional to the table size. An index on created_at already keeps the rows in sorted order, so the database can start at the newest end of the index, read ten entries and stop. That turns a full sort into reading a handful of index pages. If the query also filters, say WHERE user_id = 5 ORDER BY created_at DESC LIMIT 10, a composite index on (user_id, created_at) gives the same early stop for each user. Checking the plan for a separate sort step is a quick way to see whether the index is really being used this way."
+  },
+  {
+    "id": 8,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "You moved heavy reports to a PostgreSQL read replica, and now long report queries there fail with 'canceling statement due to conflict with recovery'. What is going on?",
+    "explanation": "The replica is constantly replaying changes from the primary, including the cleanup done by VACUUM, which removes old row versions. A long report on the replica may still need those old versions for its snapshot, so the replica must either pause replay or cancel the query, and by default it cancels the query once replay has waited max_standby_streaming_delay, which is 30 seconds. One option is to raise that delay on a replica used only for reports, accepting that it falls further behind while long queries run. Another is hot_standby_feedback, which tells the primary not to clean up rows the replica still needs; that stops the cancellations but can cause bloat on the primary. For really heavy analytics, a separate reporting copy or a data warehouse is the cleaner answer."
+  },
+  {
+    "id": 9,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "When would you denormalise data to avoid joins, and what do you pay for it?",
+    "explanation": "In a normalised design each fact is stored once, so a post list showing author names needs a join with the users table on every read. If that list is read thousands of times a second and changes rarely, copying the author name into each post row turns the read into a simple single-table lookup, which is faster and easier to shard. The price is on writes and correctness: when a user changes their name, every copy must be updated, often through a background job, and for a while some posts may show the old name. Denormalised data also takes more storage. I denormalise only for read-heavy paths that are proven slow, keep the normalised source of truth, and accept or carefully handle the short inconsistency."
+  },
+  {
+    "id": 10,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "How do you turn a one-to-many relationship from an ER diagram into tables?",
+    "explanation": "You put a foreign key on the many side that refers to the primary key of the one side. For example, one department has many employees, so the employees table gets a dept_id column that references departments. You do not put a list of employee IDs in the departments table, because that would break first normal form. A one-to-one relationship is mapped the same way but with a UNIQUE constraint on the foreign key, while a many-to-many relationship needs a separate junction table. Whether the foreign key can be NULL depends on whether participation is optional, such as an employee who has not yet been assigned a department."
+  }
+]

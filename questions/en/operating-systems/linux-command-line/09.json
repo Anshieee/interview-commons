@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "In this session, the line starting with `$` is the command. Which process is the parent of `sleep`?\n```bash\n$ ps -o pid,ppid,comm\n  PID  PPID COMMAND\n 2100  2051 bash\n 2210  2100 python3\n 2215  2210 sh\n 2216  2215 sleep\n 2300  2100 ps\n```",
+    "options": [
+      "`ps`",
+      "`python3`",
+      "`sh`",
+      "`bash`"
+    ],
+    "answer": 2,
+    "explanation": "The PPID column gives the process ID of each process's parent. For `sleep` it is 2215, and the process with PID 2215 is `sh`."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this print?\n```bash\necho hello | wc -c\n```",
+    "options": [
+      "`6`",
+      "`7`",
+      "`1`",
+      "`5`"
+    ],
+    "answer": 0,
+    "explanation": "`wc -c` counts bytes. `echo` writes the five letters and then a newline character, which makes 6."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "What does this command show on the screen?\n```bash\necho hello > /dev/null\n```",
+    "options": [
+      "`hello`",
+      "Nothing",
+      "`/dev/null`",
+      "An error, because `/dev/null` is not an ordinary file"
+    ],
+    "answer": 1,
+    "explanation": "`/dev/null` is a special file that discards whatever is written to it, so the output of `echo` goes nowhere."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "The script `count.sh` holds the single line `echo $#`. What does this print?\n```bash\nbash count.sh a \"b c\" d 'e f g'\n```",
+    "options": [
+      "`3`",
+      "`4`",
+      "`2`",
+      "`7`"
+    ],
+    "answer": 1,
+    "explanation": "`$#` is the number of arguments. Quotes keep the words inside them together, so the arguments are `a`, `b c`, `d` and `e f g`: four in all."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "After `chmod 640 secrets.cfg`, who can do what with the file?",
+    "options": [
+      "The owner can read and write, the group and others can read",
+      "The owner can read and write, the group can write, others can do nothing",
+      "The owner can read, write and execute, the group can read, others can do nothing",
+      "The owner can read and write, the group can read, others can do nothing"
+    ],
+    "answer": 3,
+    "explanation": "6 = 4 + 2 is read and write for the owner, 4 is read only for the group, and 0 gives others no permission."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "What does this print?\n```bash\ntrue || echo red && echo green\n```",
+    "options": [
+      "`red` then `green`",
+      "Nothing",
+      "`green` only",
+      "`red` only"
+    ],
+    "answer": 2,
+    "explanation": "The list is read left to right as `(true || echo red) && echo green`. `true` succeeds, so `echo red` is skipped, and the success of the left part lets `&&` run `echo green`."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "What do the two `cat` commands do at the end of this?\n```bash\necho data > orig.txt\nln orig.txt hard.txt\nln -s orig.txt soft.txt\nrm orig.txt\ncat hard.txt\ncat soft.txt\n```",
+    "options": [
+      "The first prints `data`; the second fails with \"No such file or directory\"",
+      "The first fails; the second prints `data`",
+      "Both print `data`",
+      "Both fail with \"No such file or directory\""
+    ],
+    "answer": 0,
+    "explanation": "A hard link is a second name for the same data, which stays until its last name is removed. A symbolic link only stores the path `orig.txt`, and that path no longer leads anywhere."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "`ls -l` shows a file as `-rwxr-x--x`. Which octal mode is that?",
+    "options": [
+      "761",
+      "715",
+      "741",
+      "751"
+    ],
+    "answer": 3,
+    "explanation": "`rwx` = 4 + 2 + 1 = 7, `r-x` = 4 + 1 = 5 and `--x` = 1, so the mode is 751."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "What does this print?\n```bash\necho \"lima,42,active\" | cut -d, -f2\n```",
+    "options": [
+      "`lima`",
+      "`42,active`",
+      "`lima,42`",
+      "`42`"
+    ],
+    "answer": 3,
+    "explanation": "`-d,` makes the comma the field separator and `-f2` picks the second field."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "`log.txt` holds ten lines, `line1` to `line10` in order. What does this print?\n```bash\nhead -n 6 log.txt | tail -n 2\n```",
+    "options": [
+      "`line9` and `line10`",
+      "`line5` and `line6`",
+      "`line1` and `line2`",
+      "`line6` and `line7`"
+    ],
+    "answer": 1,
+    "explanation": "`head -n 6` passes on `line1` to `line6`, and `tail -n 2` keeps the last two of those."
+  }
+]

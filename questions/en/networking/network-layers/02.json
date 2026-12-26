@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Why does a telecom's live video-call service usually send media over UDP rather than TCP?",
+    "options": [
+      "UDP guarantees delivery in order",
+      "UDP encrypts the data itself",
+      "UDP uses a three-way handshake",
+      "UDP has low delay and does not wait to resend lost packets"
+    ],
+    "answer": 3,
+    "explanation": "For live calls a late packet is useless, so skipping TCP's retransmission and ordering keeps delay low."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A packet crosses a router from one LAN to another, with no NAT. Which addresses does the router change in what it sends on?",
+    "options": [
+      "Only the source and destination MAC addresses",
+      "Both the MAC and the IP addresses",
+      "Only the source and destination IP addresses",
+      "Neither the MAC nor the IP addresses"
+    ],
+    "answer": 0,
+    "explanation": "The router builds a new frame for the next link, so the MAC addresses change, while the IP addresses stay end to end."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Classic 10 Mbps Ethernet uses Manchester encoding, which puts a transition in the middle of every bit. What signal rate does it need?",
+    "options": [
+      "10 Mbaud",
+      "40 Mbaud",
+      "5 Mbaud",
+      "20 Mbaud"
+    ],
+    "answer": 3,
+    "explanation": "Manchester encoding uses two signal elements per bit, so 10 Mbps × 2 = 20 Mbaud."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Which device works only at the physical layer, regenerating the signal without reading any address?",
+    "options": [
+      "Bridge",
+      "Router",
+      "Repeater",
+      "Switch"
+    ],
+    "answer": 2,
+    "explanation": "A repeater just boosts bits; bridges and switches read MAC addresses and routers read IP addresses."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "An application hands 1000 bytes to TCP. TCP adds a 20-byte header, IP adds a 20-byte header, and Ethernet adds a 14-byte header and a 4-byte trailer. Ignoring the preamble, how long is the frame?",
+    "options": [
+      "1054 bytes",
+      "1040 bytes",
+      "1058 bytes",
+      "1078 bytes"
+    ],
+    "answer": 2,
+    "explanation": "Each layer adds its overhead: 1000 + 20 + 20 + 14 + 4 = 1058 bytes."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Twelve PCs plug into one switch, with no VLANs. How many collision domains and broadcast domains are there?",
+    "options": [
+      "12 collision domains and 1 broadcast domain",
+      "1 collision domain and 1 broadcast domain",
+      "12 collision domains and 12 broadcast domains",
+      "1 collision domain and 12 broadcast domains"
+    ],
+    "answer": 0,
+    "explanation": "Every switch port is its own collision domain, but a switch passes broadcasts to all ports, so the whole LAN is one broadcast domain."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "An office switch forwards frames to the right port by reading MAC addresses. At which OSI layer does it mainly work?",
+    "options": [
+      "Physical layer",
+      "Network layer",
+      "Transport layer",
+      "Data link layer"
+    ],
+    "answer": 3,
+    "explanation": "MAC addresses belong to layer 2, the data link layer, where a switch learns and forwards frames."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "What is the unit of data called at the data link layer?",
+    "options": [
+      "Segment",
+      "Frame",
+      "Packet",
+      "Bit"
+    ],
+    "answer": 1,
+    "explanation": "The transport layer makes segments, the network layer packets, and the data link layer frames."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "How long does a 50 MB file take to download over a steady 20 Mbps connection? Take 1 MB = $10^6$ bytes.",
+    "options": [
+      "2.5 s",
+      "20 s",
+      "40 s",
+      "200 s"
+    ],
+    "answer": 1,
+    "explanation": "50 MB = 400 megabits, and 400 / 20 = 20 s; forgetting to turn bytes into bits gives the wrong 2.5 s."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A device reads the destination MAC address of each frame and sends the frame out of one port only. At which OSI layer does it mainly work?",
+    "options": [
+      "Physical layer",
+      "Transport layer",
+      "Data link layer",
+      "Network layer"
+    ],
+    "answer": 2,
+    "explanation": "Forwarding by MAC address is what a switch does, which is layer 2, the data link layer."
+  }
+]

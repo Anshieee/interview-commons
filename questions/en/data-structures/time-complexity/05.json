@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Which list orders these growth rates from slowest-growing to fastest-growing, for large n?",
+    "options": [
+      "$\\log n$, $\\sqrt{n}$, $n \\log n$, $n^2$, $2^n$",
+      "$\\sqrt{n}$, $\\log n$, $n \\log n$, $n^2$, $2^n$",
+      "$\\log n$, $\\sqrt{n}$, $n^2$, $n \\log n$, $2^n$",
+      "$\\log n$, $\\sqrt{n}$, $n \\log n$, $2^n$, $n^2$"
+    ],
+    "answer": 0,
+    "explanation": "Logarithms grow slower than any power such as $\\sqrt{n}$, $n \\log n$ lies between n and $n^2$, and the exponential $2^n$ outgrows every power."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "What is the time complexity of: for i = 1 to n { for j = 1 to 100 { constant work } }?",
+    "options": [
+      "O(1)",
+      "O(n)",
+      "O(n^2)",
+      "O(n log n)"
+    ],
+    "answer": 1,
+    "explanation": "The inner loop always runs 100 times whatever n is, so the total is 100n steps, which is O(n)."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Code: count = 0; for i = 1 to 8 { for j = 1 to 8 { if j mod i = 0 then count = count + 1 } }. Here mod gives the remainder. What is count at the end?",
+    "options": [
+      "64",
+      "36",
+      "20",
+      "8"
+    ],
+    "answer": 2,
+    "explanation": "For each i the inner loop counts the multiples of i up to 8: 8 + 4 + 2 + 2 + 1 + 1 + 1 + 1 = 20."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A telecom keeps n subscriber records in no particular order and checks them one by one for a given phone number. What is the worst-case time?",
+    "options": [
+      "O(log n)",
+      "O(n)",
+      "O(1)",
+      "O(n^2)"
+    ],
+    "answer": 1,
+    "explanation": "In the worst case the number is last or missing, so all n records are compared once."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A counter is squared on every pass of a loop: i = 2; while i < n { i = i * i }. How does the number of passes grow with n?",
+    "options": [
+      "$O(\\sqrt{n})$",
+      "$O(\\log n)$",
+      "$O(\\log \\log n)$",
+      "$O(n)$"
+    ],
+    "answer": 2,
+    "explanation": "i goes 2, 4, 16, 256, ..., that is $2^{2^k}$ after k passes, so the loop stops when $2^k$ reaches $\\log_2 n$, after about $\\log_2 \\log_2 n$ passes."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "In the pseudo-code below, j rises by i on each inner pass. What is its time complexity? for i = 1 to n { for j = 1 to n step i { x = x + 1 } }",
+    "options": [
+      "$O(n^2)$",
+      "$O(n)$",
+      "$O(n \\log n)$",
+      "$O(\\log n)$"
+    ],
+    "answer": 2,
+    "explanation": "The inner loop runs about n/i times, and $n(1 + \\frac{1}{2} + \\dots + \\frac{1}{n})$ grows like $n \\log n$."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "In a language where s = s + \"x\" builds a brand-new string by copying all of s and then the new character, what is the time complexity of: s = \"\"; for i = 1 to n { s = s + \"x\" }?",
+    "options": [
+      "$O(n^2)$",
+      "$O(2^n)$",
+      "$O(n \\log n)$",
+      "$O(n)$"
+    ],
+    "answer": 0,
+    "explanation": "Pass i copies a string of about i characters, so the total is $1 + 2 + ... + n = n(n+1)/2$, which is $O(n^2)$."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A computer does $10^8$ simple steps per second. An algorithm needs $2^n$ steps. Roughly what is the largest n it can finish within one second?",
+    "options": [
+      "About 26",
+      "About 10,000",
+      "About 100",
+      "About 8"
+    ],
+    "answer": 0,
+    "explanation": "$2^{26}$ is about 67 million and $2^{27}$ about 134 million, so n of about 26 fits in $10^8$ steps."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A recursive algorithm has the running time $T(n) = T(n - 1) + n$ with $T(1) = 1$. Its time complexity is",
+    "options": [
+      "$O(n)$",
+      "$O(n \\log n)$",
+      "$O(2^n)$",
+      "$O(n^2)$"
+    ],
+    "answer": 3,
+    "explanation": "Unrolling gives $T(n) = 1 + 2 + \\dots + n = \\frac{n(n+1)}{2}$, which is $O(n^2)$."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "As n becomes very large, which grows faster: $n^{100}$ or $1.01^n$?",
+    "options": [
+      "They grow at the same rate",
+      "$n^{100}$",
+      "Neither, both stay below a fixed limit",
+      "$1.01^n$"
+    ],
+    "answer": 3,
+    "explanation": "Any exponential with base above 1 eventually overtakes any fixed power of n, even if it starts far behind."
+  }
+]

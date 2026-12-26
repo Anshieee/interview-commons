@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "What string is printed?\n```js\nconst item = { id: 5, note: undefined, run() {}, tags: [] };\nconsole.log(JSON.stringify(item));\n```",
+    "options": [
+      "`{\"id\":5,\"note\":undefined,\"run\":{},\"tags\":[]}`",
+      "`{\"id\":5,\"note\":null,\"tags\":[]}`",
+      "`{\"id\":5,\"tags\":[]}`",
+      "`{\"id\":5}`"
+    ],
+    "answer": 2,
+    "explanation": "In an object, `JSON.stringify` leaves out properties whose value is `undefined` or a function. An empty array is valid JSON and is kept."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this print?\n```js\nconst slow = new Promise((r) => setTimeout(() => r('slow'), 30));\nconst fast = new Promise((r) => setTimeout(() => r('fast'), 5));\nPromise.all([slow, fast, 'plain']).then((vals) => console.log(vals.join(' ')));\n```",
+    "options": [
+      "fast slow plain",
+      "fast plain slow",
+      "plain fast slow",
+      "slow fast plain"
+    ],
+    "answer": 3,
+    "explanation": "`Promise.all` fulfils with the results in the order of the input list, whatever order the promises finished in. A value that is not a promise, such as `plain`, is passed through in its place."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "`later` fulfils with a value after a delay. What is logged, in order?\n```js\nconst later = (v, ms) => new Promise((res) => setTimeout(() => res(v), ms));\nlater('a', 20)\n  .then((v) => later(v + 'b', 30))\n  .then((v) => console.log(v));\nsetTimeout(() => console.log('mid'), 35);\n```",
+    "options": [
+      "mid, a",
+      "mid, [object Promise]",
+      "mid, ab",
+      "ab, mid"
+    ],
+    "answer": 2,
+    "explanation": "When a `then` callback returns a promise, the chain waits for it and passes on its value, not the promise itself. The second delay starts at 20 ms and ends at 50 ms, after `mid` at 35 ms."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "What does this print?\n```js\nclass Kettle {\n  constructor(litres) {\n    this.litres = litres;\n  }\n  describe() {\n    return this.litres + ' L';\n  }\n}\nconst k = new Kettle(2);\nconsole.log(k.describe(), typeof Kettle);\n```",
+    "options": [
+      "2 L function",
+      "2 L class",
+      "2 L object",
+      "undefined L function"
+    ],
+    "answer": 0,
+    "explanation": "A class is a special kind of function, so `typeof Kettle` is `function`; there is no `class` type. The method reads the `litres` set by the constructor."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What is logged, in order?\n```js\nconst profile = { contact: null };\ntry {\n  console.log(profile.contact?.email ?? 'no email');\n  console.log(profile.contact.email);\n} catch (e) {\n  console.log(e.name);\n}\n```",
+    "options": [
+      "no email, undefined",
+      "undefined, TypeError",
+      "no email, TypeError",
+      "TypeError"
+    ],
+    "answer": 2,
+    "explanation": "With `?.` the first expression gives `undefined`, which `??` replaces with `no email`. Without it, reading a property of `null` throws a `TypeError`."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What is logged, in order?\n```js\nPromise.reject(new Error('E1'))\n  .catch((e) => {\n    throw new Error(e.message + '+E2');\n  })\n  .catch((e) => console.log(e.message))\n  .then(() => console.log('settled'));\n```",
+    "options": [
+      "E1, E1+E2, settled",
+      "E1+E2, settled",
+      "E1, settled",
+      "E1+E2"
+    ],
+    "answer": 1,
+    "explanation": "The first `catch` handles `E1` but throws a new error, so the chain is rejected again with `E1+E2`. The second `catch` logs it and returns normally, which lets the last `then` run."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this print?\n```js\nconst mon = new Set(['Aroha', 'Bilal', 'Chen']);\nconst tue = new Set(['Chen', 'Dmitri', 'Aroha']);\nconst both = [...mon].filter((n) => tue.has(n));\nconst either = new Set([...mon, ...tue]);\nconsole.log(both.join('+'), either.size);\n```",
+    "options": [
+      "Aroha+Chen 5",
+      "Chen+Aroha 4",
+      "Aroha+Chen 4",
+      "Aroha+Chen 6"
+    ],
+    "answer": 2,
+    "explanation": "The filter walks `mon` in its own order and keeps the names also in `tue`: Aroha and Chen. The union holds each name once: Aroha, Bilal, Chen and Dmitri, so 4."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "How many of the five strings does `JSON.parse` accept?\n```js\nconst inputs = ['{\"a\":1}', \"{'a':1}\", '{\"a\":1,}', '[1, 2]', 'null'];\nlet good = 0;\nfor (const s of inputs) {\n  try {\n    JSON.parse(s);\n    good++;\n  } catch (e) {}\n}\nconsole.log(good);\n```",
+    "options": [
+      "3",
+      "2",
+      "5",
+      "4"
+    ],
+    "answer": 0,
+    "explanation": "JSON needs double quotes round keys and strings and allows no trailing comma, so the second and third strings throw a `SyntaxError`. An array and the bare word `null` are valid JSON texts, which gives 3."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "An object made from a class goes through a JSON round trip. What does this print?\n```js\nclass Pet {\n  constructor(n) {\n    this.name = n;\n  }\n  speak() {\n    return this.name + '!';\n  }\n}\nconst copy = JSON.parse(JSON.stringify(new Pet('Miso')));\nconsole.log(copy.name, copy instanceof Pet, typeof copy.speak);\n```",
+    "options": [
+      "undefined false undefined",
+      "Miso false function",
+      "Miso true function",
+      "Miso false undefined"
+    ],
+    "answer": 3,
+    "explanation": "JSON carries data only. `JSON.parse` builds a plain object with the own property `name`; the link to `Pet.prototype`, and with it `speak`, is lost."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What string is printed?\n```js\nconsole.log(JSON.stringify([1, undefined, NaN, () => 1, null]));\n```",
+    "options": [
+      "`[1,null]`",
+      "`[1,null,null,null,null]`",
+      "`[1,undefined,NaN,null]`",
+      "`[1,null,NaN,null,null]`"
+    ],
+    "answer": 1,
+    "explanation": "An array must keep its positions, so values JSON cannot hold are written as `null` and not dropped. That covers `undefined`, a function and `NaN`."
+  }
+]

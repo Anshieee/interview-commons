@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "What does this program print?\n```cpp\n#include <iostream>\n#include <vector>\n\nint main() {\n    std::vector<int> marks = {1, 2, 3};\n    for (int mark : marks) mark *= 10;\n    for (int& mark : marks) mark += 1;\n    for (int mark : marks) std::cout << mark;\n}\n```",
+    "options": [
+      "`123`",
+      "`112131`",
+      "`102030`",
+      "`234`"
+    ],
+    "answer": 3,
+    "explanation": "In the first loop `mark` is a copy of each element, so multiplying it changes nothing in the vector. In the second loop `mark` is a reference, so each element really goes up by 1."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this program print?\n```cpp\n#include <iostream>\n#include <vector>\n\nint main() {\n    std::vector<int> levels = {5, 6, 7};\n    levels.resize(5);\n    levels.resize(2);\n    levels.push_back(9);\n    for (int level : levels) std::cout << level << \" \";\n}\n```",
+    "options": [
+      "`5 6 7 9`",
+      "`5 6 9`",
+      "`5 6 7 0 0 9`",
+      "`5 6 0 9`"
+    ],
+    "answer": 1,
+    "explanation": "`resize(5)` adds two zeros, giving 5 6 7 0 0. `resize(2)` then removes everything after the first two elements, and `push_back(9)` puts 9 right after them."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "What does this program print?\n```cpp\n#include <iostream>\n\nvoid twice(int n) { n *= 2; }\nvoid thrice(int& n) { n *= 3; }\n\nint main() {\n    int points = 5;\n    twice(points);\n    thrice(points);\n    twice(points);\n    std::cout << points;\n}\n```",
+    "options": [
+      "30",
+      "5",
+      "15",
+      "60"
+    ],
+    "answer": 2,
+    "explanation": "`twice` takes its argument by value and doubles only its own copy. `thrice` takes a reference, so it changes `points` itself: 5 * 3 = 15."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What is true of this code?\n```cpp\nstruct Plugin {\n    virtual void run() const {}\n};\n\nstruct Zip : Plugin {\n    void run() override {}\n};\n```",
+    "options": [
+      "It compiles, but `Zip::run` hides `Plugin::run` instead of overriding it",
+      "It compiles, but `Zip` becomes an abstract class",
+      "It does not compile: `Zip::run` is not `const`, so it overrides nothing, and `override` turns that into an error",
+      "It compiles, and `Zip::run` overrides `Plugin::run`"
+    ],
+    "answer": 2,
+    "explanation": "An overriding function must match the base function's parameters and its `const`. Without `override` the code would compile and silently hide the base function; with `override` the compiler reports the mismatch."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this program print?\n```cpp\n#include <iostream>\n#include <string>\n\nstd::string pad(std::string s, int width = 5, char fill = '.') {\n    while (static_cast<int>(s.size()) < width) s += fill;\n    return s;\n}\n\nint main() {\n    std::cout << pad(\"ab\") << \"/\" << pad(\"ab\", 3) << \"/\" << pad(\"abc\", 4, '*');\n}\n```",
+    "options": [
+      "`ab.../ab./abc*`",
+      "`ab.../ab.../abc*`",
+      "`ab.../ab./abc.`",
+      "`ab...../ab.../abc****`"
+    ],
+    "answer": 0,
+    "explanation": "`pad(\"ab\")` uses both defaults and pads to 5 characters with dots. `pad(\"ab\", 3)` replaces only the width, and `pad(\"abc\", 4, '*')` replaces both, adding a single star."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this program print?\n```cpp\n#include <iostream>\n\nstruct Root { virtual void label() { std::cout << \"R\"; } };\nstruct Branch : Root { void label() override { std::cout << \"B\"; } };\nstruct Twig : Branch { };\nstruct Leaf : Twig { void label() override { std::cout << \"L\"; } };\n\nint main() {\n    Twig twig;\n    Leaf leaf;\n    Root* viaRoot = &twig;\n    Branch* viaBranch = &leaf;\n    viaRoot->label();\n    viaBranch->label();\n}\n```",
+    "options": [
+      "`BB`",
+      "`BL`",
+      "`RL`",
+      "`RB`"
+    ],
+    "answer": 1,
+    "explanation": "A virtual call runs the most derived override for the object's real type. `Twig` adds no override, so a `Twig` object uses `Branch::label`; the `Leaf` object uses `Leaf::label` even through a `Branch*`."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "What does this program print?\n```cpp\n#include <iostream>\n\nvoid fill(int arr[], int n) {\n    for (int i = 0; i < n; ++i) arr[i] = i * i;\n}\n\nstruct Wrap { int arr[3]; };\nvoid fillW(Wrap w) { w.arr[0] = 99; }\n\nint main() {\n    int raw[3] = {7, 7, 7};\n    Wrap w{{7, 7, 7}};\n    fill(raw, 3);\n    fillW(w);\n    std::cout << raw[2] << \" \" << w.arr[0];\n}\n```",
+    "options": [
+      "`7 99`",
+      "`7 7`",
+      "`4 99`",
+      "`4 7`"
+    ],
+    "answer": 3,
+    "explanation": "An array parameter is really a pointer to the caller's first element, so `fill` writes into `raw` and `raw[2]` becomes 2 * 2 = 4. A struct is passed by value, array member included, so `fillW` changes only its copy."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this program print?\n```cpp\n#include <iostream>\n#include <vector>\n\nint main() {\n    std::vector<int> paren(3, 7);\n    std::vector<int> brace{3, 7};\n    std::cout << paren.size() << paren[0] << \" \" << brace.size() << brace[0];\n}\n```",
+    "options": [
+      "`37 37`",
+      "`37 23`",
+      "`23 23`",
+      "`23 37`"
+    ],
+    "answer": 1,
+    "explanation": "With round brackets `(3, 7)` means three elements, each equal to 7. With braces the initialiser-list constructor is chosen, giving the two elements 3 and 7."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "These lines sit inside a function. Which statement, placed after them, does not compile?\n```cpp\nstd::vector<int> v = {1, 2, 3};\nauto a = v.begin();\nauto b = v.cbegin();\n```",
+    "options": [
+      "`*b = 5;`",
+      "`int n = *b;`",
+      "`++b;`",
+      "`*a = 5;`"
+    ],
+    "answer": 0,
+    "explanation": "`cbegin()` returns a `const_iterator`, which can be moved and read through but never written through. `begin()` on a non-const vector returns an iterator that allows writing."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this program print?\n```cpp\n#include <iostream>\n\nstruct Pair {\n    int* link;\n    int count;\n};\n\nint main() {\n    int shared = 1;\n    Pair orig{&shared, 10};\n    Pair dup = orig;\n    *dup.link = 2;\n    dup.count = 20;\n    std::cout << *orig.link << \" \" << orig.count;\n}\n```",
+    "options": [
+      "`1 10`",
+      "`1 20`",
+      "`2 10`",
+      "`2 20`"
+    ],
+    "answer": 2,
+    "explanation": "The compiler-made copy constructor copies each member, so `dup.link` holds the same address as `orig.link` and both see `shared` become 2. The `int` member is a separate copy, so `orig.count` stays 10."
+  }
+]

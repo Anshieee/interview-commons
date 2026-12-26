@@ -1,0 +1,156 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Given this code, which call compiles?\n```java\ninterface Parser {\n    static String kind() { return \"parser\"; }\n}\nclass JsonParser implements Parser { }\n```",
+    "options": [
+      "`JsonParser.kind()`",
+      "`Parser.kind()`",
+      "`new JsonParser().kind()`",
+      "`kind()` with no qualifier, inside a method of `JsonParser`"
+    ],
+    "answer": 1,
+    "explanation": "A static method of an interface is not inherited by the classes that implement it. It can be called only through the interface's own name."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Three overloads of `take` are declared in one class, and a method of that class makes the two calls shown at the end. What is printed?\n```java\nstatic void take(long n) { System.out.print(\"long \"); }\nstatic void take(Integer n) { System.out.print(\"Integer \"); }\nstatic void take(Object n) { System.out.print(\"Object \"); }\n\nint count = 5;\nInteger boxed = 5;\ntake(count);\ntake(boxed);\n```",
+    "options": [
+      "`long long`",
+      "Nothing: `take(count)` is ambiguous, so it does not compile",
+      "`Integer Integer`",
+      "`long Integer`"
+    ],
+    "answer": 3,
+    "explanation": "The compiler first looks for a match without boxing: an `int` widens to `long`, so `take(long)` wins before boxing to `Integer` is even tried. For `boxed`, both `take(Integer)` and `take(Object)` fit without unboxing, and `Integer` is the more specific."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "`Chef.dish()` is private, and the subclass `Baker` declares its own `dish()`.\n```java\nclass Chef {\n    private String dish() { return \"soup\"; }\n    String serve() { return dish(); }\n}\nclass Baker extends Chef {\n    String dish() { return \"bread\"; }\n}\n```\nWhat does `System.out.println(new Baker().serve());` print?",
+    "options": [
+      "`soup`",
+      "`bread`",
+      "Nothing: the classes do not compile, because `serve()` cannot call a private method",
+      "Nothing: the classes do not compile, because `Baker` may not declare a method named `dish`"
+    ],
+    "answer": 0,
+    "explanation": "A private method is not inherited, so it cannot be overridden: `Baker.dish()` is a new, unrelated method. The call inside `Chef.serve()` is bound to `Chef`'s own private `dish()`."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "One overload of `pick` takes exactly two `int` values and the other takes a variable number of them. What does the last line print?\n```java\nstatic String pick(int a, int b) { return \"pair\"; }\nstatic String pick(int... xs) { return \"many\" + xs.length; }\n\nSystem.out.println(pick(4, 9) + \" \" + pick(4) + \" \" + pick());\n```",
+    "options": [
+      "`pair many1 many0`",
+      "`many2 many1 many0`",
+      "Nothing: `pick()` has no argument, so it does not compile",
+      "Nothing: `pick(4, 9)` is ambiguous, so it does not compile"
+    ],
+    "answer": 0,
+    "explanation": "A method with a fixed number of parameters is preferred over a varargs method, so `pick(4, 9)` gives \"pair\". The other two calls fit only the varargs method, with arrays of length 1 and 0."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What is the result of compiling this code?\n```java\nclass Reader {\n    void open() throws java.io.IOException { }\n}\nclass FastReader extends Reader {\n    @Override\n    void open() throws Exception { }\n}\n```",
+    "options": [
+      "A compile error: an overriding method may not have a `throws` clause at all",
+      "A compile error: an override cannot declare a broader checked exception than the method it overrides",
+      "It compiles; the `throws` clause of an overriding method is ignored",
+      "It compiles; callers of `FastReader.open()` must handle `Exception`"
+    ],
+    "answer": 1,
+    "explanation": "Code that calls `open()` through a `Reader` variable is prepared only for `IOException`. An override may therefore throw the same checked exceptions, narrower ones or none, but never a wider one such as `Exception`."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "`Gadget` has a static block, an instance block and a constructor, and has not been used before. What is printed when two objects are created one after the other?\n```java\nclass Gadget {\n    static { System.out.print(\"static \"); }\n    { System.out.print(\"block \"); }\n    Gadget() { System.out.print(\"ctor \"); }\n}\n\nnew Gadget();\nnew Gadget();\n```",
+    "options": [
+      "`static block ctor static block ctor`",
+      "`block ctor block ctor static`",
+      "`static block ctor block ctor`",
+      "`static ctor block ctor block`"
+    ],
+    "answer": 2,
+    "explanation": "The static block runs once, when the class is first initialised. For every object the instance block runs before the body of the constructor."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "`Machine` and `Device` are classes; `Movable` and `Chargeable` are interfaces with no methods. Which declaration compiles?",
+    "options": [
+      "`class Robot extends Machine, Device { }`",
+      "`class Robot extends Movable, Chargeable { }`",
+      "`class Robot implements Movable extends Machine { }`",
+      "`class Robot extends Machine implements Movable, Chargeable { }`"
+    ],
+    "answer": 3,
+    "explanation": "A class extends exactly one class and may implement any number of interfaces, with `extends` written before `implements`. A class cannot `extend` an interface."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What happens when this code is compiled?\n```java\ninterface Priced {\n    int price();\n}\nclass Ticket implements Priced {\n    int price() { return 12; }\n}\n```",
+    "options": [
+      "It compiles, but `price()` cannot be called through a `Priced` variable",
+      "It fails: `Ticket` must be declared `abstract`",
+      "It fails: `price()` is implicitly `public` in the interface, and `Ticket` gives it weaker access",
+      "It compiles, and `new Ticket().price()` returns 12"
+    ],
+    "answer": 2,
+    "explanation": "Interface methods are `public` unless declared `private`. An implementing method may not reduce access, so it must be written `public int price()`."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "`Crate` hides the field `label` of its superclass but inherits the method `read()`. What is printed?\n```java\nclass Shelf {\n    String label = \"shelf\";\n    String read() { return label; }\n}\nclass Crate extends Shelf {\n    String label = \"crate\";\n}\n\nCrate c = new Crate();\nSystem.out.println(c.read() + \" \" + c.label);\n```",
+    "options": [
+      "`shelf shelf`",
+      "`crate crate`",
+      "`shelf crate`",
+      "`crate shelf`"
+    ],
+    "answer": 2,
+    "explanation": "`read()` is written in `Shelf`, so the name `label` inside it means `Shelf`'s field, whatever the object's class. `c.label` uses the declared type `Crate` and finds the hiding field."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "An array whose element type is abstract holds objects of two subclasses. What total does the loop print?\n```java\nabstract class Polygon {\n    abstract int sides();\n}\nclass Tri extends Polygon {\n    int sides() { return 3; }\n}\nclass Quad extends Polygon {\n    int sides() { return 4; }\n}\n\nPolygon[] all = { new Tri(), new Quad(), new Tri() };\nint total = 0;\nfor (Polygon p : all) total += p.sides();\nSystem.out.println(total);\n```",
+    "options": [
+      "`10`",
+      "`9`",
+      "Nothing: it does not compile, because an abstract class cannot be an array's element type",
+      "`7`"
+    ],
+    "answer": 0,
+    "explanation": "Each element runs its own class's `sides()`: 3 + 4 + 3 = 10. An array of an abstract type is fine; it holds references to objects of concrete subclasses."
+  },
+  {
+    "id": 11,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "What happens when this code is compiled?\n```java\ninterface Meal {\n    int calories();\n    String name();\n}\nclass Soup implements Meal {\n    public int calories() { return 90; }\n}\n```",
+    "options": [
+      "It compiles; a `Soup` simply has no `name()` method",
+      "It compiles; calling `name()` on a `Soup` throws `AbstractMethodError`",
+      "It fails: `Soup` is not abstract and does not implement `name()`",
+      "It compiles; calling `name()` on a `Soup` returns `null`"
+    ],
+    "answer": 2,
+    "explanation": "A concrete class must implement every abstract method of the interfaces it implements. Otherwise it has to be declared `abstract`."
+  }
+]

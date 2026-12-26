@@ -1,0 +1,79 @@
+[
+  {
+    "id": 1,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is the difference between a normal script tag and one with the async or defer attribute?",
+    "explanation": "A plain script tag stops HTML parsing while the script is downloaded and run, which delays the page. With async, the script downloads in parallel and runs as soon as it arrives, interrupting parsing at that moment, and several async scripts may run in any order. With defer, the script also downloads in parallel but runs only after the HTML has been fully parsed, and deferred scripts run in the order they appear. Defer suits scripts that need the DOM or depend on each other, while async suits independent scripts such as analytics."
+  },
+  {
+    "id": 2,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "On slow connections, the headings on your site stay invisible for a few seconds and then suddenly appear in the custom font. Why, and how do you fix it?",
+    "explanation": "Browsers hide text that uses a web font for a short period while the font file is downloading, so on a slow connection users see blank space where the headings should be. The quickest fix is font-display swap in the font-face rule, which shows the text at once in a fallback font and swaps in the custom font when it arrives. You can also preload the most important font file so it starts downloading early, serve it in WOFF2 format, and subset it to the characters you actually use. To limit the jump when the font swaps, pick a fallback font with similar size or adjust it with size-adjust. The result is that content is readable immediately instead of after the font loads."
+  },
+  {
+    "id": 3,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "What is a long task on the browser's main thread, and how can you avoid long tasks?",
+    "explanation": "A long task is any piece of work on the main thread that runs for more than 50 milliseconds without a break. Since the same thread handles input, layout and painting, the user's clicks and key presses must wait until the task ends, which makes the page feel frozen. Common causes are large framework renders, parsing big JSON responses, and loops over thousands of items. You can split the work into smaller chunks and yield back to the browser between them, for example with setTimeout or the newer scheduler.yield, so input can be handled in the gaps. Heavy computation that does not touch the DOM, such as image processing or searching a large list, can move to a Web Worker that runs on a separate thread."
+  },
+  {
+    "id": 4,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "What is lazy loading of images, and why is it used?",
+    "explanation": "Lazy loading means the browser does not download an image until the user scrolls near it, instead of fetching every image when the page first loads. This saves bandwidth and makes the first view appear faster, which matters most on long pages and mobile data. Modern browsers support it natively with the loading attribute set to lazy on an img tag. The image should have its width and height set so the page does not jump when it arrives. Images visible at the top of the page should not be lazy loaded, because that delays the most important content."
+  },
+  {
+    "id": 5,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Lighthouse shows a poor Largest Contentful Paint, and the largest element is the hero image at the top of the page, which has loading=lazy. What is wrong, and how do you improve it?",
+    "explanation": "Lazy loading tells the browser to wait until it knows an image is near the viewport, which is right for images further down but delays the most important image on the page. The browser only discovers it after layout, so its download starts late. The fix is to remove loading lazy from images that are visible on first load and to give the hero image fetchpriority high, or preload it, so the browser fetches it early. The image should also be served in a modern format at a size that matches the screen, and from a CDN close to the user. If the image is added by JavaScript or as a CSS background, putting it as a normal img tag in the HTML lets the browser find it much sooner."
+  },
+  {
+    "id": 6,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "What is the difference between a reflow and a repaint, and why should you care?",
+    "explanation": "A reflow, also called layout, happens when something changes the geometry of the page, such as an element's width, its text or adding a node, so the browser must recalculate positions and sizes, often for many other elements. A repaint happens when only the look changes, such as a colour or visibility, so pixels are redrawn without new layout. Reflow is the more expensive of the two, and changes to transform and opacity can often skip both and be handled by the compositor, which is why they are preferred for animation. A common pitfall is layout thrashing: a loop that alternately writes a style and reads a value such as offsetHeight forces a fresh reflow every time, so reads and writes should be batched."
+  },
+  {
+    "id": 7,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "After moving your JavaScript files to a new storage service, the browser refuses to run them, and the console mentions MIME type and nosniff. What is wrong?",
+    "explanation": "The new storage serves the files with a wrong Content-Type, often application/octet-stream or text/plain instead of text/javascript. Your site sends X-Content-Type-Options nosniff, which tells the browser not to guess the type, so it refuses to run a script whose declared type is not a JavaScript type. That header is a good security measure, because it stops the browser from treating an uploaded file as a script, so the fix is not to remove it. Instead, set the correct Content-Type on the files when uploading them, or configure the storage or CDN to map extensions to MIME types. The same kind of problem with CSS files causes styles not to apply at all."
+  },
+  {
+    "id": 8,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Why is it smoother to animate an element with transform than by changing its top and left properties?",
+    "explanation": "Changing top or left changes the element's layout position, so the browser may have to recalculate layout for the page, repaint the affected area and then composite, and it does this on the main thread every frame. A transform such as translateX does not change layout at all, so the browser can move an already painted layer on the compositor, often on the GPU, without redoing layout or paint. That keeps the animation at a steady frame rate even when the main thread is busy running JavaScript. The same applies to opacity, which is the other property that is cheap to animate. The cost is that each promoted layer uses extra GPU memory, so adding will-change to hundreds of elements can make a page slower, not faster."
+  },
+  {
+    "id": 9,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "A web page feels janky: scrolling stutters and buttons respond late. How would you find out what is slowing it down?",
+    "explanation": "The browser has one main thread for JavaScript, layout and painting, so any long task blocks scrolling and input. I would record a performance profile in the browser's developer tools while reproducing the stutter and look for long tasks over about fifty milliseconds. Common culprits are heavy JavaScript on every scroll event, reading layout values like offsetHeight right after changing styles in a loop, which forces repeated layout, and rendering very long lists in full. Fixes include throttling or debouncing handlers, batching DOM reads and writes, virtualising long lists so only visible rows exist, and moving heavy computation to a web worker."
+  },
+  {
+    "id": 10,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "What is clickjacking, and how do you protect a site against it?",
+    "explanation": "Clickjacking is an attack where a malicious page loads your site inside an invisible frame and places it over a harmless-looking button, so the victim, who is logged in to your site, clicks a real action such as confirming a transfer without knowing it. The defence is to tell the browser not to let other sites frame your pages. The modern way is the frame-ancestors directive of Content-Security-Policy, for example allowing only your own origin, and the older X-Frame-Options header with DENY or SAMEORIGIN does the same job. Sensitive actions can also ask for re-confirmation that a framed page cannot easily fake."
+  },
+  {
+    "id": 11,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is the difference between preload, prefetch and preconnect hints in a web page?",
+    "explanation": "All three are link tags that tell the browser about work it can start early. preconnect opens the DNS lookup, TCP connection and TLS handshake to another origin, such as a font or API server, before the first request to it, saving a few round trips. preload tells the browser to fetch a resource needed for the current page at high priority, for example a font or hero image that it would otherwise discover late inside CSS. prefetch fetches a resource likely to be needed on the next page at low priority, so the next navigation feels instant. Overusing them backfires, because preloading many files competes with truly critical ones for bandwidth, so they should be used only for a few resources that measurements show are late."
+  }
+]

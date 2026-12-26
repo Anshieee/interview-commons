@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Table `Pilot`:\n| id | name |\n| --- | --- |\n| 1 | Pema |\n| 2 | Rafi |\n| 3 | Sol |\nTable `Plane`:\n| id | pilot_id | tail |\n| --- | --- | --- |\n| 1 | 2 | ZK1 |\n| 2 | 2 | ZK2 |\n| 3 | 3 | ZK3 |\n| 4 | 7 | ZK4 |\nHow many rows does this query return?\n```sql\nSELECT p.name, a.tail\nFROM Pilot p, Plane a\nWHERE a.pilot_id = p.id;\n```",
+    "options": [
+      "12",
+      "2",
+      "3",
+      "4"
+    ],
+    "answer": 2,
+    "explanation": "Two tables separated by a comma with the match written in WHERE behave as an inner join. Rafi matches ZK1 and ZK2 and Sol matches ZK3; ZK4 points at pilot 7, who does not exist, and Pema has no plane. So 3 rows."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Table `Depot`:\n| id | name |\n| --- | --- |\n| 1 | Kiln |\n| 2 | Loft |\n| 3 | Mill |\n| 4 | Nook |\nTable `Truck`:\n| id | depot_id | cargo |\n| --- | --- | --- |\n| 1 | 1 | 9 |\n| 2 | 1 | 4 |\n| 3 | 3 | 7 |\n| 4 | 3 | 2 |\nHow many rows does this query return?\n```sql\nSELECT d.name, t.cargo\nFROM Depot d\nLEFT JOIN Truck t ON t.depot_id = d.id\nWHERE t.cargo > 5;\n```",
+    "options": [
+      "3",
+      "6",
+      "2",
+      "4"
+    ],
+    "answer": 2,
+    "explanation": "The left join gives 6 rows, with NULL cargo for Loft and Nook. WHERE then runs on those rows: NULL > 5 is not true, so the NULL rows go, and only cargo 9 (Kiln) and 7 (Mill) remain: 2 rows."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Table `Fit`:\n| label |\n| --- |\n| slim |\n| regular |\n| loose |\nTable `Colour`:\n| name |\n| --- |\n| red |\n| teal |\n| grey |\n| plum |\nHow many rows does this query return?\n```sql\nSELECT f.label, c.name\nFROM Fit f\nCROSS JOIN Colour c;\n```",
+    "options": [
+      "7",
+      "12",
+      "4",
+      "3"
+    ],
+    "answer": 1,
+    "explanation": "A cross join pairs every row of one table with every row of the other, so it returns $3 \\times 4 = 12$ rows."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Table `Poet`:\n| id | name |\n| --- | --- |\n| 1 | Xena |\n| 2 | Yoav |\n| 3 | Zia |\nTable `Poem`:\n| id | poet_id |\n| --- | --- |\n| 1 | 1 |\n| 2 | 1 |\n| 3 | NULL |\n| 4 | 5 |\n| 5 | 3 |\nHow many rows do the first and the second of these queries return?\n```sql\nSELECT p.name, m.id\nFROM Poet p\nLEFT JOIN Poem m ON m.poet_id = p.id;\n\nSELECT m.id, p.name\nFROM Poem m\nLEFT JOIN Poet p ON p.id = m.poet_id;\n```",
+    "options": [
+      "5 and 4",
+      "4 and 5",
+      "4 and 4",
+      "5 and 5"
+    ],
+    "answer": 1,
+    "explanation": "The first keeps every poet: Xena with 2 poems, Yoav with NULL and Zia with 1, so 4 rows. The second keeps every poem once, since each matches at most one poet: 5 rows, two of them with NULL for the name."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Table `Student`:\n| id | name |\n| --- | --- |\n| 1 | Hugo |\n| 2 | Ilse |\n| 3 | Jin |\nTable `Subject`:\n| id | title |\n| --- | --- |\n| 1 | Logic |\n| 2 | Optics |\n| 3 | Syntax |\nTable `Takes`:\n| student_id | subject_id |\n| --- | --- |\n| 1 | 1 |\n| 1 | 2 |\n| 2 | 2 |\n| 3 | 2 |\n| 3 | 4 |\nHow many rows does this query return?\n```sql\nSELECT s.name, m.title\nFROM Student s\nJOIN Takes t ON t.student_id = s.id\nJOIN Subject m ON m.id = t.subject_id;\n```",
+    "options": [
+      "5",
+      "9",
+      "3",
+      "4"
+    ],
+    "answer": 3,
+    "explanation": "Each row of `Takes` gives one result row if both its student and its subject exist. Four of the five rows do; the last one points at subject 4, which is not in `Subject`, so 4 rows."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Table `Exam`:\n| course | term | hall |\n| --- | --- | --- |\n| bio | 1 | H1 |\n| bio | 2 | H2 |\n| art | 1 | H3 |\nTable `Mark`:\n| student | course | term | score |\n| --- | --- | --- | --- |\n| Iris | bio | 1 | 70 |\n| Jalen | bio | 2 | 64 |\n| Kimi | art | 2 | 81 |\n| Luca | art | 1 | 77 |\n| Mara | bio | 1 | 58 |\nHow many rows does this query return?\n```sql\nSELECT m.student, e.hall\nFROM Mark m\nJOIN Exam e ON e.course = m.course AND e.term = m.term;\n```",
+    "options": [
+      "4",
+      "8",
+      "5",
+      "3"
+    ],
+    "answer": 0,
+    "explanation": "A mark matches an exam only when both the course and the term agree. Iris and Mara match bio term 1, Jalen bio term 2 and Luca art term 1; there is no art exam in term 2 for Kimi. So 4 rows."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Table `Cabin`:\n| id | name |\n| --- | --- |\n| 1 | Elm |\n| 2 | Fir |\n| 3 | Oak |\n| 4 | Yew |\nTable `Stay`:\n| id | cabin_id | nights |\n| --- | --- | --- |\n| 1 | 1 | 2 |\n| 2 | 1 | 6 |\n| 3 | 2 | 7 |\n| 4 | 4 | 1 |\nHow many rows does this query return?\n```sql\nSELECT DISTINCT c.name\nFROM Cabin c\nLEFT JOIN Stay s ON s.cabin_id = c.id\nWHERE s.id IS NULL OR s.nights < 3;\n```",
+    "options": [
+      "4",
+      "1",
+      "3",
+      "2"
+    ],
+    "answer": 2,
+    "explanation": "Elm is kept by its 2-night stay, Yew by its 1-night stay, and Oak because it has no stay and so `s.id` is NULL. Fir's only stay is 7 nights, so Fir is dropped: 3 rows."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Table `Supplier`:\n| id | name |\n| --- | --- |\n| 1 | Tariq |\n| 2 | Uma |\n| 3 | Viktor |\n| 4 | Wanjiru |\nTable `Part`:\n| id | supplier_id | weight |\n| --- | --- | --- |\n| 1 | 1 | 12 |\n| 2 | 2 | 30 |\n| 3 | 2 | 45 |\n| 4 | 4 | 8 |\nWhich name does this query return?\n```sql\nSELECT s.name\nFROM Supplier s\nWHERE EXISTS (SELECT 1\n              FROM Part p\n              WHERE p.supplier_id = s.id AND p.weight > 20);\n```",
+    "options": [
+      "Wanjiru",
+      "Tariq",
+      "Viktor",
+      "Uma"
+    ],
+    "answer": 3,
+    "explanation": "EXISTS is true for a supplier when at least one of its parts weighs more than 20. Only parts 2 and 3 do, and both belong to supplier 2, Uma, who is returned once."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Table `Club`:\n| id | name |\n| --- | --- |\n| 1 | Aces |\n| 2 | Bolts |\n| 3 | Comets |\n| 4 | Dynamos |\n| 5 | Eagles |\nHow many rows does this query return?\n```sql\nSELECT a.name, b.name\nFROM Club a\nJOIN Club b ON a.id < b.id;\n```",
+    "options": [
+      "10",
+      "20",
+      "5",
+      "25"
+    ],
+    "answer": 0,
+    "explanation": "`a.id < b.id` keeps each pair of different clubs once. Club 1 pairs with 4 others, club 2 with 3, club 3 with 2 and club 4 with 1: 4 + 3 + 2 + 1 = 10 rows."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Table `Pet`:\n| id | name | owner_id |\n| --- | --- | --- |\n| 1 | Miso | 2 |\n| 2 | Pip | NULL |\n| 3 | Rex | 2 |\n| 4 | Tao | 3 |\nTable `Owner`:\n| id | name |\n| --- | --- |\n| 1 | Femi |\n| 2 | Greta |\n| 3 | Hiro |\nHow many rows does this query return?\n```sql\nSELECT p.name, o.name\nFROM Pet p\nJOIN Owner o ON o.id = p.owner_id;\n```",
+    "options": [
+      "3",
+      "4",
+      "2",
+      "5"
+    ],
+    "answer": 0,
+    "explanation": "Miso and Rex match Greta and Tao matches Hiro, so 3 rows. Pip's owner_id is NULL, which never equals anything, and Femi owns no pet, so neither appears in an inner join."
+  }
+]

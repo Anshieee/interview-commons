@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A site keeps login sessions on the server. What does the cookie in the user's browser normally hold?",
+    "options": [
+      "The server's private key for that user",
+      "The user's full profile, signed by the server",
+      "A random session identifier that the server looks up",
+      "The user's password in hashed form"
+    ],
+    "answer": 2,
+    "explanation": "With server-side sessions the data stays on the server and the browser holds only an unguessable reference to it. A signed profile in the browser describes a self-contained token instead."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "What do a sender and a receiver need in order to create and check an HMAC tag on a message?",
+    "options": [
+      "A private key for the sender and the matching public key for the receiver",
+      "A certificate issued to each of them",
+      "The same secret key, known to both",
+      "Only the hash function, which is public"
+    ],
+    "answer": 2,
+    "explanation": "An HMAC is a keyed hash: the tag is computed from the message and a shared secret key, and the receiver recomputes it with the same key. A private and public pair is what a digital signature uses."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Before a sealed-bid auction, Isabela publishes the SHA-256 hash of her bid, the text `4200`, planning to reveal the bid later as proof that she did not change it. Why does this hide her bid poorly?",
+    "options": [
+      "A rival can hash every plausible amount and look for a match",
+      "Two different bids are quite likely to share the same SHA-256 hash",
+      "The auctioneer can decrypt a SHA-256 hash by using the function's public key",
+      "Hashing the same text again later gives a different result, so she can prove nothing"
+    ],
+    "answer": 0,
+    "explanation": "A hash hides its input only when the input is hard to guess. Hashing every amount from 1 to 100,000 takes a moment, so she should hash the bid together with a long random value and reveal both later."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A running app reads Aroha's step counts from a health platform using OAuth. Which party receives the access token with each API call and returns the data?",
+    "options": [
+      "The resource owner",
+      "The resource server",
+      "The client",
+      "The authorization server"
+    ],
+    "answer": 1,
+    "explanation": "The resource server hosts the protected data and accepts access tokens. The authorization server issues those tokens, the client (the running app) presents them, and the resource owner is Aroha."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Bao encrypts the message `PAY 0100 UNITS` with a cipher in counter mode, which works like a stream cipher, and sends it with no integrity check. An attacker who cannot read it flips a few chosen bits of the ciphertext. What happens when the receiver decrypts?",
+    "options": [
+      "The same bits of the plaintext are flipped, and nothing reveals it",
+      "The cipher repairs the changed bits and the original message appears",
+      "Decryption stops with an error, because the key no longer fits the ciphertext",
+      "The whole message decrypts to random noise"
+    ],
+    "answer": 0,
+    "explanation": "In counter mode the plaintext is the ciphertext XORed with a keystream, so a flipped ciphertext bit flips exactly that plaintext bit. Encryption alone gives secrecy, not integrity; a MAC or an authenticated mode is needed."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A password hashing function has a cost setting, and the number of internal rounds is 2 raised to that setting. An administrator raises the setting from 10 to 13. How much more work does each hash now take?",
+    "options": [
+      "3 times",
+      "8 times",
+      "1.3 times",
+      "13 times"
+    ],
+    "answer": 1,
+    "explanation": "The work is proportional to the rounds: $2^{13} / 2^{10} = 2^3 = 8$. Each step of the setting doubles the cost for the server and for an attacker alike."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A photo service and a payments service both accept tokens signed by the same login service. A token issued for the photo service is sent to the payments service. Which claim should the payments service check in order to refuse it?",
+    "options": [
+      "`aud`, the audience the token is meant for",
+      "`iat`, the time at which the token was issued",
+      "`jti`, the unique identifier of the token",
+      "`sub`, the user whom the token is about"
+    ],
+    "answer": 0,
+    "explanation": "The signature is valid for both services, so the signature alone cannot tell them apart. The audience claim names the intended recipient, and each service must reject tokens not addressed to it."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A hash function gives 256-bit outputs but accepts inputs of any length. Which statement about collisions (two different inputs with the same output) is correct?",
+    "options": [
+      "They arise only when the very same input is hashed a second time",
+      "They cannot exist, because a good function gives every input an output of its own",
+      "They must exist, since inputs outnumber outputs, but should be infeasible to find",
+      "They exist, and one can be found by hashing about 256 different inputs"
+    ],
+    "answer": 2,
+    "explanation": "There are unlimited inputs and only $2^{256}$ outputs, so some inputs must share an output. Security rests on collisions being infeasible to find, not on their absence: even a birthday search needs about $2^{128}$ attempts."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "One bit of a long message is flipped and the message is hashed again with a good cryptographic hash function. How does the new hash compare with the old one?",
+    "options": [
+      "It is unchanged unless the flipped bit was in the first block",
+      "Exactly one of its bits differs",
+      "Only the bits from the matching position onwards differ",
+      "About half of its bits differ, in no predictable pattern"
+    ],
+    "answer": 3,
+    "explanation": "A good hash has the avalanche property: any change to the input, however small, changes each output bit with probability about one half. Nothing about the size or place of the change can be read from the result."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A playlist-sharing site asks Emeka for permission to read his listening history from a music service, using OAuth. Which party is the client?",
+    "options": [
+      "Emeka himself",
+      "Emeka's web browser",
+      "The music service's API",
+      "The playlist-sharing site"
+    ],
+    "answer": 3,
+    "explanation": "In OAuth the client is the application that requests access to the user's data on another service. The browser is only the user agent that carries the redirects."
+  }
+]

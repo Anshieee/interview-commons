@@ -1,0 +1,72 @@
+[
+  {
+    "id": 1,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "A page freezes for two seconds while it processes a large JSON array, even though the code uses promises. Why do promises not prevent the freeze, and how would you fix it?",
+    "explanation": "JavaScript in a page runs on a single main thread, and promises only change when code runs, not where it runs. A promise callback is still ordinary code on that thread, so a two-second loop blocks rendering and input whatever way it was scheduled. One fix is to move the work into a Web Worker, which runs on a separate thread and sends the result back with postMessage, at the cost of copying data between threads. Another is to split the work into chunks and yield between them, for example with setTimeout, so the browser can paint in between. Reducing the work itself, such as paging the data or parsing only what is shown, is often the best fix."
+  },
+  {
+    "id": 2,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Why does for (var i = 0; i < 3; i++) setTimeout(() => console.log(i)); print 3, 3, 3, and why does using let print 0, 1, 2?",
+    "explanation": "A var declaration is scoped to the whole function, so there is only one i shared by all three arrow functions. The callbacks run after the loop has finished, and by then i is 3, so all three print 3. With let, the language creates a fresh binding of i for each iteration of the loop and copies the current value into it. Each callback closes over its own binding, so they print 0, 1 and 2. Before let existed, the fix was to wrap the body in an immediately invoked function that took i as a parameter, which created a new scope for each iteration."
+  },
+  {
+    "id": 3,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Code that does arr.forEach(async item => await save(item)) followed by console.log('all saved') prints the message before any save has finished. Why, and how would you fix it?",
+    "explanation": "forEach calls the callback for each item but ignores what the callback returns, so the promises from the async callbacks are thrown away and nothing waits for them. The loop finishes at once and the log runs while all the saves are still pending. If the saves may run in parallel, map the items to promises and await Promise.all, which waits for all of them and rejects if any fails. If they must run one after another, use a for...of loop with await inside. Promise.all is faster but sends every request at once, so for thousands of items you may need to limit concurrency in batches."
+  },
+  {
+    "id": 4,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "In JavaScript, would you create objects with a class or with a factory function that returns an object using closures? Compare them.",
+    "explanation": "A class puts methods on a shared prototype, so a thousand objects share one copy of each method, and it works naturally with instanceof, inheritance and modern private fields marked with a hash. A factory function returns a plain object whose methods close over local variables, which gives true privacy and no confusion about this, since methods do not depend on how they are called. The cost is that each object gets its own copy of every method, which uses more memory when you create very many objects. Factories also make composition easy, by merging small behaviour objects together. I use classes for many instances or when a framework expects them, and factories for small modules or when I want callbacks to work without binding this."
+  },
+  {
+    "id": 5,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "A search box calls the API as the user types, and sometimes the results shown are for an earlier, shorter query. Why, and how do you fix it?",
+    "explanation": "Each keystroke starts its own request, and responses can come back in a different order from the one they were sent in, so a slow response for the query ph can arrive after the fast one for phone and overwrite it. The first fix is to debounce the input, waiting perhaps 300 milliseconds after the user stops typing, which also cuts the load on the server. The real correctness fix is to cancel the previous request with an AbortController when a new one starts, or to tag each request with a counter and ignore any response that is not the latest. Caching recent results on the client also makes repeated queries instant. The point is that you must never assume network responses arrive in order."
+  },
+  {
+    "id": 6,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "A single-page web app becomes slower and uses more memory the longer a user keeps it open. How would you track this down?",
+    "explanation": "This pattern usually means a memory leak in the page: objects that should be freed are still referenced. Common causes are event listeners or timers added when a component opens but never removed when it closes, and growing global arrays or caches. In browser developer tools I would take a heap snapshot, use the app for a while, take another, and compare what kinds of objects increased, including detached DOM nodes. The retainers view then shows which reference keeps them alive. The fix is to clean up in the component's teardown, such as removing listeners, clearing intervals and cancelling subscriptions."
+  },
+  {
+    "id": 7,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Why does ['1', '2', '3'].map(parseInt) return [1, NaN, NaN], and when would you use Number instead of parseInt?",
+    "explanation": "map calls its callback with three arguments: the value, the index and the array. parseInt takes a second argument, the radix, so the calls become parseInt('1', 0), parseInt('2', 1) and parseInt('3', 2). A radix of 0 is treated as 10, so the first gives 1, a radix of 1 is invalid, so the second gives NaN, and '3' is not a binary digit, so the third gives NaN. The fix is map(Number) or map(s => parseInt(s, 10)). The two functions also differ in strictness: parseInt reads leading digits and stops, so parseInt('12px') is 12, while Number('12px') is NaN, and Number('') is 0. I use Number to validate user input strictly and parseInt with an explicit radix when I deliberately want to pull a number from the start of a string like a CSS value."
+  },
+  {
+    "id": 8,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "What is the difference between var, let and const in JavaScript?",
+    "explanation": "A var variable is scoped to the whole function, can be declared again, and is hoisted with the value undefined. Variables declared with let and const are scoped to the nearest block, such as a loop or an if, and cannot be used before their declaration line. A const cannot be reassigned, but if it holds an object or array, the contents can still be changed. A common rule is to use const by default, let when the value must change, and avoid var; the classic var bug is a loop whose callbacks all see the final value of the loop counter."
+  },
+  {
+    "id": 9,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "A copy made with the spread operator, const b = {...a}, still changes a.settings.theme when b.settings.theme is changed. Why, and how would you make a real copy?",
+    "explanation": "Spread makes a shallow copy: it copies the top-level properties into a new object, but nested objects are copied as references. So a.settings and b.settings are the same object, and changing it through either name affects both. For a deep copy, modern browsers and Node provide structuredClone, which copies nested objects, arrays, dates and maps, though it throws an error on functions. The old trick of JSON.parse with JSON.stringify loses dates, undefined values and functions, so it is risky. In state management, a common approach is to copy only the path you change, for example spreading settings too, which keeps unchanged parts shared and cheap."
+  },
+  {
+    "id": 10,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "Why does items.forEach(async item => await save(item)) not wait for the saves to finish, and what should you write instead?",
+    "explanation": "forEach calls the callback for each element and ignores its return value. An async callback returns a promise immediately when it reaches its first await, so forEach starts every save and returns at once, and code after it runs before any save has finished. Errors also become unhandled promise rejections instead of reaching your try and catch. If the saves must run one after another, use a for...of loop with await inside it. If they can run in parallel, write await Promise.all(items.map(item => save(item))), which waits for all of them and fails if any one fails."
+  }
+]

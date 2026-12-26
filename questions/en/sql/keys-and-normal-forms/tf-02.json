@@ -1,0 +1,74 @@
+[
+  {
+    "id": 1,
+    "kind": "tf",
+    "difficulty": 1,
+    "text": "In a table whose primary key is (order_id, product_id), two rows may share the same order_id as long as their product_id values differ.",
+    "answer": true,
+    "explanation": "A composite key requires the combination of its columns to be unique, not each column by itself, so one order can appear on several rows with different products."
+  },
+  {
+    "id": 2,
+    "kind": "tf",
+    "difficulty": 1,
+    "text": "A table may declare two separate primary keys, provided each of them is unique and NOT NULL.",
+    "answer": false,
+    "explanation": "A table has one primary key, though it may be made of several columns. Any other column set that identifies rows is declared UNIQUE (with NOT NULL where needed)."
+  },
+  {
+    "id": 3,
+    "kind": "tf",
+    "difficulty": 3,
+    "text": "Given only the dependency A → B, splitting R(A, B, C) into R1(A, B) and R2(B, C) is a lossless-join decomposition.",
+    "answer": false,
+    "explanation": "The split is lossless only if the shared attribute, B, is a key of one of the parts, and B determines neither A nor C here. Joining the parts back can create tuples that were never in R; the lossless split is R1(A, B) and R2(A, C)."
+  },
+  {
+    "id": 4,
+    "kind": "tf",
+    "difficulty": 3,
+    "text": "A relation R(A, B, C) with exactly two candidate keys, {A} and {B}, has 8 superkeys.",
+    "answer": false,
+    "explanation": "It has 6. Four attribute sets contain A and four contain B, but {A, B} and {A, B, C} are counted in both, so 4 + 4 - 2 = 6: A, AB, AC, ABC, B and BC."
+  },
+  {
+    "id": 5,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "The INSERT below succeeds, even though NULL is not known to be 18 or more.\n```sql\nCREATE TABLE Voter (\n  name VARCHAR(40),\n  age INTEGER CHECK (age >= 18)\n);\nINSERT INTO Voter VALUES ('Zofia', NULL);\n```",
+    "answer": true,
+    "explanation": "A CHECK constraint rejects a row only when its condition is false. `NULL >= 18` is UNKNOWN, which passes, so keeping NULLs out needs NOT NULL as well."
+  },
+  {
+    "id": 6,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "A relation in 1NF in which every candidate key is a single attribute is automatically in 2NF.",
+    "answer": true,
+    "explanation": "2NF forbids a non-prime attribute depending on only part of a candidate key. A single-attribute key has no proper part to depend on, so no such partial dependency can exist."
+  },
+  {
+    "id": 7,
+    "kind": "tf",
+    "difficulty": 1,
+    "text": "If the dependency A → BC holds in a relation, then A → B and A → C both hold.",
+    "answer": true,
+    "explanation": "This is the decomposition rule: if A determines the pair of values (B, C), it determines each of them. A right side can be split, although a left side cannot."
+  },
+  {
+    "id": 8,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "With foreign keys enforced, the `Track` table holds exactly one row after these statements have run.\n```sql\nCREATE TABLE Album (id INTEGER PRIMARY KEY);\nCREATE TABLE Track (\n  id INTEGER PRIMARY KEY,\n  album INTEGER REFERENCES Album(id) ON DELETE CASCADE\n);\nINSERT INTO Album VALUES (1), (2);\nINSERT INTO Track VALUES (10, 1), (11, 1), (12, 2);\nDELETE FROM Album WHERE id = 1;\n```",
+    "answer": true,
+    "explanation": "ON DELETE CASCADE makes the DBMS delete the child rows together with their parent: removing album 1 also removes tracks 10 and 11, leaving only track 12."
+  },
+  {
+    "id": 9,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "When a foreign key is declared with no ON DELETE clause, deleting a parent row that child rows still reference removes those child rows as well.",
+    "answer": false,
+    "explanation": "The default action is NO ACTION: the DELETE is refused with an error while any child row still points at the parent. Child rows are removed along with it only if the key was declared ON DELETE CASCADE."
+  }
+]

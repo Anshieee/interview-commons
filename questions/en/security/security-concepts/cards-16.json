@@ -1,0 +1,65 @@
+[
+  {
+    "id": 1,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "What is DNS cache poisoning?",
+    "explanation": "DNS cache poisoning is an attack where false records are inserted into a DNS resolver's cache, so that users asking for a real domain are sent to an IP address the attacker controls. Classically the attacker floods the resolver with forged replies, hoping one matches the transaction ID and port of a real pending query before the genuine answer arrives. Every user of that resolver is then misdirected until the bad record expires. Resolvers defend by randomising transaction IDs and source ports, and DNSSEC lets resolvers verify that answers are signed by the real domain owner. HTTPS adds another layer, since the fake site cannot show a valid certificate for the real name."
+  },
+  {
+    "id": 2,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Your IP-based rate limiter suddenly blocks every student of one college from your site. What went wrong, and how would you design it better?",
+    "explanation": "Many users can share a single public IP address because of NAT: a whole college, an office or even thousands of mobile users behind carrier-grade NAT appear as one address. So a limit that is reasonable for one person is reached quickly by the whole group, and blocking that address punishes everyone behind it. A better design limits mainly by account or API key once the user is logged in, and uses IP limits only as a loose outer layer with much higher thresholds. For login and signup pages, where there is no account yet, you can combine the IP with other signals and show a challenge instead of a hard block. With IPv6, limits are usually applied to a whole prefix such as a /64, because one user can own many addresses."
+  },
+  {
+    "id": 3,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "Your API has an endpoint that fetches a URL supplied by the user, for example to show a link preview. What is SSRF, and how would you defend against it?",
+    "explanation": "Server-side request forgery happens when an attacker makes your server send requests to places they cannot reach directly. With a link preview feature, they might submit http://localhost:8080/admin or the cloud metadata address 169.254.169.254, which can return temporary cloud credentials. Defending against it means allowing only http and https, resolving the host name and refusing private, loopback and link-local addresses, and then connecting to the address you checked so that DNS cannot change between the check and the request. You should also limit redirects, response size and time, and ideally run the fetcher in a separate network zone that has no access to internal services. Simply blocking the word localhost is not enough, because there are many ways to write the same address."
+  },
+  {
+    "id": 4,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is a time-of-check to time-of-use race, and how is it avoided?",
+    "explanation": "A time-of-check to time-of-use, or TOCTOU, race happens when a program checks something about a resource and later acts on it, but the resource changes in between. A classic case is a privileged program that checks with access() whether a user may write to a path and then opens it; in the gap an attacker replaces the file with a symbolic link to a system file. The fix is to make the check and the use one atomic operation, for example opening the file first and then checking the permissions on the opened descriptor, or using flags like O_NOFOLLOW and O_EXCL. The same pattern appears in web apps, such as checking a wallet balance and then deducting it in two separate database queries. There the fix is a single conditional update or a transaction with proper locking."
+  },
+  {
+    "id": 5,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What are session hijacking and session fixation?",
+    "explanation": "After login, a web application identifies the user by a session ID, usually in a cookie, so whoever holds that ID is treated as the user. In session hijacking, the attacker steals a valid session ID, for example through XSS or sniffing unencrypted traffic, and reuses it. In session fixation, the attacker makes the victim use a session ID the attacker already knows, then waits for the victim to log in with it. Defences are to issue a fresh session ID at every login, mark the session cookie Secure so it is sent only over HTTPS and HttpOnly so page scripts cannot read it, and expire sessions after inactivity."
+  },
+  {
+    "id": 6,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "A comment box on your site lets users post text that is shown to others, and a tester shows it can run JavaScript. What is this vulnerability and how do you fix it?",
+    "explanation": "This is stored cross-site scripting: the attacker's script is saved in the database and runs in the browser of every visitor who views the comment. It can steal session cookies, act as the logged-in user, or change the page. The main fix is to escape output by context, so characters like angle brackets are shown as text rather than parsed as HTML; most template engines and frameworks do this by default unless you bypass it. If rich formatting is needed, use a well-tested HTML sanitiser that keeps only safe tags. As extra layers, set session cookies as HttpOnly so scripts cannot read them, and add a Content Security Policy that blocks inline scripts."
+  },
+  {
+    "id": 7,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is Subresource Integrity, and when should you use it?",
+    "explanation": "Subresource Integrity lets a page say what a script or stylesheet loaded from another server must contain, by adding an integrity attribute with a cryptographic hash of the expected file. The browser downloads the file, computes its hash and refuses to run it if the hash does not match. This protects you when you load a library from a public CDN, because if that CDN is hacked and the file is replaced with malicious code, users' browsers will block it. It only works for files that never change at that URL, so it fits versioned library files rather than scripts that the provider updates in place. The cross-origin resource also needs the crossorigin attribute and proper CORS headers for the check to work."
+  },
+  {
+    "id": 8,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "Why is the TLS 1.3 handshake faster than the TLS 1.2 handshake?",
+    "explanation": "In TLS 1.2, a full handshake takes two round trips before application data can flow: one to agree on the cipher suite and exchange hellos and certificates, and another to do the key exchange and confirm it. TLS 1.3 removed the old, weak options, so there are only a few modern key exchange groups to choose from. The client therefore guesses the group and sends its Diffie-Hellman key share in the very first message. The server can reply with its own key share, its certificate and its finished message together, so encrypted data can start after one round trip. On a mobile link with 200 milliseconds of round-trip time that saves a noticeable 200 milliseconds on every new connection, and the certificate is now encrypted as well."
+  },
+  {
+    "id": 9,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "A security review finds that your password reset links contain a token in the URL that never expires. What risks does this create, and how should reset tokens be designed?",
+    "explanation": "A URL ends up in browser history, proxy and server logs, and can leak to third parties through the Referer header if the reset page loads outside scripts or links. A token that never expires and can be used more than once means anyone who finds an old link later can take over the account. Reset tokens should be long random values, valid for a short time such as 15 to 30 minutes, usable only once, and cancelled when a new one is requested or the password changes. The server should store only a hash of the token, just like a password, so a database leak does not give working links. The reset page should also set a strict Referrer-Policy and avoid loading third-party content."
+  }
+]

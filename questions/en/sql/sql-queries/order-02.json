@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "order",
+    "difficulty": 1,
+    "text": "A SELECT statement uses all six of these clauses. Put them in the order in which the database logically evaluates them, first to last.",
+    "options": [
+      "FROM",
+      "WHERE",
+      "GROUP BY",
+      "HAVING",
+      "SELECT",
+      "ORDER BY"
+    ],
+    "explanation": "FROM gathers the rows and WHERE filters them; GROUP BY then forms groups and HAVING filters the groups. Only after that is the SELECT list computed, and ORDER BY sorts the finished rows."
+  },
+  {
+    "id": 2,
+    "kind": "order",
+    "difficulty": 1,
+    "text": "Posts that were seldom viewed are copied into an archive table by one statement. Put its four lines in the order they are written.",
+    "options": [
+      "`INSERT INTO archive (id, title)`",
+      "`SELECT id, title`",
+      "`FROM posts`",
+      "`WHERE views < 10`"
+    ],
+    "explanation": "INSERT INTO with the target columns comes first, and the SELECT that supplies the rows follows it in the usual order: SELECT, FROM, WHERE."
+  },
+  {
+    "id": 3,
+    "kind": "order",
+    "difficulty": 3,
+    "text": "Table `teams`:\n| id | name |\n| --- | --- |\n| 1 | Falcons |\n| 2 | Otters |\n| 3 | Lynx |\n| 4 | Herons |\nTable `results`:\n| team_id | points |\n| --- | --- |\n| 1 | 3 |\n| 3 | 3 |\n| 1 | 1 |\n| 4 | 1 |\n| 3 | 3 |\n| 1 | 3 |\n```sql\nSELECT t.name\nFROM teams AS t\nLEFT JOIN results AS r ON r.team_id = t.id\nGROUP BY t.id, t.name\nORDER BY COALESCE(SUM(r.points), 0) DESC, t.name;\n```\nPut the four teams in the order the query returns them, first to last.",
+    "options": [
+      "Falcons",
+      "Lynx",
+      "Herons",
+      "Otters"
+    ],
+    "explanation": "The left join keeps Otters although it has no result; its SUM is NULL and COALESCE makes it 0. The totals are Falcons 3 + 1 + 3 = 7, Lynx 6, Herons 1 and Otters 0."
+  },
+  {
+    "id": 4,
+    "kind": "order",
+    "difficulty": 3,
+    "text": "The `weight` column of a nine-row table `parcels` holds 4, NULL, 10, 15, NULL, 10, 22, 30 and NULL. Put these WHERE conditions in order of the number of rows each one keeps, fewest first.",
+    "options": [
+      "`weight < 10`",
+      "`weight = 10`",
+      "`weight IS NULL`",
+      "`weight <> 10`",
+      "`weight >= 10`",
+      "`weight <> 10 OR weight IS NULL`"
+    ],
+    "explanation": "A comparison with NULL is unknown, so the three NULL rows pass only a test that names NULL. The counts are 1 (the 4), 2 (the two 10s), 3 (the NULLs), 4 (4, 15, 22, 30), 5 (10, 15, 10, 22, 30) and 4 + 3 = 7."
+  },
+  {
+    "id": 5,
+    "kind": "order",
+    "difficulty": 2,
+    "text": "Table `items`:\n| name | stock | price |\n| --- | --- | --- |\n| kettle | 0 | 30 |\n| toaster | 4 | 45 |\n| blender | 0 | 60 |\n| grill | 2 | 80 |\n| mixer | 7 | 25 |\n```sql\nSELECT name FROM items\nORDER BY CASE WHEN stock = 0 THEN 1 ELSE 0 END, price DESC;\n```\nIn what order are the five items listed? Put them first to last.",
+    "options": [
+      "grill",
+      "toaster",
+      "mixer",
+      "blender",
+      "kettle"
+    ],
+    "explanation": "The CASE gives 0 to items in stock and 1 to those with none, so the items in stock come first. Each part is then sorted by price descending: 80, 45, 25 and then 60, 30."
+  },
+  {
+    "id": 6,
+    "kind": "order",
+    "difficulty": 2,
+    "text": "Table `labels`:\n| word |\n| --- |\n| delta |\n| Alpha |\n| charlie |\n| Bravo |\n| echo |\n```sql\nSELECT word FROM labels ORDER BY UPPER(word);\n```\nPut the words in the order they are returned, first row first.",
+    "options": [
+      "Alpha",
+      "Bravo",
+      "charlie",
+      "delta",
+      "echo"
+    ],
+    "explanation": "The rows are compared by their upper-case form, ALPHA, BRAVO, CHARLIE, DELTA, ECHO, so the mix of capital and small first letters makes no difference. The words are returned as they are stored."
+  },
+  {
+    "id": 7,
+    "kind": "order",
+    "difficulty": 2,
+    "text": "Table `marks`:\n| subject | mark |\n| --- | --- |\n| maths | 80 |\n| art | 90 |\n| physics | 75 |\n| music | 50 |\n| history | 88 |\n| maths | 60 |\n| physics | 85 |\n| music | 70 |\n| history | 72 |\n| physics | 65 |\n```sql\nSELECT subject FROM marks\nGROUP BY subject\nHAVING COUNT(*) >= 2\nORDER BY AVG(mark) DESC;\n```\nPut the subjects in the order the query lists them, first to last.",
+    "options": [
+      "history",
+      "physics",
+      "maths",
+      "music"
+    ],
+    "explanation": "Art has a single mark, so HAVING removes it. The averages of the rest are history 80, physics 75, maths 70 and music 60, listed from highest to lowest."
+  },
+  {
+    "id": 8,
+    "kind": "order",
+    "difficulty": 1,
+    "text": "Table `readings`:\n| station | temp_c |\n| --- | --- |\n| ridge | -12 |\n| bay | 4 |\n| forest | -3 |\n| plain | 0 |\n| mesa | 19 |\n```sql\nSELECT station FROM readings ORDER BY temp_c;\n```\nPut the stations in the order of the result, first to last.",
+    "options": [
+      "ridge",
+      "forest",
+      "plain",
+      "bay",
+      "mesa"
+    ],
+    "explanation": "Ascending order starts at the lowest number, which is the most negative one: -12, -3, 0, 4, 19."
+  },
+  {
+    "id": 9,
+    "kind": "order",
+    "difficulty": 2,
+    "text": "Table `tickets`:\n| id | status |\n| --- | --- |\n| 1 | normal |\n| 2 | urgent |\n| 3 | low |\n| 4 | urgent |\n| 5 | normal |\n| 6 | low |\n```sql\nSELECT id FROM tickets\nORDER BY CASE status WHEN 'urgent' THEN 1\n                     WHEN 'normal' THEN 2\n                     ELSE 3 END,\n         id DESC;\n```\nPut the tickets in the order they are returned, first to last.",
+    "options": [
+      "Ticket 4",
+      "Ticket 2",
+      "Ticket 5",
+      "Ticket 1",
+      "Ticket 6",
+      "Ticket 3"
+    ],
+    "explanation": "The CASE turns the status into 1, 2 or 3, so urgent tickets come first, then normal, then low. Inside each status the larger id comes first: 4, 2, then 5, 1, then 6, 3."
+  },
+  {
+    "id": 10,
+    "kind": "order",
+    "difficulty": 2,
+    "text": "The column `code` is text (VARCHAR), not a number.\nTable `lockers`:\n| code | owner |\n| --- | --- |\n| 9 | Pita |\n| 10 | Quinn |\n| 100 | Rosa |\n| 25 | Sven |\n| 3 | Tala |\n```sql\nSELECT owner FROM lockers ORDER BY code;\n```\nPut the owners in the order the query returns them, first to last.",
+    "options": [
+      "Quinn",
+      "Rosa",
+      "Sven",
+      "Tala",
+      "Pita"
+    ],
+    "explanation": "Text is compared character by character, not by numeric value, so the order of the codes is '10', '100', '25', '3', '9'. A shorter string that is the start of a longer one comes first."
+  }
+]

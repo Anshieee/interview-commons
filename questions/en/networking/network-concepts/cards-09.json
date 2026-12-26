@@ -1,0 +1,72 @@
+[
+  {
+    "id": 1,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is the difference between the HTTP status codes 401 and 403?",
+    "explanation": "401 Unauthorized means the server does not know who you are: the request has no valid credentials, so you need to log in or send a valid token. 403 Forbidden means the server knows who you are, or does not need to, but you are not allowed to access the resource. So logging in can fix a 401, but logging in again will not fix a 403, because the problem is permission rather than identity. For example, a normal user calling an admin-only endpoint with a valid token should get 403. Some sites return 404 instead of 403 on purpose so they do not reveal that a private resource exists."
+  },
+  {
+    "id": 2,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "What is a default gateway?",
+    "explanation": "The default gateway is the router that a device sends traffic to when the destination is not on its own local network. A host uses its IP address and subnet mask to decide whether a destination is local; if it is, the host delivers the frame directly, and if not, it forwards the packet to the gateway. On a home network the gateway is usually the Wi-Fi router, often at an address such as 192.168.1.1. If the gateway is set wrongly, a computer can still reach devices on its own LAN but nothing on the internet. You can see it with ipconfig on Windows or ip route on Linux."
+  },
+  {
+    "id": 3,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "What are the layers of the TCP/IP model, and how do they map to the OSI model?",
+    "explanation": "The TCP/IP model is usually described with four layers: link (or network access), internet, transport and application. The link layer covers OSI's physical and data link layers, the internet layer matches OSI's network layer, and the transport layer matches OSI's transport layer. The application layer covers OSI's session, presentation and application layers together. IP works at the internet layer, TCP and UDP at the transport layer, and HTTP, DNS and SMTP at the application layer. OSI is a teaching reference model, while TCP/IP is the model the internet actually runs on."
+  },
+  {
+    "id": 4,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "A user says the internet is not working on their computer. How would you troubleshoot it?",
+    "explanation": "I would work up the layers, starting with the simplest checks. First I check the physical side: is the cable plugged in or Wi-Fi connected, and do other devices on the same network work. Then I look at the IP configuration to see whether the computer has a valid address, subnet mask, gateway and DNS server, and I ping the gateway. If the gateway answers, I ping a public IP address to test the route out, and then a domain name to test DNS. If the IP address works but the name does not, the problem is DNS, which is a very common case."
+  },
+  {
+    "id": 5,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "You need to see the contents of HTTPS requests your own application sends in order to debug a problem, but Wireshark shows only encrypted data. How can you inspect them?",
+    "explanation": "TLS is doing its job, so you need the session keys or a point where the data is in plain form. Many clients, including Chrome, Firefox and curl, can write the session secrets to a file when the SSLKEYLOGFILE environment variable is set, and Wireshark can load that file to decrypt the capture. Another approach is a debugging proxy such as mitmproxy, which you deliberately trust on your test machine so it can show each request and response. Often the simplest way is to use the logging at the place that already sees plain text, such as the application's own HTTP client logs or the reverse proxy that terminates TLS. Key log files and trusted proxies must only be used on test systems, because they defeat the encryption."
+  },
+  {
+    "id": 6,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "When connecting to a server, what is the difference between getting 'connection refused' and 'connection timed out'?",
+    "explanation": "Connection refused means the SYN reached the machine, but no program was listening on that port, so the operating system answered immediately with a TCP reset. That tells you the network path and the host are fine and the problem is the service itself, for example it has crashed or is bound to a different port or only to localhost. Connection timed out means the client sent SYNs and never got any reply at all, after several retries spread over many seconds. That usually points to a firewall silently dropping packets, a wrong IP address, a routing problem or a host that is down. So refused is fast and comes from the target, while a timeout is slow and means something on the way swallowed the packets."
+  },
+  {
+    "id": 7,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "What is Nagle's algorithm, and why do some applications turn it off with TCP_NODELAY?",
+    "explanation": "Nagle's algorithm stops a program from flooding the network with tiny packets: while some sent data is still unacknowledged, TCP holds back further small writes and joins them into one full segment. This was very useful for things like remote terminals where every keystroke would otherwise become a 41 byte packet. The problem appears when it meets delayed acknowledgement on the other side, where the receiver waits, typically 40 to 200 milliseconds, before sending an ACK. A program that writes a request in two small pieces can then stall for that whole delay on every request. Latency-sensitive applications such as games, trading systems and many RPC libraries set TCP_NODELAY and instead make sure they build each message in one buffer before writing it."
+  },
+  {
+    "id": 8,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "What is the bandwidth-delay product, and why does it matter for TCP on a long, fast link?",
+    "explanation": "The bandwidth-delay product is the link speed multiplied by the round-trip time, and it tells you how many bytes must be in flight to keep the pipe full. For example, a 100 megabit per second path with a 200 millisecond round trip needs about 2.5 megabytes unacknowledged at any moment. TCP can only have as much data in flight as the smaller of the receiver's window and the congestion window allow. The original TCP header gives the receive window only 16 bits, so at most 64 kilobytes, which on that path would give barely 2.6 megabits per second however fast the link is. This is why the window scale option was added in the handshake, and why socket buffer sizes matter when you copy large files between continents."
+  },
+  {
+    "id": 9,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "For an office printer or a small file server, would you set a static IP address on the device or use a DHCP reservation?",
+    "explanation": "Both give the device the same IP every time, which other machines need to find it. With a static address typed into the device, it keeps working even if the DHCP server is down, but you must remember to exclude that address from the DHCP pool, or the server may hand the same address to a laptop and cause a conflict. With a DHCP reservation, you tell the DHCP server to always give that device's MAC address the same IP, so all addresses are managed in one place and changes like a new DNS server reach the device automatically. I usually prefer reservations for printers and ordinary devices. Core infrastructure that must come up before DHCP, like the router, the DHCP server itself and DNS servers, should have static addresses."
+  },
+  {
+    "id": 10,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "You want to fail over between two data centres by changing a DNS record when one goes down. What are the limits of DNS-based failover?",
+    "explanation": "Clients and resolvers cache the answer for the record's TTL, and some ignore short TTLs or keep using an address while a connection is open, so a share of users keeps going to the dead site for minutes or longer. Long-running applications sometimes resolve a name only once at start-up and never again. A very low TTL helps, but increases the number of DNS queries and makes you more dependent on the DNS provider. DNS also needs a health check that decides when to switch, and a false alarm moves traffic needlessly. For fast and complete failover, teams combine DNS with anycast addresses or global load balancers that keep one address and steer traffic behind it, using DNS only for the slower, larger moves."
+  }
+]

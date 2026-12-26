@@ -1,0 +1,66 @@
+[
+  {
+    "id": 1,
+    "kind": "tf",
+    "difficulty": 1,
+    "text": "A status code in the 500 range means that the client sent a faulty request.",
+    "answer": false,
+    "explanation": "Codes from 500 to 599 report that the server failed to handle a request that may have been perfectly valid. Mistakes in the request are reported with codes from 400 to 499."
+  },
+  {
+    "id": 2,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "A response sent with `Cache-Control: max-age=600` may be reused from the browser's cache for up to 600 seconds without any request to the server.",
+    "answer": true,
+    "explanation": "`max-age` is the number of seconds the response counts as fresh. While it is fresh the browser can use its copy without contacting the server."
+  },
+  {
+    "id": 3,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "A cookie marked `HttpOnly` cannot be read by scripts running in the page, but the browser still sends it with matching requests.",
+    "answer": true,
+    "explanation": "`HttpOnly` hides the cookie from JavaScript, which limits what an injected script can steal. It does not change when the cookie is sent."
+  },
+  {
+    "id": 4,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "POST is defined as idempotent, so a client may repeat a POST automatically after a timeout without risk.",
+    "answer": false,
+    "explanation": "POST is not idempotent: sending it twice may place two orders or create two records. GET, PUT and DELETE are the idempotent methods, which is why they can be retried."
+  },
+  {
+    "id": 5,
+    "kind": "tf",
+    "difficulty": 3,
+    "text": "The same-origin restrictions that CORS relaxes are enforced by the server, so a cross-origin request made with a command-line tool such as curl is blocked too.",
+    "answer": false,
+    "explanation": "The restrictions are enforced by the browser. The server only states in response headers which origins may read the reply, and a tool such as curl takes no notice of them."
+  },
+  {
+    "id": 6,
+    "kind": "tf",
+    "difficulty": 3,
+    "text": "With HTTP/2 a lost TCP packet delays only the one stream whose data it carried, and the other streams on the connection carry on unaffected.",
+    "answer": false,
+    "explanation": "All HTTP/2 streams share one TCP connection, and TCP releases bytes strictly in order. One lost packet therefore holds up every stream until it is resent; HTTP/3 avoids this by running over QUIC."
+  },
+  {
+    "id": 7,
+    "kind": "tf",
+    "difficulty": 3,
+    "text": "DELETE counts as an idempotent method even if the first call returns 204 and a repeat of the same call returns 404.",
+    "answer": true,
+    "explanation": "Idempotent refers to the effect on the server, not to the status code. After one call or five, the resource is gone, so the state is the same."
+  },
+  {
+    "id": 8,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "A 401 response means the request has no valid credentials, while a 403 means the server understood the request but refuses to authorise it.",
+    "answer": true,
+    "explanation": "401 asks the client to authenticate. 403 says access is denied for this client, whoever it has shown itself to be."
+  }
+]

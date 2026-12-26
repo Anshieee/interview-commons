@@ -1,0 +1,72 @@
+[
+  {
+    "id": 1,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "Why was JSONP used for cross-origin requests, and why is CORS the better choice today?",
+    "explanation": "Before CORS existed, scripts could not read responses from another origin, but a script tag could load JavaScript from anywhere. JSONP used that loophole: the page added a script tag pointing at the API with a callback name, and the API returned code that called that function with the data. The problem is that the page runs whatever code the API returns, so a compromised or malicious API gets full control of your page, and JSONP supports only GET with no proper error handling. It also lets any site read the data, including private data sent with the user's cookies, unless the server adds its own checks. CORS lets the server state exactly which origins may read responses, works with every method and with normal fetch error handling, so JSONP should not be used in new code."
+  },
+  {
+    "id": 2,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "Your password reset email builds its link from the Host header of the incoming request. Why is that dangerous?",
+    "explanation": "The Host header is sent by the client, so an attacker can request a reset for the victim's account while setting Host to their own domain. The application then emails the victim a genuine-looking reset link that points to the attacker's server, and if the victim clicks it, the secret token is delivered to the attacker, who can use it on the real site to take over the account. This is called password reset poisoning, a form of Host header injection. The fix is to build absolute URLs from a fixed, configured base address rather than from the request, and to have the web server or framework accept only a list of known host names. Short-lived single-use tokens limit the damage if a link leaks anyway."
+  },
+  {
+    "id": 3,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "How should an application handle secrets such as database passwords and API keys?",
+    "explanation": "Secrets should never be written directly into source code or committed to version control, because anyone with access to the repository, or its history, can read them. Instead, the application should read them at runtime from environment variables or a dedicated secrets manager, and the repository should hold only an example file with placeholder values. Each environment should have its own secrets, and access should follow least privilege. If a secret is ever exposed, it must be revoked and replaced at once, because deleting it from the latest commit does not remove it from the history."
+  },
+  {
+    "id": 4,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "What is an HMAC, and how is it different from a plain hash?",
+    "explanation": "An HMAC is a message authentication code built from a hash function and a secret key, and it proves both that the message was not changed and that it came from someone who holds the key. A plain hash only detects accidental changes: an attacker who alters a message can simply compute a new hash for it. With an HMAC, the attacker cannot produce a valid code without the secret key. It is used to sign API requests, webhook payloads and some tokens. Unlike a digital signature, both sides share the same key, so it cannot prove to a third party which of them created the message."
+  },
+  {
+    "id": 5,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "What is a SYN flood, and how do SYN cookies defend against it?",
+    "explanation": "A SYN flood abuses the TCP three-way handshake: the attacker sends a huge number of SYN packets, often from spoofed addresses, and never completes the handshake. The server keeps a half-open connection entry for each one, its queue fills up, and real clients can no longer connect. With SYN cookies, the server stores nothing when a SYN arrives; instead it encodes the connection details and a secret into the initial sequence number it sends back. Only when a valid final ACK returns does the server rebuild the connection from that number. This way the attacker cannot exhaust memory, at the cost of losing some optional TCP features for connections made this way."
+  },
+  {
+    "id": 6,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "What is a timing attack, and why should you compare secrets such as tokens or HMACs in constant time?",
+    "explanation": "A normal string comparison returns false as soon as it finds the first different character. That means comparing a guess with the real secret takes a tiny bit longer for each correct leading character. By sending many guesses and measuring response times very precisely, an attacker can find the secret one character at a time instead of guessing the whole thing at once, turning an impossible search into a feasible one. Over a network the difference is small and noisy, but with enough samples it has been shown to work. The defence is to use a constant-time comparison such as hmac.compare_digest in Python or MessageDigest.isEqual in Java, which always looks at every byte before answering."
+  },
+  {
+    "id": 7,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is MAC flooding on a switch, and how is it prevented?",
+    "explanation": "A switch keeps a table that maps MAC addresses to ports so it can send each frame only where it needs to go. In MAC flooding an attacker sends huge numbers of frames with random fake source MAC addresses, filling this table. Once the table is full, the switch can no longer learn real addresses and falls back to flooding frames out of all ports, behaving like a hub. The attacker can then capture traffic meant for other machines on the same VLAN. Switches defend against this with port security, which limits how many MAC addresses may appear on one port and shuts down or blocks the port when the limit is exceeded."
+  },
+  {
+    "id": 8,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "What is multi-factor authentication, and why is it stronger than a password alone?",
+    "explanation": "Multi-factor authentication requires two or more different kinds of proof: something you know, such as a password; something you have, such as a phone or security key; and something you are, such as a fingerprint. An attacker who steals or guesses the password still cannot log in without the second factor. Two passwords are not multi-factor, because they are the same kind of proof. Codes sent by SMS are better than nothing but can be intercepted through SIM swapping, so authenticator apps and hardware keys are stronger."
+  },
+  {
+    "id": 9,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "You are choosing a password hashing algorithm for a new app. How do bcrypt, PBKDF2 and Argon2 compare?",
+    "explanation": "All three are deliberately slow and salted, which is what you want, because a fast hash like SHA-256 lets an attacker test billions of guesses per second on a GPU. PBKDF2 repeats a hash many thousands of times; it is standardised and available everywhere, but it uses almost no memory, so GPUs and custom chips can still run it cheaply in parallel. bcrypt is older but well tested and somewhat harder on GPUs; its quirk is that it uses only the first 72 bytes of a password. Argon2id is the modern recommendation because you can tune both time and memory, and requiring, say, 64 MB per guess makes large-scale GPU cracking far more expensive. So for a new app I would choose Argon2id, fall back to bcrypt if the platform lacks it, and set the cost so one login takes roughly a quarter to half a second on the server."
+  },
+  {
+    "id": 10,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "A developer installs a package whose name differs by one letter from a popular library, and it turns out to steal environment variables. How can a team defend against this kind of supply-chain attack?",
+    "explanation": "This is typosquatting: attackers publish packages with names close to popular ones, and install scripts run code on the developer's machine or the build server as soon as the package is installed. The defences start with care when adding dependencies, such as copying names from the official documentation and checking the publisher, age and download count. A lock file with exact versions and hashes makes sure the build installs only what was reviewed, and an internal mirror or allowlist can restrict which packages are available. Builds should run with as few secrets as possible, so that a malicious package finds little to steal. Dependency scanning tools and keeping the dependency list small further reduce the risk."
+  }
+]

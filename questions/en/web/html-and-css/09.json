@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Jamal moves the mouse over a link he has never visited. What colour is it, and why?\n```css\na:hover { color: red; }\na:link { color: blue; }\n```",
+    "options": [
+      "blue: both selectors are equally specific, so the later one wins",
+      "red: `:hover` is always stronger than `:link`",
+      "red: the state that began most recently wins",
+      "red: when two rules tie, the one written first wins"
+    ],
+    "answer": 0,
+    "explanation": "An unvisited link under the mouse matches both `:link` and `:hover`, each (0,1,1). The tie goes to the later rule, which is why `:hover` is normally written after `:link` and `:visited`."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Which element name fills both blanks to give the image a visible caption?\n```html\n<figure>\n  <img src=\"chart.png\" alt=\"Sales rose in every quarter\">\n  <____>Figure 2: quarterly sales</____>\n</figure>\n```",
+    "options": [
+      "`legend`",
+      "`label`",
+      "`caption`",
+      "`figcaption`"
+    ],
+    "answer": 3,
+    "explanation": "`<figcaption>` holds the caption of a `<figure>`. `<caption>` belongs to tables, `<legend>` to a `<fieldset>` and `<label>` to form controls."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "No red square shows before the `.tag` elements. What is missing?\n```css\n.tag::before {\n  background: red;\n  width: 10px;\n  height: 10px;\n  display: inline-block;\n}\n```",
+    "options": [
+      "A `z-index` value",
+      "A `content` declaration, such as `content: \"\"`",
+      "The older spelling `:before`",
+      "`position: absolute`"
+    ],
+    "answer": 1,
+    "explanation": "A `::before` or `::after` pseudo-element is created only when `content` is given a value, even an empty string. Without it no box exists to style."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "How wide are the four columns together, gaps included?\n```css\n.strip {\n  display: grid;\n  grid-template-columns: repeat(4, 100px);\n  gap: 10px;\n}\n```",
+    "options": [
+      "430px",
+      "440px",
+      "450px",
+      "400px"
+    ],
+    "answer": 0,
+    "explanation": "Gaps lie only between tracks, so four columns have three gaps: 4 × 100 + 3 × 10 = 430px."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "In what order do the three letters appear from left to right?\n```html\n<div class=\"row\">\n  <div class=\"a\">A</div><div class=\"b\">B</div><div class=\"c\">C</div>\n</div>\n```\n```css\n.row { display: flex; }\n.a { order: 2; }\n.c { order: 1; }\n```",
+    "options": [
+      "C, A, B",
+      "A, C, B",
+      "B, C, A",
+      "A, B, C"
+    ],
+    "answer": 2,
+    "explanation": "Flex items are laid out by rising `order`, and the default is 0. B (0) comes first, then C (1), then A (2)."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "`.row` holds a single `.item`. How wide is it?\n```css\n.row { display: flex; width: 800px; }\n.item {\n  width: 100px;\n  flex-basis: 200px;\n  flex-grow: 0;\n  flex-shrink: 0;\n}\n```",
+    "options": [
+      "300px",
+      "800px",
+      "200px",
+      "100px"
+    ],
+    "answer": 2,
+    "explanation": "In a row, a `flex-basis` other than `auto` takes the place of `width` as the item's starting size. With no growing and no shrinking it stays at 200px."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Which colour is the number shown in?\n```html\n<p id=\"total\" class=\"sum\">42</p>\n```\n```css\np { color: purple !important; }\n#total { color: green; }\n.sum { color: brown !important; }\n```",
+    "options": [
+      "black",
+      "purple",
+      "green",
+      "brown"
+    ],
+    "answer": 3,
+    "explanation": "Important declarations beat normal ones, so `#total` drops out first. Between the two important ones specificity decides: `.sum` (0,1,0) beats `p` (0,0,1)."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A script empties the field when Clear is clicked, but the click also sends the form. Why?\n```html\n<form action=\"/save\" method=\"post\">\n  <input name=\"title\">\n  <button>Clear</button>\n  <button type=\"submit\">Save</button>\n</form>\n```",
+    "options": [
+      "The first button in a form always submits it, whatever its `type`",
+      "A form is sent whenever one of its fields changes",
+      "With `method=\"post\"` every click inside the form sends it",
+      "A `<button>` inside a form is a submit button unless it is given another `type`"
+    ],
+    "answer": 3,
+    "explanation": "The default `type` of a `<button>` is `submit`. Writing `<button type=\"button\">` makes it a plain button that only runs its script."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What colour is 'Ready'?\n```html\n<div id=\"panel\"><span>Ready</span></div>\n```\n```css\n#panel { color: green; }\nspan { color: gray; }\n```",
+    "options": [
+      "black",
+      "gray",
+      "It depends on which of the two rules is written last",
+      "green"
+    ],
+    "answer": 1,
+    "explanation": "The `span` rule matches the element itself, and any matching rule beats a value that is only inherited. The specificity of `#panel` matters for the `div`, not for its children."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A screen reader announces this control only as 'button'. Which change gives it a name?\n```html\n<button class=\"close\">\n  <svg aria-hidden=\"true\" width=\"16\" height=\"16\"><use href=\"#cross\"/></svg>\n</button>\n```",
+    "options": [
+      "Add `role=\"button\"` to the `<button>`",
+      "Add `alt=\"Close\"` to the `<button>`",
+      "Add `aria-label=\"Close\"` to the `<button>`",
+      "Add `tabindex=\"0\"` to the `<button>`"
+    ],
+    "answer": 2,
+    "explanation": "The button has no text, and its icon is hidden from assistive technology, so it has no accessible name. `aria-label` supplies one; `alt` is not an attribute of `<button>`, and the role and tab stop are already there."
+  }
+]

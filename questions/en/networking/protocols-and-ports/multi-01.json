@@ -1,0 +1,176 @@
+[
+  {
+    "id": 1,
+    "kind": "multi",
+    "difficulty": 1,
+    "text": "Which of these services normally send their messages in UDP datagrams?",
+    "options": [
+      "POP3",
+      "NTP",
+      "Telnet",
+      "DHCP",
+      "SSH"
+    ],
+    "answer": [
+      1,
+      3
+    ],
+    "explanation": "DHCP uses UDP ports 67 and 68 and NTP uses UDP port 123. Telnet, POP3 and SSH are all carried over TCP."
+  },
+  {
+    "id": 2,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "Which of these DHCP messages are sent by the client, not by the server?",
+    "options": [
+      "Request",
+      "Release",
+      "Discover",
+      "Acknowledge",
+      "Offer"
+    ],
+    "answer": [
+      0,
+      1,
+      2
+    ],
+    "explanation": "The client broadcasts Discover, asks for the offered address with Request, and gives the address back with Release. Offer and Acknowledge are the server's answers."
+  },
+  {
+    "id": 3,
+    "kind": "multi",
+    "difficulty": 1,
+    "text": "Which of these are transport-layer protocols?",
+    "options": [
+      "ARP",
+      "UDP",
+      "ICMP",
+      "HTTP",
+      "IP",
+      "TCP"
+    ],
+    "answer": [
+      1,
+      5
+    ],
+    "explanation": "TCP and UDP carry data between applications, using ports. IP and ICMP work at the network layer, ARP serves the link below it, and HTTP is an application protocol."
+  },
+  {
+    "id": 4,
+    "kind": "multi",
+    "difficulty": 3,
+    "text": "Which statements about how DNS messages travel are true?",
+    "options": [
+      "An ordinary lookup is normally sent in a UDP datagram to port 53",
+      "DNS servers use port 53 for UDP but port 35 for TCP",
+      "A zone transfer between name servers uses TCP",
+      "DNS never uses TCP",
+      "A reply too long for UDP is marked as truncated, and the client asks again over TCP"
+    ],
+    "answer": [
+      0,
+      2,
+      4
+    ],
+    "explanation": "DNS uses port 53 on both transports. Short lookups go over UDP; a truncated reply makes the client repeat the question over TCP, and zone transfers always use TCP."
+  },
+  {
+    "id": 5,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "Which of these port numbers lie in the well-known range, 0 to 1023?",
+    "options": [
+      "1024",
+      "443",
+      "993",
+      "3306",
+      "1023",
+      "8080"
+    ],
+    "answer": [
+      1,
+      2,
+      4
+    ],
+    "explanation": "443, 993 and 1023 are at or below the top of the range. 1024 is the first registered port, and 3306 and 8080 lie well above it."
+  },
+  {
+    "id": 6,
+    "kind": "multi",
+    "difficulty": 1,
+    "text": "Tomás writes down some services with their default ports. Which lines are right?",
+    "options": [
+      "SSH: 22",
+      "SMTP between mail servers: 25",
+      "DNS: 35",
+      "POP3: 143",
+      "HTTPS: 443"
+    ],
+    "answer": [
+      0,
+      1,
+      4
+    ],
+    "explanation": "SSH is on 22, SMTP on 25 and HTTPS on 443. DNS uses port 53, and POP3 uses 110; port 143 belongs to IMAP."
+  },
+  {
+    "id": 7,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "Which of these protect the data they carry with encryption?",
+    "options": [
+      "SFTP",
+      "TFTP",
+      "Telnet",
+      "HTTPS",
+      "SSH",
+      "FTP on port 21 without TLS"
+    ],
+    "answer": [
+      0,
+      3,
+      4
+    ],
+    "explanation": "SSH encrypts its whole session, SFTP runs inside SSH, and HTTPS is HTTP inside TLS. Telnet, TFTP and plain FTP send everything, passwords included, as readable text."
+  },
+  {
+    "id": 8,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "On which of these default ports does a connection begin with a TLS handshake, before any application data is sent?",
+    "options": [
+      "443",
+      "993",
+      "80",
+      "995",
+      "110",
+      "143"
+    ],
+    "answer": [
+      0,
+      1,
+      3
+    ],
+    "explanation": "443 is HTTPS, 993 is IMAP over TLS and 995 is POP3 over TLS. Ports 80, 110 and 143 are plain HTTP, POP3 and IMAP, which start by speaking the application protocol in the clear."
+  },
+  {
+    "id": 9,
+    "kind": "multi",
+    "difficulty": 3,
+    "text": "A host firewall reads these rules from the top and applies the first one that matches.\n| Rule | Protocol | Destination port | Action |\n| --- | --- | --- | --- |\n| 1 | TCP | 443 | allow |\n| 2 | TCP | 1 to 1023 | deny |\n| 3 | TCP | any | allow |\n| 4 | UDP | 53 | allow |\n| 5 | any | any | deny |\nWhich of these services on the host, each on its default port, can outside clients reach?",
+    "options": [
+      "HTTPS",
+      "DNS lookups over UDP",
+      "SNMP",
+      "SSH",
+      "HTTP",
+      "A MySQL server on port 3306"
+    ],
+    "answer": [
+      0,
+      1,
+      5
+    ],
+    "explanation": "HTTPS (TCP 443) matches rule 1, TCP 3306 falls through to rule 3, and UDP 53 matches rule 4. SSH (TCP 22) and HTTP (TCP 80) are stopped by rule 2, and SNMP (UDP 161) reaches only rule 5."
+  }
+]

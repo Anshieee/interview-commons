@@ -1,0 +1,65 @@
+[
+  {
+    "id": 1,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Why is merge sort usually preferred over quicksort for sorting a linked list?",
+    "explanation": "Quicksort depends on jumping to arbitrary positions and swapping, which is cheap in an array but O(n) per jump in a linked list, and its random pivot choice also needs random access. Merge sort only needs sequential access: you split the list in the middle with slow and fast pointers and then merge two sorted lists by relinking nodes. Merging a linked list needs no extra O(n) buffer, because you just change next pointers, so the usual memory drawback of merge sort disappears. It is also stable and guaranteed O(n log n). A bottom-up version can even sort the list with only O(1) extra space."
+  },
+  {
+    "id": 2,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "A comparator written as 'return a.balance - b.balance' sorts most accounts correctly but puts some very large and very negative balances in the wrong order. What is the bug?",
+    "explanation": "The subtraction can overflow. If a.balance is close to the maximum int and b.balance is negative, the true difference does not fit in 32 bits and wraps around to a negative number, so the comparator says a is smaller when it is larger. This only shows up with extreme values, which is why ordinary tests pass. The fix is to compare instead of subtracting, for example with Integer.compare or Long.compare, which return the sign without computing the difference. It is also a good habit to use comparison helpers like Comparator.comparingInt so this mistake cannot happen."
+  },
+  {
+    "id": 3,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "A Java service sometimes throws 'Comparison method violates its general contract' when sorting a list of objects. What does this error mean, and how would you fix it?",
+    "explanation": "Java's object sort is TimSort, and it detects when the comparator does not define a consistent ordering. A comparator must be consistent: if a is less than b and b is less than c, then a must be less than c, and compare(a, b) must have the opposite sign of compare(b, a). Common causes are comparing doubles with a tolerance, so that a equals b and b equals c but a does not equal c, returning random values, treating nulls differently depending on argument order, or using fields that change while the sort runs. The error appears only sometimes because it depends on the data and on which comparisons the algorithm happens to make. The fix is to make the comparator a true total order, for example by using Comparator.comparing with Double.compare and an explicit rule for nulls."
+  },
+  {
+    "id": 4,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "How would you count the number of inversions in an array, meaning pairs i < j with a[i] > a[j], faster than checking every pair?",
+    "explanation": "Checking every pair is O(n squared), but a modified merge sort counts them in O(n log n). The inversions are those inside the left half, those inside the right half, and those with one element in each half. During the merge, whenever an element from the right half is placed before the remaining elements of the left half, it forms an inversion with every one of those remaining left elements. So you add the count of elements still left in the left half at that moment. The count measures how far an array is from sorted, and it is used, for example, to compare two people's rankings of the same items."
+  },
+  {
+    "id": 5,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "Java sorts arrays of primitives with a quicksort variant but sorts arrays of objects with a merge-based algorithm. Why the difference?",
+    "explanation": "For objects, stability matters: if you sort employees by department after sorting them by name, users expect equal departments to keep their name order, and merge-based Timsort guarantees that. For primitives such as int, two equal values are indistinguishable, so stability is meaningless and Java can use dual-pivot quicksort, which works in place and is very fast on plain numbers. Timsort also does fewer comparisons, which matters for objects because each comparison may call a user-written compareTo method. In addition, Timsort detects already sorted runs and finishes nearly sorted data in close to O(n). The price is O(n) extra memory for merging, which is acceptable for object arrays."
+  },
+  {
+    "id": 6,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "Why does Python's built-in sort run much faster on data that is already nearly sorted?",
+    "explanation": "Python uses Timsort, which first scans the input for natural runs, meaning stretches that are already ascending or strictly descending, and reverses the descending ones. Short runs are extended with insertion sort to a minimum length, and then runs are merged in a balanced way. If the list is already sorted it is one single run, so the sort finishes after about n comparisons, which is O(n). If a few new items were appended to a sorted list, there is one long run and one short one, and merging them is cheap; a technique called galloping lets the merge skip quickly through long stretches where one run keeps winning. The worst case is still O(n log n), it is stable, and it may need up to about n/2 extra memory for merging, which is a fair price for the speed on real data such as logs that are mostly in time order."
+  },
+  {
+    "id": 7,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "When does sorting the input first make a problem easier, and what should you mention when you do it?",
+    "explanation": "Sorting puts related items next to each other and gives order that other techniques can use. It turns finding duplicates into comparing neighbours, makes two pointers possible for pair sums, and makes merging overlapping intervals a single pass. The cost is O(n log n) time, which often dominates the rest of the solution, so I include it in the final complexity. I also mention that sorting in place changes the caller's array and loses the original positions, so if the problem asks for original indices I sort pairs of value and index instead. Finally I note the extra memory the sort may use, such as O(n) for merge sort."
+  },
+  {
+    "id": 8,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is the difference between selection sort and insertion sort?",
+    "explanation": "Selection sort repeatedly finds the smallest remaining element and swaps it to the front, so it always does about n squared over 2 comparisons but at most n - 1 swaps. Insertion sort takes each element and shifts it left into its place among the already sorted ones, so on nearly sorted data it runs close to O(n), though its worst case is O(n squared). Insertion sort is stable, while the usual selection sort is not. Selection sort makes sense only when writes are very expensive; insertion sort is the better general choice for small or nearly sorted inputs."
+  },
+  {
+    "id": 9,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Quicksort is called an in-place sort, yet it can use O(n) extra memory. How does that happen, and how do implementations prevent it?",
+    "explanation": "In-place means it does not need a second array for the data, but every recursive call still uses a stack frame. If the pivot is always the smallest or largest element, for example taking the first element of an already sorted array, each call removes only one element and the recursion goes n levels deep, so ten million sorted items can crash with a stack overflow. The standard fix is to recurse only into the smaller part and handle the larger part with a loop. Since the smaller part is at most half the range, the depth is then at most about log base 2 of n. This bounds the memory but not the time, which can still be O(n squared), so implementations also use random or median-of-three pivots, or switch to heapsort as introsort does."
+  }
+]

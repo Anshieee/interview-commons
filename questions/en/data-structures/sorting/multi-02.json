@@ -1,0 +1,134 @@
+[
+  {
+    "id": 1,
+    "kind": "multi",
+    "difficulty": 1,
+    "text": "Ingrid sorts a list of orders by customer name, then sorts it again by date, and wants orders with the same date to stay in name order. Which of these sorts, in their usual array form, are guaranteed to keep that order?",
+    "options": [
+      "Bubble sort",
+      "Selection sort that swaps the smallest remaining item into place",
+      "Quicksort",
+      "Heapsort",
+      "Insertion sort",
+      "Merge sort"
+    ],
+    "answer": [
+      0,
+      4,
+      5
+    ],
+    "explanation": "She needs a stable sort. Insertion sort, merge sort and bubble sort never move an item past an equal one; heapsort, selection sort and quicksort swap items over long distances and can reorder equal keys."
+  },
+  {
+    "id": 2,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "A merge step combines the sorted runs [3, 9, 14, 20] and [5, 6, 17]. It keeps comparing the two front items and writing the smaller one; when one run is used up it copies the rest of the other without comparing. Which statements are true?",
+    "options": [
+      "It makes 7 comparisons",
+      "It writes 9 before 6",
+      "Its last comparison is between 20 and 17",
+      "It makes 6 comparisons",
+      "After three comparisons the output so far is [3, 5, 6]"
+    ],
+    "answer": [
+      2,
+      3,
+      4
+    ],
+    "explanation": "The comparisons are 3-5, 9-5, 9-6, 9-17, 14-17 and 20-17, writing 3, 5, 6, 9, 14, 17. That is 6 comparisons; the second run is then empty and 20 is copied without a seventh."
+  },
+  {
+    "id": 3,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "One pass of bubble sort walks an array from left to right and swaps each adjacent pair that is out of order. Lucía makes exactly two passes over each array below. Which of them are then in ascending order?",
+    "options": [
+      "[2, 3, 4, 5, 6, 1]",
+      "[1, 2, 3, 6, 4, 5]",
+      "[1, 2, 5, 6, 3, 4]",
+      "[4, 3, 2, 1, 5, 6]",
+      "[3, 2, 1, 4, 5, 6]"
+    ],
+    "answer": [
+      1,
+      2,
+      4
+    ],
+    "explanation": "A pass moves an item at most one place to the left. In [2, 3, 4, 5, 6, 1] the 1 has five places to travel and in [4, 3, 2, 1, 5, 6] it has three, so two passes are not enough; in the other arrays no item is more than two places right of its home and two passes finish the job."
+  },
+  {
+    "id": 4,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "Counting sort is used on n whole numbers that all lie between 0 and k - 1. Which statements are true?",
+    "options": [
+      "It uses a count array with k entries",
+      "It is faster than merge sort for every k, however large",
+      "It never compares two of the numbers with each other",
+      "Its running time is O(n + k)",
+      "It works only if all n numbers are different"
+    ],
+    "answer": [
+      0,
+      2,
+      3
+    ],
+    "explanation": "Counting sort tallies each value in a k-entry array and then writes the output, which takes O(n + k) time with no comparisons between keys. When k is far larger than n log n the count array dominates and merge sort wins; repeated values are simply counted more than once."
+  },
+  {
+    "id": 5,
+    "kind": "multi",
+    "difficulty": 1,
+    "text": "Which of these sorts take O(n log n) time even on their worst input of n items?",
+    "options": [
+      "Quicksort that always takes the last item as its pivot",
+      "Bubble sort that stops after a pass with no swaps",
+      "Merge sort",
+      "Insertion sort",
+      "Heapsort"
+    ],
+    "answer": [
+      2,
+      4
+    ],
+    "explanation": "Merge sort always halves and merges, and heapsort does n sift-downs of at most log n steps each. The other three take about n^2 / 2 steps on a bad input, such as sorted input for that quicksort and reversed input for the other two."
+  },
+  {
+    "id": 6,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "An array of n different numbers is already in ascending order. Which sorts finish it in O(n) time?",
+    "options": [
+      "Merge sort that always splits and merges, with no test for sorted input",
+      "Insertion sort",
+      "Heapsort",
+      "Bubble sort that stops after a pass with no swaps",
+      "Selection sort"
+    ],
+    "answer": [
+      1,
+      3
+    ],
+    "explanation": "Insertion sort makes one comparison per item and shifts nothing, and that bubble sort stops after one swap-free pass. Selection sort still scans the whole unsorted part each time (about n^2 / 2 comparisons), and heapsort and that merge sort still do their n log n work."
+  },
+  {
+    "id": 7,
+    "kind": "multi",
+    "difficulty": 3,
+    "text": "LSD radix sort orders [512, 148, 361, 902, 275, 438, 190] one digit at a time, starting with the ones digit, using a stable pass for each digit. Which statements are true?",
+    "options": [
+      "After the first pass 512 is ahead of 902",
+      "After the second pass the list is fully sorted",
+      "After the first pass the list begins 190, 361",
+      "After the first pass 438 is ahead of 148",
+      "After the second pass the list begins 902, 512"
+    ],
+    "answer": [
+      0,
+      2,
+      4
+    ],
+    "explanation": "By ones digit the list becomes [190, 361, 512, 902, 275, 148, 438]; equal digits keep their input order, so 512 stays ahead of 902 and 148 ahead of 438. By tens digit it becomes [902, 512, 438, 148, 361, 275, 190], which the hundreds pass still has to sort."
+  }
+]

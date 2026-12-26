@@ -1,0 +1,72 @@
+[
+  {
+    "id": 1,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "A chart of daily sign-ups uses GROUP BY on the date, and days with no sign-ups are missing from the result, so the chart skips them. How do you fix it in SQL?",
+    "explanation": "GROUP BY can only produce groups for values that exist in the data, so a day with no rows simply has no group. The fix is to generate the full list of days first and LEFT JOIN the sign-ups onto it. In PostgreSQL generate_series with a one-day interval produces the dates; in other databases a recursive CTE or a permanent calendar table does the same. Counting a column from the sign-ups side, such as COUNT(s.id), then gives zero for days with no match, and if the counts were computed in a subquery first, COALESCE(count, 0) turns the missing values into zero. A calendar table is worth keeping in a reporting database anyway, because it can also carry columns such as weekday, fiscal year and holiday flags."
+  },
+  {
+    "id": 2,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "How would you insert a row, or update it if it already exists, without a race condition?",
+    "explanation": "This is called an upsert, and the reliable way is a single atomic statement backed by a unique constraint, such as INSERT ... ON CONFLICT DO UPDATE in PostgreSQL or INSERT ... ON DUPLICATE KEY UPDATE in MySQL. MERGE is not automatically safe: in SQL Server it needs a lock hint such as HOLDLOCK, and in PostgreSQL two concurrent MERGEs can still fail with a duplicate-key error. The naive approach of first running a SELECT and then deciding to INSERT or UPDATE has a race: two requests can both see that the row is missing and both try to insert it. With a unique constraint and an upsert statement, the database itself decides atomically and one of them updates instead. Without a unique constraint the database has nothing to detect a conflict against, so the constraint is essential. A typical use is keeping a per-day counter, such as page views per article per date."
+  },
+  {
+    "id": 3,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "How would you compare each month's sales with the previous month's in a single query?",
+    "explanation": "Use the LAG window function, which reads a value from an earlier row in the same ordered window. First get one row per month with its total, then select LAG(total) OVER (ORDER BY month) as the previous month's total, and subtract it from the current total to get the change. LEAD works the same way but looks at following rows. The first month has no previous row, so LAG returns NULL there, or a default if you pass one as the third argument. The pitfall is a month with no sales at all: it has no row, so LAG quietly compares March with January, which is why you first join to a list of all months so a missing month appears with a total of zero."
+  },
+  {
+    "id": 4,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "How would you delete duplicate rows from a table but keep one copy of each?",
+    "explanation": "First decide which copy to keep, usually the one with the smallest id, and then delete every other row in its group. One way is DELETE FROM users WHERE id NOT IN (SELECT MIN(id) FROM users GROUP BY email). Another is to number the rows inside each group with ROW_NUMBER() OVER (PARTITION BY email ORDER BY id) and delete those whose number is greater than 1. Some databases do not allow a subquery to read the same table being deleted from, in which case you wrap it in a derived table or use a temporary table. Run the same condition as a SELECT first, and do the delete inside a transaction so it can be rolled back."
+  },
+  {
+    "id": 5,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "How would you find the highest-paid employee in each department?",
+    "explanation": "One clean way is a window function: rank employees by salary inside each department and keep rank 1, as in SELECT * FROM (SELECT e.*, RANK() OVER (PARTITION BY dept_id ORDER BY salary DESC) AS r FROM employees e) t WHERE r = 1. Another way is to join employees to a grouped subquery that finds MAX(salary) per dept_id and match on both the department and the salary. Both methods return all employees who tie for the top salary in a department. If you want exactly one row per department, use ROW_NUMBER instead of RANK, and add a second ORDER BY column such as id to decide ties."
+  },
+  {
+    "id": 6,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "What are window functions, and what is the difference between ROW_NUMBER, RANK and DENSE_RANK?",
+    "explanation": "A window function computes a value across a set of rows related to the current row, defined with OVER (PARTITION BY ... ORDER BY ...), but unlike GROUP BY it keeps every row in the result. ROW_NUMBER gives each row a unique sequence number, breaking ties arbitrarily. RANK gives tied rows the same number and then skips, so salaries 900, 800, 800 and 700 are ranked 1, 2, 2 and 4. DENSE_RANK also gives ties the same number but does not skip, giving 1, 2, 2 and 3, which is why it is the usual choice for finding the Nth highest distinct value."
+  },
+  {
+    "id": 7,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "For a multi-step report, when would you use a temporary table instead of a CTE?",
+    "explanation": "A CTE is part of a single query: it is readable, needs no cleanup and lets the optimiser inline it into the main query. A temporary table stores the intermediate result physically for the rest of the session, so you can index it, run ANALYZE so the optimiser knows its size, and reuse it across several later queries. For example, if a report first picks 50,000 active students and then runs five separate summaries on them, a temporary table with an index on student_id avoids recomputing that set five times. The cost is extra writes, more statements and the need to drop it or let the session end. For one query I prefer a CTE, and I move to a temporary table when the intermediate result is large, reused or badly estimated."
+  },
+  {
+    "id": 8,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "Given a table of user logins with one row per user per day, how would you find each user's longest streak of consecutive login days?",
+    "explanation": "The classic trick is gaps and islands. Number each user's login dates in order with ROW_NUMBER() OVER (PARTITION BY user_id ORDER BY login_date), then subtract that number in days from the date. For consecutive days the date and the row number both go up by one, so the difference stays the same, and each run of consecutive days shares one constant value that acts as a group key. Group by user and that key, count the rows in each group to get the length of each streak, and finally take the maximum per user. If a user can log in more than once a day, remove duplicate dates first, otherwise the streaks break."
+  },
+  {
+    "id": 9,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "How would you find customers who have never placed an order?",
+    "explanation": "This is an anti-join: you want rows in customers that have no matching row in orders. One way is a LEFT JOIN that keeps unmatched customers and then filters for them: SELECT c.name FROM customers c LEFT JOIN orders o ON o.customer_id = c.id WHERE o.id IS NULL. Another is NOT EXISTS with a subquery that looks for an order of the current customer. Both are safe with NULLs, unlike NOT IN, which returns nothing if any customer_id in orders is NULL."
+  },
+  {
+    "id": 10,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Why does a query fail when it selects a column that is neither in GROUP BY nor inside an aggregate function?",
+    "explanation": "After GROUP BY, each group of rows becomes one result row, so every column in SELECT must have a single value per group. A grouped column has one value by definition, and an aggregate such as SUM or MAX turns many values into one. Any other column could have many different values inside the group, and the database would not know which one to show. For example, SELECT dept_id, name, COUNT(*) FROM employees GROUP BY dept_id is invalid, because a department has many names. Either add the column to GROUP BY, wrap it in an aggregate, or use a window function if you want every row with a per-group figure beside it."
+  }
+]

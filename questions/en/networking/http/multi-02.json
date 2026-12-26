@@ -1,0 +1,176 @@
+[
+  {
+    "id": 1,
+    "kind": "multi",
+    "difficulty": 3,
+    "text": "A browser receives a response straight from the origin server with the header `Cache-Control: max-age=600` and stores it. Which statements are true?",
+    "options": [
+      "Had the header been `Cache-Control: no-store`, the browser would not have kept a copy at all",
+      "Twelve minutes later the browser has to throw the copy away and cannot revalidate it",
+      "Twelve minutes later the stored copy is stale",
+      "Eight minutes later it may use the stored copy without contacting the server",
+      "The copy stays fresh for 600 minutes"
+    ],
+    "answer": [
+      0,
+      2,
+      3
+    ],
+    "explanation": "`max-age` is in seconds, and 600 seconds is 10 minutes: the copy is fresh at 8 minutes and stale at 12. A stale copy may still be revalidated with a conditional request, and `no-store` forbids keeping any copy."
+  },
+  {
+    "id": 2,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "Which statements about cookie attributes are true?",
+    "options": [
+      "A cookie marked `Secure` is sent only over HTTPS",
+      "A cookie marked `HttpOnly` is sent over HTTP but never over HTTPS",
+      "`Secure` makes the browser encrypt the cookie's value before storing it",
+      "A cookie with neither `Expires` nor `Max-Age` lasts only for the browser session",
+      "A cookie marked `HttpOnly` cannot be read by the page's JavaScript",
+      "A cookie marked `SameSite=Strict` is not sent with requests that come from other sites"
+    ],
+    "answer": [
+      0,
+      3,
+      4,
+      5
+    ],
+    "explanation": "`Secure` limits a cookie to HTTPS, `HttpOnly` hides it from scripts, `SameSite=Strict` keeps it off cross-site requests, and a cookie with no lifetime is a session cookie. `HttpOnly` says nothing about the scheme, and `Secure` is about transport, not storage."
+  },
+  {
+    "id": 3,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "A client library is set to send a request again only when the status code points to a passing condition on the server's side or to rate limiting. On which of these codes does it send the request again?",
+    "options": [
+      "429 Too Many Requests",
+      "405 Method Not Allowed",
+      "504 Gateway Timeout",
+      "403 Forbidden",
+      "400 Bad Request",
+      "503 Service Unavailable"
+    ],
+    "answer": [
+      0,
+      2,
+      5
+    ],
+    "explanation": "429 means slow down and try later, 503 that the server is overloaded or down for a while, and 504 that a server upstream did not answer in time. 400, 403 and 405 say the request itself is wrong or not allowed, so the same request would fail again."
+  },
+  {
+    "id": 4,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "A server answers a conditional GET with 304 Not Modified. Which statements are true?",
+    "options": [
+      "The server found that the browser's copy is still current",
+      "The browser is being sent to a new URL",
+      "The browser shows the copy it already holds in its cache",
+      "The response has no body",
+      "The browser must delete its cached copy"
+    ],
+    "answer": [
+      0,
+      2,
+      3
+    ],
+    "explanation": "304 means the validator the browser sent still matches, so the server sends headers only and the browser reuses its cached copy. Although the code starts with 3, it does not point to another URL."
+  },
+  {
+    "id": 5,
+    "kind": "multi",
+    "difficulty": 1,
+    "text": "Which statements about HTTP are true?",
+    "options": [
+      "The protocol itself keeps no memory of earlier requests: each one stands alone",
+      "A response may carry only HTML",
+      "It is an application-layer protocol",
+      "Its default port is 80, or 443 when it runs over TLS as HTTPS",
+      "It encrypts everything it carries, even without TLS"
+    ],
+    "answer": [
+      0,
+      2,
+      3
+    ],
+    "explanation": "HTTP is a stateless application-layer protocol on port 80, or 443 as HTTPS. It has no encryption of its own, and a response can carry any type of content, named in `Content-Type`."
+  },
+  {
+    "id": 6,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "Which statements about HTTP/2, compared with HTTP/1.1, are true?",
+    "options": [
+      "Messages are sent as binary frames, not as lines of text",
+      "Header fields are compressed",
+      "It runs over UDP",
+      "It gives the methods and status codes new meanings",
+      "Many requests and responses can be in progress at once on one TCP connection"
+    ],
+    "answer": [
+      0,
+      1,
+      4
+    ],
+    "explanation": "HTTP/2 multiplexes streams over one TCP connection, uses binary framing and compresses headers with HPACK. Methods, status codes and headers keep their meaning; it is HTTP/3 that moves to UDP."
+  },
+  {
+    "id": 7,
+    "kind": "multi",
+    "difficulty": 1,
+    "text": "Which of these status codes tell a browser to fetch a different URL, given in the `Location` header?",
+    "options": [
+      "304",
+      "301",
+      "307",
+      "404",
+      "200"
+    ],
+    "answer": [
+      1,
+      2
+    ],
+    "explanation": "301 Moved Permanently and 307 Temporary Redirect both send the browser to the URL in `Location`. 304 Not Modified tells it to use its cached copy, 200 is plain success and 404 means nothing was found."
+  },
+  {
+    "id": 8,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "Which of these headers are set by the server in a response, not by the client in a request?",
+    "options": [
+      "`Host`",
+      "`Referer`",
+      "`User-Agent`",
+      "`Set-Cookie`",
+      "`Location`"
+    ],
+    "answer": [
+      3,
+      4
+    ],
+    "explanation": "A server stores a cookie with `Set-Cookie` and names a redirect target or a new resource with `Location`. `User-Agent`, `Host` and `Referer` describe the client, the site it wants and the page it came from."
+  },
+  {
+    "id": 9,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "Each line pairs a situation with the status code a well-built API returns. Which pairs are right?",
+    "options": [
+      "The server hit a bug while handling a valid request: 400",
+      "A POST created a new record: 201",
+      "The page has moved for good to a new URL: 302",
+      "The user is logged in but is not allowed to do this: 403",
+      "The request carried no valid login: 401",
+      "A DELETE worked and there is nothing to send back: 204"
+    ],
+    "answer": [
+      1,
+      3,
+      4,
+      5
+    ],
+    "explanation": "201 is Created, 204 No Content, 401 Unauthorized and 403 Forbidden. A permanent move is 301 or 308, since 302 is temporary, and a fault in the server is 500, since 400 blames the request."
+  }
+]

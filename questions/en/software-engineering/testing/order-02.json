@@ -1,0 +1,123 @@
+[
+  {
+    "id": 1,
+    "kind": "order",
+    "difficulty": 2,
+    "text": "A new build of a mobile banking app arrives from the developers. Put these testing activities in order, first to last.",
+    "options": [
+      "Smoke test: check that the build installs and its main screens open",
+      "Full regression suite run by the test team",
+      "User acceptance testing by business representatives",
+      "Sign-off for release"
+    ],
+    "explanation": "A quick smoke test decides whether the build is worth deeper testing. The team's full regression follows, users accept the product only after that, and sign-off comes last."
+  },
+  {
+    "id": 2,
+    "kind": "order",
+    "difficulty": 1,
+    "text": "Put the three steps of one test-driven development cycle (red, green, refactor) in order, first to last.",
+    "options": [
+      "Write a test for the next small behaviour and watch it fail",
+      "Write just enough production code to make the test pass",
+      "Tidy the code while keeping every test passing"
+    ],
+    "explanation": "Red is the failing test, green is the simplest code that passes it, and refactoring is done last, under the protection of the passing tests."
+  },
+  {
+    "id": 3,
+    "kind": "order",
+    "difficulty": 1,
+    "text": "The software testing life cycle (STLC) has these phases. Put them in order, first to last.",
+    "options": [
+      "Requirement analysis",
+      "Test planning",
+      "Test case design",
+      "Test execution",
+      "Test closure"
+    ],
+    "explanation": "Testers study the requirements, plan the effort, design the cases, execute them, and finish with closure activities such as the summary report."
+  },
+  {
+    "id": 4,
+    "kind": "order",
+    "difficulty": 2,
+    "text": "In a billing system, `InvoiceScreen` calls `InvoiceService`, which calls `TaxCalculator`, which calls `RateTable`. Put the modules in the order they are added during BOTTOM-UP integration testing, first to last.",
+    "options": [
+      "`RateTable`",
+      "`TaxCalculator`",
+      "`InvoiceService`",
+      "`InvoiceScreen`"
+    ],
+    "explanation": "Bottom-up integration starts with the module that calls nothing else and adds each caller in turn, using drivers in place of the callers not yet added."
+  },
+  {
+    "id": 5,
+    "kind": "order",
+    "difficulty": 3,
+    "text": "In outside-in (double-loop) TDD, an acceptance test drives a series of unit-level cycles. Put the steps for one feature in order, first to last.",
+    "options": [
+      "Write a failing acceptance test for the feature",
+      "Write a failing unit test for the first piece the feature needs",
+      "Write code that makes that unit test pass",
+      "Refactor, then repeat the unit cycle for the remaining pieces",
+      "The acceptance test passes"
+    ],
+    "explanation": "The acceptance test is written first and stays red while the inner red-green-refactor loop builds the pieces. It turns green only when the last piece is in place."
+  },
+  {
+    "id": 6,
+    "kind": "order",
+    "difficulty": 2,
+    "text": "A user reports that an invoice total is wrong when a discount of 100 percent is applied. Put the test-first way of fixing the bug in order, first to last.",
+    "options": [
+      "Reproduce the wrong total by hand",
+      "Write an automated test that fails because of the bug",
+      "Change the code until that test passes",
+      "Run the whole test suite to check that nothing else broke",
+      "Commit the fix together with the new test"
+    ],
+    "explanation": "The bug is reproduced so it can be captured in a failing test, which proves the fix when it turns green. The full suite guards against side effects before the work is committed."
+  },
+  {
+    "id": 7,
+    "kind": "order",
+    "difficulty": 3,
+    "text": "pytest fixtures can be given these scopes. Put them in order, from the narrowest (set up most often) to the broadest (set up once per run).",
+    "options": [
+      "`function`",
+      "`class`",
+      "`module`",
+      "`package`",
+      "`session`"
+    ],
+    "explanation": "A function-scoped fixture is created for every test, then once per test class, once per file, once per package, and a session-scoped fixture once for the entire run."
+  },
+  {
+    "id": 8,
+    "kind": "order",
+    "difficulty": 3,
+    "text": "Put the four methods in the order they are called when `unittest` runs this test class, first to last.\n```python\nimport unittest\n\nclass CartTest(unittest.TestCase):\n    def setUp(self):\n        self.addCleanup(self.release)\n\n    def release(self):\n        pass\n\n    def tearDown(self):\n        pass\n\n    def test_total(self):\n        self.assertEqual(2 + 3, 5)\n```",
+    "options": [
+      "`setUp`",
+      "`test_total`",
+      "`tearDown`",
+      "`release`"
+    ],
+    "explanation": "`setUp` runs before the test method and `tearDown` after it. Functions registered with `addCleanup` are called after `tearDown`, so `release` runs last."
+  },
+  {
+    "id": 9,
+    "kind": "order",
+    "difficulty": 2,
+    "text": "A JUnit 5 test class has exactly one method carrying each of these annotations. Put the methods in the order JUnit runs them, first to last.",
+    "options": [
+      "`@BeforeAll`",
+      "`@BeforeEach`",
+      "`@Test`",
+      "`@AfterEach`",
+      "`@AfterAll`"
+    ],
+    "explanation": "`@BeforeAll` runs once before everything, `@BeforeEach` and `@AfterEach` wrap each test method, and `@AfterAll` runs once at the end."
+  }
+]

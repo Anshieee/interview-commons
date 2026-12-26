@@ -1,0 +1,72 @@
+[
+  {
+    "id": 1,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What does SELECT ... FOR UPDATE do, and when would you use it?",
+    "explanation": "SELECT ... FOR UPDATE reads rows and places exclusive row locks on them until the transaction ends, so other transactions that try to update or lock the same rows must wait. You use it when you need to read a value, make a decision in your code, and then write based on that decision, for example checking an account balance before withdrawing money. Without the lock, two transactions could both read the same balance and both withdraw, leaving a negative balance. The lock should be taken as late as possible and the transaction kept short, because waiting transactions pile up behind it. If the change can be written as one atomic statement, such as UPDATE accounts SET balance = balance - 500 WHERE id = 7 AND balance >= 500, that is often simpler than locking."
+  },
+  {
+    "id": 2,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is autocommit mode, and why does it matter when an operation needs several SQL statements?",
+    "explanation": "In autocommit mode, which is the default for many database clients, every statement is its own transaction and is committed as soon as it succeeds. That is fine for single statements, but an operation like placing an order may need to insert an order row, insert order items and reduce stock. If these run in autocommit and the third statement fails, the first two are already permanent, leaving an order with no stock change. You must begin an explicit transaction, run all the statements, and commit only at the end, so that any failure rolls everything back. Autocommit also costs performance in loops, because each statement forces its own commit and log flush."
+  },
+  {
+    "id": 3,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "In a bus ticket app, a seat should be held for a user for 10 minutes while they pay, and released if they do not pay. How would you model this in the database?",
+    "explanation": "I would store the hold as data with an expiry time: a seat_holds row with the trip, the seat, the user and held_until set to now plus 10 minutes. A seat counts as available when it has no booking and no hold whose held_until is still in the future, so an expired hold stops counting at once without any job having to run. Because expiry depends on the clock, a simple unique constraint cannot enforce one live hold per seat, so I would create a hold in one short transaction that locks the seat row with SELECT ... FOR UPDATE, checks for a live hold or booking, and inserts. When payment succeeds, the booking is created only if the user's hold is still valid at that moment. A periodic job can delete old expired holds to keep the table small, but correctness never depends on it running on time."
+  },
+  {
+    "id": 4,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is index fragmentation, and when would you rebuild an index?",
+    "explanation": "As rows are inserted, updated and deleted, a B-tree index can end up with pages that are only partly full and pages whose logical order no longer matches their physical order on disk. Partly full pages mean the index is bigger than it needs to be, so more pages must be read and cached for the same number of entries. Random inserts, such as random UUID keys, and large deletes make this worse. Rebuilding or reindexing writes a fresh, compact copy of the index. You do it when monitoring shows the index has grown far larger than the data justifies or range scans have slowed, not on a fixed schedule, because a rebuild itself costs I/O and, unless done online, can block writes."
+  },
+  {
+    "id": 5,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is the difference between WHERE and HAVING in SQL?",
+    "explanation": "WHERE filters individual rows before they are grouped, so it cannot use aggregate functions such as COUNT or SUM. HAVING filters the groups produced by GROUP BY, after the aggregates are calculated. For example, WHERE salary > 30000 keeps only those employees, and HAVING COUNT(*) > 5 then keeps only departments with more than five of them. A query can use both at once."
+  },
+  {
+    "id": 6,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "In a document database like MongoDB, how do you decide whether to embed related data inside a document or store it separately and reference it?",
+    "explanation": "Embedding puts related data inside the parent document, for example the line items inside an order, so one read returns everything and a single-document update is atomic. It fits when the child data is owned by the parent, is usually read together with it and stays reasonably small. Referencing stores the related data in its own collection and keeps only its id, which is better when the child is shared by many parents, such as a product referenced by many orders, when it is updated independently, or when it can grow without limit, such as comments on a popular post. Documents also have a size limit, 16 megabytes in MongoDB, so unbounded arrays are a design smell. The guiding rule is to model around how the application reads and writes the data, not around avoiding duplication."
+  },
+  {
+    "id": 7,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is second normal form (2NF)? Explain it with an example.",
+    "explanation": "A table is in second normal form when it is in 1NF and no non-key column depends on only part of a composite primary key. Take order_items(order_id, product_id, quantity, product_name) with the key (order_id, product_id). Quantity depends on the whole key, but product_name depends only on product_id, which is a partial dependency. The fix is to move product_name into a products table keyed by product_id. Otherwise the same name is repeated in every order line and renaming a product means updating many rows."
+  },
+  {
+    "id": 8,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Should a table's primary key be an auto-increment integer or a UUID? What are the trade-offs?",
+    "explanation": "An auto-increment integer is small, fast to compare and stored in order, so inserts append to the end of the index and joins stay compact. Its drawbacks are that IDs are predictable, which can expose how many orders you have or let someone guess other records' URLs, and that generating them centrally is awkward when several servers or offline clients create records. A UUID can be generated anywhere without coordination and is not guessable, but it is four times the size of a 32-bit integer and random UUIDs scatter inserts across the index, which hurts write performance and caching. Time-ordered UUID variants reduce that problem. A common compromise is an integer primary key inside the database and a UUID as the public identifier."
+  },
+  {
+    "id": 9,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "After adding a Redis cache in front of the database, users sometimes see an old price for minutes after an admin updates it. What causes this, and how would you fix it?",
+    "explanation": "With the cache-aside pattern the application reads from the cache first and only goes to the database on a miss, so if an update changes the database but leaves the cached value, readers keep getting the old price until the key expires. The basic fix is to delete the cache key right after the database update commits, so the next read loads the fresh value. Deleting is safer than writing the new value into the cache, because two concurrent updates can write the cache in the wrong order. A small race remains: a reader may load the old value from the database just before the update and put it in the cache just after the delete, so I would keep a reasonable TTL as a safety net. For data where any staleness is unacceptable, such as stock at checkout, I would read from the database directly."
+  },
+  {
+    "id": 10,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "Why do write-heavy databases such as Cassandra and RocksDB use LSM trees instead of B-trees?",
+    "explanation": "A B-tree updates data in place, so each random write may need to read and rewrite a page somewhere on disk, which is slow on spinning disks and wears out SSDs. A log-structured merge tree first writes into an in-memory sorted table and an append-only log, then flushes the sorted table to disk as an immutable file in one sequential write. Background compaction later merges these files and drops overwritten or deleted values. This turns random writes into sequential ones, giving very high write throughput. The cost is on reads, which may need to check several files, softened by Bloom filters, and on the extra disk I/O used by compaction, so B-trees still tend to win for read-heavy workloads."
+  }
+]

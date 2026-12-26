@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "On Jamal's social app, each post is copied into every follower's stored feed at posting time. One account has 80 million followers and posts 10 times a day; ordinary accounts have about 200 followers. What is the best way to handle the big account?",
+    "options": [
+      "Stop copying for every account, and build every user's feed at the moment it is opened",
+      "Limit every account to 1 million followers, so that no post needs more writes than that",
+      "Copy for ordinary accounts, but merge the big account's posts in at reading time",
+      "Keep copying for every account, and accept 80 million writes for each of its posts"
+    ],
+    "answer": 2,
+    "explanation": "The big account alone would cause 80 million × 10 = 800 million feed writes a day, each post arriving late for most followers. Reading its few posts at open time costs one extra lookup, while ordinary accounts keep the fast precomputed path; building all feeds at read time would slow everyone."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Viktor's leaderboard is split over 8 shards by player id, and each shard keeps its own players sorted by score. How should the global top 10 be found?",
+    "options": [
+      "Ask every shard for its top 10, and merge the 80 candidates",
+      "Ask every shard for its top 2, and merge the 16 candidates",
+      "Ask one shard picked at random, since players are spread evenly",
+      "Ask the shard that holds the single highest score for its top 10"
+    ],
+    "answer": 0,
+    "explanation": "Any of the global top 10 must be in the top 10 of its own shard, so 8 × 10 = 80 candidates are sure to contain them all. One shard could hold three or more of the global top 10, so taking 2 per shard, or trusting a single shard, can miss players."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Fergus's link shortener adds 1 to a `clicks` column on every redirect: 40,000 row updates per second, many of them on the same few rows. Redirects slow down whenever a link is popular. What is the better design?",
+    "options": [
+      "Count clicks only in each web server's memory, and never write them anywhere",
+      "Write each click to a log or stream, and add up the totals in batches",
+      "Keep the update, and wrap it in a longer transaction so that the count stays exact",
+      "Keep the update, and add an index on the `clicks` column to make it faster"
+    ],
+    "answer": 1,
+    "explanation": "An append to a log is cheap and never fights over a row, and thousands of clicks on one link become a single batched update. A longer transaction holds the row lock longer, an index adds work to each write, and counts kept only in memory are lost at every restart."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "On Ivo's ticket site, 95% of the traffic is browsing and 5% is booking, and both use the same database primary. During a big sale the browsing queries crowd out the booking transactions. What is the best change?",
+    "options": [
+      "Serve bookings from the replicas, and keep the primary for browsing",
+      "Serve browsing from replicas and caches, and keep the primary for bookings",
+      "Raise the database's connection limit, so that more queries run at once",
+      "Switch browsing off for everyone for the whole day of a big sale"
+    ],
+    "answer": 1,
+    "explanation": "Browsing can tolerate data that is a moment old, so it can move to replicas and caches, leaving the primary's capacity for the writes that must be right. Replicas cannot take bookings, more connections on the same server add contention, and nobody can book what they cannot browse."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Dawit's chat app shows an unread count beside each of a user's 200 conversations. Today the list screen runs a counting query over the messages table for each conversation. What is the better design?",
+    "options": [
+      "A stored counter per user and conversation, updated as messages arrive and are read",
+      "Show a count for a conversation only after the user has opened that conversation",
+      "Download every unread message to the phone, and count them there for each conversation",
+      "Run the 200 counting queries in parallel, not one after another, to cut the wait"
+    ],
+    "answer": 0,
+    "explanation": "A stored counter turns 200 counting queries into one cheap read, at the cost of a small update per message. Running the queries in parallel puts the same load on the database, downloading everything is heavier still, and a count shown after opening is no use."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Yara's game has 200 million players. The top 10,000 need exact ranks that are current within seconds; everyone else is happy with 'top 12%'. Scores are whole numbers from 0 to 100,000. Which design gives this most cheaply?",
+    "options": [
+      "One exact sorted set of all 200 million players, used for every rank that is asked for",
+      "A nightly batch that sorts all the players and stores each one's rank until the next run",
+      "A random sample of 1,000 players, used to estimate the rank of everyone else",
+      "An exact sorted set for the top 10,000, plus a count of the players at each score"
+    ],
+    "answer": 3,
+    "explanation": "About 100,000 counters are enough to tell what share of players sit above any score, and only the top 10,000 need the costly exact structure. A full sorted set pays for precision nobody asked for, a nightly batch is a day old, and a sample cannot give exact ranks at the top."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Bogdan's news feed returns a personalised list of posts as JSON, along with images that are the same for everyone who sees them. What belongs on a CDN?",
+    "options": [
+      "The personalised list, cached at the edge under the feed's address; the images come from the application",
+      "Neither: a CDN helps only those sites whose pages never change at all",
+      "Both, cached at the edge under their own addresses for an hour to cut the load",
+      "The images, which every viewer shares; the personalised list comes from the application"
+    ],
+    "answer": 3,
+    "explanation": "A shared edge cache suits content that is identical for all viewers, and images are also the bulk of the bytes. A personalised list cached under one address would be shown to other users."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Uma's notification service reads each user's settings before sending, 50,000 times per second. Users change their settings about once a month, but a user who switches notifications off must stop receiving them within seconds. Which caching plan fits?",
+    "options": [
+      "Cache nothing, and read the settings from the database 50,000 times per second",
+      "Cache the settings, and delete the entry whenever the user saves a change",
+      "Cache the settings for 24 hours, and rely on expiry alone to pick up changes",
+      "Load all settings into each worker's memory at start-up, and never refresh them"
+    ],
+    "answer": 1,
+    "explanation": "Deleting the entry on change makes a switch-off take effect at once, while rarely changing data still gets a very high hit ratio. Expiry alone keeps sending for up to a day, no cache puts the whole load on the database, and a copy that is never refreshed ignores every change."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Omar's photo service stores 400 TB. Files older than 30 days make up 85% of the bytes and are rarely opened. Fast storage costs USD 20 per TB a month, and cold storage costs USD 4 per TB a month. How much is saved each month by moving the old files to cold storage?",
+    "options": [
+      "USD 1,360",
+      "USD 6,400",
+      "USD 6,800",
+      "USD 5,440"
+    ],
+    "answer": 3,
+    "explanation": "The old files are 400 × 0.85 = 340 TB, and each TB moved saves 20 − 4 = USD 16 a month, so the saving is 340 × 16 = USD 5,440."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A bot asks Greta's link shortener for 3,000 random codes per second. Almost none of them exist, no code is asked for twice, and every one becomes a database query. Which defence fits best?",
+    "options": [
+      "Two more read replicas, so that the bogus lookups are spread over three servers",
+      "A longer cache lifetime for the codes that do exist, to raise the hit ratio",
+      "A Bloom filter of all existing codes, checked before the database is asked",
+      "A cache entry saying 'not found' for each missing code, kept for an hour"
+    ],
+    "answer": 2,
+    "explanation": "A Bloom filter never says 'not present' for a code that exists, so it can turn away the bogus lookups in memory. Caching each miss is useless when no code repeats, existing codes are not the problem, and replicas still run one query for every bogus request."
+  }
+]

@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this Python code print?\n```python\nclass Node:\n    def __init__(self, v, left=None, right=None):\n        self.v, self.left, self.right = v, left, right\n\n    def __iter__(self):\n        if self.left:\n            yield from self.left\n        yield self.v\n        if self.right:\n            yield from self.right\n\nt = Node(5, Node(2, None, Node(4)), Node(9, Node(7)))\nprint(list(t))\n```",
+    "options": [
+      "`[2, 4, 5, 7, 9]`",
+      "`[5, 2, 9, 4, 7]`",
+      "`[4, 2, 7, 9, 5]`",
+      "`[5, 2, 4, 9, 7]`"
+    ],
+    "answer": 0,
+    "explanation": "The iterator yields the left subtree, then the node, then the right subtree: an in-order walk. Under 5, the left part gives 2 then 4, and the right part gives 7 then 9."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A toolbar may contain only buttons, while a menu may contain items and submenus. In Akira's Composite design, every container inherits one method `add(Widget child)` and stores its children as a list of `Widget`. How is the rule \"only buttons in a toolbar\" enforced in this design?",
+    "options": [
+      "By the compiler, which rejects any non-button passed to a toolbar's `add`",
+      "By a check at run time when a child is added, since any `Widget` compiles",
+      "By declaring `add` on `Widget` itself, which turns a wrong child into a compile error",
+      "By nothing at all: Composite forbids a container from refusing a child"
+    ],
+    "answer": 1,
+    "explanation": "The shared child type makes the tree easy to extend but too general for the type system to restrict what a given container may hold. Such a rule has to be tested when the child is added."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Tomás writes `Mailroom`, a new class with three methods of his own design, in front of a library of fourteen classes for composing, signing and sending mail. No existing client required that interface; he simply wanted easier calls. Which pattern is `Mailroom`, and why?",
+    "options": [
+      "Adapter: it makes the library match an interface that clients already depend on",
+      "Facade: it defines a new, simpler interface over a whole subsystem",
+      "Proxy: it has the same interface as the library and controls access to it",
+      "Decorator: it adds signing to an object without changing that object's interface"
+    ],
+    "answer": 1,
+    "explanation": "A facade invents a simpler interface for many classes. An adapter is written to meet an interface that already exists on the client's side, which is not the case here."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Which pattern is this Python code using?\n```python\nclass Paused:\n    def press(self, player):\n        player.mode = Playing()\n\nclass Playing:\n    def press(self, player):\n        player.mode = Paused()\n\nclass Player:\n    def __init__(self):\n        self.mode = Paused()\n\n    def press(self):\n        self.mode.press(self)\n```",
+    "options": [
+      "Strategy",
+      "Observer",
+      "Command",
+      "State"
+    ],
+    "answer": 3,
+    "explanation": "`Player` delegates to an object that stands for its current mode, and the mode objects themselves replace it with the next one. Behaviour that changes as the object moves between states is State; a strategy does not swap itself."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "What does this Python code print?\n```python\nclass Account:\n    def __init__(self):\n        self.balance = 0\n        self.history = []\n        self.obs = []\n\n    def deposit(self, n):\n        self.balance += n\n        for o in self.obs:\n            o(self)\n        self.history.append(n)\n\nacct = Account()\nacct.obs.append(lambda a: print(a.balance, sum(a.history)))\nacct.deposit(50)\nacct.deposit(20)\n```",
+    "options": [
+      "`0 0` then `50 50`",
+      "`50 0` then `20 50`",
+      "`50 0` then `70 50`",
+      "`50 50` then `70 70`"
+    ],
+    "answer": 2,
+    "explanation": "Observers are called after `balance` is updated but before `history` is, so they see 50 with an empty history, then 70 with a history that sums to 50. A subject should finish changing its state before it notifies."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Rahim's program calls `inventory.count(\"bolt\")` on a local object. That object has the same methods as a service on another machine; it sends each call over the network and returns the reply. Which kind of proxy is it?",
+    "options": [
+      "A protection proxy",
+      "A remote proxy",
+      "A caching proxy",
+      "A virtual proxy"
+    ],
+    "answer": 1,
+    "explanation": "A remote proxy is a local stand-in for an object in another address space. A virtual proxy delays creating an expensive object, a protection proxy checks access rights, and a caching proxy stores earlier results."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A `Booking` constructor takes eleven arguments, seven of them optional, and callers write lines such as `new Booking(id, null, null, 0, true, null, 2, false, null, null, 1)`. Several bugs came from two arguments being swapped. Which pattern addresses this most directly?",
+    "options": [
+      "Prototype",
+      "Facade",
+      "Abstract Factory",
+      "Builder"
+    ],
+    "answer": 3,
+    "explanation": "A builder gives each setting a named call, lets optional ones be left out, and creates the object in one final step. The other patterns do not deal with long argument lists."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "In Java, a template method such as `render()` is often declared `final` while the steps it calls are `protected`. What does this combination achieve?",
+    "options": [
+      "Subclasses can call the steps but cannot override any of them",
+      "The base class can be instantiated even though it is abstract",
+      "Subclasses can change single steps but not their order",
+      "The steps become visible to every class in the program"
+    ],
+    "answer": 2,
+    "explanation": "`final` stops subclasses from overriding the method that fixes the sequence, and `protected` lets them override the steps without making those steps part of the public interface."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Mateo's framework class `Planner` has a method `deliver()` that needs a `Transport` object, but only each subclass (`RoadPlanner`, `SeaPlanner`) knows which concrete transport to make. `Planner` must not name any concrete transport class. Which pattern fits most directly?",
+    "options": [
+      "Factory Method: `Planner` declares `createTransport()` and each subclass overrides it",
+      "Singleton: one shared `Transport` object serves every planner in the program",
+      "Builder: `Planner` assembles the transport from parts over several separate steps",
+      "Adapter: each subclass converts the interface of a truck into that of a ship"
+    ],
+    "answer": 0,
+    "explanation": "There is one product, and the decision about its class belongs to subclasses of the creator. Factory Method gives exactly that: base-class code calls a creation method that subclasses override."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this Python code print?\n```python\nclass Text:\n    def render(self):\n        return \"hi\"\n\nclass Brackets:\n    def __init__(self, inner):\n        self.inner = inner\n\n    def render(self):\n        return \"[\" + self.inner.render() + \"]\"\n\nclass Twice:\n    def __init__(self, inner):\n        self.inner = inner\n\n    def render(self):\n        return self.inner.render() * 2\n\nprint(Twice(Brackets(Text())).render())\nprint(Brackets(Twice(Text())).render())\n```",
+    "options": [
+      "`[hihi]` on both lines",
+      "`[hihi]` then `[hi][hi]`",
+      "`[hi][hi]` then `[hihi]`",
+      "`[hi][hi]` on both lines"
+    ],
+    "answer": 2,
+    "explanation": "The outermost decorator acts last. In the first line `Twice` receives \"[hi]\" and repeats it, brackets included; in the second, `Brackets` encloses the already doubled \"hihi\" once."
+  }
+]

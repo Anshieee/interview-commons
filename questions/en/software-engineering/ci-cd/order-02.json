@@ -1,0 +1,125 @@
+[
+  {
+    "id": 1,
+    "kind": "order",
+    "difficulty": 2,
+    "text": "A pipeline has automated rollback. Put the events that follow a faulty release in order, first to last.",
+    "options": [
+      "The new version starts receiving traffic",
+      "Its error rate crosses the alert threshold",
+      "The pipeline stops the rollout",
+      "The pipeline redeploys the previous version",
+      "Engineers examine the failed version to find the fault"
+    ],
+    "explanation": "The fault shows only once the version takes traffic. The pipeline reacts by halting and restoring the last good version, and diagnosis waits until users are safe again."
+  },
+  {
+    "id": 2,
+    "kind": "order",
+    "difficulty": 2,
+    "text": "Maven's default build lifecycle runs its phases in a fixed sequence. Put these phases in order, first to last.",
+    "options": [
+      "`validate`",
+      "`compile`",
+      "`test`",
+      "`package`",
+      "`install`",
+      "`deploy`"
+    ],
+    "explanation": "Maven validates the project, compiles it, runs the unit tests, packages the result (for example as a JAR), installs the package into the local repository and finally deploys it to a remote repository."
+  },
+  {
+    "id": 3,
+    "kind": "order",
+    "difficulty": 1,
+    "text": "A change is promoted through four environments on its way to users. Put them in order, first to last.",
+    "options": [
+      "The developer's local machine",
+      "The shared test (QA) environment",
+      "Staging",
+      "Production"
+    ],
+    "explanation": "Code is written locally, checked in a shared test environment, rehearsed in staging, which mirrors production, and finally released to production."
+  },
+  {
+    "id": 4,
+    "kind": "order",
+    "difficulty": 1,
+    "text": "Put these three practices in order, from the one that automates the least of the path to production to the one that automates the most.",
+    "options": [
+      "Continuous integration: every change is automatically built and tested",
+      "Continuous delivery: every passing change is automatically made ready to release, and a person triggers the production deploy",
+      "Continuous deployment: every passing change goes to production with no manual step"
+    ],
+    "explanation": "Continuous integration stops at build and test. Continuous delivery adds an always-releasable artifact but keeps a manual release decision, and continuous deployment removes that last manual step."
+  },
+  {
+    "id": 5,
+    "kind": "order",
+    "difficulty": 2,
+    "text": "Thandiwe ships a service as a container image. Put her steps in order, first to last.",
+    "options": [
+      "Build the image with `docker build`",
+      "Give the image its registry address and version with `docker tag`",
+      "Upload the image with `docker push`",
+      "Download the image on the production host with `docker pull`",
+      "Start a container from the image with `docker run`"
+    ],
+    "explanation": "An image must exist before it can be tagged for a registry, and be tagged before it is pushed there. The host pulls it from the registry and only then can run it."
+  },
+  {
+    "id": 6,
+    "kind": "order",
+    "difficulty": 2,
+    "text": "Put in order, first to last, what happens when a developer pushes a commit to a repository connected to a CI service.",
+    "options": [
+      "The Git host receives the push",
+      "The Git host sends a webhook to the CI service",
+      "The CI service queues a job and assigns it to a runner",
+      "The runner checks out the commit and executes the pipeline steps",
+      "The pass or fail status is reported back and shown on the commit"
+    ],
+    "explanation": "The push causes the webhook, the webhook causes a job to be scheduled, a runner executes it, and the result can be reported only after the steps have run."
+  },
+  {
+    "id": 7,
+    "kind": "order",
+    "difficulty": 1,
+    "text": "Laila uses Terraform to create a temporary test environment and, a week later, to remove it. Put the commands in order, first to last.",
+    "options": [
+      "`terraform init`",
+      "`terraform plan`",
+      "`terraform apply`",
+      "`terraform destroy`"
+    ],
+    "explanation": "`init` prepares the working directory and providers, `plan` previews the changes, `apply` creates the resources, and `destroy` removes them when they are no longer needed."
+  },
+  {
+    "id": 8,
+    "kind": "order",
+    "difficulty": 2,
+    "text": "A new checkout page is released behind a feature flag. Put the stages of the flag's life in order, first to last.",
+    "options": [
+      "The code is merged and deployed with the flag off",
+      "The flag is turned on for the company's own staff only",
+      "The flag is turned on for 10 percent of customers",
+      "The flag is turned on for all customers",
+      "The flag and the old code path are deleted"
+    ],
+    "explanation": "The code ships dark, then exposure widens from staff to a small share of customers to everyone. Once the feature is fully on and stable, the flag is removed so it does not linger as dead code."
+  },
+  {
+    "id": 9,
+    "kind": "order",
+    "difficulty": 3,
+    "text": "A team's rule is that a release is built only from a tagged commit on `main` that has passed CI. Put the steps that take a reviewed fix to production in order, first to last.",
+    "options": [
+      "The approved pull request is merged into `main`",
+      "CI builds and tests the new commit on `main` and passes",
+      "A maintainer tags that commit `v2.4.1`",
+      "The tag triggers the release job, which builds and publishes the `v2.4.1` artifact",
+      "The published artifact is deployed to production"
+    ],
+    "explanation": "Under the rule the commit must be on `main` and green before it may be tagged. The tag starts the release build, and production receives the artifact that build publishes."
+  }
+]

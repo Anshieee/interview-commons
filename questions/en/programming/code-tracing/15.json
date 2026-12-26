@@ -1,0 +1,128 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this program print?\n```python\ndef doublings(n):\n    k, c = 1, 0\n    while k < n:\n        k *= 2\n        c += 1\n    return c\n\nprint(doublings(1), doublings(2), doublings(17))\n```",
+    "options": [
+      "0 1 4",
+      "0 1 5",
+      "1 1 5",
+      "1 2 5"
+    ],
+    "answer": 1,
+    "explanation": "For 1 the test `1 < 1` fails at once, so the count is 0. For 2 one doubling reaches 2. For 17 the value runs 2, 4, 8, 16, 32: 16 is still below 17, so five doublings are needed."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "In this loop a star removes the most recent letter from a stack.\n```python\nstack = []\nfor ch in \"ab*c**d\":\n    if ch == \"*\":\n        stack.pop()\n    else:\n        stack.append(ch)\nprint(\"\".join(stack))\n```\nWhat is printed?",
+    "options": [
+      "d",
+      "acd",
+      "ad",
+      "abcd"
+    ],
+    "answer": 0,
+    "explanation": "After `a`, `b` the first star removes b. Then c is pushed and the next two stars remove c and a, leaving the stack empty. Finally d is pushed, so only d is left."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "The `print` comes after the recursive call. What does this code print?\n```python\ndef show(n):\n    if n == 0:\n        return\n    show(n - 1)\n    print(n, end=\" \")\n\nshow(3)\n```",
+    "options": [
+      "1 2 3",
+      "3 2 1 0",
+      "0 1 2 3",
+      "3 2 1"
+    ],
+    "answer": 0,
+    "explanation": "Each call first finishes the call for `n - 1` and only then prints its own `n`. The deepest call that prints is `show(1)`, so the numbers appear as 1 2 3; `show(0)` returns without printing."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Santiago adds a counter to a recursive function to see how often it is called.\n```python\ncalls = 0\n\ndef fib(n):\n    global calls\n    calls += 1\n    if n < 2:\n        return n\n    return fib(n - 1) + fib(n - 2)\n\nfib(5)\nprint(calls)\n```\nWhat is printed?",
+    "options": [
+      "15",
+      "8",
+      "9",
+      "11"
+    ],
+    "answer": 0,
+    "explanation": "A call with n below 2 costs 1 call; otherwise the cost is 1 plus the costs for n - 1 and n - 2. That gives 1, 1, 3, 5, 9, 15 for n = 0 to 5, so `fib(5)` makes 15 calls."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "In this program the running total is set to 0 once, before both loops.\n```python\nrows = [[2, 3], [4], [1, 1, 1]]\nsums = []\ntotal = 0\nfor row in rows:\n    for v in row:\n        total += v\n    sums.append(total)\nprint(sums)\n```\nWhat does it print?",
+    "options": [
+      "`[5, 9, 3]`",
+      "`[12, 12, 12]`",
+      "`[5, 4, 3]`",
+      "`[5, 9, 12]`"
+    ],
+    "answer": 3,
+    "explanation": "Because `total` is never set back to 0, each entry is the sum of everything read so far: 5, then 5 + 4 = 9, then 9 + 3 = 12. Separate row sums, `[5, 4, 3]`, would need the reset inside the outer loop."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "The three calls try an empty list, a value that is present and a value larger than every element. What is printed?\n```python\ndef first_at_least(xs, x):\n    i = 0\n    while i < len(xs) and xs[i] < x:\n        i += 1\n    return i\n\nprint(first_at_least([], 5), first_at_least([2, 4, 6], 4), first_at_least([2, 4, 6], 7))\n```",
+    "options": [
+      "0 1 2",
+      "0 2 3",
+      "-1 1 3",
+      "0 1 3"
+    ],
+    "answer": 3,
+    "explanation": "For the empty list `i < len(xs)` is false at once and 0 is returned. For 4 the loop stops at index 1, where `4 < 4` fails. For 7 every element is smaller, so `i` runs off the end and stops at 3."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "The function is tried on an empty list, on one element and on three. What is printed?\n```python\ndef spread(xs):\n    best = 0\n    for i in range(1, len(xs)):\n        best = max(best, abs(xs[i] - xs[i - 1]))\n    return best\n\nprint(spread([]), spread([8]), spread([8, 3, 9]))\n```",
+    "options": [
+      "0 8 6",
+      "8 8 6",
+      "0 0 5",
+      "0 0 6"
+    ],
+    "answer": 3,
+    "explanation": "With fewer than two elements `range(1, len(xs))` is empty, so `best` stays 0 for both short lists. For `[8, 3, 9]` the neighbouring differences are 5 and 6, and the larger is 6."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "This digit counter starts its count at 1. What does the program print?\n```python\ndef digits(n):\n    count = 1\n    while n >= 10:\n        n //= 10\n        count += 1\n    return count\n\nprint(digits(0), digits(9), digits(10), digits(12345))\n```",
+    "options": [
+      "0 1 1 4",
+      "1 1 1 4",
+      "1 1 2 5",
+      "0 1 2 5"
+    ],
+    "answer": 2,
+    "explanation": "Every number has at least one digit, and the count grows once for each division by 10 that is still possible. 0 and 9 are below 10 and give 1, 10 gives 2, and 12345 is divided four times, giving 5."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "The loop removes repeats from a sorted list in place, with a read index `r` and a write index `w`.\n```python\na = [1, 1, 2, 2, 2, 5, 7, 7]\nw = 1\nfor r in range(1, len(a)):\n    if a[r] != a[w - 1]:\n        a[w] = a[r]\n        w += 1\nprint(w, a)\n```\nWhat does it print?",
+    "options": [
+      "`4 [1, 2, 5, 7]`",
+      "`5 [1, 2, 5, 7, 2, 5, 7, 7]`",
+      "`4 [1, 2, 5, 7, 2, 5, 7, 7]`",
+      "`4 [1, 2, 5, 7, 7, 7, 7, 7]`"
+    ],
+    "answer": 2,
+    "explanation": "A new value is copied to position `w` whenever it differs from the last value kept: 2 goes to index 1, 5 to index 2 and 7 to index 3, so `w` ends at 4. Nothing is deleted, so the old contents of indexes 4 to 7 are still there."
+  }
+]

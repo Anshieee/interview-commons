@@ -1,0 +1,72 @@
+[
+  {
+    "id": 1,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is IP address spoofing, and why is it easy with UDP but hard with TCP?",
+    "explanation": "IP spoofing means sending packets with a fake source address. The network forwards packets based only on the destination, so nothing in IP itself stops a sender from writing any source address it likes. With UDP a single packet can carry a full request, so a spoofed packet is enough to make a server do work or send a reply to the victim. With TCP the server answers the SYN with its own random sequence number, which goes to the real owner of the address, not to the attacker. Without seeing that number the attacker cannot complete the handshake, so spoofed TCP connections almost never get beyond the SYN. Ingress filtering by internet providers, which drops packets with source addresses that cannot come from their customers, is the main network-level defence."
+  },
+  {
+    "id": 2,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "What is forward secrecy in TLS, and how does ephemeral Diffie-Hellman provide it?",
+    "explanation": "Forward secrecy means that if a server's long-term private key is stolen later, past recorded sessions still cannot be decrypted. In old TLS with RSA key exchange, the client encrypted the session secret with the server's public key, so anyone who recorded traffic and later got the private key could decrypt all of it. With ephemeral Diffie-Hellman, each handshake generates fresh temporary key pairs on both sides, and the session key is derived from them. The server's long-term key is used only to sign the exchange, proving its identity, and the temporary keys are thrown away afterwards. TLS 1.3 removed the RSA key exchange altogether, so every TLS 1.3 connection has forward secrecy."
+  },
+  {
+    "id": 3,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Should a single-page app send its access token in an Authorization header or rely on a cookie?",
+    "explanation": "With an Authorization header, the JavaScript code holds the token and adds it to each request, which works across any domain and is not vulnerable to CSRF, because the browser never attaches it automatically. The cost is that the token must live somewhere JavaScript can read, so an XSS bug lets an attacker steal it and use it from their own machine. With an HttpOnly cookie, scripts cannot read the token at all, so XSS cannot steal it, though it can still make requests while the user's page is open. The cookie approach brings back CSRF, which you handle with SameSite and a CSRF token, and it works most easily when the frontend and API share a site. For an ordinary web app on one domain, an HttpOnly, Secure, SameSite cookie is usually the safer choice."
+  },
+  {
+    "id": 4,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is the difference between an IDS and an IPS?",
+    "explanation": "An intrusion detection system watches network traffic or host activity and raises an alert when it sees something suspicious, but it does not stop it. An intrusion prevention system sits inline in the traffic path and can block or drop the malicious traffic automatically. Both detect attacks using known signatures, unusual behaviour compared with a normal baseline, or both. The trade-off is that an IPS can block legitimate traffic when it gives a false positive, so it must be tuned carefully, while an IDS is safer to deploy but needs someone to respond to its alerts."
+  },
+  {
+    "id": 5,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "You need to store citizenship numbers so that staff can look a customer up by number, but a leaked database dump must not reveal them. How would you store them?",
+    "explanation": "If the column is encrypted with randomised encryption, the stored value differs each time, so an equality search or a unique index cannot work on it. A common design stores two things: the number encrypted with a key kept outside the database, for display to authorised staff, and a keyed hash such as an HMAC of the normalised number, which is always the same for the same input and can be indexed for lookups. A plain unsalted hash is not enough, because citizenship numbers come from a small, guessable space and an attacker could hash every possible number, which is why the hash needs a secret key. The keys belong in a key management service or secrets store, not in the same database or the code repository. The costs are no partial or range search on the number and more work when rotating keys, which is acceptable for data this sensitive."
+  },
+  {
+    "id": 6,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is a path traversal vulnerability?",
+    "explanation": "Path traversal happens when an application uses user input to build a file path, such as a download endpoint that takes a file name. An attacker sends a name like ../../etc/passwd, and the dot-dot segments climb out of the intended folder so the server reads or even writes files it should never expose, such as configuration files with secrets. Encoded forms like %2e%2e%2f and backslashes on Windows make simple string filtering unreliable. The robust fix is to avoid using names from the user at all, for example by using an ID that maps to a stored path. Otherwise, resolve the full canonical path and check that it still lies inside the allowed base directory before opening it."
+  },
+  {
+    "id": 7,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "An attacker logs in to your domain registrar account and points your domain's name servers to their own. What is the impact, and how do you protect against it?",
+    "explanation": "Whoever controls the name servers controls where every name in the domain points, so the attacker can send the website, the API and even the mail to their own servers. They can also obtain valid TLS certificates for the domain, because automated certificate authorities check control through DNS or HTTP, so users see no warning. Protection starts with the registrar account itself: a strong unique password, multi-factor authentication and few people with access. A registrar lock, or the stronger registry lock for important domains, stops transfers and name server changes without extra manual checks. Monitoring for changes to the domain's records and Certificate Transparency logs gives an early warning if something changes anyway."
+  },
+  {
+    "id": 8,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "Tokens issued by your login service are sometimes rejected by one API server as not yet valid, but only for a few seconds after login. What is the likely cause?",
+    "explanation": "The likely cause is clock skew: the clock on the rejecting server is a few seconds behind the login service's clock. The token carries an issued-at or not-before time from the login service, and to the server with the slow clock that time is still in the future, so it rejects the token. The proper fix is to keep all server clocks synchronised with NTP and to monitor their offset. Token validation libraries also allow a small leeway, such as 30 to 60 seconds, for the time checks, which absorbs normal drift. The same skew can make tokens appear expired too early or too late, so it matters for security as well as convenience."
+  },
+  {
+    "id": 9,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "While debugging, you notice the application logs contain full request bodies, including passwords and access tokens. Why is that serious, and how would you fix it?",
+    "explanation": "Logs are copied to many places, such as log servers, monitoring tools and developers' laptops, and they usually have weaker access control and longer retention than the main database. So a password or token in a log line is exposed to far more people and systems than intended, and a stolen token can be used directly. I would stop logging raw bodies and headers, and add a redaction step in the logging library that masks known sensitive fields such as password, token, authorization and card numbers. Then I would delete or scrub the existing logs and rotate any tokens and keys that appeared in them. Going forward, structured logging with an explicit list of allowed fields is safer than logging everything and trying to hide a few things."
+  },
+  {
+    "id": 10,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "What is phishing, and how can people protect themselves from it?",
+    "explanation": "Phishing is a social engineering attack where someone sends a message pretending to be a trusted source, such as a bank or a colleague, to trick the victim into revealing passwords, paying money or opening malware. Warning signs include urgency, a sender address or link that does not quite match the real one, and requests for credentials. People should check the real link before clicking, go to known sites directly instead of through links in messages, and confirm unusual requests through another channel. Organisations add email filtering, user training and multi-factor authentication so that a stolen password alone is not enough."
+  }
+]

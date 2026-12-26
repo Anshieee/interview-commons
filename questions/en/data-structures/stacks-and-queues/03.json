@@ -1,0 +1,128 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A circular queue of 8 slots keeps `front` (index of the oldest item) and `rear` (index of the next free slot), and it always leaves one slot unused. Which state means the queue is full?",
+    "options": [
+      "front = 3, rear = 3",
+      "front = 3, rear = 2",
+      "front = 0, rear = 6",
+      "front = 2, rear = 3"
+    ],
+    "answer": 1,
+    "explanation": "The queue is full when moving rear one step would land on front: (2 + 1) mod 8 = 3. Equal indices mean empty, front 0 with rear 6 is six items out of seven, and front 2 with rear 3 is a single item."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Crates labelled P, Q, R, S, T, U are stacked one at a time in that order, and the top crate may be taken off at any moment. In which order can the crates really be taken off?",
+    "options": [
+      "Q, S, P, R, U, T",
+      "R, P, Q, S, T, U",
+      "Q, S, R, U, T, P",
+      "S, R, P, Q, T, U"
+    ],
+    "answer": 2,
+    "explanation": "Push P, Q and take Q; push R, S and take S, then R; push T, U and take U, then T, then P. Each of the other orders takes a crate while a later one still lies on top of it, such as P before Q."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Bars of width 1 stand side by side with heights 2, 4, 5, 3, 1, 4. What is the area of the largest rectangle that fits entirely inside the bars?",
+    "options": [
+      "12",
+      "8",
+      "10",
+      "9"
+    ],
+    "answer": 3,
+    "explanation": "The bars 4, 5, 3 allow a rectangle of height 3 and width 3, area 9. Other candidates are smaller: 4 and 5 give 8, the first four bars give 2 * 4 = 8, and all six give 1 * 6 = 6."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A queue of n items is stored in a plain array whose front is fixed at index 0, so each dequeue shifts all the remaining items one place to the left. What does one dequeue cost?",
+    "options": [
+      "O(log n)",
+      "O(n log n)",
+      "O(n)",
+      "O(1)"
+    ],
+    "answer": 2,
+    "explanation": "Every one of the n - 1 remaining items is copied one slot down, which is linear work. A circular array or a linked list avoids the shifting and makes dequeue O(1)."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Thandiwe's print queue starts empty. Jobs are handled as follows: enqueue J3, enqueue J8, dequeue, enqueue J6, enqueue J1, dequeue, enqueue J4. From front to rear, which jobs are waiting?",
+    "options": [
+      "J4, J1, J6",
+      "J6, J1, J4",
+      "J3, J6, J4",
+      "J8, J6, J1, J4"
+    ],
+    "answer": 1,
+    "explanation": "A queue removes its oldest item: the first dequeue takes J3 and the second takes J8. J6, J1 and J4 remain in arrival order."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "An array of 7 slots holds a circular queue in which `rear` is the index of the next free slot, and one slot is always left empty so that full can be told from empty. At the moment front = 5 and rear = 2. How many more items can be enqueued before the queue is full?",
+    "options": [
+      "2",
+      "4",
+      "3",
+      "1"
+    ],
+    "answer": 0,
+    "explanation": "The queue holds (2 - 5 + 7) mod 7 = 4 items, in slots 5, 6, 0 and 1. With one slot kept empty it can hold 6, so 2 more fit."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A valid postfix expression uses only binary operators and contains 9 operands. How many operators does it contain?",
+    "options": [
+      "9",
+      "10",
+      "8",
+      "4"
+    ],
+    "answer": 2,
+    "explanation": "Each operand adds one value to the stack and each binary operator removes two and adds one, a net loss of one. To go from 9 values down to the single result takes 8 operators."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A circular queue uses an array of 8 slots and stores `front`, the index of the oldest item, and `count`, the number of items. With front = 5 and count = 6, at which index is the next enqueued item written?",
+    "options": [
+      "2",
+      "11",
+      "4",
+      "3"
+    ],
+    "answer": 3,
+    "explanation": "The items fill slots 5, 6, 7, 0, 1 and 2, so the next free slot is (5 + 6) mod 8 = 3."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "The shunting-yard method turns `a * ( b + c * d ) - e` into postfix, holding operators and opening brackets on a stack. What is on that stack, from bottom to top, just after the operand `d` has been read?",
+    "options": [
+      "`* ( + *`",
+      "`* ( *`",
+      "`( + *`",
+      "`* + *`"
+    ],
+    "answer": 0,
+    "explanation": "The first `*` waits because a bracket follows. Inside the bracket `+` is pushed, and the second `*` is pushed above it because it binds tighter than `+`. Operands such as `d` go straight to the output."
+  }
+]

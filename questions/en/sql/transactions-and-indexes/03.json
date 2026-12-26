@@ -1,0 +1,128 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "The session starts in autocommit mode with an empty table `notes`.\n```sql\nINSERT INTO notes (id) VALUES (1);\nBEGIN;\nINSERT INTO notes (id) VALUES (2);\nINSERT INTO notes (id) VALUES (3);\nROLLBACK;\nBEGIN;\nINSERT INTO notes (id) VALUES (4);\nCOMMIT;\n```\nWhich ids does `notes` hold at the end?",
+    "options": [
+      "1 and 4",
+      "1 only",
+      "1, 2, 3 and 4",
+      "4 only"
+    ],
+    "answer": 0,
+    "explanation": "Row 1 was committed by itself in autocommit mode. ROLLBACK undoes rows 2 and 3, and the last transaction commits row 4."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "`badges` holds 5 rows. Session A runs the statements below and has not committed. Session B, at READ COMMITTED in PostgreSQL, then counts the rows too.\n```sql\nA: BEGIN;\nA: INSERT INTO badges (name) VALUES ('gold'), ('silver');\nA: DELETE FROM badges WHERE name = 'starter';   -- removes 1 row\nA: SELECT COUNT(*) FROM badges;\nB: SELECT COUNT(*) FROM badges;\n```\nWhat do the two counts return?",
+    "options": [
+      "A gets 6 and B gets 5",
+      "A gets 5 and B gets 5",
+      "A gets 6 and B gets 6",
+      "A gets 7 and B gets 5"
+    ],
+    "answer": 0,
+    "explanation": "A transaction always sees its own uncommitted changes: $5 + 2 - 1 = 6$. Other sessions see only committed data, so B still counts 5."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Session A runs `BEGIN; UPDATE parcels SET depot = 'east' WHERE id = 52;` and leaves its transaction open. Session B, at READ COMMITTED, then runs `UPDATE parcels SET depot = 'west' WHERE id = 52;`. What does B's statement do?",
+    "options": [
+      "It fails at once with a lock error",
+      "It updates a private copy of the row, which is merged with A's when both have committed",
+      "It overwrites A's change at once",
+      "It waits until A commits or rolls back"
+    ],
+    "answer": 3,
+    "explanation": "An UPDATE holds an exclusive lock on the row until its transaction ends, and a second writer of the same row has to wait for that lock."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "In PostgreSQL, `tasks` holds rows 1, 2 and 3, all with `state = 'new'`. Worker A runs the statement below inside a transaction that is still open; worker B then runs the same statement.\n```sql\nSELECT id FROM tasks\nWHERE state = 'new'\nORDER BY id\nLIMIT 1\nFOR UPDATE SKIP LOCKED;\n```\nWhat does worker B get?",
+    "options": [
+      "Row 1, after waiting for worker A to finish",
+      "No rows",
+      "Row 2, at once",
+      "Row 1, at once"
+    ],
+    "answer": 2,
+    "explanation": "Worker A locked row 1. SKIP LOCKED tells B to pass over rows that are locked instead of waiting for them, so B takes the next row in order, row 2."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "`visits` is empty at the start.\n```sql\nBEGIN;\nINSERT INTO visits (id) VALUES (1);\nSAVEPOINT sp;\nINSERT INTO visits (id) VALUES (2);\nRELEASE SAVEPOINT sp;\nROLLBACK;\n```\nHow many rows does `visits` hold afterwards?",
+    "options": [
+      "0",
+      "2",
+      "The script stops with an error at ROLLBACK, leaving 2",
+      "1"
+    ],
+    "answer": 0,
+    "explanation": "RELEASE SAVEPOINT only forgets the savepoint; it commits nothing. The final ROLLBACK undoes the whole transaction, so both inserts disappear."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "An index is defined on `products (region, category, price)`. A query runs `WHERE region = 'north' AND price < 20`, with no condition on `category`. How can the index be used?",
+    "options": [
+      "It seeks on `price < 20` first, because a range is more selective than an equality",
+      "It seeks to the entries for `region = 'north'`, then checks `price` on each of them",
+      "It cannot be used at all, because one column of the index is missing from the query",
+      "It seeks straight to the entries with `region = 'north'` and `price < 20`, skipping over `category`"
+    ],
+    "answer": 1,
+    "explanation": "Within one region the entries are ordered by category first, so prices are not in order across the whole region. The seek can use only the leftmost column; `price` is tested entry by entry."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "In PostgreSQL, `tanks.litres` for tank 6 starts at 30. Session A works in autocommit mode.\n```sql\nB: BEGIN ISOLATION LEVEL REPEATABLE READ;\nB: SELECT litres FROM tanks WHERE id = 6;          -- 30\nA: UPDATE tanks SET litres = litres - 4 WHERE id = 6;\nB: UPDATE tanks SET litres = litres - 10 WHERE id = 6;\n```\nWhat happens at B's UPDATE?",
+    "options": [
+      "It succeeds, and `litres` becomes 16",
+      "It changes no rows and reports no error, and `litres` stays 26",
+      "It succeeds, and `litres` becomes 20",
+      "It fails with a serialization error, and `litres` stays 26"
+    ],
+    "answer": 3,
+    "explanation": "B's snapshot still shows 30, but the row was changed and committed by A after that snapshot was taken. PostgreSQL refuses to update such a row at REPEATABLE READ (\"could not serialize access due to concurrent update\"), so B must roll back and retry; A's 26 stands."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "In PostgreSQL, `stock.qty` for item 31 starts at 18. Session A works in autocommit mode. Each line is marked with the session that runs it.\n```sql\nB: BEGIN ISOLATION LEVEL REPEATABLE READ;\nB: SELECT qty FROM stock WHERE item_id = 31;\nA: UPDATE stock SET qty = 11 WHERE item_id = 31;\nB: SELECT qty FROM stock WHERE item_id = 31;\nB: COMMIT;\n```\nWhich two values does B read?",
+    "options": [
+      "18, then 11",
+      "18, then 18",
+      "18, then a serialization error on the second SELECT",
+      "11, then 11"
+    ],
+    "answer": 1,
+    "explanation": "A REPEATABLE READ transaction in PostgreSQL reads from one snapshot taken at its first query, so A's later committed change stays invisible to B until B's transaction ends."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A PostgreSQL script guards a risky insert with a savepoint. `tags.name` is the primary key; `tags` has no rows yet.\n```sql\nBEGIN;\nINSERT INTO tags (name) VALUES ('red');\nSAVEPOINT try_row;\nINSERT INTO tags (name) VALUES ('red');   -- fails: duplicate key\nROLLBACK TO SAVEPOINT try_row;\nINSERT INTO tags (name) VALUES ('blue');\nCOMMIT;\n```\nWhat is stored in `tags` when the script ends?",
+    "options": [
+      "'blue' only",
+      "Nothing",
+      "'red' only",
+      "'red' and 'blue'"
+    ],
+    "answer": 3,
+    "explanation": "Rolling back to the savepoint clears the error state and undoes only the failed insert, so the transaction can go on. The first 'red' and 'blue' are committed."
+  }
+]

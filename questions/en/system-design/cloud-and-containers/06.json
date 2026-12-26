@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A container writes a report file into its own filesystem, not into a volume. First the container is stopped and started again. Later it is removed, and a new container is created from the same image. Where is the report still present?",
+    "options": [
+      "In both the restarted container and the new one",
+      "In the restarted container, but not in the new one",
+      "In neither the restarted container nor the new one",
+      "In the new container, but not in the restarted one"
+    ],
+    "answer": 1,
+    "explanation": "Stopping a container keeps its writable layer, so the file is there after a restart. Removing the container deletes that layer, and a new container starts from the image's layers alone."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A host has 64 GB of memory. Each copy of a service needs 1.5 GB for the application itself. Run as a virtual machine, each copy needs a further 0.5 GB for its guest operating system; run as a container, it needs nothing further. Ignoring every other overhead, how many more copies fit as containers than as virtual machines?",
+    "options": [
+      "42",
+      "32",
+      "10",
+      "11"
+    ],
+    "answer": 2,
+    "explanation": "Virtual machines: 64 / 2 = 32 copies. Containers: 64 / 1.5 = 42.67, so 42 whole copies. 42 - 32 = 10 more."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "In one minute a service answered 1,000 requests: 985 in under 100 ms each, and 15 in about 3 seconds each. Which statement about its latency percentiles is true?",
+    "options": [
+      "Both the 95th and the 99th percentile are about 3 seconds",
+      "The 95th percentile is about 3 seconds, but the 99th is under 100 ms",
+      "Both the 95th and the 99th percentile are under 100 ms",
+      "The 95th percentile is under 100 ms, but the 99th is about 3 seconds"
+    ],
+    "answer": 3,
+    "explanation": "Sorted by time, the 950th request is among the 985 fast ones, so the 95th percentile is under 100 ms. The 990th is among the 15 slow ones, so the 99th percentile is about 3 seconds."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A service runs 10 replicas. During a rolling update it may run at most 2 replicas more than that number, and at most 1 of the 10 may be unavailable. While the update is in progress, what are the largest possible total of replicas and the smallest possible number of available replicas?",
+    "options": [
+      "12 in total, 9 available",
+      "12 in total, 8 available",
+      "11 in total, 9 available",
+      "13 in total, 7 available"
+    ],
+    "answer": 0,
+    "explanation": "The surge allowance gives at most 10 + 2 = 12 replicas at once. The unavailability allowance keeps at least 10 - 1 = 9 able to serve."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Consider this Dockerfile.\n```dockerfile\nFROM node:20-slim\nWORKDIR /app\nCOPY package.json .\nENV LOG_LEVEL=info\nRUN npm install\nCOPY src ./src\n```\nAfter a first build, only the `ENV` line is changed, to `ENV LOG_LEVEL=debug`. On the next build, which steps cannot use the cache?",
+    "options": [
+      "Only the `ENV` step",
+      "The `ENV` step and both steps after it",
+      "Every step from `FROM` down",
+      "No step: environment values are applied only when a container starts"
+    ],
+    "answer": 1,
+    "explanation": "A changed instruction misses the cache, and so does everything after it, so `npm install` and the last `COPY` run again. Settings that change often belong near the end of a Dockerfile."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Chidi starts five containers from the same image on one host. How is the image's data stored on that host?",
+    "options": [
+      "Five times: every container gets a full private copy of all the layers",
+      "Once, with all five containers writing into one shared writable layer",
+      "Not at all: the layers are downloaded again whenever a container starts",
+      "Once: the five containers share the image's read-only layers, and each adds a thin writable layer of its own"
+    ],
+    "answer": 3,
+    "explanation": "Image layers are read-only, so any number of containers can use the same copy. Each container's own changes go into a separate writable layer on top."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Consider this Dockerfile.\n```dockerfile\nFROM python:3.12-slim\nWORKDIR /app\nCOPY requirements.txt .\nRUN pip install -r requirements.txt\nCOPY . .\nCMD [\"python\", \"main.py\"]\n```\nThe image has been built once. Linh then edits only `main.py` and builds again on the same machine. Which is the first instruction that cannot be taken from the build cache?",
+    "options": [
+      "`CMD [\"python\", \"main.py\"]`",
+      "`COPY . .`",
+      "`RUN pip install -r requirements.txt`",
+      "`COPY requirements.txt .`"
+    ],
+    "answer": 1,
+    "explanation": "`requirements.txt` is unchanged, so its `COPY` and the `pip install` after it are cached. `COPY . .` is the first step whose input changed."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Consider this Dockerfile.\n```dockerfile\nFROM eclipse-temurin:17-jre\nWORKDIR /opt/app\nCOPY app.jar .\nEXPOSE 8080\nCMD [\"java\", \"-jar\", \"app.jar\"]\n```\nAfter a first build, Hana changes only the last line, to `CMD [\"java\", \"-Xmx256m\", \"-jar\", \"app.jar\"]`. How much of the earlier build is reused?",
+    "options": [
+      "Nothing: any edit to a Dockerfile throws away the whole cache",
+      "Everything including `CMD`, so the new image still starts with the old command",
+      "Only the `FROM` step, since it is the one step that never changes",
+      "All four steps above `CMD`: a change affects only its own step and the steps after it"
+    ],
+    "answer": 3,
+    "explanation": "The cache is checked step by step from the top. The first four instructions and their inputs are unchanged, so only the changed `CMD` step is redone."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Consider this Dockerfile.\n```dockerfile\nFROM golang:1.22 AS build\nWORKDIR /src\nCOPY . .\nRUN go build -o /out/server .\n\nFROM debian:12-slim\nCOPY --from=build /out/server /usr/local/bin/server\nCMD [\"server\"]\n```\nWhat does the final image contain?",
+    "options": [
+      "The compiler and the `server` file, but not the source code",
+      "Everything from both stages, since the stages are stacked in order",
+      "The small second base image plus the compiled `server` file, without the compiler or the source code",
+      "Only the first stage; the second stage is used for testing"
+    ],
+    "answer": 2,
+    "explanation": "In a multi-stage build the final image is the last stage only. It holds its own base image and whatever is copied in with `COPY --from`, so the build tools and sources are left behind."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A ticket site needs 4 servers all the time, and 40 servers for 2 hours on each of 4 sale days in a 30-day month. With servers added and removed exactly as needed, how many server-hours does the month use?",
+    "options": [
+      "3,168",
+      "2,880",
+      "28,800",
+      "3,200"
+    ],
+    "answer": 0,
+    "explanation": "The base load is 4 x 24 x 30 = 2,880 server-hours. Each sale needs 36 extra servers for 2 hours: 36 x 2 x 4 = 288. Total 3,168, against 28,800 for 40 servers kept on all month."
+  }
+]

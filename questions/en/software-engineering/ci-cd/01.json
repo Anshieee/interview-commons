@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Ten minutes after a deployment the error rate rises from 0.1 percent to 9 percent. The release changed only application code, with no data migration, and the previous version ran without trouble. What should the on-call engineer do first?",
+    "options": [
+      "Add more instances of the new version to spread the load",
+      "Roll back to the previous version, then look for the cause",
+      "Keep the release running and debug it in production until the bug is found",
+      "Wait an hour to see whether the error rate falls by itself"
+    ],
+    "answer": 1,
+    "explanation": "The first aim is to stop the harm to users, and a known good version with no schema change is safe to restore. The cause can be studied afterwards from logs and a test environment."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A service handles 60,000 requests a minute. A canary takes 5 percent of the traffic, and the new version turns out to fail 4 percent of the requests it receives. About how many requests fail per minute because of the canary?",
+    "options": [
+      "3,000",
+      "2,400",
+      "300",
+      "120"
+    ],
+    "answer": 3,
+    "explanation": "The canary receives 5 percent of 60,000 = 3,000 requests a minute, and 4 percent of 3,000 = 120 of them fail. A release to everyone would have failed 2,400 a minute."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Which check fits best as a smoke test run straight after a deployment to production?",
+    "options": [
+      "Unit tests of the string-formatting helpers",
+      "A load test at ten times normal traffic",
+      "A handful of quick requests to the health endpoint and the most important user paths",
+      "The full regression suite, which takes six hours"
+    ],
+    "answer": 2,
+    "explanation": "A smoke test answers one question fast: is the deployed service up and are its main paths working? Slow or risky tests belong earlier in the pipeline or in a test environment."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A team pushes every build of its container image under the single tag `latest`, replacing the one before. Why does this make rollbacks hard?",
+    "options": [
+      "The previous build no longer has a name to deploy: each build needs its own unchanging version tag",
+      "A rollback needs the source code, and a tagged image does not contain it",
+      "Container images cannot be rolled back under any tagging scheme",
+      "An image tagged `latest` can be pulled only once"
+    ],
+    "answer": 0,
+    "explanation": "Rolling back means deploying an earlier artifact, which is possible only if that artifact can still be named. A unique, unchanging tag per build (a version or commit id) gives every build that name."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A table has a column `surname` that must become `last_name`, with no downtime and with the option of rolling the application back at each step. Which sequence achieves this?",
+    "options": [
+      "Add `last_name`; write to both columns and copy the old rows across; switch reads to `last_name`; drop `surname` in a later release",
+      "Rename the column in one migration, then deploy the new application code straight after",
+      "Deploy the new application code first, then rename the column once every instance is updated",
+      "Drop `surname`, add `last_name`, then restore the data from the most recent backup"
+    ],
+    "answer": 0,
+    "explanation": "This is the expand-and-contract pattern: at every step both the old and the new application version find the column they need. A direct rename breaks whichever version is running against the wrong name."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "The code for a new invoice screen is running on every production server, but the flag that shows it is off for all users. Which description is accurate?",
+    "options": [
+      "The feature is in a canary release",
+      "The feature is released but not yet deployed",
+      "The feature is neither deployed nor released",
+      "The feature is deployed but not yet released"
+    ],
+    "answer": 3,
+    "explanation": "Deployment puts code on production machines; release makes it available to users. A flag lets a team do the first without the second."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "At Ingrid's company every merged change is built, tested and deployed to staging automatically, and the result is always fit to release. Twice a week a release manager presses a button to send the current build to production. Which practice does the company follow?",
+    "options": [
+      "Continuous delivery",
+      "Canary release",
+      "Continuous integration only",
+      "Continuous deployment"
+    ],
+    "answer": 0,
+    "explanation": "The software is always in a releasable state, but a person decides when it goes to production: that is continuous delivery. It would be continuous deployment only if the push to production were automatic too."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A team wants all users to move to the new version at one moment, and must be able to return all of them to the old version within seconds if the release misbehaves. It can afford to run two full copies of production for an hour. Which strategy fits best?",
+    "options": [
+      "Rolling deployment",
+      "Blue-green deployment",
+      "Recreate deployment",
+      "Canary release"
+    ],
+    "answer": 1,
+    "explanation": "Blue-green keeps the old environment running untouched beside the new one, so moving everyone, or moving everyone back, is a single switch of the router. The price is double capacity while both exist."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A service receives 200 requests a minute. A canary is given 1 percent of the traffic; the team watches it for 5 minutes, sees no errors and declares the new version safe. What is the weakness of this conclusion?",
+    "options": [
+      "A canary can reveal slow responses but never errors",
+      "Five minutes is too long: a canary should be judged within seconds",
+      "A canary must receive at least half of the traffic before its results count",
+      "The canary served only about 10 requests, too few to reveal a fault that hits a small share of requests"
+    ],
+    "answer": 3,
+    "explanation": "200 × 0.01 × 5 = 10 requests. A bug that breaks 1 request in 50 would most likely not show up in a sample of 10, so the canary needs more traffic or more time."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A commit merged 20 minutes ago has broken the build on the main branch, and its author, Yuki, expects the proper fix to take a few hours. What is the best immediate action?",
+    "options": [
+      "Ask everyone to keep merging and sort the failures out at the end of the week",
+      "Leave main broken until the fix is ready, since a revert loses work",
+      "Revert the commit so that main is green again, then fix it on a branch",
+      "Disable the failing tests so that the build turns green"
+    ],
+    "answer": 2,
+    "explanation": "A red main branch blocks the whole team and hides new breakages behind the old one. A revert restores a working state in minutes and loses nothing: the commit can be applied again once it is fixed."
+  }
+]

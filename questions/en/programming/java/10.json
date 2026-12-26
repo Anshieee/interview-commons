@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A generic method returns the larger of two comparable values. What does the last line print?\n```java\nstatic <T extends Comparable<T>> T larger(T a, T b) {\n    return a.compareTo(b) >= 0 ? a : b;\n}\n\nSystem.out.println(larger(\"pear\", \"apple\") + \" \" + larger(3, 9));\n```",
+    "options": [
+      "`pear 9`",
+      "Nothing: `larger(3, 9)` does not compile, because `int` is not `Comparable`",
+      "`apple 9`",
+      "`pear 3`"
+    ],
+    "answer": 0,
+    "explanation": "For the strings `T` is `String`, and \"pear\" comes after \"apple\" alphabetically, so it is the larger. For `larger(3, 9)` the values are boxed, `T` is `Integer`, and 9 is returned."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A method is called on a `null` reference inside a `try` whose only handler is for `ArithmeticException`. What does this fragment do?\n```java\nString code = null;\ntry {\n    System.out.print(code.length());\n} catch (ArithmeticException e) {\n    System.out.print(\"math \");\n} finally {\n    System.out.print(\"end \");\n}\nSystem.out.print(\"after\");\n```",
+    "options": [
+      "It prints \"end after\"",
+      "It prints \"math end after\"",
+      "It prints \"end\" and then stops with a `NullPointerException`",
+      "It stops with a `NullPointerException` and prints nothing"
+    ],
+    "answer": 2,
+    "explanation": "`code.length()` throws `NullPointerException`, which is not an `ArithmeticException`, so the `catch` does not apply. `finally` still runs, and then the uncaught exception carries on, so \"after\" is never printed."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A class is declared as `class RetryException extends RuntimeException { }`. What follows from this?",
+    "options": [
+      "A method may throw it without a `throws` clause, and callers need not catch it",
+      "Every method that throws it must declare `throws RetryException`",
+      "It cannot be caught by `catch (Exception e)`",
+      "It can be raised only by the JVM, not by a `throw` statement"
+    ],
+    "answer": 0,
+    "explanation": "Subclasses of `RuntimeException` are unchecked: the compiler does not force anyone to declare or catch them. They are still exceptions, so `catch (Exception e)` does catch them."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Two separate `String` objects with the same characters are used as keys of one map. What does this fragment print? (`java.util.*` is imported.)\n```java\nMap<String, String> m = new HashMap<>();\nm.put(new String(\"id\"), \"first\");\nm.put(new String(\"id\"), \"second\");\nSystem.out.println(m.size() + \" \" + m.get(\"id\"));\n```",
+    "options": [
+      "`2 first`",
+      "`1 first`",
+      "`1 second`",
+      "`2 null`"
+    ],
+    "answer": 2,
+    "explanation": "`HashMap` compares keys with `hashCode` and `equals`, and `String` defines both by its characters. The two keys are equal although they are separate objects, so the second `put` replaces the value of the single entry."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "After `List<? extends Number> nums = new ArrayList<Integer>(List.of(4, 8));`, which statement compiles?",
+    "options": [
+      "`Integer first = nums.get(0);`",
+      "`nums.add(12);`",
+      "`nums.add(2.5);`",
+      "`Number first = nums.get(0);`"
+    ],
+    "answer": 3,
+    "explanation": "The compiler knows only that the elements are some unknown subtype of `Number`. Reading an element as a `Number` is safe, but it cannot be assumed to be an `Integer`, and nothing can be added because the exact element type is unknown."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "The text of a `Tag` is changed after the tag has been added to a hash set. What is printed? (`java.util.*` is imported.)\n```java\nclass Tag {\n    String text;\n    Tag(String text) { this.text = text; }\n    @Override\n    public boolean equals(Object o) {\n        return o instanceof Tag t && t.text.equals(text);\n    }\n    @Override\n    public int hashCode() { return text.hashCode(); }\n}\n\nSet<Tag> tags = new HashSet<>();\nTag tag = new Tag(\"red\");\ntags.add(tag);\ntag.text = \"blue\";\nSystem.out.println(tags.contains(tag) + \" \" + tags.size());\n```",
+    "options": [
+      "`true 0`",
+      "`true 1`",
+      "`false 0`",
+      "`false 1`"
+    ],
+    "answer": 3,
+    "explanation": "The set filed the object under the hash code of \"red\". After the change the lookup uses the hash code of \"blue\", which does not match the stored entry, so `contains` is false although the object is still in the set and the size is 1."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Two lists with different type arguments are created, and their run-time classes are compared. What is the result? (`java.util.*` is imported.)\n```java\nList<String> words = new ArrayList<>();\nList<Integer> sizes = new ArrayList<>();\nSystem.out.println(words.getClass() == sizes.getClass());\n```",
+    "options": [
+      "It does not compile, because the two lists have different types",
+      "It prints true",
+      "It prints false",
+      "It throws `ClassCastException`"
+    ],
+    "answer": 1,
+    "explanation": "Type arguments exist only at compile time and are erased from the running program. Both objects have the single run-time class `ArrayList`."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "`Desk` implements no interface, and it is used as the key type of a `TreeMap` created without a comparator. What is the result? (`java.util.*` is imported.)\n```java\nclass Desk { }\n\nMap<Desk, String> plan = new TreeMap<>();\nplan.put(new Desk(), \"taken\");\nSystem.out.println(plan.size());\n```",
+    "options": [
+      "It does not compile, because `Desk` is not `Comparable`",
+      "It compiles, but `put` throws `ClassCastException`",
+      "It prints 1",
+      "It prints 0"
+    ],
+    "answer": 1,
+    "explanation": "`TreeMap` places no compile-time bound on its key type. With no `Comparator` given, `put` casts the key to `Comparable` in order to compare it, and `Desk` does not implement that interface."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A record with two components is created and then joined to text. What do the statements after the declaration print?\n```java\nrecord Pixel(int x, int y) { }\n\nPixel p = new Pixel(3, 4);\nSystem.out.println(p + \" \" + p.x());\n```",
+    "options": [
+      "`Pixel@` followed by a hash code, then ` 3`",
+      "`Pixel(3, 4) 3`",
+      "`Pixel[x=3, y=4] 3`",
+      "Nothing: a record has no method `x()`, only `getX()`"
+    ],
+    "answer": 2,
+    "explanation": "A record gets a generated `toString()` of the form name, then the components in square brackets. Its accessor methods are named after the components themselves, here `x()` and `y()`."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "With `java.util.*` imported, which declaration compiles?",
+    "options": [
+      "`List<int> d = new ArrayList<>();`",
+      "`List<? extends Number> a = new ArrayList<Integer>();`",
+      "`List<Object> c = new ArrayList<String>();`",
+      "`List<Number> b = new ArrayList<Integer>();`"
+    ],
+    "answer": 1,
+    "explanation": "Generic types are invariant: a list of `Integer` is not a list of `Number` or of `Object`. The wildcard `? extends Number` accepts a list of any subtype of `Number`, and a type argument cannot be a primitive such as `int`."
+  }
+]

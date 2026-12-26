@@ -1,0 +1,51 @@
+[
+  {
+    "id": 1,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "Why do many linked list solutions start with a dummy head node? Explain with an example.",
+    "explanation": "A dummy node is an extra node placed before the real head so that every real node, including the first, has a node before it. Without it, operations like deleting all nodes with value 3 need a special case when the head itself must be removed, because there is no previous node to relink. With the dummy, you treat every node the same way and at the end return dummy's next as the new head. For example, deleting 3 from 3, 3, 4 just unlinks two nodes after the dummy and returns the list starting at 4. The cost is one extra node, which is nothing, and the benefit is fewer branches and fewer bugs in front of the interviewer."
+  },
+  {
+    "id": 2,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "Explain to a junior how to find the middle of a linked list in one pass.",
+    "explanation": "Use two pointers that both start at the head: a slow one that moves one node at a time and a fast one that moves two nodes at a time. When the fast pointer reaches the end, the slow pointer has covered half the distance, so it is at the middle. For a list of five nodes, slow stops at the third; for an even length you should say which of the two middle nodes you return, because the loop condition decides that. The simpler alternative is to count the length in one pass and walk to the middle in a second, which is also O(n) but reads the list twice. The one-pass version matters when the list is a stream or when it is a building block, as in merge sort on a linked list."
+  },
+  {
+    "id": 3,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "How would you check whether a singly linked list is a palindrome using constant extra space?",
+    "explanation": "Find the middle with slow and fast pointers, reverse the second half in place, and then compare the first half with the reversed second half node by node. If all values match, the list is a palindrome. This is O(n) time and O(1) extra space, compared with O(n) space for copying the values into an array. A good habit is to reverse the second half back afterwards, because a function that only checks something should not leave the caller's list changed."
+  },
+  {
+    "id": 4,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "A Java method loops over a LinkedList of 100,000 items with 'for (int i = 0; i < list.size(); i++)' and calls list.get(i). It is very slow. Why?",
+    "explanation": "A linked list has no direct access by index, so get(i) walks node by node from the nearer end to reach position i. Each call is O(n), and calling it n times makes the loop O(n squared), billions of steps for 100,000 items, even though the code looks like a simple scan. The fix is to use an iterator or a for-each loop, which moves one node at a time and makes the whole pass O(n). If the code really needs access by index, an ArrayList is the better choice, since its get is O(1). This is why many style guides say that code taking a List should not assume that get by index is cheap."
+  },
+  {
+    "id": 5,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "You have found that a singly linked list has a cycle. How do you find the node where the cycle begins?",
+    "explanation": "First use Floyd's method: a slow pointer moves one step and a fast pointer two steps until they meet inside the cycle. Then put one pointer back at the head and leave the other at the meeting point, and move both one step at a time; the node where they meet again is the start of the cycle. This works because the distance from the head to the cycle start equals the distance from the meeting point forward to the cycle start, modulo the cycle length. It takes O(n) time and O(1) extra space, while a hash set of visited nodes would also work but needs O(n) memory."
+  },
+  {
+    "id": 6,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "How would you find the middle node of a singly linked list in a single pass?",
+    "explanation": "Use two pointers that start at the head: a slow one that moves one node per step and a fast one that moves two. When the fast pointer reaches the end of the list, the slow pointer is at the middle. This takes O(n) time and O(1) extra space, and avoids first counting the length and then walking again. One detail to agree on with the interviewer is which node counts as the middle when the length is even; the exact loop condition decides whether you get the first or the second of the two middle nodes."
+  },
+  {
+    "id": 7,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Linked lists are said to insert in O(1) while arrays need O(n). Why does a linked list often still lose when you must insert a value at a given position?",
+    "explanation": "The O(1) claim only holds once you already have a pointer to the node next to the insertion point. If you are given a position or a value, you first have to walk the list to find that node, which is O(n), and that walk follows pointers scattered across memory, causing many cache misses. An array insert is also O(n), but it is one tight block copy of neighbouring memory, which modern CPUs do extremely fast. So for a few thousand elements an array insert in the middle frequently beats a linked list. The linked list really wins when you keep references to nodes, as in an LRU cache or a text editor's cursor, and repeatedly insert or remove right there."
+  }
+]

@@ -1,0 +1,91 @@
+[
+  {
+    "id": 1,
+    "kind": "num",
+    "difficulty": 3,
+    "text": "A tunnel wraps every packet in an outer 20-byte IPv4 header, an 8-byte UDP header and an 8-byte tunnel header, and the link under it has an MTU of 1,500 bytes. Inside the tunnel, TCP segments have a 20-byte IPv4 header and a 20-byte TCP header. What is the largest MSS, in bytes, that passes without fragmentation?",
+    "answer": 1424,
+    "unit": "bytes",
+    "explanation": "The tunnel takes 36 bytes, leaving 1,464 for the inner packet. Its own IP and TCP headers take 40 more: 1,464 - 40 = 1,424 bytes."
+  },
+  {
+    "id": 2,
+    "kind": "num",
+    "difficulty": 2,
+    "text": "A Go-Back-N link protocol numbers its frames with a 5-bit sequence field. What is the largest sender window it can safely use?",
+    "answer": 31,
+    "unit": "frames",
+    "explanation": "Go-Back-N can use at most $2^5 - 1 = 31$. With a window of 32, a receiver could not tell 32 new frames from 32 old ones sent again after all their acknowledgements were lost."
+  },
+  {
+    "id": 3,
+    "kind": "num",
+    "difficulty": 2,
+    "text": "A noiseless channel has a bandwidth of 4 kHz and its signal uses 8 distinct levels. By Nyquist's formula, what is the highest bit rate in bit/s?",
+    "answer": 24000,
+    "unit": "bit/s",
+    "explanation": "Nyquist: rate = 2 × bandwidth × $\\log_2$(levels) = 2 × 4,000 × 3 = 24,000 bit/s."
+  },
+  {
+    "id": 4,
+    "kind": "num",
+    "difficulty": 3,
+    "text": "A 1,500-byte packet crosses three links in turn, with rates of 10 Mbit/s, 1 Mbit/s and 100 Mbit/s (1 Mbit = 1,000,000 bits). Each router receives the whole packet before sending it on. Ignoring propagation and queueing, what is the total delay in milliseconds, to two decimal places?",
+    "answer": 13.32,
+    "unit": "ms",
+    "explanation": "The packet is 12,000 bits. Sending it takes 1.2 ms, 12 ms and 0.12 ms on the three links, and the times add up: 13.32 ms."
+  },
+  {
+    "id": 5,
+    "kind": "num",
+    "difficulty": 3,
+    "text": "Ravi copies a 3 GiB file (1 GiB = $2^{30}$ bytes) over a link that carries 64 Mbit/s (1 Mbit = $10^6$ bits). Ignoring headers, how long does the copy take, rounded to the nearest whole second?",
+    "answer": 403,
+    "unit": "s",
+    "explanation": "The file is 3 × 1,073,741,824 × 8 = 25,769,803,776 bits. Dividing by 64,000,000 bit/s gives 402.65 s, which rounds to 403 s."
+  },
+  {
+    "id": 6,
+    "kind": "num",
+    "difficulty": 3,
+    "text": "An IPv4 packet with a 20-byte header and 3,000 bytes of data is fragmented for a link whose MTU is 1,100 bytes, each fragment being as large as allowed. What value is in the Total Length field of the last fragment?",
+    "answer": 860,
+    "explanation": "Each fragment may carry 1,100 - 20 = 1,080 bytes of data, which is a multiple of 8. Two full fragments take 2,160 bytes and the last carries 840, so its Total Length is 840 + 20 = 860."
+  },
+  {
+    "id": 7,
+    "kind": "num",
+    "difficulty": 2,
+    "text": "An IPv4 header's IHL field, which counts 32-bit words, holds 6, and its Total Length field holds 1,000. How many bytes of data follow the header?",
+    "answer": 976,
+    "unit": "bytes",
+    "explanation": "The header is 6 × 4 = 24 bytes (20 fixed and 4 of options), and Total Length counts header and data: 1,000 - 24 = 976."
+  },
+  {
+    "id": 8,
+    "kind": "num",
+    "difficulty": 1,
+    "text": "A MAC address is 48 bits long. How many hexadecimal digits are needed to write it out in full?",
+    "answer": 12,
+    "unit": "digits",
+    "explanation": "Each hexadecimal digit stands for 4 bits: 48 ÷ 4 = 12 digits, usually written as six pairs."
+  },
+  {
+    "id": 9,
+    "kind": "num",
+    "difficulty": 2,
+    "text": "A 6,000,000-byte file is sent in packets that each carry 1,000 bytes of the file plus 50 bytes of headers. The link runs at 8.4 Mbit/s (1 Mbit = 1,000,000 bits). Ignoring all other delays, how many seconds does the file take?",
+    "answer": 6,
+    "unit": "s",
+    "explanation": "6,000 packets of 1,050 bytes are 6,300,000 bytes = 50,400,000 bits, and 50,400,000 ÷ 8,400,000 = 6 s."
+  },
+  {
+    "id": 10,
+    "kind": "num",
+    "difficulty": 3,
+    "text": "On the wire, every Ethernet frame is preceded by 8 bytes of preamble and followed by an idle gap as long as 12 bytes. The smallest frame is 64 bytes. How many whole smallest-size frames can a 10 Mbit/s link (1 Mbit = 1,000,000 bits) carry in one second?",
+    "answer": 14880,
+    "unit": "frames",
+    "explanation": "Each frame takes up 8 + 64 + 12 = 84 bytes = 672 bits of line time. 10,000,000 ÷ 672 = 14,880.95, so 14,880 whole frames fit."
+  }
+]

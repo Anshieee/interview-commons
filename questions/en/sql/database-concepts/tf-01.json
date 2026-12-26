@@ -1,0 +1,66 @@
+[
+  {
+    "id": 1,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "A materialized view re-runs its defining query every time it is read, so it can never show out-of-date data.",
+    "answer": false,
+    "explanation": "A materialized view stores the result of its query, which is what makes reading it fast. That stored result goes stale when the base tables change, until the view is refreshed."
+  },
+  {
+    "id": 2,
+    "kind": "tf",
+    "difficulty": 1,
+    "text": "For a one-to-many relationship in which one department has many employees, the foreign key belongs in the `Department` table.",
+    "answer": false,
+    "explanation": "The foreign key goes on the 'many' side: each `Employee` row stores the id of its one department. A department row would otherwise need to hold a list of employees in one column."
+  },
+  {
+    "id": 3,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "A `CHAR(10)` column given the value 'cat' stores only three characters, exactly as a `VARCHAR(10)` column would.",
+    "answer": false,
+    "explanation": "CHAR(10) is fixed-length: 'cat' is padded with trailing spaces to ten characters. VARCHAR(10) is variable-length and stores just the three characters, up to a limit of ten."
+  },
+  {
+    "id": 4,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "In relational algebra, projection removes duplicate tuples from its result, whereas an SQL `SELECT` keeps duplicate rows unless DISTINCT is written.",
+    "answer": true,
+    "explanation": "A relation is a set, so a projection that makes two tuples equal keeps one of them. SQL tables and results are bags (multisets), and removing duplicates has to be asked for."
+  },
+  {
+    "id": 5,
+    "kind": "tf",
+    "difficulty": 3,
+    "text": "Intersection does not have to be a basic operator of relational algebra, because R ∩ S can be written as R − (R − S).",
+    "answer": true,
+    "explanation": "R − S is the part of R that is not in S. Taking that away from R leaves exactly the tuples of R that are also in S, which is the intersection."
+  },
+  {
+    "id": 6,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "The final SELECT in this script returns 2.\n```sql\nCREATE TABLE Sale (id INTEGER, amount INTEGER);\nINSERT INTO Sale VALUES (1, 80), (2, 150);\nCREATE VIEW BigSale AS\n  SELECT * FROM Sale WHERE amount > 100;\nINSERT INTO Sale VALUES (3, 300);\nSELECT COUNT(*) FROM BigSale;\n```",
+    "answer": true,
+    "explanation": "An ordinary view stores only its query, not a copy of the rows it showed when it was created. The query runs again each time the view is read, so the row added later (300) is counted with the 150."
+  },
+  {
+    "id": 7,
+    "kind": "tf",
+    "difficulty": 3,
+    "text": "The natural join of two relations that have no attribute name in common is always empty, since no pair of tuples can match.",
+    "answer": false,
+    "explanation": "With no shared attribute there is no equality that could fail, so every pair of tuples matches. The natural join is then the same as the Cartesian product."
+  },
+  {
+    "id": 8,
+    "kind": "tf",
+    "difficulty": 3,
+    "text": "A view defined with GROUP BY cannot in general be the target of an UPDATE, because one row of the view does not correspond to one row of a base table.",
+    "answer": true,
+    "explanation": "A change made through a view has to be translated into a change to base rows. A grouped row summarises many base rows, so there is no single way to push a new value down to them."
+  }
+]

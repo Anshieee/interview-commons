@@ -1,0 +1,100 @@
+[
+  {
+    "id": 1,
+    "kind": "num",
+    "difficulty": 1,
+    "text": "From arrival to completion, a process spends 12 ms running on the CPU, 20 ms blocked on I/O and 9 ms in the ready queue. What is its turnaround time?",
+    "answer": 41,
+    "unit": "ms",
+    "explanation": "Turnaround time is the whole span from arrival to completion, so it counts running, blocked and ready time alike: 12 + 20 + 9 = 41 ms."
+  },
+  {
+    "id": 2,
+    "kind": "num",
+    "difficulty": 2,
+    "text": "A print server never interrupts a job. Each time it becomes free it starts the shortest job that has already been submitted.\n| Job | Submitted at (s) | Printing time (s) |\n| --- | --- | --- |\n| J1 | 0 | 6 |\n| J2 | 2 | 8 |\n| J3 | 3 | 2 |\n| J4 | 4 | 4 |\nWhat is the average time a job waits before printing starts? Answer in seconds to two decimal places.",
+    "answer": 4.25,
+    "unit": "s",
+    "explanation": "J1 prints first because it is alone; after that the shortest waiting job goes next, giving J1 0-6, J3 6-8, J4 8-12, J2 12-20. The waits are 0, 10, 3, 4 s, and (0 + 10 + 3 + 4) / 4 = 4.25 s."
+  },
+  {
+    "id": 3,
+    "kind": "num",
+    "difficulty": 1,
+    "text": "A round robin scheduler uses a 4 ms quantum, and other processes are always waiting, so a process loses the CPU whenever its quantum runs out. A process needs 18 ms of CPU time in all and never blocks. How many separate turns on the CPU does it need to finish?",
+    "answer": 5,
+    "unit": "turns",
+    "explanation": "Four full turns give 4 × 4 = 16 ms, and a fifth turn supplies the last 2 ms, so it needs 5 turns."
+  },
+  {
+    "id": 4,
+    "kind": "num",
+    "difficulty": 2,
+    "text": "A highest-response-ratio-next scheduler works out (waiting time + burst time) ÷ burst time for every waiting process and runs the one with the largest value. The CPU becomes free at 30 ms with three processes waiting: one arrived at 6 ms and needs 12 ms, one arrived at 18 ms and needs 4 ms, and one arrived at 26 ms and needs 1 ms. What is the response ratio of the process it picks?",
+    "answer": 5,
+    "explanation": "The ratios are (24 + 12) / 12 = 3, (12 + 4) / 4 = 4 and (4 + 1) / 1 = 5. The largest is 5, so the process that arrived last is picked."
+  },
+  {
+    "id": 5,
+    "kind": "num",
+    "difficulty": 2,
+    "text": "Processes P1, P2, P3 and P4 are queued in that order at time 0 with CPU bursts of 7, 4, 9 and 5 ms. They are run round robin with a 3 ms time slice and no switching cost. At what time does P1 finish?",
+    "answer": 22,
+    "unit": "ms",
+    "explanation": "The Gantt chart is P1 0-3, P2 3-6, P3 6-9, P4 9-12, P1 12-15, P2 15-16, P3 16-19, P4 19-21, P1 21-22, P3 22-25. P1 runs for 3 ms, 3 ms and then its last 1 ms, which ends at 22 ms."
+  },
+  {
+    "id": 6,
+    "kind": "num",
+    "difficulty": 2,
+    "text": "Five tasks are all ready at time 0. The scheduler runs them one at a time to completion, highest priority first, and a smaller number means a higher priority.\n| Task | Burst (ms) | Priority |\n| --- | --- | --- |\n| T1 | 5 | 3 |\n| T2 | 2 | 1 |\n| T3 | 7 | 4 |\n| T4 | 3 | 2 |\n| T5 | 4 | 5 |\nWhat is the average waiting time? Answer in ms to one decimal place.",
+    "answer": 6.8,
+    "unit": "ms",
+    "explanation": "The tasks run in priority order: T2 0-2, T4 2-5, T1 5-10, T3 10-17, T5 17-21. Each waits until its start time, so the waits for T1 to T5 are 5, 0, 10, 2, 17 ms and (5 + 0 + 10 + 2 + 17) / 5 = 6.8 ms."
+  },
+  {
+    "id": 7,
+    "kind": "num",
+    "difficulty": 2,
+    "text": "One CPU serves four processes strictly in order of arrival, never preempting.\n| Process | Arrival (ms) | Burst (ms) |\n| --- | --- | --- |\n| P1 | 0 | 7 |\n| P2 | 2 | 4 |\n| P3 | 5 | 1 |\n| P4 | 6 | 6 |\nWhat is the average turnaround time? Answer in ms to two decimal places.",
+    "answer": 8.75,
+    "unit": "ms",
+    "explanation": "The Gantt chart is P1 0-7, P2 7-11, P3 11-12, P4 12-18. Turnaround times (completion minus arrival) are 7, 9, 7, 12, and (7 + 9 + 7 + 12) / 4 = 8.75 ms."
+  },
+  {
+    "id": 8,
+    "kind": "num",
+    "difficulty": 1,
+    "text": "Three jobs reach an idle CPU at the same moment and are run first come, first served in the order J1 (6 ms), J2 (9 ms), J3 (3 ms). What is the average waiting time?",
+    "answer": 7,
+    "unit": "ms",
+    "explanation": "J1 waits 0 ms, J2 waits 6 ms and J3 waits 6 + 9 = 15 ms, so the average is (0 + 6 + 15) / 3 = 7 ms."
+  },
+  {
+    "id": 9,
+    "kind": "num",
+    "difficulty": 3,
+    "text": "Under shortest remaining time first, a running process is preempted whenever a new arrival needs less CPU time than the running process still has left.\n| Process | Arrival (ms) | Burst (ms) |\n| --- | --- | --- |\n| H1 | 0 | 7 |\n| H2 | 2 | 4 |\n| H3 | 3 | 1 |\n| H4 | 9 | 2 |\nHow many preemptions take place in this schedule?",
+    "answer": 3,
+    "unit": "preemptions",
+    "explanation": "The Gantt chart is H1 0-2, H2 2-3, H3 3-4, H2 4-7, H1 7-9, H4 9-11, H1 11-14. H1 is cut off at 2 ms; H2 is cut off at 3 ms; H1 is cut off at 9 ms: 3 preemptions."
+  },
+  {
+    "id": 10,
+    "kind": "num",
+    "difficulty": 2,
+    "text": "During a 40 ms observation window a CPU runs processes from 0 to 12 ms and again from 15 to 40 ms, and sits idle in between. What is the CPU utilisation over the window? Answer in percent to one decimal place.",
+    "answer": 92.5,
+    "unit": "%",
+    "explanation": "The CPU is busy for 12 + 25 = 37 ms out of 40 ms, and 37 / 40 = 92.5%."
+  },
+  {
+    "id": 11,
+    "kind": "num",
+    "difficulty": 2,
+    "text": "A multilevel feedback queue has three levels with quanta of 4 ms (top), 8 ms (middle) and 16 ms (bottom). A new process starts at the top and is moved down one level each time it uses up a whole quantum. A CPU-bound process that needs 45 ms is the only one in the system. How much of its CPU time does it receive while in the bottom level?",
+    "answer": 33,
+    "unit": "ms",
+    "explanation": "It uses one 4 ms quantum at the top and one 8 ms quantum in the middle, then stays at the bottom for the rest: 45 - 4 - 8 = 33 ms."
+  }
+]

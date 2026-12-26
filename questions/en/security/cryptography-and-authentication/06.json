@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A certificate authority issues a certificate for a web server. Which key produces the signature on that certificate?",
+    "options": [
+      "The web server's private key",
+      "The web server's public key",
+      "The authority's public key",
+      "The authority's private key"
+    ],
+    "answer": 3,
+    "explanation": "The authority signs the certificate with its own private key, and browsers verify that signature with the authority's public key. The server's public key is the content being certified, not the signing key."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Which of these is not contained in a web server's certificate?",
+    "options": [
+      "The dates between which it is valid",
+      "The server's public key",
+      "The server's private key",
+      "The name of the issuing authority"
+    ],
+    "answer": 2,
+    "explanation": "A certificate is public and is sent to every visitor, so it holds the public key, the subject and issuer names, the validity dates and the issuer's signature. The private key stays on the server."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "What makes an encryption scheme symmetric?",
+    "options": [
+      "The ciphertext is always exactly as long as the plaintext",
+      "Each party publishes one key and keeps a second key private",
+      "The key is never stored and is derived from a password each time",
+      "The same secret key is used to encrypt and to decrypt"
+    ],
+    "answer": 3,
+    "explanation": "Symmetric means one shared secret key does both jobs, so both sides must already hold it. Publishing one key and keeping another private describes asymmetric encryption."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A handler decodes the incoming JSON Web Token and reads the user ID from its payload, but never checks the signature. What follows?",
+    "options": [
+      "Tokens stop working after they have been used once",
+      "Anyone can write a token naming any user and be treated as that user",
+      "Attackers can read other users' tokens from the server",
+      "Nothing, because only the server is able to produce valid Base64url text"
+    ],
+    "answer": 1,
+    "explanation": "Decoding is not verifying: Base64url can be produced by anyone. Without the signature check the payload is just a claim made by the caller."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Tariq sends his bank the signed instruction \"Pay Mele 500 units\". An attacker who cannot forge signatures records the message and sends it to the bank again a day later. The signature verifies. What was missing from the design?",
+    "options": [
+      "A longer signing key, so that one signature could not be presented twice",
+      "A second signature on the message, made with the bank's own public key",
+      "Encryption of the message, so that the attacker could not have copied and resent it",
+      "A value in each signed message, such as a sequence number, that the bank accepts only once"
+    ],
+    "answer": 3,
+    "explanation": "A signature proves who wrote the message and that it is unchanged, but not that it is fresh. A replayed copy is still genuine, so the signed content must carry a value the receiver accepts only once."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Two internal services run by one team share a secret key and exchange thousands of small messages a second. They only need to detect changes made in transit. Which mechanism fits best?",
+    "options": [
+      "Base64 encoding: text that was altered in transit would fail to decode",
+      "A plain hash: it needs no key and gives the same protection as an HMAC",
+      "An HMAC: both ends already hold the key, and it is cheap to compute",
+      "A digital signature: it is the only mechanism that can detect a changed message"
+    ],
+    "answer": 2,
+    "explanation": "When both ends already share a secret and neither needs to prove anything to outsiders, a MAC gives integrity and authenticity at low cost. A plain hash or an encoding can be recomputed by an attacker."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Rahim and Lucía run a Diffie-Hellman exchange with no signatures or certificates. Viktor controls the network between them and can change messages. What can he do?",
+    "options": [
+      "Run a separate exchange with each of them and read everything he relays",
+      "Work out their shared secret directly from the two public values",
+      "Only block the exchange, since any changed value would be detected",
+      "Nothing, because the shared secret is never sent over the network"
+    ],
+    "answer": 0,
+    "explanation": "Plain Diffie-Hellman does not show whose public value arrived, so Viktor can replace each one with his own and sit in the middle with two keys. The public values must be authenticated, for example by signing them."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Why is a login code sent by text message considered weaker than a code from an authenticator app?",
+    "options": [
+      "It can be redirected, for instance by moving the number to another SIM",
+      "It has fewer digits than an app's code, so it is easier to guess",
+      "It stays valid for ever once it has been sent to the phone",
+      "It is derived from the user's password, which may be weak"
+    ],
+    "answer": 0,
+    "explanation": "A text message depends on the phone number, which an attacker may take over or intercept through the carrier. An authenticator app computes its codes on the device from a secret that never travels."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A mobile app cannot keep a client secret. When it starts an OAuth flow it sends the hash of a random value, and when it redeems the authorization code it sends the value itself. What does this prevent?",
+    "options": [
+      "The user from approving more scopes than are needed",
+      "Another app that intercepts the code from redeeming it",
+      "The access token from expiring while the app is open",
+      "The authorization server from learning which app is asking"
+    ],
+    "answer": 1,
+    "explanation": "The authorization server hashes the value sent at redemption and compares it with the hash from the start of the flow. Only the app that began the flow knows the value, so a stolen code alone is worthless."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A signed-in user requests an admin page and receives \"403 Forbidden\". Which check refused the request?",
+    "options": [
+      "Integrity: whether the request was altered",
+      "Authorization: what this user is allowed to do",
+      "Authentication: who this user is",
+      "Encryption: whether the connection is private"
+    ],
+    "answer": 1,
+    "explanation": "The user's identity was already established at sign-in, which is authentication. The refusal came from deciding what that identity may access, which is authorization."
+  }
+]

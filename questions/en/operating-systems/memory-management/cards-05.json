@@ -1,0 +1,65 @@
+[
+  {
+    "id": 1,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is demand paging?",
+    "explanation": "With demand paging the operating system does not load a program's pages into memory when it starts; it loads each page only when the program first touches it. The page table marks pages not yet in memory as invalid, so the first access causes a page fault, and the kernel then reads the page from disk, updates the table and restarts the instruction. This makes programs start faster and saves memory because code that is never used, such as rarely used features, is never loaded. The cost is that each page fault is very slow compared with a normal memory access, so performance depends on keeping the fault rate low."
+  },
+  {
+    "id": 2,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is the dirty bit in a page table entry, and how does it help page replacement?",
+    "explanation": "The dirty or modified bit is set by the hardware whenever a page in memory is written to. When the operating system chooses a page to evict, it checks this bit: a clean page has not changed since it was loaded, so its frame can simply be reused because an identical copy already exists on disk. A dirty page must first be written back to disk, which doubles the I/O cost of that page fault. Many replacement algorithms therefore prefer to evict clean pages, and some systems write dirty pages back in the background so that clean frames are ready when needed."
+  },
+  {
+    "id": 3,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "On a Linux server, the free command shows only 200 MB free out of 16 GB, and a junior engineer wants to add more RAM. What would you check first?",
+    "explanation": "I would look at the buff/cache and available columns, not only the free column. Linux deliberately uses spare RAM to cache file data, because empty RAM does no work, and it gives that memory back as soon as a program needs it. The available column estimates how much memory programs could get without swapping, and it might easily be 10 GB here. Real memory pressure shows up as swap activity, a high rate of major page faults, or the out-of-memory killer in the kernel log, so I would check vmstat and dmesg as well. If those look quiet, low free memory is a sign of a healthy cache, not a reason to buy RAM."
+  },
+  {
+    "id": 4,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "When would you enable huge pages, for example 2 MB instead of 4 KB, and what do you give up?",
+    "explanation": "With 4 KB pages, a process using 64 GB of memory needs about 16 million page mappings, far more than the TLB can hold, so it suffers frequent TLB misses and page-table walks. With 2 MB pages one TLB entry covers 512 times as much memory, so large databases, JVMs with big heaps and virtual machines often run noticeably faster. The costs are more internal fragmentation, since a mostly empty huge page still uses 2 MB, and the need to find 2 MB of contiguous physical memory, which gets harder as memory fragments. Transparent huge pages in Linux try to do this automatically, but the background merging work can cause latency spikes, which is why some databases recommend turning that feature off and reserving huge pages explicitly."
+  },
+  {
+    "id": 5,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "Compare FIFO and LRU page replacement. Why can FIFO get worse with more memory?",
+    "explanation": "FIFO evicts the page that has been in memory the longest, which is easy to implement with a queue but ignores whether that page is still in heavy use. LRU evicts the page that has gone unused the longest, which matches real programs better because recently used pages tend to be used again. FIFO suffers from Belady's anomaly: for some reference strings, such as 1 2 3 4 1 2 5 1 2 3 4 5, it causes 9 faults with three frames but 10 faults with four. LRU is a stack algorithm, so adding frames can never increase its faults. Exact LRU needs a timestamp or list update on every memory access, which is too expensive in hardware, so real systems approximate it with the clock algorithm using reference bits."
+  },
+  {
+    "id": 6,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "A web service written in a garbage-collected language keeps a cache in memory that grows without limit. Which cache design would you choose, and what does it cost?",
+    "explanation": "An unbounded map is effectively a memory leak, so the cache needs a size limit and an eviction policy. A least-recently-used cache, built from a hash map plus a doubly linked list, gives O(1) lookup and eviction and keeps the items that are actually in use; Python's functools.lru_cache and Java's LinkedHashMap in access order give this almost for free. Adding a time-to-live per entry also stops stale data from being served forever. Soft or weak references let the garbage collector drop entries under pressure, but they make the hit rate unpredictable. The cost of a bounded cache is some extra misses, so I would size it from measured hit rates rather than guess."
+  },
+  {
+    "id": 7,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "How do you calculate the effective memory access time when a TLB is used?",
+    "explanation": "With a single-level page table, a TLB hit costs one TLB lookup plus one memory access, while a miss costs the TLB lookup plus one memory access to read the page table entry and another to fetch the data. The effective access time is the hit ratio times the hit cost plus the miss ratio times the miss cost. For example, with a 20 nanosecond TLB, 100 nanosecond memory and an 80 percent hit ratio, it is 0.8 times 120 plus 0.2 times 220, which is 140 nanoseconds. Raising the hit ratio to 98 percent brings it down to about 122 nanoseconds, which shows why even a small TLB with good locality makes paging practical."
+  },
+  {
+    "id": 8,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "A C program works on your laptop but crashes with a segmentation fault on the server. How would you debug it?",
+    "explanation": "A segmentation fault means the program touched memory it is not allowed to, such as a null pointer, freed memory or past the end of an array. Different behaviour on two machines is a strong sign of undefined behaviour, for example an uninitialised variable that happened to be zero on the laptop. I would build with debug symbols and run it under gdb, or enable core dumps, so I can see the exact line and the call stack at the crash. Then I would run it with AddressSanitizer or Valgrind, which catch out-of-bounds writes and use-after-free at the moment they happen, not later when the damage shows. Compiler warnings with -Wall often point at the same bug before running anything."
+  },
+  {
+    "id": 9,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Explain thrashing to a junior with a concrete example, and say how you would spot and fix it.",
+    "explanation": "Suppose a laptop has 8 GB of RAM and you open programs whose active working sets add up to 12 GB. The OS keeps evicting pages to disk to make room, but the evicted pages are needed again almost immediately, so the system spends most of its time moving pages instead of running code. You see the disk light busy, very high page fault and swap rates, and CPU usage that is oddly low because processes are all waiting on the disk. Adding more processes makes it worse, not better. The fixes are to reduce the number of running processes, give the machine more RAM, or make programs use less memory so the working sets fit."
+  }
+]

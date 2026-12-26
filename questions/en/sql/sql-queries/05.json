@@ -1,0 +1,128 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Table Emp(id, name, dept, salary) holds five rows: (1, Asha, IT, 50000), (2, Bikash, HR, 40000), (3, Chhiring, IT, 60000), (4, Dawa, Sales, 45000) and (5, Esha, HR, 55000). What does SELECT COUNT(*) FROM Emp WHERE salary BETWEEN 45000 AND 55000; return?",
+    "options": [
+      "4",
+      "3",
+      "2",
+      "1"
+    ],
+    "answer": 1,
+    "explanation": "BETWEEN includes both ends, so 45000, 50000 and 55000 all qualify: 3 rows."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Table T has 7 rows, and 3 of them have NULL in column x. What does SELECT COUNT(*) FROM T WHERE x = NULL; return?",
+    "options": [
+      "4",
+      "7",
+      "3",
+      "0"
+    ],
+    "answer": 3,
+    "explanation": "Any comparison with NULL using = gives UNKNOWN, so no row passes; the test that finds the 3 rows is x IS NULL."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Which SQL command removes every row from a table but keeps the table's structure, and cannot take a WHERE clause?",
+    "options": [
+      "ALTER",
+      "TRUNCATE",
+      "DROP",
+      "DELETE"
+    ],
+    "answer": 1,
+    "explanation": "TRUNCATE empties the table and keeps its definition; DELETE can use WHERE, and DROP removes the table itself."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "In a race table, the finishing times in seconds are 50, 48, 50, 52 and 47. Using RANK() OVER (ORDER BY time), what rank does the runner with 52 seconds get?",
+    "options": [
+      "5",
+      "6",
+      "4",
+      "3"
+    ],
+    "answer": 0,
+    "explanation": "Sorted: 47 is rank 1, 48 is rank 2, the two 50s share rank 3, and RANK skips rank 4, so 52 gets rank 5 (DENSE_RANK would give 4)."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Table Dept(dept_id, dname) has rows (10, IT), (20, HR) and (30, Finance). Table Worker(wid, wname, dept_id) has rows (1, Ram, 10), (2, Sita, 20), (3, Hari, 10), (4, Gita, NULL) and (5, Kiran, 40). Which result does SELECT d.dname FROM Dept d LEFT JOIN Worker w ON d.dept_id = w.dept_id WHERE w.wid IS NULL; give?",
+    "options": [
+      "No rows",
+      "Finance and a row for Kiran's department 40",
+      "Finance only",
+      "IT and HR"
+    ],
+    "answer": 2,
+    "explanation": "The left join keeps every department; only Finance has no matching worker, so its worker columns are NULL and it alone passes the filter."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Table Emp(id, name, dept, salary) holds five rows: (1, Asha, IT, 50000), (2, Bikash, HR, 40000), (3, Chhiring, IT, 60000), (4, Dawa, Sales, 45000) and (5, Esha, HR, 55000). Which names does SELECT name FROM Emp WHERE salary > (SELECT AVG(salary) FROM Emp); return?",
+    "options": [
+      "Chhiring and Esha",
+      "Chhiring only",
+      "Asha, Chhiring and Esha",
+      "Asha and Esha"
+    ],
+    "answer": 0,
+    "explanation": "The average is 250000 / 5 = 50000; only 60000 and 55000 are strictly above it, so Chhiring and Esha. Asha's 50000 equals the average and is left out."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Table Account(acc, balance) has three rows with balances 40000, 60000 and 20000. After UPDATE Account SET balance = balance * 1.05 WHERE balance < 50000; what is the total of all balances?",
+    "options": [
+      "126000",
+      "123000",
+      "120000",
+      "125000"
+    ],
+    "answer": 1,
+    "explanation": "Only 40000 and 20000 are raised, to 42000 and 21000; the total is 42000 + 60000 + 21000 = 123000."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Table A has 6 different values in column x and table B has 4 different values in column x; exactly 2 values appear in both. How many rows do SELECT x FROM A UNION ALL SELECT x FROM B and SELECT x FROM A UNION SELECT x FROM B return?",
+    "options": [
+      "10 and 8",
+      "10 and 10",
+      "8 and 6",
+      "8 and 10"
+    ],
+    "answer": 0,
+    "explanation": "UNION ALL keeps every row: 6 + 4 = 10. UNION removes duplicates, so the 2 shared values are counted once: 10 - 2 = 8."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Table Dept(dept_id, dname) has rows (10, IT), (20, HR) and (30, Finance). Table Worker(wid, wname, dept_id) has rows (1, Ram, 10), (2, Sita, 20), (3, Hari, 10), (4, Gita, NULL) and (5, Kiran, 40). How many rows does Dept LEFT JOIN Worker ON Dept.dept_id = Worker.dept_id produce?",
+    "options": [
+      "5",
+      "6",
+      "3",
+      "4"
+    ],
+    "answer": 3,
+    "explanation": "IT matches two workers (2 rows), HR matches one (1 row), and Finance matches none but is still kept once with NULLs: 2 + 1 + 1 = 4."
+  }
+]

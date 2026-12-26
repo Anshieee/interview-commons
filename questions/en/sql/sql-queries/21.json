@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "What does this statement return?\n```sql\nSELECT LENGTH('bookkeeper') - LENGTH(REPLACE('bookkeeper', 'e', ''));\n```",
+    "options": [
+      "10",
+      "7",
+      "3",
+      "2"
+    ],
+    "answer": 2,
+    "explanation": "'bookkeeper' has 10 characters. Removing every e leaves 'bookkpr' with 7, and the difference, 3, is the number of times e occurs."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "An accounts table `Invoice` has four rows.\n| id | net | tax |\n| --- | --- | --- |\n| 1 | 100 | 20 |\n| 2 | 250 | NULL |\n| 3 | 80 | 0 |\n| 4 | NULL | 15 |\nWhat does this query return?\n```sql\nSELECT SUM(net + tax) FROM Invoice;\n```",
+    "options": [
+      "465",
+      "200",
+      "NULL",
+      "430"
+    ],
+    "answer": 1,
+    "explanation": "`net + tax` is NULL in rows 2 and 4 because one side is NULL, and SUM skips those: 120 + 80 = 200. Adding SUM(net) to SUM(tax) would give 465 instead."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A grocer's table `Fruit` has six rows.\n| name |\n| --- |\n| fig |\n| plum |\n| kiwi |\n| pear |\n| date |\n| lime |\nWhich names does this query return, in order?\n```sql\nSELECT name FROM Fruit ORDER BY LENGTH(name) DESC, name LIMIT 2;\n```",
+    "options": [
+      "plum, pear",
+      "date, kiwi",
+      "fig, date",
+      "plum, kiwi"
+    ],
+    "answer": 1,
+    "explanation": "Five names have four letters and sort ahead of the three-letter fig. Among those five the second key sorts alphabetically: date, kiwi, lime, pear, plum."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A timing system writes 0 into `Lap` when a lap was not completed.\n| id | secs |\n| --- | --- |\n| 1 | 60 |\n| 2 | 0 |\n| 3 | 90 |\n| 4 | 0 |\n| 5 | 75 |\nWhat does this query return?\n```sql\nSELECT AVG(NULLIF(secs, 0)) FROM Lap;\n```",
+    "options": [
+      "75",
+      "0",
+      "45",
+      "NULL"
+    ],
+    "answer": 0,
+    "explanation": "NULLIF turns the two 0 values into NULL, and AVG ignores NULLs: (60 + 90 + 75) / 3 = 75. A plain AVG(secs) would give 225 / 5 = 45."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A spelling game keeps its list in `Word`.\n| w |\n| --- |\n| anchor |\n| plan |\n| canal |\n| nab |\n| ant |\nWhat does this query return?\n```sql\nSELECT COUNT(*) FROM Word WHERE w LIKE '%an%';\n```",
+    "options": [
+      "2",
+      "5",
+      "4",
+      "3"
+    ],
+    "answer": 2,
+    "explanation": "`%` matches any run of characters, including none, so 'an' may sit at the start, in the middle or at the end. anchor, plan, canal and ant match; nab has the letters the other way round."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Table `Slot` has exactly five rows, with `id` 1 to 5. How many rows does this query return?\n```sql\nSELECT * FROM Slot ORDER BY id LIMIT 4 OFFSET 3;\n```",
+    "options": [
+      "4",
+      "1",
+      "2",
+      "0"
+    ],
+    "answer": 2,
+    "explanation": "OFFSET 3 skips ids 1 to 3, leaving ids 4 and 5. LIMIT 4 is only an upper bound, so the two remaining rows are returned."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A market stall counts its produce in `Bin`.\n| name | qty |\n| --- | --- |\n| apple | 2 |\n| avocado | 9 |\n| banana | 3 |\n| berry | 8 |\n| cherry | 9 |\nWhat does this query return?\n```sql\nSELECT COUNT(*) FROM Bin\nWHERE name LIKE 'a%' OR name LIKE 'b%' AND qty > 5;\n```",
+    "options": [
+      "3",
+      "2",
+      "4",
+      "1"
+    ],
+    "answer": 0,
+    "explanation": "AND binds more tightly than OR, so the condition reads `name LIKE 'a%' OR (name LIKE 'b%' AND qty > 5)`. apple and avocado pass the first part and berry passes the second."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Users typed their own tags into `Tagged`.\n| id | tag |\n| --- | --- |\n| 1 | new |\n| 2 | New |\n| 3 | NEW |\n| 4 | old |\n| 5 | Old |\nHow many rows does this query return?\n```sql\nSELECT DISTINCT UPPER(tag) FROM Tagged;\n```",
+    "options": [
+      "3",
+      "2",
+      "1",
+      "5"
+    ],
+    "answer": 1,
+    "explanation": "UPPER is applied to each row first, giving NEW three times and OLD twice. DISTINCT then works on those results and keeps NEW and OLD."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Column `code` of table `Stock` holds 10, 20, NULL and 30. Column `code` of table `Sold` holds 20 and NULL. Which values does this query return?\n```sql\nSELECT code FROM Stock EXCEPT SELECT code FROM Sold;\n```",
+    "options": [
+      "No rows",
+      "10, 30 and NULL",
+      "10, 20 and 30",
+      "10 and 30"
+    ],
+    "answer": 3,
+    "explanation": "EXCEPT treats the two NULLs as equal, so NULL is removed along with 20. The same test written with NOT IN would return nothing because of the NULL in `Sold`."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Column `amount` of table `Online` holds 10, 20 and 20. Column `amount` of table `Store` holds 20 and 30. What does this query return?\n```sql\nSELECT SUM(amount) FROM (\n  SELECT amount FROM Online\n  UNION\n  SELECT amount FROM Store\n) AS u;\n```",
+    "options": [
+      "50",
+      "80",
+      "100",
+      "60"
+    ],
+    "answer": 3,
+    "explanation": "UNION removes duplicates from the combined rows, including the repeated 20 inside `Online`, leaving 10, 20 and 30, which add up to 60. UNION ALL would give 100."
+  }
+]

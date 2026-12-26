@@ -1,0 +1,66 @@
+[
+  {
+    "id": 1,
+    "kind": "tf",
+    "difficulty": 3,
+    "text": "When the system is in a safe state, any request that fits within the currently free resources can be granted without risk of deadlock.",
+    "answer": false,
+    "explanation": "Granting such a request can still lead to an unsafe state. Deadlock avoidance tests the state the grant would produce and makes the process wait if that state is unsafe."
+  },
+  {
+    "id": 2,
+    "kind": "tf",
+    "difficulty": 3,
+    "text": "Threads in a livelock are blocked and consume no CPU time, exactly like threads in a deadlock.",
+    "answer": false,
+    "explanation": "Livelocked threads keep running: they react to one another and change state again and again without making progress. Deadlocked threads are blocked and wait."
+  },
+  {
+    "id": 3,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "Making every resource shareable is a general way to prevent deadlock, since mutual exclusion can be removed for any resource.",
+    "answer": false,
+    "explanation": "Some resources cannot be shared by their nature: a printer in the middle of a job, or a lock protecting data being updated. Mutual exclusion can be dropped only for resources such as read-only files."
+  },
+  {
+    "id": 4,
+    "kind": "tf",
+    "difficulty": 3,
+    "text": "If 4 units of a single resource type are shared by three processes that each need at most 2 units, deadlock cannot occur.",
+    "answer": true,
+    "explanation": "The worst case is each process holding 1 unit, which uses 3. The fourth unit lets one process reach its 2 units, finish and release them, and the others then finish too."
+  },
+  {
+    "id": 5,
+    "kind": "tf",
+    "difficulty": 3,
+    "text": "Making a process request all its resources in one go before it starts removes hold and wait, but resources may sit idle for a long time and a process may starve.",
+    "answer": true,
+    "explanation": "A process never waits while holding something, so hold and wait cannot arise. The price is resources held long before they are used, and a process needing many popular resources may never get them all together."
+  },
+  {
+    "id": 6,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "Deadlock detection, unlike deadlock avoidance, lets deadlocks happen and then finds them, for instance by searching a wait-for graph for a cycle.",
+    "answer": true,
+    "explanation": "Detection puts no limit on requests. It checks the state from time to time and, on finding a deadlock, recovers by aborting a process or taking resources back."
+  },
+  {
+    "id": 7,
+    "kind": "tf",
+    "difficulty": 1,
+    "text": "Starvation and deadlock are the same thing: in both, the waiting processes can never run again whatever the scheduler does.",
+    "answer": false,
+    "explanation": "A starved process could run if the scheduler chose it; it is only passed over again and again. Deadlocked processes cannot proceed under any scheduling choice."
+  },
+  {
+    "id": 8,
+    "kind": "tf",
+    "difficulty": 1,
+    "text": "Deadlock is possible only when mutual exclusion, hold and wait, no preemption and circular wait all hold together, so removing any one of them prevents it.",
+    "answer": true,
+    "explanation": "The four conditions are each necessary. Deadlock prevention works by making sure at least one of them can never hold."
+  }
+]

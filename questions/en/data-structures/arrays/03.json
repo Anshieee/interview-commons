@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A binary search records every value it compares with the key 30. Which list does it print?\n```python\na = [3, 8, 12, 17, 21, 26, 30, 35, 41, 48]\nlo, hi, seen = 0, len(a) - 1, []\nwhile lo <= hi:\n    mid = (lo + hi) // 2\n    seen.append(a[mid])\n    if a[mid] == 30:\n        break\n    if a[mid] < 30:\n        lo = mid + 1\n    else:\n        hi = mid - 1\nprint(seen)\n```",
+    "options": [
+      "`[21, 35, 26, 30]`",
+      "`[26, 41, 35, 30]`",
+      "`[21, 35, 30]`",
+      "`[21, 30]`"
+    ],
+    "answer": 0,
+    "explanation": "`mid` is 4 (21, too small, so `lo = 5`), then 7 (35, too big, so `hi = 6`), then 5 (26, too small, so `lo = 6`), then 6, where 30 is found."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A sorted list was rotated, and a binary search hunts for the position of its smallest value. What are `lo` and `steps` when it stops?\n```python\na = [15, 18, 22, 27, 3, 6, 9, 12]\nlo, hi, steps = 0, len(a) - 1, 0\nwhile lo < hi:\n    mid = (lo + hi) // 2\n    if a[mid] > a[hi]:\n        lo = mid + 1\n    else:\n        hi = mid\n    steps += 1\nprint(lo, steps)\n```",
+    "options": [
+      "`3 3`",
+      "`4 2`",
+      "`4 4`",
+      "`4 3`"
+    ],
+    "answer": 3,
+    "explanation": "`mid = 3` (27 > 12, so `lo = 4`), then `mid = 5` (6 is not above 12, so `hi = 5`), then `mid = 4` (3 is not above 6, so `hi = 4`). Three steps end at index 4, where the smallest value 3 sits."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A growable array starts empty with room for 1 element. Whenever an append finds it full, it first moves everything into a block twice as large. After 20 appends, how many element moves have the resizes made in total, and what is the capacity?",
+    "options": [
+      "31 moves, capacity 20",
+      "15 moves, capacity 16",
+      "31 moves, capacity 32",
+      "20 moves, capacity 32"
+    ],
+    "answer": 2,
+    "explanation": "The array is found full at sizes 1, 2, 4, 8 and 16, so the resizes move 1 + 2 + 4 + 8 + 16 = 31 elements. The last resize gives capacity 32, which holds all 20."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A prefix-sum list `p` is built with a leading zero and then used for one range query. What number is printed?\n```python\na = [6, -1, 4, 9, -3, 2, 7]\np = [0]\nfor x in a:\n    p.append(p[-1] + x)\nprint(p[6] - p[2])\n```",
+    "options": [
+      "11",
+      "19",
+      "12",
+      "8"
+    ],
+    "answer": 2,
+    "explanation": "`p[i]` is the sum of the first `i` values, so `p[6] - p[2]` is `a[2] + a[3] + a[4] + a[5]` = 4 + 9 - 3 + 2 = 12 (that is, 17 - 5)."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "List `a` has three spare cells at its end, and `b` is merged into it from the back. The merge is stopped after three writes. What does `a` look like?\n```python\na = [3, 8, 12, 0, 0, 0]\nb = [5, 9, 15]\ni, j, w = 2, 2, 5\nfor _ in range(3):\n    if a[i] > b[j]:\n        a[w] = a[i]\n        i -= 1\n    else:\n        a[w] = b[j]\n        j -= 1\n    w -= 1\nprint(a)\n```",
+    "options": [
+      "`[3, 8, 12, 12, 9, 15]`",
+      "`[3, 8, 0, 9, 12, 15]`",
+      "`[3, 8, 12, 9, 12, 15]`",
+      "`[3, 5, 8, 9, 12, 15]`"
+    ],
+    "answer": 2,
+    "explanation": "15 (from `b`) goes to index 5, then 12 (from `a`) to index 4, then 9 (from `b`) to index 3. The original 12 at index 2 has not been overwritten yet, so 12 shows twice."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "The window below is allowed to contain at most one 0. What is the longest window it finds in this list of bits?\n```python\na = [1, 1, 0, 1, 1, 1, 0, 0, 1, 1]\nlo = zeros = best = 0\nfor hi, x in enumerate(a):\n    zeros += x == 0\n    while zeros > 1:\n        zeros -= a[lo] == 0\n        lo += 1\n    best = max(best, hi - lo + 1)\nprint(best)\n```",
+    "options": [
+      "4",
+      "6",
+      "5",
+      "7"
+    ],
+    "answer": 1,
+    "explanation": "The first six bits, 1 1 0 1 1 1, hold a single 0. Stretching that window further would take in the 0 at index 6 as well, and no other window with one 0 is as long."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "This is the one-pass scan for the largest sum of neighbouring values. What are `best` and `cur` at the end?\n```python\na = [4, -6, 3, 5, -2, 6, -9, 2]\ncur = best = a[0]\nfor x in a[1:]:\n    cur = max(x, cur + x)\n    best = max(best, cur)\nprint(best, cur)\n```",
+    "options": [
+      "`12 2`",
+      "`8 5`",
+      "`12 12`",
+      "`12 5`"
+    ],
+    "answer": 3,
+    "explanation": "`cur` takes the values 4, -2, 3, 8, 6, 12, 3, 5. The largest of them, 12, is the sum of the run 3, 5, -2, 6, and the last value of `cur` is 5."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Four ropes are to be cut into at least 7 pieces of one equal whole-number length, as long as possible; leftover ends are thrown away. What does this search on the length print?\n```python\nropes = [23, 17, 40, 9]\nk = 7\nlo, hi = 1, max(ropes)\nwhile lo < hi:\n    mid = (lo + hi + 1) // 2\n    if sum(r // mid for r in ropes) >= k:\n        lo = mid\n    else:\n        hi = mid - 1\nprint(lo)\n```",
+    "options": [
+      "9",
+      "12",
+      "11",
+      "10"
+    ],
+    "answer": 3,
+    "explanation": "Length 10 gives 2 + 1 + 4 + 0 = 7 pieces, which is enough. Length 11 gives 2 + 1 + 3 + 0 = 6, too few, so 10 is the largest length that works. Dividing the total 89 by 7 gives 12, but that ignores the wasted ends."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Each cell is replaced, in place, by a running total. What list is printed?\n```python\na = [3, 1, 4, 1, 5]\nfor i in range(1, len(a)):\n    a[i] += a[i - 1]\nprint(a)\n```",
+    "options": [
+      "`[3, 4, 8, 9, 14]`",
+      "`[3, 4, 5, 5, 6]`",
+      "`[0, 3, 4, 8, 9]`",
+      "`[14, 11, 10, 6, 5]`"
+    ],
+    "answer": 0,
+    "explanation": "Each cell receives the sum of everything up to and including it: 3, then 3 + 1 = 4, 4 + 4 = 8, 8 + 1 = 9 and 9 + 5 = 14. The cell on the left has already been updated when it is added."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A three-way partition sorts a list of 0s, 1s and 2s in one pass. `swaps` counts every time a swap statement runs, even when a cell is swapped with itself. What is printed?\n```python\na = [2, 0, 1, 2, 0, 1, 0]\nlo, mid, hi = 0, 0, len(a) - 1\nswaps = 0\nwhile mid <= hi:\n    if a[mid] == 0:\n        a[lo], a[mid] = a[mid], a[lo]\n        lo, mid, swaps = lo + 1, mid + 1, swaps + 1\n    elif a[mid] == 1:\n        mid += 1\n    else:\n        a[mid], a[hi] = a[hi], a[mid]\n        hi, swaps = hi - 1, swaps + 1\nprint(swaps, a)\n```",
+    "options": [
+      "`4 [0, 0, 0, 1, 1, 2, 2]`",
+      "`5 [0, 0, 0, 1, 1, 2, 2]`",
+      "`3 [0, 0, 0, 1, 1, 2, 2]`",
+      "`7 [0, 0, 0, 1, 1, 2, 2]`"
+    ],
+    "answer": 1,
+    "explanation": "The 2 at index 0 is exchanged with the last cell (1); the two 0s now at the front are each swapped with themselves (2, 3); the 2 at index 3 is exchanged with the 1 at index 5 (4); and the 0 at index 4 is exchanged with the 1 at index 2 (5). The 1s only advance `mid`."
+  }
+]

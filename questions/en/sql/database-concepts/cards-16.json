@@ -1,0 +1,72 @@
+[
+  {
+    "id": 1,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "What is a deferrable constraint, and when would you need one?",
+    "explanation": "Normally a constraint such as a foreign key or a unique constraint is checked immediately after each statement. A deferrable constraint declared as initially deferred is checked only at commit time, so the data may be temporarily invalid in the middle of the transaction as long as it is valid at the end. This is useful when two rows refer to each other, for example an employee row that points to a department whose manager column points back to that employee, because neither can be inserted first without breaking the other's foreign key. It also helps when swapping unique values between two rows, such as exchanging the display positions 1 and 2. The cost is that errors appear only at commit, which can make them harder to trace, and not every database supports deferrable constraints."
+  },
+  {
+    "id": 2,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "What is two-phase locking, and what problem does it solve?",
+    "explanation": "Two-phase locking is a rule that each transaction gets its locks in a growing phase and releases them in a shrinking phase, and once it releases any lock it may never take another. Following this rule guarantees that the resulting schedules are conflict serializable. Basic two-phase locking can still allow cascading aborts, where one transaction reads data that another later rolls back, so most systems use strict two-phase locking, which holds all write locks until commit or abort. The cost is that transactions wait for one another and deadlocks become possible, so the database also needs deadlock detection or timeouts."
+  },
+  {
+    "id": 3,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Would you store a shopping cart in Redis or in a relational table? Discuss the trade-offs.",
+    "explanation": "Redis keeps the cart in memory, so reading and updating it is extremely fast, and an expiry time can clear abandoned carts automatically without any cleanup job. The downside is durability and reporting: depending on its persistence settings, Redis can lose recent changes on a crash, and it is hard to ask questions like which products are most often left in carts. A relational table is durable, easy to join with products for current prices and stock, and easy to analyse, at the cost of more load on the main database and a scheduled job to delete old carts. For a small or medium shop a relational table is simple and enough. For very high traffic, or carts for guest visitors that are not worth keeping, Redis is a good fit, often with the cart copied to the database at checkout."
+  },
+  {
+    "id": 4,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "How is a UNIQUE constraint different from a primary key?",
+    "explanation": "Both stop duplicate values in a column or set of columns. A table can have only one primary key, and the primary key columns cannot hold NULL. A table can have several UNIQUE constraints, and in most databases a UNIQUE column may hold NULL. The primary key identifies each row, while a UNIQUE constraint simply enforces that a value such as an email address is not repeated."
+  },
+  {
+    "id": 5,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "The query WHERE status = 'pending' ORDER BY created_at LIMIT 20 is slow. Would you index (status, created_at) or (created_at, status), and why?",
+    "explanation": "I would index (status, created_at). The rule of thumb is to put columns tested with equality first and the column used for a range or for sorting after them. With status first, all pending rows sit together in the index and are already in created_at order, so the database reads the first twenty entries and stops, with no sort at all. With created_at first, the index is ordered by time across all statuses, so the database must walk through many done or cancelled rows to collect twenty pending ones, which is slow when pending rows are rare. The cost of the right index is small, one more B-tree, and the query goes from scanning thousands of rows to reading about twenty."
+  },
+  {
+    "id": 6,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "A total_price that equals quantity times unit_price is needed in many queries. Would you compute it in each query, use a generated column, or keep it updated with a trigger?",
+    "explanation": "Computing it in each query keeps the table small and always correct, but the formula is repeated in many places and cannot be indexed unless you add an expression index. A stored generated column, available in PostgreSQL and MySQL, is calculated by the database whenever the row is written, so it can never get out of step and can be indexed like a normal column. A trigger can do the same job, but it is more code, it is hidden, and it is easy to get wrong in edge cases such as updates that change only one input. So when the value depends only on columns of the same row, I choose a generated column. A trigger or application code is needed only when the value depends on other rows or tables, such as an order total summed from its items."
+  },
+  {
+    "id": 7,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "When should a rule such as updating an audit log or a stock count live in a database trigger, and when in application code?",
+    "explanation": "A trigger runs inside the database for every change, whichever application, script or admin console made it, so it is good for rules that must never be skipped, such as writing an audit row for every salary change. Application code is easier to read, test, version and debug, and the logic is visible to the developers who maintain the feature. The danger of triggers is that they are hidden: a simple UPDATE suddenly does extra work, bulk loads get slow, and a chain of triggers can be hard to follow. I keep business workflow, such as sending emails or calling other services, in the application, and use triggers only for small data-integrity jobs like audit trails or keeping an updated_at column correct."
+  },
+  {
+    "id": 8,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Your app stores extra product details in a JSONB column, and a query filtering on details->>'brand' has become slow. What are your options?",
+    "explanation": "A normal index on the column does not help, because the query compares a value extracted from inside the document, so the database scans every row and reads the JSON of each. If one key is filtered often, I would create an expression index on (details->>'brand'), which then works like an index on an ordinary column for that key. If queries look for many different keys, a GIN index on the whole column supports containment searches such as details @> '{\"brand\": \"Yeti\"}', but the query must be written in that form to use it. A GIN index is larger and slows writes more than a B-tree on one key. If brand turns out to be filtered, joined and sorted all the time, the honest fix is to promote it to a real column with its own type and constraints, and keep only the truly variable details in JSON."
+  },
+  {
+    "id": 9,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "A dashboard shows unique visitors per day using COUNT(DISTINCT user_id) over billions of page-view rows, and it takes minutes to load. How would you make it fast?",
+    "explanation": "COUNT(DISTINCT) has to remember every distinct value it has seen, which means a huge sort or hash table over billions of rows each time the dashboard loads. The first fix is not to recompute history: fill a small daily table once a day with each day's distinct users, since past days do not change. If the dashboard also needs unique visitors over any date range, daily counts cannot simply be added, because a user who visits on two days would be counted twice. For that, an approximate algorithm such as HyperLogLog keeps a sketch of a few kilobytes per day, sketches can be merged across days, and the error is typically around one or two percent. Many analytics databases and extensions provide it, and that precision is almost always good enough for a dashboard, while an exact figure can still be computed offline when needed."
+  },
+  {
+    "id": 10,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "A startup says they will use MongoDB for everything because it is faster and more scalable than SQL. How would you respond?",
+    "explanation": "I would say the choice should depend on the data and the queries, not on a general claim about speed. For a few million records on one server, a well-indexed PostgreSQL or MySQL database is easily fast enough, and it gives joins, transactions and constraints that protect data such as payments and stock counts. MongoDB fits well when the data is naturally document-shaped, its structure varies a lot, and most reads fetch one whole document by key. Horizontal scaling only matters once a single server truly cannot keep up, and relational databases can also scale through read replicas, partitioning and sharding. So I would ask what the main entities are, how they relate, which queries matter most and how much data is expected, and then choose, possibly using both for different parts of the system."
+  }
+]

@@ -1,0 +1,82 @@
+[
+  {
+    "id": 1,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "A weather table `Reading` has four rows whose `temp` values are 10, NULL, 20 and NULL. The query below gives 7.5, because the two missing readings are averaged in as zero.\n```sql\nSELECT AVG(temp) FROM Reading;\n```",
+    "answer": false,
+    "explanation": "It gives 15. AVG leaves NULLs out of both the sum and the count, so the result is (10 + 20) / 2, not 30 / 4."
+  },
+  {
+    "id": 2,
+    "kind": "tf",
+    "difficulty": 1,
+    "text": "The clauses of a SELECT statement must be written in the order FROM, WHERE, GROUP BY, HAVING, ORDER BY.",
+    "answer": true,
+    "explanation": "That is the fixed written order, and it follows the logic: WHERE filters rows before grouping, HAVING filters the groups, and ORDER BY sorts the final result."
+  },
+  {
+    "id": 3,
+    "kind": "tf",
+    "difficulty": 1,
+    "text": "A shop's `Item` table has four products, priced 10, 15, 20 and 25. The count returned below is 3.\n```sql\nSELECT COUNT(*) FROM Item WHERE price BETWEEN 10 AND 20;\n```",
+    "answer": true,
+    "explanation": "BETWEEN includes both ends: it means `price >= 10 AND price <= 20`, which holds for 10, 15 and 20."
+  },
+  {
+    "id": 4,
+    "kind": "tf",
+    "difficulty": 1,
+    "text": "The `code` column of table `Part` holds 'A', 'A1', 'AB' and 'A12'. The query below returns 3, because `_` stands for zero or one character.\n```sql\nSELECT COUNT(*) FROM Part WHERE code LIKE 'A_';\n```",
+    "answer": false,
+    "explanation": "It returns 2. In LIKE, `_` stands for exactly one character, so only 'A1' and 'AB' match; `%` is the wildcard for any number of characters, including none."
+  },
+  {
+    "id": 5,
+    "kind": "tf",
+    "difficulty": 3,
+    "text": "Table `Emp` holds these rows.\n| name | dept | salary |\n| --- | --- | --- |\n| Dmitri | IT | 4000 |\n| Esi | IT | 5200 |\n| Hana | HR | 3900 |\nThe query below returns one row for each of the two departments, each with a count of 0.\n```sql\nSELECT dept, COUNT(*)\nFROM Emp\nWHERE salary > 9000\nGROUP BY dept;\n```",
+    "answer": false,
+    "explanation": "It returns no rows at all. WHERE removes every row before grouping, and GROUP BY forms groups only from the rows that remain, so there is no group left to count."
+  },
+  {
+    "id": 6,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "LIMIT is not part of the SQL standard; the standard's own way to return only the first five rows of a result is `FETCH FIRST 5 ROWS ONLY`.",
+    "answer": true,
+    "explanation": "LIMIT is a widespread extension. The standard defines the row-limiting clause `FETCH FIRST n ROWS ONLY`, normally written after ORDER BY."
+  },
+  {
+    "id": 7,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "In table `Vote` the column `x` is 5, NULL, 7 and NULL in the four rows. The query below returns 4, since every value either equals 5 or does not.\n```sql\nSELECT COUNT(*) FROM Vote WHERE x = 5 OR x <> 5;\n```",
+    "answer": false,
+    "explanation": "It returns 2. For a NULL both comparisons are UNKNOWN, and UNKNOWN OR UNKNOWN is UNKNOWN, so the two NULL rows are filtered out."
+  },
+  {
+    "id": 8,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "For a table `Emp(id, name, dept)` whose primary key is `id`, standard SQL rejects the query below, because `name` is neither grouped nor inside an aggregate.\n```sql\nSELECT dept, name, COUNT(*)\nFROM Emp\nGROUP BY dept;\n```",
+    "answer": true,
+    "explanation": "Each department gives one result row, but a department can hold many names and `name` is not determined by `dept`, so the standard does not allow it. A few systems run it anyway and take the name from an arbitrary row of the group."
+  },
+  {
+    "id": 9,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "Table `Quiz` has five rows whose `score` values are 8, NULL, 5, NULL and 8. The query below returns 5, 3 and 2.\n```sql\nSELECT COUNT(*), COUNT(score), COUNT(DISTINCT score) FROM Quiz;\n```",
+    "answer": true,
+    "explanation": "`COUNT(*)` counts all 5 rows, `COUNT(score)` skips the two NULLs and counts 3, and `COUNT(DISTINCT score)` counts the different non-NULL values, 8 and 5."
+  },
+  {
+    "id": 10,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "A booking log `Monday(room)` holds the room numbers 2, 2 and 3, and `Tuesday(room)` holds 3 and 5. The query below returns 4 rows: 2, 2, 3 and 5.\n```sql\nSELECT room FROM Monday UNION SELECT room FROM Tuesday;\n```",
+    "answer": false,
+    "explanation": "UNION removes every duplicate from the combined result, including the repeated 2 that comes from one table alone, so 3 rows come back: 2, 3 and 5. UNION ALL would keep all 5."
+  }
+]

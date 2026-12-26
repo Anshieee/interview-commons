@@ -1,0 +1,128 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A playlist holds many songs, and the same song may sit on many playlists. What kind of relationship is this between Playlist and Song?",
+    "options": [
+      "One-to-many, from Song to Playlist",
+      "One-to-many, from Playlist to Song",
+      "One-to-one",
+      "Many-to-many"
+    ],
+    "answer": 3,
+    "explanation": "Each side can be linked to many rows of the other: a playlist to many songs and a song to many playlists. That is many-to-many, stored in a junction table."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A Task may wait unassigned, or be assigned to one staff member. Task.assignee_id is a foreign key to Staff.id. With no fake rows added to Staff, what lets an unassigned task be saved?",
+    "options": [
+      "Storing 0 in `assignee_id`",
+      "Declaring `assignee_id` NOT NULL with DEFAULT 0",
+      "Storing -1 in `assignee_id`",
+      "Leaving `assignee_id` nullable and storing NULL"
+    ],
+    "answer": 3,
+    "explanation": "A NULL foreign key is not checked against the referenced table, so it stands for \"no staff member\". The values 0 and -1 would each need a matching Staff row."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Product.category_id is a foreign key to Category.id, declared ON DELETE RESTRICT. Category holds the ids 1, 2 and 3, and every product is in category 1. One statement is run:\n```sql\nDELETE FROM Category WHERE id IN (1, 2);\n```\nHow many rows does Category hold afterwards?",
+    "options": [
+      "0",
+      "3",
+      "2",
+      "1"
+    ],
+    "answer": 1,
+    "explanation": "Deleting category 1 is forbidden while products refer to it, and a statement that fails is undone as a whole. Category 2 therefore stays as well, and all 3 rows remain."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A firm gives each company car to at most one employee, and no employee has more than one car. Car already has `emp_id` as a foreign key to Employee. What else is needed so that the database itself enforces one car per employee?",
+    "options": [
+      "`CHECK (emp_id > 0)` on Car.emp_id",
+      "A UNIQUE constraint on Car.emp_id",
+      "A NOT NULL constraint on Car.emp_id",
+      "ON DELETE CASCADE on the foreign key"
+    ],
+    "answer": 1,
+    "explanation": "The foreign key alone allows many Car rows to name the same employee, which is one-to-many. UNIQUE on Car.emp_id stops an employee appearing in two Car rows, making the link one-to-one."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "On a social site any user may follow many users and be followed by many users. Which design stores this?",
+    "options": [
+      "Follow(follower_id, followee_id), both columns foreign keys to User, with the pair as primary key",
+      "Follow(follower_id, followee_id) with `follower_id` alone as primary key",
+      "A `follows_id` column in User that refers to User",
+      "A copy of the User table named Follower, with the same columns"
+    ],
+    "answer": 0,
+    "explanation": "This is a many-to-many link from User to itself, so it needs a junction table whose two columns both point at User. One column in User, or follower_id alone as the key, would let each user follow only one other."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Each statement below runs by itself.\n```sql\nCREATE TABLE Membership (\n  user_id INTEGER UNIQUE,\n  team_id INTEGER UNIQUE\n);\nINSERT INTO Membership VALUES (1, 10);\nINSERT INTO Membership VALUES (1, 20);\nINSERT INTO Membership VALUES (2, 10);\nINSERT INTO Membership VALUES (2, 20);\n```\nHow many rows are stored?",
+    "options": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
+    "answer": 1,
+    "explanation": "(1, 20) repeats user 1 and (2, 10) repeats team 10, so both are rejected; (2, 20) repeats neither stored value and is kept, giving 2 rows. A single `UNIQUE (user_id, team_id)` would have accepted all four."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A company has many employees in each department, and each employee belongs to exactly one department. Where does the foreign key go?",
+    "options": [
+      "An `emp_id` column in Department that refers to Employee",
+      "A third table that holds one row per department",
+      "A `dept_id` column in Employee that refers to Department",
+      "A `dept_id` column in both tables, each referring to the other"
+    ],
+    "answer": 2,
+    "explanation": "In a one-to-many link the foreign key sits on the \"many\" side: each Employee row carries the id of its one department. A Department row could not hold many employee ids in one column."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A student may take many courses, and each course has many students. Which design stores who takes what?",
+    "options": [
+      "A `courses` text column in Student holding a list of course ids",
+      "A `course_id` column in Student",
+      "A `student_id` column in Course",
+      "A third table Enrolment(student_id, course_id), each column a foreign key"
+    ],
+    "answer": 3,
+    "explanation": "A many-to-many link needs a junction table with one row per student-course pair. A single foreign key column in either table can name only one row on the other side."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A Contact table keeps phone numbers in an INTEGER column, and a number typed as 00712 558 comes back as 712558. Which change to the design fixes this kind of loss?",
+    "options": [
+      "Add `CHECK (phone > 0)` to the column",
+      "Store the number in a `BIGINT` column",
+      "Store the number in a text column such as `VARCHAR(20)`",
+      "Store the number in a `DECIMAL(20, 0)` column"
+    ],
+    "answer": 2,
+    "explanation": "A phone number is a label, not a quantity: leading zeros, spaces and a plus sign matter, and no arithmetic is done on it. Every numeric type drops the leading zeros."
+  }
+]

@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "After rebasing her own pushed branch `kiosk`, Lerato must overwrite it on the server. Unknown to her, a colleague pushed one more commit to `kiosk` an hour ago, and she has not fetched since. How do `git push --force` and `git push --force-with-lease` differ here?",
+    "options": [
+      "`--force` overwrites the branch and loses the colleague's commit; `--force-with-lease` refuses, because the server's branch is not where her `origin/kiosk` says it is",
+      "`--force-with-lease` overwrites the branch and `--force` refuses",
+      "Both are refused, because a rebased branch can never be pushed",
+      "Both overwrite the branch; `--force-with-lease` only prints a warning first"
+    ],
+    "answer": 0,
+    "explanation": "`--force-with-lease` overwrites only if the server's branch still sits at the commit her remote-tracking branch recorded. Someone else's unseen push breaks that condition, so their work is not silently destroyed."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Yesterday Tevita ran `git fetch`. Since then a teammate has pushed three commits to `main` on the server, and Tevita has run no Git command that contacts the server. Where does his `origin/main` point?",
+    "options": [
+      "At the teammate's newest commit, because remote-tracking branches follow the server by themselves",
+      "At the same commit as his local `main`, wherever that is",
+      "Nowhere: `origin/main` exists only while a fetch is running",
+      "At the commit that was the server's tip when he last fetched"
+    ],
+    "answer": 3,
+    "explanation": "A remote-tracking branch is a local record of where the server's branch was at the last contact. It moves only when he fetches, pulls or pushes."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Anneli's local `main` and `origin/main` are both `A-B-C`. Without fetching anything, she runs `git commit --amend` to fix the message of C. What does `git status` now say about `main` and `origin/main`?",
+    "options": [
+      "`main` is behind `origin/main` by 1 commit",
+      "`main` is ahead of `origin/main` by 1 commit",
+      "They have diverged, with 1 and 1 different commits each",
+      "`main` is up to date with `origin/main`"
+    ],
+    "answer": 2,
+    "explanation": "Amending replaces C with a new commit C' whose parent is B. Her `main` now has C', which the remote branch lacks, and the remote branch has C, which `main` lacks: one commit on each side."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Ivan's repository looks like this, and he has `main` checked out:\n```text\nA---B---C---F  main\n     \\\n      D---E  feature\n```\nHe runs `git merge feature` and there are no conflicts. What is the result?",
+    "options": [
+      "A new commit with two parents is created and both `main` and `feature` point to it",
+      "D and E are copied on top of F as new commits D' and E', and no commit has two parents",
+      "A new commit with two parents, F and E, is created and `main` points to it; `feature` still points to E",
+      "`main` is moved to E without any new commit, so F is no longer on `main`"
+    ],
+    "answer": 2,
+    "explanation": "The branches have diverged (F is only on `main`, D and E only on `feature`), so Git makes a merge commit whose parents are F and E. Only the checked-out branch, `main`, moves."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "On `main` (`A-B-C`, HEAD at C) Pedro has staged a change to `x.py` and has a further, unstaged change to `y.py`. He runs `git reset --soft HEAD~1` and then `git commit -m \"redo\"` without `-a`. Compared with B, what does the new commit contain?",
+    "options": [
+      "The changes of C, the change to `x.py` and the change to `y.py`",
+      "The changes of C plus the staged change to `x.py`; the change to `y.py` stays uncommitted",
+      "Only the changes of C; the reset unstages the change to `x.py`",
+      "Only the staged change to `x.py`; the changes of C are lost"
+    ],
+    "answer": 1,
+    "explanation": "`--soft` leaves the index alone, so it still holds the snapshot of C plus the staged edit to `x.py`. A commit records exactly the index, and the unstaged edit to `y.py` is not in it."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "The newest commit, W, on the branch `dev` changed one line of the existing file `parser.py`. Nothing else is modified. Olusegun runs `git reset HEAD~1` with no flags. What does `git status` show next?",
+    "options": [
+      "`parser.py` as modified but not staged",
+      "`parser.py` as staged, under the changes to be committed",
+      "`parser.py` as an untracked file",
+      "A clean working tree, with the changed line thrown away"
+    ],
+    "answer": 0,
+    "explanation": "Without a flag, reset works as `--mixed`: the branch and the index go back one commit and the working tree is left alone. The change of W is therefore still in the file, as an unstaged modification."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "```text\nA---B---C  main\n     \\\n      D---E  trial (HEAD)\n```\nWith `trial` checked out, Bao runs `git reset --hard main`. Where do the branches point afterwards?",
+    "options": [
+      "`main` at E and `trial` at E",
+      "`main` at B and `trial` at E",
+      "`main` at C and `trial` at E, with only the files changed to match C",
+      "`main` at C and `trial` at C; D and E are no longer on any branch"
+    ],
+    "answer": 3,
+    "explanation": "Reset moves the branch that is checked out, here `trial`, to the commit named: the tip of `main`, C. `main` itself is only read, and D and E are left without a branch."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Lena ran `git add report.md` too early. Which command takes `report.md` out of the staging area but keeps her edits in the file?",
+    "options": [
+      "`git rm -f report.md`",
+      "`git reset --hard`",
+      "`git restore report.md`",
+      "`git restore --staged report.md`"
+    ],
+    "answer": 3,
+    "explanation": "`git restore --staged` sets the file in the index back to its state in HEAD and leaves the working tree alone. `git reset HEAD report.md` does the same."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "```text\nA---B---C  main\n     \\\n      D---E  api\n           \\\n            F---G  ui\n```\nNadia wants the `ui` work on top of `main` without the `api` work, and runs `git rebase --onto main api ui`. Nothing conflicts. What is the result?",
+    "options": [
+      "D, E, F and G are all replayed on top of C and `ui` points to the last of them",
+      "F and G are replayed on top of C as F' and G', `ui` points to G', and `api` is unchanged",
+      "D and E are replayed on top of C and `api` points to the new E'",
+      "`main` is moved to G and nothing is replayed"
+    ],
+    "answer": 1,
+    "explanation": "`--onto main api ui` takes the commits that are on `ui` but not on `api` (F and G) and replays them onto the tip of `main`. D and E stay where they are, on `api`."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "`main` is `A-B-C-D`, all pushed and already pulled by the team. Commit C turns out to be wrong; D is fine. Amara runs `git revert` with the hash of C, and nothing conflicts. What is the history afterwards?",
+    "options": [
+      "`A-B-C-D-E`, where E undoes the changes of both C and D",
+      "`A-B-C-D-E`, where the new commit E undoes the changes of C and the changes of D are kept",
+      "`A-B-D'`, with C removed and D rewritten",
+      "`A-B`, with both C and D removed"
+    ],
+    "answer": 1,
+    "explanation": "Revert never removes commits. It adds a new commit that applies the opposite of the named commit's changes, so C and D stay in the history and only the effect of C is cancelled."
+  }
+]

@@ -1,0 +1,65 @@
+[
+  {
+    "id": 1,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "What is the difference between an is-a and a has-a relationship?",
+    "explanation": "An is-a relationship means one type is a special kind of another and is modelled with inheritance, while a has-a relationship means one object contains or uses another and is modelled with a field, that is composition. A simple test is to say the sentence aloud: a Car is a Vehicle sounds right, but a Car is an Engine does not, so the car should have an engine. Choosing inheritance for a has-a relationship is a common design mistake, because the subclass inherits methods that make no sense for it. For example, making Stack extend ArrayList exposes insert-at-any-position, which breaks the idea of a stack, whereas a Stack that has a list inside it can expose only push and pop."
+  },
+  {
+    "id": 2,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "How do implicit interfaces, as in Go, differ from the explicit interfaces of Java, and what are the trade-offs?",
+    "explanation": "In Java a class must declare that it implements an interface, so the type relationship is nominal and decided by the class's author. In Go any type that has the required methods automatically satisfies an interface, which is called structural typing, and Python's Protocol and TypeScript's interfaces work in a similar way. This lets the consumer define a small interface for exactly what it needs, even for types from a library it cannot change, which keeps interfaces small and decoupled. The trade-off is that a type may satisfy an interface by accident, and it is harder to find every implementation of an interface by searching the code. Explicit interfaces document intent clearly and catch a missing method at the class itself."
+  },
+  {
+    "id": 3,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is the Single Responsibility Principle?",
+    "explanation": "The Single Responsibility Principle says a class should have only one reason to change, meaning it should take care of one job. For example, a class that calculates salaries, saves them to the database and prints payslips mixes three concerns, so a change to the payslip layout risks breaking the calculation. Splitting it into separate classes makes each one smaller, easier to test and safer to change. It is the first of the SOLID principles of object-oriented design."
+  },
+  {
+    "id": 4,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "What is duck typing?",
+    "explanation": "Duck typing means an object is judged by the methods it has rather than by its declared class, following the saying that if it walks like a duck and quacks like a duck, it is a duck. Python and JavaScript work this way: a function that calls read on its argument works with a file, a network stream or a test double, as long as each has a read method. This gives polymorphism without a shared base class or interface. The cost is that a missing method is discovered only at runtime, so good tests and clear documentation matter more than in statically typed languages."
+  },
+  {
+    "id": 5,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is the difference between checked and unchecked exceptions?",
+    "explanation": "In Java, a checked exception must be either caught or declared in the method's throws clause, and the compiler enforces this. Checked exceptions are meant for recoverable conditions outside the program's control, such as a missing file or a network failure, so IOException is checked. Unchecked exceptions are subclasses of RuntimeException, such as NullPointerException or IllegalArgumentException, and usually signal programming errors, so the compiler does not force you to handle them; Error and its subclasses, such as OutOfMemoryError, are unchecked too. Languages such as Python and C# have only unchecked exceptions. The trade-off is that checked exceptions make failure paths explicit but can clutter code when they are wrapped and rethrown everywhere."
+  },
+  {
+    "id": 6,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is the difference between pass by value and pass by reference? How does Java or Python pass objects?",
+    "explanation": "In pass by value the function receives a copy of the argument, so changing the parameter does not affect the caller's variable. In pass by reference the function receives an alias for the caller's variable, so assigning to the parameter changes the caller's variable too. Java and Python pass a copy of the reference to an object, which is often described as pass by value of the reference. That means a function can mutate the object, for example by appending to a list, and the caller sees the change, but reassigning the parameter to a new object does not change the caller's variable. C++ supports true pass by reference with reference parameters."
+  },
+  {
+    "id": 7,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "In what order do constructors run when you create an object of a subclass?",
+    "explanation": "Construction runs from the top of the hierarchy down: the base class constructor runs first, then each subclass constructor in turn, ending with the class you actually created. In Java and C# every constructor begins by calling a parent constructor, either written explicitly with super or base, or inserted automatically for the no-argument one. Field initialisers differ by language: in Java a class's field initialisers run after the parent constructor returns and before the rest of that class's constructor body, while in C# they run before the parent constructor is called. If the parent has no no-argument constructor, the subclass must call one of its constructors explicitly or it will not compile. Destruction in C++ runs in the opposite order, from the subclass up to the base."
+  },
+  {
+    "id": 8,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What are upcasting and downcasting, and what is the risk of downcasting?",
+    "explanation": "Upcasting is treating a subclass object as its parent type, such as storing a Dog in an Animal variable; it is always safe and usually automatic. Downcasting is converting the parent-type reference back to the subclass type so you can call subclass-only methods. Downcasting is risky because the object might not actually be of that subclass, in which case Java throws a ClassCastException at runtime. You can check first with instanceof, but frequent downcasting is a design smell, since it usually means a method should have been declared in the parent type and overridden instead."
+  },
+  {
+    "id": 9,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "A teammate made a Stack class that extends a general list class to reuse its storage, and now some callers insert items into the middle of the stack. What is wrong with this design?",
+    "explanation": "By inheriting from the list, the stack exposes every public method of the list, such as insert at an index or remove from the middle, so it cannot protect its own last-in, first-out rule. A stack is not really a kind of list; it only uses one for storage, so the right relationship is has-a, not is-a. Java's old Stack class, which extends Vector, is a well-known example of this mistake. I would make the stack hold a private list and offer only push, pop, peek and isEmpty, delegating to the list inside. Callers can then use the stack only in the intended way, and the storage can later be swapped for an array or a linked list without affecting them."
+  }
+]

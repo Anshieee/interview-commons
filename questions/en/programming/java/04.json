@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "What does this Java program print?\n```java\npublic class Gym {\n    public static void main(String[] args) {\n        int[] lockers = new int[4];\n        lockers[1] = 6;\n        int emptyOne = lockers[0];\n        int usedOne = lockers[1];\n        System.out.println(emptyOne + usedOne + lockers.length);\n    }\n}\n```",
+    "options": [
+      "`064`",
+      "It does not compile",
+      "`10`",
+      "`6`"
+    ],
+    "answer": 2,
+    "explanation": "A new `int` array is filled with zeros, so `lockers[0]` is 0. All three operands are ints, so they are added: 0 + 6 + 4 = 10."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this Java program print?\n```java\npublic class Stacker {\n    public static void main(String[] args) {\n        StringBuilder pile = new StringBuilder();\n        for (int chip = 1; chip <= 4; chip++) {\n            if (chip % 2 == 0) {\n                pile.append(chip);\n            } else {\n                pile.insert(0, chip);\n            }\n        }\n        System.out.println(pile);\n    }\n}\n```",
+    "options": [
+      "`4321`",
+      "`1234`",
+      "`1324`",
+      "`3124`"
+    ],
+    "answer": 3,
+    "explanation": "Odd numbers go to the front and even numbers to the end: `1`, then `12`, then `312`, then `3124`."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this Java program print?\n```java\npublic class Vowels {\n    public static void main(String[] args) {\n        int vowels = 0, others = 0;\n        for (char ch : \"queue\".toCharArray()) {\n            switch (ch) {\n                case 'a': case 'e': case 'i': case 'o': case 'u':\n                    vowels++;\n                    break;\n                default:\n                    others++;\n            }\n        }\n        System.out.println(vowels + \" \" + others);\n    }\n}\n```",
+    "options": [
+      "`4 5`",
+      "`1 4`",
+      "`4 1`",
+      "`5 0`"
+    ],
+    "answer": 2,
+    "explanation": "The five labels share one body by falling through to it, and its `break` keeps a vowel from reaching `default`. Of the letters q, u, e, u, e, four are vowels and one is not."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "What does this Java program print?\n```java\nclass Animal {\n    static String kind() { return \"animal\"; }\n    String sound() { return \"silence\"; }\n}\nclass Dog extends Animal {\n    static String kind() { return \"dog\"; }\n    String sound() { return \"woof\"; }\n}\npublic class Kennel {\n    public static void main(String[] args) {\n        Animal pet = new Dog();\n        System.out.println(pet.kind() + \" \" + pet.sound());\n    }\n}\n```",
+    "options": [
+      "It does not compile",
+      "`animal woof`",
+      "`animal silence`",
+      "`dog woof`"
+    ],
+    "answer": 1,
+    "explanation": "A static method is not overridden, only hidden: `pet.kind()` is chosen at compile time from the declared type `Animal`. `sound` is an instance method, so the object's real class, `Dog`, decides."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this Java program print?\n```java\npublic class Waiting {\n    public static void main(String[] args) {\n        int[] queue = {3, 8, 5, 12, 7, 20};\n        int sum = 0;\n        for (int item : queue) {\n            if (item % 2 == 0) continue;\n            if (item > 6) break;\n            sum += item;\n        }\n        System.out.println(sum);\n    }\n}\n```",
+    "options": [
+      "`8`",
+      "`3`",
+      "`40`",
+      "`15`"
+    ],
+    "answer": 0,
+    "explanation": "`continue` skips the even numbers 8 and 12. The odd numbers 3 and 5 are added, giving 8; at 7 the `break` ends the loop before 7 is added."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "What does this Java program print?\n```java\npublic class Lantern {\n    public static void main(String[] args) {\n        String shelfLamp = \"lamp\";\n        String deskLamp = \"lamp\";\n        String spareLamp = new String(\"lamp\");\n        System.out.println((shelfLamp == deskLamp) + \" \" + (shelfLamp == spareLamp));\n    }\n}\n```",
+    "options": [
+      "`true false`",
+      "`false false`",
+      "`false true`",
+      "`true true`"
+    ],
+    "answer": 0,
+    "explanation": "Equal literals share one object in the string pool, so `shelfLamp == deskLamp` is true. `new String` always makes a separate object, so `shelfLamp == spareLamp` is false even though the characters match."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this Java program print?\n```java\npublic class Trim {\n    public static void main(String[] args) {\n        StringBuilder code = new StringBuilder(\"abcdef\");\n        code.setCharAt(2, 'X');\n        code.deleteCharAt(0);\n        code.setLength(3);\n        System.out.println(code + \" \" + code.length());\n    }\n}\n```",
+    "options": [
+      "`bXd 3`",
+      "`bXd 5`",
+      "`bcX 3`",
+      "`abX 3`"
+    ],
+    "answer": 0,
+    "explanation": "`setCharAt(2, 'X')` gives `abXdef`, `deleteCharAt(0)` gives `bXdef`, and `setLength(3)` cuts it to the first three characters, `bXd`."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this Java program print?\n```java\npublic class Cipher {\n    public static void main(String[] args) {\n        String plain = \"xyz\";\n        StringBuilder secret = new StringBuilder();\n        for (char ch : plain.toCharArray()) {\n            secret.append((char) ((ch - 'a' + 3) % 26 + 'a'));\n        }\n        System.out.println(secret);\n    }\n}\n```",
+    "options": [
+      "`yza`",
+      "`xyz`",
+      "`abc`",
+      "`bcd`"
+    ],
+    "answer": 2,
+    "explanation": "`ch - 'a'` is the letter's place from 0: 23, 24, 25. Adding 3 gives 26, 27, 28, and `% 26` wraps these to 0, 1, 2, which are `a`, `b`, `c` after `'a'` is added back."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "What does this Java program print?\n```java\npublic class Recorder {\n    public static void main(String[] args) {\n        int[] tape = {10, 20, 30};\n        int needle = 0;\n        tape[needle++] = tape[needle] + 1;\n        System.out.println(tape[0] + \" \" + tape[1] + \" \" + needle);\n    }\n}\n```",
+    "options": [
+      "`11 20 1`",
+      "`21 20 1`",
+      "`10 11 1`",
+      "`10 21 1`"
+    ],
+    "answer": 1,
+    "explanation": "Java evaluates the left side first: the target is `tape[0]`, and `needle` becomes 1. The right side then reads `tape[1] + 1` = 21, which is stored in `tape[0]`."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this Java program print?\n```java\npublic class Receipt {\n    public static void main(String[] args) {\n        String ticket = 7 + 2 + \"kg\" + 7 + 2;\n        String stub = \"kg\" + (7 + 2) + 7 * 2;\n        System.out.println(ticket + \" \" + stub);\n    }\n}\n```",
+    "options": [
+      "`72kg72 kg914`",
+      "`9kg9 kg914`",
+      "`9kg72 kg972`",
+      "`9kg72 kg914`"
+    ],
+    "answer": 3,
+    "explanation": "`+` works from left to right: 7 + 2 is the number 9, `9 + \"kg\"` is a string, and from then on 7 and 2 are joined on as text. In `stub` the brackets give 9 and `*` is done before `+`, giving 14; both are joined to `kg`."
+  }
+]

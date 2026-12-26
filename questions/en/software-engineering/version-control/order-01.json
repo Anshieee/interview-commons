@@ -1,0 +1,122 @@
+[
+  {
+    "id": 1,
+    "kind": "order",
+    "difficulty": 1,
+    "text": "Kofi has corrected a typo in `README.md` on his local `main` branch. Put what he does next in order, first to last, to get the correction onto the remote.",
+    "options": [
+      "`git add README.md`",
+      "`git commit -m \"Fix typo\"`",
+      "`git push origin main`"
+    ],
+    "explanation": "A change is staged, then committed to the local repository, and only committed work can be pushed to the remote."
+  },
+  {
+    "id": 2,
+    "kind": "order",
+    "difficulty": 2,
+    "text": "Running `git merge feature/search` on `main` stops with a conflict in `search.py`. Put the steps that finish the merge in order, first to last.",
+    "options": [
+      "Open `search.py` and find the conflict markers",
+      "Edit the file to the intended content and delete the markers",
+      "Mark the file as resolved with `git add search.py`",
+      "Conclude the merge with `git commit`"
+    ],
+    "explanation": "The conflicting region is located, then resolved by hand; staging the file tells Git it is resolved, and the commit completes the merge."
+  },
+  {
+    "id": 3,
+    "kind": "order",
+    "difficulty": 2,
+    "text": "A developer has `main` checked out, where a fix is already committed. The fix must also go into the maintenance branch `release/2.1`, which does not contain it, and nothing else from `main` may go with it. Put the steps in order, first to last.",
+    "options": [
+      "Find the fix's commit hash with `git log --oneline`, naming no branch",
+      "`git switch release/2.1`",
+      "Run `git cherry-pick` with that hash",
+      "`git push origin release/2.1`"
+    ],
+    "explanation": "`git log` with no branch named lists the history of the branch that is checked out, so the hash must be read while still on `main`, where the fix is. Cherry-pick copies a single commit onto the current branch, so the target branch is checked out next, the commit is applied and the branch is pushed."
+  },
+  {
+    "id": 4,
+    "kind": "order",
+    "difficulty": 2,
+    "text": "Starting on an up-to-date local `main`, Ananya fixes a login bug on a separate branch and merges it herself, with no pull request. She edits `login.js` straight after the first command. Put the commands in order, first to last.",
+    "options": [
+      "`git switch -c fix/login`",
+      "`git add login.js`",
+      "`git commit -m \"Fix login redirect\"`",
+      "`git switch main`",
+      "`git merge fix/login`",
+      "`git push origin main`"
+    ],
+    "explanation": "She creates the branch, stages and commits the fix on it, returns to `main`, merges the branch in, and pushes `main` so the remote has the fix."
+  },
+  {
+    "id": 5,
+    "kind": "order",
+    "difficulty": 1,
+    "text": "Aroha wants to contribute to an open-source project that she has no permission to push to. Put the steps of the fork workflow in order, first to last.",
+    "options": [
+      "Fork the project on the hosting site",
+      "Clone her fork to her computer",
+      "Create a branch and commit the change",
+      "Push the branch to her fork",
+      "Open a pull request to the original project"
+    ],
+    "explanation": "She needs her own copy on the host before she can clone it, commits before she can push, and a pushed branch before she can propose it to the original project."
+  },
+  {
+    "id": 6,
+    "kind": "order",
+    "difficulty": 2,
+    "text": "Diego's team allows changes to `main` only through pull requests. Put the steps for his rounding fix in order, first to last.",
+    "options": [
+      "Create a branch with `git switch -c fix/rounding`",
+      "Commit the fix on the branch",
+      "Publish the branch with `git push -u origin fix/rounding`",
+      "Open a pull request from the branch into `main`",
+      "A reviewer approves the pull request",
+      "The pull request is merged into `main`"
+    ],
+    "explanation": "A pull request needs a pushed branch that holds the commit, approval needs an open pull request, and the merge comes only after approval."
+  },
+  {
+    "id": 7,
+    "kind": "order",
+    "difficulty": 3,
+    "text": "Before opening a pull request, Emeka combines his last three commits, already pushed to his own branch, into one. Put the steps in order, first to last.",
+    "options": [
+      "Run `git rebase -i HEAD~3`",
+      "In the list that opens, change `pick` to `squash` on the second and third lines",
+      "Save and close the list",
+      "Edit the combined commit message and save it",
+      "Run `git push --force-with-lease`"
+    ],
+    "explanation": "Interactive rebase opens a to-do list; marking the later commits `squash` folds them into the first. Git then asks for the combined message, and the rewritten branch must be force-pushed."
+  },
+  {
+    "id": 8,
+    "kind": "order",
+    "difficulty": 3,
+    "text": "Lucía made three commits on her local `main` that belong on a new branch `feature/cart`. Nothing has been pushed, and she is on `main`. Put the commands in order, first to last, so that `main` loses the commits and `feature/cart` keeps them.",
+    "options": [
+      "`git branch feature/cart`",
+      "`git reset --hard HEAD~3`",
+      "`git switch feature/cart`"
+    ],
+    "explanation": "The new branch must be created first so that it points at the three commits. Resetting `main` back three commits then removes them from `main` only, and she switches to the branch to continue."
+  },
+  {
+    "id": 9,
+    "kind": "order",
+    "difficulty": 2,
+    "text": "With its default merge behaviour, `git pull` on `main` does several things. Put them in order, first to last.",
+    "options": [
+      "Contact the remote and download the commits the local repository lacks",
+      "Move the remote-tracking branch `origin/main` to the remote's newest commit",
+      "Merge `origin/main` into the local `main`"
+    ],
+    "explanation": "`git pull` is `git fetch` followed by `git merge`: the fetch downloads the new commits and updates `origin/main`, and the merge then brings them into the local branch."
+  }
+]

@@ -1,0 +1,114 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "An administrator stops managing switches with Telnet and uses SSH instead. A firewall rule that allowed the old protocol's default port is changed to allow the new one's. From which port to which?",
+    "options": [
+      "From 21 to 22",
+      "From 23 to 22",
+      "From 25 to 23",
+      "From 22 to 23"
+    ],
+    "answer": 1,
+    "explanation": "Telnet listens on TCP port 23 and SSH on TCP port 22."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A database server is bound only to the loopback address 127.0.0.1 on port 5432. A client on another machine tries to connect to the server's LAN address on port 5432. What is the result?",
+    "options": [
+      "The connection succeeds, but only for reading",
+      "The server forwards the connection to the loopback address",
+      "The connection is refused, because nothing is listening on that address",
+      "The connection succeeds, because the port number matches"
+    ],
+    "answer": 2,
+    "explanation": "A socket bound to one address accepts connections to that address only. The SYN to the LAN address finds no listener and is answered with a RST."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A packet capture shows a TCP segment from port 49,733 to port 22 with only the SYN flag set. What is most likely starting?",
+    "options": [
+      "A client is closing a file transfer",
+      "A client is opening an SSH session to a server",
+      "A mail server is delivering a message",
+      "A server is accepting a Telnet login"
+    ],
+    "answer": 1,
+    "explanation": "A lone SYN is the first segment of a handshake, sent by the client. Port 22 is SSH, and 49,733 is the client's temporary source port."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A company firewall allows TCP port 443 but blocks UDP port 443. What does this mean for browsers that support HTTP/3?",
+    "options": [
+      "They cannot load any HTTPS site at all",
+      "They switch to UDP port 80 for HTTP/3",
+      "Nothing changes, because HTTP/3 uses TCP port 443",
+      "They cannot use HTTP/3, which runs on QUIC over UDP, and fall back to HTTPS over TCP"
+    ],
+    "answer": 3,
+    "explanation": "HTTP/3 is carried by QUIC, which uses UDP port 443. With that blocked, browsers reach the same sites with HTTP/2 or HTTP/1.1 over TLS on TCP port 443."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Two different clients each send a UDP datagram to the same server program, which has one socket bound to port 5,000. How do the datagrams reach the program?",
+    "options": [
+      "They are merged into one byte stream in order of arrival",
+      "The system creates a separate connected socket for each client, as TCP's accept does",
+      "Both arrive on that one socket, and the program tells them apart by the sender address given with each",
+      "The second client's datagram is refused until the first client closes"
+    ],
+    "answer": 2,
+    "explanation": "UDP delivers by destination address and port only, so every datagram for port 5,000 lands on the same socket, each as its own message with its sender's address."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "How many bits wide is a TCP or UDP port number, and what is the highest port number?",
+    "options": [
+      "32 bits; 4,294,967,295",
+      "8 bits; 255",
+      "16 bits; 65,536",
+      "16 bits; 65,535"
+    ],
+    "answer": 3,
+    "explanation": "A port field is 16 bits, giving 65,536 values numbered 0 to 65,535."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Two users with different public IP addresses both happen to use source port 51,000 for a connection to the same web server on port 443. Does this cause a clash at the server?",
+    "options": [
+      "No: the server gives each user a different server port after the handshake",
+      "Yes: the server must move the second user to port 444",
+      "No: a TCP connection is identified by both addresses and both ports, and the source addresses differ",
+      "Yes: the server answers the second SYN with a RST"
+    ],
+    "answer": 2,
+    "explanation": "A connection is named by four values: source address, source port, destination address and destination port. The two connections differ in source address, so the server keeps them apart while using port 443 for both."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A port scanner sends a TCP SYN to port 8,443 on a server and gets back a segment with the RST flag set. What does that tell the scanner?",
+    "options": [
+      "The port is open, but the service is busy with another client",
+      "The host is reachable, but no program is listening on that port",
+      "A firewall is silently dropping traffic to that port",
+      "A program is listening and is ready to accept the connection"
+    ],
+    "answer": 1,
+    "explanation": "TCP answers a SYN for a port with no listener by sending a RST. A listening port would answer SYN-ACK, and a silent firewall would answer nothing."
+  }
+]

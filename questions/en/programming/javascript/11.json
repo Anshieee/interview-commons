@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this print?\n```js\nconst plugin = {\n  start() {\n    return 'started';\n  },\n};\nconsole.log(plugin.start?.(), plugin.stop?.(), typeof plugin.stop);\n```",
+    "options": [
+      "Nothing: a TypeError says `plugin.stop` is not a function",
+      "started undefined undefined",
+      "started undefined function",
+      "started null undefined"
+    ],
+    "answer": 1,
+    "explanation": "`?.()` calls the function only if it exists. `plugin.stop` is `undefined`, so the call is skipped and the expression gives `undefined` with no error."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "What does this print?\n```js\nconst queue = new Set([3, 1, 2]);\nconsole.log(queue.delete(1), queue.delete(7), queue.has(1), [...queue].join(''));\n```",
+    "options": [
+      "true false false 32",
+      "true false false 23",
+      "true true false 32",
+      "true false true 312"
+    ],
+    "answer": 0,
+    "explanation": "`delete` returns true only if the value was there to remove. The values left stay in insertion order, 3 then 2; a Set does not sort."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this print?\n```js\nclass Vault {\n  #code = 4821;\n  check(guess) {\n    return guess === this.#code;\n  }\n}\nconst v = new Vault();\nconsole.log(v.check(4821), v.code, Object.keys(v).length);\n```",
+    "options": [
+      "true undefined 1",
+      "true 4821 1",
+      "true undefined 0",
+      "false undefined 0"
+    ],
+    "answer": 2,
+    "explanation": "A `#` field is private: it can be read only by code inside the class, it is not a property named `code`, and it never appears in `Object.keys`. The method can still compare against it."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this print?\n```js\nclass Logger {\n  format(msg) {\n    return '[' + msg + ']';\n  }\n}\nclass LoudLogger extends Logger {\n  format(msg) {\n    return super.format(msg + msg) + '!';\n  }\n}\nconsole.log(new LoudLogger().format('saved'));\n```",
+    "options": [
+      "[savedsaved]",
+      "[savedsaved]!",
+      "[saved]!",
+      "[saved][saved]!"
+    ],
+    "answer": 1,
+    "explanation": "`super.format(...)` calls the parent's method with the doubled text, giving `[savedsaved]`. The child then adds `!` to that result."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "What order are the four words logged in?\n```js\nsetTimeout(() => console.log('timer'), 0);\nPromise.resolve()\n  .then(() => {\n    console.log('first');\n    Promise.resolve().then(() => console.log('inner'));\n  })\n  .then(() => console.log('second'));\n```",
+    "options": [
+      "first, second, timer, inner",
+      "first, second, inner, timer",
+      "timer, first, inner, second",
+      "first, inner, second, timer"
+    ],
+    "answer": 3,
+    "explanation": "`inner` is queued while the `first` callback is still running; `second` is queued only when that callback has returned, so `inner` comes before it. The microtask queue is emptied completely before the timer runs."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "What is logged?\n```js\nconst rect = {\n  w: 4,\n  h: 5,\n  get area() {\n    return this.w * this.h;\n  },\n};\nrect.w = 10;\nconsole.log(rect.area);\n```",
+    "options": [
+      "50",
+      "NaN",
+      "20",
+      "undefined"
+    ],
+    "answer": 0,
+    "explanation": "A getter is run each time the property is read, without brackets, and uses the values the object holds at that moment. After `w` becomes 10 it returns 10 × 5 = 50."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What is logged?\n```js\nclass Shape {\n  area() {\n    return 0;\n  }\n  describe() {\n    return 'area ' + this.area();\n  }\n}\nclass Square extends Shape {\n  constructor(side) {\n    super();\n    this.side = side;\n  }\n  area() {\n    return this.side ** 2;\n  }\n}\nconsole.log(new Square(3).describe());\n```",
+    "options": [
+      "area undefined",
+      "area 0",
+      "area 6",
+      "area 9"
+    ],
+    "answer": 3,
+    "explanation": "`describe` is inherited, but `this` is the `Square`, so `this.area()` finds the overriding method first. It returns 3 squared, which is 9."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this print?\n```js\nconst stock = new Map();\nstock.set('nuts', 4).set('bolts', 9).set('gears', 2).set('nuts', 6);\nstock.delete('bolts');\nstock.set('bolts', 1);\nconsole.log([...stock.keys()].join(' '), stock.get('nuts'));\n```",
+    "options": [
+      "nuts gears bolts 4",
+      "nuts gears bolts 6",
+      "gears nuts bolts 6",
+      "nuts bolts gears 6"
+    ],
+    "answer": 1,
+    "explanation": "A Map lists keys in insertion order. Setting an existing key changes its value but keeps its place, while a key that was deleted and added again goes to the end."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "What is logged?\n```js\nconst ok = new Promise((r) => setTimeout(() => r('ok'), 30));\nconst bad = new Promise((_, rej) => setTimeout(() => rej(new Error('bad')), 10));\nPromise.all([ok, bad])\n  .then((v) => console.log('all ' + v.length))\n  .catch((e) => console.log('rejected ' + e.message));\n```",
+    "options": [
+      "all 1",
+      "all 1, rejected bad",
+      "rejected bad",
+      "all 2"
+    ],
+    "answer": 2,
+    "explanation": "`Promise.all` rejects as soon as any input rejects, with that reason. It never fulfils with a partial list, so the `then` callback is skipped."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "What two lines does this print?\n```js\nconst log = [];\nasync function saveAll() {\n  [1, 2, 3].forEach(async (n) => {\n    await null;\n    log.push(n);\n  });\n  log.push('end');\n  console.log(log.join(' '));\n}\nsaveAll();\nsetTimeout(() => console.log(log.join(' ')), 0);\n```",
+    "options": [
+      "`end 1 2 3` then `end 1 2 3`",
+      "`end` then `end`",
+      "`end` then `end 1 2 3`",
+      "`1 2 3 end` then `1 2 3 end`"
+    ],
+    "answer": 2,
+    "explanation": "`forEach` does not wait for the promises its async callbacks return: each callback pauses at `await` and `forEach` moves on. So `end` is pushed and printed first, and the three numbers are pushed in microtasks before the timer prints again."
+  }
+]

@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "What is printed when this code runs?\n```python\ntasks = [\"plan\", \"build\", \"test\"]\nnumbered = []\nfor i, t in enumerate(tasks, start=1):\n    numbered.append(f\"{i}.{t}\")\nsecond = list(enumerate(tasks))[1]\nprint(numbered[0], numbered[-1], second)\n```",
+    "options": [
+      "`1.plan 3.test (2, 'build')`",
+      "`0.plan 2.test (1, 'build')`",
+      "`1.plan 3.test [1, 'build']`",
+      "`1.plan 3.test (1, 'build')`"
+    ],
+    "answer": 3,
+    "explanation": "`enumerate` pairs each item with a counter that starts at 0 unless `start` says otherwise. With `start=1` the labels run from 1 to 3; the plain call gives the tuple `(1, 'build')` for the second item."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this print?\n```python\nrow = [1, 2, 3, 4, 5]\nrow[1:4] = [9]\nrow[:0] = [7, 7]\nsize = len(row)\nprint(row, size)\n```",
+    "options": [
+      "`[1, 9, 5] 3`",
+      "`[7, 7, 1, 9, 5] 5`",
+      "`[7, 7, 1, 9, 9, 9, 5] 7`",
+      "`[7, 7, 9, 5] 4`"
+    ],
+    "answer": 1,
+    "explanation": "Assigning to a slice replaces that stretch with the new items, whatever their number: `row[1:4] = [9]` turns the list into `[1, 9, 5]`. `row[:0]` is the empty stretch at the front, so `[7, 7]` is inserted there, giving five items."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this print?\n```python\nvisits = [\"home\", \"docs\", \"home\", \"blog\", \"docs\", \"home\"]\nseen = set()\nunique = []\nfor page in visits:\n    if page not in seen:\n        seen.add(page)\n        unique.append(page)\nprint(unique, visits.count(\"home\") - len(seen))\n```",
+    "options": [
+      "`['home', 'docs', 'blog'] 3`",
+      "`['home', 'docs', 'home', 'blog'] 0`",
+      "`['home', 'docs', 'blog'] 0`",
+      "`['blog', 'docs', 'home'] 0`"
+    ],
+    "answer": 2,
+    "explanation": "The set remembers which pages have been met, and the list records each page the first time only, so order of first appearance is kept. `home` occurs 3 times and there are 3 distinct pages, so the difference is 0."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this program print?\n```python\nempty = []\nrows = [[1], [], [0]]\na = all(empty)\nb = any(empty)\nc = all(rows)\nprint(a, b, c, any(rows[2]), all(rows[0]))\n```",
+    "options": [
+      "`True False False False True`",
+      "`True False True False True`",
+      "`False False False False True`",
+      "`True False False True True`"
+    ],
+    "answer": 0,
+    "explanation": "`all` of an empty sequence is `True` (nothing fails) and `any` of it is `False` (nothing passes). `all(rows)` is `False` because the empty inner list is falsy, and `any([0])` is `False` because 0 is falsy."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this program print?\n```python\ndef reset(values):\n    values.clear()\n    values = [1, 2]\n    values.append(3)\n    return values\n\nmine = [7, 8]\nresult = reset(mine)\nprint(mine, result)\n```",
+    "options": [
+      "`[] [1, 2, 3]`",
+      "`[] []`",
+      "`[1, 2, 3] [1, 2, 3]`",
+      "`[7, 8] [1, 2, 3]`"
+    ],
+    "answer": 0,
+    "explanation": "`values.clear()` empties the caller's list, because the parameter refers to the same object. `values = [1, 2]` then rebinds the local name to a new list, so the append and the return concern that new list only."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "What is printed when this code runs?\n```python\nnumbers = [4, 7, 10, 13, 16]\ndoubled = [n * 2 for n in numbers if n % 2 == 0]\ntotal = sum(doubled)\ncount = len(doubled)\nprint(doubled, total, count)\n```",
+    "options": [
+      "`[8, 20, 32] 60 3`",
+      "`[8, 14, 20, 26, 32] 100 5`",
+      "`[14, 26] 40 2`",
+      "`[4, 10, 16] 30 3`"
+    ],
+    "answer": 0,
+    "explanation": "The `if` at the end keeps only the even numbers 4, 10 and 16, and each is doubled: 8, 20, 32. That is 3 values with a sum of 60."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "What does this print?\n```python\na = -3 ** 2\nb = (-3) ** 2\nc = -7 // 2 * 2\nd = -(7 // 2) * 2\nprint(a, b, c, d)\n```",
+    "options": [
+      "`-9 9 -8 -8`",
+      "`-9 9 -6 -6`",
+      "`-9 9 -8 -6`",
+      "`9 9 -8 -6`"
+    ],
+    "answer": 2,
+    "explanation": "`**` binds tighter than the minus sign, so `-3 ** 2` is `-(3 ** 2) = -9`. The minus binds tighter than `//`, so `c` is `(-7 // 2) * 2 = -4 * 2 = -8`, while `d` floors the positive value first: `-(3) * 2 = -6`."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What is the output of this program?\n```python\ntemps = [18, 25, 31, 12]\nfor index, value in enumerate(temps):\n    if value > 20:\n        temps[index] = value - 20\n    value = 0\nprint(temps)\n```",
+    "options": [
+      "`[18, 25, 31, 12]`",
+      "`[0, 0, 0, 0]`",
+      "`[0, 5, 11, 0]`",
+      "`[18, 5, 11, 12]`"
+    ],
+    "answer": 3,
+    "explanation": "Assigning to `temps[index]` changes the list, so 25 and 31 become 5 and 11. Assigning to the loop variable `value` only rebinds that name and never touches the list."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this print?\n```python\nscores = [91, 78, 85, 60, 99]\ntop, *middle, bottom = scores\n*rest, third, fourth = middle\ngap = third - fourth\nprint(top, middle, rest, gap)\n```",
+    "options": [
+      "`91 [78, 85, 60] [78, 85] -39`",
+      "`91 [78, 85, 60] [78] 25`",
+      "`91 [78, 85, 60] 78 25`",
+      "`91 (78, 85, 60) (78,) 25`"
+    ],
+    "answer": 1,
+    "explanation": "A starred name takes whatever the other names leave, always as a list. `middle` gets the three values between the first and the last; in the next line the last two go to `third` (85) and `fourth` (60), so `rest` is the list `[78]` and the gap is 25."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What is the output of this program?\n```python\nanswers = [True, False, True, True]\nscore = sum(answers)\nflags = [bool(x) for x in (\"False\", 0, -1, {})]\ndouble = True + True\nprint(score, flags, double)\n```",
+    "options": [
+      "`3 [True, False, False, False] 2`",
+      "`3 [False, False, True, False] 2`",
+      "`3 [True, False, True, False] True`",
+      "`3 [True, False, True, False] 2`"
+    ],
+    "answer": 3,
+    "explanation": "`True` counts as 1 and `False` as 0 in arithmetic, so the sum is 3 and `True + True` is 2. Any non-empty string is truthy, even the text `False`; any non-zero number is truthy, even -1; an empty dict is falsy."
+  }
+]

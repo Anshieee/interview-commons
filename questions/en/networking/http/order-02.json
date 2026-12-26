@@ -1,0 +1,126 @@
+[
+  {
+    "id": 1,
+    "kind": "order",
+    "difficulty": 1,
+    "text": "HTTP status codes fall into five classes by their first digit. Put the classes in order of that digit, from lowest to highest.",
+    "options": [
+      "Informational",
+      "Success",
+      "Redirection",
+      "Client error",
+      "Server error"
+    ],
+    "explanation": "Codes starting with 1 are informational, 2 success, 3 redirection, 4 client error and 5 server error."
+  },
+  {
+    "id": 2,
+    "kind": "order",
+    "difficulty": 2,
+    "text": "A site serves its images through a CDN. One image is requested for the very first time, and a little later by a second visitor near the same edge server. Put the events in order, first to last.",
+    "options": [
+      "The first visitor's request reaches the edge server, which has no copy",
+      "The edge server requests the image from the origin server",
+      "The origin server returns the image to the edge server",
+      "The edge server stores a copy and sends the image to the first visitor",
+      "The second visitor's request is answered from the edge server's copy"
+    ],
+    "explanation": "The first request is a cache miss, so the edge server must fetch from the origin. It keeps a copy, and later requests are hits that never reach the origin."
+  },
+  {
+    "id": 3,
+    "kind": "order",
+    "difficulty": 1,
+    "text": "A page has moved for good from `/old-prices` to `/prices`. A browser follows an old link. Put the messages in order, first to last.",
+    "options": [
+      "`GET /old-prices` from the browser",
+      "`301 Moved Permanently` with `Location: /prices` from the server",
+      "`GET /prices` from the browser",
+      "`200 OK` with the page from the server"
+    ],
+    "explanation": "A redirect is a response that names a new address in `Location`; the browser then makes a second request to that address."
+  },
+  {
+    "id": 4,
+    "kind": "order",
+    "difficulty": 2,
+    "text": "Leila types `https://news.example.org/today` into a browser that has never visited the site. Put the steps in order, first to last.",
+    "options": [
+      "The browser splits the URL into scheme, host and path",
+      "It looks up the address of `news.example.org` through DNS",
+      "It opens a TCP connection to port 443 at that address",
+      "It completes a TLS handshake",
+      "It sends `GET /today`",
+      "It receives the HTML and starts to draw the page"
+    ],
+    "explanation": "The host name must become an address before a connection can be opened, TCP must be up before TLS can run over it, and an `https` request is sent only once TLS is ready."
+  },
+  {
+    "id": 5,
+    "kind": "order",
+    "difficulty": 2,
+    "text": "A chat page opens a WebSocket to its server. Put the events in order, first to last.",
+    "options": [
+      "The browser sends an HTTP GET request with `Upgrade: websocket`",
+      "The server replies `101 Switching Protocols`",
+      "Chat messages travel both ways as WebSocket frames",
+      "One side sends a Close frame and the other answers with its own",
+      "The TCP connection is closed"
+    ],
+    "explanation": "A WebSocket starts life as an HTTP request that asks to upgrade. After the 101 response the same TCP connection carries frames in both directions until a closing handshake ends it."
+  },
+  {
+    "id": 6,
+    "kind": "order",
+    "difficulty": 2,
+    "text": "A browser uses one persistent HTTP/1.1 connection, without pipelining, to fetch a page and then its stylesheet. Put the events in order, first to last.",
+    "options": [
+      "The TCP connection is opened",
+      "The browser requests the page",
+      "The server sends the page",
+      "The browser requests the stylesheet on the same connection",
+      "The server sends the stylesheet",
+      "The idle connection is closed"
+    ],
+    "explanation": "The browser learns about the stylesheet only from the page, and without pipelining each request waits for the previous response. A persistent connection stays open between them and is closed only after it falls idle."
+  },
+  {
+    "id": 7,
+    "kind": "order",
+    "difficulty": 3,
+    "text": "A user types `http://bank.example` into a browser that has never visited the site. The site is served over HTTPS only and uses HSTS. Put the events in order, first to last.",
+    "options": [
+      "The browser sends a plain HTTP request to port 80",
+      "The server answers with a redirect to `https://bank.example/`",
+      "The browser connects to port 443 and completes a TLS handshake",
+      "The server's HTTPS response carries a `Strict-Transport-Security` header",
+      "On a later visit the browser changes `http://` to `https://` by itself before sending anything"
+    ],
+    "explanation": "A browser honours the HSTS header only when it arrives over HTTPS, so the very first visit still begins in plain HTTP and is redirected. After that the browser remembers the rule and upgrades the request itself."
+  },
+  {
+    "id": 8,
+    "kind": "order",
+    "difficulty": 2,
+    "text": "A command-line client fetches a page protected by HTTP Basic authentication, and at first sends no credentials. Put the messages in order, first to last.",
+    "options": [
+      "A GET request with no `Authorization` header",
+      "`401 Unauthorized` with a `WWW-Authenticate` header",
+      "The same GET request with an `Authorization` header",
+      "`200 OK` with the page"
+    ],
+    "explanation": "The server challenges with 401 and `WWW-Authenticate`, and the client repeats the request with its credentials in `Authorization`."
+  },
+  {
+    "id": 9,
+    "kind": "order",
+    "difficulty": 1,
+    "text": "The opening line of an HTTP/1.1 request, such as `GET /index.html HTTP/1.1`, is made of three pieces with spaces between them. Put the pieces in order, from left to right.",
+    "options": [
+      "Method",
+      "Request target",
+      "HTTP version"
+    ],
+    "explanation": "The request line gives the method (`GET`), then the target (`/index.html`), then the protocol version (`HTTP/1.1`)."
+  }
+]

@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "What is the name of the step in which a process chosen by the short-term scheduler is moved from ready to running and handed the CPU?",
+    "options": [
+      "Swap-out",
+      "Preemption",
+      "Admission",
+      "Dispatch"
+    ],
+    "answer": 3,
+    "explanation": "The dispatcher gives control of the CPU to the selected ready process: it switches context and jumps to the right point in that process's program."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A background parent process exits normally while its child is still running. On a Unix-like system, what happens to the child?",
+    "options": [
+      "It is terminated together with its parent",
+      "It is blocked until a new parent calls `wait()` on it",
+      "It becomes an orphan and is adopted by another process, traditionally init (PID 1)",
+      "It becomes a zombie at once"
+    ],
+    "answer": 2,
+    "explanation": "A child that outlives its parent keeps running as an orphan. The kernel gives it a new parent, traditionally init, which will collect its exit status when it ends."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A process in the ready state has everything it needs to run except one thing. What is it?",
+    "options": [
+      "The completion of an I/O request",
+      "Admission by the long-term scheduler",
+      "A signal from its parent process",
+      "A CPU to run on"
+    ],
+    "answer": 3,
+    "explanation": "Ready means the process could execute immediately if it were given a processor. A process that lacks an I/O result is waiting, not ready."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A parent process calls `wait()` while its only child is still running. What state is the parent in until the child terminates?",
+    "options": [
+      "Ready",
+      "Zombie",
+      "Waiting (blocked)",
+      "Running"
+    ],
+    "answer": 2,
+    "explanation": "`wait()` blocks the caller until a child changes state. The parent is therefore waiting for an event (the child's exit) and uses no CPU time."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A server has 4 CPU cores and 11 processes that have been admitted and have not finished. At most how many of them can be in the running state at the same instant?",
+    "options": [
+      "1",
+      "4",
+      "11",
+      "7"
+    ],
+    "answer": 1,
+    "explanation": "A core executes one process at a time, so no more than 4 processes can be running. The other 7 must be ready or waiting."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A process calls `sleep(5)`. In which state does it spend the five seconds, and which state does it enter when the timer expires?",
+    "options": [
+      "Running, then ready",
+      "Waiting, then ready",
+      "Ready, then running",
+      "Waiting, then running"
+    ],
+    "answer": 1,
+    "explanation": "A sleeping process is blocked on a timer event, so it is waiting. When the timer expires it becomes ready and must still be dispatched before it runs."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "During a context switch, where does the kernel save the outgoing process's program counter and register values so that the process can resume later?",
+    "options": [
+      "In the swap area on disk",
+      "In that process's process control block",
+      "In the interrupt vector table",
+      "In the incoming process's page table"
+    ],
+    "answer": 1,
+    "explanation": "The process control block holds everything the kernel needs to restart a process, including the saved program counter and CPU registers."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Assume every call to `fork()` succeeds.\n```c\n#include <unistd.h>\n\nint main(void) {\n    if (fork() == 0) {\n        fork();\n    }\n    fork();\n    return 0;\n}\n```\nHow many processes in total, counting the original, end up running this program?",
+    "options": [
+      "6",
+      "4",
+      "5",
+      "8"
+    ],
+    "answer": 0,
+    "explanation": "The first `fork()` gives a parent and a child. Only the child (where `fork()` returned 0) enters the `if` and forks again, making 3 processes. All 3 then run the last `fork()`, giving 6."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Assume every call to `fork()` succeeds. `fork()` returns 0 in the child and the child's process ID (a non-zero value) in the parent.\n```c\n#include <unistd.h>\n\nint main(void) {\n    fork() && fork() && fork();\n    return 0;\n}\n```\nHow many processes in total, counting the original, exist after this statement has run in every process?",
+    "options": [
+      "4",
+      "8",
+      "3",
+      "6"
+    ],
+    "answer": 0,
+    "explanation": "`&&` stops as soon as an operand is 0. Each child sees 0 from the `fork()` that created it and goes no further, while the original sees a non-zero value each time and calls all three. That is the original plus 3 children."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A process is in the ready/suspend state. Which action moves it to the ready state?",
+    "options": [
+      "The short-term scheduler dispatches it",
+      "The event it was waiting for occurs",
+      "Its time quantum expires",
+      "The medium-term scheduler swaps it back into main memory"
+    ],
+    "answer": 3,
+    "explanation": "A ready/suspend process is already able to run but is held on disk. Swapping it in, the job of the medium-term scheduler, makes it ready."
+  }
+]

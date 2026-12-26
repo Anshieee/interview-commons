@@ -1,0 +1,128 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Tariq counts the calls made by a recursive string reversal.\n```python\ncalls = 0\n\ndef rev(s):\n    global calls\n    calls += 1\n    if s == \"\":\n        return \"\"\n    return rev(s[1:]) + s[0]\n\nprint(rev(\"code\"), calls)\n```\nWhat does the program print?",
+    "options": [
+      "edoc 5",
+      "code 5",
+      "edoc 3",
+      "edoc 4"
+    ],
+    "answer": 0,
+    "explanation": "Each call moves the first letter to the back of the reversed remainder, giving \"edoc\". There is one call for each of the four letters and one more for the empty string, five in all."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "The loop tracks the lowest price seen so far and the best gain from buying low and selling later.\n```python\nprices = [7, 2, 9, 1, 6]\nlow = prices[0]\nbest = 0\nfor p in prices[1:]:\n    best = max(best, p - low)\n    low = min(low, p)\nprint(low, best)\n```\nWhat is printed?",
+    "options": [
+      "1 7",
+      "1 8",
+      "1 5",
+      "2 7"
+    ],
+    "answer": 0,
+    "explanation": "The best gain is 9 - 2 = 7, found while `low` is 2. Later `low` falls to 1, but the only price after that is 6, a gain of 5, which does not beat 7."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A list is used as a queue: values leave at the front and join at the back.\n```python\nqueue = [1]\norder = []\nwhile queue and len(order) < 5:\n    n = queue.pop(0)\n    order.append(n)\n    queue.append(2 * n)\n    queue.append(2 * n + 1)\nprint(order[-1], len(queue))\n```\nWhat does the program print?",
+    "options": [
+      "5 10",
+      "5 4",
+      "4 5",
+      "5 6"
+    ],
+    "answer": 3,
+    "explanation": "Each turn removes one value and adds two, so the queue grows by one: it starts with 1 value and holds 6 after five turns. The values leave in the order 1, 2, 3, 4, 5, so the fifth one out is 5."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "`cur` is the best sum of a run ending at the current element, and `best` is the best seen anywhere.\n```python\nxs = [3, -5, 4, -1, 2, -6, 1]\nbest = cur = xs[0]\nfor x in xs[1:]:\n    cur = max(x, cur + x)\n    best = max(best, cur)\nprint(best, cur)\n```\nWhat is printed?",
+    "options": [
+      "4 1",
+      "5 0",
+      "6 1",
+      "5 1"
+    ],
+    "answer": 3,
+    "explanation": "`cur` takes the values 3, -2, 4, 3, 5, -1, 1: at 4 and at the final 1 it starts a new run, because the run so far is negative. The largest value it reaches is 5 (4 - 1 + 2), and it ends at 1."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A sorted list was rotated, and this loop looks for its smallest value.\n```python\nxs = [6, 7, 9, 1, 2, 4, 5]\nlo, hi = 0, len(xs) - 1\nwhile lo < hi:\n    mid = (lo + hi) // 2\n    if xs[mid] > xs[hi]:\n        lo = mid + 1\n    else:\n        hi = mid\nprint(lo, xs[lo])\n```\nWhat does it print?",
+    "options": [
+      "4 2",
+      "3 1",
+      "0 6",
+      "2 9"
+    ],
+    "answer": 1,
+    "explanation": "Midpoint 3 holds 1, not above `xs[6] = 5`, so `hi` becomes 3. Midpoint 1 holds 7, above `xs[3] = 1`, so `lo` becomes 2; midpoint 2 holds 9, again above 1, so `lo` becomes 3 and the loop stops at index 3, value 1."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "The loop compares the two ends of a seven-letter word and moves inwards. What is printed?\n```python\ns = \"racecar\"\ni, j, checks = 0, len(s) - 1, 0\nwhile i < j:\n    checks += 1\n    if s[i] != s[j]:\n        break\n    i += 1\n    j -= 1\nprint(checks, i, j)\n```",
+    "options": [
+      "7 3 3",
+      "4 3 3",
+      "3 3 3",
+      "3 2 4"
+    ],
+    "answer": 2,
+    "explanation": "The pairs r-r, a-a and c-c are compared, three checks in all, and each one moves both indexes inwards. They meet at index 3, the middle letter, which needs no comparison because `i < j` is then false."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "This function prints both before and after it calls itself. What is the output?\n```python\ndef walk(n):\n    if n == 0:\n        print(\"x\", end=\" \")\n        return\n    print(n, end=\" \")\n    walk(n - 1)\n    print(n, end=\" \")\n\nwalk(2)\n```",
+    "options": [
+      "2 1 x 2 1",
+      "1 2 x 2 1",
+      "2 1 x",
+      "2 1 x 1 2"
+    ],
+    "answer": 3,
+    "explanation": "On the way down each call prints its `n`: 2, then 1. The base case prints x, and then the calls finish in reverse order, printing 1 and then 2."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "This is the partition step of quicksort, with the final element as the pivot.\n```python\na = [5, 2, 8, 5, 1, 5]\npivot = a[-1]\ni = 0\nfor j in range(len(a) - 1):\n    if a[j] < pivot:\n        a[i], a[j] = a[j], a[i]\n        i += 1\na[i], a[-1] = a[-1], a[i]\nprint(i, a)\n```\nWhat is printed?",
+    "options": [
+      "`2 [2, 1, 5, 5, 5, 8]`",
+      "`4 [2, 1, 5, 5, 5, 8]`",
+      "`2 [1, 2, 5, 5, 5, 8]`",
+      "`2 [2, 1, 8, 5, 5, 5]`"
+    ],
+    "answer": 0,
+    "explanation": "Only values strictly below 5 are moved to the front: 2 is swapped to index 0 and 1 to index 1, so `i` ends at 2. The pivot is then swapped with the 8 at index 2; the other 5s are not below the pivot and stay to its right."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Two sorted lists with repeated values are walked with one index each.\n```python\na = [1, 2, 2, 4, 6]\nb = [2, 2, 2, 6, 7]\ni = j = 0\ncommon = []\nwhile i < len(a) and j < len(b):\n    if a[i] == b[j]:\n        common.append(a[i])\n        i += 1\n        j += 1\n    elif a[i] < b[j]:\n        i += 1\n    else:\n        j += 1\nprint(common)\n```\nWhat does it print?",
+    "options": [
+      "`[2, 2]`",
+      "`[2, 6]`",
+      "`[2, 2, 2, 6]`",
+      "`[2, 2, 6]`"
+    ],
+    "answer": 3,
+    "explanation": "Each match uses up one element from both lists, so a value is reported as often as it appears in both: 2 appears twice in `a` and three times in `b`, giving two 2s. The 6 matches once, and the third 2 of `b` finds no partner."
+  }
+]

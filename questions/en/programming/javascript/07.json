@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "What does this code log?\n```js\nconst pool = [1, 2, 2, 3, 2];\nfor (let i = 0; i < pool.length; i++) {\n  if (pool[i] === 2) pool.splice(i, 1);\n}\nconsole.log(pool.join(\"\"));\n```",
+    "options": [
+      "`1223`",
+      "`13`",
+      "`123`",
+      "`1232`"
+    ],
+    "answer": 2,
+    "explanation": "When `splice` removes the 2 at index 1, the next 2 slides into index 1, but `i` moves on to 2, so that one is never tested. The last 2 is found at index 3 and removed, leaving 1, 2, 3."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What is logged?\n```js\nfor (var lap = 0; lap < 4; lap++) {}\nlet laps = 0;\nfor (let turn = 0; turn < 4; turn++) laps++;\nconsole.log(lap, laps, typeof turn);\n```",
+    "options": [
+      "`4 4 undefined`",
+      "Nothing: a ReferenceError is thrown",
+      "`4 4 number`",
+      "`3 4 undefined`"
+    ],
+    "answer": 0,
+    "explanation": "`var lap` belongs to the whole script and holds 4 once the loop has ended. `let turn` exists only inside its loop, so outside it `typeof turn` is `\"undefined\"`."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this program log?\n```js\nconst lanes = [\"a\", \"b\", \"c\", \"d\", \"e\"];\nconst cut = lanes.slice(1, 3);\nconst pulled = lanes.splice(1, 3);\nconsole.log(cut.join(\"\"), pulled.join(\"\"), lanes.join(\"\"));\n```",
+    "options": [
+      "`bc bcd abcde`",
+      "`bc bcd ae`",
+      "`bcd bcd ae`",
+      "`bc bc ade`"
+    ],
+    "answer": 1,
+    "explanation": "`slice(1, 3)` copies indexes 1 and 2 and leaves the array alone. `splice(1, 3)` removes 3 items starting at index 1 from the array itself and returns them."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this program log?\n```js\nfunction relabel(box) {\n  box.label = \"sent\";\n  box = { label: \"lost\" };\n  box.label = \"found\";\n}\nconst crate = { label: \"new\" };\nrelabel(crate);\nconsole.log(crate.label);\n```",
+    "options": [
+      "`new`",
+      "`lost`",
+      "`sent`",
+      "`found`"
+    ],
+    "answer": 2,
+    "explanation": "The function receives a reference to `crate`, so the first line changes the real object. Giving `box` a new object only repoints the local name; later changes go to that new object."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this code log?\n```js\n\"use strict\";\nconst kettle = {\n  litres: 2,\n  volume() {\n    return this === undefined ? \"no this\" : this.litres;\n  },\n};\nconst loose = kettle.volume;\nconsole.log(kettle.volume(), loose());\n```",
+    "options": [
+      "`2 no this`",
+      "`2 undefined`",
+      "`2 2`",
+      "Nothing: a TypeError is thrown"
+    ],
+    "answer": 0,
+    "explanation": "Called as `kettle.volume()`, `this` is `kettle`. The bare call `loose()` has no object in front, and in strict mode `this` is then `undefined`."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "What does this snippet log?\n```js\nconst prices = [10, 20, 30];\nconst taxed = prices.map((p) => {\n  p * 2;\n});\nconst kept = prices.filter((p) => (p > 10 ? p * 0 : p));\nconsole.log(taxed[0], kept.join(\",\"));\n```",
+    "options": [
+      "`20 10`",
+      "`undefined 20,30`",
+      "`undefined 10`",
+      "`20 0,0`"
+    ],
+    "answer": 2,
+    "explanation": "An arrow body in braces needs `return`; without it every result is `undefined`. `filter` keeps an item when the result is truthy: 10 gives 10 (kept), while 20 and 30 give 0 (dropped)."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "What is logged?\n```js\nconst stack = [1, 2];\nconst size = stack.push(3, 4);\nconst tail = stack.pop();\nconst head = stack.shift();\nconsole.log(size, tail, head, stack.join(\"-\"));\n```",
+    "options": [
+      "`4 4 2 1-3`",
+      "`4 3 1 2-4`",
+      "`1,2,3,4 4 1 2-3`",
+      "`4 4 1 2-3`"
+    ],
+    "answer": 3,
+    "explanation": "`push` returns the new length (4), not the array. `pop` removes and returns the last item (4) and `shift` the first (1), which leaves 2 and 3."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this program log?\n```js\nfunction Lamp(watts) {\n  this.watts = watts;\n}\nconst Spark = (watts) => {\n  this.watts = watts;\n};\nconst desk = new Lamp(40);\nlet note;\ntry {\n  new Spark(60);\n  note = \"built\";\n} catch (err) {\n  note = err.name;\n}\nconsole.log(desk.watts, note);\n```",
+    "options": [
+      "`40 built`",
+      "`40 TypeError`",
+      "`40 ReferenceError`",
+      "`undefined TypeError`"
+    ],
+    "answer": 1,
+    "explanation": "`new` works with an ordinary function and sets `this` to the new object, so `desk.watts` is 40. An arrow function cannot be used as a constructor: `new Spark(60)` throws a `TypeError`."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "What does this snippet log?\n```js\nlet mood = \"calm\";\nconst describe = () => mood;\nmood = \"busy\";\nconsole.log(describe());\n```",
+    "options": [
+      "Nothing: a ReferenceError is thrown",
+      "`undefined`",
+      "`calm`",
+      "`busy`"
+    ],
+    "answer": 3,
+    "explanation": "A function keeps a link to the variable itself, not a copy of the value it had when the function was made. When `describe` runs, `mood` is already `\"busy\"`."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "What does this code log?\n```js\nconst cart = { apples: 2 };\nconst sameCart = cart;\nsameCart.apples += 3;\nconst otherCart = { apples: 5 };\nconsole.log(cart.apples, cart === sameCart, cart === otherCart);\n```",
+    "options": [
+      "`2 true false`",
+      "`2 false false`",
+      "`5 true false`",
+      "`5 true true`"
+    ],
+    "answer": 2,
+    "explanation": "`sameCart` is a second name for the same object, so the change shows through `cart`. Objects are equal only when they are the same object, not when their contents match."
+  }
+]

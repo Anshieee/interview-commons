@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "What does this function log?\n```js\nfunction report() {\n  const before = total;\n  var total = 8;\n  console.log(before, total);\n}\nreport();\n```",
+    "options": [
+      "`8 8`",
+      "`undefined 8`",
+      "Nothing: a ReferenceError is thrown",
+      "`null 8`"
+    ],
+    "answer": 1,
+    "explanation": "The declaration `var total` is hoisted to the top of the function, but the value 8 is assigned only where the line stands. Reading it earlier gives `undefined`, not an error."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this code log?\n```js\n\"use strict\";\nconst pond = {\n  fish: 6,\n  count() {\n    const self = this;\n    function helper() {\n      return typeof this + \" \" + self.fish;\n    }\n    return helper();\n  },\n};\nconsole.log(pond.count());\n```",
+    "options": [
+      "`undefined 6`",
+      "Nothing: a TypeError is thrown",
+      "`object 6`",
+      "`undefined undefined`"
+    ],
+    "answer": 0,
+    "explanation": "`helper()` is a plain call, so in strict mode its own `this` is `undefined`. The variable `self` was saved while `this` was `pond`, so `self.fish` is 6."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What is logged?\n```js\nfunction shout(msg) {\n  msg.toUpperCase();\n}\nconst reply = shout(\"ok\");\nconsole.log(typeof reply, reply + 1, typeof (reply + \"1\"));\n```",
+    "options": [
+      "`string OK1 string`",
+      "`undefined NaN string`",
+      "`undefined 1 string`",
+      "`undefined NaN undefined`"
+    ],
+    "answer": 1,
+    "explanation": "The function has no `return`, so the call gives `undefined`. `undefined + 1` is `NaN`, and `undefined + \"1\"` joins text into the string `\"undefined1\"`."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this code log?\n```js\nconst readers = [];\nfor (var page = 1; page <= 3; page++) {\n  readers.push(() => page);\n}\nconsole.log(readers.map((read) => read()).join(\" \"));\n```",
+    "options": [
+      "`4 4 4`",
+      "`1 2 3`",
+      "`3 3 3`",
+      "`2 3 4`"
+    ],
+    "answer": 0,
+    "explanation": "`var page` is a single variable shared by all three functions. They are called after the loop has ended, when `page` is 4."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "What is logged?\n```js\nconst stamps = [];\nfor (var day = 1; day <= 3; day++) {\n  (function (frozen) {\n    stamps.push(() => frozen + day);\n  })(day);\n}\nconsole.log(stamps.map((stamp) => stamp()).join(\" \"));\n```",
+    "options": [
+      "`2 4 6`",
+      "`8 8 8`",
+      "`4 4 4`",
+      "`5 6 7`"
+    ],
+    "answer": 3,
+    "explanation": "Each call of the wrapper function gets its own `frozen` (1, 2 and 3). But `day` is one shared `var`, and it is 4 by the time the functions run, giving 5, 6 and 7."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Four loose comparisons are logged. What is the output?\n```js\nconst nothing = null;\nlet unset;\nconsole.log(0 == \"\", nothing == unset, nothing == 0, NaN == NaN);\n```",
+    "options": [
+      "`true true true false`",
+      "`false true false false`",
+      "`true true false false`",
+      "`true false false true`"
+    ],
+    "answer": 2,
+    "explanation": "`0 == \"\"` converts the empty string to 0. `null == undefined` is true by rule, but `null` equals nothing else under `==`, so `null == 0` is false. `NaN` is not equal to anything, itself included."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this code log?\n```js\nfunction introduce(greeting) {\n  return greeting + \" \" + this.alias;\n}\nconst pilot = { alias: \"Zed\" };\nconst nurse = { alias: \"Oya\" };\nconst bound = introduce.bind(pilot);\nconsole.log(bound.call(nurse, \"Hi\"), introduce.call(nurse, \"Yo\"));\n```",
+    "options": [
+      "`Hi Zed Yo Zed`",
+      "`Hi undefined Yo Oya`",
+      "`Hi Zed Yo Oya`",
+      "`Hi Oya Yo Oya`"
+    ],
+    "answer": 2,
+    "explanation": "`bind` fixes `this` for good, and a later `call` cannot change it, so `bound` still uses `pilot`. The unbound `introduce` uses the object handed to `call`."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "What does this code log?\n```js\nvar fuel = 40;\nfunction drive() {\n  if (!fuel) {\n    var fuel = 15;\n  }\n  return fuel;\n}\nconsole.log(drive(), fuel);\n```",
+    "options": [
+      "`undefined 40`",
+      "`40 40`",
+      "`15 15`",
+      "`15 40`"
+    ],
+    "answer": 3,
+    "explanation": "The `var fuel` inside the `if` is hoisted to the top of `drive`, so inside the function `fuel` starts as `undefined` and hides the outer one. `!undefined` is true, the local becomes 15, and the outer `fuel` stays 40."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "What number is logged?\n```js\nconst drum = {\n  beats: 4,\n  hit() {\n    this.beats += 1;\n    return this;\n  },\n};\ndrum.hit().hit();\nconsole.log(drum.beats);\n```",
+    "options": [
+      "`NaN`",
+      "`5`",
+      "`6`",
+      "`4`"
+    ],
+    "answer": 2,
+    "explanation": "In `drum.hit()` `this` is `drum`, and because the method returns `this`, the second `.hit()` runs on the same object: `4 + 1 + 1 = 6`."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What is logged?\n```js\nconst lens = {\n  zoom: 8,\n  read() {\n    const inner = () => this.zoom;\n    return inner.call({ zoom: 99 });\n  },\n};\nconsole.log(lens.read());\n```",
+    "options": [
+      "`99`",
+      "`8`",
+      "Nothing: a TypeError is thrown",
+      "`undefined`"
+    ],
+    "answer": 1,
+    "explanation": "An arrow function ignores the `this` passed by `call`, `apply` or `bind`. It keeps the `this` of `read`, which is `lens`."
+  }
+]

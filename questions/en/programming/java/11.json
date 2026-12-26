@@ -1,0 +1,128 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "The method `depth` calls itself without ever stopping. What is the result of running the `try` statement below it?\n```java\nstatic int depth(int n) {\n    return depth(n + 1);\n}\n\ntry {\n    depth(0);\n} catch (Exception e) {\n    System.out.print(\"caught\");\n}\n```",
+    "options": [
+      "It prints \"caught\"",
+      "It ends with a `StackOverflowError`, which `catch (Exception e)` does not catch",
+      "It runs for ever without using more memory",
+      "It does not compile, because `depth` never reaches a `return`"
+    ],
+    "answer": 1,
+    "explanation": "The endless recursion fills the call stack and the JVM throws `StackOverflowError`. That class extends `Error`, not `Exception`, so the handler does not match it."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "One `remove` call below is given an `int` and the other an `Integer` object. What is the result? (`java.util.*` is imported.)\n```java\nList<Integer> xs = new ArrayList<>(List.of(10, 20, 30, 40));\nxs.remove(1);\nxs.remove(Integer.valueOf(10));\nSystem.out.println(xs);\n```",
+    "options": [
+      "It prints `[30, 40]`",
+      "It throws `IndexOutOfBoundsException`",
+      "It prints `[20, 30, 40]`",
+      "It prints `[10, 30, 40]`"
+    ],
+    "answer": 0,
+    "explanation": "With an `int` argument, `remove(1)` is the overload that removes the element at index 1, which is 20. With an `Integer` object, `remove` deletes the first element equal to it, the 10. That leaves 30 and 40."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "An enum constant is looked up by its name. What do the statements after the enum declaration print?\n```java\nenum Level { LOW, MID, HIGH }\n\nLevel lv = Level.valueOf(\"MID\");\nSystem.out.println(lv.ordinal() + \" \" + Level.values().length + \" \" + (lv == Level.MID));\n```",
+    "options": [
+      "`1 2 true`",
+      "`2 3 true`",
+      "`1 3 true`",
+      "`1 3 false`"
+    ],
+    "answer": 2,
+    "explanation": "Ordinals count from 0, so `MID` is 1, and `values()` holds all three constants. Each enum constant is a single object, so `valueOf(\"MID\")` returns the very object `Level.MID`."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A list made by `Arrays.asList` has one element replaced and then one appended. What does this fragment do? (`java.util.*` is imported.)\n```java\nList<String> xs = Arrays.asList(\"a\", \"b\");\nxs.set(0, \"z\");\nSystem.out.print(xs + \" \");\nxs.add(\"c\");\nSystem.out.print(xs);\n```",
+    "options": [
+      "It throws `UnsupportedOperationException` at `set` and prints nothing",
+      "It prints `[z, b]` and then throws `UnsupportedOperationException`",
+      "It prints `[z, b] [z, b, c]`",
+      "It prints `[a, b] [a, b, c]`"
+    ],
+    "answer": 1,
+    "explanation": "`Arrays.asList` returns a fixed-size list backed by an array. Replacing an element with `set` is allowed, but `add` would change the size, so it throws `UnsupportedOperationException`."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "What happens when this class is compiled?\n```java\nclass Loader {\n    void load() {\n        throw new java.io.IOException(\"missing file\");\n    }\n}\n```",
+    "options": [
+      "It fails: `IOException` is checked, so `load()` must catch it or declare it with `throws`",
+      "It fails: only library code may create an `IOException`",
+      "It compiles; the exception is wrapped in a `RuntimeException`",
+      "It compiles; calling `load()` throws an `IOException`"
+    ],
+    "answer": 0,
+    "explanation": "`IOException` is a checked exception. The compiler requires a method that can throw one either to handle it in a `try`/`catch` or to list it in its `throws` clause."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A `null` key is put into a hash map and into a tree map that uses natural ordering. What is the result? (`java.util.*` is imported.)\n```java\nMap<String, Integer> plain = new HashMap<>();\nMap<String, Integer> sorted = new TreeMap<>();\nplain.put(null, 1);      // line 3\nsorted.put(\"k\", 2);      // line 4\nsorted.put(null, 3);     // line 5\nSystem.out.println(plain.size() + sorted.size());\n```",
+    "options": [
+      "It prints 3",
+      "Line 3 throws `NullPointerException`",
+      "It prints 2",
+      "Line 5 throws `NullPointerException`"
+    ],
+    "answer": 3,
+    "explanation": "A `HashMap` accepts one `null` key. A `TreeMap` with natural ordering has to compare keys to place them, and it rejects a `null` key with `NullPointerException`."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A map of vote counts is asked for a key it does not hold, and the answer is stored in an `int`. What is the result? (`java.util.*` is imported.)\n```java\nMap<String, Integer> votes = new HashMap<>();\nvotes.put(\"yes\", 4);\nint n = votes.get(\"no\");\nSystem.out.println(n);\n```",
+    "options": [
+      "It does not compile, because `get` returns an `Integer`, not an `int`",
+      "It prints 0",
+      "It throws `NullPointerException`",
+      "It prints null"
+    ],
+    "answer": 2,
+    "explanation": "There is no key \"no\", so `get` returns `null`. Assigning it to an `int` unboxes it by calling `intValue()` on `null`, which throws `NullPointerException`."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A list variable is declared `final`, and two names are then added to it. What is the result? (`java.util.*` is imported.)\n```java\nfinal List<String> crew = new ArrayList<>();\ncrew.add(\"Ana\");\ncrew.add(\"Bo\");\nSystem.out.println(crew.size());\n```",
+    "options": [
+      "It does not compile, because a `final` list cannot be changed",
+      "It throws `UnsupportedOperationException`",
+      "It prints 0",
+      "It prints 2"
+    ],
+    "answer": 3,
+    "explanation": "`final` stops the variable `crew` from being pointed at another list. It does not make the list object itself unchangeable, so both `add` calls succeed."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A class overrides `equals` correctly, and its `hashCode` is `public int hashCode() { return 7; }`. How does a `HashMap` that uses this class as its key behave?",
+    "options": [
+      "It throws an exception on the second `put`",
+      "It gives correct results, but every key lands in one bucket, so lookups slow down as it grows",
+      "It can hold only one entry, because every key has the same hash code",
+      "`get` returns the wrong value as soon as two keys are stored"
+    ],
+    "answer": 1,
+    "explanation": "A constant hash code obeys the contract, since equal objects still have equal hash codes. All keys collide in a single bucket, where `equals` tells them apart, so the map is correct but loses its speed."
+  }
+]

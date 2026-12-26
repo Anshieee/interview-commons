@@ -1,0 +1,65 @@
+[
+  {
+    "id": 1,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "A payment API sometimes charges a customer twice when the mobile network is bad. What is happening, and how would you design the API to prevent it?",
+    "explanation": "On a bad network the client may send the request, the server charges the card, but the response is lost, so the client thinks it failed and retries. The server then sees a second request and charges again. The standard fix is an idempotency key: the client creates a unique id for each payment attempt and sends it with every retry. The server stores the key with the result of the first request, and if the same key arrives again it returns the stored result instead of charging again. The key must be saved in the same transaction as the charge, or with a unique constraint, so two retries arriving together cannot both get through."
+  },
+  {
+    "id": 2,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is the difference between an access token and a refresh token?",
+    "explanation": "An access token is sent with every API request to prove what the caller may do, so it is kept short-lived, often minutes, to limit the damage if it leaks. A refresh token is long-lived and is used only to ask the authorization server for a new access token when the old one expires, so the user does not have to log in again. Because it is more powerful, the refresh token must be stored more carefully and sent only to the token endpoint. Servers can revoke refresh tokens, and many rotate them, issuing a new one on each use, so a stolen one is detected when both the thief and the real user try to use it."
+  },
+  {
+    "id": 3,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "How would you design a bulk endpoint that creates many records in one request, and how should it report items that fail?",
+    "explanation": "Bulk endpoints save the round trips of hundreds of single calls, for example importing a class list of 300 students. First decide whether the batch is all-or-nothing, which is simpler for the client and can be done in one database transaction, or whether valid items should succeed while bad ones are skipped. For partial success, the response should list a result for each item in the same order, with its status, the new ID or the error message, so the client can fix and resend only the failed ones. Some APIs use 207 Multi-Status for this, while others return 200 with per-item results. You should also cap the batch size, and for very large imports accept the file and process it as a background job."
+  },
+  {
+    "id": 4,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is GraphQL, and how does it compare with a REST API?",
+    "explanation": "GraphQL is a query language for APIs where the client sends one request to a single endpoint describing exactly the fields and related objects it wants, and gets back data in that shape. With REST, the server decides what each endpoint returns, so a client may get more fields than it needs, or need several calls to gather related data. GraphQL avoids both, and its schema is strongly typed and self-documenting. The trade-offs are that HTTP caching is harder because most queries are POSTs to one URL, and that a careless or hostile query can ask for deeply nested data, so servers must limit query depth and cost. REST is often simpler for small public APIs, while GraphQL suits apps with many different screens needing different data."
+  },
+  {
+    "id": 5,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "Explain the OAuth 2.0 authorization code flow in outline.",
+    "explanation": "First the application redirects the user to the authorization server, saying which scopes it wants and where to send the user back. The user logs in there and approves the request, and the authorization server redirects back to the application with a short-lived, single-use authorization code. The application then exchanges that code for an access token, and often a refresh token, through a direct back-channel request that the user's browser never sees. The access token is then sent with API calls, usually in the Authorization header as a Bearer token. Current best practice adds PKCE to every client, and it is essential for public clients such as mobile and single-page apps that cannot keep a secret; PKCE is a one-time secret that proves the code is being redeemed by the same app that asked for it, so a stolen code is useless."
+  },
+  {
+    "id": 6,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "When should a value go in the URL path and when in the query string of an API request?",
+    "explanation": "The path identifies which resource you want, so required identifiers go there, such as /users/15/orders. The query string changes how a collection is returned, so optional filters, search terms, sorting and paging go there, such as /orders?status=paid&page=3. A simple test is whether the URL still names a meaningful resource without the value: if it does, the value belongs in the query string. Sensitive data such as passwords or tokens should go in neither, because URLs end up in server logs, browser history and the Referer header."
+  },
+  {
+    "id": 7,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is the difference between an API key and OAuth?",
+    "explanation": "An API key is a single secret string that identifies the calling application; it is simple, but anyone who has it gets the same access, and it says nothing about which user is acting. OAuth is a framework for delegated authorization: a user lets an application act on their behalf with limited permissions, called scopes, without giving it their password. The application receives short-lived access tokens that can be revoked or allowed to expire. An API key suits server-to-server calls to your own account, while OAuth suits cases like letting a third-party app read a user's calendar but not delete it."
+  },
+  {
+    "id": 8,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "Why can returning a total count with every page of a list API become slow, and what are the alternatives?",
+    "explanation": "To return something like total: 2,450,000, the database usually has to count every row that matches the filter, and on large tables that is far slower than fetching the twenty rows of the page itself. Since the count is recomputed on every page request, it can become the most expensive part of the endpoint. One option is to drop the exact total and return only a has_more flag or a next cursor, which is all an infinite scroll needs. Another is to show an estimate from database statistics, or to cache the count for a short time. If the business really needs an exact number, an index that covers the filter or a separately maintained counter keeps it affordable."
+  },
+  {
+    "id": 9,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "Your service receives payment webhooks, and occasionally the same event is processed twice or an older event arrives after a newer one. How should the receiver be designed?",
+    "explanation": "Most webhook providers deliver at least once and do not promise order, because they retry whenever they do not get a quick success reply. So the receiver must be idempotent: store each event's unique ID and skip any event whose ID has already been processed, ideally inside the same database transaction as the change it causes. To handle ordering, do not blindly apply the state in the event; compare its timestamp or version with what you already have, or simply fetch the current state of the object from the provider's API. The handler should also reply 200 quickly and push the real work onto a queue, so slow processing does not cause timeouts and more retries. This way duplicates and late events cannot corrupt the data."
+  }
+]

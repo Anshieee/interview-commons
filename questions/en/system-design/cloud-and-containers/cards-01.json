@@ -1,0 +1,79 @@
+[
+  {
+    "id": 1,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "What do Linux namespaces and cgroups each provide for containers?",
+    "explanation": "Namespaces control what a process can see. With its own PID namespace a container sees only its own processes, with a network namespace it gets its own interfaces and ports, and mount namespaces give it its own file system view. Cgroups, short for control groups, control how much a process can use, such as a limit on CPU time, memory or disk I/O. So namespaces give isolation of view and cgroups give limits on resources, and together they make an ordinary process look and behave like a separate machine. If a container goes over its memory limit, the kernel's out-of-memory killer ends it, which is a common cause of mysterious restarts."
+  },
+  {
+    "id": 2,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is a stateless service, and why is it easier to scale?",
+    "explanation": "A stateless service keeps no client-specific data in its own memory or local disk between requests; every request carries what it needs, and shared state lives in a database, cache or other external store. Because any instance can handle any request, you can add or remove instances freely and the load balancer can send traffic anywhere. Crashed instances can be replaced without losing user data. A typical pitfall is storing login sessions or uploaded files on a server's local disk, which breaks as soon as a second instance is added."
+  },
+  {
+    "id": 3,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Explain to a junior what a sidecar container is, with an example.",
+    "explanation": "In Kubernetes a pod can hold several containers that share the same network and can share volumes, and a sidecar is a helper container that runs next to the main application container. For example, your app writes logs to a file, and a sidecar running a log shipper reads that file and sends the lines to a central logging system, so the app itself needs no logging library for that system. Another common example is a service-mesh proxy that handles TLS and retries for every request the app makes. The benefit is separation: the helper can be updated, reused across many apps and written in any language. The cost is extra memory and CPU in every pod, and one more thing that can fail or delay the pod's startup."
+  },
+  {
+    "id": 4,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Why should a container image be tagged with a specific version instead of latest?",
+    "explanation": "The latest tag is just a moving label pointing to whichever image was pushed last. If deployments use latest, two servers started an hour apart might run different code, and rolling back is unclear because you do not know which version was running. Tagging each image with a version or the commit hash makes deployments repeatable and lets you redeploy the exact previous image in a rollback. Even more strict is pinning by the image digest, which cannot change. The same rule applies to base images in a Dockerfile, so that builds stay reproducible."
+  },
+  {
+    "id": 5,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "In Kubernetes, what is the difference between resource requests and limits?",
+    "explanation": "A request is the amount of CPU and memory the scheduler reserves for a container, and it decides which node the pod can be placed on. A limit is the maximum the container may use. If a container exceeds its memory limit it is killed and shows as OOMKilled, because memory cannot be taken back gently. If it hits its CPU limit it is throttled, which shows up as slow responses rather than a crash. Setting requests too low packs too many pods on a node and causes contention, while setting them too high wastes money, so they should be based on measured usage."
+  },
+  {
+    "id": 6,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Results for a national exam will be published at a known time, and traffic will jump fifty times in a minute. Would you rely on autoscaling or scale up in advance?",
+    "explanation": "Autoscaling reacts to metrics such as CPU or request rate, but it usually takes a few minutes to notice the load, start new servers and warm them up. A fifty-times jump within one minute would overload the existing servers long before the new ones are ready, and the database cannot be autoscaled that quickly anyway. Since the time is known, I would scale up in advance, raise database capacity, pre-warm caches with the results data, and push as much as possible to a static file or CDN. Autoscaling still helps as a second layer for whatever the forecast missed. In short, autoscaling suits gradual or unpredictable growth, and pre-provisioning suits sharp spikes at known times."
+  },
+  {
+    "id": 7,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "For a pool of background workers that process jobs from a queue, should autoscaling be based on CPU usage or on queue length?",
+    "explanation": "CPU usage is a poor signal for workers because many jobs spend their time waiting on network calls or the database, so CPU may stay low while the backlog grows for hours. Queue length, or better the age of the oldest message, measures what we actually care about: how far behind we are. For example, if each worker clears 10 jobs a minute and we want the backlog cleared within 5 minutes, then 3,000 waiting jobs call for about 60 workers. CPU-based scaling still suits web servers, where load and CPU rise together. The caution with queue-based scaling is that adding workers can overload a shared database, so the scaler needs an upper limit."
+  },
+  {
+    "id": 8,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "In Docker, what is the difference between a bind mount and a named volume, and when would you use each?",
+    "explanation": "A bind mount maps a specific folder from the host, such as your project folder, into the container, so changes on either side appear immediately on the other. That makes it ideal in local development, where you edit code in your editor and the server inside the container reloads it. A named volume is storage that Docker creates and manages itself, and you refer to it only by name, which makes it portable and the better fit for data a container owns, such as a database's files. The cost of bind mounts is that they depend on the host's folder layout and file permissions, and on Windows and macOS they can be slow. In production I would use named volumes or the platform's storage, and keep bind mounts for development."
+  },
+  {
+    "id": 9,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "A server suddenly fails with \"No space left on device\". How do you find what filled the disk, and how do you stop it from happening again?",
+    "explanation": "First I would check which file system is full with df, and also check inodes with df -i, since millions of tiny files can exhaust inodes while space remains. Then du on the main directories, sorted by size, quickly shows where the space went. Common causes are application logs without rotation, old Docker images and stopped containers, and temporary files from a stuck job. Also, a deleted file still held open by a running process keeps its space until that process closes it, which lsof can reveal. For prevention, set up log rotation, prune unused images on a schedule, and alert when the disk passes about 80 percent."
+  },
+  {
+    "id": 10,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is container orchestration, and what problems does a tool like Kubernetes solve?",
+    "explanation": "Container orchestration is the automatic management of many containers across a group of machines. An orchestrator such as Kubernetes decides which machine each container runs on, restarts or replaces containers that crash, and keeps the number of copies you asked for running. It also provides service discovery and load balancing between containers, rolling updates and rollbacks, scaling based on load, and a way to supply configuration and secrets. The trade-off is complexity: for a small application with a few containers, a simpler platform service is often a better choice than running a full cluster."
+  },
+  {
+    "id": 11,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "In Kubernetes, when would you use a ConfigMap and when a Secret? Is a Secret actually secure?",
+    "explanation": "A ConfigMap holds non-sensitive settings, such as a feature switch or the URL of another service, and a Secret holds sensitive values, such as passwords and API keys. Both can be given to a pod as environment variables or as files. The difference is mostly in how the cluster treats them: Secrets can have tighter access rules, are kept out of some logs and are mounted in memory instead of written to the node's disk. However, a Secret is only base64 encoded, which is not encryption, so anyone who can read it through the API can decode it in one command. To make it really safe you enable encryption at rest for the cluster's data store, limit who can read Secrets with RBAC, and often fetch the values from an external secrets manager."
+  }
+]

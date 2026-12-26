@@ -1,0 +1,128 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What is the time complexity of: for i = 1 to n { k = i; while k > 0 { k = k div 2 } }? Here div is whole-number division.",
+    "options": [
+      "$O(n^2)$",
+      "$O(n \\log n)$",
+      "$O(\\log n)$",
+      "$O(n)$"
+    ],
+    "answer": 1,
+    "explanation": "The inner loop halves k from i down to 0, taking about $\\log_2 i$ steps, and summed over n values of i this is $O(n \\log n)$."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "At most how many comparisons does binary search need to find an item, or report it missing, in a sorted list of 1000 items?",
+    "options": [
+      "10",
+      "32",
+      "500",
+      "1000"
+    ],
+    "answer": 0,
+    "explanation": "Each comparison halves the range, and 2 to the power 10 = 1024 is the first power of 2 above 1000, so 10 comparisons are enough."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Code: for i = 1 to n { j = 1; while j <= n { work(); j = j + i } }. What is the total time complexity?",
+    "options": [
+      "O(n log n)",
+      "O(n^2)",
+      "O(n)",
+      "O(log n)"
+    ],
+    "answer": 0,
+    "explanation": "For each i the inner loop runs about n/i times, and n/1 + n/2 + ... + n/n is about n ln n."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "n exam marks, each a whole number from 0 to 100, are sorted by counting how many times each mark occurs and then writing the marks out in order. What is the time complexity, as n grows?",
+    "options": [
+      "$O(\\log n)$",
+      "$O(n^2)$",
+      "$O(n \\log n)$",
+      "$O(n)$"
+    ],
+    "answer": 3,
+    "explanation": "One pass over the n marks fills 101 counters and one pass over the counters writes them out, which is $O(n + 101) = O(n)$; no comparisons are needed."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "An $O(n^3)$ program takes 5 seconds when n = 200. About how long will it take when n = 600?",
+    "options": [
+      "15 seconds",
+      "405 seconds",
+      "135 seconds",
+      "45 seconds"
+    ],
+    "answer": 2,
+    "explanation": "Tripling n multiplies $n^3$ by $3^3 = 27$, so the time becomes $5 \\times 27 = 135$ seconds."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What is the time complexity of: i = 1; j = n; while i < j { if A[i] + A[j] < target then i = i + 1 else j = j - 1 }?",
+    "options": [
+      "$O(\\log n)$",
+      "$O(n)$",
+      "$O(n \\log n)$",
+      "$O(n^2)$"
+    ],
+    "answer": 1,
+    "explanation": "Every pass moves i up or j down by one, so the gap j - i shrinks by 1 each time and the loop ends after at most n - 1 passes."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "An IT firm keeps 1000 sorted employee IDs. At most how many comparisons does binary search need to find an ID or report that it is missing?",
+    "options": [
+      "500",
+      "1000",
+      "10",
+      "9"
+    ],
+    "answer": 2,
+    "explanation": "Binary search needs at most floor(log2 1000) + 1 = 9 + 1 = 10 comparisons, since 2^10 = 1024 > 1000."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "The plain triple-loop method multiplies two n x n matrices. If n is doubled, the running time grows by a factor of about",
+    "options": [
+      "2",
+      "4",
+      "16",
+      "8"
+    ],
+    "answer": 3,
+    "explanation": "The method does n^3 multiplications, and (2n)^3 = 8n^3."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Solve the recurrence T(n) = T(n/2) + n, with T(1) = 1.",
+    "options": [
+      "O(n log n)",
+      "O(n)",
+      "O(log n)",
+      "O(n^2)"
+    ],
+    "answer": 1,
+    "explanation": "Unrolling gives n + n/2 + n/4 + ... + 1, a geometric sum below 2n, so T(n) = O(n)."
+  }
+]

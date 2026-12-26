@@ -1,0 +1,58 @@
+[
+  {
+    "id": 1,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "TCP guarantees that the data it delivers is in order and free of duplicates, but it gives no guarantee about how long delivery will take.",
+    "answer": true,
+    "explanation": "Sequence numbers let TCP reorder data and drop repeats. Loss is repaired by retransmission, which costs time, so TCP promises nothing about delay."
+  },
+  {
+    "id": 2,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "UDP keeps message boundaries: a datagram that arrives is handed to the application whole, never joined to another datagram or split in two.",
+    "answer": true,
+    "explanation": "Each UDP datagram is a self-contained message. A datagram may be lost, repeated or arrive out of order, but one that arrives is delivered as one unit."
+  },
+  {
+    "id": 3,
+    "kind": "tf",
+    "difficulty": 3,
+    "text": "When a `send` call on a TCP socket returns successfully, the receiving application has read the data.",
+    "answer": false,
+    "explanation": "A successful return means only that the bytes were copied into the sender's own buffer. They may not have left the machine yet, so an application that needs confirmation must have the other side reply."
+  },
+  {
+    "id": 4,
+    "kind": "tf",
+    "difficulty": 3,
+    "text": "A TCP receiver that holds bytes 1 to 1000 and bytes 2001 to 3000 of a stream sends the acknowledgement number 3001.",
+    "answer": false,
+    "explanation": "A TCP acknowledgement is cumulative: it names the next byte expected in order, which is 1001 here. Selective acknowledgement can report the later block as well, but the acknowledgement number stays at 1001."
+  },
+  {
+    "id": 5,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "A connection attempt to a port where no program is listening is usually refused at once with a RST, whereas a firewall that silently drops the SYN leaves the client waiting until it times out.",
+    "answer": true,
+    "explanation": "The host's own TCP answers a SYN for a closed port with a reset, which the client reports as a refused connection. A dropped SYN gets no answer, so the client retries and finally gives up."
+  },
+  {
+    "id": 6,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "TCP guarantees that the bytes written by one `send` call arrive at the receiver as exactly one matching `recv` call.",
+    "answer": false,
+    "explanation": "TCP delivers a stream of bytes with no message boundaries. One write may be split over several reads or joined with the next, so the application must mark where its messages end."
+  },
+  {
+    "id": 7,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "A TCP sender that receives three duplicate acknowledgements retransmits the missing segment straight away, without waiting for its retransmission timer to run out.",
+    "answer": true,
+    "explanation": "Repeated acknowledgements for the same byte show that later segments are arriving while one is missing. This fast retransmit repairs the loss much sooner than a timeout would."
+  }
+]

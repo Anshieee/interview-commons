@@ -1,0 +1,65 @@
+[
+  {
+    "id": 1,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Explain to a junior developer which HTTP methods are safe and which are idempotent, and why the difference matters for retries.",
+    "explanation": "A safe method is one that should not change anything on the server, which covers GET, HEAD and OPTIONS. An idempotent method is one where sending the same request twice leaves the server in the same state as sending it once, which covers the safe methods plus PUT and DELETE. POST and PATCH are not idempotent in general, because two POSTs to /orders create two orders. This matters because networks fail in the middle, and a client, proxy or library can only retry a request automatically if repeating it cannot do harm. For example, deleting order 42 twice still leaves it deleted, so a retry is fine, but resending a payment POST can charge twice unless you add an idempotency key."
+  },
+  {
+    "id": 2,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Records in an internal admin tool keep getting deleted by themselves, and the logs show GET requests to /items/delete?id=... from a crawler. What design mistake caused this?",
+    "explanation": "The mistake is using a GET request for an action that changes data. HTTP defines GET as safe, so crawlers, link previews, browser prefetching and security scanners feel free to follow any GET link they see, and here they followed every delete link. The fix is to make deletion a DELETE or POST request that needs an explicit action, protected by authentication and a CSRF token. The admin pages should also require login so crawlers cannot reach them at all. The general rule is that a GET request should only read data, so that repeating it any number of times does no harm."
+  },
+  {
+    "id": 3,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What are the main improvements of HTTP/2 over HTTP/1.1?",
+    "explanation": "HTTP/2 keeps the same methods, status codes and headers, but changes how they travel on the wire. It uses a binary framing layer and multiplexing, so many requests and responses can be in flight at once over a single connection instead of waiting in line. It also compresses headers, which matters because headers such as cookies are repeated on every request. Because of multiplexing, old HTTP/1.1 tricks such as splitting assets across many domains or bundling everything into one file are less necessary. One remaining weakness is that it still runs over TCP, so a lost packet delays every stream on that connection."
+  },
+  {
+    "id": 4,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is content negotiation in HTTP? How do the Accept and Content-Type headers differ?",
+    "explanation": "Content negotiation lets the client and server agree on the format, language or encoding of a response. The client lists what it can handle in request headers such as Accept for media types, Accept-Language and Accept-Encoding, and the server picks the best match. Content-Type, on the other hand, describes the body that is actually being sent, whether in a request or a response. For example, a client sends Accept: application/json, and the server replies with Content-Type: application/json; if it cannot produce any acceptable format it can answer 406 Not Acceptable."
+  },
+  {
+    "id": 5,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Explain range requests to a junior developer, using video seeking as the example.",
+    "explanation": "A range request asks the server for only part of a resource by sending a header such as Range: bytes=5000000-5999999. If the server supports it, which it advertises with Accept-Ranges: bytes, it replies with 206 Partial Content and only those bytes, plus a Content-Range header saying where they fit in the whole file. When you drag the slider to the middle of a video, the player works out which byte offset matches that time and asks for that range, so it does not have to download everything before it. The same idea lets a download manager resume a broken download from where it stopped. If the server ignores the Range header, it sends the whole file with 200, which still works but wastes data on slow connections."
+  },
+  {
+    "id": 6,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Your server returns a 502 Bad Gateway error to some users. What does that tell you, and where would you look?",
+    "explanation": "A 502 means a proxy or load balancer in front of the app tried to forward the request, but got no valid response from the backend. So the problem is usually not the proxy itself but the app behind it: it crashed, it was restarting during a deploy, it closed the connection, or it is not listening on the port the proxy expects. I would first read the proxy's error log, which usually says connection refused, reset or upstream closed. Then I would check the app's logs and restart history around the same time. If the errors come in bursts during deploys, the fix is to drain connections and use health checks so traffic only goes to instances that are ready."
+  },
+  {
+    "id": 7,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "For browser caching, what is the difference between Cache-Control max-age and validation with an ETag, and when would you use each?",
+    "explanation": "With Cache-Control max-age, say one year, the browser reuses its copy without asking the server at all until the time is up, which is the fastest option. The risk is that it cannot learn about changes, so it is used for files whose name changes on every release, such as app.3f9a2c.js. With an ETag the server sends a fingerprint of the content, and the browser later asks if the content still matches; if it does, the server replies 304 Not Modified with no body. That still costs one round trip but saves the download and is always up to date. I use long max-age for versioned static files and ETag validation for pages and API responses that may change at any time."
+  },
+  {
+    "id": 8,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "You have moved your site to HTTP/2, but it still bundles all images into sprites and spreads files across several subdomains. Should you keep these tricks?",
+    "explanation": "These tricks were made for HTTP/1.1, where a browser opened only about six connections per host and each connection handled one request at a time. Domain sharding raised that limit and sprites cut the number of requests. HTTP/2 sends many requests in parallel over one connection, so sharding now hurts, because each extra domain needs its own DNS lookup, TCP and TLS handshake, and the requests can no longer share one connection or be prioritised together. Giant sprites and bundles also hurt caching, since changing one small icon makes the whole file download again. With HTTP/2 it is better to use a single origin and moderately sized files that can be cached separately, though combining hundreds of tiny files is still worth doing."
+  },
+  {
+    "id": 9,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "The browser console shows a CORS error for an API call, but the server log shows the same request answered with status 200. How can both be true, and where is the fix?",
+    "explanation": "CORS is enforced by the browser, not by the server, so the request really did reach the server and get a reply. The browser then looked at the response headers, did not find an Access-Control-Allow-Origin that matches the page's origin, and refused to give the response to the JavaScript code. So the fix is on the server: add the right CORS headers for the allowed origins, and for preflighted requests also answer OPTIONS with the allowed methods and headers. A common hidden cause is that an error path, such as a 500 page or an authentication filter, returns its response without the CORS headers, so the real error is masked as a CORS error. Changing settings in the frontend code cannot fix this, and turning off the browser's checks only hides it on your own machine."
+  }
+]

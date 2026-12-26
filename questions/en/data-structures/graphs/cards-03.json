@@ -1,0 +1,65 @@
+[
+  {
+    "id": 1,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "How do you choose which shortest-path algorithm to use for a given graph?",
+    "explanation": "It depends on the edge weights and what you need. If the graph is unweighted, plain BFS gives shortest paths in O(V + E). With non-negative weights, Dijkstra's algorithm with a priority queue is the standard choice at O((V + E) log V). If some edges are negative, use Bellman-Ford, which costs O(VE) but also detects negative cycles. If you need the distance between every pair of vertices in a small dense graph, Floyd-Warshall in O(V^3) is simple and effective, and for a directed acyclic graph you can relax edges in topological order in O(V + E) even with negative weights."
+  },
+  {
+    "id": 2,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "To find shortest paths between every pair of vertices, would you use Floyd-Warshall or run Dijkstra's algorithm from each vertex?",
+    "explanation": "Floyd-Warshall uses three nested loops over the vertices, so it always costs O(V cubed) time and O(V squared) memory, but it is only a few lines long and handles negative edge weights as long as there is no negative cycle. Running Dijkstra's algorithm from every vertex costs about V times E log V, which is much less than V cubed when the graph is sparse. For example, with 1000 vertices and 5000 edges, repeated Dijkstra is far faster. On a dense graph the two are comparable, and Floyd-Warshall's simple loops are very cache-friendly. If the graph has negative edges and is sparse, Johnson's algorithm reweights the edges with one Bellman-Ford run and then uses Dijkstra from every vertex."
+  },
+  {
+    "id": 3,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "In a grid problem, would you track visited cells with a separate set or mark the grid itself? What does each cost?",
+    "explanation": "Marking the grid in place, for example turning a visited land cell into water, needs no extra memory beyond the traversal itself and is very fast. But it destroys the input, which matters if the caller needs the grid afterwards or if the same grid must be searched again. A separate boolean array or set leaves the input untouched at the cost of O(rows times columns) extra memory; a boolean array is cheaper and faster than a hash set of coordinate pairs. I would ask whether modifying the grid is allowed, and if I do mark it, I would mention that I could restore it afterwards if needed."
+  },
+  {
+    "id": 4,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Explain topological sorting to a junior using course prerequisites, and compare Kahn's algorithm with the DFS method.",
+    "explanation": "If course A must be taken before course B, you draw an edge from A to B, and a topological order is a list of courses where every edge points forward. Kahn's algorithm counts incoming edges for each course, starts a queue with all courses that have none, and each time it takes one out it reduces the count of its neighbours, adding any that reach zero. The DFS method finishes a node only after all its descendants and then reverses the finishing order. Both run in O(V plus E). I usually prefer Kahn's in interviews because detecting a cycle is simple: if the output has fewer courses than the total, some courses are stuck in a cycle and the schedule is impossible."
+  },
+  {
+    "id": 5,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "In a coding interview, would you store a graph as an adjacency list or an adjacency matrix?",
+    "explanation": "An adjacency list stores, for each node, the list of its neighbours, so it uses O(V plus E) memory and lets you visit all neighbours of a node in time proportional to its degree. An adjacency matrix is a V by V grid, so it uses O(V squared) memory but answers whether there is an edge between u and v in O(1). Most interview graphs are sparse, like road maps or friendship networks, so the list is usually the right choice and keeps BFS and DFS at O(V plus E). I would choose a matrix when the graph is small and dense, or when the algorithm keeps asking whether two specific nodes are connected, such as Floyd-Warshall. With 100,000 nodes a matrix would need ten billion cells, which already rules it out."
+  },
+  {
+    "id": 6,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "When can plain BFS find shortest paths, and when do you need Dijkstra's algorithm instead?",
+    "explanation": "BFS explores nodes in order of the number of edges from the source, so it gives shortest paths only when every edge has the same weight. Once edges carry different non-negative weights, a path with more edges can be cheaper, and BFS will give wrong answers. Dijkstra's algorithm uses a priority queue to always expand the closest unsettled node, which costs O((V plus E) log V) instead of BFS's O(V plus E). There is a middle case worth mentioning: if weights are only 0 or 1, a deque-based 0-1 BFS gives correct answers in linear time. Negative weights break Dijkstra too, and then you need Bellman-Ford, so asking about the weights first decides the algorithm."
+  },
+  {
+    "id": 7,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "In a BFS over a 2,000 by 2,000 grid, would you track visited cells with a set of (row, column) tuples or with a boolean array?",
+    "explanation": "The grid has four million cells, and a Python set of tuples costs a tuple object of around 60 bytes plus the set's own slot for every visited cell, so it can reach hundreds of megabytes and pays for hashing on every check. A boolean array, for example a bytearray of rows times columns indexed by row times columns plus column, takes about 4 MB and each check is a direct index. In Java or C++ the same holds: a two-dimensional boolean array beats a hash set of coordinate objects by a wide margin in both speed and memory. The set is only the better choice when the grid is unbounded or enormous and the search visits a small part of it, such as exploring an infinite plane."
+  },
+  {
+    "id": 8,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "Every edge in a graph has weight 0 or 1. How can you find shortest paths faster than with Dijkstra's algorithm?",
+    "explanation": "You can use 0-1 BFS, which replaces the priority queue with a double-ended queue. When you relax an edge of weight 0, you push the neighbour to the front of the deque, because its distance equals the current one; for an edge of weight 1 you push it to the back. This keeps the deque sorted by distance at all times, with at most two distinct values in it, so popping from the front always gives the closest vertex, just as a heap would. Each operation is O(1), so the whole algorithm runs in O(V plus E) instead of O(E log V). A typical use is a grid where moving along an existing road is free but breaking a wall costs one."
+  },
+  {
+    "id": 9,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "How would you check whether a graph is bipartite?",
+    "explanation": "A graph is bipartite if its nodes can be split into two groups so that every edge goes between the groups, which is the same as colouring it with two colours. Run BFS or DFS, give the start node one colour and every neighbour the opposite colour. If you ever find an edge whose two ends have the same colour, the graph is not bipartite. Repeat from every uncoloured node to cover disconnected parts; the whole check is O(V + E). Equivalently, a graph is bipartite exactly when it has no cycle of odd length."
+  }
+]

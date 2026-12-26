@@ -1,0 +1,63 @@
+[
+  {
+    "id": 1,
+    "kind": "num",
+    "difficulty": 3,
+    "text": "Heapsort runs on the array [50, 40, 45, 10, 30, 20], which is already a max-heap. In each round it swaps the root with the last key of the heap, shrinks the heap by one, and sifts the new root down by swapping it with its larger child while that child is bigger. Counting both kinds of swap, how many swaps are made before the array is sorted?",
+    "answer": 8,
+    "unit": "swaps",
+    "explanation": "Five rounds each swap the root with the last key of the heap. The sift-downs then make 1, 1, 1, 0 and 0 swaps (20 sinks below 45, 30 below 40, 10 below 30), so the total is 5 + 3 = 8."
+  },
+  {
+    "id": 2,
+    "kind": "num",
+    "difficulty": 2,
+    "text": "The keys 40, 25, 33, 12, 18, 7, 29, 3 are inserted one at a time, in this order, into an empty binary min-heap. Each insertion puts the key at the end and swaps it upward while it is smaller than its parent. How many swaps are made in total?",
+    "answer": 9,
+    "unit": "swaps",
+    "explanation": "The eight insertions make 0, 1, 0, 2, 1, 2, 0 and 3 swaps: 25 passes 40, 12 climbs two levels, 18 passes 25, 7 climbs two levels and 3 climbs three levels to the root. The total is 9."
+  },
+  {
+    "id": 3,
+    "kind": "num",
+    "difficulty": 1,
+    "text": "A binary heap holds 75 keys. How many of its nodes are leaves?",
+    "answer": 38,
+    "unit": "leaves",
+    "explanation": "Number the nodes 1 to 75 level by level. Node i has a child only when 2i <= 75, that is for i = 1 to 37, so the other 75 - 37 = 38 nodes are leaves."
+  },
+  {
+    "id": 4,
+    "kind": "num",
+    "difficulty": 2,
+    "text": "The max-heap [88, 61, 74, 30, 52, 67, 45, 12, 25] is stored with the root at index 0. The maximum is removed twice; each time the last key moves to the root and is sifted down. Which key is at index 2 afterwards?",
+    "answer": 45,
+    "explanation": "The first removal gives [74, 61, 67, 30, 52, 25, 45, 12], as 25 sinks below 74 and 67. The second gives [67, 61, 45, 30, 52, 25, 12], as 12 sinks below 67 and 45, so index 2 holds 45."
+  },
+  {
+    "id": 5,
+    "kind": "num",
+    "difficulty": 3,
+    "text": "A binary min-heap holds 15 different keys, so its tree has four full levels. The keys are ranked from 1 (smallest) to 15 (largest). What is the highest rank that a child of the root can have?",
+    "answer": 9,
+    "explanation": "A child of the root is the smallest key in its own subtree of 7 nodes, so at least 6 keys are larger than it and its rank is at most 15 - 6 = 9. Rank 9 is reached when the keys ranked 9 to 15 fill that subtree."
+  },
+  {
+    "id": 6,
+    "kind": "num",
+    "difficulty": 2,
+    "text": "Noor removes the maximum from the max-heap [92, 70, 85, 41, 66, 78, 50, 23, 37, 59] (root at index 0): the last key replaces the root and is sifted down, swapping with its larger child while that child is bigger. How many swaps does the sift-down make?",
+    "answer": 2,
+    "unit": "swaps",
+    "explanation": "59 at the root swaps with 85, the larger of 70 and 85, and then with 78, the larger of 78 and 50; after that it has no children. That is 2 swaps, leaving [85, 70, 78, 41, 66, 59, 50, 23, 37]."
+  },
+  {
+    "id": 7,
+    "kind": "num",
+    "difficulty": 2,
+    "text": "A min-heap holds the sizes of five sorted files: 4, 7, 9, 12 and 20 blocks. Again and again the two smallest files are taken out and merged, at a cost equal to their combined size, and the merged file goes back into the heap, until one file is left. What is the total cost?",
+    "answer": 115,
+    "unit": "blocks",
+    "explanation": "The merges are 4 + 7 = 11, then 9 + 11 = 20, then 12 + 20 = 32, then 20 + 32 = 52. The costs add up to 11 + 20 + 32 + 52 = 115."
+  }
+]

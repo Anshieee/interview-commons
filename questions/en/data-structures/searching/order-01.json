@@ -1,0 +1,125 @@
+[
+  {
+    "id": 1,
+    "kind": "order",
+    "difficulty": 2,
+    "text": "Binary search, with the middle index taken as the floor of (low + high) / 2, is run four times on the sorted array 11, 14, 19, 23, 28, 32, 37, 40, 46, 51, 55, 62, 67, 73, 78, each time for a different target. Order the targets by the number of array values the search examines, fewest first.",
+    "options": [
+      "40",
+      "62",
+      "14",
+      "46"
+    ],
+    "explanation": "40 is at the middle index 7 and is found at once. 62 (index 11) is the middle of the right half, so it takes two looks. 14 (index 1) is reached through indices 7, 3, 1, and 46 (index 8) through indices 7, 11, 9, 8."
+  },
+  {
+    "id": 2,
+    "kind": "order",
+    "difficulty": 2,
+    "text": "Jump search looks for 50 in the sorted array 5, 9, 14, 18, 23, 27, 32, 36, 41, 45, 50, 54, 59, 63, 68, 72 with a block size of 4. It examines the last value of each block in turn (indices 3, 7, 11, 15) until it meets one that is not smaller than 50, and then scans that block from its first value. Put the values it examines in order.",
+    "options": [
+      "18",
+      "36",
+      "54",
+      "41",
+      "45",
+      "50"
+    ],
+    "explanation": "The block ends 18 and 36 are smaller than 50, and 54 is not, so 50 can only be in the third block. Scanning that block from its start examines 41, 45 and then 50."
+  },
+  {
+    "id": 3,
+    "kind": "order",
+    "difficulty": 3,
+    "text": "This function returns the first index whose value is at least `x`. Put the numbers in the order the call prints them.\n```python\ndef first_at_least(a, x):\n    lo, hi = 0, len(a)\n    while lo < hi:\n        mid = (lo + hi) // 2\n        print(mid)\n        if a[mid] < x:\n            lo = mid + 1\n        else:\n            hi = mid\n    return lo\n\nfirst_at_least([2, 4, 4, 7, 7, 7, 7, 9, 11, 11, 13, 16], 7)\n```",
+    "options": [
+      "6",
+      "3",
+      "1",
+      "2"
+    ],
+    "explanation": "With lo = 0 and hi = 12 the first middle is 6; the value there is 7, so hi becomes 6. Index 3 also holds 7, so hi becomes 3. Index 1 holds 4, so lo becomes 2, and index 2 holds 4, so lo becomes 3, which equals hi."
+  },
+  {
+    "id": 4,
+    "kind": "order",
+    "difficulty": 2,
+    "text": "This program finds the whole-number square root of 40 by binary search. Put the numbers in the order it prints them.\n```python\nn = 40\nlow, high = 0, n\nwhile low < high:\n    middle = (low + high + 1) // 2\n    print(middle)\n    if middle * middle <= n:\n        low = middle\n    else:\n        high = middle - 1\n```",
+    "options": [
+      "20",
+      "10",
+      "5",
+      "7",
+      "6"
+    ],
+    "explanation": "20 and 10 are too big because their squares exceed 40, so the upper end falls to 19 and then 9. 5 is small enough (25), 7 is too big (49), and 6 is small enough (36), which leaves both ends at 6."
+  },
+  {
+    "id": 5,
+    "kind": "order",
+    "difficulty": 3,
+    "text": "Open addressing with quadratic probing examines slot $(h(k) + i^2) \\bmod 11$ for $i = 0, 1, 2, \\dots$ in a table of 11 slots, where $h(k) = k \\bmod 11$. Slots 7, 8, 0 and 5 are full. Put the slots in the order they are examined while the key 40 is inserted, ending with the slot where it is stored.",
+    "options": [
+      "7",
+      "8",
+      "0",
+      "5",
+      "1"
+    ],
+    "explanation": "40 mod 11 = 7. The probes are 7 + 0 = 7, 7 + 1 = 8, 7 + 4 = 11, which is slot 0, 7 + 9 = 16, which is slot 5, and 7 + 16 = 23, which is slot 1, the first one that is empty."
+  },
+  {
+    "id": 6,
+    "kind": "order",
+    "difficulty": 1,
+    "text": "In a guessing game the secret whole number lies between 1 and 100 and is 68. The guesser always names the middle of the range that is still possible, rounding down, and is told 'higher', 'lower' or 'correct'. Put the guesses in order.",
+    "options": [
+      "50",
+      "75",
+      "62",
+      "68"
+    ],
+    "explanation": "The middle of 1 to 100 is 50 (higher). The middle of 51 to 100 is 75 (lower), the middle of 51 to 74 is 62 (higher), and the middle of 63 to 74 is 68."
+  },
+  {
+    "id": 7,
+    "kind": "order",
+    "difficulty": 3,
+    "text": "This quickselect looks for the value that would be at index 3 if the array were sorted. Put the pivots in the order it prints them.\n```python\na = [70, 26, 91, 54, 17, 63, 40]\nk = 3\nlo, hi = 0, len(a) - 1\nwhile True:\n    pivot = a[hi]\n    print(pivot)\n    i = lo\n    for j in range(lo, hi):\n        if a[j] < pivot:\n            a[i], a[j] = a[j], a[i]\n            i += 1\n    a[i], a[hi] = a[hi], a[i]\n    if i == k:\n        break\n    if i < k:\n        lo = i + 1\n    else:\n        hi = i - 1\n```",
+    "options": [
+      "40",
+      "91",
+      "63",
+      "54"
+    ],
+    "explanation": "Pivot 40 lands at index 2, leaving 54, 70, 63, 91 to its right. Pivot 91 lands at index 6, so the search continues in 54, 70, 63; pivot 63 lands at index 4; and the one value left, 54, is the pivot that lands at index 3."
+  },
+  {
+    "id": 8,
+    "kind": "order",
+    "difficulty": 2,
+    "text": "Every row and every column of the grid below is in rising order. A search for 18 starts at the top-right cell; whenever the current value is larger than 18 it moves one cell left, and whenever it is smaller it moves one cell down. Put the values it examines in order.\n| 3 | 11 | 20 | 29 |\n| --- | --- | --- | --- |\n| 7 | 14 | 24 | 33 |\n| 10 | 18 | 27 | 38 |\n| 15 | 22 | 31 | 42 |",
+    "options": [
+      "29",
+      "20",
+      "11",
+      "14",
+      "18"
+    ],
+    "explanation": "29 and 20 are larger than 18, so the search moves left twice along the top row. 11 and 14 are smaller, so it moves down twice in the second column and arrives at 18."
+  },
+  {
+    "id": 9,
+    "kind": "order",
+    "difficulty": 2,
+    "text": "The keys 19, 26, 12, 33 and 8 are inserted in that order into an empty hash table with 7 slots (0 to 6), using $h(k) = k \\bmod 7$ and linear probing. Put the keys in the order they appear in the table, reading from slot 0 to slot 6.",
+    "options": [
+      "12",
+      "33",
+      "8",
+      "19",
+      "26"
+    ],
+    "explanation": "19, 26, 12 and 33 all hash to slot 5, so they fill slots 5, 6, 0 and 1 in turn, wrapping round the end of the table. 8 hashes to slot 1, which is taken, and goes into slot 2."
+  }
+]

@@ -1,0 +1,72 @@
+[
+  {
+    "id": 1,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is the difference between Promise.all and Promise.allSettled in JavaScript, and when would you use each?",
+    "explanation": "Promise.all takes several promises and resolves with an array of their results once all succeed, but it rejects as soon as any one of them rejects. The other operations are not cancelled; they keep running, but their results are ignored. Promise.allSettled always waits for every promise to finish and resolves with an array of objects, each with a status of fulfilled or rejected and the value or the reason. You use Promise.all when the results only make sense together, such as loading a user and their settings before showing a page. You use allSettled when each result is independent, such as sending notifications to many users, where one failure should not hide the others."
+  },
+  {
+    "id": 2,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "Explain to a junior why const settings = { theme: 'dark' }; settings.theme = 'light'; works without an error, and how to make an object truly read-only.",
+    "explanation": "const makes the variable binding constant, not the value it points to. You cannot write settings = {} again, because that would change what the name refers to, but you can still change the properties of the object, push into a const array, and so on. To stop property changes you call Object.freeze(settings); after that, assignments are silently ignored in normal code and throw a TypeError in strict mode, which includes ES modules and classes. Freeze is shallow, though: if settings has a nested object, that inner object can still be changed unless you freeze it too. So const protects the name, and freeze protects one level of the object."
+  },
+  {
+    "id": 3,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is hoisting in JavaScript?",
+    "explanation": "Before a scope's code runs, JavaScript registers all the declarations in it, so they exist from the start of the scope; this is called hoisting. Function declarations are hoisted completely, so you can call such a function above the line where it is written. A var is hoisted but set to undefined, so reading it early gives undefined instead of an error. Variables declared with let, const and class are hoisted too, but they sit in a temporal dead zone until their line runs, so touching them early throws a ReferenceError."
+  },
+  {
+    "id": 4,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "You must fetch 20 independent user profiles in JavaScript. Compare awaiting them one by one in a for loop with using Promise.all.",
+    "explanation": "Awaiting inside a for...of loop starts each request only after the previous one finishes, so if each takes 200 milliseconds the loop takes about four seconds. Promise.all starts all twenty at once and waits for the slowest, so the total is close to 200 milliseconds. The sequential loop is still correct when each step depends on the previous result, or when the order of side effects matters. Promise.all has two costs: it rejects as soon as one request fails, and firing thousands of requests at the same moment can overload the server or hit a rate limit. For large lists I run requests in batches or through a small pool, for example ten at a time, which keeps most of the speed without flooding the backend."
+  },
+  {
+    "id": 5,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "In JavaScript, when should you use a Map instead of a plain object as a dictionary?",
+    "explanation": "A plain object only accepts strings and symbols as keys, so obj[1] and obj['1'] are the same entry, and using another object as a key turns it into the string '[object Object]'. An object also inherits properties from its prototype, so a key such as 'constructor' or '__proto__' can collide with built-in names and cause bugs or even security issues. A Map accepts any value as a key, including objects and functions, keeps insertion order, has a size property, and is optimised for frequent additions and deletions. I use a Map for a real lookup table whose keys come from data, such as a cache keyed by user objects. I keep plain objects for records with a fixed shape and for data that goes to and from JSON, because JSON.stringify does not serialise a Map's entries."
+  },
+  {
+    "id": 6,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "Your backend uses 64-bit integer IDs, and the web app sometimes fetches the wrong record because the ID it sends back differs in the last few digits. Why?",
+    "explanation": "JavaScript numbers are 64-bit floating-point values, which can represent integers exactly only up to 2 to the power 53, about 9 quadrillion. Larger IDs, such as those made by snowflake-style generators, are rounded silently when the JSON is parsed, so the client ends up holding a nearby but different number and sends that back. The standard fix is to send such IDs as strings in the JSON, since the client never does arithmetic with them anyway. Some APIs send both a number and a string field during a migration. You can catch this in testing by using IDs above that limit in your test data."
+  },
+  {
+    "id": 7,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "A JavaScript form uses const quantity = saved.quantity || 1 to read a stored setting, and users who saved 0 get 1. Explain the bug and the operator that fixes it.",
+    "explanation": "The || operator returns the right-hand side whenever the left side is falsy, and in JavaScript the falsy values include 0, the empty string, false and NaN, not only null and undefined. So a real answer of 0 is treated as missing and replaced by the default. The nullish coalescing operator ?? returns the right-hand side only when the left is null or undefined, so saved.quantity ?? 1 keeps 0 and an empty string as they are. It pairs naturally with optional chaining, as in user?.address?.city ?? 'Unknown', which avoids a crash when address is missing. I still use || when I truly want every falsy value replaced, for example turning an empty name into 'Guest'."
+  },
+  {
+    "id": 8,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "JavaScript runs on a single thread in the browser. What happens when a function runs a long calculation, and how do you avoid it?",
+    "explanation": "The main thread runs JavaScript, handles input events and paints the page, all through one event loop. While a long synchronous loop is running, nothing else can happen, so clicks are ignored, animations stop and the browser may show a page unresponsive warning. Making the function async does not help, because async code still runs on the same thread between awaits. One fix is to split the work into small chunks and yield between them, for example with setTimeout, so the browser can paint in between. For truly heavy work such as image processing or parsing large files, you move it into a Web Worker, which runs on a separate thread and sends results back by messages."
+  },
+  {
+    "id": 9,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is prototypal inheritance in JavaScript?",
+    "explanation": "Every JavaScript object has a hidden link to another object called its prototype. When you read a property that the object does not have, JavaScript looks at its prototype, then the prototype's prototype, and so on until it finds it or reaches null. This is how methods are shared: every array gets push and map from Array.prototype instead of having its own copies, and class syntax is largely a cleaner way to set up these links. A pitfall is adding methods to built-in prototypes, which changes behaviour for all code on the page and can clash with other libraries."
+  },
+  {
+    "id": 10,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Explain to a junior developer what optimistic UI updates are and when they are a bad idea.",
+    "explanation": "With an optimistic update, the app changes the screen as soon as the user acts, before the server has confirmed it, and sends the request in the background. For example, when you tap like on a post, the heart turns red and the count goes up at once, and only if the request fails does the app undo the change and show an error. This makes the app feel instant even on a slow network, because the user does not wait for a round trip. It works well for small, likely-to-succeed and easily reversible actions. It is a bad idea for actions where a false success would be harmful, such as payments, bookings with limited seats or submitting an exam, where the user must see the real result from the server."
+  }
+]

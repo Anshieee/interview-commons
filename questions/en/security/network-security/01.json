@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "What does a VPN tunnel do to the packets sent through it?",
+    "options": [
+      "It sends each packet twice over two different routes and compares the copies",
+      "It compresses each packet and sends it on without any header",
+      "It wraps each packet inside an encrypted outer packet addressed to the other end of the tunnel",
+      "It removes each packet's addresses so that routers on the way cannot forward it"
+    ],
+    "answer": 2,
+    "explanation": "Tunnelling means encapsulation: the original packet becomes the encrypted payload of a new packet between the two tunnel endpoints, so networks in between see only the outer packet."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A firewall applies the first matching rule, reading from the top; anything unmatched is dropped.\n| Rule | Action | Protocol | Source | Destination | Port |\n| --- | --- | --- | --- | --- | --- |\n| 1 | deny | TCP | any | 10.1.1.20 | 3306 |\n| 2 | allow | TCP | 10.1.2.0/24 | 10.1.1.0/24 | any |\n| 3 | allow | TCP | any | 10.1.1.10 | 443 |\nFour TCP packets arrive:\n| Packet | Source | Destination | Port |\n| --- | --- | --- | --- |\n| P | 10.1.2.5 | 10.1.1.20 | 3306 |\n| Q | 10.1.2.5 | 10.1.1.20 | 5432 |\n| R | 203.0.113.4 | 10.1.1.10 | 443 |\n| S | 203.0.113.4 | 10.1.1.20 | 443 |\nHow many of the four are let through?",
+    "options": [
+      "4",
+      "2",
+      "3",
+      "1"
+    ],
+    "answer": 1,
+    "explanation": "P is denied by rule 1, Q is allowed by rule 2, R is allowed by rule 3, and S matches no rule and is dropped. So two packets, Q and R, pass."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A site's internet link carries 1 Gbit/s. A flood of 40 Gbit/s of junk UDP packets is aimed at it. Why can a firewall at the site's own edge not keep the site reachable?",
+    "options": [
+      "Dropping packets takes more bandwidth than letting them through",
+      "The link is already full before the packets reach the firewall, so the filtering has to happen upstream",
+      "A firewall is unable to filter UDP packets by address or by port",
+      "The firewall must answer each dropped packet, which doubles the traffic"
+    ],
+    "answer": 1,
+    "explanation": "The junk fills the 1 Gbit/s link on the provider's side, squeezing out real traffic before the site's firewall ever sees it. Only the provider or a scrubbing service with far more capacity can drop the flood early enough."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "In a reflection attack, an attacker sends 60-byte queries with the victim's address forged as the source. Each server that receives one sends a 3,000-byte answer to the victim. What is the amplification factor?",
+    "options": [
+      "50",
+      "2,940",
+      "3,000",
+      "60"
+    ],
+    "answer": 0,
+    "explanation": "The factor is the size of what the victim receives over what the attacker sends: 3,000 / 60 = 50. Each megabit the attacker spends lands on the victim as 50."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A packet filter reads its list downwards and stops at the first rule that fits; a packet that fits none is dropped.\n| Rule | Action | Protocol | Source | Destination port |\n| --- | --- | --- | --- | --- |\n| 1 | deny | any | 172.16.8.0/22 | any |\n| 2 | allow | TCP | 172.16.0.0/16 | 8080 |\nA TCP packet to port 8080 gets through when it comes from which source address?",
+    "options": [
+      "172.17.0.5",
+      "172.16.9.200",
+      "172.16.11.3",
+      "172.16.12.1"
+    ],
+    "answer": 3,
+    "explanation": "172.16.8.0/22 covers 172.16.8.0 to 172.16.11.255, so 172.16.9.200 and 172.16.11.3 are denied by rule 1. 172.16.12.1 is outside that block but inside 172.16.0.0/16, so rule 2 allows it; 172.17.0.5 matches no rule."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Attackers send a few hundred requests a second to a site's search page, each of which sets off a slow database query. The link is nearly idle, but the database's processors are at 100% and the site stalls. Which measure fits this attack best?",
+    "options": [
+      "Buy a faster internet link from the provider",
+      "Turn on SYN cookies on the web servers",
+      "Limit how often one client may search, and cache the results of repeated searches",
+      "Block all inbound UDP at the edge firewall"
+    ],
+    "answer": 2,
+    "explanation": "This is an application-layer attack: little traffic, but each request is costly. Capping requests per client and reusing cached results cuts the work per request; bandwidth, SYN cookies and UDP filters address other kinds of flood."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A stateless packet filter protects an office. Its only rule lets TCP packets leave the office for port 443 on any server, and web pages never load because the servers' replies are dropped on the way in. Which added inbound rule lets the replies in while admitting the least other traffic?",
+    "options": [
+      "Allow TCP with source port 443 and the ACK flag set",
+      "Allow all TCP to destination ports above 1023",
+      "Allow TCP with the SYN flag set and the ACK flag clear",
+      "Allow TCP with destination port 443"
+    ],
+    "answer": 0,
+    "explanation": "Replies come from the server's port 443 to the client's temporary port and always carry the ACK flag, so that rule matches them but not a new connection attempt, which starts with SYN alone. A rule on destination port 443 or on SYN without ACK misses the replies, and opening every high port lets in far more."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "During a flood aimed at one address of a hosting company, the company's provider 'blackholes' that address: every packet sent to it is dropped at the provider's edge. What is the trade-off?",
+    "options": [
+      "The flood is sent back to the attackers, but the provider's own link is overloaded",
+      "The company's other customers are spared, but the attacked address is cut off for real users too",
+      "Real users still reach the attacked address, but the other customers lose their service",
+      "Only the attack packets are dropped, but the address must be changed afterwards"
+    ],
+    "answer": 1,
+    "explanation": "A blackhole drops everything for the address, good and bad alike, so the attack on that one target succeeds. In return the flood no longer fills shared links, and everyone else stays online."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "An attacker in the middle edits the client's first TLS handshake message, removing the strongest cipher suites so that a weak one is chosen. How do the two ends discover this?",
+    "options": [
+      "The weak cipher suite refuses to encrypt once it detects that stronger ones are missing",
+      "The certificate authority is asked to confirm which cipher suites the client offered",
+      "The server compares the client's list with a list of suites that the client published in DNS",
+      "Each end's Finished message is a check over the whole handshake as it saw it, and the two no longer agree"
+    ],
+    "answer": 3,
+    "explanation": "The Finished messages contain a keyed check over the transcript of all handshake messages. If anything was changed in transit, the client's and server's transcripts differ, the check fails and the connection is aborted."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A DNS service announces the same IP address from 30 sites around the world (anycast). How does this help when a botnet spread over many countries floods that address?",
+    "options": [
+      "Each bot's traffic goes to a site near it, so the flood is divided among the sites",
+      "Each site sends the flood on to the next, so no site keeps it for long",
+      "The address changes every few seconds, so the bots lose track of it",
+      "Only one site answers at a time, so the other sites stay hidden"
+    ],
+    "answer": 0,
+    "explanation": "With anycast, routing delivers each packet to the nearest site announcing the address. A widely spread attack is therefore split across many sites, each of which absorbs only a share."
+  }
+]

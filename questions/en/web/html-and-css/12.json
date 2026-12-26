@@ -1,0 +1,156 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "The file `hill.jpg` is 1200 pixels wide and 600 pixels tall. At what size is it shown?\n```html\n<div class=\"col\"><img src=\"hill.jpg\" alt=\"A hill at dawn\"></div>\n```\n```css\n.col { width: 400px; }\nimg { max-width: 100%; height: auto; }\n```",
+    "options": [
+      "1200px by 600px",
+      "400px by 200px",
+      "400px by 600px",
+      "400px by 400px"
+    ],
+    "answer": 1,
+    "explanation": "`max-width: 100%` limits the image to the 400px of its container, and `height: auto` keeps the shape of 2 to 1, so the height becomes 200px."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Neither child is positioned, and the negative margin makes them overlap by 40px. Which child is in front there?\n```html\n<div class=\"row\">\n  <div class=\"left\">A</div>\n  <div class=\"right\">B</div>\n</div>\n```\n```css\n.row { display: flex; }\n.row div { width: 100px; height: 60px; }\n.left { z-index: 1; background: pink; }\n.right { margin-left: -40px; background: navy; }\n```",
+    "options": [
+      "Neither: flex items cannot overlap, so the negative margin is ignored",
+      "`.right`: a negative margin always brings a box to the front",
+      "`.left`: `z-index` works on flex items even without `position`",
+      "`.right`: `z-index` needs `position` on `.left`, so source order decides"
+    ],
+    "answer": 2,
+    "explanation": "Flex items (and grid items) obey `z-index` without being positioned. `.left` has level 1 and `.right` has none, so `.left` is painted on top although it comes first in the HTML."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "The three boxes lie exactly on top of each other. Which one is at the front?\n```html\n<div class=\"red\">R</div>\n<div class=\"green\">G</div>\n<div class=\"blue\">B</div>\n```\n```css\ndiv { position: absolute; top: 20px; left: 20px; width: 80px; height: 80px; }\n.red { z-index: 5; }\n.green { z-index: 5; }\n.blue { z-index: 1; }\n```",
+    "options": [
+      "`.green`: it ties with `.red` on `z-index`, and of the two it comes later in the HTML",
+      "`.blue`: it comes last in the HTML",
+      "`.red`: when two values are equal, the earlier element wins",
+      "`.blue`: the lowest `z-index` is nearest to the viewer"
+    ],
+    "answer": 0,
+    "explanation": "A higher `z-index` is nearer to the viewer, so `.blue`, with 1, is at the back. `.red` and `.green` tie at 5, and a tie is settled by source order: the later one is painted on top."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Is 'Saved' shown on the page?\n```html\n<div class=\"notice\" hidden>Saved</div>\n```\n```css\n.notice { display: flex; }\n```",
+    "options": [
+      "No: `hidden` removes the element from the DOM",
+      "Yes, but only to screen readers",
+      "Yes: `hidden` only gives the element the browser's default `display: none`, and the author's `display: flex` overrides it",
+      "No: the `hidden` attribute always beats CSS"
+    ],
+    "answer": 2,
+    "explanation": "The `hidden` attribute works through a rule in the browser's own stylesheet, and any author rule that sets `display` wins over it. A rule such as `[hidden] { display: none !important; }` keeps the attribute reliable."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Can the word 'Draft' be seen?\n```html\n<div class=\"card\">\n  <p class=\"stamp\">Draft</p>\n</div>\n```\n```css\n.card  { background: white; height: 100px; }\n.stamp { position: relative; z-index: -1; }\n```",
+    "options": [
+      "No: `.stamp` is painted behind the white background of `.card`",
+      "Yes: a child is always painted over the background of its parent",
+      "Yes: a negative `z-index` is treated as 0",
+      "No: a negative `z-index` removes the element from the page, as `display: none` does"
+    ],
+    "answer": 0,
+    "explanation": "`.card` is not positioned, so it forms no stacking context, and a negative `z-index` puts `.stamp` behind the ordinary boxes of the page, `.card`'s background included. Adding `position: relative; z-index: 0;` to `.card` would keep the word in front of that background."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "The first row of a price table is built from `<td>` cells with bold text. As a screen-reader user moves through the prices, the column names are not announced. Which change fixes this?",
+    "options": [
+      "Add `class=\"header\"` to the first row",
+      "Move the first row into a `<tfoot>`",
+      "Make the cells of the first row `<th scope=\"col\">`",
+      "Put the text of the first row inside `<strong>`"
+    ],
+    "answer": 2,
+    "explanation": "`<th>` marks a cell as a header, and `scope=\"col\"` says it heads its column, so assistive technology can announce it with each data cell below. Bold text and class names change only the look."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Hamid selects Fast and presses Send. What happens?\n```html\n<form action=\"/ship\">\n  <input type=\"radio\" name=\"speed\" value=\"slow\" required> Slow\n  <input type=\"radio\" name=\"speed\" value=\"fast\"> Fast\n  <button>Send</button>\n</form>\n```",
+    "options": [
+      "The form is blocked, because the required button, Slow, is not selected",
+      "The form is sent with `speed=slow`, because the required button is always included",
+      "The form is sent with `speed=fast`: `required` on one radio button is satisfied by any button of its group",
+      "The form is sent without `speed`, because Fast is not marked `required`"
+    ],
+    "answer": 2,
+    "explanation": "For radio buttons, `required` applies to the whole group that shares a `name`: one of them must be selected, no matter which one carries the attribute."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "The two boxes overlap by 50px. Which one is in front where they overlap?\n```html\n<div class=\"photo\"></div>\n<div class=\"label\">New</div>\n```\n```css\n.photo { z-index: 99; height: 150px; background: silver; }\n.label { position: relative; top: -50px; height: 80px; background: orange; }\n```",
+    "options": [
+      "`.photo`, because its `z-index` of 99 is higher than the default",
+      "`.label`: `z-index` has no effect on `.photo`, which is not positioned",
+      "`.photo`, because it comes first in the HTML",
+      "Neither: `top` is ignored on a relatively positioned box, so the two do not overlap"
+    ],
+    "answer": 1,
+    "explanation": "`z-index` works only on positioned elements (and on flex and grid items). `.photo` is an ordinary static block, so its 99 is ignored, and the positioned `.label` is painted over it."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "The browser's default font size is 16px. From which viewport width does the rule inside the media query apply?\n```css\nhtml { font-size: 10px; }\n@media (min-width: 50em) { .nav { display: flex; } }\n```",
+    "options": [
+      "160px",
+      "50px",
+      "500px",
+      "800px"
+    ],
+    "answer": 3,
+    "explanation": "In a media query `em` is measured against the browser's default font size, not against a `font-size` that the page sets on `html`. So the breakpoint is 50 × 16 = 800px, not 50 × 10 = 500px."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A lecture is published with a `<video>` element, and deaf viewers cannot follow the speech. Which child element of `<video>` adds captions that a viewer can switch on?",
+    "options": [
+      "`<track kind=\"captions\" src=\"talk.vtt\" srclang=\"en\">`",
+      "`<source src=\"talk.vtt\" type=\"text/vtt\">`",
+      "`<figcaption>`",
+      "`<caption src=\"talk.vtt\">`"
+    ],
+    "answer": 0,
+    "explanation": "`<track>` attaches a timed text file to a video, and `kind=\"captions\"` marks it as a transcript of the speech and sounds. `<caption>` is the title of a table, `<source>` offers media files, and `<figcaption>` labels a figure."
+  },
+  {
+    "id": 11,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Chen leaves the field empty and presses Join. What happens?\n```html\n<form action=\"/subscribe\" novalidate>\n  <input type=\"email\" name=\"mail\" required>\n  <button>Join</button>\n</form>\n```",
+    "options": [
+      "The form is sent, but `mail` is left out of the data",
+      "The form is sent with `mail` empty: `novalidate` switches off the browser's checks",
+      "The button does nothing until something has been typed",
+      "The browser shows a message at the field and does not send the form"
+    ],
+    "answer": 1,
+    "explanation": "`novalidate` on a form tells the browser to skip its built-in validation when the form is submitted, so `required` and `type=\"email\"` are not enforced. An empty text field is still sent, as `mail=`."
+  }
+]

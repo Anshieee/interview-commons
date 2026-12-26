@@ -1,0 +1,128 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A TCP sender's retransmission timeout is 1.5 s, and it doubles the timeout after every expiry. The same segment times out again and again. For how long is the timer set after the third retransmission is sent?",
+    "options": [
+      "12 s",
+      "6 s",
+      "4.5 s",
+      "24 s"
+    ],
+    "answer": 0,
+    "explanation": "The first transmission waits 1.5 s. Each retransmission doubles the wait: 3 s, then 6 s, then 12 s for the third."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A sender calls send twice on a UDP socket, first with 300 bytes and then with 500 bytes, and both datagrams arrive in that order. The receiver calls receive once with a 2,000-byte buffer. What does that call return?",
+    "options": [
+      "Nothing until 2,000 bytes have arrived",
+      "The 500-byte datagram, because the newest is delivered first",
+      "Exactly the 300-byte datagram",
+      "All 800 bytes joined together"
+    ],
+    "answer": 2,
+    "explanation": "UDP keeps message boundaries: each receive call returns one whole datagram, however much room is left in the buffer."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A client chose 2,000,000 as its initial sequence number. Some time into the transfer it receives a segment whose acknowledgement number is 2,004,501. How many bytes of the client's data has the server acknowledged so far?",
+    "options": [
+      "4,499",
+      "4,501",
+      "4,500",
+      "4,502"
+    ],
+    "answer": 2,
+    "explanation": "The SYN used number 2,000,000, so the data starts at 2,000,001. An acknowledgement of 2,004,501 covers bytes 2,000,001 to 2,004,500, which is 4,500 bytes."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "TCP sequence numbers are 32 bits long and count bytes. A sender transmits steadily at 1 Gbit/s. About how long does it take for the sequence numbers to wrap around to where they started?",
+    "options": [
+      "About 34 seconds",
+      "About 275 seconds",
+      "About 69 seconds",
+      "About 4.3 seconds"
+    ],
+    "answer": 0,
+    "explanation": "There are 4,294,967,296 sequence numbers and 1 Gbit/s is 125,000,000 bytes per second, so the wrap takes 4,294,967,296 / 125,000,000, about 34 seconds."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "At the start of eight successive round trips a TCP Reno sender's congestion window, in MSS, is 1, 2, 4, 8, 9, 10, 5, 6. What was the slow-start threshold during the first six round trips, and what happened in the sixth?",
+    "options": [
+      "Threshold 10 MSS; a loss was signalled by three duplicate ACKs",
+      "Threshold 4 MSS; the retransmission timer expired",
+      "Threshold 8 MSS; the retransmission timer expired",
+      "Threshold 8 MSS; a loss was signalled by three duplicate ACKs"
+    ],
+    "answer": 3,
+    "explanation": "Growth changes from doubling to +1 at 8 MSS, so the threshold was 8. The window then falls from 10 to half, 5, and keeps growing by 1: that is fast recovery after duplicate ACKs. A timeout would have sent it back to 1."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Yusuf's laptop starts a connection by sending a SYN with sequence number 1,000, and the server answers with a SYN-ACK numbered 8,000. What do the sequence and acknowledgement fields hold in the laptop's final handshake segment?",
+    "options": [
+      "Sequence 1,001, acknowledgement 8,001",
+      "Sequence 1,001, acknowledgement 8,000",
+      "Sequence 1,000, acknowledgement 8,001",
+      "Sequence 8,001, acknowledgement 1,001"
+    ],
+    "answer": 0,
+    "explanation": "Each SYN uses up one sequence number. The laptop's next number is 1,001, and it acknowledges the server's SYN with 8,000 + 1 = 8,001."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Which flags are set in the second segment of TCP's three-way handshake, the one sent by the server?",
+    "options": [
+      "FIN and ACK",
+      "ACK only",
+      "SYN only",
+      "SYN and ACK"
+    ],
+    "answer": 3,
+    "explanation": "The server's reply both acknowledges the client's SYN (ACK) and opens its own direction with its own initial sequence number (SYN)."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "An online racing game sends every car's position 30 times a second. If it used TCP and one packet were lost, what would hurt the players most?",
+    "options": [
+      "The newer positions would be delivered first and the old one afterwards, out of order",
+      "TCP would close the connection after the first lost packet",
+      "Newer positions that have already arrived would be held back until the old lost one is retransmitted",
+      "TCP would deliver every position twice to be safe"
+    ],
+    "answer": 2,
+    "explanation": "TCP hands data to the application strictly in order, so one lost segment blocks everything behind it (head-of-line blocking). With UDP the game just uses the newest position that arrives."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A client application has finished sending and half-closes its connection: its TCP sends a FIN, which the server acknowledges. The client keeps reading. The server then sends 2,000 more bytes. What happens to them?",
+    "options": [
+      "The server cannot send them until it opens a new connection",
+      "The client receives and acknowledges them, because a FIN closes only the sender's own direction",
+      "They are delivered only if the client first sends a new SYN",
+      "The client rejects them with a RST, because the connection is already closed"
+    ],
+    "answer": 1,
+    "explanation": "A TCP connection is two one-way streams. The client's FIN ends only the client-to-server stream; the server may go on sending until it sends its own FIN."
+  }
+]

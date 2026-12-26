@@ -1,0 +1,9 @@
+[
+  {
+    "id": 1,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "An app stores prices as floats and a total of 0.1 + 0.2 shows 0.30000000000000004. Why does this happen, and how should money be stored in Python or JavaScript?",
+    "explanation": "Floats are stored in binary, and numbers like 0.1 and 0.2 have no exact binary form, just as one third has no exact decimal form, so each is rounded to the nearest representable value and the small errors show up when you add them. For a single display this is harmless, but summing thousands of bills or comparing totals with == gives wrong results. The safest design is to store money as a whole number of the smallest unit, for example 1050 cents instead of 10.50 dollars, because integer arithmetic is exact. In Python you can also use decimal.Decimal, created from a string such as Decimal('0.10') and not from a float, and it rounds the way accountants expect. JavaScript has no built-in decimal type, so integers in cents, or BigInt for very large amounts, is the usual answer there."
+  }
+]

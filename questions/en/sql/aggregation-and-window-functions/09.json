@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Table `revenue(region, amount)` has many rows per region. Which query shows each region with the percentage of all the revenue that it brought in?",
+    "options": [
+      "`SELECT region, SUM(amount) * 100.0 / SUM(amount) FROM revenue GROUP BY region`",
+      "`SELECT region, AVG(amount) * 100.0 / (SELECT SUM(amount) FROM revenue) FROM revenue GROUP BY region`",
+      "`SELECT region, SUM(amount) * 100.0 / (SELECT SUM(amount) FROM revenue) FROM revenue GROUP BY region`",
+      "`SELECT region, SUM(amount) * 100.0 / COUNT(*) FROM revenue GROUP BY region`"
+    ],
+    "answer": 2,
+    "explanation": "The share is the region's sum divided by the sum of the whole table, which a subquery without `GROUP BY` supplies. Dividing a group's sum by itself always gives 100, and dividing by `COUNT(*)` or starting from `AVG(amount)` measures something else."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Table `squads(team, player, pts)` has one row per player. Which query lists the teams in which every player scored at least 10 points?",
+    "options": [
+      "`SELECT team FROM squads GROUP BY team HAVING AVG(pts) >= 10`",
+      "`SELECT DISTINCT team FROM squads WHERE pts >= 10`",
+      "`SELECT team FROM squads GROUP BY team HAVING MIN(pts) >= 10`",
+      "`SELECT team FROM squads GROUP BY team HAVING SUM(pts) >= 10`"
+    ],
+    "answer": 2,
+    "explanation": "If the lowest score in a team is at least 10, every score in it is. A `WHERE` test finds the teams with at least one such player, and the average or the sum can reach 10 while one player is below it."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Table `sold(product, qty)` has one row per sale. Which query lists the products whose sales add up to more than 100 units in all?",
+    "options": [
+      "`SELECT product, SUM(qty) FROM sold GROUP BY product`",
+      "`SELECT product FROM sold GROUP BY product HAVING COUNT(*) > 100`",
+      "`SELECT product FROM sold GROUP BY product HAVING SUM(qty) > 100`",
+      "`SELECT DISTINCT product FROM sold WHERE qty > 100`"
+    ],
+    "answer": 2,
+    "explanation": "The total per product is `SUM(qty)` over its group, and `HAVING` tests it. `WHERE qty > 100` finds only single sales above 100, `COUNT(*)` counts sales rather than units, and the query without `HAVING` lists every product."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Table `claims(id, policy_id)`; policy 9 may have no claims. Which query always returns exactly one row holding the number of claims on policy 9, with 0 when there are none?",
+    "options": [
+      "`SELECT policy_id, COUNT(*) FROM claims GROUP BY policy_id`",
+      "`SELECT COUNT(policy_id) FROM claims`",
+      "`SELECT COUNT(*) FROM claims WHERE policy_id = 9 GROUP BY policy_id`",
+      "`SELECT COUNT(*) FROM claims WHERE policy_id = 9`"
+    ],
+    "answer": 3,
+    "explanation": "An aggregate without `GROUP BY` always returns one row, so `COUNT(*)` gives 0 when no row matches. With `GROUP BY` there is no group for policy 9 and so no row for it, and `COUNT(policy_id)` with no filter counts every claim."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Table `badges(id, code)`, where `id` is unique. Which query returns the complete rows, `id` included, of every badge whose `code` appears in more than one row?",
+    "options": [
+      "`SELECT id, code FROM (SELECT id, code, COUNT(*) OVER (PARTITION BY code) AS n FROM badges) t WHERE n > 1`",
+      "`SELECT id, code FROM badges GROUP BY id, code HAVING COUNT(*) > 1`",
+      "`SELECT id, code FROM badges WHERE COUNT(*) OVER (PARTITION BY code) > 1`",
+      "`SELECT id, code FROM (SELECT id, code, COUNT(*) OVER () AS n FROM badges) t WHERE n > 1`"
+    ],
+    "answer": 0,
+    "explanation": "`COUNT(*) OVER (PARTITION BY code)` puts on each row the number of rows that share its code, and the outer query can then filter on it. A window function is not allowed in `WHERE`, grouping by `id` makes every group a single row, and `OVER ()` counts the whole table."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Table `bookings(id, guest_id, nights)`. Counting only the bookings of 3 nights or longer, which query lists the guests who have more than two such bookings?",
+    "options": [
+      "`SELECT guest_id FROM bookings GROUP BY guest_id HAVING COUNT(*) > 2`",
+      "`SELECT guest_id FROM bookings WHERE nights >= 3 GROUP BY guest_id HAVING COUNT(*) > 2`",
+      "`SELECT guest_id FROM bookings WHERE nights >= 3 AND COUNT(*) > 2 GROUP BY guest_id`",
+      "`SELECT guest_id FROM bookings GROUP BY guest_id HAVING COUNT(*) > 2 AND MIN(nights) >= 3`"
+    ],
+    "answer": 1,
+    "explanation": "`WHERE` removes the short bookings before the groups are formed, and `HAVING` then counts what is left. Without the `WHERE` the short bookings are counted too, `MIN(nights) >= 3` demands that all of a guest's bookings be long, and an aggregate cannot appear in `WHERE`."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Table `logins(user_id, day)` has one row per login. Which query lists the days on which there were more than three logins?",
+    "options": [
+      "`SELECT day FROM logins WHERE COUNT(*) > 3 GROUP BY day`",
+      "`SELECT user_id FROM logins GROUP BY user_id HAVING COUNT(*) > 3`",
+      "`SELECT day FROM logins GROUP BY day HAVING COUNT(*) >= 3`",
+      "`SELECT day FROM logins GROUP BY day HAVING COUNT(*) > 3`"
+    ],
+    "answer": 3,
+    "explanation": "The rows are grouped by day and `HAVING` filters the groups by their count. An aggregate is not allowed in `WHERE`, grouping by `user_id` finds busy users instead of busy days, and `>= 3` also returns the days with exactly three logins."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Table `signins(user_id, day)` numbers the days 1, 2, 3 and so on, with at most one row per user per day. A query of the form `SELECT DISTINCT user_id FROM (SELECT user_id, day, X AS other FROM signins) t WHERE day = other + 1` must find the users who signed in on two days in a row. Which expression should stand in place of X?",
+    "options": [
+      "`LAG(day) OVER (PARTITION BY user_id ORDER BY day)`",
+      "`LAG(day) OVER (ORDER BY day)`",
+      "`LAG(day) OVER (PARTITION BY day ORDER BY user_id)`",
+      "`LEAD(day) OVER (PARTITION BY user_id ORDER BY day)`"
+    ],
+    "answer": 0,
+    "explanation": "`LAG(day)` partitioned by user and ordered by day is that user's previous sign-in day, so `day = other + 1` means two days in a row. Without the partition the previous row may belong to another user, `LEAD` gives a later day, which is never one less, and partitioning by `day` leaves no earlier day inside the window."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Table `enrolments(student, course)` has one row for each course a student takes, never the same pair twice. Which query lists the students who take both 'Algebra' and 'Biology'?",
+    "options": [
+      "`SELECT DISTINCT student FROM enrolments WHERE course IN ('Algebra', 'Biology')`",
+      "`SELECT student FROM enrolments WHERE course IN ('Algebra', 'Biology') GROUP BY student HAVING COUNT(*) = 2`",
+      "`SELECT student FROM enrolments WHERE course = 'Algebra' AND course = 'Biology'`",
+      "`SELECT student FROM enrolments GROUP BY student HAVING COUNT(*) = 2`"
+    ],
+    "answer": 1,
+    "explanation": "The `WHERE` keeps only the rows for the two courses, so a student with two rows left takes both. One row cannot hold both course names, `DISTINCT` accepts a student with either course, and counting without the `WHERE` finds anyone who takes exactly two courses of any kind."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Table `deposits(id, day, amount)` holds several deposits for the same day; within a day a lower `id` means an earlier deposit. Which window expression gives, on each row, the total of all the deposits up to and including that row and no later one?",
+    "options": [
+      "`SUM(amount) OVER (PARTITION BY day)`",
+      "`SUM(amount) OVER (PARTITION BY day ORDER BY id)`",
+      "`SUM(amount) OVER (ORDER BY day)`",
+      "`SUM(amount) OVER (ORDER BY day, id)`"
+    ],
+    "answer": 3,
+    "explanation": "With only `ORDER BY day`, the default frame takes in all the rows that tie on `day`, so the deposits of one day all show that day's closing total. Adding `id` to the ordering makes every row its own step, and partitioning by `day` starts the total again each day."
+  }
+]

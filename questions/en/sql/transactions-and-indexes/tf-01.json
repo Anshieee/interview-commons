@@ -1,0 +1,74 @@
+[
+  {
+    "id": 1,
+    "kind": "tf",
+    "difficulty": 3,
+    "text": "If T2 reads a value written by T1 and T2 commits before T1 does, the schedule is not recoverable.",
+    "answer": true,
+    "explanation": "Should T1 abort afterwards, T2 has already committed work based on a value that was never committed, and a commit cannot be undone. A recoverable schedule makes T2 commit only after T1 has."
+  },
+  {
+    "id": 2,
+    "kind": "tf",
+    "difficulty": 1,
+    "text": "Adding more indexes to a table makes its INSERT statements run faster.",
+    "answer": false,
+    "explanation": "Every index has to be updated whenever a row is inserted, so each extra index adds work to an INSERT. Indexes speed up finding rows, at the cost of slower writes and more storage."
+  },
+  {
+    "id": 3,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "SERIALIZABLE isolation means the DBMS runs transactions strictly one at a time, never letting two overlap.",
+    "answer": false,
+    "explanation": "It means the outcome must equal that of some one-at-a-time order. Transactions may still run concurrently, with locking or versioning ensuring that the result matches a serial schedule."
+  },
+  {
+    "id": 4,
+    "kind": "tf",
+    "difficulty": 3,
+    "text": "The schedule r1(X), w2(X), w1(X) is not conflict serializable.",
+    "answer": true,
+    "explanation": "r1(X) before w2(X) means T1 must come before T2, and w2(X) before w1(X) means T2 must come before T1. The precedence graph has a cycle, so no serial order has the same conflicts."
+  },
+  {
+    "id": 5,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "An index on (last_name, first_name) lets the DBMS seek straight to the rows with a given first_name when the query says nothing about last_name.",
+    "answer": false,
+    "explanation": "The index is sorted by last_name first, so the entries for one first_name are scattered all through it. A seek needs a leading part of the index columns: last_name, or last_name with first_name."
+  },
+  {
+    "id": 6,
+    "kind": "tf",
+    "difficulty": 3,
+    "text": "After the statements below, the table `Note` holds exactly two rows, 1 and 3.\n```sql\nCREATE TABLE Note (n INTEGER);\nBEGIN;\nINSERT INTO Note VALUES (1);\nSAVEPOINT s;\nINSERT INTO Note VALUES (2);\nROLLBACK TO s;\nINSERT INTO Note VALUES (3);\nCOMMIT;\n```",
+    "answer": true,
+    "explanation": "ROLLBACK TO a savepoint undoes only the work done after that savepoint, here the insert of 2, and the transaction stays open. The inserts of 1 and 3 are then made permanent by COMMIT."
+  },
+  {
+    "id": 7,
+    "kind": "tf",
+    "difficulty": 3,
+    "text": "Two transactions each read an account balance of 100. The first adds 20 and writes its result; then the second subtracts 30 from the value it read and writes its result. With no concurrency control, the balance ends at 90.",
+    "answer": false,
+    "explanation": "The balance ends at 70. The second transaction computes 100 - 30 from its stale read and overwrites the 120 written by the first, whose update is lost. Only a serial run gives 100 + 20 - 30 = 90."
+  },
+  {
+    "id": 8,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "At the READ COMMITTED isolation level, a transaction that reads the same row twice is guaranteed to see the same value both times.",
+    "answer": false,
+    "explanation": "READ COMMITTED only promises that what is read has been committed. Another transaction may change the row and commit between the two reads, a non-repeatable read; REPEATABLE READ is the level that rules it out."
+  },
+  {
+    "id": 9,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "As the SQL standard defines the isolation levels, REPEATABLE READ rules out dirty reads and non-repeatable reads but still permits phantoms.",
+    "answer": true,
+    "explanation": "At that level rows already read cannot change under the transaction, but new rows that satisfy its search condition may still be inserted by others. Only SERIALIZABLE excludes phantoms as well."
+  }
+]

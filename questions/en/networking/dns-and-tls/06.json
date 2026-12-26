@@ -1,0 +1,128 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Diego wants `shop.example.com` to be an alias that always resolves to whatever address `stores.example.net` has at the moment, without copying that address into his own zone. Which record type does he create?",
+    "options": [
+      "MX",
+      "CNAME",
+      "NS",
+      "A"
+    ],
+    "answer": 1,
+    "explanation": "A CNAME record makes one name an alias of another, so lookups follow the target name and pick up its current address. An A record would hold a fixed address that he would have to keep up to date."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Two internal services talk to each other using mutual TLS (mTLS). What happens in their handshake that does not happen when an ordinary browser opens an HTTPS site?",
+    "options": [
+      "The client also presents a certificate and proves that it holds the matching private key",
+      "Both sides skip certificate checks, because they are on the same network",
+      "The server sends two certificates for itself instead of one",
+      "The data is encrypted twice, once with each side's public key"
+    ],
+    "answer": 0,
+    "explanation": "In ordinary HTTPS only the server is authenticated by a certificate. In mutual TLS the server asks for a client certificate as well, so each side verifies the other."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Why does TLS switch to symmetric encryption for the data, instead of using public-key encryption all the way through?",
+    "options": [
+      "Certificates can be issued only for symmetric keys",
+      "Symmetric ciphers do not need any key to be agreed",
+      "Public-key encryption is easier to break than any symmetric cipher",
+      "Symmetric ciphers are far faster on large amounts of data"
+    ],
+    "answer": 3,
+    "explanation": "Public-key operations cost far more computing time than symmetric ones, so they are kept for the short handshake. The bulk of the data goes through a symmetric cipher."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Chidi moves his zone to a new DNS provider and copies every record there, but forgets to change the name servers listed at his registrar. He later updates an A record at the new provider. What do users see?",
+    "options": [
+      "The old address, because resolvers are still referred to the old provider's servers",
+      "The new address after one TTL, because the old servers copy changes from the new ones",
+      "A certificate warning, because the name servers no longer match the registrar's list",
+      "The new address, because resolvers always ask the most recently created name server"
+    ],
+    "answer": 0,
+    "explanation": "Resolvers find a zone by following the delegation published through the registrar. While that still names the old provider's servers, the new provider's copy of the zone is never asked."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "How does a TLS connection detect that someone on the path has changed a few bytes of an encrypted record?",
+    "options": [
+      "The server's certificate is sent again with every record and compared with the first one",
+      "Each record carries an authentication tag computed with the session key, and a changed record fails the check",
+      "The TCP checksum of each packet is signed by the certificate authority",
+      "The receiver compares each record with a second copy sent over another connection"
+    ],
+    "answer": 1,
+    "explanation": "TLS records are protected by a keyed integrity check (a MAC, or the tag of an authenticated cipher). Without the session key an attacker cannot produce a valid tag for altered data, so the receiver rejects the record."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A server sends its certificate to every client that connects. Which of these is therefore never placed inside a certificate?",
+    "options": [
+      "The dates between which it is valid",
+      "The name of the issuing authority",
+      "The owner's public key",
+      "The owner's private key"
+    ],
+    "answer": 3,
+    "explanation": "A certificate is a public document: it holds the public key, the names it covers, the issuer, the validity dates and the issuer's signature. The private key stays secret on the server."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A developer puts a self-signed certificate on a test server. If a visitor clicks through the browser's warning, what is still missing compared with a certificate from a trusted authority?",
+    "options": [
+      "Integrity checks: records can be changed in transit without the receiver noticing",
+      "Encryption: the traffic travels across the network as plain text",
+      "Assurance of who the server is: the traffic is encrypted, but no trusted party has vouched for the key",
+      "Support for HTTP methods other than GET"
+    ],
+    "answer": 2,
+    "explanation": "A self-signed certificate is signed with its own key, so anyone could have made it. The connection is still encrypted and integrity-checked, but the visitor cannot tell whether the key belongs to the real server or to someone in between."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Once an HTTPS handshake has finished, how is the page data itself encrypted?",
+    "options": [
+      "With the certificate authority's private key, and decrypted with its public key",
+      "With the browser's public key, which the server read from the ClientHello",
+      "With the server's public key, and decrypted with the server's private key",
+      "With a symmetric cipher, using session keys that both sides derived in the handshake"
+    ],
+    "answer": 3,
+    "explanation": "The handshake uses public-key methods only to authenticate the server and agree on shared secrets. The data that follows is protected by a fast symmetric cipher keyed with those secrets."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "The clock on Aiko's laptop is wrongly set to a date five years in the past. Why do HTTPS sites now show certificate errors?",
+    "options": [
+      "The sites' certificates have all been revoked in the meantime",
+      "Certificate authorities refuse connections from clients whose clock is wrong",
+      "Each certificate has a validity period, and by her laptop's clock the certificates are not valid yet",
+      "The session keys are derived from the date, so hers no longer match the server's"
+    ],
+    "answer": 2,
+    "explanation": "A certificate carries a 'not before' and a 'not after' date, and the client compares them with its own clock. Certificates issued in the last five years look as if they start in the future, so the check fails."
+  }
+]

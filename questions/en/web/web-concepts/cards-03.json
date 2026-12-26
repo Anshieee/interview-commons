@@ -1,0 +1,72 @@
+[
+  {
+    "id": 1,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "What is a promise in JavaScript, and how do async and await relate to it?",
+    "explanation": "A promise is an object that represents a value that will be available later, or an error if the operation fails. It starts pending and then settles once, either fulfilled with a value or rejected with a reason, and you attach then and catch handlers to react. Promises can be chained, which avoids the deeply nested callbacks often called callback hell, and helpers such as Promise.all wait for several operations that are already running concurrently. The async and await keywords are a cleaner syntax on top of promises: await pauses the async function until the promise settles, without blocking the main thread. Errors from awaited promises are handled with an ordinary try and catch."
+  },
+  {
+    "id": 2,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is event bubbling in the DOM, and what is event delegation?",
+    "explanation": "When an event such as a click happens on an element, it first travels down from the document to the target in the capturing phase, then runs on the target, and then bubbles back up through each ancestor. Bubbling means a click on a button inside a list item also triggers click handlers on the list item and the list. Event delegation uses this by putting one listener on a parent and checking the event's target to see which child was clicked. This saves memory and also works for children added later, such as new rows in a table. You can stop the upward travel with stopPropagation, but overusing it can break other handlers that rely on bubbling."
+  },
+  {
+    "id": 3,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "Why should passwords be hashed with a salt, and why use a slow hashing algorithm?",
+    "explanation": "Passwords are hashed so that a stolen database does not reveal them directly; at login the server hashes the typed password and compares the result. A salt is a random value, unique to each user, that is added before hashing and stored next to the hash. It makes two users with the same password get different hashes and makes precomputed rainbow tables useless, so an attacker must attack each hash separately. A slow, purpose-built algorithm such as bcrypt, scrypt or Argon2 is used because fast hashes like SHA-256 let attackers try billions of guesses per second. The work factor can be raised over time as hardware becomes faster."
+  },
+  {
+    "id": 4,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is the difference between client-side rendering and server-side rendering?",
+    "explanation": "In server-side rendering the server builds the full HTML for each page and sends it to the browser, so content appears quickly and is easy for search engines to read. In client-side rendering the server sends a mostly empty page plus JavaScript, and the browser builds the page by fetching data and updating the DOM. Client-side rendering makes later navigation feel fast and app-like, but the first load can be slower. Many frameworks combine the two, rendering the first page on the server and handling later changes in the browser."
+  },
+  {
+    "id": 5,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is the difference between the GET and POST methods in HTTP?",
+    "explanation": "GET and POST are HTTP request methods with different purposes. GET is used to retrieve data: its parameters are sent in the query string of the URL, and it should be safe and idempotent, meaning that it does not change data on the server and that repeating it has the same effect as sending it once. POST is used to submit data that creates or changes something on the server: the data is sent in the request body, and repeating the request may repeat the action. Because GET parameters are visible in the URL and can be bookmarked, cached and kept in the browser history, GET should never carry sensitive data such as passwords. POST is not encrypted by itself either, so HTTPS is still needed to protect the data in transit."
+  },
+  {
+    "id": 6,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "What is CORS?",
+    "explanation": "Browsers follow the same-origin policy, which stops a page's scripts from reading responses from a different origin (scheme, host and port). Cross-Origin Resource Sharing is the way a server tells the browser which other origins are allowed, using response headers such as Access-Control-Allow-Origin. For some requests the browser first sends an OPTIONS \"preflight\" request to check permission. CORS is enforced by the browser, so it does not protect an API from tools like curl."
+  },
+  {
+    "id": 7,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "When should a link to a download use Content-Disposition attachment, and when inline?",
+    "explanation": "The Content-Disposition header tells the browser what to do with a response. With inline, the browser tries to show the file itself, so a PDF opens in the browser's viewer and an image is displayed. With attachment, the browser saves the file instead of showing it, and the filename parameter sets the name it is saved with, such as invoice-1042.pdf. You use attachment for exports like CSV or ZIP files and for anything users clearly want to keep, and inline for files they mainly want to look at. It also matters for security: serving user-uploaded HTML or SVG files as attachment stops them from running as a page on your domain."
+  },
+  {
+    "id": 8,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "If your application runs on several servers behind a load balancer, where would you keep server-side sessions, and what are the trade-offs?",
+    "explanation": "Keeping sessions in each server's memory breaks as soon as a user's next request lands on a different server, so the session must move to a shared place. The most common choice is an in-memory store such as Redis, which is fast and supports expiry, but it becomes a dependency that must be replicated so that one crash does not log everybody out. Storing sessions in the main database is simpler and durable, but adds a query to every request and load on the database. A third option is to put the session data in a signed cookie, so no server storage is needed, but the cookie grows, every request carries it, and you cannot revoke it easily. Most teams use Redis with a reasonable idle timeout as the balance between speed and control."
+  },
+  {
+    "id": 9,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "What is the difference between authentication and authorization?",
+    "explanation": "Authentication checks who you are, for example by verifying a username and password. Authorization decides what you are allowed to do once your identity is known, for example whether you can delete a record or view an admin page. Authentication always comes first. A failure of authentication usually returns HTTP 401, and a failure of authorization returns 403."
+  },
+  {
+    "id": 10,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Should you inline critical CSS in the HTML or keep all CSS in an external stylesheet?",
+    "explanation": "An external stylesheet can be cached, so after the first visit every page loads it from the browser cache, but on the first visit the browser must fetch it before it can draw anything, which costs at least one more round trip. Inlining the small amount of CSS needed for the top of the page lets the browser draw the first screen as soon as the HTML arrives, which helps the first visit, especially on slow mobile networks. The cost is that inlined CSS is downloaded again with every HTML page and cannot be cached separately, and picking the right critical CSS adds build complexity. A common choice is to inline a few kilobytes of critical CSS and load the full stylesheet without blocking rendering. For a site where most visitors are returning users on fast connections, a single cached stylesheet is often simpler and good enough."
+  }
+]

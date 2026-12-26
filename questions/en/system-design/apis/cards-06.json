@@ -1,0 +1,65 @@
+[
+  {
+    "id": 1,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Totals in your shopping cart API sometimes show values like 299.99000000000004. What causes this, and how should money be represented in an API?",
+    "explanation": "The amounts are stored or computed as binary floating-point numbers, which cannot represent most decimal fractions exactly, so additions build up tiny errors such as 0.1 plus 0.2 not being exactly 0.3. For money, the safe choice is to store and send whole numbers of the smallest unit, for example cents instead of dollars, so USD 299.99 becomes 29999. Another option is a decimal type in the database and a decimal string in the JSON, such as 299.99 in quotes, with the currency sent alongside. Rounding rules, for example on taxes and discounts, should be applied once on the server and not repeated in every client. This keeps every client and report showing the same totals."
+  },
+  {
+    "id": 2,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "A mobile app calls a payment API, the network drops and the app retries. How do you stop the customer being charged twice?",
+    "explanation": "The usual answer is an idempotency key. The client generates a unique ID for each payment attempt and sends it in a header with the POST request, and reuses the same key on every retry of that attempt. The server stores the key with the result of the first request that completed; when the same key arrives again it returns the saved result instead of charging again. The server must also handle two copies arriving at the same moment, for example with a unique constraint on the key in the database. Without this, a timeout leaves the client unable to know whether the first charge went through, and a blind retry may double the charge."
+  },
+  {
+    "id": 3,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Should an API return the updated resource after a PATCH, or just 204 No Content?",
+    "explanation": "Returning 204 keeps the response small and is fine when the client already knows the full new state, because it sent every change itself. Returning 200 with the updated resource is useful when the server changes things the client did not send, such as an updated_at time, a new version number for optimistic locking, or a computed total. Without it, the client must make another GET to stay in sync, which costs an extra round trip on slow mobile networks. For that reason many APIs return the full resource after both POST and PATCH. Whatever you pick, document it and apply it to every endpoint the same way."
+  },
+  {
+    "id": 4,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "What is gRPC, and when would you prefer it to a JSON REST API?",
+    "explanation": "gRPC is a remote procedure call framework where you define services and messages in a contract file, and tools generate client and server code in many languages. It sends data in Protocol Buffers, a compact binary format, over HTTP/2, so it is faster and smaller than JSON, and it supports streaming in either or both directions. It suits internal calls between microservices where performance and strict contracts matter. It is less suited to browsers, which cannot call it directly without a proxy, and binary messages are harder to inspect by hand, so public APIs for outside developers usually stay with REST and JSON."
+  },
+  {
+    "id": 5,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "When creating a record, should the client use POST to a collection or PUT to a URL with an ID the client generated?",
+    "explanation": "With POST /orders the server chooses the ID and returns it, which is the usual and simplest pattern, but a retried POST after a network failure can create a duplicate. With PUT /orders/{id}, where the client generates a UUID first, the request is idempotent, so sending it twice just writes the same order again. That makes PUT attractive for offline-first mobile apps that create records without a connection and sync them later. The costs are that the server must accept and validate client-chosen IDs, and IDs must be random enough that clients never collide. If you keep POST, an Idempotency-Key header gives you the same protection against duplicates."
+  },
+  {
+    "id": 6,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "An endpoint that exports a large CSV of transactions makes the server run out of memory. What is the likely cause, and how would you fix it?",
+    "explanation": "The code most likely loads every row from the database into a list, builds the whole file as one big string in memory, and only then sends it, so memory grows with the size of the export. The fix is streaming: read the rows with a server-side cursor or in batches, write each batch of CSV lines into the response as you go, and let the client receive it as a chunked download. Memory use then stays constant no matter how many rows there are. For very large exports it is often better to generate the file in a background job, save it to storage, and give the user a download link when it is ready. Streaming also means the first bytes arrive quickly, which helps avoid gateway timeouts."
+  },
+  {
+    "id": 7,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "A user asks your API for an order that belongs to another user. Should the API return 403 or 404, and why?",
+    "explanation": "Both can be defended, but many APIs return 404 in this case. A 403 Forbidden tells the caller that the order exists and they are just not allowed to see it, which leaks information, for example that order 1052 is a real order. With sequential IDs, an attacker could walk through numbers and learn how many orders the shop has. Returning 404 Not Found treats it as if the resource does not exist for this user, which reveals nothing. A 403 is still the right choice when the user can see that a resource exists but is not permitted to do one action on it, such as an ordinary member trying to delete a group they can view."
+  },
+  {
+    "id": 8,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "A mobile app updates a user's phone number by sending PUT with only the phone field, and afterwards the user's name and address are blank. What went wrong, and what should the API offer?",
+    "explanation": "PUT means replace the whole resource with the body that was sent, so a correct server treats missing fields as empty and wipes them out. For updating a few fields, the API should offer PATCH, which changes only the fields included in the body, for example in the JSON Merge Patch format. The server should also validate input so a PUT that leaves out required fields is rejected with a clear error instead of saving blanks. If several clients can edit the same record, combining PATCH with an ETag and If-Match helps avoid overwriting another person's change. The lesson is that the meaning of each method must be documented and enforced, because clients will rely on it."
+  },
+  {
+    "id": 9,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is a webhook, and how is it different from polling an API?",
+    "explanation": "A webhook is a callback over HTTP: you register a URL with another service, and that service sends a POST request to it whenever an event happens, such as a payment succeeding. Polling is the opposite, where your system asks the other service again and again whether anything has changed, which wastes requests and adds delay. Webhooks are faster and cheaper, but your endpoint must be publicly reachable and handle failures. Good practice is to verify a signature on each webhook so you know it really came from the sender, to reply quickly and do heavy work later, and to handle duplicates, because senders retry when they do not get a success reply."
+  }
+]

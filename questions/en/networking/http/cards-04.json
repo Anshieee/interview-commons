@@ -1,0 +1,65 @@
+[
+  {
+    "id": 1,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "What is the difference between a strong and a weak ETag?",
+    "explanation": "An ETag is a validator that identifies one version of a resource, and the client sends it back in If-None-Match to ask whether its copy is still good. A strong ETag promises that the bytes are exactly identical, so it can be used for range requests where a download is resumed from the middle. A weak ETag, written with a W/ prefix, only promises that the two versions mean the same thing, for example the same page with a different timestamp in a footer or a different compression. Weak ETags are cheaper to generate because the server can base them on a version number instead of hashing the full body. Some servers and proxies also turn a strong ETag into a weak one when they compress the response, since the bytes on the wire changed."
+  },
+  {
+    "id": 2,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Your API works over plain HTTP in testing, but in production clients get certificate errors. What could be wrong?",
+    "explanation": "Common causes are an expired certificate, a certificate issued for a different domain name, or a server that sends only its own certificate without the intermediate chain that links it to a trusted root. Browsers sometimes cope with a missing intermediate, but many API clients and mobile apps do not, which is why it may work in one place and fail in another. I would check with openssl s_client or an online SSL checker, which show the chain, the names and the expiry date. The fix is to install the full chain and make sure the name matches. Automating renewal, for example with Let's Encrypt and a cron job or the hosting platform, prevents the expiry case."
+  },
+  {
+    "id": 3,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "Explain to a junior developer what happens when a browser gets a 304 Not Modified response.",
+    "explanation": "A 304 is the server's way of saying that the copy the browser already has is still correct, so there is no need to send the body again. It happens when the browser's cached copy has gone stale, for example its max-age has passed, and the browser asks again with a header like If-None-Match carrying the old ETag. If the server sees that the ETag still matches, it replies with 304 and only a few headers, and the browser uses its stored body and refreshes the freshness time. For example, a 200 KB logo might be revalidated with a request and a reply of a few hundred bytes. The request still costs one round trip, which is why long max-age on versioned files is even better than revalidation."
+  },
+  {
+    "id": 4,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Your app logs the same IP address for every visitor, which turns out to be the load balancer's address, so per-user rate limiting is useless. How do you get the real client IP safely?",
+    "explanation": "Behind a proxy the TCP connection comes from the proxy, so the client address must be read from a header the proxy adds, usually X-Forwarded-For or the standard Forwarded header. The catch is that clients can send this header themselves with fake values, so you must only trust the entries added by proxies you control. In practice you configure the app or framework with the addresses of trusted proxies then read the header from the right, skip the addresses of those trusted proxies, and take the first address that is not one of them. If you blindly take the first value in the header, an attacker can change it on every request and slip past your rate limit or IP blocks. Logs, rate limits and audit trails should all use this same trusted value."
+  },
+  {
+    "id": 5,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "Your static files run on four servers behind a load balancer, and you notice that browsers almost never get a 304 Not Modified response. What could be causing it?",
+    "explanation": "Some web servers build the ETag from file details such as the inode number or the exact modification time, which differ from one server to another even when the content is the same. A browser that got the file from server A sends that ETag back, the request lands on server B, the tags do not match, and the full file is sent again. The fix is to make ETags depend only on content, for example a hash of the file, or to make the servers use the same algorithm and the same file timestamps from the deploy. For files with a content hash in their name, the better fix is a long max-age with immutable, so the browser does not revalidate at all. I would confirm the cause by requesting the same file several times and comparing the ETag headers."
+  },
+  {
+    "id": 6,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What does the Vary response header do, and what can go wrong if a server forgets to send it?",
+    "explanation": "Vary tells caches which request headers were used to choose the response, so those headers must become part of the cache key. For example, if a server returns gzip to clients that send Accept-Encoding: gzip and plain text to others, it should send Vary: Accept-Encoding. Without it, a shared cache or CDN may store the gzip version and hand it to a client that cannot decompress it, which shows garbage on the screen. The same problem happens with language or with responses that differ by cookie, where one user could even receive another user's page. The cost of Vary is that each extra header splits the cache into more copies, so you should vary only on headers that really change the body."
+  },
+  {
+    "id": 7,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "What are the parts of an HTTP request and an HTTP response?",
+    "explanation": "An HTTP request has a request line, headers, an empty line and an optional body. The request line holds the method, the path and the protocol version, for example GET /products?page=2 HTTP/1.1, and the headers carry extra details such as Host, Accept, Cookie and Content-Type. A response has a status line with the version, a status code and a reason phrase, then headers such as Content-Type, Content-Length and Set-Cookie, an empty line and the body. A common slip is to forget that headers describe the body: if a server sends JSON but labels it text/html, the client may handle it wrongly."
+  },
+  {
+    "id": 8,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is the difference between private and public in a Cache-Control header, and why does it matter for a page that shows the logged-in user's name?",
+    "explanation": "public means any cache along the way, including shared proxies and CDNs, may store the response. private means only the end user's own browser may store it, and shared caches must not. A page that contains personal data, such as the user's name or their order list, must be marked private or no-store, otherwise a CDN could serve one student's dashboard to the next person who requests the same URL. This kind of leak has happened in real incidents, usually after someone turned on aggressive CDN caching without checking which pages were personalised. A common pattern is to cache the shared page shell publicly and load the personal parts through a separate private API call."
+  },
+  {
+    "id": 9,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "Your service calls another service through an HTTP connection pool, and a few requests a day fail with 'connection reset by peer', always on the first request after a quiet period. What is happening?",
+    "explanation": "The client keeps idle keep-alive connections in its pool so it can reuse them, but the server or a proxy in between closes idle connections after its own timeout. If the server closes a connection at nearly the same moment the client picks it up and sends a request, the request hits a dead connection and gets a reset. The reliable fix is to make the client's idle timeout shorter than the server's, so the client always throws away connections before the server does. Many client libraries can also check a connection before reuse. Retrying once on a fresh connection is fine for idempotent requests such as GET, but for something like a payment the retry must be protected by an idempotency key."
+  }
+]

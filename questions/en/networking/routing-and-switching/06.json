@@ -1,0 +1,128 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Split horizon with poison reverse stops two neighbouring routers from passing a dead route back and forth. In which case can counting to infinity still happen?",
+    "options": [
+      "When the network holds only two routers",
+      "When the stale route can travel round a loop of three or more routers",
+      "When the routers are joined in a single straight line",
+      "When every link in the network has the same cost"
+    ],
+    "answer": 1,
+    "explanation": "Poison reverse only blocks a route from returning to the neighbour it came from. In a loop of three or more routers the stale route can reach that neighbour by way of a third router."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Host A is on port 1 of switch S1. Port 4 of S1 is linked to port 1 of switch S2, and host B is on port 3 of S2. Both MAC tables start empty. A sends one frame to B and B sends one frame back. How many entries do the two tables then hold altogether?",
+    "options": [
+      "6",
+      "4",
+      "3",
+      "2"
+    ],
+    "answer": 1,
+    "explanation": "A's frame passes both switches, so each learns A: S1 on port 1 and S2 on port 1. B's reply also passes both, so S2 learns B on port 3 and S1 learns B on port 4. That is 2 + 2 = 4 entries."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A PAT router with public address 203.0.113.60 holds the mapping 10.1.1.8:52000 to 203.0.113.60:61000. A reply from the server 198.51.100.25, port 443, reaches the router. What does the packet look like after the router has translated it and passed it inside?",
+    "options": [
+      "Source 10.1.1.8:52000, destination 198.51.100.25:443",
+      "Source 203.0.113.60:61000, destination 10.1.1.8:52000",
+      "Source 198.51.100.25:443, destination 10.1.1.8:61000",
+      "Source 198.51.100.25:443, destination 10.1.1.8:52000"
+    ],
+    "answer": 3,
+    "explanation": "The reply arrives addressed to 203.0.113.60:61000. The router looks that pair up and rewrites the destination, address and port, to 10.1.1.8:52000; the server's source address and port are left alone."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Router A reaches network X at distance 4 through neighbour B, over a link of cost 1. A's link to its other neighbour, C, costs 6. In the next exchange B reports distance 8 to X and C reports distance 5. What does A hold for X afterwards?",
+    "options": [
+      "Distance 4 through B",
+      "Distance 11 through C",
+      "Distance 9 through B",
+      "Distance 5 through C"
+    ],
+    "answer": 2,
+    "explanation": "A must believe news from its current next hop even when it is worse: through B the distance is now 1 + 8 = 9. Through C it would be 6 + 5 = 11, so A keeps B at distance 9."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Poison reverse is a stronger form of split horizon. What does a router using it do with a route it learned from neighbour N?",
+    "options": [
+      "Advertises the route back to N with an infinite metric",
+      "Advertises the route back to N with metric 0",
+      "Leaves the route out of the updates it sends to N",
+      "Stops sending any updates to N"
+    ],
+    "answer": 0,
+    "explanation": "With poison reverse the route is still sent back to the neighbour it came from, but marked unreachable, so that neighbour can never choose to route through this router for it."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A switch's table lists Farah's laptop on port 4. She unplugs it, plugs it into port 7 and sends a frame. What happens to the table?",
+    "options": [
+      "Every entry in the table is erased",
+      "The entry stays on port 4 until the switch is restarted",
+      "The entry for her laptop is changed to port 7",
+      "A second entry is added, so the laptop is listed on ports 4 and 7"
+    ],
+    "answer": 2,
+    "explanation": "The switch learns from the source address of every frame. Seeing the laptop's MAC arrive on port 7, it overwrites the old port in that entry."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A PAT router changes the source IP address and the source port of an outgoing TCP packet. Which checksums inside the IP packet must it then work out again?",
+    "options": [
+      "The TCP checksum only",
+      "Neither, since checksums do not cover addresses",
+      "The IPv4 header checksum and the TCP checksum",
+      "The IPv4 header checksum only"
+    ],
+    "answer": 2,
+    "explanation": "The IPv4 header checksum covers the source address. The TCP checksum covers the port in the TCP header and also a pseudo-header that includes the IP addresses, so both must be recomputed."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "In a distance-vector protocol, what does a router send, and to whom?",
+    "options": [
+      "The state of its own links, to its direct neighbours only",
+      "Its list of distances to every known destination, to its direct neighbours only",
+      "Its list of distances to every known destination, to every router in the network",
+      "The state of its own links, to every router in the network"
+    ],
+    "answer": 1,
+    "explanation": "A distance-vector router tells only its neighbours, and what it tells them is its whole vector of distances. Flooding the state of one's own links to all routers is the link-state method."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A distance-vector router receives a neighbour's advertised distance to some destination. What does it add to that number before comparing it with its other choices?",
+    "options": [
+      "The cost of its own link to that neighbour",
+      "Nothing: the advertised distance is used as it is",
+      "The number of routers in the whole network",
+      "The cost of its cheapest link to any neighbour"
+    ],
+    "answer": 0,
+    "explanation": "The distance through a neighbour is the cost of reaching the neighbour plus the neighbour's own distance to the destination. The router keeps the smallest such total."
+  }
+]

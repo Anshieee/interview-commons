@@ -1,0 +1,156 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Seven activities need the same hall, and an activity may start at the moment another finishes.\n| Activity | Start | Finish |\n| --- | --- | --- |\n| A | 1 | 4 |\n| B | 3 | 5 |\n| C | 0 | 6 |\n| D | 5 | 7 |\n| E | 3 | 9 |\n| F | 6 | 10 |\n| G | 8 | 11 |\nWhich activities does the earliest-finish-first greedy rule select?",
+    "options": [
+      "A, D, G",
+      "C, G",
+      "C, F",
+      "A, D, F"
+    ],
+    "answer": 0,
+    "explanation": "A finishes first (at 4). The next to finish among those starting at or after 4 is D (5 to 7), and after 7 only G (8 to 11) fits. B, C and E overlap A, and F overlaps D."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Four symbols make up 35%, 28%, 20% and 17% of a file. What are their Huffman code lengths in bits, in that order?",
+    "options": [
+      "1, 3, 3, 3",
+      "1, 2, 3, 3",
+      "2, 2, 2, 2",
+      "1, 2, 2, 3"
+    ],
+    "answer": 2,
+    "explanation": "17 + 20 = 37 is merged first; the two smallest weights are then 28 and 35, which merge to 63; finally 37 + 63. Every symbol ends up two levels below the root, so even the most frequent one gets 2 bits."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Seven closed intervals lie on a number line: [1, 6], [2, 8], [4, 9], [7, 12], [10, 16], [11, 13] and [15, 18]. What is the smallest number of points that can be chosen so that every interval contains at least one chosen point?",
+    "options": [
+      "7",
+      "4",
+      "3",
+      "2"
+    ],
+    "answer": 2,
+    "explanation": "[1, 6], [7, 12] and [15, 18] do not overlap one another, so at least 3 points are needed. Taking the right end of the earliest-finishing interval not yet covered gives the points 6, 12 and 18, which between them touch all seven."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A text uses 8 different symbols, and each one occurs exactly 20 times. How long is each symbol's Huffman code?",
+    "options": [
+      "1 bit",
+      "3 bits",
+      "4 bits",
+      "Between 1 and 7 bits, depending on the symbol"
+    ],
+    "answer": 1,
+    "explanation": "Equal weights merge in pairs, then the pairs merge in pairs, giving a perfectly balanced tree with 8 leaves three levels down. Every code has 3 bits, the same as a fixed-length code."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Six symbols occur 3, 4, 6, 8, 11 and 18 times. Huffman's algorithm begins by joining two of them under a new node. What weight does that first new node get?",
+    "options": [
+      "21",
+      "9",
+      "7",
+      "29"
+    ],
+    "answer": 2,
+    "explanation": "The algorithm always joins the two smallest weights: 3 + 4 = 7."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Items must be taken whole. The capacity is 10 kg; X weighs 6 kg and is worth 30, while Y and Z each weigh 5 kg and are worth 20. Aroha loads in order of value per kg and skips anything that no longer fits. What value does she load, and what is the best possible value?",
+    "options": [
+      "46 and 46",
+      "40 and 40",
+      "30 and 50",
+      "30 and 40"
+    ],
+    "answer": 3,
+    "explanation": "X has the best ratio (5 per kg against 4), but once it is in, the remaining 4 kg hold neither Y nor Z, so she loads 30. Y and Z together fill the 10 kg for 40."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Four bookings want one meeting room: J from 0 to 6, K from 5 to 8, L from 7 to 13 and M from 13 to 17. A booking may begin when another ends. Zanele always adds the shortest booking that does not clash with her earlier picks; Dmitri always adds the compatible booking that finishes earliest. How many bookings does each of them fit in?",
+    "options": [
+      "Zanele 3, Dmitri 3",
+      "Zanele 2, Dmitri 4",
+      "Zanele 2, Dmitri 3",
+      "Zanele 1, Dmitri 3"
+    ],
+    "answer": 2,
+    "explanation": "Shortest-first takes K (length 3), which clashes with both J and L, and then M: 2 bookings. Earliest-finish takes J, then L, then M: 3 bookings."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Five talks want one lecture room: L from 0 to 20, M from 2 to 5, N from 6 to 9, O from 10 to 14 and P from 15 to 19. Tariq repeatedly picks the talk that starts earliest among those that do not clash with his picks so far. How many talks does he schedule, and what is the largest number that could be scheduled?",
+    "options": [
+      "2 and 4",
+      "4 and 4",
+      "1 and 4",
+      "1 and 5"
+    ],
+    "answer": 2,
+    "explanation": "L starts first and overlaps every other talk, so he schedules only 1. Leaving L out, the talks M, N, O and P do not overlap, which gives 4."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Three goods can be taken in any fraction: 5 kg of tea worth 60, 10 kg of rice worth 100 and 2 kg of salt worth 8. Which good does the fractional-knapsack greedy rule load first?",
+    "options": [
+      "The rice",
+      "Whichever is listed first, since the order does not change the result",
+      "The salt",
+      "The tea"
+    ],
+    "answer": 3,
+    "explanation": "The rule sorts by value per kg: tea 12, rice 10, salt 4. Tea goes first, although rice has the highest total value and salt is the lightest."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Six symbols have the frequencies 2, 3, 6, 12, 24 and 47. How long are the Huffman codes of the most frequent symbol and of the least frequent symbol?",
+    "options": [
+      "1 bit and 5 bits",
+      "2 bits and 3 bits",
+      "2 bits and 4 bits",
+      "1 bit and 6 bits"
+    ],
+    "answer": 0,
+    "explanation": "Each merged node (5, 11, 23, 47) is no heavier than the next symbol, so every merge joins the running node with one more symbol and the tree is a single chain. The symbol with 47 hangs directly off the root (1 bit) and the symbols with 2 and 3 are five levels down."
+  },
+  {
+    "id": 11,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A board game has tokens worth 1, 7 and 10 points. To pay a score, a player uses the greedy rule: always hand over the largest token that does not overshoot. What is the smallest score for which this rule uses more tokens than necessary?",
+    "options": [
+      "14",
+      "8",
+      "17",
+      "21"
+    ],
+    "answer": 0,
+    "explanation": "For 14 the rule gives 10 + 1 + 1 + 1 + 1, which is 5 tokens, but 7 + 7 needs only 2. For every smaller score the rule's choice cannot be improved."
+  }
+]

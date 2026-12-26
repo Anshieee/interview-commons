@@ -1,0 +1,72 @@
+[
+  {
+    "id": 1,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "What can go wrong if a constructor calls a method that subclasses can override?",
+    "explanation": "In Java and C#, when a subclass object is created, the base class constructor runs before the subclass constructor has set its fields. If that base constructor calls an overridable method, dynamic dispatch runs the subclass's version, which may read subclass fields that are still null or zero. This causes confusing bugs such as a null pointer exception from code that looks correct; for example, a base Widget constructor that calls render, overridden by a Button that uses its label field, will render before the label has been set. C++ behaves differently but is no safer: during the base constructor the object is still treated as the base type, so the base version runs and the override is silently ignored, and a pure virtual call can crash. The safe practice is to call only private or final methods from a constructor, or to move such work to a separate initialisation step."
+  },
+  {
+    "id": 2,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is the Singleton design pattern, and what is a drawback of using it?",
+    "explanation": "Singleton ensures a class has only one instance and gives a global access point to it, usually through a private constructor and a static method that creates the instance once and then returns it. It is used for things like a shared configuration or logger. Its drawback is that it acts as hidden global state: classes that use it are tightly coupled to it and harder to unit test. In multithreaded code the creation step must also be made thread-safe."
+  },
+  {
+    "id": 3,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "Explain to a junior developer the difference between a shallow copy and a deep copy, using a small example.",
+    "explanation": "Imagine a Classroom object that holds a name and a list of students. A shallow copy makes a new Classroom but puts the very same list inside it, so if you add a student to the copy, the original classroom also gets that student. A deep copy also copies the list and, if needed, the student objects inside it, so the two classrooms become fully independent. A shallow copy is cheap and is perfectly fine when the inner objects are immutable, such as strings or dates in a modern library. A deep copy costs more time and memory and can be tricky with shared or circular references, so you choose it only when both copies really must change separately."
+  },
+  {
+    "id": 4,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Now that Java interfaces can have default methods, when would you still choose an abstract class?",
+    "explanation": "Default methods let an interface provide behaviour, but an interface still cannot hold instance fields, constructors or protected state. So an abstract class is still the choice when subclasses share state, such as an id and a created date, when you need a constructor to enforce setup rules, or when you want protected helper methods hidden from outside users. An abstract class can also define a template method that calls abstract steps while keeping the overall algorithm final. Interfaces remain better for describing a capability that unrelated classes can have, since a class can implement many interfaces but extend only one class. Default methods were mainly added so libraries could add methods to existing interfaces without breaking every implementation."
+  },
+  {
+    "id": 5,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "What is the Dependency Inversion Principle, and how is it different from dependency injection?",
+    "explanation": "The Dependency Inversion Principle says that high-level modules should not depend on low-level modules; both should depend on abstractions, and the abstractions should not depend on details. For example, an OrderService should depend on a PaymentGateway interface rather than directly on a specific bank's client class. Dependency injection is a technique for supplying those dependencies from outside, usually through the constructor, instead of the class creating them itself. So inversion is the design principle about which way dependencies point, while injection is one practical way to wire the objects together. You can follow the principle without a framework, simply by passing interfaces into constructors."
+  },
+  {
+    "id": 6,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is the difference between an abstract class and an interface?",
+    "explanation": "Both define behaviour that other classes must provide and neither can be created directly. An abstract class can hold state (fields), constructors and some fully written methods alongside abstract ones, and a class usually inherits from only one of them. An interface describes a set of methods a class promises to provide, and a class can implement many interfaces. Use an abstract class to share common code among closely related classes, and an interface to describe a capability that unrelated classes can have."
+  },
+  {
+    "id": 7,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What do high cohesion and low coupling mean, and why do we want them?",
+    "explanation": "Cohesion measures how closely the responsibilities inside one module or class belong together, and coupling measures how much one module depends on the internals of another. High cohesion means a class does one focused job, and low coupling means classes talk through small, stable interfaces. Together they make code easier to understand, test and change, because a change in one place does not force changes in many others. For example, an InvoiceService that also sends emails and writes log files has low cohesion. A class that reaches into another class's fields directly has high coupling."
+  },
+  {
+    "id": 8,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is the difference between a shallow copy and a deep copy of an object?",
+    "explanation": "A shallow copy creates a new object but copies only the references to the objects inside it, so the copy and the original share those inner objects. A deep copy also copies every nested object, so the two are fully independent. For example, after a shallow copy of a list of lists, changing an inner list through the copy also changes the original. Deep copies are safer but slower and use more memory."
+  },
+  {
+    "id": 9,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is the MVC pattern?",
+    "explanation": "MVC stands for Model, View and Controller, and it separates an application into three responsibilities. The model holds the data and business rules, the view shows the data to the user, and the controller receives user input, asks the model to change, and picks which view to show. For example, in a web shop the Product model knows prices and stock, the product page template is the view, and the controller handles the request to add an item to the cart. The separation means the user interface can change without rewriting business logic, and each part can be tested on its own. A common pitfall is the fat controller, where business rules leak into the controller instead of staying in the model."
+  },
+  {
+    "id": 10,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is the Factory design pattern, and why would you use it?",
+    "explanation": "The Factory pattern puts object creation in one method or class that decides which concrete class to create and returns it through a common interface. Calling code asks the factory for an object, for example a notifier for \"email\" or \"sms\", without using the concrete class names. This keeps creation logic in one place and lets you add new types with little change to the callers. It also makes testing easier, because the factory can return stand-in objects."
+  }
+]

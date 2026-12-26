@@ -1,0 +1,16 @@
+[
+  {
+    "id": 1,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "An app stores prices as floating-point numbers, and invoice totals are sometimes off by one cents. How would you fix this in the design?",
+    "explanation": "Binary floating point cannot store most decimal fractions exactly, so 0.1 plus 0.2 is not exactly 0.3, and small errors add up across many lines and roundings. I would introduce a Money value object that stores the amount as a whole number of the smallest unit, cents, or as an exact decimal type, together with the currency. All arithmetic and rounding then happens inside Money, using one agreed rounding rule, and the class refuses to add two different currencies by mistake. Because it is immutable, every operation returns a new Money, so a shared price can never be changed by accident. The cost is converting at the edges, for example when reading from forms and the database, but money bugs mostly disappear."
+  },
+  {
+    "id": 2,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "What is the difference between an entity and a value object?",
+    "explanation": "An entity has an identity that stays the same while its attributes change, while a value object is defined only by its attribute values and has no separate identity. Two customers with the same name are still different customers, because each has its own ID, so Customer is an entity. Two Money objects of USD 500 are completely interchangeable, so Money is a value object and equality should compare amount and currency. Value objects are best made immutable: to change one you create a new one, which makes them safe to share. Modelling things such as addresses, dates or amounts as value objects removes many bugs caused by accidental shared mutation."
+  }
+]

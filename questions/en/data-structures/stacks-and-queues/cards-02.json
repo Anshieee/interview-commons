@@ -1,0 +1,58 @@
+[
+  {
+    "id": 1,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "What is a priority queue, and how is it different from an ordinary queue?",
+    "explanation": "An ordinary queue serves items in the order they arrived, first in first out, while a priority queue always serves the item with the highest priority next, whatever its arrival time. It is usually built on a binary heap, which gives O(log n) insertion and removal and O(1) to look at the top item. Typical uses are CPU job scheduling, Dijkstra's shortest-path algorithm and a hospital triage system where the most serious patient is seen first. A plain sorted list would also work but makes insertion O(n)."
+  },
+  {
+    "id": 2,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "How would you find the maximum of every window of size k as the window slides across an array?",
+    "explanation": "Keep a deque of indices whose values are in decreasing order. For each new element, remove indices from the back while their values are smaller than the new value, since they can never be a window maximum again, then add the new index. Remove the index at the front if it has slipped out of the window, and the front then holds the maximum of the current window. Every index is added and removed at most once, so the whole scan is O(n) instead of O(n times k). A heap would also work but costs O(n log n) and needs care to discard stale entries."
+  },
+  {
+    "id": 3,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "For each element of an array, how would you find the next greater element to its right efficiently?",
+    "explanation": "Use a monotonic stack that holds indexes of elements still waiting for their answer, with their values decreasing from bottom to top. For each new element, pop every index whose value is smaller than it and record the new element as their next greater element, then push the new index. Anything left on the stack at the end has no greater element to its right. Each index is pushed and popped at most once, so the whole thing is O(n), compared with O(n^2) for checking every pair. The same pattern solves problems like daily temperatures and the largest rectangle in a histogram."
+  },
+  {
+    "id": 4,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Explain how to build a queue from two stacks, and why each operation is O(1) amortised.",
+    "explanation": "You use an input stack for pushes and an output stack for pops. When you need to pop and the output stack is empty, you move every element from the input stack to the output stack, which reverses their order so the oldest element ends up on top. For pushes 1, 2, 3, the first pop moves them to the output stack as 3, 2, 1 from bottom to top and returns 1. One pop can cost O(n) when it triggers the move, but each element is moved from input to output only once in its life. So over any sequence of operations the total work is O(1) per operation on average, which is what amortised O(1) means."
+  },
+  {
+    "id": 5,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "In a messaging system, what is the difference between the broker pushing messages to consumers and consumers pulling them, and when is each better?",
+    "explanation": "In a push model the broker sends each message to a consumer as soon as it arrives, which gives the lowest delay, but a slow consumer can be flooded unless the broker limits how many unacknowledged messages it holds, often called a prefetch limit. In a pull model each consumer asks for the next batch when it is ready, so it naturally works at its own pace and can fetch many messages at once for efficiency. The cost of pulling is a little extra latency and some empty requests when the queue is idle, which long polling reduces. Push suits low-latency work with steady consumers, while pull suits high-volume processing where consumers have very different speeds. Kafka uses pull, and RabbitMQ usually pushes with a prefetch limit."
+  },
+  {
+    "id": 6,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Given a string of brackets, how would you check whether it is balanced, and how do you know a stack is the right tool?",
+    "explanation": "The clue is that the most recently opened bracket must be the first one closed, which is last in, first out behaviour, exactly what a stack gives. I push each opening bracket, and for each closing bracket I check that the stack is not empty and that its top is the matching opening bracket, then pop it. At the end the string is balanced only if the stack is empty. This runs in O(n) time with O(n) space in the worst case. The edge cases I test are an empty string, a string that starts with a closing bracket, and one with leftover opening brackets, such as an opening round bracket with nothing after it."
+  },
+  {
+    "id": 7,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "When would you build a stack on top of a dynamic array, and when on a linked list?",
+    "explanation": "A dynamic array gives push and pop at the end in amortized O(1) time, keeps the items next to each other in memory, and stores no extra pointer per item, so it is faster and smaller in almost every real program. Its weakness is the occasional resize, when one push has to copy every item into a bigger block and takes O(n) time. A linked-list stack allocates a node on every push, which costs an allocation and one extra pointer per item and gives poor cache locality, but no single push is ever slow. So I would choose the array by default and switch to a linked list only when every operation must have a strict worst-case time, or when several stacks should share a common bottom part, as in persistent stacks used by some interpreters. For example, pushing a million integers is usually several times faster with an array-based stack than with one node per integer."
+  },
+  {
+    "id": 8,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "Given the heights of bars in a histogram, how would you find the largest rectangle in O(n) time?",
+    "explanation": "For each bar, the largest rectangle using its full height stretches left and right until it meets a shorter bar, and checking that for every bar directly costs O(n squared). Instead, keep a stack of bar indices with increasing heights. When the current bar is shorter than the bar on top, pop the top: its rectangle ends just before the current bar and starts just after the new top of the stack, so its width is known and you update the best area. After popping, push the current index, and at the end treat a bar of height zero as the last bar to flush the stack. Each index is pushed and popped once, so the whole thing is O(n) time and O(n) space."
+  }
+]

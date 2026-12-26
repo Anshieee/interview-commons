@@ -1,0 +1,156 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Thread 1 prints `a` and then `b`. Thread 2 prints `c` and then `d`. Each print is atomic and nothing else synchronises the threads. How many different four-letter outputs are possible?",
+    "options": [
+      "2",
+      "4",
+      "6",
+      "24"
+    ],
+    "answer": 2,
+    "explanation": "Each thread's own letters keep their order, so an output is fixed by choosing which 2 of the 4 positions belong to thread 1: $\\binom{4}{2} = 6$. They are abcd, acbd, acdb, cabd, cadb and cdab."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A stock counter holds 200. Thread 1 adds 50 and thread 2 removes 30, each by read, compute, write. Both read 200 before either writes; thread 2 writes first and thread 1 writes last. What does the counter hold at the end?",
+    "options": [
+      "230",
+      "220",
+      "250",
+      "170"
+    ],
+    "answer": 2,
+    "explanation": "Thread 2 writes 200 - 30 = 170, and thread 1 then writes its own result, 200 + 50 = 250, computed from the old value. Thread 2's update is lost; the correct total would have been 220."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "```c\nbool test_and_set(bool *flag) {   /* runs atomically */\n    bool old = *flag;\n    *flag = true;\n    return old;\n}\n```\n`lock` is false. Thread 1 calls `test_and_set(&lock)`, and before thread 1 sets `lock` back to false, thread 2 makes the same call. What do the two calls return?",
+    "options": [
+      "Thread 1 gets false and thread 2 gets true",
+      "Thread 1 gets true and thread 2 gets false",
+      "Both get false",
+      "Both get true"
+    ],
+    "answer": 0,
+    "explanation": "The call returns the old value and leaves the flag true. Thread 1 sees false, which means the lock was free and is now its own; thread 2 sees true, which means it is taken, so it must retry."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Two threads share mutex `m`. Thread 1 runs: lock(m); print 1; print 2; unlock(m). Thread 2 runs: lock(m); print 3; print 4; unlock(m). Which outputs are possible?",
+    "options": [
+      "1234 only",
+      "1234, 3412, 1324 or 3142",
+      "Any ordering of the four digits",
+      "1234 or 3412 only"
+    ],
+    "answer": 3,
+    "explanation": "Whichever thread locks `m` first prints both of its digits before the other can enter, so the pairs cannot interleave. Nothing fixes which thread gets the lock first, so both orders of the pairs can occur."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "An account holds 100 units. Two threads each run the code below once, with no lock.\n```c\nif (balance >= 80) {\n    balance = balance - 80;\n}\n```\nBesides 20, which final balance can an unlucky interleaving leave?",
+    "options": [
+      "-80",
+      "-60",
+      "0",
+      "100"
+    ],
+    "answer": 1,
+    "explanation": "Both threads can test the balance while it is still 100 and both pass. If the subtractions then run one after the other, the result is 100 - 80 - 80 = -60; if both had loaded 100 before either stored, it would be 20."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Shared `x` is 5 and semaphore `S` is 0. Thread 1 runs `wait(S); x = x * 2;`. Thread 2 runs `x = x + 3; signal(S);`. What is `x` once both have finished?",
+    "options": [
+      "13 or 16, depending on scheduling",
+      "Always 10",
+      "Always 13",
+      "Always 16"
+    ],
+    "answer": 3,
+    "explanation": "Thread 1 cannot get past `wait(S)` until thread 2 has signalled, and thread 2 signals only after adding 3. So the order is fixed: 5 + 3 = 8, then 8 x 2 = 16."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "`cas(&x, expected, new)` atomically stores `new` in `x` only if `x` equals `expected`, and reports whether it did. `x` is 5. Thread 1 runs `cas(&x, 5, 8)`, and after that thread 2 runs `cas(&x, 5, 9)`. What is the result?",
+    "options": [
+      "`x` is 8, and thread 2's call fails",
+      "`x` is 9, and thread 1's update is undone",
+      "`x` is 5, and both calls fail",
+      "`x` is 9, and both calls succeed"
+    ],
+    "answer": 0,
+    "explanation": "Thread 1 finds 5 and stores 8. Thread 2 then compares 8 with its expected 5, stores nothing and reports failure; it would normally re-read `x` and try again."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A thread holding mutex `m` calls `wait(cv, m)` on a condition variable. What happens to `m`?",
+    "options": [
+      "It is released while the thread sleeps and re-acquired before `wait` returns",
+      "It is handed directly to whichever thread later calls signal",
+      "It stays locked by the sleeping thread until another thread signals",
+      "It is released for good, and the thread must lock it again by hand after waking"
+    ],
+    "answer": 0,
+    "explanation": "Waiting atomically unlocks the mutex and puts the thread to sleep, so other threads can enter and change the condition. When the thread is woken it takes the mutex again before `wait` returns."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Two processes take turns using the code below, where `i` is the process's own number, `j` is the other's and `turn` starts at 0.\n```c\nwhile (turn != i) { }   /* busy wait */\ncritical_section();\nturn = j;\n```\nProcess 0 leaves its critical section and wants to enter again at once, while process 1 is busy elsewhere and does not want to enter. Which requirement of a critical-section solution is broken?",
+    "options": [
+      "Bounded waiting: process 1 can overtake process 0 without limit",
+      "Progress: process 0 is kept out although the critical section is free",
+      "Mutual exclusion: both processes can be inside together",
+      "None: the code meets all three requirements"
+    ],
+    "answer": 1,
+    "explanation": "After its first visit process 0 sets `turn` to 1 and must then wait until process 1 has had a turn, however long that takes. A process that is not interested in entering is blocking one that is, which is what the progress requirement forbids."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A counting semaphore is initialised to 2 and guards a critical section. Five threads call wait on it one after another, and none has called signal yet. How many of the threads are blocked?",
+    "options": [
+      "2",
+      "3",
+      "5",
+      "0"
+    ],
+    "answer": 1,
+    "explanation": "The first two waits take the value from 2 to 0 and those threads go in. The next three find it at 0 and block."
+  },
+  {
+    "id": 11,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A semaphore is implemented so that a negative value shows how many processes are blocked on it. It starts at 3; then 9 processes call wait, and after that 2 signals are issued. How many processes are still blocked?",
+    "options": [
+      "6",
+      "7",
+      "4",
+      "2"
+    ],
+    "answer": 2,
+    "explanation": "The value is 3 - 9 + 2 = -4, so 4 processes are still queued. Nine waits against a value of 3 block 6 processes, and the two signals wake 2 of them."
+  }
+]

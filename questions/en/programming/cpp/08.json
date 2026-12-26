@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "What does this program print?\n```cpp\n#include <iostream>\n\nvoid mix(int& a, int& b) {\n    a += b;\n    b += a;\n}\n\nint main() {\n    int gold = 2, iron = 3;\n    mix(gold, iron);\n    mix(gold, gold);\n    std::cout << gold << \" \" << iron;\n}\n```",
+    "options": [
+      "`20 13`",
+      "`20 8`",
+      "`10 8`",
+      "`15 8`"
+    ],
+    "answer": 1,
+    "explanation": "The call `mix(gold, iron)` makes `gold` 2 + 3 = 5 and then `iron` 3 + 5 = 8. In `mix(gold, gold)` both parameters name the same variable: `a += b` doubles `gold` to 10, and `b += a` doubles it again to 20."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this program print?\n```cpp\n#include <iostream>\n\nvoid kind(int) { std::cout << \"i\"; }\nvoid kind(double) { std::cout << \"d\"; }\nvoid kind(char) { std::cout << \"c\"; }\n\nint main() {\n    kind(3);\n    kind(3.0);\n    kind('3');\n    kind(3.0f);\n    kind(true);\n}\n```",
+    "options": [
+      "`idcdc`",
+      "`idcii`",
+      "`idcdi`",
+      "`idcic`"
+    ],
+    "answer": 2,
+    "explanation": "The first three calls match exactly. A `float` is promoted to `double`, and a `bool` is promoted to `int`; a promotion beats any other conversion, so the last two calls choose `kind(double)` and `kind(int)`."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this program print?\n```cpp\n#include <iostream>\n\nstruct Pad {\n    Pad() {}\n    Pad(const Pad&) { std::cout << \"ctor \"; }\n    Pad& operator=(const Pad&) { std::cout << \"assign \"; return *this; }\n};\n\nint main() {\n    Pad ink;\n    Pad blot = ink;\n    Pad sheet;\n    sheet = blot;\n    Pad page(sheet);\n}\n```",
+    "options": [
+      "`ctor assign assign`",
+      "`assign assign ctor`",
+      "`ctor assign ctor`",
+      "`ctor ctor ctor`"
+    ],
+    "answer": 2,
+    "explanation": "`Pad blot = ink;` creates a new object, so it is copy construction despite the `=` sign. `sheet = blot;` changes an object that already exists, so it is copy assignment. `Pad page(sheet);` constructs again."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this program print?\n```cpp\n#include <iostream>\n#include <map>\n#include <string>\n\nint main() {\n    std::map<std::string, int> score = {{\"li\", 1}, {\"bo\", 2}};\n    for (auto p : score) p.second += 10;\n    for (auto& p : score) p.second *= 3;\n    for (const auto& [k, v] : score) std::cout << k << v << \" \";\n}\n```",
+    "options": [
+      "`bo2 li1`",
+      "`li3 bo6`",
+      "`bo6 li3`",
+      "`bo36 li33`"
+    ],
+    "answer": 2,
+    "explanation": "With plain `auto` each `p` is a copy of the pair, so adding 10 is lost. With `auto&` the values are tripled in place: bo 6, li 3. The map is walked in key order, so `bo` comes first."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "What does this program print?\n```cpp\n#include <iostream>\n#include <string>\n#include <utility>\n\nint main() {\n    std::string toy = \"kite\";\n    std::string&& grab = std::move(toy);\n    grab += \"s\";\n    std::cout << \"[\" << toy << \"] \" << toy.size();\n}\n```",
+    "options": [
+      "`[s] 1`",
+      "`[] 0`",
+      "`[kite] 4`",
+      "`[kites] 5`"
+    ],
+    "answer": 3,
+    "explanation": "`std::move` moves nothing: it only casts `toy` to an rvalue. No move constructor or move assignment runs here, so `grab` is just another name for `toy`, and appending through it makes `toy` equal to `kites`."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this program print?\n```cpp\n#include <iostream>\n\nstruct Shelf {\n    int at() { return 1; }\n    int at() const { return 2; }\n};\n\nint main() {\n    Shelf oak;\n    const Shelf& view = oak;\n    const Shelf fixed{};\n    std::cout << oak.at() << view.at() << fixed.at();\n}\n```",
+    "options": [
+      "`112`",
+      "`121`",
+      "`111`",
+      "`122`"
+    ],
+    "answer": 3,
+    "explanation": "A member function can be overloaded on `const`. The non-const version is chosen for the non-const object `oak`; the const version is chosen for a reference to const and for a const object, even though `view` refers to `oak`."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Given these two overloads, which call does not compile?\n```cpp\nvoid scale(long) {}\nvoid scale(double) {}\n```",
+    "options": [
+      "`scale(5);`",
+      "`scale(5.0f);`",
+      "`scale(5.5);`",
+      "`scale(5L);`"
+    ],
+    "answer": 0,
+    "explanation": "`5L` and `5.5` match exactly, and a `float` is promoted to `double`. For the `int` 5, going to `long` and going to `double` are both ordinary conversions of equal rank, so the call is ambiguous."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this program print?\n```cpp\n#include <iostream>\n\nstruct Wheel { Wheel() { std::cout << \"W\"; } ~Wheel() { std::cout << \"w\"; } };\nstruct Chassis { Chassis() { std::cout << \"C\"; } ~Chassis() { std::cout << \"c\"; } };\n\nstruct Truck : Chassis {\n    Wheel wheel;\n    Truck() { std::cout << \"T\"; }\n    ~Truck() { std::cout << \"t\"; }\n};\n\nint main() {\n    Truck truck;\n}\n```",
+    "options": [
+      "`WCTtcw`",
+      "`CWTtwc`",
+      "`CWTcwt`",
+      "`CTWwtc`"
+    ],
+    "answer": 1,
+    "explanation": "Construction runs base class, then members, then the constructor body: C, W, T. Destruction is the exact reverse: the destructor body, then members, then the base class."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "What does this program print?\n```cpp\n#include <iostream>\n\nstruct Dial {\n    static int shared;\n    int own = 0;\n    void turn() { ++shared; ++own; }\n};\nint Dial::shared = 0;\n\nint main() {\n    Dial left, right;\n    left.turn();\n    left.turn();\n    right.turn();\n    std::cout << left.own << right.own << left.shared << right.shared;\n}\n```",
+    "options": [
+      "`2132`",
+      "`3333`",
+      "`2121`",
+      "`2133`"
+    ],
+    "answer": 3,
+    "explanation": "Each object has its own `own`: 2 for `left` and 1 for `right`. The static member `shared` exists once for the whole class, so all three calls add to the same variable and both names read 3."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "How many `x` characters does this program print?\n```cpp\n#include <iostream>\n#include <memory>\n\nstruct Lamp {\n    ~Lamp() { std::cout << \"x\"; }\n};\n\nint main() {\n    Lamp desk;\n    Lamp* hall = new Lamp;\n    Lamp porch[2];\n    Lamp& same = desk;\n    std::unique_ptr<Lamp> owned = std::make_unique<Lamp>();\n}\n```",
+    "options": [
+      "4",
+      "6",
+      "5",
+      "3"
+    ],
+    "answer": 0,
+    "explanation": "Destructors run for `desk` (1), the two elements of `porch` (2) and the object owned by the `unique_ptr` (1), which is 4. The object made with `new` is never deleted, and a reference owns nothing."
+  }
+]

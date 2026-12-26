@@ -1,0 +1,72 @@
+[
+  {
+    "id": 1,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is the difference between a mutex and a semaphore?",
+    "explanation": "A mutex is a lock that allows only one thread at a time into a critical section, and only the thread that locked it should unlock it. A semaphore holds a counter: a thread waits if the counter is zero and decrements it otherwise, and signalling increments it. A counting semaphore can therefore let a fixed number of threads use a resource at once, such as five database connections. A binary semaphore behaves much like a lock but does not have the idea of an owner."
+  },
+  {
+    "id": 2,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "Why do some databases open files with direct I/O and bypass the operating system's page cache? What do they give up?",
+    "explanation": "Normally file reads and writes go through the OS page cache, which keeps recently used blocks in RAM and writes them back later. A database usually has its own buffer pool that knows which pages are hot and when they must reach the disk, so the OS cache becomes a second copy of the same data, wasting memory, and its write-back timing does not match the database's logging rules. Opening files with direct I/O, such as O_DIRECT on Linux, sends reads and writes straight between the database's buffers and the disk. The costs are that the database must do its own caching and read-ahead, and the buffers must meet alignment rules for addresses and sizes. For ordinary applications this is a bad idea, because the page cache does a good job for free."
+  },
+  {
+    "id": 3,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Compare static and dynamic linking of libraries. When would you choose each?",
+    "explanation": "With static linking the library code is copied into the executable at build time, so the program is one self-contained file that runs without matching libraries on the target machine and starts slightly faster. The costs are a bigger file, duplicated code in memory if many programs use the same library, and the need to rebuild every program to pick up a security fix. With dynamic linking the program records only which shared library it needs, and the loader maps it at start-up, so one copy in memory serves all programs and updating the library fixes everyone at once. The risk is a missing or incompatible library version at run time. I would choose static linking for small tools and containers that must run anywhere, and dynamic linking for normal system software."
+  },
+  {
+    "id": 4,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is a race condition, and how can it be avoided?",
+    "explanation": "A race condition happens when two or more threads access shared data at the same time and at least one of them writes, so the result depends on the exact timing. For example, two threads each reading a counter of 10, adding 1 and writing back can leave it at 11 instead of 12. It is avoided by making the critical section run by one thread at a time, using locks such as a mutex, atomic operations, or by not sharing mutable data at all. Race conditions are hard to find because they may appear only occasionally."
+  },
+  {
+    "id": 5,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is a page fault?",
+    "explanation": "A page fault occurs when a program accesses a page of its virtual memory that is not currently in physical RAM. The hardware traps to the operating system, which finds the page on disk, loads it into a free frame (evicting another page if needed), updates the page table and restarts the instruction. Page faults are normal, but each one is slow because it involves disk access. An access to memory that the process is not allowed to use is treated as an error instead."
+  },
+  {
+    "id": 6,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is a deadlock?",
+    "explanation": "A deadlock is a situation in which two or more processes or threads are blocked forever because each one holds a resource and is waiting for a resource held by another. For example, thread A locks resource 1 and waits for resource 2, while thread B has locked resource 2 and is waiting for resource 1. A deadlock can occur only if four conditions hold at the same time: mutual exclusion, hold and wait, no preemption and circular wait. It can be prevented by breaking any one of these conditions, for instance by making every thread acquire locks in the same fixed order."
+  },
+  {
+    "id": 7,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "How does round-robin scheduling work, and how does the time quantum affect it?",
+    "explanation": "In round-robin scheduling each ready process gets the CPU for a fixed time slice, called the quantum, and then goes to the back of the ready queue if it has not finished. This is fair and gives good response time for interactive work. If the quantum is very large, round-robin behaves like first-come, first-served. If it is very small, the CPU spends too much time on context switches instead of useful work."
+  },
+  {
+    "id": 8,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "How would you solve the producer-consumer problem with semaphores?",
+    "explanation": "The producer-consumer problem has producers putting items into a fixed-size buffer and consumers taking them out, and neither must overrun or underrun the buffer. A standard solution uses three semaphores: empty, starting at the buffer size; full, starting at zero; and a mutex, starting at one. A producer waits on empty, locks the mutex, adds the item, unlocks, then signals full; a consumer waits on full, locks, removes an item, unlocks, then signals empty. The order matters: if a producer took the mutex before waiting on empty, it could sleep while holding the mutex and deadlock the system. The same pattern appears in real code as a bounded blocking queue."
+  },
+  {
+    "id": 9,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Explain to a junior why renaming a 10 GB file in the same folder is instant but copying it takes minutes.",
+    "explanation": "On a Unix-style file system, a file's metadata, such as its size and the addresses of its data blocks, lives in an inode, and a directory is just a list of names pointing to inode numbers. Renaming or moving a file within the same file system only changes the directory entry, a few bytes, so it is instant no matter how large the file is. Copying creates a new inode and must read and write all 10 GB of data blocks, which is limited by disk speed. Moving a file to a different disk or partition is also slow, because it becomes a copy followed by a delete. Windows NTFS behaves the same way, with its master file table playing the role of the inode table."
+  },
+  {
+    "id": 10,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "A service runs fine for a few days, then every new connection fails with 'Too many open files'. Restarting fixes it for a while. How would you find and fix the cause?",
+    "explanation": "The pattern of slowly getting worse and being cured by a restart points to a file descriptor leak, where files or sockets are opened but some code path never closes them. I would watch the count with ls /proc/PID/fd or lsof over a few hours, and look at which kinds of descriptors grow, for example sockets to one host or a certain log file. That usually leads straight to the code, often an error path that returns early without closing, or HTTP responses that are never read to the end. The fix is to close resources in a finally block or with a construct like try-with-resources or a with statement. Raising the open file limit with ulimit only buys time; it is fine for a server that genuinely needs many connections but does not cure a leak."
+  }
+]

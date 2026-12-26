@@ -1,0 +1,72 @@
+[
+  {
+    "id": 1,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is a binary search tree, and what is the cost of searching in it?",
+    "explanation": "A binary search tree is a tree where every node has at most two children, all keys in the left subtree are smaller than the node and all keys in the right subtree are larger. Searching starts at the root and moves left or right at each step, so it takes time proportional to the height of the tree. A balanced tree has height O(log n), but if keys are inserted in sorted order the tree can become a chain with height O(n). Self-balancing trees such as AVL or red-black trees keep the height at O(log n)."
+  },
+  {
+    "id": 2,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "A game leaderboard must show the top 10 players and also any player's current rank, while scores change thousands of times a minute. What structure would you use?",
+    "explanation": "Sorting the whole list on every request costs O(n log n) and becomes the bottleneck as players grow. A balanced search tree ordered by score, where each node also stores the size of its subtree, can update a score in O(log n) and answer a player's rank in O(log n) by adding up subtree sizes on the path. Redis sorted sets give the same operations using a skip list together with a hash map from player to score, which is why they are a common choice for leaderboards. If scores are small bounded integers, a Fenwick tree over score counts also works: a player's rank is one plus the number of players with a higher score. In every case you also keep a hash map from player to current score so an update can find and remove the old entry first."
+  },
+  {
+    "id": 3,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "When would you use a set instead of a list?",
+    "explanation": "Use a set when you only care whether an item is present and duplicates should not be stored. A hash-based set checks membership in O(1) time on average, while searching a list takes O(n) because it may compare every element. A list keeps the order of insertion, allows duplicates and lets you access items by position, which a set does not. For example, a set suits tracking which user IDs have already been seen, while a list suits a sequence of steps in order."
+  },
+  {
+    "id": 4,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is the difference between an array and a linked list?",
+    "explanation": "An array stores its elements in one contiguous block of memory, so any element can be reached directly by its index in $O(1)$ time. A linked list stores its elements in separate nodes, each holding the data and a pointer to the next node, so reaching an element in the middle means walking through the list from the head, which takes $O(n)$ time. Inserting or deleting in the middle of an array requires shifting the elements after it, which takes $O(n)$ time, whereas in a linked list it takes $O(1)$ time once you have a pointer to the node just before that position. A basic array has a fixed size, while a linked list can grow and shrink easily but uses extra memory for the pointers."
+  },
+  {
+    "id": 5,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is a balanced binary search tree, and why does balance matter?",
+    "explanation": "A binary search tree is balanced when the heights of the left and right subtrees of every node stay close, so the total height is about log n. Search, insert and delete all take time proportional to the height. If items are inserted in sorted order into a plain BST, it degenerates into a chain and these operations become O(n). Self-balancing trees such as AVL and red-black trees rotate nodes after updates to keep every operation O(log n)."
+  },
+  {
+    "id": 6,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "What is a skip list, and why might you use one instead of a balanced binary search tree?",
+    "explanation": "A skip list is a sorted linked list with extra express lanes: each node is given a random height, and at each level a node links to the next node of at least that height. A search starts at the top level, moves forward while the next key is smaller, and drops down a level when it cannot go further, giving expected O(log n) search, insert and delete. Its big advantage is simplicity, because there are no rotations or rebalancing cases, only a coin flip to choose each new node's height. It is also easier to make concurrent, since an insert touches only nearby pointers. The trade-off is that its bounds are probabilistic and it uses extra pointers; Redis uses a skip list for its sorted sets."
+  },
+  {
+    "id": 7,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is a heap, and what is it used for?",
+    "explanation": "A heap is a complete binary tree, usually stored in an array, where each parent is smaller than its children (a min-heap) or larger (a max-heap). This means the smallest or largest item is always at the root and can be read in O(1) time. Inserting an item or removing the root takes O(log n) because the tree is repaired along one path. Heaps are used to build priority queues, for heap sort, and in algorithms such as Dijkstra's shortest path."
+  },
+  {
+    "id": 8,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "What is the difference between a stack and a queue?",
+    "explanation": "Both are linear data structures, but they differ in the order in which elements are removed. A stack is last in, first out (LIFO): elements are added (push) and removed (pop) at the same end, called the top, like a pile of plates. A queue is first in, first out (FIFO): elements are added at the rear (enqueue) and removed from the front (dequeue), like people waiting in a line. Stacks are used for function calls, undo operations and expression evaluation, while queues are used for task scheduling, print jobs and breadth-first search."
+  },
+  {
+    "id": 9,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "How would you check whether the brackets in an expression such as \"{[()]}\" are balanced?",
+    "explanation": "Use a stack. Read the expression from left to right, push every opening bracket, and on each closing bracket pop the top and check that it is the matching opening type. If a pop finds the stack empty or the wrong type, the expression is unbalanced. At the end the stack must be empty; the whole check runs in O(n) time."
+  },
+  {
+    "id": 10,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "What is a deque?",
+    "explanation": "A deque (double-ended queue) is a sequence that allows adding and removing items at both the front and the back in O(1) time. It can therefore act as a stack or as a queue. It is commonly built on a circular buffer or a doubly linked list. A typical use is the sliding-window maximum problem, where new indices are pushed at the back after smaller values are popped from the back, and indices that leave the window are dropped from the front."
+  }
+]

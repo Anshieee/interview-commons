@@ -1,0 +1,128 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A sorted array holds eight elements, all equal to 6. What are the lower bound (the first index whose value is at least 6) and the upper bound (the first index whose value is greater than 6) of 6?",
+    "options": [
+      "0 and 7",
+      "3 and 4",
+      "0 and 8",
+      "8 and 8"
+    ],
+    "answer": 2,
+    "explanation": "The first element is already 6, so the lower bound is 0. No element is greater than 6, so the upper bound is the length of the array, 8. Their difference is the number of copies."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "In the sorted array a = [12, 19, 26, 33, 41, 48], the upper bound of 37 (the first index whose value is greater than 37) is u. Which element is the largest value that does not exceed 37?",
+    "options": [
+      "`a[u + 1]`, which is 48",
+      "`a[u - 1]`, which is 26",
+      "`a[u - 1]`, which is 33",
+      "`a[u]`, which is 41"
+    ],
+    "answer": 2,
+    "explanation": "The first value greater than 37 is 41 at index 4, so u = 4. Everything before index u is at most 37, and the last of those, a[3] = 33, is the largest."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A linear search through the sorted list [5, 12, 19, 26, 40, 47, 58] moves from left to right and stops as soon as it meets a value greater than or equal to the target. How many elements does it examine when the target is 33?",
+    "options": [
+      "3",
+      "4",
+      "7",
+      "5"
+    ],
+    "answer": 3,
+    "explanation": "It examines 5, 12, 19 and 26, all smaller than 33, and then 40, which is larger, so it can stop and report that 33 is absent: 5 elements."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A binary search has `lo = 12` and `hi = 27`. What is `mid` when it is computed as `lo + (hi - lo) // 2`?",
+    "options": [
+      "7",
+      "19",
+      "20",
+      "39"
+    ],
+    "answer": 1,
+    "explanation": "hi - lo = 15 and 15 // 2 = 7, so mid = 12 + 7 = 19. This form gives the same result as (lo + hi) // 2 without the sum lo + hi, which could overflow in languages with fixed-size integers."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A sorted array grows from 4,096 to 8,192 elements. By how many probes does the worst case of binary search increase?",
+    "options": [
+      "4096",
+      "13",
+      "2",
+      "1"
+    ],
+    "answer": 3,
+    "explanation": "The worst case is $\\lfloor \\log_2 n \\rfloor + 1$: 13 probes for 4,096 elements and 14 for 8,192. Doubling the data adds just one probe."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What is the smallest size of sorted array for which binary search can need 7 probes in the worst case?",
+    "options": [
+      "64",
+      "49",
+      "65",
+      "128"
+    ],
+    "answer": 0,
+    "explanation": "The worst case is $\\lfloor \\log_2 n \\rfloor + 1$ probes. An array of 63 elements never needs more than 6, and 64 is the first size where $\\lfloor \\log_2 n \\rfloor = 6$, giving 7."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "This loop finds the smallest value of a sorted array that has been rotated. What does it print?\n```python\na = [31, 38, 44, 52, 7, 12, 19, 25]\nlo, hi = 0, len(a) - 1\nwhile lo < hi:\n    mid = (lo + hi) // 2\n    print(mid, end=\" \")\n    if a[mid] > a[hi]:\n        lo = mid + 1\n    else:\n        hi = mid\nprint(a[lo])\n```",
+    "options": [
+      "3 5 4 7",
+      "3 4 7",
+      "3 5 4 12",
+      "3 5 7"
+    ],
+    "answer": 0,
+    "explanation": "mid = 3 holds 52, greater than a[7] = 25, so the minimum is to the right and lo becomes 4. mid = 5 holds 12, not greater than 25, so hi becomes 5; mid = 4 holds 7, not greater than 12, so hi becomes 4. The loop ends and a[4] = 7 is printed."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A binary search over indices 0 to 15 uses `mid = (lo + hi) // 2`. Its first probe, at index 7, finds a value smaller than the target. Which index does it probe next?",
+    "options": [
+      "11",
+      "3",
+      "8",
+      "12"
+    ],
+    "answer": 0,
+    "explanation": "The target must lie to the right, so lo becomes 8 while hi stays 15. The next midpoint is (8 + 15) // 2 = 11."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "In Python, what are `bisect_left(a, 12)` and `bisect_right(a, 12)` for `a = [5, 10, 15, 20]`?",
+    "options": [
+      "1 and 2",
+      "1 and 3",
+      "2 and 3",
+      "2 and 2"
+    ],
+    "answer": 3,
+    "explanation": "The two functions differ only when the value is present, where they return the positions before and after its copies. 12 is absent, so both give its insertion point, index 2."
+  }
+]

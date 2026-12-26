@@ -1,0 +1,199 @@
+[
+  {
+    "id": 1,
+    "kind": "multi",
+    "difficulty": 3,
+    "text": "A password of 8 random lowercase letters has $26^8$, about $2.1 \\times 10^{11}$, possible values. Which of these secrets, each chosen at random, have more possible values than that?",
+    "options": [
+      "6 characters drawn from the 62 letters and digits",
+      "10 lowercase letters",
+      "4 words drawn from a list of 7,776 words",
+      "36 random bits",
+      "7 characters drawn from 95 printable characters",
+      "12 decimal digits"
+    ],
+    "answer": [
+      1,
+      2,
+      4,
+      5
+    ],
+    "explanation": "$10^{12}$, $7776^4 \\approx 3.7 \\times 10^{15}$, $26^{10} \\approx 1.4 \\times 10^{14}$ and $95^7 \\approx 7.0 \\times 10^{13}$ all exceed $2.1 \\times 10^{11}$. $62^6 \\approx 5.7 \\times 10^{10}$ and $2^{36} \\approx 6.9 \\times 10^{10}$ fall short."
+  },
+  {
+    "id": 2,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "Each statement below is true of hashing data with SHA-256. Which of them are also true of encrypting data with AES under a secret key?",
+    "options": [
+      "The algorithm is published, and its strength does not rest on keeping the method secret",
+      "No key is involved",
+      "Nobody can turn the output back into the input",
+      "The output is not readable text and is often written out in hex or Base64",
+      "It works on bytes of any kind, such as text, images or program files",
+      "The output has the same length whatever the length of the input"
+    ],
+    "answer": [
+      0,
+      3,
+      4
+    ],
+    "explanation": "Both are public algorithms that turn any bytes into bytes that look random. Encryption differs in the three ways that matter most: its output grows with its input, it needs a key, and the holder of the key can reverse it."
+  },
+  {
+    "id": 3,
+    "kind": "multi",
+    "difficulty": 1,
+    "text": "Two-factor authentication needs factors of two different kinds: something you know, something you have, something you are. Which of these logins use two different kinds?",
+    "options": [
+      "A code from an authenticator app on a phone, then a tap on a hardware security key",
+      "A passphrase, then a one-time code shown on a hardware token",
+      "A fingerprint, then a PIN",
+      "A tap on a hardware security key, then a face scan",
+      "A password, then the name of the user's first school",
+      "A PIN, then a second, longer passphrase"
+    ],
+    "answer": [
+      1,
+      2,
+      3
+    ],
+    "explanation": "A passphrase or a PIN is something known, a token or a key is something held, and a fingerprint or a face is something the user is. A password with a school name, or a PIN with a passphrase, is knowledge twice, and an app's code with a security key is possession twice."
+  },
+  {
+    "id": 4,
+    "kind": "multi",
+    "difficulty": 1,
+    "text": "Which of these ways of handing out credentials follow the principle of least privilege?",
+    "options": [
+      "Every new employee is made an administrator, and rights are taken away later if problems arise",
+      "A contractor is given access to the one repository the project needs, ending when the contract ends",
+      "Each service has its own API key, which covers only the calls that service makes",
+      "All services share one administrator key, so that only one secret has to be rotated",
+      "The nightly reporting job gets a read-only database account"
+    ],
+    "answer": [
+      1,
+      2,
+      4
+    ],
+    "explanation": "Least privilege means the narrowest rights that do the job, for no longer than needed. A shared administrator key and administrator rights by default give every holder far more than their work requires."
+  },
+  {
+    "id": 5,
+    "kind": "multi",
+    "difficulty": 1,
+    "text": "Authentication establishes who a caller is; authorization decides what that caller may do. Which of these checks are authorization?",
+    "options": [
+      "Comparing a typed password with the stored hash",
+      "Confirming that the signed-in user's role allows deleting other users' posts",
+      "Confirming that an access token's scope includes `orders.write` before an order is created",
+      "Verifying the six-digit code from the user's authenticator app",
+      "Confirming that the invoice being requested belongs to the signed-in customer"
+    ],
+    "answer": [
+      1,
+      2,
+      4
+    ],
+    "explanation": "Roles, ownership and scopes all decide what an already identified caller may do. A password and a one-time code establish who the caller is."
+  },
+  {
+    "id": 6,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "A site stores, for every user, a random salt and the slow hash of the salt together with the password. Which of these statements about the salt are true?",
+    "options": [
+      "An attacker who steals the table must run a separate guessing attack for each user",
+      "A table of hashes worked out in advance for common passwords no longer matches anything",
+      "The salt makes each single guess against one user's hash much slower",
+      "Two users who choose the same password get different stored hashes",
+      "The salt has to be kept secret from anyone who can read the table"
+    ],
+    "answer": [
+      0,
+      1,
+      3
+    ],
+    "explanation": "A salt makes every user's hash a different problem, so work cannot be shared between users or done in advance. It is stored in the open beside the hash, and it adds nothing to the cost of one guess; the slow function does that."
+  },
+  {
+    "id": 7,
+    "kind": "multi",
+    "difficulty": 3,
+    "text": "Sione and Greta run a toy Diffie-Hellman exchange with prime 31 and base 3. Sione's secret number is 4 and Greta's is 7. Which of these statements are true?",
+    "options": [
+      "Both arrive at the shared secret 7",
+      "Sione sends 19",
+      "The shared secret is the product of the two sent values, reduced modulo 31",
+      "Greta sends 17",
+      "The secret numbers 4 and 7 are sent across the network"
+    ],
+    "answer": [
+      0,
+      1,
+      3
+    ],
+    "explanation": "Sione sends $3^4 \\bmod 31 = 19$ and Greta sends $3^7 \\bmod 31 = 17$. Each raises the value received to their own secret: $17^4 \\bmod 31 = 19^7 \\bmod 31 = 7$. The product $19 \\times 17 \\bmod 31$ is 13, and the secret numbers never leave their owners."
+  },
+  {
+    "id": 8,
+    "kind": "multi",
+    "difficulty": 1,
+    "text": "The payload of a signed JSON Web Token is only Base64url-encoded, so anyone who holds the token can read it. Which of these should therefore never be put in the payload?",
+    "options": [
+      "The user's id",
+      "The user's password",
+      "The key used to sign tokens",
+      "The time at which the token expires",
+      "The user's full payment card number",
+      "The name of the service that issued the token"
+    ],
+    "answer": [
+      1,
+      2,
+      4
+    ],
+    "explanation": "A signature stops changes but hides nothing, so secrets must stay out of the payload. An id, an expiry time and an issuer are what the payload exists to carry."
+  },
+  {
+    "id": 9,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "A digital signature has each of the properties below. Which of them does an HMAC tag, made with a key that the sender and the receiver share, have as well?",
+    "options": [
+      "It can be checked by anyone, using only public information",
+      "Any change to the message makes the check fail",
+      "It does nothing to hide the content of the message",
+      "A valid result shows that the message came from someone who holds the key",
+      "It can convince an outside party that one particular person produced the message"
+    ],
+    "answer": [
+      1,
+      2,
+      3
+    ],
+    "explanation": "An HMAC protects integrity and shows that a key holder made the tag, and like a signature it leaves the message readable. As both ends hold the same key, either could have made the tag, and checking it needs that secret key."
+  },
+  {
+    "id": 10,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "An orders service receives a signed JSON Web Token with each request. Which of these checks belong to validating the token before its claims are used?",
+    "options": [
+      "`iss` names the expected login service",
+      "The payload contains `\"role\": \"admin\"`",
+      "The time in `exp` has not passed",
+      "The signature is checked with whichever algorithm the token's own `alg` header names, whatever that is",
+      "The signature verifies under the login service's key, with the one algorithm that the orders service expects",
+      "`aud` names the orders service"
+    ],
+    "answer": [
+      0,
+      2,
+      4,
+      5
+    ],
+    "explanation": "A token is trusted only if its signature is right under the expected key and algorithm, it has not expired, and it was issued by the right service for this one. Letting the token choose the algorithm hands that choice to an attacker, and a role is a claim to be used after validation, not a check."
+  }
+]

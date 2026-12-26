@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "An interface has methods `a`, `b`, `c` and `d`. Client X calls `a` and `b`. Client Y calls `c` and `d`. Client Z calls `a`, `b` and `d`. The interface is split so that every method sits in exactly one new interface and no client depends on an interface holding a method it never calls. What is the smallest number of new interfaces?",
+    "options": [
+      "1",
+      "2",
+      "4",
+      "3"
+    ],
+    "answer": 3,
+    "explanation": "`c` cannot share with `a` or `b` (X never calls `c`) or with `d` (Z never calls `c`), and `d` cannot share with `a` or `b` (X never calls `d`). `a` and `b` are always used together, so the split is {a, b}, {c}, {d}: three interfaces."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "`mark_paid(order_id)` sets the order's status to `paid` in the database and returns nothing. Calling it twice leaves the database exactly as calling it once does. Which description is right?",
+    "options": [
+      "Idempotent but not pure",
+      "Neither pure nor idempotent",
+      "Pure and idempotent",
+      "Pure but not idempotent"
+    ],
+    "answer": 0,
+    "explanation": "Writing to a database is a side effect, so the function is not pure. It is idempotent because repeating the call changes nothing further; the two properties are independent."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "The expression `employee.department.manager.name` is written in 15 places. Leila adds a method `manager_name()` to `Employee` that does the walk, and the 15 callers use it instead. What is this refactoring called?",
+    "options": [
+      "Inline Class",
+      "Hide Delegate",
+      "Remove Middle Man",
+      "Encapsulate Field"
+    ],
+    "answer": 1,
+    "explanation": "Hide Delegate puts a method on the object the client already knows, so the client no longer needs to know about the department behind it. If the way a manager is found changes, only `Employee` is edited."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this print?\n```python\nclass Rectangle:\n    def __init__(self, w, h):\n        self.w, self.h = w, h\n    def set_width(self, w):\n        self.w = w\n    def set_height(self, h):\n        self.h = h\n    def area(self):\n        return self.w * self.h\n\nclass Square(Rectangle):\n    def set_width(self, w):\n        self.w = self.h = w\n    def set_height(self, h):\n        self.w = self.h = h\n\ndef stretch(r):\n    r.set_width(5)\n    r.set_height(4)\n    return r.area()\n\nprint(stretch(Rectangle(2, 2)), stretch(Square(2, 2)))\n```",
+    "options": [
+      "20 25",
+      "20 16",
+      "20 20",
+      "16 16"
+    ],
+    "answer": 1,
+    "explanation": "For the rectangle, width 5 and height 4 give 20. For the square, `set_height(4)` also sets the width to 4, so the area is 16: `stretch` was written for `Rectangle` and gets a wrong answer from the subclass, which is a Liskov substitution failure."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Which change applies the interface segregation principle to this code?\n```java\ninterface MediaDevice {\n    void playAudio();\n    void playVideo();\n    void showSubtitles();\n}\n\nclass Radio implements MediaDevice {\n    public void playAudio() { /* plays */ }\n    public void playVideo() { throw new UnsupportedOperationException(); }\n    public void showSubtitles() { throw new UnsupportedOperationException(); }\n}\n```",
+    "options": [
+      "Add an abstract class `BaseDevice` that implements all three methods with empty bodies",
+      "Give the two unsupported methods of `Radio` empty bodies instead of throwing",
+      "Make `Radio` a subclass of a `Television` class that supports everything",
+      "Split it into `AudioPlayer`, `VideoPlayer` and `SubtitleDisplay`, and let `Radio` implement only `AudioPlayer`"
+    ],
+    "answer": 3,
+    "explanation": "Interface segregation asks for small interfaces that match what each implementer and client really needs. With three role interfaces, `Radio` is no longer forced to carry methods it cannot support."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Amara has to edit this function every time the drawing tool gains a new shape. Which principle does the function break?\n```python\ndef area(shape):\n    if shape.kind == \"circle\":\n        return 3.14159 * shape.r ** 2\n    elif shape.kind == \"square\":\n        return shape.side ** 2\n    elif shape.kind == \"triangle\":\n        return 0.5 * shape.base * shape.height\n    raise ValueError(shape.kind)\n```",
+    "options": [
+      "Liskov substitution principle",
+      "Open-closed principle",
+      "Dependency inversion principle",
+      "Interface segregation principle"
+    ],
+    "answer": 1,
+    "explanation": "Code should be open to extension but closed to modification. Here a new shape cannot be added without changing tested code; giving each shape its own `area()` method would fix that."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "The literal `12` also appears in the sign-up form check, in the password-reset check and in an error message. Which refactoring fits?\n```python\ndef is_strong(password):\n    return len(password) >= 12\n```",
+    "options": [
+      "Introduce Null Object",
+      "Replace Conditional with Polymorphism",
+      "Pull Up Method",
+      "Replace Magic Number with a named constant"
+    ],
+    "answer": 3,
+    "explanation": "A constant such as `MIN_PASSWORD_LENGTH = 12` gives the number a name and a single home, so the rule can be changed in one place."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "What does this print?\n```js\nconst a = [3, 1, 2];\nconst b = a.slice().sort();\nconst c = a.sort();\nconsole.log(a === c, a === b, a[0]);\n```",
+    "options": [
+      "true true 1",
+      "false false 3",
+      "true false 1",
+      "false false 1"
+    ],
+    "answer": 2,
+    "explanation": "`sort` reorders the array it is called on and returns that same array, so `c` is `a` and `a[0]` is now 1. `slice()` made a copy first, so `b` is a different, separately sorted array."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "What does this print?\n```python\nfrom functools import lru_cache\n\n@lru_cache\ndef evens(n):\n    return [i for i in range(n) if i % 2 == 0]\n\na = evens(6)\na.append(99)\nprint(evens(6))\n```",
+    "options": [
+      "`[0, 2, 4, 99]`",
+      "`[0, 2, 4]`",
+      "A `TypeError` is raised, because a list cannot be cached",
+      "`[0, 2, 4, 99, 99]`"
+    ],
+    "answer": 0,
+    "explanation": "The cache keeps the very list it returned, so the caller's `append` changed the cached value and the second call hands back that same list. Returning an immutable tuple would keep the cached result safe."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "What does this print?\n```js\nconst xs = [1, 2];\nxs.push(3);\nconsole.log(xs.length);\n```",
+    "options": [
+      "2",
+      "undefined",
+      "3",
+      "A TypeError is thrown at `xs.push(3)`"
+    ],
+    "answer": 2,
+    "explanation": "`const` stops the name `xs` from being pointed at another value; it does not make the array itself immutable. The push succeeds and the length is 3."
+  }
+]

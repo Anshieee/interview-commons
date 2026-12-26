@@ -1,0 +1,72 @@
+[
+  {
+    "id": 1,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is a self join? Give an example.",
+    "explanation": "A self join joins a table to itself, using two different aliases so each copy can be referred to separately. It is used when rows in a table relate to other rows in the same table. For example, if an Employee table has a manager_id column holding another employee's id, joining Employee e to Employee m on e.manager_id = m.id lists each employee next to the name of their manager."
+  },
+  {
+    "id": 2,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "What are entities, attributes and relationships in an ER diagram?",
+    "explanation": "An ER diagram describes the data of a system before it becomes tables. An entity is a thing we store data about, such as Student or Course, and usually becomes a table. Attributes are the properties of an entity, such as a student's name and date of birth, and usually become columns, with the identifying attribute becoming the key. A relationship links entities, such as a Student enrolling in a Course, and carries a cardinality: one-to-one, one-to-many or many-to-many."
+  },
+  {
+    "id": 3,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What does a database index do, and what does it cost?",
+    "explanation": "An index is a separate data structure, usually a B-tree, that keeps the values of one or more columns in sorted order with pointers to the matching rows. It lets the database find rows by those columns without scanning the whole table, which speeds up searches, joins and sorting. The cost is extra storage and slower inserts, updates and deletes, because every index on the table must be updated too. So indexes are added to columns that are searched or joined often, not to every column."
+  },
+  {
+    "id": 4,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "Under SERIALIZABLE isolation the database may abort your transaction with a serialization failure. How should the application handle this?",
+    "explanation": "Databases that offer true serializability, such as PostgreSQL's serializable snapshot isolation, do not block every possible conflict in advance; instead they detect dangerous patterns and abort one of the transactions with a serialization error. This is expected behaviour, not a bug, so the application must catch that specific error and retry the whole transaction from the beginning, including the reads, because the decision it made was based on data that is now out of date. The retry should have a limit and a small random delay to avoid repeated collisions. Any side effects outside the database, such as sending an SMS or calling a payment API, must not happen inside the retried block, or they will repeat. Keeping serializable transactions short reduces how often retries are needed."
+  },
+  {
+    "id": 5,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "A query filters on city and age together. Would you create one composite index on (city, age) or two separate indexes on city and on age?",
+    "explanation": "If the two columns are usually filtered together, one composite index on (city, age) is the better choice because the database can jump straight to the rows that match both conditions in a single index search. With two separate indexes the database must either pick the more selective one and filter the rest row by row, or combine both with a bitmap or index-merge step, which is slower and uses more memory. Two separate indexes win when the columns are often queried on their own, for example some screens filter only by age, because a composite index on (city, age) cannot be used efficiently for a query on age alone. Each extra index also costs disk space and slows every insert and update, so you choose based on the real query patterns, not on every possible query."
+  },
+  {
+    "id": 6,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is a covering index?",
+    "explanation": "A covering index is an index that contains every column a query needs, so the database can answer the query from the index alone without reading the table rows. This saves a lot of random reads, because looking up each matching row in the table is often the most expensive part of an index search. For example, a query that selects email for customers in a given city is covered by an index on (city, email). Some databases let you add extra non-key columns to an index for exactly this purpose. The cost is a larger index and slower writes, so you build covering indexes only for frequent, important queries."
+  },
+  {
+    "id": 7,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "In a booking app, two users occasionally book the same last seat at the same moment. Why does this happen, and how would you prevent it?",
+    "explanation": "The code probably checks whether the seat is free and then inserts the booking as two separate steps, so two requests can both see the seat as free before either writes. This is a check-then-act race, and it shows up only under real concurrency. The strongest fix is a unique constraint in the database on the seat and show, so the second insert fails and the app can tell that user the seat is gone. Other options are locking the row with SELECT FOR UPDATE inside a transaction, or an atomic update that marks the seat booked only where it is still free and then checks that one row changed. Checking in application code alone is never enough when several servers run at once."
+  },
+  {
+    "id": 8,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "How would you write a SQL query to find the second highest salary in an Employee table?",
+    "explanation": "One standard way is: SELECT MAX(salary) FROM Employee WHERE salary < (SELECT MAX(salary) FROM Employee). The inner query finds the highest salary and the outer query finds the largest value below it, so ties at the top are handled correctly. Another way is SELECT DISTINCT salary ... ORDER BY salary DESC with LIMIT 1 OFFSET 1, or a window function such as DENSE_RANK(). Mention what should happen when there is no second salary, for example returning NULL."
+  },
+  {
+    "id": 9,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is the N+1 query problem?",
+    "explanation": "The N+1 problem happens when code runs one query to fetch a list of N items and then one more query for each item to fetch related data, giving N+1 queries in total. It is common with ORMs that load related objects lazily, for example looping over 100 orders and touching order.customer each time, which quietly sends 101 queries. Each query is fast, but the round trips add up and the page becomes slow as the data grows. The fix is to fetch the related data in one go, either with a join or with a second query using WHERE customer_id IN (...), which most ORMs offer as eager loading."
+  },
+  {
+    "id": 10,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "How does two-phase commit make a transaction atomic across several databases?",
+    "explanation": "Two-phase commit uses a coordinator to make every participant either commit or abort together. In the prepare phase, the coordinator asks each participant whether it can commit; each one writes its changes durably, keeps its locks and votes yes or no. In the commit phase, if every vote is yes the coordinator tells everyone to commit, and if any vote is no it tells everyone to roll back. Its weakness is blocking: if the coordinator fails after participants have voted yes, they must hold their locks and wait, because they cannot decide alone. For this reason many modern systems avoid distributed transactions and use patterns such as sagas, which run local transactions with compensating actions to undo earlier steps."
+  }
+]

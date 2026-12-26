@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "`ReportCenter` began as a facade with four methods. Three years later it has 70 methods touching billing, staffing and stock, and every team's code depends on it. What has gone wrong, and what is the usual remedy?",
+    "options": [
+      "It should have been a Singleton; restrict it to one instance",
+      "A facade must not hold references to subsystem objects; make all 70 methods static",
+      "It has become a god object that couples unrelated areas; split it into a few focused facades",
+      "A facade must have exactly one method; merge the 70 into one that takes a mode argument"
+    ],
+    "answer": 2,
+    "explanation": "A facade that keeps absorbing every need ends up knowing everything and being depended on by everyone. Several smaller facades, one per area, restore the low coupling the pattern was meant to give."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A library ships a facade `Media.play(file)` over its decoder, mixer and output classes. Zanele needs a mixer setting that the facade does not offer. According to the pattern, what may she do?",
+    "options": [
+      "Use the mixer class directly: a facade does not have to seal off the subsystem",
+      "Subclass the client, because a facade may be extended only through inheritance",
+      "Nothing: once a facade exists, the subsystem classes must be private to it",
+      "Wrap the facade in an adapter, since only adapters may reach subsystem classes"
+    ],
+    "answer": 0,
+    "explanation": "Facade makes the common case easy; it does not forbid clients with special needs from working with the subsystem classes themselves."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Two threads call `Pool.get()` at the same moment, and it is the first call for both. What can go wrong?\n```java\npublic final class Pool {\n    private static Pool instance;\n\n    private Pool() {}\n\n    public static Pool get() {\n        if (instance == null) {\n            instance = new Pool();\n        }\n        return instance;\n    }\n}\n```",
+    "options": [
+      "The second thread always receives `null`, because `instance` is assigned only after `get()` returns",
+      "Both threads can see `null` and each create a `Pool`, so two instances exist",
+      "The code does not compile, because a private constructor cannot be called from a static method",
+      "The two threads deadlock, each waiting for the other's lock on `instance`"
+    ],
+    "answer": 1,
+    "explanation": "The test and the assignment are not one atomic step, so both threads may pass the `null` test before either assigns. There are no locks here, so no deadlock is possible; the fix is synchronisation or eager creation."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Kofi's charting module draws anything that implements `Series`, which has one method, `points()`. A statistics library that he may not modify returns its results as a `Frame` with a method `column(name)`. Neither side can change. Which pattern lets the chart draw the library's results?",
+    "options": [
+      "Observer: the `Frame` notifies the chart every time one of its columns changes",
+      "Decorator: a class that implements `Frame` and adds drawing behaviour to `column`",
+      "Facade: one class that hides the whole charting module behind a single `draw()` method",
+      "Adapter: a class that implements `Series`, holds a `Frame` and calls `column` inside `points()`"
+    ],
+    "answer": 3,
+    "explanation": "Two fixed interfaces do not match, so a small class presents the one the client expects and translates each call to the one the library has. That is Adapter."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Four subclasses of `Importer` each repeat the same sequence: open the file, read the header, parse every row, close the file. Only the way a row is parsed differs between them. Which refactoring removes the duplication while keeping the subclasses?",
+    "options": [
+      "Observer: let each subclass subscribe to the file and react to its rows",
+      "Singleton: keep one shared `Importer`, so that the sequence exists once in memory",
+      "Abstract Factory: let a factory create the four importers as one family",
+      "Template Method: one base-class method holds the sequence, and subclasses override `parseRow`"
+    ],
+    "answer": 3,
+    "explanation": "The fixed sequence is written once in the base class, and the single varying step is an overridable method. Each subclass shrinks to its own `parseRow`."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Client code that cannot be changed calls `shape.area()`. A purchased class `Poly` gives the same value through `computeSurface()`. In an object Adapter, what does the adapter class look like?",
+    "options": [
+      "It extends the client class and overrides every call to `area()`",
+      "It implements `Poly`'s interface and holds the client, calling `area()` inside `computeSurface()`",
+      "It implements the interface that has `area()` and holds a `Poly`, calling `computeSurface()` inside `area()`",
+      "It holds both the client and a `Poly` and passes messages in both directions"
+    ],
+    "answer": 2,
+    "explanation": "The adapter takes the shape of the target interface the client already uses and delegates to the adaptee it holds. The client and the adaptee stay untouched."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this Python code print?\n```python\nclass Locked:\n    def coin(self, t):\n        t.state = Unlocked()\n        return \"unlock\"\n\n    def push(self, t):\n        return \"alarm\"\n\nclass Unlocked:\n    def coin(self, t):\n        return \"refund\"\n\n    def push(self, t):\n        t.state = Locked()\n        return \"lock\"\n\nclass Turnstile:\n    def __init__(self):\n        self.state = Locked()\n\n    def coin(self):\n        return self.state.coin(self)\n\n    def push(self):\n        return self.state.push(self)\n\nt = Turnstile()\nprint(t.push(), t.coin(), t.coin(), t.push(), t.push())\n```",
+    "options": [
+      "`alarm unlock unlock lock lock`",
+      "`alarm unlock refund lock alarm`",
+      "`alarm unlock refund lock lock`",
+      "`lock unlock refund lock alarm`"
+    ],
+    "answer": 1,
+    "explanation": "Starting locked: push gives \"alarm\"; coin unlocks; a second coin while unlocked gives \"refund\"; push locks again; a further push while locked gives \"alarm\"."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "What does this Python code print?\n```python\nclass Subject:\n    def __init__(self):\n        self.obs = []\n\n    def notify(self):\n        for o in self.obs:\n            o(self)\n\nout = []\n\ndef once(subj):\n    out.append(\"once\")\n    subj.obs.remove(once)\n\ndef always(subj):\n    out.append(\"always\")\n\ns = Subject()\ns.obs += [once, always]\ns.notify()\ns.notify()\nprint(out)\n```",
+    "options": [
+      "`['once', 'always', 'always']`",
+      "`['once', 'always']`",
+      "`['once']`",
+      "`['once', 'always', 'once', 'always']`"
+    ],
+    "answer": 1,
+    "explanation": "During the first `notify`, `once` removes itself from the list being looped over; `always` slides into position 0 and the loop, now at position 1, ends without calling it. Only the second `notify` reaches `always`. Looping over a copy of the list avoids this."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "What happens when the last line of this Python code runs?\n```python\nclass Doc:\n    def __init__(self):\n        self.pages = [self.make_page() for _ in range(2)]\n\n    def make_page(self):\n        return \"page\"\n\nclass Slides(Doc):\n    def __init__(self, style):\n        super().__init__()\n        self.style = style\n\n    def make_page(self):\n        return self.style + \" slide\"\n\nprint(Slides(\"dark\").pages)\n```",
+    "options": [
+      "An `AttributeError` is raised, because `make_page` runs before `self.style` is set",
+      "It prints `['page', 'page']`",
+      "It prints `['dark slide', 'dark slide']`",
+      "A `TypeError` is raised, because `Doc.__init__` does not accept `style`"
+    ],
+    "answer": 0,
+    "explanation": "`Doc.__init__` calls the overridden factory method while `Slides.__init__` has not yet reached `self.style = style`, so the attribute does not exist. Calling an overridable creation method from a base constructor is a known trap."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does `new Loud().run()` return?\n```java\nabstract class Task {\n    public final String run() {\n        return before() + work() + after();\n    }\n\n    protected String before() { return \"[\"; }\n    protected abstract String work();\n    protected String after() { return \"]\"; }\n}\n\nclass Loud extends Task {\n    protected String work() { return \"go\"; }\n    protected String after() { return \"!\" + super.after(); }\n}\n```",
+    "options": [
+      "`[go]`",
+      "`![go]`",
+      "`[go]!`",
+      "`[go!]`"
+    ],
+    "answer": 3,
+    "explanation": "`run()` joins `before()` = \"[\", `work()` = \"go\" and the overridden `after()` = \"!\" + \"]\" = \"!]\", giving \"[go!]\"."
+  }
+]

@@ -1,0 +1,156 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Host 172.16.3.4 with mask /16 wants to send a packet to 172.16.200.9. Its default gateway is 172.16.0.1 and its ARP cache is empty. Whose MAC address does it ask for with ARP?",
+    "options": [
+      "That of 172.16.200.9",
+      "That of 172.16.0.1",
+      "That of 172.16.3.4",
+      "That of 172.16.255.255"
+    ],
+    "answer": 0,
+    "explanation": "With a /16 mask both addresses are in 172.16.0.0/16, so the destination is on the sender's own network. The host delivers directly and asks for the destination's own MAC address."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "The ping tool sends ICMP echo messages. With which OSI layer does ICMP belong?",
+    "options": [
+      "Data link layer",
+      "Transport layer",
+      "Application layer",
+      "Network layer"
+    ],
+    "answer": 3,
+    "explanation": "ICMP is the helper protocol of IP: its messages are carried straight inside IP packets and report on delivery between hosts and routers, with no port numbers involved."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A host has worked out that a destination is on its own LAN. Where does it look for the destination's MAC address before it sends any ARP request?",
+    "options": [
+      "In its DHCP lease record",
+      "In its DNS cache",
+      "In its ARP cache",
+      "In the switch's MAC address table"
+    ],
+    "answer": 2,
+    "explanation": "Mappings learned earlier are kept for a while in the ARP cache. Only if the IP address is not there does the host broadcast a request."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "At which layer does DHCP work, and what carries its messages?",
+    "options": [
+      "Application layer, carried in TCP",
+      "Application layer, carried in UDP",
+      "Network layer, carried straight in IP",
+      "Data link layer, carried straight in Ethernet frames"
+    ],
+    "answer": 1,
+    "explanation": "DHCP is a client-server application protocol. Its messages travel in UDP datagrams, which suits a client that has no address yet and must broadcast."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Ana's PC has address 10.0.0.5 with mask /26 and default gateway 10.0.0.1. With an empty ARP cache it starts a connection to 10.0.0.99. For which address does it send an ARP request?",
+    "options": [
+      "10.0.0.99",
+      "10.0.0.63",
+      "10.0.0.64",
+      "10.0.0.1"
+    ],
+    "answer": 3,
+    "explanation": "A /26 on 10.0.0.5 covers only 10.0.0.0 to 10.0.0.63, so 10.0.0.99 is on another subnet. The packet must go by the gateway, so the PC asks for the MAC address of 10.0.0.1."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "TCP puts its header in front of a piece of application data and hands the result to IP. What is this unit called?",
+    "options": [
+      "A cell",
+      "A frame",
+      "A packet",
+      "A segment"
+    ],
+    "answer": 3,
+    "explanation": "The transport-layer unit of TCP is the segment. IP wraps it into a packet, and the data link layer wraps that into a frame."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Which of these devices keeps all of its ports in one single collision domain?",
+    "options": [
+      "Bridge",
+      "Hub",
+      "Router",
+      "Switch"
+    ],
+    "answer": 1,
+    "explanation": "A hub repeats every signal out of all its ports, so two stations on any of its ports can collide. Bridges, switches and routers each give every port a collision domain of its own."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A packet filter has one rule: block everything sent to TCP port 23. Which is the highest header it has to read in each packet?",
+    "options": [
+      "The application data",
+      "The network-layer header",
+      "The data-link header",
+      "The transport-layer header"
+    ],
+    "answer": 3,
+    "explanation": "Port numbers are in the TCP header, which belongs to the transport layer. The filter reads the IP header on the way, to see that the packet carries TCP, but need not look at the application data."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "How are an ARP request and the ARP reply to it addressed at the data link layer?",
+    "options": [
+      "The request is a broadcast and the reply is a unicast",
+      "The request is a unicast and the reply is a broadcast",
+      "Both are unicasts",
+      "Both are broadcasts"
+    ],
+    "answer": 0,
+    "explanation": "The asker does not yet know the target's MAC address, so the request goes to everyone on the LAN. The request carries the asker's MAC, so the owner of the address can reply to it alone."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A host with IP address 192.168.0.8 and MAC address H sends a packet to the server 203.0.113.5 through a NAT router. The router's inside interface has MAC address R-in; its outside interface has MAC address R-out and the public address 198.51.100.1. On the outside link, which source MAC address and source IP address does the frame carry?",
+    "options": [
+      "MAC R-out and IP 198.51.100.1",
+      "MAC R-out and IP 192.168.0.8",
+      "MAC H and IP 198.51.100.1",
+      "MAC R-in and IP 198.51.100.1"
+    ],
+    "answer": 0,
+    "explanation": "A router builds a new frame for each link, so the source MAC is that of the interface sending it, R-out. NAT has also replaced the private source IP address with the router's public one."
+  },
+  {
+    "id": 11,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Which field of an ARP request is left filled with zeros?",
+    "options": [
+      "The target IP address",
+      "The sender MAC address",
+      "The target MAC address",
+      "The sender IP address"
+    ],
+    "answer": 2,
+    "explanation": "The request gives the sender's own IP and MAC addresses and the IP address being looked for. The target's MAC address is the unknown that the reply will supply."
+  }
+]

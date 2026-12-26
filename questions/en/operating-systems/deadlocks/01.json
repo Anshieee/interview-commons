@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A thread has locked a file and, without releasing it, blocks waiting for a socket that another thread has locked. Which deadlock condition does this thread's behaviour show?",
+    "options": [
+      "No preemption",
+      "Hold and wait",
+      "Circular wait",
+      "Mutual exclusion"
+    ],
+    "answer": 1,
+    "explanation": "Hold and wait means keeping at least one resource while waiting to acquire another. A circular wait would need the chain of waiting to close back on this thread, which the description does not say."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Twenty processes have the same file open in read-only mode at the same time. Why can this file never be the cause of a deadlock among them?",
+    "options": [
+      "It is a sharable resource, so the mutual exclusion condition does not hold for it",
+      "The processes open it in a fixed order, so no circular wait can form",
+      "Read-only files are preempted by the kernel whenever another process wants them",
+      "Each process releases all its other resources before reading the file"
+    ],
+    "answer": 0,
+    "explanation": "No process ever has to wait for a resource that any number can use at once. Deadlock needs at least one resource that only one process at a time may hold."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A system owns 9 units of resource R1, 6 units of R2 and 8 units of R3. Four processes currently hold the units shown.\n| Process | R1 | R2 | R3 |\n| --- | --- | --- | --- |\n| P1 | 2 | 1 | 0 |\n| P2 | 3 | 0 | 2 |\n| P3 | 1 | 2 | 3 |\n| P4 | 0 | 1 | 1 |\nWhat is the Available vector (R1, R2, R3)?",
+    "options": [
+      "(6, 4, 6)",
+      "(3, 2, 2)",
+      "(2, 2, 2)",
+      "(3, 2, 3)"
+    ],
+    "answer": 1,
+    "explanation": "The columns add up to 6, 4 and 6 units held. Available = total - held = (9 - 6, 6 - 4, 8 - 6) = (3, 2, 2)."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "One thread runs `first` and another runs `second`.\n```c\nvoid *first(void *p) {\n    pthread_mutex_lock(&a);     /* F1 */\n    pthread_mutex_lock(&b);     /* F2 */\n    pthread_mutex_unlock(&b);\n    pthread_mutex_unlock(&a);\n    return NULL;\n}\n\nvoid *second(void *p) {\n    pthread_mutex_lock(&b);     /* S1 */\n    pthread_mutex_lock(&a);     /* S2 */\n    pthread_mutex_unlock(&a);\n    pthread_mutex_unlock(&b);\n    return NULL;\n}\n```\nDeadlock is certain once which two steps have both completed, before any unlock?",
+    "options": [
+      "F2 and S1",
+      "F1 and F2",
+      "F1 and S1",
+      "S1 and S2"
+    ],
+    "answer": 2,
+    "explanation": "After F1 and S1 one thread holds `a` and the other holds `b`; F2 then waits for `b` and S2 waits for `a`, for ever. If one thread gets both of its locks first, the other simply waits until they are unlocked."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "In the Banker's algorithm a process has Allocation (2, 0, 1) and Max (5, 3, 2) over three resource types. What is its Need vector?",
+    "options": [
+      "(7, 3, 3)",
+      "(5, 3, 2)",
+      "(3, 3, 1)",
+      "(2, 0, 1)"
+    ],
+    "answer": 2,
+    "explanation": "Need = Max - Allocation = (5 - 2, 3 - 0, 2 - 1) = (3, 3, 1): what the process may still ask for."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A detection run finds five processes deadlocked. Which action is a standard way to recover?",
+    "options": [
+      "Abort one deadlocked process, reclaim what it held, and repeat until no cycle is left",
+      "Raise the scheduling priority of every deadlocked process",
+      "Give each deadlocked process a longer time slice",
+      "Move the deadlocked processes back to the ready queue"
+    ],
+    "answer": 0,
+    "explanation": "The processes are blocked on resources, not short of CPU time, so scheduling changes do nothing. Recovery has to free resources: by terminating processes one at a time (or all at once), or by preempting resources and rolling the victim back."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "The four deadlock conditions are necessary conditions. What follows from that?",
+    "options": [
+      "All four must be removed before deadlock is prevented",
+      "A system in which all four are possible is deadlocked all the time",
+      "Deadlock occurs as soon as any one of them holds",
+      "If a system guarantees that even one of them can never hold, deadlock cannot occur"
+    ],
+    "answer": 3,
+    "explanation": "Necessary means a deadlock cannot exist unless every one of the four holds together. Prevention methods therefore attack just one condition, such as circular wait by ordering the resources."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Before a request, Available is (3, 2, 2) and process P1 has Allocation (1, 0, 1) and Need (2, 1, 1). The Banker's algorithm grants P1's request for (1, 1, 0). Which values are recorded afterwards?",
+    "options": [
+      "Available (2, 1, 2), Allocation (2, 1, 1), Need (2, 1, 1)",
+      "Available (4, 3, 2), Allocation (2, 1, 1), Need (1, 0, 1)",
+      "Available (2, 1, 2), Allocation (1, 0, 1), Need (1, 0, 1)",
+      "Available (2, 1, 2), Allocation (2, 1, 1), Need (1, 0, 1)"
+    ],
+    "answer": 3,
+    "explanation": "Granting a request moves it from Available to the process: Available = (3,2,2) - (1,1,0) = (2,1,2), Allocation = (1,0,1) + (1,1,0) = (2,1,1), and Need shrinks to (2,1,1) - (1,1,0) = (1,0,1)."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Two threads each hold one lock and need the other's. Each uses try-lock; on failure it releases its own lock, pauses for exactly 10 ms and starts again. They repeat this in step for ever: the CPU is busy but no work gets done. What is this called?",
+    "options": [
+      "Starvation of one thread by the other",
+      "Livelock",
+      "Priority inversion",
+      "Deadlock"
+    ],
+    "answer": 1,
+    "explanation": "Neither thread is blocked: both keep changing state in response to each other without progressing, which is livelock. A random pause before retrying usually breaks the symmetry."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "R1 has one instance, held by P2. R2 has two instances, held by P1 and P2. R3 has one instance, held by P3. P1 is waiting for R1, P2 is waiting for R3, and P3 is waiting for R2. What is the state of the system?",
+    "options": [
+      "Only P1 and P2 are deadlocked",
+      "P1, P2 and P3 are deadlocked",
+      "Only P2 and P3 are deadlocked",
+      "There is no deadlock, because R2 has more than one instance"
+    ],
+    "answer": 1,
+    "explanation": "No instance of any resource is free. P1 needs R1, which P2 holds; P2 needs R3, which P3 holds; P3 needs R2, whose two instances are held by P1 and P2. Every process waits for another waiting process, so none can ever release anything."
+  }
+]

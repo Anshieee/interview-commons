@@ -1,0 +1,72 @@
+[
+  {
+    "id": 1,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "What kinds of constraints can you put on a table?",
+    "explanation": "Constraints are rules the database enforces on the data so that invalid rows are rejected. NOT NULL requires a value, UNIQUE forbids duplicate values in a column or set of columns, and PRIMARY KEY combines the two to identify each row. FOREIGN KEY requires a value to exist in another table, CHECK requires a condition to hold, such as CHECK (age >= 18), and DEFAULT supplies a value when none is given. Putting these rules in the database protects the data even when it is changed by a script or another application that skips the checks in your code."
+  },
+  {
+    "id": 2,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "The database CPU suddenly jumps to 100 percent and the site slows down. What would you do in the first ten minutes?",
+    "explanation": "First I would look at what is running right now, with pg_stat_activity in PostgreSQL or SHOW PROCESSLIST in MySQL, sorted by how long each query has been running. Very often one or a few queries stand out, such as a new report without a filter, a query from a fresh deployment, or many copies of the same query. If one runaway query is clearly the cause, I would cancel it, which is safer than killing the whole connection or restarting the server. Next I would check whether a deploy, a scheduled job or a traffic spike happened at that moment, because that usually points to the cause. Once things are stable I would fix the query properly using EXPLAIN, and set a statement timeout so a single bad query cannot hold the server again."
+  },
+  {
+    "id": 3,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "In a replicated store with three copies of each item, explain how choosing W and R, the write and read quorums, trades consistency against speed.",
+    "explanation": "With N equal to 3 copies, a write is confirmed after W copies accept it, and a read asks R copies and takes the newest value. If W plus R is greater than N, such as W equal to 2 and R equal to 2, every read set overlaps every write set in at least one copy, so a read always sees the latest confirmed write. If you pick W equal to 1 and R equal to 1, both operations are fast and still work when two copies are down, but a read may hit a copy that has not yet received the write. Choosing W equal to 3 makes reads cheap with R equal to 1, but any single slow or dead copy blocks all writes. So you tune W and R by whether the workload is read-heavy or write-heavy and how much stale data it can tolerate."
+  },
+  {
+    "id": 4,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Your exam app needs a live leaderboard showing the top 100 scorers and each student's own rank among a million students. How would you build it?",
+    "explanation": "The top 100 is easy in SQL with an index on score, because the database reads only the first 100 entries of the index. A single student's rank is harder: it means counting how many students have a higher score, and with a million rows and constant updates that count is expensive if every student keeps refreshing the page. A Redis sorted set is built for exactly this: it keeps members ordered by score, updates in logarithmic time, and returns one member's rank in logarithmic time and the top N for little more than reading those N entries. I would keep the database as the source of truth, update the sorted set whenever a score changes, and rebuild it from the database if Redis is lost. If ranks do not need to be live, a simpler choice is to compute them with a window function every few minutes into a table and serve from there."
+  },
+  {
+    "id": 5,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Inserts into your events table suddenly fail with an 'out of range' error on the id column after three years of working fine. What happened, and how do you fix it on a live system?",
+    "explanation": "The id is most likely a 32-bit INT, whose maximum is about 2.1 billion, and the counter has reached it; gaps from rollbacks and deleted rows make this happen sooner than the row count suggests. The permanent fix is to change the column, and every foreign key column that points to it, to BIGINT, which allows about 9.2 quintillion values. On a large table a plain ALTER rewrites the whole table under a heavy lock, so on a live system I would add a new BIGINT column, fill it in batches, keep it in step with a trigger, and then swap the columns and constraints in a short maintenance step. As a stop-gap, some teams restart the sequence at negative numbers, which buys time but surprises any code that assumes positive IDs. For any table that may reach billions of rows I would use BIGINT from the start, since four extra bytes per row are cheap."
+  },
+  {
+    "id": 6,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "A team starting a new product, with no clear idea of its future queries, wants to use DynamoDB. Would you agree, or suggest PostgreSQL?",
+    "explanation": "DynamoDB is fast and scales almost without limit, but only for the access patterns you design the keys for, such as orders by customer. A new query, like orders by product or a report across all customers, usually needs a new index or a copy of the data, joins are not available, and an ad hoc filter means scanning the whole table. A relational database like PostgreSQL lets you add new queries later with a JOIN and an index, which is exactly what a young product needs while its features keep changing. So with unclear queries I would suggest PostgreSQL first, since it handles millions of rows on one server. DynamoDB becomes a good choice once the access patterns are stable and simple and the scale or the need for zero server management justifies it."
+  },
+  {
+    "id": 7,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "In PostgreSQL, would you use VARCHAR(255) or TEXT for a column such as a person's name or a comment?",
+    "explanation": "In PostgreSQL VARCHAR(n) and TEXT are stored in exactly the same way, so there is no speed or storage benefit in choosing a length. The only difference is that VARCHAR(n) rejects longer values, which acts as a constraint. That is useful when there is a real business limit, such as a 10-digit phone number or a code that must fit a printed form. Choosing 255 out of habit just adds an arbitrary limit that may later reject a valid long name, and changing it on a large table can require a migration. So in PostgreSQL I use TEXT by default and add VARCHAR(n) or a CHECK on length only where the limit is meaningful. In MySQL the choice matters more, because the declared length affects index size limits and memory used for sorting."
+  },
+  {
+    "id": 8,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is VACUUM in PostgreSQL, and what goes wrong if it does not keep up?",
+    "explanation": "In PostgreSQL an UPDATE or DELETE does not remove the old row immediately; it leaves a dead row version behind for transactions that might still need it. VACUUM scans tables, removes dead versions that no transaction can see any more, and marks the space as free for reuse, and it also updates the visibility map that makes index-only scans possible. Autovacuum runs it in the background based on how much each table has changed. If it falls behind, for example on a table with very heavy updates or because a long transaction blocks it, the table bloats, queries read many useless pages, and in the worst case transaction ID wraparound forces the database into protective shutdown. Tuning autovacuum per table and watching dead-row counts is a normal part of running PostgreSQL."
+  },
+  {
+    "id": 9,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "What is multiversion concurrency control (MVCC), and why do many databases use it?",
+    "explanation": "With MVCC, an update does not overwrite a row in place; it creates a new version and keeps the old one for as long as some transaction might need it. Each transaction reads from a consistent snapshot, seeing only the versions that were committed when its snapshot was taken. The big benefit is that readers do not block writers and writers do not block readers, so long reports can run while the application keeps updating data. The cost is extra storage for old versions and a background clean-up process to remove versions nobody can see any more. Two transactions that try to update the same row still conflict, so MVCC reduces locking but does not remove it."
+  },
+  {
+    "id": 10,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "You have one week to improve database performance. How would you decide which queries to optimise first?",
+    "explanation": "I would rank queries by the total time they consume, which is the number of calls multiplied by the average time, using pg_stat_statements in PostgreSQL or the performance schema and slow query log in MySQL. This often surprises people: a query taking 5 milliseconds but run two million times a day costs far more than a 10-second report run twice. The top few entries usually account for most of the load, so I would start there and study each with EXPLAIN ANALYZE. For queries that users wait on, I would also look at the slowest percentile, not only the average, because a few very slow requests are what users notice. After each change I would compare the numbers again, so I know the fix helped instead of guessing."
+  }
+]

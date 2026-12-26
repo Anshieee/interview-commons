@@ -1,0 +1,156 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A reset code has 6 digits, and each code allows at most 5 guesses. But the site lets anyone ask for a fresh code for the same account as often as they like, and each fresh code brings 5 new guesses. An attacker asks for 1,000 codes, one after another, and uses all 5 guesses on each. Roughly what is his chance of getting in at least once?",
+    "options": [
+      "About 0.5%, which is 1 in 200",
+      "About 50%, which is 1 in 2",
+      "About 0.0005%, the same as for a single code",
+      "About 5%, which is 1 in 20"
+    ],
+    "answer": 0,
+    "explanation": "He makes 1,000 × 5 = 5,000 guesses, each with a 1 in 1,000,000 chance, so the total is close to 5,000/1,000,000 = 0.5%. Guesses have to be limited per account over time, not only per code."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Leilani leaves her laptop unlocked with a session open on a shopping site. A passer-by opens the account settings, changes the account's email address to his own, and later uses \"forgot password\" to take the account. Which control would have stopped the first step?",
+    "options": [
+      "Adding a CSRF token to the settings form and checking it on the server",
+      "Hashing the stored passwords with a slower function and a longer salt",
+      "Issuing a longer session identifier, with more random characters, at login",
+      "Asking for the current password before the email address can be changed"
+    ],
+    "answer": 3,
+    "explanation": "A session proves that someone logged in earlier, not that the person at the keyboard now is the owner. Asking for the password again before changes that control recovery of the account stops a borrowed session from becoming a takeover."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A service issues long random API keys to its customers and must check the key sent with each request. How should the keys be kept in the service's database?",
+    "options": [
+      "Encrypted with a key kept in the next column of the same table, for quick checking",
+      "As a hash of each key; the key itself is shown to the customer once, at creation",
+      "As plain text, so that support staff can read a key back to a customer who has lost it",
+      "Base64-encoded, so that a copied database does not show the keys directly"
+    ],
+    "answer": 1,
+    "explanation": "The service only has to recognise a key, so it can hash the key it receives and compare the result. A copied database then holds no working keys; a customer who loses a key is issued a new one."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A login asks for a password and then a 6-digit code from an authenticator app. Each code is accepted only during its own 30 seconds. Password attempts are limited, but the page that checks the code is not, and a script that knows the password sends 400 code guesses a second. What share of the 1,000,000 possible codes can it try during one code's life?",
+    "options": [
+      "0.04%",
+      "12%",
+      "0.0012%",
+      "1.2%"
+    ],
+    "answer": 3,
+    "explanation": "400 guesses a second for 30 seconds is 12,000 guesses, and 12,000/1,000,000 = 1.2%. Repeated over many 30-second periods, a hit becomes likely, so the code check needs its own attempt limit."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A session has a 30-minute idle timeout and a 4-hour absolute timeout. Bongani signs in at 13:00 and sends a request every 10 minutes all afternoon. When must he sign in again?",
+    "options": [
+      "At 17:30",
+      "At 17:00",
+      "Never, as long as he keeps sending requests",
+      "At 13:30"
+    ],
+    "answer": 1,
+    "explanation": "Requests 10 minutes apart never reach the 30-minute idle limit, but the absolute limit ends the session 4 hours after sign-in, at 17:00, however active it is. That limit caps how long a stolen session can be kept alive."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "An API issues signed tokens that last 30 days and are checked by signature alone, with no record kept on the server. The team wants a \"log out of all devices\" button that takes effect at once. Which design achieves it?",
+    "options": [
+      "Have the button change the user's display name, which changes the signature of the old tokens",
+      "Shorten the lifetime written inside the tokens that were already issued to the other devices",
+      "Store a \"tokens valid from\" time for each user, set it to now on logout, and refuse older tokens",
+      "Have the button delete the token from the browser in which it is pressed, and from that browser's history"
+    ],
+    "answer": 2,
+    "explanation": "A token checked by signature alone stays valid until it expires, so the server needs some state to consult. One time value per user is enough: any token issued before it is refused, at the price of one lookup per request."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Forty client programs use one API key, and the team wants to replace it as routine upkeep, with no leak and no outage. The provider lets two keys be valid at once. Which order works?",
+    "options": [
+      "Create the new key, move the clients to it, then revoke the old key once it is unused",
+      "Revoke the old key, create the new key, then move the clients to it one at a time",
+      "Create the new key, revoke the old key at once, then move the clients to the new one",
+      "Move the clients to the new key first, then create that key at the provider"
+    ],
+    "answer": 0,
+    "explanation": "While both keys are valid, clients can change over one at a time without failing. Revoking the old key before every client has moved cuts those clients off."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Mihail's laptop is stolen. It held an SSH private key with no passphrase, and the matching public key is authorised on twelve servers. Which step actually stops the stolen key from working?",
+    "options": [
+      "Adding a passphrase to the backup copy of the private key that Mihail keeps at home",
+      "Removing that public key from the list of authorised keys on all twelve servers",
+      "Changing the password of Mihail's user account on the stolen laptop",
+      "Generating a new host key on each of the twelve servers"
+    ],
+    "answer": 1,
+    "explanation": "A server accepts a private key only while its public half is on the authorised list, so removing it there makes the stolen copy useless. A passphrase on another copy does nothing to the copy the thief holds."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A login service counts failed attempts per IP address and sets the count back to zero whenever any login from that address succeeds. The limit is 5 failures. An attacker has an account of his own on the site. How does he get round the limit against a victim's account?",
+    "options": [
+      "He logs in to his own account 5 times first, after which the password check is skipped",
+      "He cannot: 4 wrong guesses followed by a success still add up to 5 attempts, and he is blocked",
+      "After every 4 wrong guesses he logs in to his own account, which clears the count",
+      "He waits for the victim to log in from the same address, which doubles his allowance"
+    ],
+    "answer": 2,
+    "explanation": "A success on one account says nothing about guesses made against another, yet here it wipes them out. Failures should be counted per target account, and that count cleared only by a successful login to the same account."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A site's \"forgot password\" form answers \"Reset link sent\" when the email belongs to an account, and \"No account uses this email\" when it does not. What is wrong with this?",
+    "options": [
+      "The second answer lets an attacker reset the password of an account that does not exist",
+      "The first answer shows the reset token to whoever is watching the screen",
+      "Anyone can test which email addresses have accounts",
+      "Nothing: telling people about a mistyped email matters more than hiding who has an account"
+    ],
+    "answer": 2,
+    "explanation": "Different answers turn the form into a tool for finding out who is a customer, which helps phishing and password guessing. One neutral answer, such as \"If the address is registered, a link has been sent\", gives nothing away."
+  },
+  {
+    "id": 11,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A reset link stays valid for 24 hours and keeps working after it has been used. Hamid resets his password at 10:00 on a shared office computer. What risk remains for the rest of the day?",
+    "options": [
+      "The old password comes back into force when the link expires at the end of the 24 hours",
+      "None: a link that has been used once is known to the server and is harmless from then on",
+      "Hamid cannot log in with the new password until the 24 hours are over",
+      "Someone who finds the link in the browser history can set the password again"
+    ],
+    "answer": 3,
+    "explanation": "A reset link is a key to the account, and a key that works twice works for whoever finds it second. A token should be cancelled the moment it is used, as well as expiring soon."
+  }
+]

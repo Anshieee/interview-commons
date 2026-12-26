@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Two `short` values are added inside `sizeof`. Where `short` is 2 bytes and `int` is 4 bytes, which pair of numbers appears?\n```c\n#include <stdio.h>\n\nint main(void) {\n    short small = 1, tiny = 2;\n    printf(\"%zu %zu\\n\", sizeof small, sizeof(small + tiny));\n    return 0;\n}\n```",
+    "options": [
+      "`4 4`",
+      "`2 2`",
+      "`2 4`",
+      "`2 8`"
+    ],
+    "answer": 2,
+    "explanation": "In `small + tiny` both `short` values are promoted to `int`, so the expression has type `int` and size 4. `small` on its own is still a 2-byte `short`."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "What does this program print for the two enumeration constants?\n```c\n#include <stdio.h>\n\nenum Level { LOW, MID = 5, HIGH, TOP };\n\nint main(void) {\n    printf(\"%d %d\\n\", LOW, TOP);\n    return 0;\n}\n```",
+    "options": [
+      "`0 6`",
+      "`0 3`",
+      "`1 7`",
+      "`0 7`"
+    ],
+    "answer": 3,
+    "explanation": "The first constant is 0 unless told otherwise. After `MID = 5` each following constant is one more than the one before, so `HIGH` is 6 and `TOP` is 7."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "This loop measures a string by hand. What does the program print?\n```c\n#include <stdio.h>\n\nint main(void) {\n    const char *scan = \"kernel\";\n    int seen = 0;\n    while (*scan++)\n        seen++;\n    printf(\"%d\\n\", seen);\n    return 0;\n}\n```",
+    "options": [
+      "6",
+      "Nothing: the loop never ends",
+      "5",
+      "7"
+    ],
+    "answer": 0,
+    "explanation": "`*scan++` reads the current character and then moves on. Six letters are non-zero, so `seen` reaches 6; the terminator makes the condition false and is not counted."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Which one of the statements listed below fails to compile when placed after these declarations?\n```c\nint first = 1, second = 2;\nconst int *reader = &first;\nint *const fixed = &first;\n```",
+    "options": [
+      "`reader = &second;`",
+      "`first = 7;`",
+      "`*reader = 7;`",
+      "`*fixed = 7;`"
+    ],
+    "answer": 2,
+    "explanation": "`const int *reader` promises not to change the `int` through `reader`, so writing `*reader` is an error, though `reader` itself may be re-pointed. `int *const fixed` is the reverse: the pointer is fixed, the `int` is writable."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Assume `unsigned char` is 8 bits and `int` is 32 bits. What does this program print?\n```c\n#include <stdio.h>\n\nint main(void) {\n    unsigned char high = 200, more = 100;\n    int wide = high + more;\n    unsigned char narrow = high + more;\n    printf(\"%d %d\\n\", wide, narrow);\n    return 0;\n}\n```",
+    "options": [
+      "`300 44`",
+      "`300 255`",
+      "`300 300`",
+      "`44 44`"
+    ],
+    "answer": 0,
+    "explanation": "Both operands are promoted to `int` before the addition, so the sum is 300 with no wrap-around. Storing 300 in an `unsigned char` keeps it modulo 256: 300 - 256 = 44."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A string is handed to a recursive function. What is printed?\n```c\n#include <stdio.h>\n\nvoid unwind(const char *s) {\n    if (*s == '\\0')\n        return;\n    unwind(s + 1);\n    putchar(*s);\n}\n\nint main(void) {\n    unwind(\"stack\");\n    putchar('\\n');\n    return 0;\n}\n```",
+    "options": [
+      "`kcats`",
+      "`stack`",
+      "`kcat`",
+      "`tack`"
+    ],
+    "answer": 0,
+    "explanation": "Each call first recurses on the rest of the string and prints its own character only afterwards. The call for the last letter therefore prints first, and the string comes out reversed."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A pointer into the middle of an array is indexed in both directions. What is printed?\n```c\n#include <stdio.h>\n\nint main(void) {\n    int steps[] = {3, 6, 9, 12, 15};\n    int *mid = &steps[2];\n    printf(\"%d %d\\n\", mid[-2], mid[1]);\n    return 0;\n}\n```",
+    "options": [
+      "`9 12`",
+      "`3 12`",
+      "Nothing reliable: a negative index is always undefined behaviour",
+      "`6 12`"
+    ],
+    "answer": 1,
+    "explanation": "`mid[k]` means `*(mid + k)`. `mid - 2` is `&steps[0]` (3) and `mid + 1` is `&steps[3]` (12); both stay inside the array, so the negative index is fine."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this program print? Look closely at `*slot++`.\n```c\n#include <stdio.h>\n\nint main(void) {\n    int ranks[] = {10, 20, 30};\n    int *slot = ranks;\n    int taken = *slot++;\n    printf(\"%d %d %d\\n\", taken, *slot, ranks[0]);\n    return 0;\n}\n```",
+    "options": [
+      "`20 30 10`",
+      "`10 20 10`",
+      "`20 20 10`",
+      "`10 11 11`"
+    ],
+    "answer": 1,
+    "explanation": "Postfix `++` binds tighter than `*`, so `*slot++` is `*(slot++)`: it reads `ranks[0]` (10) and then moves the pointer. Afterwards `*slot` is 20 and the array is unchanged."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What happens when this code is compiled as C?\n```c\n#include <stdio.h>\n\nstruct Size { int w; int h; };\n\nint main(void) {\n    struct Size one = {2, 3}, two = {2, 3};\n    if (one == two)\n        printf(\"equal\\n\");\n    return 0;\n}\n```",
+    "options": [
+      "It compiles and prints nothing, because the structs are at different addresses",
+      "It compiles and prints `equal` only when the struct has no padding",
+      "It compiles and prints `equal`, comparing member by member",
+      "It is rejected: C has no `==` for whole structs"
+    ],
+    "answer": 3,
+    "explanation": "Structs can be assigned but not compared with `==` or `!=`; the operands must be arithmetic types or pointers. The members have to be compared one by one."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "On a system that uses ASCII, what does this program print?\n```c\n#include <stdio.h>\n\nint main(void) {\n    char grade = 'B';\n    grade += 2;\n    printf(\"%c %d\\n\", grade, grade - 'A');\n    return 0;\n}\n```",
+    "options": [
+      "`D 68`",
+      "`C 2`",
+      "`D 3`",
+      "`B 1`"
+    ],
+    "answer": 2,
+    "explanation": "A `char` is a small integer, and in ASCII the capital letters have consecutive codes. Two steps after `B` is `D`, and `'D' - 'A'` is 3."
+  }
+]

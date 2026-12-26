@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Sipho creates an immutable `DateRange` object and hands the same object to three other modules. What can he rely on?",
+    "options": [
+      "The modules can change it, but only one at a time",
+      "Each module automatically receives its own copy of the object",
+      "The object is deleted as soon as the first module has finished with it",
+      "None of the modules can change it, so it is safe to share without making copies"
+    ],
+    "answer": 3,
+    "explanation": "An immutable object cannot change after it is built, so every holder of a reference sees the same value for ever. That is why such objects can be shared freely, even between threads."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Which list puts Java's four access levels in order from most restrictive to least restrictive?",
+    "options": [
+      "`protected`, `private`, package-private (no modifier), `public`",
+      "`private`, `protected`, package-private (no modifier), `public`",
+      "`private`, package-private (no modifier), `protected`, `public`",
+      "package-private (no modifier), `private`, `protected`, `public`"
+    ],
+    "answer": 2,
+    "explanation": "`private` is visible in one class, package-private in one package, `protected` in the package and in subclasses elsewhere, and `public` everywhere. Each level includes everything the level before it allows."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A `Student` class has the fields `name` and `id` and the methods `enrol(course)`, `averageGrade()`, `renderAsHtmlTable()` and `saveToDatabase()`. Which change raises its cohesion?",
+    "options": [
+      "Merge `Student` with the `Course` class, so that related data sits together",
+      "Move the HTML rendering and the database saving into separate classes that are given a `Student`",
+      "Add a getter and a setter for `name` and for `id`",
+      "Make all four methods static, so that they no longer depend on an object"
+    ],
+    "answer": 1,
+    "explanation": "Enrolment and grades are about being a student; page layout and storage are separate concerns that change for separate reasons. Moving them out leaves a class with one focused purpose."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Judging by who creates the parts and who else can refer to them, which description fits this Python code?\n```python\nclass Page:\n    pass\n\nclass Book:\n    def __init__(self, n):\n        self.pages = [Page() for _ in range(n)]\n\nclass Shelf:\n    def __init__(self, books):\n        self.books = books\n```",
+    "options": [
+      "Both are inheritance, because each class is built on the one before",
+      "`Book` to `Page` is composition; `Shelf` to `Book` is aggregation",
+      "`Book` to `Page` is aggregation; `Shelf` to `Book` is composition",
+      "Both are composition, because both keep their parts in a list"
+    ],
+    "answer": 1,
+    "explanation": "A `Book` makes its own pages and nothing else is given a reference to them, so they live and die with it. A `Shelf` is handed books that were made elsewhere and that the caller can still use, so it only groups them."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Two `Person` objects are given the same `Address` object. What does this Python code print?\n```python\nclass Address:\n    def __init__(self, street):\n        self.street = street\n\nclass Person:\n    def __init__(self, name, address):\n        self.name = name\n        self.address = address\n\nhome = Address(\"Mill Lane\")\nana = Person(\"Ana\", home)\nben = Person(\"Ben\", home)\nana.address.street = \"Bay Road\"\nprint(ben.address.street, ana.address is ben.address)\n```",
+    "options": [
+      "`Bay Road True`",
+      "`Mill Lane False`",
+      "`Bay Road False`",
+      "`Mill Lane True`"
+    ],
+    "answer": 0,
+    "explanation": "Both people hold a reference to one `Address` object; nothing was copied. Changing it through `ana` is therefore visible through `ben`, and `is` confirms the two references are identical."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "In a language with single inheritance, `Invoice` already extends `Document` and `Photo` already extends `Media`. Mei must make both exportable to PDF with the same 200 lines of export logic. Which design shares the logic with the least distortion?",
+    "options": [
+      "Make `Photo` extend `Invoice`, so that it inherits the export method",
+      "Copy the 200 lines into both classes, so that neither depends on anything new",
+      "Make `Media` extend `Document`, so that both classes end up in one tree",
+      "Put the logic in a `PdfExporter` class, and let `Invoice` and `Photo` each hold one and call it"
+    ],
+    "answer": 3,
+    "explanation": "Neither class can take a second parent, and a photo is not an invoice nor media a document, so inheritance would state something false. A shared helper object reuses the code with a simple has-a link."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A `Logger` must write to a file, to the console or to a network socket, and an operator must be able to switch the destination of a logger object that is already running. Which design meets the need?",
+    "options": [
+      "`Logger` gets three static methods, one per destination, and each caller picks one",
+      "`Logger` holds a reference to a `Sink` interface, forwards each message to it, and lets the reference be replaced",
+      "`Logger` extends `File`, `Console` and `Socket` at the same time",
+      "`FileLogger`, `ConsoleLogger` and `SocketLogger` each extend `Logger`"
+    ],
+    "answer": 1,
+    "explanation": "An object cannot change its class after it is created, so subclasses fix the destination for the life of the object. A held `Sink` object can be swapped for another while the logger keeps running."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Every `Employee` object has a field `manager` that refers to another `Employee`, or to nothing for the head of the company. What kind of relationship is this?",
+    "options": [
+      "Inheritance: a manager is a subclass of `Employee`",
+      "A dependency: the manager is used but never stored",
+      "Composition: an employee is a part owned by the manager",
+      "A reflexive association: `Employee` is linked to its own class"
+    ],
+    "answer": 3,
+    "explanation": "The link runs from objects of a class to other objects of the same class, which UML calls a reflexive (self) association. No second class exists to inherit, and an employee is not destroyed with the manager."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Two versions of a `Service` class need a database. In version P the constructor contains `this.db = new SqlDatabase()`. In version Q the constructor is `Service(Database db)`, where `Database` is an interface, and it stores what it is given. Which statement is true?",
+    "options": [
+      "Q is more loosely coupled: it depends only on an interface, so a test can pass in a fake database",
+      "Q is more tightly coupled: its constructor has a parameter",
+      "P is more loosely coupled: it needs nothing from its callers",
+      "They are equally coupled: both end up holding a database object"
+    ],
+    "answer": 0,
+    "explanation": "P names a concrete class and creates it, so it cannot be used with anything else. Q knows only the `Database` interface, and whoever creates the service decides which implementation it gets."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A model says that each `Department` has one or more `Employee`s (1..*) and that each `Employee` belongs to exactly one `Department`. A company has 3 departments and 10 employees. Which situation does the model allow?",
+    "options": [
+      "Departments of 4, 3 and 2 employees, with one employee in no department",
+      "Departments of 4, 4 and 3 employees, with one employee counted in two of them",
+      "Departments of 8, 1 and 1 employees",
+      "Departments of 5, 5 and 0 employees"
+    ],
+    "answer": 2,
+    "explanation": "$8 + 1 + 1 = 10$, every department has at least one employee and every employee has exactly one department. The others break a rule: an empty department, an employee in two departments, an employee in none."
+  }
+]

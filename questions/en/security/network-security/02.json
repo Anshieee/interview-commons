@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "An attacker sends a lone TCP packet with the ACK flag set and source port 443 to an office host that has no connection open to the attacker. The office could be protected by X, a stateless filter with the inbound rule 'allow TCP from source port 443 with ACK set', or by Y, a stateful firewall that allows only connections opened from inside. Which is right?",
+    "options": [
+      "Both X and Y pass the packet",
+      "X passes the packet and Y drops it",
+      "X drops the packet and Y passes it",
+      "Both X and Y drop the packet"
+    ],
+    "answer": 1,
+    "explanation": "The stateless filter judges each packet alone, and this one fits its rule. The stateful firewall finds no entry for such a connection in its table, so it treats the packet as unsolicited and drops it."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "UDP has no handshake and no connections. A stateful firewall allows hosts inside to send DNS queries over UDP to port 53 outside. How does it deal with the answers?",
+    "options": [
+      "It waits for the UDP acknowledgement flag before letting the answer in",
+      "It remembers each query's addresses and ports for a short time and admits a reply that matches",
+      "It converts each query to TCP so that the answer belongs to a connection",
+      "It cannot track UDP, so a permanent rule must allow all inbound UDP from port 53"
+    ],
+    "answer": 1,
+    "explanation": "For UDP the firewall creates a short-lived entry from the outgoing packet and accepts a reply with the mirrored addresses and ports until the entry times out. UDP has no flags or acknowledgements to wait for."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A router keeps flow records: for each conversation, the two addresses and ports, the start time and the number of bytes, but none of the content. Which question can these records answer?",
+    "options": [
+      "Which internal host sent 20 GB to an outside address last night",
+      "Which file names were in the data that left the network",
+      "Which SQL statements a web server sent to its database",
+      "Which password a user typed into an outside site"
+    ],
+    "answer": 0,
+    "explanation": "Flow records hold who talked to whom, when and how much, which is enough to spot a large transfer to an unusual address. Names of files, passwords and queries are content, which flow records do not keep."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A company's firewall stops its servers from opening connections to the internet, apart from a short list of update and payment addresses. What is the main security gain of this outbound filtering?",
+    "options": [
+      "Malware on a server cannot easily reach its controller or send stolen data out",
+      "Attackers on the internet can no longer scan the servers' open ports",
+      "Traffic between the servers and their clients becomes encrypted",
+      "The servers no longer need security patches for their software"
+    ],
+    "answer": 0,
+    "explanation": "Most intrusions need an outbound channel for commands and for carrying data away; blocking unexpected outbound connections cuts that channel and makes the attempt visible in the logs. It does nothing about inbound scans, encryption or patching."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Dmitri's home laptop has malware on it. He connects to his company's VPN with his correct password and code. What does the VPN do about the malware?",
+    "options": [
+      "It hides the laptop from the malware's controller, so the malware stops working",
+      "Nothing: the tunnel gives the infected laptop the same reach into the company network as Dmitri has",
+      "It blocks the malware, because malware is unable to send packets through a tunnel",
+      "It removes the malware, because everything that enters the tunnel is encrypted first"
+    ],
+    "answer": 1,
+    "explanation": "A VPN authenticates the user and encrypts the path; it does not check what is running on the device. An infected laptop becomes a host inside the network, which is why device health checks and limited access for VPN users matter."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A company turns off split tunnelling in the VPN client on its staff laptops. What changes for a laptop connected from home?",
+    "options": [
+      "Its traffic is divided between two VPN servers to balance the load",
+      "Only traffic for the company's servers goes through the tunnel; the rest goes straight out",
+      "Its tunnel is no longer encrypted, which makes browsing faster",
+      "All of its traffic, including ordinary web browsing, now goes through the company's network"
+    ],
+    "answer": 3,
+    "explanation": "With split tunnelling only company-bound traffic uses the tunnel. Turning it off sends everything through the company's network, where its filtering and logging apply, at the cost of extra load and delay."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "To get rid of a certificate error, a developer turns off certificate verification in a script that calls an API over HTTPS. What protection does the connection still have?",
+    "options": [
+      "It has no encryption at all, because TLS falls back to plain HTTP when verification is off",
+      "It is protected against an attacker in the middle, but not against someone who only listens",
+      "It is encrypted against someone who only listens, but an attacker in the middle can pose as the API unnoticed",
+      "It is fully protected, because the traffic is still encrypted with TLS from end to end"
+    ],
+    "answer": 2,
+    "explanation": "Without verification the client accepts any certificate, so it still encrypts, but possibly to the attacker's key. A passive listener learns nothing, while an active attacker can sit in the middle and read or change everything."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A firewall's rule list allows TCP to ports 80 and 443 and says nothing else. The firewall follows the usual 'default deny' policy. What happens to a packet sent to port 8443?",
+    "options": [
+      "It is dropped, because no rule allows it",
+      "It is allowed, because no rule denies it",
+      "It is sent on to port 443, the nearest allowed port",
+      "It is held until an administrator approves it"
+    ],
+    "answer": 0,
+    "explanation": "Under default deny, whatever is not explicitly allowed is refused, so a packet that matches no allow rule is dropped."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Leilani types `pay.example.org` into her browser. The server answers with a certificate that is in date and signed by a trusted certificate authority, but issued for `shop.example.net`. What does the browser do?",
+    "options": [
+      "It asks the server to change its name to match the certificate",
+      "It connects normally, because a trusted authority signed the certificate",
+      "It connects normally, but leaves the traffic unencrypted",
+      "It shows a warning, because the certificate does not cover the name she asked for"
+    ],
+    "answer": 3,
+    "explanation": "A valid certificate proves control of the names written in it and nothing else. If the requested name is not among them, anyone holding any valid certificate could be answering, so the browser warns."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "An attacker poisons a resolver's cache so that `shop.example.com` points to the attacker's own server. A user of that resolver opens `https://shop.example.com`. What happens?",
+    "options": [
+      "The attacker's server receives the user's saved password before TLS has started",
+      "The page loads normally from the attacker's server, with a padlock in the address bar",
+      "The browser shows a certificate error, because the attacker's server has no valid certificate for that name",
+      "The browser notices the wrong IP address and looks the name up again elsewhere"
+    ],
+    "answer": 2,
+    "explanation": "DNS only decides where the connection goes. TLS then demands a certificate for shop.example.com signed by a trusted authority together with its private key, which the attacker lacks, so the handshake fails with a warning."
+  }
+]

@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "`product` should multiply together all the numbers in a list, so `product([2, 3, 4])` should be 24.\n```python\ndef product(values):\n    result = 0\n    for v in values:\n        result *= v\n    return result\n```\nWhich change makes it correct?",
+    "options": [
+      "Change `result = 0` to `result = 1`",
+      "Change `result *= v` to `result += v`",
+      "Change `result *= v` to `result = v`",
+      "Change `return result` to `return result + 1`"
+    ],
+    "answer": 0,
+    "explanation": "Anything multiplied by 0 stays 0, so the running product must start at 1, the value that leaves a product unchanged. Then 1 × 2 × 3 × 4 = 24."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "`minMax` should return the smallest and the largest number of an array as a two-item array.\n```js\nfunction minMax(nums) {\n  return\n    [Math.min(...nums), Math.max(...nums)];\n}\n```\nWhat does `minMax([3, 8, 1])` return?",
+    "options": [
+      "`undefined`",
+      "`[1, 8]`",
+      "`[8, 1]`",
+      "Nothing: the code is rejected with a `SyntaxError`"
+    ],
+    "answer": 0,
+    "explanation": "A line break straight after `return` ends the statement there, so the function returns `undefined` and the array on the next line is never reached. Starting the array on the same line as `return` gives `[1, 8]`."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "`clean_name` should remove the spaces around a name and capitalise each word, so `'  mei lin '` becomes `'Mei Lin'`. As written it returns `'  Mei Lin '`.\n```python\ndef clean_name(raw):\n    name = raw\n    name.strip()\n    name = name.title()\n    return name\n```\nWhich line is the faulty one?",
+    "options": [
+      "`name = name.title()`",
+      "`return name`",
+      "`name.strip()`",
+      "`name = raw`"
+    ],
+    "answer": 2,
+    "explanation": "Strings cannot be changed in place: `name.strip()` builds a new string and leaves `name` as it was, so the result is thrown away and the spaces stay. The line should read `name = name.strip()`."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "`reverse` should return its text backwards, so `'code'` should become `'edoc'`. As written it returns `'edo'`.\n```python\ndef reverse(text):\n    out = ''\n    for i in range(len(text) - 1, 0, -1):\n        out += text[i]\n    return out\n```\nWhich line holds the bug?",
+    "options": [
+      "`out = ''`",
+      "`for i in range(len(text) - 1, 0, -1):`",
+      "`return out`",
+      "`out += text[i]`"
+    ],
+    "answer": 1,
+    "explanation": "A range stops before its end value, so with an end of 0 the loop never reaches index 0 and the first character is dropped. The end must be -1: `range(len(text) - 1, -1, -1)`."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "`midpoint` should return the number halfway between `a` and `b`.\n```python\ndef midpoint(a, b):\n    return a + b / 2\n```\nWhat does `midpoint(4, 10)` return?",
+    "options": [
+      "`7.0`",
+      "`3.0`",
+      "`14.0`",
+      "`9.0`"
+    ],
+    "answer": 3,
+    "explanation": "Division binds tighter than addition, so the code computes 4 + (10 / 2) = 9.0. Brackets are needed: `(a + b) / 2` gives 7.0."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "`sum_to(n)` should add up the whole numbers from 1 to `n`, with `n` itself included.\n```python\ndef sum_to(n):\n    total = 0\n    for i in range(1, n):\n        total += i\n    return total\n```\nWhat does `sum_to(6)` return as the code stands?",
+    "options": [
+      "`6`",
+      "`15`",
+      "`21`",
+      "`10`"
+    ],
+    "answer": 1,
+    "explanation": "`range(1, n)` stops at `n - 1`, so the loop adds 1 + 2 + 3 + 4 + 5 = 15 and leaves out 6. `range(1, n + 1)` gives the intended 21."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "`gcd` should return the greatest common divisor of two positive whole numbers by Euclid's method.\n```python\ndef gcd(a, b):\n    while b != 0:\n        a = b\n        b = a % b\n    return a\n```\nWhat does `gcd(12, 18)` return?",
+    "options": [
+      "`12`",
+      "`18`",
+      "`6`",
+      "`0`"
+    ],
+    "answer": 1,
+    "explanation": "After `a = b`, the next line works out `a % b` with the new `a`, which is 18 % 18 = 0, so the loop ends at once and 18 is returned. Updating both together, `a, b = b, a % b`, gives 6."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "`make_scalers` should return three functions that multiply their argument by 1, by 2 and by 3 in turn.\n```python\ndef make_scalers():\n    scalers = []\n    for k in range(1, 4):\n        scalers.append(lambda x: x * k)\n    return scalers\n```\nWhat is the value of `[f(10) for f in make_scalers()]`?",
+    "options": [
+      "`[30, 30, 30]`",
+      "`[0, 10, 20]`",
+      "`[10, 10, 10]`",
+      "`[10, 20, 30]`"
+    ],
+    "answer": 0,
+    "explanation": "Each lambda looks `k` up when it is called, not when it is made, and by then the loop has left `k` at 3, so all three multiply by 3. Binding the value with a default, `lambda x, k=k: x * k`, gives `[10, 20, 30]`."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "`largest` should return the biggest number in a non-empty list.\n```python\ndef largest(values):\n    best = 0\n    for v in values:\n        if v > best:\n            best = v\n    return best\n```\nWhich call returns a wrong result?",
+    "options": [
+      "`largest([-1, 6, -2])`",
+      "`largest([0, 7, 7])`",
+      "`largest([-8, -3, -5])`",
+      "`largest([4, 9, 2])`"
+    ],
+    "answer": 2,
+    "explanation": "`best` starts at 0, so in a list holding only negative numbers nothing beats it and 0 comes back instead of -3. Starting from `values[0]` fixes it; in the other calls the true maximum is 0 or more, so the bad start does no harm."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A version is a string such as `'2.10'`: a major and a minor number joined by a dot. `is_newer(a, b)` should say whether version `a` is later than version `b`, comparing the parts as numbers.\n```python\ndef is_newer(a, b):\n    return a > b\n```\nWhich replacement for the `return` line makes it correct?",
+    "options": [
+      "`return len(a) > len(b)`",
+      "`return a.split('.') > b.split('.')`",
+      "`return float(a) > float(b)`",
+      "`return [int(p) for p in a.split('.')] > [int(p) for p in b.split('.')]`"
+    ],
+    "answer": 3,
+    "explanation": "Strings are compared character by character, so `'2.10' > '2.9'` is false because `'1'` comes before `'9'`. Splitting on the dot and comparing lists of integers compares 10 with 9 as numbers; `float` fails because 2.10 is just 2.1."
+  }
+]

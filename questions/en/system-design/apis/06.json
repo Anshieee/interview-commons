@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "An API is healthy, but the database behind it is down for a planned ten-minute upgrade. Which response tells clients most accurately what to do?",
+    "options": [
+      "429 Too Many Requests with a `Retry-After` header",
+      "503 Service Unavailable with a `Retry-After` header",
+      "404 Not Found with a `Retry-After` header",
+      "400 Bad Request with an error message"
+    ],
+    "answer": 1,
+    "explanation": "503 says the server cannot handle requests for the moment, and `Retry-After` says when to try again. 429 would blame the client's own request rate, and 400 or 404 would suggest the request was wrong."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A client polls for changes every 60 seconds. If changes happen at random moments, how long after a change does the client learn of it, on average and at worst?",
+    "options": [
+      "60 seconds on average, 120 seconds at worst",
+      "60 seconds on average, 60 seconds at worst",
+      "30 seconds on average, 60 seconds at worst",
+      "1 second on average, 30 seconds at worst"
+    ],
+    "answer": 2,
+    "explanation": "A change is equally likely to fall anywhere between two polls, so the wait until the next poll averages half the interval, 30 seconds, and is longest, 60 seconds, for a change just after a poll."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A mobile app holds a valid OAuth access token whose only scope is `photos:read`. It calls `DELETE /photos/9`. What should the API do?",
+    "options": [
+      "Refuse with 403, because the token does not grant permission to delete",
+      "Delete the photo, but only after asking the app for the user's password",
+      "Refuse with 401, because the token is forged",
+      "Delete the photo, because the token is valid"
+    ],
+    "answer": 0,
+    "explanation": "The token is genuine, so authentication passes, but its scope covers reading only. A token with insufficient scope is an authorisation failure, reported as 403."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Any logged-in customer can read another customer's invoice by changing the number in `GET /invoices/501`. Logging in itself works correctly. What is missing?",
+    "options": [
+      "An authorisation check that the invoice belongs to the caller",
+      "A stronger password policy at login",
+      "A second authentication factor",
+      "Encryption of the invoice number in transit"
+    ],
+    "answer": 0,
+    "explanation": "The service knows who the caller is, so authentication is fine. It never checks whether that caller may see this particular invoice, which is an authorisation check on the object."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Version 1 of an API will be switched off on a fixed date. Which HTTP response header was defined to announce the date after which a resource is expected to stop responding?",
+    "options": [
+      "`Retry-After`",
+      "`Last-Modified`",
+      "`Expires`",
+      "`Sunset`"
+    ],
+    "answer": 3,
+    "explanation": "The `Sunset` header carries the date after which the resource is likely to be unavailable. `Expires` is about cache freshness and `Retry-After` about when to repeat a request."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Tomas wants a limiter that lets a client that has been idle fire a short burst of requests at once, yet holds the long-run average to a set rate. Which algorithm is built for exactly this?",
+    "options": [
+      "Exponential backoff",
+      "Round robin",
+      "Token bucket",
+      "Leaky bucket used as a queue"
+    ],
+    "answer": 2,
+    "explanation": "Unused tokens pile up to the bucket's capacity and can be spent together as a burst, while the refill rate fixes the average. A leaky bucket instead smooths output to a constant rate."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A task list is sorted oldest first and paged with `limit=10` and an offset. A script reads the first page (tasks 1 to 10), deletes 4 of those tasks, and then requests offset 10. Which tasks does it never see?",
+    "options": [
+      "The original tasks 15 to 18",
+      "The original tasks 11 to 14",
+      "The original tasks 7 to 10",
+      "None: an offset is not affected by deletions"
+    ],
+    "answer": 1,
+    "explanation": "After 4 deletions only 6 of the first ten remain, so the original tasks 11 to 14 move up to positions 7 to 10. Offset 10 starts at position 11, which is the original task 15, so 11 to 14 are skipped."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Aiko is adding an endpoint that returns every invoice held by a billing service. Which request line follows the usual REST naming convention?",
+    "options": [
+      "`GET /invoice/fetchAll`",
+      "`GET /getInvoices`",
+      "`POST /invoices/list`",
+      "`GET /invoices`"
+    ],
+    "answer": 3,
+    "explanation": "REST names a collection with a plural noun and lets the HTTP method carry the verb, so reading the collection is GET on `/invoices`."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "With 'full jitter', the wait before retry number n is a random time spread evenly between 0 and the base multiplied by 2 to the power (n − 1). The base is 100 ms. What is the average wait before the fourth retry?",
+    "options": [
+      "200 ms",
+      "1,600 ms",
+      "800 ms",
+      "400 ms"
+    ],
+    "answer": 3,
+    "explanation": "For n = 4 the upper bound is 100 × 2 × 2 × 2 = 800 ms. A time spread evenly between 0 and 800 ms averages 800 / 2 = 400 ms."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A GraphQL query asks for 50 authors and, for each author, the list of their books. The resolvers are naive: one database query fetches the authors, and the `books` resolver runs one query per author. How many database queries does the request cause, and what is the usual cure?",
+    "options": [
+      "2,500; return fewer authors per page",
+      "51; batch the per-author lookups into a single query",
+      "2; no cure is needed",
+      "50; add an index on the authors table"
+    ],
+    "answer": 1,
+    "explanation": "One query for the authors plus one per author is 1 + 50 = 51, the N+1 problem. A batching loader collects the 50 author ids and fetches all their books in one query."
+  }
+]

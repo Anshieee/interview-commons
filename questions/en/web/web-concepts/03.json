@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Amara is building an internal sales dashboard. It sits behind a login, needs no search-engine visibility, and people stay on it for hours filtering charts. Which rendering approach fits best?",
+    "options": [
+      "Client-side rendering as a single-page app that calls an API",
+      "Server-side rendering with a full page reload for each filter change",
+      "Static generation of a page for every possible filter combination",
+      "Static generation of one page per user, rebuilt whenever any figure changes"
+    ],
+    "answer": 0,
+    "explanation": "With no need for search engines and long, highly interactive sessions, the cost of loading the app once is repaid by instant updates afterwards. Private, ever-changing data cannot be built ahead of time."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A marketplace's listing pages must appear in search results, load quickly on a first visit, and show prices and stock that change every few minutes across millions of listings. Which approach fits best?",
+    "options": [
+      "Static generation of every listing in one build each night",
+      "Client-side rendering only, with the listing fetched after the script loads",
+      "Server-side rendering on request, with short-lived caching of the HTML",
+      "Static generation, rebuilding the whole site after each price change"
+    ],
+    "answer": 2,
+    "explanation": "Rendering on request gives crawlers and first-time visitors complete, current HTML, and a short cache keeps the server load down. A nightly build shows old prices, and full rebuilds of millions of pages cannot keep up."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A file is sent with `Cache-Control: max-age=300` and an ETag, and a browser stores it at 12:00. The file never changes, and each 304 reply repeats the same header, which starts a new 300 seconds of freshness. The page needs the file at 12:02, 12:04, 12:06 and 12:07. How many of these four uses are served without contacting the server?",
+    "options": [
+      "3",
+      "2",
+      "1",
+      "4"
+    ],
+    "answer": 0,
+    "explanation": "At 12:02 and 12:04 the copy is under 300 seconds old and is reused. At 12:06 it is 360 seconds old, so it is revalidated and gets a 304. At 12:07 it is fresh again, so three uses need no request."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "What does a persistent (keep-alive) HTTP connection save?",
+    "options": [
+      "A new TCP and TLS handshake for each request, because several requests reuse one connection",
+      "The request headers of every request after the first",
+      "The status line of every response after the first",
+      "The DNS lookups for other sites that the page links to"
+    ],
+    "answer": 0,
+    "explanation": "Keeping the connection open lets later requests travel over it without setting up TCP and TLS again. Every request and response still carries its own headers and status."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A server compresses a page with Brotli for browsers that accept it and adds `Vary: Accept-Encoding`. What does that header make a shared cache do?",
+    "options": [
+      "Refuse to store the response at all",
+      "Compress its stored copy again in each client's preferred format",
+      "Decompress the body before passing it to any client",
+      "Keep separate stored copies for requests whose `Accept-Encoding` differs"
+    ],
+    "answer": 3,
+    "explanation": "`Vary` adds the named request header to the cache key, so a client that cannot decode Brotli is never handed the copy stored for one that can."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A response carries `Cache-Control: public, max-age=60, s-maxage=600`. For how long is it fresh in a CDN and in a visitor's browser?",
+    "options": [
+      "60 seconds in the CDN, 600 seconds in the browser",
+      "600 seconds in the CDN, 60 seconds in the browser",
+      "60 seconds in both, since the smaller value always wins",
+      "660 seconds in both"
+    ],
+    "answer": 1,
+    "explanation": "`s-maxage` replaces `max-age` for shared caches only. The CDN therefore uses 600 seconds, and the browser, a private cache, uses 60."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A lab test on a fast office laptop rates a page as quick, yet many real visitors on budget phones and mobile networks find it slow. Which data shows what those visitors experience?",
+    "options": [
+      "The server's CPU usage graph",
+      "The size of the HTML file in the build output",
+      "A second lab run on the same laptop with the cache cleared",
+      "Field data collected from real users' page loads"
+    ],
+    "answer": 3,
+    "explanation": "A lab test measures one device and one network under fixed conditions. Field data, gathered from actual visits, reflects the spread of real devices and connections."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A page can be rendered two ways. Client-side: the HTML shell arrives at 200 ms, then the script downloads (1,200 ms) and runs (600 ms), then the data is fetched (500 ms) and the content appears. Server-side: the server first loads the data (500 ms) and renders (100 ms), so HTML holding the content arrives at 800 ms and is shown at once. How much earlier does the content appear with server-side rendering?",
+    "options": [
+      "600 ms",
+      "2,300 ms",
+      "1,700 ms",
+      "1,100 ms"
+    ],
+    "answer": 2,
+    "explanation": "Client-side, the content appears at 200 + 1200 + 600 + 500 = 2,500 ms. Server-side it appears at 800 ms, which is 2500 - 800 = 1,700 ms earlier."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "One element has `display: none` and another has `visibility: hidden`. How do they differ when the page is rendered?",
+    "options": [
+      "Both keep their space, but `display: none` also removes the element from the DOM",
+      "Both are left out of the render tree and take no space",
+      "The `display: none` element is left out of the render tree and takes no space, while the hidden one keeps its space",
+      "The `visibility: hidden` element takes no space, while the `display: none` element leaves an empty gap"
+    ],
+    "answer": 2,
+    "explanation": "`display: none` removes the element's box, so it is neither laid out nor painted. `visibility: hidden` lays the box out as usual and merely does not paint it. Both elements remain in the DOM."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A browser's stored copy of a page has `ETag: \"a1b2\"` and has gone stale, so the browser revalidates it. On the server the page has changed, and its ETag is now `\"c3d4\"`. What does the server send back?",
+    "options": [
+      "404 Not Found, because the old version no longer exists",
+      "200 with the new body and the new ETag",
+      "412 Precondition Failed with no body",
+      "304 Not Modified with no body"
+    ],
+    "answer": 1,
+    "explanation": "The ETag sent in `If-None-Match` matches nothing current, so the request is handled as an ordinary GET: the full new page with status 200. A 304 is sent only when the ETag still matches."
+  }
+]

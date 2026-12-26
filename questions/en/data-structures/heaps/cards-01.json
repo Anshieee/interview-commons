@@ -1,0 +1,100 @@
+[
+  {
+    "id": 1,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "Dijkstra's algorithm needs to lower a vertex's distance that is already in the priority queue, but a binary heap has no fast way to find that entry. How is this handled in practice?",
+    "explanation": "A binary heap is ordered only from parent to child, so finding a particular vertex inside it takes O(n). One option is an indexed heap that keeps a map from vertex to its position in the heap, so decrease-key can locate the entry and sift it up in O(log n). The more common and simpler option is lazy deletion: whenever a shorter distance is found, just push a new pair of distance and vertex, and leave the old one in the heap. When a pair is popped, compare it with the best known distance and skip it if it is stale. The heap can then hold up to E entries instead of V, but since log E is at most 2 log V, the running time stays O(E log V)."
+  },
+  {
+    "id": 2,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "How does heapsort work, and how does it compare with quicksort and merge sort?",
+    "explanation": "Heapsort first turns the array into a max-heap in O(n), then repeatedly swaps the root, which is the largest element, with the last element of the heap, shrinks the heap by one and sifts the new root down. Each removal costs O(log n), so the total is O(n log n) in every case and it sorts in place with O(1) extra space. It is not stable, and in practice it is usually slower than quicksort because its jumps around the array are unfriendly to the cache. Merge sort is also O(n log n) in every case and is stable, but on arrays it needs O(n) extra space, which heapsort avoids. Heapsort is valued as a guaranteed worst-case fallback, for example inside introsort."
+  },
+  {
+    "id": 3,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "How would you find the k largest elements in a large array, and how do the options compare?",
+    "explanation": "The simplest way is to sort the array and take the last k, which costs O(n log n). A better way keeps a min-heap of size k: for each element, if the heap has fewer than k items or the element is larger than the heap's minimum, I push it and pop the minimum when the size exceeds k. That costs O(n log k) time and O(k) space, which is much better when k is small, and it also works on a stream. Quickselect can find the k-th largest in O(n) average time, but its worst case is quadratic and it reorders the array. I would mention which one I pick based on whether k is small, whether the data streams in, and whether the input may be modified."
+  },
+  {
+    "id": 4,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "When would you choose a heap over a sorted array?",
+    "explanation": "Choose a heap when items keep arriving and you mostly need the smallest or largest one. A heap inserts and removes the top in O(log n), while keeping an array sorted costs O(n) per insertion because elements have to shift. A sorted array is better when the data is mostly fixed and you need more than the top: binary search for any value, the k-th element directly by index, or listing items in order. For example, a task scheduler that constantly adds jobs and pulls the most urgent one suits a heap, while a fixed price list searched many times suits a sorted array."
+  },
+  {
+    "id": 5,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "Your in-memory cache gives every key a time-to-live. Scanning all keys every second to remove expired ones takes too long once the cache holds millions of keys. How else can expiry be handled?",
+    "explanation": "A full scan costs O(n) every second, even when almost nothing has expired. One option is a min-heap ordered by expiry time: the cleaner pops entries only while the top one has expired, so the work is proportional to what actually expires, at O(log n) each. When a key's time-to-live is refreshed, the old heap entry becomes stale, so you store the expiry time in it and ignore entries that no longer match the key's current expiry. Another option is lazy expiry: check the time when a key is read and delete it then, plus a small background job that samples a few random keys, which is roughly how Redis works. Lazy expiry is very cheap but lets unread expired keys use memory for a while, so many systems combine both."
+  },
+  {
+    "id": 6,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Every element of an array is at most k positions away from where it belongs in sorted order. How would you sort it faster than O(n log n)?",
+    "explanation": "The smallest element must be among the first k + 1 elements, so put those into a min-heap. Pop the minimum into the next output position, then push the next element from the array, and repeat until the array and the heap are empty. The heap never holds more than k + 1 items, so each operation costs O(log k), giving O(n log k) in total with O(k) extra space. When k is small compared with n, for example data that is almost in order like timestamps from slightly delayed sensors, this is much faster than a full sort. Insertion sort also handles this case in O(n times k), which is fine only for very small k."
+  },
+  {
+    "id": 7,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "A job scheduler keeps pending jobs in a list sorted by run time and inserts each new job at its correct position. With 100,000 pending jobs it has become slow. What would you change?",
+    "explanation": "Finding the position with binary search is cheap, but inserting into the middle of an array shifts every later element, so each insert costs O(n) and n inserts cost O(n squared). The scheduler only ever needs the job with the earliest run time, so a min-heap fits better: insert and remove-minimum are both O(log n). You give up having the whole list in sorted order, but the scheduler never needed that. If jobs can also be cancelled, the usual trick is to mark them as cancelled and skip them when they reach the top of the heap, instead of searching for them inside it."
+  },
+  {
+    "id": 8,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "What is a d-ary heap, and when can a 4-ary heap beat a binary heap?",
+    "explanation": "A d-ary heap is like a binary heap stored in an array, but each node has d children, found at positions d times i plus 1 up to d times i plus d. Its height is about log base d of n, so sifting an element up, which happens on insert and decrease-key, crosses fewer levels than in a binary heap. Sifting down, used by remove-minimum, must compare all d children at each level, so it costs about d times log base d of n comparisons. A 4-ary heap often wins in practice because its four children usually sit in the same cache line and the tree has half as many levels, so there are fewer cache misses. It suits workloads with many inserts or decrease-keys and fewer removals, such as Dijkstra's algorithm on a dense graph."
+  },
+  {
+    "id": 9,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "Explain to a junior developer why printing a Java PriorityQueue does not show the elements in sorted order.",
+    "explanation": "A priority queue is usually a binary heap stored in an array, and a heap only promises that every parent is smaller than or equal to its children; it says nothing about the order of siblings or of different branches. The toString method and the iterator simply walk that array from the start. For example, if you add 3, then 1, then 2, the 1 moves up to the root and the array becomes 1, 3, 2, so printing shows [1, 3, 2]. What the heap does guarantee is that the smallest element is always at the front, so calling poll repeatedly gives the elements in sorted order, at O(log n) per call. If you need the whole contents sorted, poll everything or copy the elements into a list and sort it."
+  },
+  {
+    "id": 10,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "Building a heap by inserting n items one at a time costs O(n log n). Why does bottom-up heapify build one in O(n)?",
+    "explanation": "Bottom-up heapify treats the array as a complete tree and calls sift-down on every non-leaf node, starting from the last one and moving back to the root. The cost of sifting a node down is at most its height, and most nodes are near the bottom: about half are leaves needing no work, a quarter can move down one level, an eighth two levels, and so on. Adding these up gives a series bounded by a constant times n, so the total is O(n). Only the few nodes near the top can move O(log n) levels. This is why heap sort and priority-queue construction start with heapify rather than repeated insertion."
+  },
+  {
+    "id": 11,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "Numbers arrive one by one in a stream. How would you report the median at any moment?",
+    "explanation": "Keep two heaps: a max-heap holding the smaller half of the numbers and a min-heap holding the larger half. Each new number goes into the correct heap, and then the heaps are rebalanced so their sizes never differ by more than one. The median is the top of the larger heap, or the average of the two tops when the sizes are equal. Each insertion costs O(log n) and reading the median is O(1), which is far better than sorting the data again after every new number. A common bug is forgetting to move a top element across after an insert, which lets one heap grow too large and gives a wrong median."
+  },
+  {
+    "id": 12,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "Explain to a junior how two heaps can maintain the median of a stream of numbers.",
+    "explanation": "You keep a max-heap holding the smaller half of the numbers and a min-heap holding the larger half, and you keep their sizes equal or let the max-heap have one extra. When a new number arrives you push it into the correct heap by comparing it with the top of the max-heap, and then move the top of one heap to the other if the max-heap now has two more elements than the min-heap, or fewer elements than it. The median is then either the top of the max-heap or the average of both tops, which you read in O(1). For example after 5, 2, 8 the max-heap holds 5 and 2 and the min-heap holds 8, so the median is 5. Each insertion costs O(log n), compared with O(n) if you kept a sorted list and inserted into the middle."
+  },
+  {
+    "id": 13,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "A task queue must always give the most urgent task first but also let users cancel any waiting task. Would you use a binary heap or a balanced search tree such as Java's TreeSet?",
+    "explanation": "A binary heap gives insert and remove-the-minimum in O(log n), but it cannot find an arbitrary task quickly, so cancelling one means an O(n) search unless you keep an extra map from task to heap position. A common shortcut is lazy deletion: mark the task as cancelled and simply skip it when it reaches the top, which costs memory for dead entries until they are popped. A balanced tree supports insert, delete of any task and find-minimum all in O(log n), and it can also list the next few tasks in order, but it uses more memory per item and has larger constant factors. I would pick the heap with lazy deletion when cancellations are rare, and the tree when they are frequent or when ordered listing is needed. With a TreeSet I would also break ties by task ID, because two tasks that compare as equal would otherwise be treated as the same element."
+  },
+  {
+    "id": 14,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "How would you merge k sorted lists into one sorted list efficiently?",
+    "explanation": "Put the first element of each list into a min-heap, along with which list it came from. Repeatedly remove the smallest element, append it to the output, and push the next element from the same list. The heap never holds more than k items, so each step costs O(log k) and the whole merge costs O(n log k) for n elements in total. Merging the lists one after another would cost O(n times k), and pairwise merging in rounds is another way to reach O(n log k)."
+  }
+]

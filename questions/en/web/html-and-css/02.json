@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "At which of these viewport widths is `.promo` still shown?\n```css\n@media (max-width: 400px), (min-width: 1000px) {\n  .promo { display: none; }\n}\n```",
+    "options": [
+      "300px",
+      "400px",
+      "700px",
+      "1200px"
+    ],
+    "answer": 2,
+    "explanation": "A comma in a media query means 'or': the rule applies up to 400px and from 1000px. Only 700px lies between the two ranges."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Chidi presses Go without changing anything. Which address is requested?\n```html\n<form action=\"/find\" method=\"get\">\n  <input type=\"text\" name=\"q\" value=\"tea\">\n  <input type=\"text\" id=\"page\" value=\"2\">\n  <input type=\"checkbox\" name=\"hot\" value=\"yes\">\n  <button>Go</button>\n</form>\n```",
+    "options": [
+      "`/find?q=tea`",
+      "`/find?q=tea&hot=`",
+      "`/find?q=tea&page=2&hot=no`",
+      "`/find?q=tea&page=2`"
+    ],
+    "answer": 0,
+    "explanation": "Only controls with a `name` are sent, so the second field, which has just an `id`, is left out. A checkbox that is not ticked sends nothing at all."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Where do the pink box and the word 'Hi' end up?\n```html\n<div class=\"wrap\">\n  <div class=\"box\">Hi</div>\n</div>\n```\n```css\n.wrap { width: 600px; text-align: center; }\n.box { width: 200px; background: pink; }\n```",
+    "options": [
+      "The box is centred in `.wrap`, and 'Hi' is centred in the box",
+      "The box stays at the left of `.wrap`, and 'Hi' is centred inside the box",
+      "Neither moves, because `text-align` is not inherited",
+      "The box is centred in `.wrap`, and 'Hi' is at the left of the box"
+    ],
+    "answer": 1,
+    "explanation": "`text-align` positions inline content inside a block, and it is inherited, so the text in `.box` is centred. It does not move block boxes: that would take `margin: 0 auto` on `.box`."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Where does C end up?\n```html\n<div class=\"g\">\n  <div class=\"a\">A</div>\n  <div class=\"b\">B</div>\n  <div class=\"c\">C</div>\n</div>\n```\n```css\n.g { display: grid; grid-template-columns: repeat(3, 100px); }\n.a, .b { grid-column: span 2; }\n```",
+    "options": [
+      "Row 1, column 3",
+      "Row 2, column 3",
+      "Row 2, column 1",
+      "Row 3, column 1"
+    ],
+    "answer": 1,
+    "explanation": "A takes columns 1 and 2 of row 1. B needs two columns, so it moves to row 2, columns 1 and 2, and C follows it into row 2, column 3. Automatic placement does not go back to fill the hole in row 1 unless `grid-auto-flow: dense` is set."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "How does 'Text' look?\n```html\n<div class=\"veil\"><p class=\"solid\">Text</p></div>\n```\n```css\n.veil { opacity: 0.5; }\n.solid { opacity: 1; }\n```",
+    "options": [
+      "Half transparent: `.veil` is drawn at 50% as a whole, its children included",
+      "Fully opaque: the child's own value overrides the parent's",
+      "A little see-through: the two values are averaged to 0.75",
+      "Fully opaque: `opacity` never affects text"
+    ],
+    "answer": 0,
+    "explanation": "`opacity` is not inherited, so the paragraph's own value is 1. But the parent and everything in it are painted together and then faded to 50%, and a child cannot undo that."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does `role=\"button\"` add here for someone using a keyboard or a screen reader?\n```html\n<div role=\"button\" onclick=\"save()\">Save</div>\n```",
+    "options": [
+      "Focus with the Tab key, but no activation by keys",
+      "Everything a real `<button>` has",
+      "Only the announcement 'button': Tab still skips it, and Enter and Space do nothing",
+      "Nothing, because roles are ignored on a `<div>`"
+    ],
+    "answer": 2,
+    "explanation": "A role changes only what assistive technology is told. Focus and key handling would have to be added by hand with `tabindex=\"0\"` and key handlers, which is why a real `<button>` is the better choice."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Which of these properties is NOT passed from a parent element to its children by default?",
+    "options": [
+      "`border`",
+      "`line-height`",
+      "`color`",
+      "`font-family`"
+    ],
+    "answer": 0,
+    "explanation": "Text properties such as `color`, `font-family` and `line-height` are inherited. Box properties such as `border`, `margin` and `padding` are not, or every nested element would draw its own border."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Which of these values, typed into the field, passes the browser's built-in validation?\n```html\n<input type=\"number\" min=\"0\" max=\"10\" step=\"5\">\n```",
+    "options": [
+      "2.5",
+      "7",
+      "15",
+      "5"
+    ],
+    "answer": 3,
+    "explanation": "Valid values start at `min` and go up in steps of 5 without passing `max`: 0, 5 and 10. So 7 and 2.5 fall between steps and 15 is over the maximum."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "How wide is `.a`?\n```html\n<div class=\"pair\"><div class=\"a\"></div><div class=\"b\"></div></div>\n```\n```css\n.pair { display: flex; width: 600px; }\n.a { width: 100px; flex: 1; }\n.b { width: 300px; flex: 1; }\n```",
+    "options": [
+      "200px",
+      "150px",
+      "300px",
+      "100px"
+    ],
+    "answer": 2,
+    "explanation": "`flex: 1` means `flex: 1 1 0%`: the basis is zero, so the widths are set aside and the whole 600px is shared equally, 300px each. `flex: auto` would have started from 100px and 300px and given 200px and 400px."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Which element is meant for the block of a site's main links, such as Home, Products and Contact?",
+    "options": [
+      "`<section>`",
+      "`<header>`",
+      "`<aside>`",
+      "`<nav>`"
+    ],
+    "answer": 3,
+    "explanation": "`<nav>` marks a section of major navigation links, which lets assistive technology offer it as a landmark to jump to."
+  }
+]

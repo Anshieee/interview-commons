@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "What does this Java program print?\n```java\npublic class Prism {\n    public static void main(String[] args) {\n        final String head = \"rain\";\n        String tail = \"bow\";\n        String one = head + \"bow\";\n        String two = \"rain\" + tail;\n        System.out.println((one == \"rainbow\") + \" \" + (two == \"rainbow\"));\n    }\n}\n```",
+    "options": [
+      "`true true`",
+      "`true false`",
+      "`false false`",
+      "`false true`"
+    ],
+    "answer": 1,
+    "explanation": "`head` is a `final` variable set from a literal, so `head + \"bow\"` is a constant that the compiler folds into the pooled `\"rainbow\"`. `tail` is not final, so `\"rain\" + tail` is built at run time as a different object."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "What does this Java program print?\n```java\npublic class Widths {\n    public static void main(String[] args) {\n        Long big = 10L;\n        Integer small = 10;\n        System.out.println(big.equals(small) + \" \" + big.equals(10L) + \" \" + (big == 10));\n    }\n}\n```",
+    "options": [
+      "`false false true`",
+      "`false true true`",
+      "`false true false`",
+      "`true true true`"
+    ],
+    "answer": 1,
+    "explanation": "`Long.equals` is true only for another `Long` with the same value, so an `Integer` 10 fails and a boxed `10L` passes. In `big == 10` the `Long` is unboxed and the numbers are compared, which is true."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this Java program print?\n```java\nimport java.util.Arrays;\n\npublic class Shifts {\n    public static void main(String[] args) {\n        int[] morning = {1, 2};\n        int[] evening = {1, 2};\n        System.out.println((morning == evening) + \" \" + morning.equals(evening)\n                + \" \" + Arrays.equals(morning, evening));\n    }\n}\n```",
+    "options": [
+      "`false false true`",
+      "`false true true`",
+      "`true true true`",
+      "`false false false`"
+    ],
+    "answer": 0,
+    "explanation": "`morning` and `evening` are two separate array objects, so `==` is false. Arrays do not override `equals`, so `morning.equals(evening)` also compares references; only `Arrays.equals` compares the elements."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this Java program print?\n```java\npublic class Sizes {\n    public static void main(String[] args) {\n        String size = \"M\";\n        int loyalty = 0;\n        switch (size) {\n            case \"L\": loyalty += 30;\n            case \"M\": loyalty += 20;\n            case \"S\": loyalty += 10;\n        }\n        System.out.println(loyalty);\n    }\n}\n```",
+    "options": [
+      "`60`",
+      "`20`",
+      "`30`",
+      "`10`"
+    ],
+    "answer": 2,
+    "explanation": "The switch enters at `\"M\"` and adds 20. Nothing stops it, so it falls through into `\"S\"` and adds 10 more: 30. The `\"L\"` line above the entry point is never run."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "What does this Java program print?\n```java\npublic class Watchman {\n    public static void main(String[] args) {\n        int sensors = 0;\n        if (sensors != 0 && 10 / sensors > 1) {\n            System.out.println(\"alarm\");\n        } else {\n            System.out.println(\"calm\");\n        }\n    }\n}\n```",
+    "options": [
+      "`alarm`",
+      "It prints nothing",
+      "It throws `ArithmeticException`",
+      "`calm`"
+    ],
+    "answer": 3,
+    "explanation": "`&&` stops as soon as its left side is false. `sensors != 0` is false, so the division by zero is never evaluated and the `else` branch runs."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this Java program print?\n```java\npublic class Cellar {\n    public static void main(String[] args) {\n        int barrels = 3;\n        double fraction = 0.5;\n        System.out.println(barrels > 2 ? barrels : fraction);\n    }\n}\n```",
+    "options": [
+      "`0.5`",
+      "It does not compile",
+      "`3.0`",
+      "`3`"
+    ],
+    "answer": 2,
+    "explanation": "When one branch is an `int` and the other a `double`, the whole expression has type `double`. The chosen value 3 is widened and printed as 3.0."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "What does this Java program print?\n```java\npublic class Rounding {\n    public static void main(String[] args) {\n        double gain = 7.9;\n        double loss = -7.9;\n        System.out.println((int) gain + \" \" + (int) loss + \" \"\n                + Math.round(7.5) + \" \" + Math.round(-7.5));\n    }\n}\n```",
+    "options": [
+      "`7 -7 8 -7`",
+      "`7 -8 8 -8`",
+      "`8 -8 8 -8`",
+      "`7 -7 8 -8`"
+    ],
+    "answer": 0,
+    "explanation": "A cast to `int` drops the fraction, moving towards zero: 7 and -7. `Math.round` rounds a tie towards positive infinity, so 7.5 becomes 8 and -7.5 becomes -7."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this Java program print?\n```java\npublic class Stockroom {\n    public static void main(String[] args) {\n        Integer boxed = 5000;\n        Integer other = 5000;\n        int plain = 5000;\n        System.out.println((boxed == plain) + \" \" + boxed.equals(other));\n    }\n}\n```",
+    "options": [
+      "`true false`",
+      "`false true`",
+      "`true true`",
+      "`false false`"
+    ],
+    "answer": 2,
+    "explanation": "When one side of `==` is an `int`, the `Integer` is unboxed and the numbers are compared, so the first test is true. `equals` compares the values held by two `Integer` objects, which is also true."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this Java program print?\n```java\npublic class Horizon {\n    public static void main(String[] args) {\n        String joined = \"sun\" + \"set\";\n        String start = \"sun\";\n        String built = start + \"set\";\n        System.out.println((joined == \"sunset\") + \" \"\n                + (built == \"sunset\") + \" \" + built.equals(\"sunset\"));\n    }\n}\n```",
+    "options": [
+      "`true false true`",
+      "`false false true`",
+      "`true true true`",
+      "`false true true`"
+    ],
+    "answer": 0,
+    "explanation": "`\"sun\" + \"set\"` is a compile-time constant, so it is the pooled `\"sunset\"`. `start + \"set\"` is built at run time as a new object, so `==` is false, while `equals` compares the characters and is true."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "What does this Java program print?\n```java\npublic class Probe {\n    static boolean check(String tag, boolean result) {\n        System.out.print(tag);\n        return result;\n    }\n    public static void main(String[] args) {\n        if (check(\"A\", false) && check(\"B\", true)\n                || check(\"C\", true) && check(\"D\", false)) {\n            System.out.print(\"!\");\n        } else {\n            System.out.print(\"?\");\n        }\n    }\n}\n```",
+    "options": [
+      "`AC!`",
+      "`ACD!`",
+      "`ABCD?`",
+      "`ACD?`"
+    ],
+    "answer": 3,
+    "explanation": "`&&` binds tighter than `||`. `A` is false, so `B` is skipped and the left pair is false; the right pair must then be tried, printing `C` and `D`. `D` is false, so the whole test is false and `?` is printed."
+  }
+]

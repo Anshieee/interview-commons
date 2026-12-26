@@ -1,0 +1,62 @@
+[
+  {
+    "id": 1,
+    "kind": "num",
+    "difficulty": 2,
+    "text": "Ingrid runs binary search on the sorted array [4, 9, 13, 18, 22, 27, 31, 36, 40, 45, 49, 54, 58, 63, 67] (indices 0 to 14), looking for 50. Each step compares 50 with the element at index (low + high) // 2 and then keeps only the half that could hold it. How many elements are compared with 50 before the search reports that it is missing?",
+    "answer": 4,
+    "unit": "elements",
+    "explanation": "The middle elements examined are 36 (index 7), 54 (index 11), 45 (index 9) and 49 (index 10). After that the range is empty, so 4 elements were compared."
+  },
+  {
+    "id": 2,
+    "kind": "num",
+    "difficulty": 3,
+    "text": "Lucía's list class reserves 4 slots at first. Each time an item arrives and no slot is free, the class reserves 4 extra slots and moves all stored items across to the larger block. She adds 30 items, one after another. How many item moves take place in total?",
+    "answer": 112,
+    "unit": "moves",
+    "explanation": "The block is full when it holds 4, 8, 12, 16, 20, 24 and 28 items, and each time all of them are moved. 4 + 8 + 12 + 16 + 20 + 24 + 28 = 112."
+  },
+  {
+    "id": 3,
+    "kind": "num",
+    "difficulty": 3,
+    "text": "Three loops are nested, and each inner bound depends on the loop outside it. What is printed?\n```python\ncount = 0\nfor i in range(1, 9):\n    for j in range(i):\n        for k in range(j):\n            count += 1\nprint(count)\n```",
+    "answer": 84,
+    "explanation": "The innermost line runs once for every triple with 0 <= k < j < i <= 8, that is once for every way to choose 3 different values from the 9 values 0 to 8. C(9, 3) = 84."
+  },
+  {
+    "id": 4,
+    "kind": "num",
+    "difficulty": 1,
+    "text": "How many times does the loop body run?\n```python\ncount = 0\nfor i in range(3, 50, 4):\n    count += 1\nprint(count)\n```",
+    "answer": 12,
+    "unit": "times",
+    "explanation": "i takes the values 3, 7, 11, ..., 47, which is (47 - 3) / 4 + 1 = 12 values."
+  },
+  {
+    "id": 5,
+    "kind": "num",
+    "difficulty": 2,
+    "text": "Count every `*=` operation as one multiplication. How many multiplications does the call `power(3, 37)` perform?\n```python\ndef power(x, n):\n    result = 1\n    while n > 0:\n        if n % 2 == 1:\n            result *= x\n        x *= x\n        n //= 2\n    return result\n```",
+    "answer": 9,
+    "unit": "multiplications",
+    "explanation": "37 is 100101 in binary, so the loop runs 6 times. That gives 6 squarings of x plus one multiplication into result for each of the three 1 bits: 6 + 3 = 9."
+  },
+  {
+    "id": 6,
+    "kind": "num",
+    "difficulty": 2,
+    "text": "The outer variable doubles on every round. What does this JavaScript print?\n```js\nlet count = 0;\nfor (let i = 1; i < 500; i *= 2) {\n  for (let j = 0; j < i; j++) {\n    count++;\n  }\n}\nconsole.log(count);\n```",
+    "answer": 511,
+    "explanation": "The inner loop runs i times for i = 1, 2, 4, ..., 256. The sum 1 + 2 + 4 + ... + 256 is 2 * 256 - 1 = 511."
+  },
+  {
+    "id": 7,
+    "kind": "num",
+    "difficulty": 3,
+    "text": "The inner loop visits multiples only. What number appears on the screen?\n```python\nvisits = 0\nfor i in range(2, 31):\n    for j in range(i, 31, i):\n        visits += 1\nprint(visits)\n```",
+    "answer": 81,
+    "explanation": "For each i the inner loop visits the multiples of i up to 30, floor(30 / i) of them: 15 + 10 + 7 + 6 + 5 + 4 + 3 + 3 + 3 = 56 for i = 2 to 10, then 2 each for i = 11 to 15 and 1 each for i = 16 to 30. 56 + 10 + 15 = 81."
+  }
+]

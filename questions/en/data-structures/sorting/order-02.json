@@ -1,0 +1,126 @@
+[
+  {
+    "id": 1,
+    "kind": "order",
+    "difficulty": 1,
+    "text": "The first pass of an LSD radix sort drops 53, 21, 74, 91, 33, 64 into buckets by their units digit, keeping the arrival order inside each bucket, and then reads the buckets from 0 to 9. Put the numbers in the order they are read out.",
+    "options": [
+      "21",
+      "91",
+      "53",
+      "33",
+      "74",
+      "64"
+    ],
+    "explanation": "Bucket 1 holds 21 then 91, bucket 3 holds 53 then 33, and bucket 4 holds 74 then 64. Reading the buckets in rising order, and each bucket in arrival order, gives the list."
+  },
+  {
+    "id": 2,
+    "kind": "order",
+    "difficulty": 2,
+    "text": "Bottom-up heap construction turns 12, 45, 30, 60, 75, 52 into a max-heap by sifting down the value at index 2, then the value at index 1, then the value at index 0. Indices start at 0 and the children of index $i$ are at $2i + 1$ and $2i + 2$. Put the array after each of the three sift-downs in order.",
+    "options": [
+      "12, 45, 52, 60, 75, 30",
+      "12, 75, 52, 60, 45, 30",
+      "75, 60, 52, 12, 45, 30"
+    ],
+    "explanation": "At index 2, 30 swaps with its child 52. At index 1, 45 swaps with its larger child 75. At index 0, 12 swaps with 75 and then with 60, the larger of its new children 60 and 45."
+  },
+  {
+    "id": 3,
+    "kind": "order",
+    "difficulty": 2,
+    "text": "A list of players is first sorted by name from A to Z, and the result is then sorted by team from A to Z. Both sorts are stable. Put the players in their final order.\n| Player | Team |\n| --- | --- |\n| Mateo | Red |\n| Aiko | Blue |\n| Zainab | Red |\n| Lars | Blue |\n| Chidi | Green |\n| Ines | Red |",
+    "options": [
+      "Aiko",
+      "Lars",
+      "Chidi",
+      "Ines",
+      "Mateo",
+      "Zainab"
+    ],
+    "explanation": "The second, stable sort groups the teams as Blue, Green, Red and keeps the name order from the first sort inside each team: Aiko and Lars, then Chidi, then Ines, Mateo and Zainab."
+  },
+  {
+    "id": 4,
+    "kind": "order",
+    "difficulty": 1,
+    "text": "Bubble sort is run on 40, 20, 50, 10, comparing neighbours from left to right in each pass and swapping whenever the left one is larger. Put the swaps in the order they happen.",
+    "options": [
+      "40 and 20",
+      "50 and 10",
+      "40 and 10",
+      "20 and 10"
+    ],
+    "explanation": "Pass 1 swaps 40 with 20 and then 50 with 10, giving 20, 40, 10, 50. Pass 2 swaps 40 with 10, giving 20, 10, 40, 50, and pass 3 swaps 20 with 10."
+  },
+  {
+    "id": 5,
+    "kind": "order",
+    "difficulty": 3,
+    "text": "Heapsort sorts 15, 40, 22, 9, 31 into rising order. It first builds a max-heap bottom-up in the array. Then, four times, it swaps the root with the last value of the heap, shrinks the heap by one and sifts the new root down. Put the arrays in order: after the heap is built, then after each of the four rounds.",
+    "options": [
+      "40, 31, 22, 9, 15",
+      "31, 15, 22, 9, 40",
+      "22, 15, 9, 31, 40",
+      "15, 9, 22, 31, 40",
+      "9, 15, 22, 31, 40"
+    ],
+    "explanation": "Building the heap sifts 15 down below 40 and 31. Each round then moves the current maximum (40, 31, 22, 15) to the end of the heap and restores the heap among the values that remain."
+  },
+  {
+    "id": 6,
+    "kind": "order",
+    "difficulty": 3,
+    "text": "This quicksort prints each pivot as it is chosen. Put the pivots in the order they are printed.\n```python\ndef partition(a, lo, hi):\n    pivot = a[hi]\n    i = lo\n    for j in range(lo, hi):\n        if a[j] < pivot:\n            a[i], a[j] = a[j], a[i]\n            i += 1\n    a[i], a[hi] = a[hi], a[i]\n    return i\n\ndef quicksort(a, lo, hi):\n    if lo < hi:\n        print(a[hi])\n        p = partition(a, lo, hi)\n        quicksort(a, lo, p - 1)\n        quicksort(a, p + 1, hi)\n\nquicksort([58, 24, 81, 39, 16, 72, 45], 0, 6)\n```",
+    "options": [
+      "45",
+      "16",
+      "24",
+      "58",
+      "81"
+    ],
+    "explanation": "Partitioning on 45 leaves 24, 39, 16, 45, 81, 72, 58. The left part 24, 39, 16 uses pivot 16 and then, for 39, 24, pivot 24. The right part 81, 72, 58 uses pivot 58 and then, for 72, 81, pivot 81."
+  },
+  {
+    "id": 7,
+    "kind": "order",
+    "difficulty": 3,
+    "text": "Bubble sort makes exactly one swap for every inversion (a pair of values that is out of order) in its input. Order these five inputs by the number of swaps bubble sort needs, fewest first.",
+    "options": [
+      "1, 2, 3, 5, 4",
+      "2, 1, 4, 3, 5",
+      "3, 1, 2, 5, 4",
+      "4, 3, 1, 2, 5",
+      "5, 4, 3, 1, 2"
+    ],
+    "explanation": "Counting the pairs that are out of order gives 1, 2, 3, 5 and 9 inversions. For example, in 4, 3, 1, 2, 5 the value 4 is ahead of 3, 1 and 2, and 3 is ahead of 1 and 2, which makes 5."
+  },
+  {
+    "id": 8,
+    "kind": "order",
+    "difficulty": 3,
+    "text": "Lomuto partition uses the last value, 55, as the pivot of 70, 25, 90, 40, 15, 55. A marker starts at the first position. Scanning from left to right, each value smaller than the pivot is swapped with the value at the marker, and the marker then moves one place right. At the end the pivot is swapped with the value at the marker. Put the arrays after each of the four swaps in order.",
+    "options": [
+      "25, 70, 90, 40, 15, 55",
+      "25, 40, 90, 70, 15, 55",
+      "25, 40, 15, 70, 90, 55",
+      "25, 40, 15, 55, 90, 70"
+    ],
+    "explanation": "25 is swapped with 70, then 40 with 70, then 15 with 90, each time filling the marker position with a value below 55. The last swap puts the pivot 55 at the marker, between the smaller values and the larger ones."
+  },
+  {
+    "id": 9,
+    "kind": "order",
+    "difficulty": 2,
+    "text": "Insertion sort works on 47, 31, 22, 35, 9, 26, taking the values from left to right starting with the second and sliding each one back into its place among those before it. Put the arrays in order, as they stand after each of the five insertions.",
+    "options": [
+      "31, 47, 22, 35, 9, 26",
+      "22, 31, 47, 35, 9, 26",
+      "22, 31, 35, 47, 9, 26",
+      "9, 22, 31, 35, 47, 26",
+      "9, 22, 26, 31, 35, 47"
+    ],
+    "explanation": "31 goes in front of 47, 22 goes to the front, 35 settles between 31 and 47, 9 goes to the front and 26 settles between 22 and 31. After the insertion of the value at index $i$, the first $i + 1$ values are in order."
+  }
+]

@@ -1,0 +1,194 @@
+[
+  {
+    "id": 1,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "Transaction T1 runs `SELECT COUNT(*) FROM booking WHERE day = 12` twice. Between the two, transaction T2 inserts a booking for day 12 and commits. By the definitions of the SQL standard, at which isolation levels of T1 may the two counts differ?",
+    "options": [
+      "SERIALIZABLE",
+      "READ COMMITTED",
+      "REPEATABLE READ",
+      "READ UNCOMMITTED"
+    ],
+    "answer": [
+      1,
+      2,
+      3
+    ],
+    "explanation": "A row that appears in a repeated search is a phantom. The standard's REPEATABLE READ protects rows already read but still allows phantoms, as do the two weaker levels; only SERIALIZABLE rules them out."
+  },
+  {
+    "id": 2,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "A hash index is built on the column `order_no`. Which of these can the hash index serve directly?",
+    "options": [
+      "`WHERE order_no BETWEEN 5100 AND 5200`",
+      "`ORDER BY order_no`",
+      "`WHERE order_no = 5120`",
+      "`WHERE order_no > 5120`",
+      "`WHERE order_no IN (5120, 5121)`"
+    ],
+    "answer": [
+      2,
+      4
+    ],
+    "explanation": "A hash index finds the bucket for one exact value, so it serves equality tests, and an IN list is just a few of those. Hashing scatters neighbouring values, so the index keeps no order and cannot help with ranges or sorting."
+  },
+  {
+    "id": 3,
+    "kind": "multi",
+    "difficulty": 3,
+    "text": "A lock manager has four table-level lock modes: IS (intention shared), IX (intention exclusive), S (shared) and X (exclusive). Two different transactions each hold one lock on the same table. Which of these pairs of locks can be held at the same time?",
+    "options": [
+      "S and S",
+      "IX and IX",
+      "IS and IX",
+      "S and IS",
+      "S and IX",
+      "X and IS"
+    ],
+    "answer": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "explanation": "Intention locks only announce row locks to come, so IS and IX are compatible with each other and with themselves; the row locks settle any real clash. S on the whole table allows other readers (S and IS) but not IX, which announces row changes. X is compatible with nothing."
+  },
+  {
+    "id": 4,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "Which of these statements about two-phase locking (2PL) are true?",
+    "options": [
+      "The shrinking phase comes before the growing phase",
+      "If every transaction follows 2PL, every schedule that results is conflict-serializable",
+      "Strict 2PL holds exclusive locks until commit or abort, so no other transaction reads uncommitted data",
+      "A transaction takes no new lock after it has released any lock",
+      "2PL makes deadlock impossible"
+    ],
+    "answer": [
+      1,
+      2,
+      3
+    ],
+    "explanation": "2PL has a growing phase, in which locks are only taken, followed by a shrinking phase, in which they are only released; this guarantees conflict-serializable schedules. The strict form keeps write locks to the end, which hides uncommitted data. Transactions can still wait for each other's locks, so deadlocks remain possible."
+  },
+  {
+    "id": 5,
+    "kind": "multi",
+    "difficulty": 1,
+    "text": "By the definitions of the SQL standard, which of these can happen to a transaction that runs at the READ COMMITTED isolation level?",
+    "options": [
+      "It reads a value written by a transaction that is later rolled back",
+      "A non-repeatable read: a row it reads twice shows two different committed values",
+      "A phantom: the same search returns extra rows the second time",
+      "A dirty read: it sees a change that another transaction has not committed"
+    ],
+    "answer": [
+      1,
+      2
+    ],
+    "explanation": "READ COMMITTED lets a transaction see only committed data, which rules out dirty reads and so also reading a value that is later rolled back. It does not stop others from committing changes or new rows between two of its reads, so non-repeatable reads and phantoms remain possible."
+  },
+  {
+    "id": 6,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "A database uses multiversion concurrency control (MVCC). Which of these statements are true?",
+    "options": [
+      "Old versions of rows have to be cleaned up at some point",
+      "A query that reads a row does not block a transaction that is updating that row",
+      "Only one version of each row is ever stored",
+      "Two transactions can update the same row at the same moment without either one waiting or failing",
+      "A query reads from a snapshot of committed data instead of waiting for writers to finish"
+    ],
+    "answer": [
+      0,
+      1,
+      4
+    ],
+    "explanation": "MVCC keeps several versions of a row, so readers see a committed snapshot and neither block writers nor are blocked by them. The old versions pile up and must be removed once no snapshot needs them. Two writers of the same row still conflict: one waits or is aborted."
+  },
+  {
+    "id": 7,
+    "kind": "multi",
+    "difficulty": 1,
+    "text": "Each student takes many courses, and each course has many students. Which of these statements about a sound relational design are true?",
+    "options": [
+      "One `course_id` column in the student table is enough to hold all of a student's courses",
+      "A list of student ids kept in one column of the course table is the normal way to store it",
+      "A third table that holds a student id and a course id is needed",
+      "The pair (student id, course id) can be the primary key of that third table",
+      "The grade of a student in a course belongs in that third table"
+    ],
+    "answer": [
+      2,
+      3,
+      4
+    ],
+    "explanation": "A many-to-many relationship becomes a table of its own with one foreign key to each side; the pair of keys identifies a row, and facts about the pairing, such as a grade, live there. A single foreign key column can point at only one course, and a list in one cell breaks first normal form."
+  },
+  {
+    "id": 8,
+    "kind": "multi",
+    "difficulty": 3,
+    "text": "Two transactions run in this interleaved order, where r1(X) means that T1 reads X and w2(X) means that T2 writes X: r1(X), r2(X), w1(X), w2(X). Which of these statements are true?",
+    "options": [
+      "The precedence graph has an edge from T2 to T1",
+      "T1's write is overwritten by T2, which never saw it: a lost update",
+      "The schedule is conflict-serializable",
+      "The schedule is conflict-equivalent to running all of T1 and then all of T2",
+      "The precedence graph has an edge from T1 to T2"
+    ],
+    "answer": [
+      0,
+      1,
+      4
+    ],
+    "explanation": "r1(X) before w2(X) and w1(X) before w2(X) give the edge T1 to T2; r2(X) before w1(X) gives the edge T2 to T1. The graph has a cycle, so no serial order is conflict-equivalent to the schedule. T2 wrote a value based on what it read before T1's write, wiping that write out."
+  },
+  {
+    "id": 9,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "Which of these statements about views are true?",
+    "options": [
+      "A view can show some columns of a table and hide the others",
+      "An ordinary view shows the data as it was when the view was created",
+      "A materialized view stores the result of its query and has to be refreshed to pick up later changes",
+      "An ordinary view stores no rows of its own; its query runs whenever the view is used",
+      "A view can be named in the FROM clause of a query, like a table",
+      "Dropping an ordinary view deletes the rows it showed from the tables underneath"
+    ],
+    "answer": [
+      0,
+      2,
+      3,
+      4
+    ],
+    "explanation": "An ordinary view is a saved query: it holds no data, always reflects the tables as they are now, and dropping it removes only the definition. A materialized view keeps a stored copy of the result, which goes stale until it is refreshed. Either kind can be used to expose only chosen columns."
+  },
+  {
+    "id": 10,
+    "kind": "multi",
+    "difficulty": 3,
+    "text": "T1 writes X. T2 then reads X, seeing T1's uncommitted value, writes Y from it, and commits. After that T1 aborts. Which of these statements are true?",
+    "options": [
+      "The schedule is recoverable, because T2 committed before T1 aborted",
+      "The schedule is not recoverable",
+      "The database can still put things right by rolling T2 back",
+      "A cascadeless schedule would not have let T2 read X before T1 ended",
+      "Under strict two-phase locking, T2's read of X would have waited until T1 ended",
+      "T2 made a dirty read"
+    ],
+    "answer": [
+      1,
+      3,
+      4,
+      5
+    ],
+    "explanation": "A schedule is recoverable only if a transaction commits after every transaction whose data it read. T2 committed first and a commit cannot be taken back, so Y now rests on a value that was rolled away. Cascadeless schedules, and strict 2PL, which holds T1's write lock to the end, forbid reading uncommitted data in the first place."
+  }
+]

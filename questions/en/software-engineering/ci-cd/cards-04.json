@@ -1,0 +1,65 @@
+[
+  {
+    "id": 1,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is the difference between continuous delivery and continuous deployment?",
+    "explanation": "In both, every change that passes the automated pipeline is built, tested and kept in a releasable state. In continuous delivery, the final step to production is a manual decision, such as someone pressing a deploy button. In continuous deployment, every change that passes the pipeline goes to production automatically, with no human step. Continuous deployment needs very strong automated testing and monitoring, while continuous delivery suits teams that must coordinate releases with business timing or approvals."
+  },
+  {
+    "id": 2,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is blue-green deployment?",
+    "explanation": "Blue-green deployment keeps two identical production environments: blue runs the current version and green receives the new version. After green is deployed and tested, the load balancer or router switches all traffic from blue to green at once. If a problem appears, rolling back is just switching traffic back to blue, which is very fast. The cost is running double the infrastructure during the switch, and the database must work with both versions, since both environments usually share it."
+  },
+  {
+    "id": 3,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "What is GitOps?",
+    "explanation": "GitOps is a way of operating systems where the desired state of the deployment, such as which image version runs and how many replicas, is stored as files in a Git repository. An agent running in the cluster, such as Argo CD or Flux, continuously compares the live state with the repository and applies any difference. To deploy, you change the file through a pull request, so every change is reviewed, recorded and can be reverted with git revert. It also corrects drift, because a manual change in the cluster is undone by the agent. The pipeline itself no longer needs direct credentials to the production cluster, which improves security."
+  },
+  {
+    "id": 4,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "Compare push-based deployment, where the CI pipeline deploys to the cluster, with pull-based deployment, where an agent in the cluster pulls changes from Git.",
+    "explanation": "In push-based deployment the CI job runs the deploy command at the end of the pipeline, which is simple to set up and easy to follow because build and deploy are in one place. Its cost is that the CI system needs credentials that can change production, so anyone who compromises CI can change production too. In pull-based deployment, the GitOps style, an agent such as Argo CD runs inside the cluster, watches a Git repository and applies whatever the repository says, so production credentials never leave the cluster. The agent also notices and undoes manual changes that drift from Git. The cost is another component to run and a less direct flow, since CI now only updates a file in Git and the deploy happens a little later."
+  },
+  {
+    "id": 5,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "Your deployment changes the database schema. How do you deploy it so that you can still roll back safely?",
+    "explanation": "The safe approach is to split a breaking schema change into several backward-compatible steps, often called expand and contract. First you expand: add the new column or table without removing anything, and deploy code that writes to both old and new and can read either. Then you migrate the existing data, switch reads to the new structure, and only in a later release, once you are sure you will not roll back, contract by removing the old column. At every step the previous code version still works with the database, so a rollback of the application does not break; renaming a column in one step is the classic way to cause an outage."
+  },
+  {
+    "id": 6,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Your codebase now has more than a hundred feature flags, and nobody knows which are still needed. What problems does this cause, and how do you manage it?",
+    "explanation": "Every flag doubles the possible paths through that code, so old flags make the code harder to read and the combinations impossible to test fully. An old flag can also be switched by mistake and turn on code that has not run for months. To manage them, give each flag an owner and an expiry date when it is created, and treat removing it as part of finishing the feature. Tools or a simple script can list flags that have been fully on or off for weeks, which are the safe ones to delete. Long-term configuration switches are fine, but they should be named and documented differently from short-lived release flags."
+  },
+  {
+    "id": 7,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is infrastructure as code, and why is it useful?",
+    "explanation": "Infrastructure as code means describing servers, networks, databases and other resources in text files that a tool reads to create or update the real infrastructure. Because the definitions live in version control, changes are reviewed like code, history shows who changed what, and the same environment can be recreated exactly. It removes manual clicking in a console, which is slow and leads to environments that drift apart. A pitfall is making manual changes anyway, so the real infrastructure no longer matches the files and the next automated run undoes or fails on them."
+  },
+  {
+    "id": 8,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "In a CI system, what is the difference between a cache and an artifact?",
+    "explanation": "A cache stores files that speed up later runs, such as downloaded dependencies, and it is keyed, for example by a hash of the lock file. If the cache is missing or stale the build must still work, just more slowly, so correctness must never depend on it. An artifact is an output of a job that you want to keep or pass on, such as a compiled binary, a container image or a test report. Artifacts are versioned and handed from one stage to the next, so the deploy stage uses exactly what the build stage produced. Confusing the two causes problems like shipping a stale file that came from a cache."
+  },
+  {
+    "id": 9,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "Why is it better to define a CI pipeline in a file in the repository than to configure it by clicking in the CI tool's web interface?",
+    "explanation": "When the pipeline lives in a file such as a YAML file in the repository, it is versioned together with the code, so a change to the build is reviewed in a pull request like any other change. Each branch carries the pipeline that matches its own code, which matters when a feature branch needs a new build step that main does not have yet. If something breaks, you can see in the history who changed the pipeline and when, and revert it. Pipelines set up by clicking in a web interface live outside version control, are hard to copy to a new project, and are often understood by only one person. The small cost of a file is learning the CI tool's syntax and testing pipeline changes by pushing them."
+  }
+]

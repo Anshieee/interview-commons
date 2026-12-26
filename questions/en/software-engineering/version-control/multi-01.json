@@ -1,0 +1,180 @@
+[
+  {
+    "id": 1,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "Camila edits `a.txt` and runs `git add a.txt`. She then edits `a.txt` again and creates a new file `b.txt`, without running `git add` again. Then she runs `git commit -m \"x\"`. Which statements are right?",
+    "options": [
+      "`b.txt` is not part of the commit",
+      "The commit holds `a.txt` as it was when she ran `git add`",
+      "The commit holds `a.txt` as it is on disk now",
+      "`b.txt` is committed because it is in the project folder",
+      "Her second edit to `a.txt` is still there afterwards as an unstaged change"
+    ],
+    "answer": [
+      0,
+      1,
+      4
+    ],
+    "explanation": "A commit records what is in the staging area, and `git add` copied the file as it was at that moment. Later edits and untracked files stay out until they are added."
+  },
+  {
+    "id": 2,
+    "kind": "multi",
+    "difficulty": 3,
+    "text": "In a straight line of history, commit number 100 is known to be good and commit number 164 is known to be bad, so one of the 64 commits from 101 to 164 introduced the bug. Which statements about finding it are right?",
+    "options": [
+      "Testing one commit at a time from 101 upwards could take 63 tests",
+      "`git bisect` has to test all 64 commits before it can name the culprit",
+      "`git bisect` works by reverting the commits one after another on `main`",
+      "With `git bisect`, about 6 commits need testing, because each test halves the candidates and 2 to the power 6 is 64",
+      "`git bisect run` with a test script can mark each commit good or bad from the script's exit code"
+    ],
+    "answer": [
+      0,
+      3,
+      4
+    ],
+    "explanation": "Bisect is a binary search: 64 candidates need about 6 tests. Going one by one, commits 101 to 163 might all pass, which is 63 tests before 164 is known to be the culprit. Bisect checks commits out for testing; it reverts nothing."
+  },
+  {
+    "id": 3,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "A `release` branch has its own commits r1 and r2, and `main` has m1 to m4. On `release`, Devon runs `git cherry-pick` for m3 and then `git revert` for r1, both without conflicts. Which statements are right?",
+    "options": [
+      "r1 is still in the history of `release`",
+      "m3 has been taken off `main`",
+      "r1 no longer appears in `git log` on `release`",
+      "`release` has gained two new commits",
+      "The copy of m3 on `release` has a different commit ID from m3"
+    ],
+    "answer": [
+      0,
+      3,
+      4
+    ],
+    "explanation": "Cherry-pick copies a change as a new commit and leaves the original where it was. Revert adds a commit that undoes r1's change; it does not remove r1 from the history."
+  },
+  {
+    "id": 4,
+    "kind": "multi",
+    "difficulty": 3,
+    "text": "A branch `main` has six commits in a straight line, c1 (oldest) to c6 (newest), with no merges, and `HEAD` is at c6 on `main`. Which of these expressions name commit c4?",
+    "options": [
+      "`HEAD~2`",
+      "`HEAD~4`",
+      "`main~2`",
+      "`HEAD~1^`",
+      "`HEAD^2`",
+      "`HEAD^^`"
+    ],
+    "answer": [
+      0,
+      2,
+      3,
+      5
+    ],
+    "explanation": "`~2`, `^^` and `~1^` each step back two first parents from c6, giving c4, and `main` names the same commit as `HEAD`. `HEAD^2` means the second parent, which only a merge commit has, and `HEAD~4` is c2."
+  },
+  {
+    "id": 5,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "Two branches are joined with a normal three-way merge. In which of these cases does Git stop and report a conflict?",
+    "options": [
+      "One branch changed line 3 of a file and the other changed line 300 of that file",
+      "One branch edited a file that the other branch deleted",
+      "The two branches changed different files",
+      "Both branches changed the same line of the same file in different ways",
+      "Both branches made exactly the same change to the same line"
+    ],
+    "answer": [
+      1,
+      3
+    ],
+    "explanation": "Git compares each side with the merge base and conflicts only when both sides changed the same region differently, or one changed what the other deleted. Identical changes and changes far apart in a file merge cleanly."
+  },
+  {
+    "id": 6,
+    "kind": "multi",
+    "difficulty": 1,
+    "text": "Which of these Git commands are sure to leave both your working files and your local branches exactly as they were?",
+    "options": [
+      "`git restore notes.txt`",
+      "`git diff`",
+      "`git log`",
+      "`git status`",
+      "`git fetch`",
+      "`git pull`"
+    ],
+    "answer": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "explanation": "`status`, `log` and `diff` only report, and `fetch` only updates the remote-tracking branches. `git pull` merges or rebases into the current branch, and `git restore` overwrites a working file."
+  },
+  {
+    "id": 7,
+    "kind": "multi",
+    "difficulty": 1,
+    "text": "Which of these statements about branches and tags in Git are right?",
+    "options": [
+      "Creating a branch copies all the project's files into a new folder",
+      "A tag normally stays on the commit where it was created",
+      "Committing on the checked-out branch moves that branch to the new commit",
+      "A branch is a movable pointer to a commit",
+      "Deleting a branch that has been merged also deletes its commits from the history"
+    ],
+    "answer": [
+      1,
+      2,
+      3
+    ],
+    "explanation": "A branch is a small reference that advances with each commit, and a tag is a fixed name for one commit. Merged commits stay reachable from the branch they were merged into, and creating a branch only writes a new reference."
+  },
+  {
+    "id": 8,
+    "kind": "multi",
+    "difficulty": 3,
+    "text": "A repository's `.gitignore`, in its top folder, has these four lines. None of the files below has been committed. Which of them does Git ignore?\n```bash\n*.log\n!keep.log\nbuild/\n/todo.txt\n```",
+    "options": [
+      "`docs/todo.txt`",
+      "`src/error.log`",
+      "`keep.log` in the top folder",
+      "`build/out.bin`",
+      "`todo.txt` in the top folder",
+      "`debug.log`"
+    ],
+    "answer": [
+      1,
+      3,
+      4,
+      5
+    ],
+    "explanation": "`*.log` matches at any depth, and `build/` ignores that folder with everything in it. The `!keep.log` line brings that file back, and the leading slash in `/todo.txt` ties the pattern to the top folder only."
+  },
+  {
+    "id": 9,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "`main` has the commits A, B, C in that order. A branch `feature` was created at B and has two more commits, D and E. Lucia checks out `main` and runs `git merge feature`; there are no conflicts. Which statements are right?",
+    "options": [
+      "C is removed from `main`",
+      "`feature` now points at the new merge commit as well",
+      "A fast-forward is impossible, because `main` has C and `feature` does not",
+      "A merge commit with two parents, C and E, is created",
+      "D and E keep their original commit IDs",
+      "The merge base of the two branches is B"
+    ],
+    "answer": [
+      2,
+      3,
+      4,
+      5
+    ],
+    "explanation": "The branches split at B, so Git makes a true merge whose parents are the two tips, C and E. Merging never rewrites existing commits, and it moves only the branch that is checked out, here `main`."
+  }
+]

@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "For a hash table with a good hash function, what is the average time to look up a key?",
+    "options": [
+      "O(1)",
+      "O(log n)",
+      "O(n)",
+      "O(n log n)"
+    ],
+    "answer": 0,
+    "explanation": "A good hash spreads keys evenly, so a lookup checks a constant number of entries on average."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Algorithm A takes $n^2$ steps and algorithm B takes $1000 n \\log_2 n$ steps. Roughly at what n do they take the same number of steps?",
+    "options": [
+      "About 1,000",
+      "About 1,000,000",
+      "About 14,000",
+      "About 100"
+    ],
+    "answer": 2,
+    "explanation": "They are equal when $n = 1000 \\log_2 n$; at n = 14,000, $\\log_2 n$ is about 13.8, giving about 13,800, so the crossing is near 14,000."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A recursive algorithm satisfies T(n) = T(n - 1) + n with T(1) = 1. What is its time complexity?",
+    "options": [
+      "O(2^n)",
+      "O(n log n)",
+      "O(n^2)",
+      "O(n)"
+    ],
+    "answer": 2,
+    "explanation": "Unrolling gives n + (n - 1) + ... + 1 = n(n + 1)/2, which is O(n squared)."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Solve the recurrence T(n) = 2T(n/2) + 1, with T(1) = 1.",
+    "options": [
+      "O(log n)",
+      "O(n log n)",
+      "O(1)",
+      "O(n)"
+    ],
+    "answer": 3,
+    "explanation": "The recursion tree has 1 + 2 + 4 + ... + n nodes, each doing constant work, which totals about 2n, so T(n) = O(n)."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A linear search scans an unsorted list of 500 different items from the start. If the item searched for is present and equally likely to be at any position, what is the average number of comparisons?",
+    "options": [
+      "250.5",
+      "500",
+      "9",
+      "250"
+    ],
+    "answer": 0,
+    "explanation": "Finding the item at position k costs k comparisons, so the average is (1 + 2 + ... + 500)/500 = 501/2 = 250.5."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "What is the time complexity of: i = 1; while i < n { for j = 1 to i { work() }; i = i * 2 }?",
+    "options": [
+      "O(n log n)",
+      "O(log n)",
+      "O(n)",
+      "O(n^2)"
+    ],
+    "answer": 2,
+    "explanation": "The inner loop runs 1 + 2 + 4 + ... up to about n times in total, a geometric sum below 2n, so the work is O(n)."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A report generator runs three nested loops: for i = 1 to n { for j = 1 to n { for k = 1 to j { work() } } }. How does its total running time grow with n?",
+    "options": [
+      "$O(n^3)$",
+      "$O(n^4)$",
+      "$O(n^2)$",
+      "$O(n^2 \\log n)$"
+    ],
+    "answer": 0,
+    "explanation": "For each i the two inner loops do $1 + 2 + ... + n = n(n+1)/2$ calls, and n values of i give about $n^3/2$, which is $O(n^3)$."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Reading the element at a given index of an array, such as A[k], takes how much time?",
+    "options": [
+      "$O(n)$",
+      "$O(1)$",
+      "$O(\\log n)$",
+      "$O(k)$"
+    ],
+    "answer": 1,
+    "explanation": "An array element's address is found directly from the base address and the index, so the time does not depend on n or k."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A stack has push (cost 1) and multipop(k), which pops up to k items at a cost of 1 per item popped. Starting from an empty stack, what is the worst-case total time of any sequence of n operations?",
+    "options": [
+      "$O(n^2)$",
+      "$O(n)$",
+      "$O(1)$",
+      "$O(n \\log n)$"
+    ],
+    "answer": 1,
+    "explanation": "An item can be popped at most once after it is pushed, and there are at most n pushes, so all the pops together cost at most n and the total is $O(n)$."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What is the time complexity of: for i = 1 to n { j = 1; while j < n { j = j * 2 } }?",
+    "options": [
+      "O(n)",
+      "O(n^2)",
+      "O(log n)",
+      "O(n log n)"
+    ],
+    "answer": 3,
+    "explanation": "The outer loop runs n times and the doubling inner loop runs about log n times each, giving O(n log n)."
+  }
+]

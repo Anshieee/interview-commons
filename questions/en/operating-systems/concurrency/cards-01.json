@@ -1,0 +1,72 @@
+[
+  {
+    "id": 1,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "Is a lock-free queue always faster than a queue protected by a mutex? How would you decide?",
+    "explanation": "Not always. A lock-free queue uses atomic compare-and-swap operations so that no thread ever blocks another, which helps under heavy contention and guarantees that a thread descheduled in the middle cannot hold everyone up. But each atomic operation is costly, retries waste work when many threads collide, and the code is very hard to get right because of issues like the ABA problem and safe memory reclamation. With low or moderate contention, a simple mutex-protected queue is often just as fast and far easier to maintain. I would start with a well-tested standard concurrent queue, measure, and move to a lock-free design only when profiling shows lock contention is the real bottleneck."
+  },
+  {
+    "id": 2,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "A web server shares one date-formatter object across all requests to save memory, and under load some responses contain garbled or wrong dates. What is going on?",
+    "explanation": "The formatter keeps temporary state inside itself while it works, so when two threads use the same instance at the same moment they overwrite each other's state. A well-known example is Java's SimpleDateFormat, which is not thread-safe even though it looks like a simple helper. This only shows up under concurrent load, which is why tests on one thread pass. The fix is to use an immutable, thread-safe formatter, such as DateTimeFormatter in Java, or to create a new formatter per use, or keep one per thread. The general rule is that any object shared as a singleton or strategy across threads should be stateless or immutable, or it needs proper synchronisation."
+  },
+  {
+    "id": 3,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "A teammate fixed a bug where the main thread sometimes read a result before a worker had finished by adding sleep(100) before the read. Why is this not a real fix?",
+    "explanation": "The sleep only makes the race less likely, it does not remove it. On a loaded server, a slow disk or a busy CI machine, the worker can easily take longer than 100 milliseconds, and the bug comes back at the worst time. It also adds a fixed delay every single time, even when the worker finished in one millisecond. The proper fix is to wait for the event itself, for example by joining the thread, waiting on a future, or using a latch or condition variable that the worker signals when the result is ready. That is both correct under any timing and faster in the normal case."
+  },
+  {
+    "id": 4,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "Two servers update the same record and you keep the version with the later timestamp. Why can this lose data, and what is safer?",
+    "explanation": "This rule is called last write wins, and it trusts that the servers' clocks agree, but real clocks drift and can be off by tens of milliseconds or more. If server A's clock runs fast, its older write can carry a later timestamp and silently overwrite a newer write from server B, and nobody gets an error. Even with perfect clocks, two edits made at nearly the same time mean one is simply thrown away. A safer approach is a version number on each record: a client reads version 5 and writes only if the record is still at version 5, otherwise it gets a conflict and must re-read and retry. Systems that must keep both edits use logical clocks, such as vector clocks, to detect concurrent changes, or data types built to merge them."
+  },
+  {
+    "id": 5,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "Your program calls an external API that allows at most five requests at the same time, but your program has twenty worker threads. How would you enforce the limit?",
+    "explanation": "A counting semaphore set to five fits this exactly. Before calling the API, each thread acquires the semaphore, which decrements the count, and after the call it releases it, which increments the count again. When five calls are already running, the count is zero, so the sixth thread blocks until one of them finishes. The release must go in a finally block so it still happens if the call throws an error, otherwise the permits leak and the program slowly stops calling the API at all. A timeout on acquire is also useful, so a thread can give up and report an error rather than wait forever when the API is stuck."
+  },
+  {
+    "id": 6,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "Compare optimistic concurrency using compare-and-swap with pessimistic locking. When is each the better choice?",
+    "explanation": "Pessimistic locking takes a lock before touching shared data, assuming conflicts are likely, so other threads wait until the lock is released. Optimistic concurrency reads the value, computes the new value without any lock, and then uses compare-and-swap to write it only if nobody changed it in the meantime; if someone did, it retries. When conflicts are rare, the optimistic way avoids blocking and context switches and scales well, which is why atomic counters and many lock-free structures use it. When conflicts are frequent, threads keep failing and retrying, wasting CPU, and a lock that lets them queue is cheaper. The same idea appears in databases, where a version column with an update that checks the version is the optimistic version of row locking."
+  },
+  {
+    "id": 7,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "A background thread loops over a list of listeners to notify them, while other threads add and remove listeners. You sometimes get a ConcurrentModificationException. What are your options?",
+    "explanation": "The iterator notices that the list changed while it was being walked and throws, because continuing could skip or repeat elements. One option is to lock the list during both changes and iteration, but then a slow listener blocks anyone who wants to subscribe, and calling outside code under a lock risks deadlock. A better option is to take a snapshot under the lock, copy the list, release the lock, and then notify from the copy. For a list that is read far more often than it changes, which listener lists usually are, a copy-on-write list does this automatically, since every change makes a new array and readers iterate an unchanging one. The cost is that every add or remove copies the whole array, which is fine for tens of listeners but not for a list changed thousands of times a second."
+  },
+  {
+    "id": 8,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Does a cycle in a resource-allocation graph always mean deadlock?",
+    "explanation": "In a resource-allocation graph, processes and resources are nodes, with edges for requests and for allocations. If every resource type has exactly one instance, then a cycle is both necessary and sufficient for deadlock, so finding a cycle means the processes are deadlocked. If a resource type has several instances, a cycle is necessary but not sufficient: a process outside the cycle might hold an instance, finish and release it, which lets a process in the cycle continue. In that case the system needs an algorithm similar to the Banker's safety check to decide. In practice, with single-instance resources such as locks, deadlock detection simplifies to cycle detection in a wait-for graph, which a DFS does in O(V plus E)."
+  },
+  {
+    "id": 9,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is livelock, and how is it different from deadlock?",
+    "explanation": "In a deadlock the threads are blocked and do nothing, each waiting for a resource another holds. In a livelock the threads are not blocked; they keep running and changing state in response to each other, but none of them makes progress. A familiar picture is two people in a corridor who both step aside the same way again and again. In software it can happen when threads that fail to get a lock release what they hold and immediately retry in lockstep. The usual cure is to add a random delay before retrying, or to give one party priority so the symmetry breaks."
+  },
+  {
+    "id": 10,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "Hundreds of request threads read a configuration object on every request, and an admin updates it about once an hour. Would you protect it with a read-write lock or something else?",
+    "explanation": "I would avoid locks on the read path entirely by making the configuration an immutable object held in an atomic reference. Readers just load the current reference and use that object, which is a single cheap memory read with no lock. To update, the admin code builds a complete new configuration object and swaps the reference in one atomic step, so every reader sees either the whole old version or the whole new one. A read-write lock would work too, but every read still updates the lock's shared counter, and with hundreds of threads on many cores that cache line bounces between cores and slows things down. The cost of the snapshot approach is building a new object on each change and old readers briefly using stale data, both fine for an hourly update."
+  }
+]

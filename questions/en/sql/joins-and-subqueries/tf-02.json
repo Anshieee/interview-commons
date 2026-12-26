@@ -1,0 +1,74 @@
+[
+  {
+    "id": 1,
+    "kind": "tf",
+    "difficulty": 1,
+    "text": "Written with no other keyword, as in `A JOIN B ON A.id = B.a_id`, JOIN means an inner join.",
+    "answer": true,
+    "explanation": "INNER is the default and may be left out: `JOIN` and `INNER JOIN` are the same operation, keeping only the pairs of rows that satisfy the ON condition."
+  },
+  {
+    "id": 2,
+    "kind": "tf",
+    "difficulty": 3,
+    "text": "When the subquery returns no rows at all, the condition `price > ALL (SELECT price FROM Rival)` is true for every row it is tested on.",
+    "answer": true,
+    "explanation": "ALL demands that the comparison hold for every value the subquery returns, and with no values there is nothing that can fail, so it is true. The opposite holds for ANY: over an empty subquery it is false."
+  },
+  {
+    "id": 3,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "Table `Clerk` holds these rows.\n| name | branch | pay |\n| --- | --- | --- |\n| Ines | A | 50 |\n| Jun | A | 70 |\n| Kwame | B | 40 |\n| Lars | B | 40 |\n| Mei | B | 55 |\nThe query below returns two names, Jun and Mei.\n```sql\nSELECT name FROM Clerk c\nWHERE pay > (\n  SELECT AVG(pay) FROM Clerk d WHERE d.branch = c.branch\n);\n```",
+    "answer": true,
+    "explanation": "The inner query is run for each clerk's own branch: the average is (50 + 70) / 2 = 60 in A and (40 + 40 + 55) / 3 = 45 in B. Only Jun (70) and Mei (55) are paid more than their branch average."
+  },
+  {
+    "id": 4,
+    "kind": "tf",
+    "difficulty": 3,
+    "text": "Table `Author`:\n| id | name |\n| --- | --- |\n| 1 | Farid |\n| 2 | Greta |\n| 3 | Hoa |\nTable `Book`:\n| author | year |\n| --- | --- |\n| 1 | 1995 |\n| 1 | 2010 |\n| 2 | 1988 |\nThe query below returns only Farid's row, because the other two authors have no book after 2000.\n```sql\nSELECT a.name, b.year\nFROM Author a\nLEFT JOIN Book b ON b.author = a.id AND b.year > 2000;\n```",
+    "answer": false,
+    "explanation": "It returns 3 rows. A condition in ON only decides which books match; every author is still kept, so Farid appears with 2010 while Greta and Hoa appear with NULL. Moving `b.year > 2000` to WHERE is what would leave Farid alone."
+  },
+  {
+    "id": 5,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "Table `Crew` holds these rows; `boss` is the id of a person's manager.\n| id | name | boss |\n| --- | --- | --- |\n| 1 | Noor | NULL |\n| 2 | Otto | 1 |\n| 3 | Priya | 1 |\n| 4 | Quang | 2 |\nThe self-join below returns 3 rows, and Noor never appears in its first column.\n```sql\nSELECT e.name, m.name\nFROM Crew e JOIN Crew m ON e.boss = m.id;\n```",
+    "answer": true,
+    "explanation": "Otto, Priya and Quang each find their manager's row. Noor's `boss` is NULL, which equals no id, so an inner join drops her as an employee; a LEFT JOIN would keep her with a NULL manager."
+  },
+  {
+    "id": 6,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "A library's `Member` table holds (1, 'Tala'), (2, 'Umar') and (3, 'Vera'). Its `Loan(member)` table has four rows: three for member 1 and one for member 2. The query below returns 4 rows, one per loan.\n```sql\nSELECT name FROM Member\nWHERE id IN (SELECT member FROM Loan);\n```",
+    "answer": false,
+    "explanation": "It returns 2 rows, Tala and Umar. IN only tests whether a member's id is found in the list, so each member appears once however many loans match; a join to `Loan` is what would return 4 rows."
+  },
+  {
+    "id": 7,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "`Shelf` has three rows whose `genre` is 'crime', 'crime' and 'travel'; `Wish` has three rows with `genre` 'crime', 'crime' and 'poetry'. Joining them as below gives 2 rows, one for each crime row of `Shelf`.\n```sql\nSELECT * FROM Shelf JOIN Wish ON Shelf.genre = Wish.genre;\n```",
+    "answer": false,
+    "explanation": "It gives 4 rows. Each of the two crime rows in `Shelf` pairs with each of the two crime rows in `Wish`, 2 × 2 = 4, while 'travel' and 'poetry' find no partner."
+  },
+  {
+    "id": 8,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "Table `Course`:\n| id | title |\n| --- | --- |\n| 1 | Algebra |\n| 2 | Biology |\n| 3 | Chemistry |\nTable `Enrol` has three rows, whose `course` values are 1, 1 and 3. The only title returned below is Biology.\n```sql\nSELECT c.title\nFROM Course c\nLEFT JOIN Enrol e ON e.course = c.id\nWHERE e.course IS NULL;\n```",
+    "answer": true,
+    "explanation": "The LEFT JOIN gives Biology a row with NULLs because nobody is enrolled in course 2, and the WHERE keeps exactly those unmatched rows. This is the usual way to find rows with no partner."
+  },
+  {
+    "id": 9,
+    "kind": "tf",
+    "difficulty": 3,
+    "text": "`Unit(id)` holds the ids 1, 2 and 3. `Worker(name, unit)` holds two rows: ('Ivo', 1) and ('Jomo', NULL). The query below returns 2 rows, the units 2 and 3.\n```sql\nSELECT id FROM Unit\nWHERE id NOT IN (SELECT unit FROM Worker);\n```",
+    "answer": false,
+    "explanation": "It returns no rows. `2 NOT IN (1, NULL)` means `2 <> 1 AND 2 <> NULL`, and the second part is UNKNOWN, so the test is never true once the subquery yields a NULL. Filtering the NULLs out, or using NOT EXISTS, gives units 2 and 3."
+  }
+]

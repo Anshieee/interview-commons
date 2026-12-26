@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "The head of a page has `<script src=\"a.js\" defer>` followed by `<script src=\"b.js\" defer>`. The file `b.js` finishes downloading first. When and in what order do the scripts run?",
+    "options": [
+      "After the HTML is parsed: `a.js`, then `b.js`",
+      "After the HTML is parsed: `b.js`, then `a.js`",
+      "`b.js` as soon as it arrives, then `a.js` when it arrives",
+      "`a.js` at once, blocking the parser, and `b.js` after the page's load event"
+    ],
+    "answer": 0,
+    "explanation": "Deferred scripts download without blocking the parser and run once parsing is finished, in the order they appear in the document, whichever arrives first."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "An offline notes app must keep thousands of structured records, look them up through indexes, and not freeze the page while reading. Which browser store fits?",
+    "options": [
+      "IndexedDB",
+      "`localStorage`",
+      "`sessionStorage`",
+      "Cookies"
+    ],
+    "answer": 0,
+    "explanation": "IndexedDB is an asynchronous database in the browser with object stores, indexes and transactions. Web storage is synchronous and holds only strings, and cookies are tiny."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Which script attribute lets a script download in parallel and run as soon as it arrives, even in the middle of parsing and in no fixed order relative to other scripts?",
+    "options": [
+      "`nomodule`",
+      "`crossorigin`",
+      "`defer`",
+      "`async`"
+    ],
+    "answer": 3,
+    "explanation": "An `async` script runs the moment its download completes. `defer` also downloads in parallel but waits for parsing to end and keeps document order."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "The same site is open in tabs A and B, and both listen for the window's `storage` event. A script in tab A calls `localStorage.setItem('cart', '3')`. In which tabs does the listener run?",
+    "options": [
+      "In no tab, because the event exists only for `sessionStorage`",
+      "Only in tab A",
+      "In tab A and in tab B",
+      "Only in tab B"
+    ],
+    "answer": 3,
+    "explanation": "The `storage` event tells other pages of the same origin that the data changed. It is not fired in the page that made the change."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A page's font lives on another origin. The browser learns of the font at 1,000 ms, when the CSS is parsed. Setting up a connection to that origin (DNS, TCP and TLS) takes 300 ms, and downloading the font takes 200 ms. A `<link rel=\"preconnect\">` to the origin is processed at 100 ms. When is the font ready with the hint and without it?",
+    "options": [
+      "1,000 ms with it, 1,200 ms without",
+      "1,500 ms either way, because the font is still found at 1,000 ms",
+      "1,200 ms with it, 1,500 ms without",
+      "600 ms with it, 1,500 ms without"
+    ],
+    "answer": 2,
+    "explanation": "Without the hint: 1000 + 300 + 200 = 1,500 ms. With it the connection is ready at 400 ms, so when the font is found at 1,000 ms only the download remains: 1000 + 200 = 1,200 ms. Preconnect opens the connection but fetches nothing."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this print in a browser?\n```js\nlocalStorage.setItem('count', 7);\nconst v = localStorage.getItem('count');\nconsole.log(v + 1);\n```",
+    "options": [
+      "`undefined1`",
+      "`NaN`",
+      "`71`",
+      "`8`"
+    ],
+    "answer": 2,
+    "explanation": "Web storage keeps strings only, so 7 is stored as the string '7'. Adding 1 to a string joins the two as text: '71'."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A page at `https://app.example.com/home` saves a value in `localStorage`. Which of these pages can read it?",
+    "options": [
+      "`http://app.example.com/home`",
+      "`https://app.example.com/settings`",
+      "`https://app.example.com:8443/home`",
+      "`https://example.com/home`"
+    ],
+    "answer": 1,
+    "explanation": "Storage is kept per origin, which is the scheme, host and port together. Only the path differs for the settings page, while the others change the scheme, the host or the port."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A single-page app ships one 1,200 kB bundle. Code splitting moves the admin screens (350 kB) and the charts (250 kB) into chunks that load only when opened. How much script does a visitor who sees only the home page download?",
+    "options": [
+      "850 kB",
+      "600 kB",
+      "1,200 kB",
+      "950 kB"
+    ],
+    "answer": 1,
+    "explanation": "Both chunks stay on the server for this visitor: 1200 - 350 - 250 = 600 kB."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Which JavaScript form loads a module only when that line runs, and returns a promise for it?",
+    "options": [
+      "`import('./chart.js')`",
+      "`export default chart`",
+      "`import chart from './chart.js'`",
+      "`import * as chart from './chart.js'`"
+    ],
+    "answer": 0,
+    "explanation": "The function-like `import()` is a dynamic import: it fetches the module on demand and resolves a promise with it, which is how bundlers find places to split code. The other forms are static and are resolved before any code runs."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A scroll handler only sets a flag, and the visual update is done in a `requestAnimationFrame` callback that is requested at most once per frame. If 240 scroll events arrive in one second on a 60 Hz display, about how many visual updates run in that second?",
+    "options": [
+      "240",
+      "1",
+      "60",
+      "4"
+    ],
+    "answer": 2,
+    "explanation": "`requestAnimationFrame` callbacks run once before each repaint, and a 60 Hz display repaints 60 times a second, so the 240 events collapse into about 60 updates."
+  }
+]

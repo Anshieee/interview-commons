@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A toy library numbers its toys. `Owned.n` holds 2, 2, 4, 6 and 6; `Lent.n` holds only 4. How many rows does this query return?\n```sql\nSELECT n FROM Owned EXCEPT SELECT n FROM Lent;\n```",
+    "options": [
+      "2",
+      "3",
+      "4",
+      "1"
+    ],
+    "answer": 0,
+    "explanation": "EXCEPT removes 4 and, like UNION, also removes duplicates from what is left, so 2 and 6 are returned once each."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Nobody called Zed is in the `Bonus` table.\n| player | pts |\n| --- | --- |\n| Ravi | 10 |\n| Sofia | NULL |\n| Tariq | 25 |\nWhat are the two values this query returns?\n```sql\nSELECT COALESCE(SUM(pts), 0), SUM(COALESCE(pts, 0))\nFROM Bonus WHERE player = 'Zed';\n```",
+    "options": [
+      "0 and NULL",
+      "NULL and NULL",
+      "NULL and 0",
+      "0 and 0"
+    ],
+    "answer": 0,
+    "explanation": "With no matching rows SUM returns NULL. The outer COALESCE turns that NULL into 0, but a COALESCE inside SUM has no rows to work on, so the second SUM stays NULL."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A car park stores its bay numbers as text. In what order does the last statement return them?\n```sql\nCREATE TABLE Bay (code TEXT);\nINSERT INTO Bay VALUES ('9'), ('10'), ('100'), ('25');\nSELECT code FROM Bay ORDER BY code;\n```",
+    "options": [
+      "9, 25, 100, 10",
+      "10, 100, 25, 9",
+      "9, 10, 25, 100",
+      "100, 25, 10, 9"
+    ],
+    "answer": 1,
+    "explanation": "Text is compared character by character, so '10' and '100' come before '25', and '9' comes last because 9 is the largest first character. Sorting on `CAST(code AS INTEGER)` gives numeric order."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "The string in this statement has two spaces before the a, one space between a and b, and two spaces after the b. What does the statement return?\n```sql\nSELECT LENGTH(TRIM('  a b  '));\n```",
+    "options": [
+      "5",
+      "2",
+      "7",
+      "3"
+    ],
+    "answer": 3,
+    "explanation": "TRIM removes spaces from both ends only, leaving 'a b'. The space in the middle stays, so the length is 3."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Two grades are still to be entered in `Pupil`.\n| name | grade |\n| --- | --- |\n| Anouk | A |\n| Bashir | NULL |\n| Carlos | B |\n| Dina | NULL |\n| Emre | A |\nWhat does this query return?\n```sql\nSELECT COUNT(*) FROM Pupil\nWHERE CASE grade WHEN NULL THEN 'missing'\n                 WHEN 'A' THEN 'top'\n                 ELSE 'other' END = 'missing';\n```",
+    "options": [
+      "5",
+      "3",
+      "0",
+      "2"
+    ],
+    "answer": 2,
+    "explanation": "The simple form of CASE tests `grade = NULL`, which is never TRUE, so no row is labelled 'missing' and the NULL grades fall to ELSE. The test has to be written `CASE WHEN grade IS NULL THEN ...`."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Eight ballots are stored in `Vote`.\n| id | choice |\n| --- | --- |\n| 1 | a |\n| 2 | a |\n| 3 | b |\n| 4 | b |\n| 5 | c |\n| 6 | d |\n| 7 | d |\n| 8 | d |\nHow many rows does this query return?\n```sql\nSELECT DISTINCT COUNT(*) FROM Vote GROUP BY choice;\n```",
+    "options": [
+      "3",
+      "8",
+      "4",
+      "1"
+    ],
+    "answer": 0,
+    "explanation": "GROUP BY gives four groups with counts 2, 2, 1 and 3. DISTINCT is applied afterwards to the selected column, and the different counts are 2, 1 and 3."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A print queue is stored in `Job`.\n| id | status |\n| --- | --- |\n| 1 | open |\n| 2 | done |\n| 3 | open |\n| 4 | open |\n| 5 | done |\n| 6 | open |\nWhat does this query return?\n```sql\nSELECT COUNT(*) FROM (\n  SELECT * FROM Job ORDER BY id LIMIT 4\n) AS firsts\nWHERE status = 'open';\n```",
+    "options": [
+      "1",
+      "3",
+      "2",
+      "4"
+    ],
+    "answer": 1,
+    "explanation": "The inner query runs first and keeps ids 1 to 4. The outer WHERE then filters those four rows, and three of them (1, 3 and 4) are open. Filtering first and limiting afterwards would have given 4."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A factory has two rota tables. `DayShift`:\n| name | dept |\n| --- | --- |\n| Ali | ops |\n| Bea | ops |\n`NightShift`:\n| name | dept |\n| --- | --- |\n| Ali | hr |\n| Bea | ops |\nHow many rows does this query return?\n```sql\nSELECT name, dept FROM DayShift\nUNION\nSELECT name, dept FROM NightShift;\n```",
+    "options": [
+      "4",
+      "1",
+      "3",
+      "2"
+    ],
+    "answer": 2,
+    "explanation": "UNION compares whole rows. (Bea, ops) appears in both tables and is kept once, but (Ali, ops) and (Ali, hr) differ in dept, so both stay: 3 rows."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Two runners in `Runner` did not finish and have no time.\n| name | secs |\n| --- | --- |\n| Ana | 52 |\n| Bo | NULL |\n| Chidi | 47 |\n| Dmitri | NULL |\n| Emi | 50 |\nWhich names does this query return, in order?\n```sql\nSELECT name FROM Runner ORDER BY secs NULLS LAST LIMIT 3;\n```",
+    "options": [
+      "Bo, Dmitri, Chidi",
+      "Chidi, Emi, Bo",
+      "Ana, Emi, Chidi",
+      "Chidi, Emi, Ana"
+    ],
+    "answer": 3,
+    "explanation": "The times sort upward as 47, 50, 52 and NULLS LAST pushes the two missing times to the end, so the first three rows are Chidi, Emi and Ana."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A builder's yard records each delivery in `Load`.\n| kind | kg |\n| --- | --- |\n| sand | 30 |\n| gravel | 45 |\n| sand | 25 |\n| brick | 50 |\n| gravel | 15 |\nWhat does this query return?\n```sql\nSELECT kind FROM Load\nGROUP BY kind\nORDER BY SUM(kg) DESC\nLIMIT 1;\n```",
+    "options": [
+      "brick",
+      "An error, because ORDER BY cannot use an aggregate",
+      "gravel",
+      "sand"
+    ],
+    "answer": 2,
+    "explanation": "Grouping comes before sorting, so ORDER BY may sort the groups by their totals: sand 55, gravel 60, brick 50. LIMIT 1 then keeps gravel, although brick has the largest single delivery."
+  }
+]

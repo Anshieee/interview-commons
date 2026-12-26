@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Why can't JavaScript in a web page call an ordinary gRPC service directly, so that gRPC-Web and a proxy are normally put in between?",
+    "options": [
+      "Browser APIs do not give scripts the control over HTTP/2 frames and trailers that gRPC needs",
+      "Browsers cannot handle binary data",
+      "gRPC services cannot be reached over TLS",
+      "Protocol Buffers messages cannot be built in JavaScript"
+    ],
+    "answer": 0,
+    "explanation": "gRPC depends on low-level HTTP/2 features, including trailers that carry the call status, which browser request APIs do not expose. gRPC-Web is a variant that a proxy translates to real gRPC."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A counter resource holds the value 3. One client sends `PUT /counters/9` with the body `{\"value\": 10}` four times. Starting again from 3, another client sends `POST /counters/9/increment`, which adds 1, four times. What are the two final values?",
+    "options": [
+      "40 after the PUTs, 7 after the POSTs",
+      "10 after the PUTs, 7 after the POSTs",
+      "10 after the PUTs, 4 after the POSTs",
+      "13 after the PUTs, 7 after the POSTs"
+    ],
+    "answer": 1,
+    "explanation": "PUT sets the value to 10 each time, so repeating it changes nothing more: 10. Each POST adds 1 again, so 3 + 4 = 7. That is the difference between an idempotent and a non-idempotent request."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Chen is already logged in. Before saving his edit, the service checks whether his account is allowed to change document 12. What is this check called?",
+    "options": [
+      "Federation",
+      "Identification",
+      "Authentication",
+      "Authorisation"
+    ],
+    "answer": 3,
+    "explanation": "His identity is already established; the question now is whether that identity has permission for this action on this resource, which is authorisation."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Which failure should a client NOT retry with the same request, because repeating it cannot succeed?",
+    "options": [
+      "503 Service Unavailable",
+      "400 Bad Request",
+      "A connection timeout on a GET",
+      "429 Too Many Requests, once the wait the server asked for is over"
+    ],
+    "answer": 1,
+    "explanation": "A 400 says the request itself is wrong, and sending the same bytes again gives the same answer. The other three are passing conditions that a later attempt can get through."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A proxy may repeat a request by itself only if the method is idempotent, and may fetch it ahead of time only if the method is safe. Which of these methods may it repeat but not fetch ahead of time?",
+    "options": [
+      "POST",
+      "HEAD",
+      "GET",
+      "DELETE"
+    ],
+    "answer": 3,
+    "explanation": "DELETE changes state, so it is not safe, but deleting twice leaves the same state as deleting once, so it is idempotent. GET and HEAD are both safe and idempotent; POST is neither."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A report endpoint runs `SELECT ... ORDER BY id LIMIT 20 OFFSET 900000`. The first page is fast but this one is slow, although both return 20 rows. Why?",
+    "options": [
+      "The database sorts the rows only when an offset is given",
+      "Rows late in a table are always wider than rows near its start",
+      "The database must step through and throw away 900,000 rows before reaching the 20 it returns",
+      "The limit is ignored once the offset is larger than the limit"
+    ],
+    "answer": 2,
+    "explanation": "An offset is not a jump: the engine produces the rows in order and discards the first 900,000. The cost grows with the offset, which is why deep pages are slow and keyset paging is used instead."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A client picks an API version by sending `Accept: application/vnd.shop.v3+json`, and the URL never changes. Which versioning style is this?",
+    "options": [
+      "URL path versioning",
+      "Media-type versioning through content negotiation",
+      "Versioning by host name",
+      "Query-parameter versioning"
+    ],
+    "answer": 1,
+    "explanation": "The version is part of the media type that the client asks for in `Accept`, so the same URL can answer in several versions."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Which URL best names 'all comments on article 31' in a REST API?",
+    "options": [
+      "`/comments/articles/31`",
+      "`/getCommentsForArticle?id=31`",
+      "`/articles/comments/31`",
+      "`/articles/31/comments`"
+    ],
+    "answer": 3,
+    "explanation": "A sub-collection hangs off its parent resource: the collection `articles`, then the article's id, then its `comments`. Verbs such as 'get' belong in the HTTP method, not the path."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Version 1 of an orders API is used by hundreds of clients. Which change can ship inside version 1 without breaking clients that ignore fields they do not know?",
+    "options": [
+      "Adding an optional `gift_note` field to the response",
+      "Changing `quantity` from a number to a string",
+      "Renaming `total` to `amount`",
+      "Removing the `status` field"
+    ],
+    "answer": 0,
+    "explanation": "A new optional field leaves everything that old clients read untouched. Renaming, removing or retyping a field changes what they already depend on."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A webhook endpoint is a public URL, so anyone could post fake events to it. Which check lets the receiver confirm that an event really came from the provider and was not altered?",
+    "options": [
+      "Check that the body is valid JSON",
+      "Check that the `User-Agent` header names the provider",
+      "Recompute an HMAC of the raw body with the shared secret and compare it with the signature header",
+      "Check that the request uses the POST method"
+    ],
+    "answer": 2,
+    "explanation": "Only the provider and the receiver know the secret, so only they can produce the right HMAC for a given body. The method, the JSON shape and the `User-Agent` can all be copied by anyone."
+  }
+]

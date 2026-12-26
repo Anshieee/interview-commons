@@ -1,0 +1,72 @@
+[
+  {
+    "id": 1,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "In PostgreSQL, what is the difference between lock_timeout and statement_timeout, and why might you set both?",
+    "explanation": "statement_timeout cancels any statement that runs longer than the limit, whatever the reason, so it protects the server from runaway queries. lock_timeout cancels a statement only if it has waited longer than the limit to get a lock, so it stops a query from sitting in a queue behind another transaction. The difference matters most for schema changes: an ALTER TABLE that waits for a lock also blocks every query that arrives after it, so the whole table can freeze. Setting lock_timeout to a few seconds before the migration makes it give up quickly and retry later instead of causing an outage. A typical setup is a statement_timeout of thirty seconds for web requests and a short lock_timeout for migrations and background jobs."
+  },
+  {
+    "id": 2,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "Your checkout code opens a transaction, locks the order row, calls the payment gateway over HTTP, and only then commits. Under load the database runs out of connections and requests wait on locks. What is wrong?",
+    "explanation": "The transaction stays open for as long as the gateway takes to answer, which can be several seconds or a full timeout, and all that time it holds a database connection and the row lock. Every other request that touches that order or needs a connection has to wait, so a slow gateway turns into a slow database. The rule is to keep transactions short and never wait on the network inside them. I would first commit the order with a status such as payment_pending, then call the gateway outside any transaction, and finally open a new short transaction to mark the order paid or failed. Because the process can crash between those steps, I would add a job that finds orders stuck in pending and asks the gateway for their status, and send an idempotency key so a retry cannot charge twice."
+  },
+  {
+    "id": 3,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is the difference between DELETE, TRUNCATE and DROP in SQL?",
+    "explanation": "DELETE removes rows from a table, can use a WHERE clause to remove only some, and logs each row so it can be rolled back inside a transaction. TRUNCATE removes all rows at once, is much faster, and cannot filter with WHERE. DROP removes the whole table, including its structure, indexes and data. In short: DELETE removes some or all rows, TRUNCATE empties the table, DROP deletes the table itself."
+  },
+  {
+    "id": 4,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is the difference between UNION and UNION ALL in SQL?",
+    "explanation": "Both combine the results of two SELECT statements that return the same number of columns with compatible types. UNION removes duplicate rows from the combined result, while UNION ALL keeps every row. Because UNION has to sort or hash the rows to find duplicates, UNION ALL is faster. Use UNION ALL when you know there are no duplicates or when duplicates are wanted."
+  },
+  {
+    "id": 5,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is a materialized view, and how is it different from an ordinary view?",
+    "explanation": "An ordinary view is just a saved query; every time you select from it, the database runs the underlying query again, so it is always up to date but costs as much as the query. A materialized view stores the result of the query as real data on disk, so reading it is fast even when the query behind it involves large joins and aggregations. The trade-off is staleness: the stored result must be refreshed, either on a schedule, on demand or, in some systems, automatically when the base tables change. Materialized views suit dashboards and reports where data a few minutes old is acceptable, such as daily sales totals per branch."
+  },
+  {
+    "id": 6,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "NoSQL databases are often called schemaless. Is that really true, and what is the risk?",
+    "explanation": "It is more accurate to say that they are schema-on-read rather than schema-on-write. The database does not enforce a structure when data is written, but the application code that reads the data still expects certain fields with certain types, so the schema exists, only implicitly in the code. The benefit is that you can add fields without a migration and store records of different shapes side by side. The risk is that over time documents in the same collection end up with many shapes, such as a price stored as a number in some and a string in others, and every reader must handle all of them. Good teams add validation rules, which MongoDB supports with JSON Schema, and version their documents so that old shapes can be migrated deliberately."
+  },
+  {
+    "id": 7,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "What is a candidate key, and how is it different from a super key?",
+    "explanation": "A super key is any set of columns whose values are unique for every row, even if it contains extra columns that are not needed. A candidate key is a minimal super key: remove any one column from it and it stops being unique. A table can have several candidate keys, and the designer picks one of them as the primary key; the others are often enforced with UNIQUE constraints. For example, in a students table both student_id and email may be candidate keys, while the pair (student_id, name) is a super key but not a candidate key because student_id alone is already unique."
+  },
+  {
+    "id": 8,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Why do teams often use Elasticsearch next to a relational database instead of as the main database?",
+    "explanation": "Elasticsearch is built for search: it has inverted indexes, relevance ranking, typo tolerance and fast filtering and aggregation over large amounts of text. But it is not designed as a primary system of record: it lacks multi-document transactions and foreign keys, and its index is near real time, so a just-written document may not appear in searches for about a second. So the usual pattern is to keep the authoritative data in a relational database and copy it into Elasticsearch for searching. The copy is kept up to date by indexing changes from the application, from an outbox, or through change data capture from the database log. If the search index is ever lost or corrupted, it can be rebuilt from the database."
+  },
+  {
+    "id": 9,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "What is the difference between synchronous and asynchronous replication, and what does each cost you?",
+    "explanation": "With synchronous replication the primary waits until at least one replica has saved a write before telling the client it succeeded. If the primary then dies, no confirmed write is lost, but every write is slower by a network round trip, and if the replica is down or slow, writes stall. With asynchronous replication the primary confirms at once and ships changes to replicas in the background, so writes are fast and a slow replica does not block anything. The cost is that a failover can lose the last few seconds of confirmed writes that had not yet reached the replica. Many systems choose a middle path: one synchronous replica nearby for safety and the rest asynchronous."
+  },
+  {
+    "id": 10,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "What is the difference between a database schema and a database instance?",
+    "explanation": "The schema is the design of the database: the tables, columns, data types, keys and constraints. It changes rarely, usually through a planned migration. The instance, sometimes called the state, is the actual data stored at a particular moment, which changes with every insert, update and delete. A useful comparison is that the schema is like a class definition and the instance is like the objects that exist at runtime. A valid instance must always satisfy every rule in the schema, for example no two rows sharing the same primary key."
+  }
+]

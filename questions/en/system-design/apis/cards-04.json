@@ -1,0 +1,65 @@
+[
+  {
+    "id": 1,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "How do you document an API so that other developers can use it?",
+    "explanation": "Good API documentation tells a developer how to authenticate, lists every endpoint with its method, parameters, request body and response format, and shows the possible error codes. Real example requests and responses help more than long descriptions. Many teams describe the API in a machine-readable specification such as OpenAPI, from which tools generate interactive documentation pages, client libraries and tests. Keeping the specification next to the code and checking it in the build stops the documentation from drifting away from what the API really does."
+  },
+  {
+    "id": 2,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What does an API gateway do that a plain load balancer does not, and when is it worth adding?",
+    "explanation": "A load balancer mainly spreads traffic across healthy copies of the same service. An API gateway is a single entry point for many services: it routes each path to the right service and handles shared concerns such as authentication, rate limiting per API key, request logging, response caching and sometimes joining calls into one response. That keeps each service from implementing login checks and limits again in its own way. The costs are one more hop of latency, one more component that must be highly available, and a risk of putting business logic in the gateway. It is worth adding when there are several services and outside clients, but for one monolith a load balancer or reverse proxy is enough."
+  },
+  {
+    "id": 3,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What are the basic steps to secure a public web API?",
+    "explanation": "Serve it only over HTTPS so that tokens and data cannot be read or changed in transit. Authenticate every request, for example with OAuth tokens or API keys, and check authorization on every resource, making sure user A cannot fetch user B's order just by changing the ID in the URL. Validate and limit all input, use parameterized queries, and return only the fields the client needs so no internal data leaks. Add rate limiting, log security events, and keep secrets out of URLs and source code. The most common real-world flaw is the missing object-level authorization check, not a broken encryption algorithm."
+  },
+  {
+    "id": 4,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "A third-party API you depend on becomes slow, and soon your whole service is slow too. How do you protect your service from this?",
+    "explanation": "When the other API slows down, every request to it holds one of your worker threads or connections, so your own pool fills up and even unrelated pages start waiting. The first protection is a short timeout on every outgoing call, so a slow dependency cannot hold a worker for long. Next, a circuit breaker stops calling the API for a short time after many failures and returns a fallback, such as cached data or a friendly message, instead. Retries should be limited and use backoff with some randomness, or they add even more load to an API that is already struggling. Where possible, the call can also be moved to a background job so users are not waiting on it."
+  },
+  {
+    "id": 5,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What are server-sent events, and when would you use them instead of WebSockets?",
+    "explanation": "Server-sent events let a server push a stream of text messages to the browser over one long-lived ordinary HTTP response. The browser's built-in EventSource interface handles the connection and reconnects automatically, resuming from the last event ID it received. Unlike WebSockets, the stream is one-way, from server to client, but it works through normal HTTP infrastructure such as proxies and authentication. It suits live scores, notifications, progress updates or streaming text, where the client only listens. When both sides need to send frequent messages, such as a chat or a multiplayer game, WebSockets are the better fit."
+  },
+  {
+    "id": 6,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Explain to a junior developer why retries should use exponential backoff with jitter.",
+    "explanation": "If a service fails and every client retries immediately or at a fixed interval, all the retries arrive together and can keep the struggling service down. Exponential backoff makes each client wait longer after each failure, such as one second, then two, then four, so the total load drops quickly. Jitter adds a random part to each wait, so a thousand clients that failed at the same moment do not retry at exactly the same moment again. For example, instead of waiting exactly four seconds, a client waits a random time between zero and four seconds. You should also cap the wait and the number of attempts, and only retry errors that can succeed later, such as timeouts or 503, never a 400 caused by bad input."
+  },
+  {
+    "id": 7,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "When should two backend services talk through a direct HTTP call, and when through a message queue?",
+    "explanation": "A direct HTTP call is right when the caller needs the answer to continue, such as checking whether a coupon is valid before showing the price. It is simple to build and debug, but it couples the two services in time: if the other one is slow or down, the caller is slow or fails too. A message queue is right when the caller only needs the work to happen eventually, such as sending a receipt email or updating search indexes after an order is placed. The queue absorbs traffic spikes, lets the consumer be down for a while, and allows retries without the user waiting. The cost is more infrastructure, messages that may arrive twice or out of order, and harder tracing of a request across services."
+  },
+  {
+    "id": 8,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "An API request starts a job that takes several minutes, such as generating a large report. How would you design it?",
+    "explanation": "Do not keep the HTTP request open, because proxies and clients time out long before the job finishes. Instead, accept the request, put the work on a background queue, and reply at once with 202 Accepted and the URL of a job resource, such as /jobs/123. The client then checks that URL for the status, such as pending, running, done or failed, and when it is done the response links to the finished report; a webhook or a push message can replace the polling. The job should be safe to retry and should record progress and errors, so a worker crash does not lose it silently."
+  },
+  {
+    "id": 9,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is the difference between the status codes 400, 409 and 422 in an API?",
+    "explanation": "400 Bad Request means the server could not understand the request at all, for example the JSON is malformed or a required parameter is missing or has the wrong type. 422 Unprocessable Content means the request was well formed but the values break a validation rule, such as an end date before the start date or a negative quantity. 409 Conflict means the request is valid on its own but clashes with the current state of the resource, such as registering a username that is already taken or editing a record that someone else changed. Many APIs use 400 for both of the first two cases, which is acceptable as long as the body explains which field is wrong. Being consistent matters more than the exact choice."
+  }
+]

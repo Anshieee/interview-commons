@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Which change applies the dependency inversion principle to this class?\n```java\nclass InvoiceService {\n    private final MySqlInvoiceStore store = new MySqlInvoiceStore();\n\n    void issue(Invoice inv) { store.insert(inv); }\n}\n```",
+    "options": [
+      "Add an interface `InvoiceStore`, have `MySqlInvoiceStore` implement it, and pass an `InvoiceStore` into the constructor",
+      "Replace `new MySqlInvoiceStore()` with `MySqlInvoiceStore.getInstance()`",
+      "Pass a `MySqlInvoiceStore` into the constructor instead of creating it inside the class",
+      "Make the `store` field `static` so that all services share one object"
+    ],
+    "answer": 0,
+    "explanation": "Only the interface version makes the service depend on an abstraction. Passing in, sharing or looking up a `MySqlInvoiceStore` still ties the business code to that concrete class."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "What does this print?\n```java\nString s = \"abc\";\ns.concat(\"d\");\nSystem.out.println(s);\n```",
+    "options": [
+      "d",
+      "abc",
+      "Nothing: the code does not compile",
+      "abcd"
+    ],
+    "answer": 1,
+    "explanation": "Java strings are immutable: `concat` returns a new string and leaves `s` untouched. The result is thrown away here, so `s` is still `abc`."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Tariq writes validation for a phone field. A week later he needs almost the same lines for a fax field, and a month later for a pager field. By the 'rule of three', when should he pull the lines out into a shared function?",
+    "options": [
+      "As soon as the second copy is written",
+      "Only once there are ten or more copies",
+      "When the third copy is about to be written",
+      "Before writing the first version, to be ready for reuse"
+    ],
+    "answer": 2,
+    "explanation": "The rule of three says: write it the first time, put up with a duplicate the second time, and refactor on the third. By then the shape of what is truly shared is clear."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Objects of `java.util.Date` can be changed through `setTime`. This class has a `final` field and no setter. Why is `Booking` still not immutable?\n```java\nfinal class Booking {\n    private final Date start;\n\n    Booking(Date start) { this.start = start; }\n\n    Date getStart() { return start; }\n}\n```",
+    "options": [
+      "Without a setter the field can never be given a value",
+      "The caller keeps, and the getter hands out, a reference to the same changeable `Date`, so the stored value can be altered from outside",
+      "A field must be `static` as well as `final` before it is immutable",
+      "A `final` class is not allowed to have `final` fields"
+    ],
+    "answer": 1,
+    "explanation": "`final` fixes which object the field refers to, not the state of that object. Copying the date in the constructor and in the getter (defensive copies), or using an immutable date type, closes the hole."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "`backup` calls only `read`, yet it must be given the whole `Storage` type and is affected by changes to any of its methods. Which principle says `backup` should depend on a narrower `Readable` type?\n```python\nclass Storage:\n    def read(self, key): ...\n    def write(self, key, data): ...\n    def delete(self, key): ...\n    def resize(self, new_size): ...\n\ndef backup(storage: Storage, keys):\n    return [storage.read(k) for k in keys]\n```",
+    "options": [
+      "YAGNI",
+      "Liskov substitution principle",
+      "Interface segregation principle",
+      "Open-closed principle"
+    ],
+    "answer": 2,
+    "explanation": "Interface segregation says no client should be forced to depend on methods it does not use. `backup` needs only reading, so a one-method interface is all it should see."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "`employee` is a record with 40 fields, and the function uses one of them. Which pair names the coupling shown and the looser kind it would have if it took the hiring date directly?\n```python\ndef years_of_service(employee, today):\n    return today.year - employee.hired.year\n```",
+    "options": [
+      "Content coupling now; stamp coupling afterwards",
+      "Control coupling now; data coupling afterwards",
+      "Stamp coupling now; data coupling afterwards",
+      "Data coupling now; stamp coupling afterwards"
+    ],
+    "answer": 2,
+    "explanation": "Passing a whole structure when only part of it is needed is stamp coupling: the function now depends on the shape of `employee`. Passing just the date it needs is data coupling, the loosest kind."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "`class AuditLog extends ArrayList<String>` uses only `add` and `size` out of the many inherited methods, and callers have started calling `clear()` on the log. Which refactoring fits?",
+    "options": [
+      "Pull Up Method",
+      "Extract Subclass",
+      "Replace Delegation with Inheritance",
+      "Replace Inheritance with Delegation"
+    ],
+    "answer": 3,
+    "explanation": "The log should hold a private list and forward only `add` and `size` to it. Then `clear()` and the other list methods are no longer part of the log's public face."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this print?\n```python\ntotal = 0\n\ndef add_to_total(x):\n    global total\n    total += x\n    return total\n\nprint(add_to_total(2), add_to_total(2))\n```",
+    "options": [
+      "0 2",
+      "2 4",
+      "2 2",
+      "4 4"
+    ],
+    "answer": 1,
+    "explanation": "The first call makes `total` 2 and the second makes it 4. Two calls with the same argument give different results because the function reads and writes state outside itself, so it is not pure."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "What does this print? Assume the needed imports.\n```java\nList<Integer> inner = new ArrayList<>(List.of(1, 2));\nList<Integer> view = Collections.unmodifiableList(inner);\ninner.add(3);\nSystem.out.println(view.size());\n```",
+    "options": [
+      "Nothing: `inner.add(3)` throws `UnsupportedOperationException`",
+      "2",
+      "Nothing: the code does not compile",
+      "3"
+    ],
+    "answer": 3,
+    "explanation": "`unmodifiableList` returns a read-only view of `inner`, not a copy, so changes made through `inner` show through the view. `List.copyOf(inner)` would have given a separate unchangeable snapshot of size 2."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Which class, as described, best follows the single responsibility principle?",
+    "options": [
+      "`PasswordHasher`: turns a password into a salted hash and checks a password against a hash",
+      "`Helpers`: formats dates, copies files and rounds prices",
+      "`OrderScreen`: draws the order form, validates it and works out the shipping cost",
+      "`UserManager`: hashes passwords, writes users to the database and builds the welcome email"
+    ],
+    "answer": 0,
+    "explanation": "Hashing and checking a password are two sides of one job, so the class has a single reason to change. Each of the others mixes unrelated jobs such as storage, presentation and business rules."
+  }
+]

@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A method is added to the prototype after the object was made. What is logged?\n```js\nfunction Robot(name) {\n  this.name = name;\n}\nconst r = new Robot('Ada');\nRobot.prototype.greet = function () {\n  return 'beep ' + this.name;\n};\nconsole.log(r.greet());\n```",
+    "options": [
+      "beep Ada",
+      "beep undefined",
+      "Nothing: a TypeError says `r.greet` is not a function",
+      "undefined"
+    ],
+    "answer": 0,
+    "explanation": "An object does not copy its prototype; it keeps a live link to it. A method added to `Robot.prototype` later is found when `r.greet` is looked up, with `this` set to `r`."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What is logged?\n```js\nPromise.any([\n  Promise.reject(new Error('a')),\n  new Promise((r) => setTimeout(() => r('b'), 20)),\n  new Promise((r) => setTimeout(() => r('c'), 5)),\n]).then((v) => console.log(v));\n```",
+    "options": [
+      "undefined",
+      "b",
+      "Nothing is printed, because the first promise rejected",
+      "c"
+    ],
+    "answer": 3,
+    "explanation": "`Promise.any` ignores rejections and fulfils with the first input that fulfils. That is `c` after 5 ms, ahead of `b` after 20 ms."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this print?\n```js\nfunction Basket() {}\nBasket.prototype.items = [];\nconst b1 = new Basket();\nconst b2 = new Basket();\nb1.items.push('pear');\nconsole.log(b2.items.length, b1.items === b2.items);\n```",
+    "options": [
+      "1 false",
+      "1 true",
+      "0 true",
+      "0 false"
+    ],
+    "answer": 1,
+    "explanation": "`items` is one array stored on the prototype, and `push` changes that array without creating an own property on `b1`. Both instances therefore see the same array, now holding one item."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A sealed object is changed in strict mode. What does this print?\n```js\n'use strict';\nconst sealed = Object.seal({ a: 1 });\nsealed.a = 2;\nlet added = 'yes';\ntry {\n  sealed.b = 3;\n} catch (e) {\n  added = 'no';\n}\nconsole.log(sealed.a, added, Object.isFrozen(sealed), Object.isSealed(sealed));\n```",
+    "options": [
+      "2 no true true",
+      "2 no false true",
+      "1 no true true",
+      "2 yes false true"
+    ],
+    "answer": 1,
+    "explanation": "`Object.seal` stops properties being added or removed but still lets existing ones change, so `a` becomes 2 and adding `b` throws. A sealed object whose property can still be written is not frozen."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "`guard` returns the promise without awaiting it. What is logged?\n```js\nasync function risky() {\n  throw new Error('nope');\n}\nasync function guard() {\n  try {\n    return risky();\n  } catch (e) {\n    return 'recovered';\n  }\n}\nguard().then(\n  (v) => console.log('ok ' + v),\n  (e) => console.log('fail ' + e.message)\n);\n```",
+    "options": [
+      "ok recovered",
+      "ok undefined",
+      "fail nope",
+      "ok [object Promise]"
+    ],
+    "answer": 2,
+    "explanation": "`risky()` does not throw: it returns a rejected promise, and without `await` the `try` block has already ended when that rejection is dealt with. The rejection passes straight to the caller; `return await risky()` would have been caught."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What two lines does this print?\n```js\nPromise.reject(new Error('boom'))\n  .then(() => console.log('skipped'))\n  .catch((e) => {\n    console.log('caught ' + e.message);\n    return 'ok';\n  })\n  .then((v) => console.log('next ' + v));\n```",
+    "options": [
+      "`skipped` then `caught boom`",
+      "`caught boom` and nothing else",
+      "`caught boom` then `next ok`",
+      "`caught boom` then `next undefined`"
+    ],
+    "answer": 2,
+    "explanation": "A rejection skips `then` callbacks until it reaches a `catch`. Once `catch` returns a value the chain is fulfilled again, so the next `then` runs with `ok`."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "What letters does this print, in order?\n```js\nsetTimeout(() => console.log('A'), 30);\nsetTimeout(() => console.log('B'), 0);\nsetTimeout(() => console.log('C'), 10);\nconsole.log('D');\n```",
+    "options": [
+      "A, B, C, D",
+      "B, D, C, A",
+      "D, A, B, C",
+      "D, B, C, A"
+    ],
+    "answer": 3,
+    "explanation": "`D` is synchronous, so it comes first. The timers then fire in order of their delays, 0, 10 and 30 milliseconds, not in the order they were written."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What two values are logged?\n```js\nconst ready = Promise.resolve('data');\nlet seen = 'nothing';\nready.then((v) => {\n  seen = v;\n});\nconsole.log(seen);\nsetTimeout(() => console.log(seen), 0);\n```",
+    "options": [
+      "nothing, data",
+      "undefined, data",
+      "data, data",
+      "nothing, nothing"
+    ],
+    "answer": 0,
+    "explanation": "The `then` callback has not run when the first `console.log` runs, so `seen` is still `nothing`. The callback runs as a microtask before the timer, which then logs `data`."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "What is the order of the seven letters?\n```js\nconsole.log('a');\nsetTimeout(() => console.log('b'), 0);\n(async () => {\n  console.log('c');\n  await Promise.resolve();\n  console.log('d');\n  setTimeout(() => console.log('e'), 0);\n})();\nPromise.resolve().then(() => console.log('f'));\nconsole.log('g');\n```",
+    "options": [
+      "a, c, d, g, f, b, e",
+      "a, c, g, d, f, e, b",
+      "a, c, g, d, f, b, e",
+      "a, c, g, f, d, b, e"
+    ],
+    "answer": 2,
+    "explanation": "Synchronous output is a, c, g. The async function's continuation was queued before the `then` callback, so d comes before f; then the timers fire in the order they were set, b and then e."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Both methods are pulled off the object and called on their own. What is logged, in order?\n```js\nclass Counter {\n  count = 0;\n  inc() {\n    this.count++;\n    return this.count;\n  }\n  incArrow = () => {\n    this.count++;\n    return this.count;\n  };\n}\nconst c = new Counter();\nconst { inc, incArrow } = c;\nconsole.log(incArrow());\ntry {\n  inc();\n} catch (e) {\n  console.log(e.name);\n}\nconsole.log(c.count);\n```",
+    "options": [
+      "1, TypeError, 2",
+      "1, 2",
+      "1, TypeError, 1",
+      "TypeError, TypeError, 0"
+    ],
+    "answer": 2,
+    "explanation": "The arrow function in a class field keeps the `this` of the instance, so it still counts to 1. The ordinary method loses its `this` when called bare; class code is strict, so `this` is `undefined` and reading `this.count` throws a `TypeError`, leaving the count at 1."
+  }
+]

@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A messaging app shows each pair of users a short code derived from their two public keys and invites them to compare it in person. What does a matching code rule out?",
+    "options": [
+      "That the messages are stored on the provider's servers",
+      "That either phone has malicious software on it",
+      "That either user chose a weak screen-lock code",
+      "That someone in the middle swapped in their own public keys"
+    ],
+    "answer": 3,
+    "explanation": "If an attacker had replaced the public keys, the two users would be holding different keys and their codes would differ. Comparing over a separate trusted channel authenticates the keys."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "In a Diffie-Hellman exchange an eavesdropper sees the prime, the base and both public values. Why can the eavesdropper still not compute the shared secret at real key sizes?",
+    "options": [
+      "The two public values are encrypted with the other party's public key before sending",
+      "The shared secret is sent afterwards inside a signed certificate",
+      "It would need a private exponent, which cannot feasibly be recovered from the public values",
+      "The prime and the base are replaced with new ones after every message"
+    ],
+    "answer": 2,
+    "explanation": "The shared secret is a public value raised to a private exponent. Finding that exponent from the public value is the discrete logarithm problem, for which no practical method is known at proper sizes."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "The private key of a certificate authority that browsers trust is stolen. What does this let the thief do?",
+    "options": [
+      "Issue certificates for any domain name that those browsers will accept",
+      "Read the private keys of the sites that the authority has certified",
+      "Nothing until the certificates already issued have expired",
+      "Decrypt the recorded traffic of every site holding a certificate from that authority"
+    ],
+    "answer": 0,
+    "explanation": "The authority's key signs certificates, so its holder can vouch for any name with any key and then impersonate that site. The authority never held its customers' private keys, so those and their traffic are not directly exposed."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A system encrypts a file by splitting it into 16-byte blocks and encrypting every block separately with the same key, with no random starting value. What can someone who sees only the ciphertext learn?",
+    "options": [
+      "Nothing, since each block is strongly encrypted",
+      "The whole plaintext, since the blocks can be decrypted in any order",
+      "Which blocks of the file are identical to one another",
+      "The key, by comparing any two ciphertext blocks"
+    ],
+    "answer": 2,
+    "explanation": "Encrypting blocks independently is deterministic: equal plaintext blocks give equal ciphertext blocks. Repetition and structure in the file stay visible even though no single block can be read."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A site builds each password-reset token as the SHA-256 hash of the user's email address followed by the time of the request in seconds. Why is this unsafe?",
+    "options": [
+      "No two users could ever be sent different tokens",
+      "The token can be decrypted to reveal the user's password",
+      "SHA-256 outputs are too short to be placed in a link",
+      "Both inputs can be guessed, so an attacker can compute a victim's token"
+    ],
+    "answer": 3,
+    "explanation": "A hash adds no secrecy when its inputs are known: the attacker requests a reset for the victim and hashes the address with each second around that time. A token must be unpredictable, which means random."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "An API issues self-contained signed tokens valid for 24 hours and keeps no record of them. A token is stolen, and the user then logs out, which deletes the token from her own browser. Can the thief still use the stolen copy?",
+    "options": [
+      "Yes, and it keeps working even after the 24 hours have passed",
+      "No, because a token works only from the browser it was issued to",
+      "No, because logging out changes the signature of every copy",
+      "Yes, until it expires, because the server keeps nothing to cancel"
+    ],
+    "answer": 3,
+    "explanation": "With no server-side record there is nothing to delete at logout, so every copy stays valid until its expiry. Early revocation needs server state, such as a list of revoked tokens, or very short lifetimes."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "In the authorization code flow the browser carries only a one-time code back to the client; the access token is fetched afterwards by a direct server-to-server call. Why is the token not returned through the browser?",
+    "options": [
+      "Addresses seen by the browser can leak, and a leaked code alone cannot be redeemed",
+      "The resource server needs the code in order to decrypt the token",
+      "The token must first be signed by the user's browser",
+      "Browsers cannot carry strings as long as an access token"
+    ],
+    "answer": 0,
+    "explanation": "Anything in a redirect is exposed to the browser and whatever can observe it. A leaked code cannot be redeemed without the client's secret or verifier, while the token itself travels only on the direct, authenticated channel."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Fatima types her password and the six-digit code from her authenticator app into a convincing fake login page. The page's operator passes both to the real site within seconds. What happens?",
+    "options": [
+      "The code fails, because each code is tied to the address of Fatima's device",
+      "The operator gets in, because the code works for whoever submits it in time",
+      "The operator gains the password only, because a code cannot be passed on",
+      "The real site rejects the code, because it was typed on a different domain"
+    ],
+    "answer": 1,
+    "explanation": "A one-time code is just a short secret that the user reads and types, so it can be relayed like a password while it is still valid. It protects against stolen passwords, not against real-time phishing."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Nikolai signs in with a hardware security key. A fake site at a look-alike domain passes the real site's login challenge to his browser, and he touches the key. Why does the attacker still fail?",
+    "options": [
+      "The key needs a fresh code by text message for every new domain",
+      "The key's response is tied to the domain the browser really sees, so it fails at the real site",
+      "The key works only on networks that the real site has approved",
+      "The key sends his password in encrypted form, which the fake site cannot read"
+    ],
+    "answer": 1,
+    "explanation": "The browser includes the site's real origin in what the key signs, and the key's credentials are scoped to the genuine domain. A response produced on the look-alike domain therefore does not verify at the real site."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Which login uses two different authentication factors?",
+    "options": [
+      "A fingerprint scan, then a face scan",
+      "A password, then a code from an authenticator app on the user's phone",
+      "A password, then the answer to a security question set at sign-up",
+      "A password, then a memorised PIN chosen when the account was opened"
+    ],
+    "answer": 1,
+    "explanation": "Factors are something you know, something you have and something you are. A password is knowledge and the phone is possession; the other pairs repeat one category."
+  }
+]

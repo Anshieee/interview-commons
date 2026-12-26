@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "An ordinary user (not root) runs these three commands in a directory of their own. What is the result?\n```bash\necho one > diary.txt\nchmod u-w diary.txt\necho two >> diary.txt\n```",
+    "options": [
+      "The file holds `one` and `two`, because an owner can always write to their own file",
+      "The last command fails with \"Permission denied\"; the file holds only `one`",
+      "`chmod` fails, because an owner cannot take away their own permission",
+      "The file holds only `two`"
+    ],
+    "answer": 1,
+    "explanation": "The owner may change the mode, and after `u-w` the owner's own write bit is gone. Opening the file to append is then refused, so nothing is added."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "`names.txt` holds four lines: `Sam`, `sam`, `SAMUEL`, `Tom`. How many lines does `grep -i sam names.txt` print?",
+    "options": [
+      "4",
+      "1",
+      "3",
+      "2"
+    ],
+    "answer": 2,
+    "explanation": "`-i` ignores the difference between capital and small letters, and `grep` matches anywhere in a line, so `Sam`, `sam` and `SAMUEL` all match."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "What does this print?\n```bash\ntrue && echo yes || echo no\n```",
+    "options": [
+      "Nothing",
+      "`yes` then `no`",
+      "`yes`",
+      "`no`"
+    ],
+    "answer": 2,
+    "explanation": "`true` succeeds, so `&&` runs `echo yes`. That succeeds too, so the part after `||`, which runs only after a failure, is skipped."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "What does this print?\n```bash\nbash -c 'exit 300'\necho $?\n```",
+    "options": [
+      "`300`",
+      "`255`",
+      "`0`",
+      "`44`"
+    ],
+    "answer": 3,
+    "explanation": "An exit status is a single byte, 0 to 255, so only the remainder after dividing by 256 is kept: 300 - 256 = 44."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "`names.txt` holds three lines. What does it hold after this command?\n```bash\nsort names.txt > names.txt\n```",
+    "options": [
+      "Nothing: the file is empty",
+      "The three lines in sorted order",
+      "Six lines: the old three followed by the sorted three",
+      "The old three lines, because `sort` refuses to write over its own input"
+    ],
+    "answer": 0,
+    "explanation": "The shell sets up `> names.txt` before it starts `sort`, and that empties the file. `sort` then reads an empty file and writes nothing. `sort -o names.txt names.txt` is the safe way."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "`p.txt` holds four lines: `abc`, `a.c`, `ac`, `axxc`. How many lines does `grep 'a.c' p.txt` print?",
+    "options": [
+      "4",
+      "1",
+      "2",
+      "3"
+    ],
+    "answer": 2,
+    "explanation": "In a pattern, a dot stands for exactly one character of any kind. `abc` and `a.c` fit; `ac` has nothing between the letters and `axxc` has two characters there."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "What does this print?\n```bash\necho \"aXbXcXd\" | grep -o X | wc -l\n```",
+    "options": [
+      "`7`",
+      "`3`",
+      "`1`",
+      "`4`"
+    ],
+    "answer": 1,
+    "explanation": "`grep -o` prints each match on a line of its own instead of the whole matching line. The one input line holds three `X` characters, so `wc -l` counts 3."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A file has mode 644 (`rw-r--r--`). What is its octal mode after this command?\n```bash\nchmod u+x,g+w report.sh\n```",
+    "options": [
+      "754",
+      "774",
+      "664",
+      "764"
+    ],
+    "answer": 3,
+    "explanation": "`u+x` adds execute for the owner (6 becomes 7) and `g+w` adds write for the group (4 becomes 6). Others are untouched, giving 764."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A directory tree holds four ordinary files: `./notes`, `./notes.txt`, `./old/mynotes` and `./old/notes`. What does this print?\n```bash\nfind . -type f -name notes\n```",
+    "options": [
+      "`./notes` and `./old/notes`",
+      "All four files",
+      "`./notes` only",
+      "`./notes` and `./notes.txt`"
+    ],
+    "answer": 0,
+    "explanation": "`-name` compares the pattern with the whole of the last part of each path, at any depth. With no wildcard, only files named exactly `notes` match."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Every directory named here exists and none is a symbolic link. What does the last command print?\n```bash\ncd /home/mira/projects\ncd ../docs/./notes/..\npwd\n```",
+    "options": [
+      "`/home/mira`",
+      "`/home/mira/docs`",
+      "`/home/mira/projects/docs`",
+      "`/home/mira/docs/notes`"
+    ],
+    "answer": 1,
+    "explanation": "`..` goes up to `/home/mira`, `docs` goes down, `.` stays put, `notes` goes down and the final `..` comes back up, ending in `/home/mira/docs`."
+  }
+]

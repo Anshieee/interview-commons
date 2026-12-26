@@ -1,0 +1,65 @@
+[
+  {
+    "id": 1,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "How does Git store data internally, and why is creating a branch so cheap?",
+    "explanation": "Git is a content-addressed store of objects, each named by a hash of its contents. A blob holds a file's contents, a tree holds a directory listing that points to blobs and other trees, and a commit points to one top-level tree, its parent commits, the author and the message. Unchanged files are shared between commits because identical content produces the same hash, so they are stored only once. A branch is just a small file containing one commit hash, so creating a branch writes about forty bytes and costs almost nothing. This is very different from older systems where a branch meant copying the whole directory."
+  },
+  {
+    "id": 2,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "You made three commits on your local main by mistake, but they belong on a new feature branch. Nothing has been pushed yet. How do you move them?",
+    "explanation": "Because nothing is pushed, this is safe to fix locally. First create a branch at the current position with git branch feature-x, so the three commits now also belong to that branch. Then fetch and move main back to where the remote is with git reset --hard origin/main, which removes the commits from main but not from the new branch. Finally check out feature-x and continue working there. Before the hard reset, make sure you have no uncommitted changes you care about, because reset --hard throws them away; stash them first if needed."
+  },
+  {
+    "id": 3,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is a detached HEAD state in Git, and how do you get out of it safely?",
+    "explanation": "HEAD normally points to a branch, and new commits move that branch forward. In a detached HEAD state, HEAD points directly to a specific commit, which happens when you check out a commit hash or a tag. You can look around and even commit, but those new commits belong to no branch, so they can be lost once you switch away. If you made commits you want to keep, create a branch at that point before switching; otherwise simply check out a branch again."
+  },
+  {
+    "id": 4,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "A teammate on Windows makes a one-line change, but the diff shows every line of the file as changed. What is going on, and how do you fix it for the whole team?",
+    "explanation": "This is almost always a line-ending problem: Windows editors write CRLF at the end of each line while Linux and macOS use LF, so every line looks different to Git. Relying on each person's core.autocrlf setting is fragile because people set it differently. The reliable fix is a .gitattributes file in the repository, for example a rule that marks text files with text=auto and forces eol=lf for scripts that must run on Linux. After adding it, run git add --renormalize once and commit the result so the stored files are consistent. Many teams also add an .editorconfig file so editors save files the same way, which keeps diffs and blame useful."
+  },
+  {
+    "id": 5,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What are Git hooks, and why should important checks also run in CI rather than only in a pre-commit hook?",
+    "explanation": "Git hooks are scripts Git runs at certain moments, such as pre-commit before a commit is created or pre-push before pushing. Teams use them to run a formatter, a linter or quick tests so mistakes are caught on the developer's machine within seconds. However, client-side hooks live in each person's local folder, are not copied by clone, and can be skipped with --no-verify. So they are a convenience, not a guarantee. The same checks must run in the CI pipeline on the server, where nobody can skip them, and the main branch should require them to pass before merging."
+  },
+  {
+    "id": 6,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Your game project has hundreds of large texture and audio files. Would you use Git LFS or keep the binaries outside Git in an artifact store, and why?",
+    "explanation": "Git keeps every version of every file in every clone, so large binaries that change often make the repository huge and slow. Git LFS replaces each large file in the repository with a small pointer and stores the real content on a separate server, downloading only the versions you check out. That keeps the normal Git workflow, so designers commit assets alongside code and a commit still describes the whole state of the game. An artifact store such as object storage with versioned folders keeps Git completely clean, but the link between a code commit and the right asset version must be kept by hand, for example in a manifest file. I would use LFS when assets and code must change together, and an artifact store for very large build outputs or data sets that are not edited alongside the code. LFS also has a cost: hosting providers charge for its storage and bandwidth, and binary files still cannot be merged."
+  },
+  {
+    "id": 7,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "Explain to a junior developer why rebasing a branch changes the IDs of its commits.",
+    "explanation": "A commit ID is a hash computed from the commit's content, which includes its snapshot, its message, its author and the ID of its parent commit. When you rebase your branch onto a newer main, Git takes each of your commits and replays it on top of the new base, so each one gets a new parent. Because the parent is part of what is hashed, every replayed commit gets a new ID, even if the code change itself is identical. For example, if your commit abc123 sat on top of main's commit m1, after rebasing onto m5 it becomes a new commit, say def456, and abc123 is left behind. This is exactly why you should not rebase commits other people have already pulled: their copies still point to the old IDs."
+  },
+  {
+    "id": 8,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Your feature branch is three weeks behind main and now has many conflicts. Should you rebase it onto main or merge main into it, and how do you avoid this next time?",
+    "explanation": "If the branch is only yours and has not been shared, rebasing onto main gives a clean straight history, but you may resolve the same conflict once per commit. If others have pulled the branch, merge main into it instead, because rebasing rewrites commits they already have. Either way, resolve the conflicts in small steps and run the full test suite afterwards, since a clean textual merge can still be a broken program. The real cause is the long-lived branch, so next time pull main in every day or two, keep the branch small and short, and merge unfinished work behind a feature flag. Conflicts grow with the time a branch lives, so the cheapest fix is to never let it drift far."
+  },
+  {
+    "id": 9,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "A bug appeared somewhere in the last two hundred commits, and you do not know which one caused it. How would you find it efficiently?",
+    "explanation": "I would use git bisect, which does a binary search over the history. I mark one commit where the bug exists as bad and an older one where it did not as good, and Git checks out a commit in the middle for me to test. Each answer halves the remaining range, so two hundred commits take only about eight steps. If I have a script or test that shows the bug, git bisect run can do the whole search automatically. Once the commit is found, reading its diff usually makes the cause obvious, and I add a test for it before fixing."
+  }
+]

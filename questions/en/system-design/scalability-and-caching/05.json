@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Each page view downloads 2 MB, of which 1.8 MB are static files. The site serves 500 page views per second. If a CDN serves all the static files from its own cache, how much traffic leaves the origin? (1 MB = 8 Mbit.)",
+    "options": [
+      "8,000 Mbit/s",
+      "7,200 Mbit/s",
+      "800 Mbit/s",
+      "100 Mbit/s"
+    ],
+    "answer": 2,
+    "explanation": "The origin sends only the other 0.2 MB per view: 0.2 × 500 = 100 MB/s, which is 100 × 8 = 800 Mbit/s. Without the CDN it would be 8,000 Mbit/s."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A wrong image was published with `Cache-Control: max-age=86400`, and both the CDN and visitors' browsers stored it. The team replaces the file under the same URL and purges the CDN. What happens for people who had already loaded the wrong image?",
+    "options": [
+      "Their browsers may go on showing the stored copy for up to a day, because a CDN purge does not reach browser caches",
+      "They see the new image at once, because a CDN purge also empties browser caches",
+      "They see the new image after 60 seconds, the longest a browser may keep an image",
+      "They see a broken image until the CDN has fetched the new file"
+    ],
+    "answer": 0,
+    "explanation": "86,400 seconds is one day, and a browser may reuse its own copy for that long without asking anyone. The purge removes only the CDN's copies, which is why long-lived files are better published under a new name."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A full cache of 3 entries looks like this when a new key arrives:\n| Key | Times used | Last used |\n| --- | --- | --- |\n| promo-banner | 9,000 | 6 days ago |\n| news-today | 40 | 2 seconds ago |\n| score-live | 35 | 1 second ago |\nWhich entry does LFU evict, and which would LRU evict?",
+    "options": [
+      "LFU evicts promo-banner; LRU evicts score-live",
+      "LFU evicts score-live; LRU evicts promo-banner",
+      "LFU and LRU both evict promo-banner",
+      "LFU evicts news-today; LRU evicts promo-banner"
+    ],
+    "answer": 1,
+    "explanation": "LFU removes the lowest count, 35, which is score-live, even though it was used a second ago. LRU removes the entry unused for longest, promo-banner; LFU with no ageing keeps such once-popular entries for a long time."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Kofi's shop keeps each shopper's cart in the memory of the web server that created it. He goes from 1 server to 4 behind a round robin load balancer with no session affinity, and many shoppers' requests are mixed together. On a shopper's next request, about how likely is it to reach the server that holds the cart?",
+    "options": [
+      "About 1 in 2",
+      "About 1 in 4",
+      "Certain, because round robin remembers each shopper",
+      "About 3 in 4"
+    ],
+    "answer": 1,
+    "explanation": "Round robin hands requests to the four servers in turn without looking at who sent them, so any one request has about a 1 in 4 chance of reaching a given server. The other three times in four the cart looks empty, which is why session data belongs in a shared store."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A user is 9,000 km from the origin server, and signals in optical fibre cover about 200,000 km per second. Opening a connection and receiving the first byte takes 4 round trips. A CDN edge 500 km from the user can answer from its cache. Counting only travel time, about how much sooner does the first byte arrive from the edge?",
+    "options": [
+      "About 360 ms",
+      "About 170 ms",
+      "About 340 ms",
+      "About 85 ms"
+    ],
+    "answer": 2,
+    "explanation": "A round trip to the origin is 18,000 km, or 90 ms, so 4 of them take 360 ms. A round trip to the edge is 1,000 km, or 5 ms, so 4 take 20 ms: the edge is 340 ms sooner."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A page cache keeps 3 pages and evicts first in, first out: the page that was stored earliest goes, however often it has been read since. From empty, the requests are home, cart, help, home, search. Which pages are cached at the end?",
+    "options": [
+      "cart, help and search",
+      "home, help and search",
+      "home, cart and help",
+      "home, cart and search"
+    ],
+    "answer": 0,
+    "explanation": "FIFO looks only at when a page was stored, and home was stored first, so the second read of home does not save it. Storing search evicts home and leaves cart, help and search."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Each request uses 20 ms of CPU time. The service must carry 6,000 requests per second with its CPUs no more than 60% busy. Machines have 16 cores each. How many machines are needed?",
+    "options": [
+      "20",
+      "12",
+      "13",
+      "8"
+    ],
+    "answer": 2,
+    "explanation": "6,000 × 0.02 s = 120 seconds of CPU work per second, which keeps 120 cores fully busy. At 60% busy that takes 120 / 0.6 = 200 cores, and 200 / 16 = 12.5, so 13 machines."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "An entry is stored in a cache with a TTL of 120 seconds and is not touched again. A request for it arrives 150 seconds after it was stored. What happens?",
+    "options": [
+      "The entry is returned, and its TTL is set back to 120 seconds",
+      "The entry is returned, but writes to it are refused from now on",
+      "The entry is returned, because a TTL starts counting only at the first read",
+      "The entry has expired, so the request is a miss and the value is loaded again from its source"
+    ],
+    "answer": 3,
+    "explanation": "A TTL (time to live) is how long an entry may be served after it is stored. 150 seconds is past 120, so the entry counts as absent and the value is fetched afresh."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A view counter for one video is updated 300 times per second in a write-behind cache. Once per second the cache writes only the counter's latest value to the database. How many database writes does this counter cause per minute?",
+    "options": [
+      "5",
+      "300",
+      "18,000",
+      "60"
+    ],
+    "answer": 3,
+    "explanation": "One write per second is 60 per minute, however many updates arrive. Without the cache the database would take 300 × 60 = 18,000 writes per minute for this counter."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "An LFU cache holds 3 items. An item's count is 1 when it is stored and rises by 1 per hit; the count is forgotten when the item is evicted; among items sharing the lowest count, the least recently used goes. From empty, the requests are 5, 8, 5, 2, 8, 5, 9, 2, 9, 7. Which items remain?",
+    "options": [
+      "8, 9 and 7",
+      "5, 8 and 7",
+      "2, 9 and 7",
+      "5, 8 and 9"
+    ],
+    "answer": 1,
+    "explanation": "After 5, 8, 5, 2, 8, 5 the counts are 5: 3, 8: 2, 2: 1. From then on each newcomer (9, 2, 9, 7) enters with count 1 and pushes out the previous newcomer, so 5 and 8 stay and the last arrival, 7, joins them."
+  }
+]

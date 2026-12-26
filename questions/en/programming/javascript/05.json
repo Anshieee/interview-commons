@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "What is logged?\n```js\nconst crew = [\n  { tag: \"p\", age: 30 },\n  { tag: \"q\", age: 25 },\n  { tag: \"r\", age: 30 },\n  { tag: \"s\", age: 25 },\n];\ncrew.sort((a, b) => a.age - b.age);\nconsole.log(crew.map((c) => c.tag).join(\"\"));\n```",
+    "options": [
+      "`qspr`",
+      "`sqrp`",
+      "`pqrs`",
+      "`qsrp`"
+    ],
+    "answer": 0,
+    "explanation": "The sort is by age, and `sort` is stable: items that compare as equal keep their first order. The two aged 25 stay as q, s and the two aged 30 stay as p, r."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "What does this code log?\n```js\nvar lamp = \"red\";\nlet bulb = \"red\";\nif (true) {\n  var lamp = \"green\";\n  let bulb = \"green\";\n}\nconsole.log(lamp, bulb);\n```",
+    "options": [
+      "`green green`",
+      "`red green`",
+      "`green red`",
+      "`red red`"
+    ],
+    "answer": 2,
+    "explanation": "`var` ignores blocks, so the `var lamp` inside the `if` is the same variable and overwrites it. `let bulb` inside the block is a new variable that ends with the block."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "What is logged when this runs?\n```js\nconst shelf = 7 + 3 + \"1\";\nconst drawer = \"1\" + 7 + 3;\nconsole.log(shelf, drawer);\n```",
+    "options": [
+      "`731 173`",
+      "`101 173`",
+      "`101 110`",
+      "`11 11`"
+    ],
+    "answer": 1,
+    "explanation": "`+` is worked out from left to right. `7 + 3` is 10 and `10 + \"1\"` joins into `\"101\"`; in the second line `\"1\" + 7` is already the string `\"17\"`, so adding 3 gives `\"173\"`."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What is logged?\n```js\nconst parcel = { weight: 0, zone: null };\nconst { weight: kilos = 5, zone = \"A\", fragile = false } = parcel;\nconsole.log(kilos, zone, fragile);\n```",
+    "options": [
+      "`0 A false`",
+      "`5 null false`",
+      "`5 A false`",
+      "`0 null false`"
+    ],
+    "answer": 3,
+    "explanation": "A destructuring default applies only when the property is missing or `undefined`. `0` and `null` are kept as they are; only `fragile`, which is missing, takes its default."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this code log?\n```js\nconst menu = [\"soup\", \"rice\", \"tea\"];\nconst gone = menu.splice(1, 1, \"naan\", \"dal\");\nconsole.log(menu.length, menu[2], gone.length);\n```",
+    "options": [
+      "`3 tea 1`",
+      "`4 dal 1`",
+      "`5 rice 0`",
+      "`4 dal 2`"
+    ],
+    "answer": 1,
+    "explanation": "`splice(1, 1, ...)` removes one item (`rice`) and puts two in its place, so the array is soup, naan, dal, tea. It returns the removed items, an array of length 1."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "What does this program log, line by line?\n```js\nconsole.log(typeof ghost);\ntry {\n  console.log(typeof spirit);\n} catch (err) {\n  console.log(err.name);\n}\nlet spirit = \"here\";\n```",
+    "options": [
+      "`undefined` then `undefined`",
+      "`undefined` then `string`",
+      "`undefined` then `ReferenceError`",
+      "`ReferenceError` then `ReferenceError`"
+    ],
+    "answer": 2,
+    "explanation": "`typeof` on a name that was never declared safely gives `\"undefined\"`. `spirit` is declared with `let` further down, so touching it earlier, even with `typeof`, throws a `ReferenceError`."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "What does this program log?\n```js\nconst tasks = [\n  { name: \"wash\", minutes: 0 },\n  { name: \"cook\", minutes: 25 },\n  { name: \"rest\" },\n];\nconst timed = tasks.filter((task) => task.minutes).map((task) => task.name);\nconsole.log(timed.join(\"+\"));\n```",
+    "options": [
+      "`cook`",
+      "`cook+rest`",
+      "`wash+cook+rest`",
+      "`wash+cook`"
+    ],
+    "answer": 0,
+    "explanation": "`filter` keeps an item when the callback gives a truthy value. `0` is falsy and the missing `minutes` is `undefined`, also falsy, so only `cook` stays."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this snippet log?\n```js\nconst defaults = { size: \"M\", colour: \"grey\", qty: 1 };\nconst picked = { colour: \"red\", qty: undefined };\nconst order = { ...defaults, ...picked, size: \"L\" };\nconsole.log(order.size, order.colour, order.qty);\n```",
+    "options": [
+      "`L grey 1`",
+      "`L red undefined`",
+      "`L red 1`",
+      "`M red undefined`"
+    ],
+    "answer": 1,
+    "explanation": "In an object literal a later property overwrites an earlier one with the same name. A spread property whose value is `undefined` still overwrites, so `qty` is `undefined`."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this code log?\n```js\nconst ticket = \"12\";\nconsole.log(ticket - 2, ticket + 2, +ticket + 2);\n```",
+    "options": [
+      "`10 14 14`",
+      "`10 122 122`",
+      "`NaN 122 14`",
+      "`10 122 14`"
+    ],
+    "answer": 3,
+    "explanation": "`-` converts `\"12\"` to a number, giving 10. `+` with a string joins text, giving `\"122\"`. The unary plus converts first, so the last one is `12 + 2 = 14`."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "What does this snippet log?\n```js\nconst visited = [];\nconst peak = [3, 9, 4].reduce((best, n, at) => {\n  visited.push(at);\n  return n > best ? n : best;\n});\nconsole.log(peak, visited.join(\"\"));\n```",
+    "options": [
+      "`9 123`",
+      "`9 012`",
+      "`9 12`",
+      "`4 12`"
+    ],
+    "answer": 2,
+    "explanation": "With no start value `reduce` takes the first item as the starting `best` and calls the callback from index 1 onwards, so only indexes 1 and 2 are visited. The largest value kept is 9."
+  }
+]

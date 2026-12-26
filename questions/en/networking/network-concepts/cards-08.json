@@ -1,0 +1,72 @@
+[
+  {
+    "id": 1,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "What is the difference between flow control and congestion control in TCP?",
+    "explanation": "Flow control protects the receiver: the receiver advertises a window saying how much free buffer space it has, and the sender never has more unacknowledged data in flight than that window. Congestion control protects the network: the sender keeps its own congestion window and adjusts it based on signs of congestion such as lost packets. It starts with slow start, growing the window quickly, then grows it slowly and cuts it sharply when loss is detected, a pattern called additive increase, multiplicative decrease. The sender's actual limit is the smaller of the two windows. In short, flow control asks whether the receiver can keep up, and congestion control asks whether the network can."
+  },
+  {
+    "id": 2,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "A large file upload works on your office network but fails or hangs for users on a mobile connection. What are some possible causes?",
+    "explanation": "Uploads over slow or unstable links take much longer, so they often hit a timeout somewhere, in the load balancer, the reverse proxy or the app server. I would check the time limits at each layer and the body size limit, for example nginx's client_max_body_size, which may reject the request with a 413. Mobile connections also drop and change IP addresses, so a single long request has a higher chance of breaking. A more robust design is chunked, resumable uploads, where the file goes in parts and the client can continue from the last part that succeeded. Uploading straight to object storage with a pre-signed URL also takes the load off the app server."
+  },
+  {
+    "id": 3,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is TCP slow start, and why does a new connection not send at full speed straight away?",
+    "explanation": "Slow start is how TCP probes the network for spare capacity when a connection begins or after a timeout. The sender starts with a small congestion window, typically ten segments today, and roughly doubles it every round trip as acknowledgements come back. It keeps growing until it sees loss or reaches a threshold, after which it switches to slower linear growth called congestion avoidance. The reason is that the sender has no idea how much bandwidth the path has, and blasting at full speed could overflow a router queue and cause loss for everyone. The cost is that short transfers such as a small web page finish before the window ever gets large, which is why reusing an existing connection is so much faster than opening a new one."
+  },
+  {
+    "id": 4,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "Explain to a junior the difference between a forward proxy and a reverse proxy, with an example of each.",
+    "explanation": "A forward proxy sits in front of clients and makes requests to the internet on their behalf, so websites see the proxy instead of the user. A college network that sends all students' web traffic through one proxy to filter sites and cache downloads is a forward proxy. A reverse proxy sits in front of servers and receives requests on their behalf, so users see only the proxy and never the real servers behind it. Nginx in front of three application servers, handling TLS, serving static files, compressing responses and passing the rest on, is a reverse proxy. The simple way to remember it is to ask whom the proxy is protecting or representing: the clients or the servers."
+  },
+  {
+    "id": 5,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What are CSMA/CD and CSMA/CA, and where is each used?",
+    "explanation": "Both are ways for devices sharing a medium to decide when to transmit, and both start by listening to check that the medium is idle. CSMA/CD, collision detection, was used on old shared Ethernet: a device keeps listening while sending, and on a collision it stops, waits a random back-off time and tries again. CSMA/CA, collision avoidance, is used in Wi-Fi because a radio cannot reliably hear a collision while it is transmitting. Instead, a Wi-Fi device waits a random time before sending and expects an acknowledgement, retrying if none comes. Modern full-duplex switched Ethernet has no collisions, so CSMA/CD is mostly of historical interest."
+  },
+  {
+    "id": 6,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "You must move a website to a new server tomorrow with almost no downtime. How would you plan the DNS change?",
+    "explanation": "The danger is that resolvers around the world keep the old address until its TTL runs out, so some users keep reaching the old server after the switch. A day or two before the move I would lower the TTL of the record to a few minutes, and wait at least one full old TTL so that every cache has picked up the short value. Then I would bring the new server up, test it directly by its IP or through a hosts file entry, and only then change the record. I would keep the old server running for a while and ideally make it proxy or redirect to the new one, so late visitors are not lost. After the move settles, I would raise the TTL again to reduce query load."
+  },
+  {
+    "id": 7,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "What is the difference between unicast, broadcast and multicast?",
+    "explanation": "Unicast is one-to-one delivery: a packet goes from one sender to one specific receiver, which is how most web and email traffic works. Broadcast is one-to-all on the local network: every device in the broadcast domain receives the packet, as with ARP requests or a DHCP discover message. Multicast is one-to-many: the packet goes only to hosts that have joined a particular group, which saves bandwidth for things like live video streaming or routing protocol updates. Routers do not forward broadcasts between networks, which keeps them local. IPv6 has no broadcast at all and uses multicast instead."
+  },
+  {
+    "id": 8,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "When would you choose a layer 4 load balancer over a layer 7 one, and what do you give up?",
+    "explanation": "A layer 4 load balancer only looks at IP addresses and ports and forwards whole TCP or UDP connections, so it is very fast, cheap per connection and works for any protocol, including databases, game servers and raw TCP. A layer 7 load balancer ends the HTTP connection, reads the request and can route by path or host name, add headers, retry failed requests and terminate TLS. So I would choose layer 4 for non-HTTP traffic or extreme throughput, and layer 7 when I need routing by URL, per-request balancing or HTTP features. What layer 4 gives up is that it balances connections, not requests, so a client that keeps one long connection always reaches the same server. The cost of layer 7 is more CPU and latency per request and the need to hold the TLS keys."
+  },
+  {
+    "id": 9,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "What is the difference between half-duplex and full-duplex communication?",
+    "explanation": "In half-duplex communication, data can flow in both directions but only one direction at a time, like a walkie-talkie where you must wait for the other person to finish. In full-duplex communication, both sides can send and receive at the same time, like a telephone call. Old Ethernet hubs worked in half-duplex and needed collision detection, while modern switched Ethernet links are full-duplex and have no collisions. A duplex mismatch, where one end uses half and the other full, is a classic cause of a slow, error-prone link."
+  },
+  {
+    "id": 10,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is the difference between TCP and UDP?",
+    "explanation": "TCP (Transmission Control Protocol) and UDP (User Datagram Protocol) are both transport-layer protocols, but they make different trade-offs. TCP is connection-oriented: it sets up a connection with a three-way handshake and provides reliable, ordered delivery using acknowledgements, retransmission, flow control and congestion control. UDP is connectionless: it sends independent datagrams with no handshake and no guarantee of delivery or order, which gives it less overhead and lower delay. TCP is used where correctness matters, such as web pages, email and file transfer, while UDP suits applications where speed matters more than an occasional lost packet, such as live video, voice calls, online games and most DNS lookups."
+  }
+]

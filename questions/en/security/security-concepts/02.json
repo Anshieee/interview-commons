@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "An attacker phishes an administrator's password, logs in to the company VPN with it, and uses the administrator's normal database access to export all customer records. Which added layer would most directly have stopped the stolen password from being enough?",
+    "options": [
+      "Requiring longer passwords with more kinds of character",
+      "Closing unused ports on the edge firewall",
+      "Encrypting the database's disks at rest",
+      "Requiring a second factor, such as a hardware key, to log in to the VPN"
+    ],
+    "answer": 3,
+    "explanation": "A phished password is known to the attacker however long it is, so only a factor he does not hold blocks the login. Disk encryption does not stop queries made through a valid login, and the VPN port had to stay open."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "At midnight Ravi's phone shows a dozen login approval requests that he did not start. Then a text arrives: 'IT here. We are fixing a fault. Please approve the next request to stop the alerts.' What is going on, and what should he do?",
+    "options": [
+      "The login system has a fault; he should approve one request so that the alerts settle down",
+      "IT is testing his account; he should approve, since the text explains the reason",
+      "Someone has his password and wants him to approve their login; he should deny, report it and change the password",
+      "His phone has a virus; he should approve the request and then restart the phone"
+    ],
+    "answer": 2,
+    "explanation": "Approval prompts appear only after the right password has been entered, so the attacker already has it and is trying to wear him down, with a fake 'IT' message to help. Approving would let them in; denying, reporting and resetting the password shuts them out."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A reporting tool only ever reads three sales tables in a company database. Which database account should it use?",
+    "options": [
+      "Its own account with read-only access to those three tables",
+      "The main application's read-and-write account, to avoid creating another",
+      "An account with read access to every table on the server",
+      "The database administrator's account, so that no report ever fails"
+    ],
+    "answer": 0,
+    "explanation": "Least privilege means giving exactly the access the task needs: reading three tables. Then a bug in the tool, or a stolen copy of its password, cannot change data or reach other tables."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Investigators will examine a compromised server that is still running. If the machine is simply switched off first, which evidence is lost?",
+    "options": [
+      "The entries already written to its log files",
+      "The contents of memory, such as running processes and open network connections",
+      "The files stored on its disks, including the attacker's tools",
+      "The serial numbers of its hardware parts"
+    ],
+    "answer": 1,
+    "explanation": "Memory is volatile: the list of running programs, their data and live connections vanish at power-off, whereas disks and written logs survive. That is why memory is captured before the disk."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "An email to a firm's finance manager uses her name, mentions a real supplier and a project now under way, and asks her to update the supplier's bank details. It was written for her alone. What is this targeted kind of phishing called?",
+    "options": [
+      "Shoulder surfing",
+      "Tailgating",
+      "Spear phishing",
+      "Dumpster diving"
+    ],
+    "answer": 2,
+    "explanation": "Spear phishing is phishing aimed at a chosen person, using researched details to look genuine. Tailgating, shoulder surfing and dumpster diving are physical tricks: following through a door, watching a screen, and searching rubbish."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A backup service must read every file on a file server and copy it to a storage system. The team fears that an attacker who takes over the backup service could both steal data and destroy the backups. Which design limits the damage most while still letting backups run?",
+    "options": [
+      "Read-only access to the file server, and full control of the storage system so that old copies can be cleaned up",
+      "Read-only access to the file server, and a storage system that accepts new copies from the service but no changes or deletions",
+      "Read-and-write access to both the file server and the storage system, with the service's password changed weekly",
+      "Administrator access to the file server, and a storage system that keeps only the newest copy to save space"
+    ],
+    "answer": 1,
+    "explanation": "The service needs to read the server and add copies, nothing more. Read-only access means it cannot alter the originals, and write-once storage means it cannot erase or overwrite earlier backups, so a takeover exposes data but cannot destroy it."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Every request to a document service is checked against a separate permission service. One day the permission service stops answering. Which behaviour of the document service follows the principle of fail-safe defaults?",
+    "options": [
+      "Allow the request, since no refusal was received",
+      "Refuse the request until permission can be confirmed",
+      "Allow the request if the same user was allowed yesterday",
+      "Allow reading but refuse writing until the service returns"
+    ],
+    "answer": 1,
+    "explanation": "Fail-safe defaults mean that when a check cannot be completed the answer is no: access rests on explicit permission, not on the absence of a refusal. Otherwise an attacker need only knock out the permission service to get in."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Mei receives a phone call: 'This is IT support. Your account will be locked in ten minutes unless you read me the six-digit code we just sent to your phone.' What should she do?",
+    "options": [
+      "Ask the caller for his name and then read out the code",
+      "Read out the code, since only IT could have caused it to be sent",
+      "Refuse, hang up, and contact IT through the number she already knows",
+      "Read out only the first three digits, to be on the safe side"
+    ],
+    "answer": 2,
+    "explanation": "Urgency plus a request for a secret is the pattern of a social-engineering call: the code was triggered by the caller trying to log in as her. Real support staff never need a user's one-time code, and a name given on the phone proves nothing."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A company's only backups sit on a network share that the file server keeps mounted with write access. Ransomware running on the file server encrypts everything it can write to. What is the flaw in this backup design, and the fix?",
+    "options": [
+      "The backups are on a different machine, which slows restoring; move them onto the file server's own disk",
+      "The backups are not compressed, so they are encrypted faster; compress every backup before storing it",
+      "The backups are too recent, so they are encrypted too; make a backup once a year instead of every night",
+      "The backups are writable from the infected server, so they are encrypted too; keep a copy that is offline or cannot be altered"
+    ],
+    "answer": 3,
+    "explanation": "Ransomware encrypts whatever the infected machine can write to, including mounted backup shares. At least one copy should be offline or immutable, so that a compromised server cannot change it."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A tank's temperature sensor sends encrypted, authenticated readings to a control room. An attacker who cannot read or forge them records an hour of normal readings and later plays them back while the tank overheats, so the operators see nothing wrong. Which property failed, and what was missing?",
+    "options": [
+      "Integrity: each message needed a counter or timestamp that the receiver checks, so that old messages are refused",
+      "Confidentiality: the messages needed a longer encryption key, so that the attacker could not record them",
+      "Availability: the sensor needed a second power supply, so that it could keep sending during the attack",
+      "Confidentiality: the readings needed to be compressed before encryption, so that they looked different"
+    ],
+    "answer": 0,
+    "explanation": "The replayed messages are genuine but stale, so the control room's picture of the tank was false: an integrity failure, though no message was read or forged. A sequence number or timestamp inside the authenticated message lets the receiver refuse repeats."
+  }
+]

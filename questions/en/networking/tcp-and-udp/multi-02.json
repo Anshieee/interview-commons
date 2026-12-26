@@ -1,0 +1,176 @@
+[
+  {
+    "id": 1,
+    "kind": "multi",
+    "difficulty": 3,
+    "text": "On a TCP connection, A's next sequence number is 1,001. A sends three segments carrying 400, 600 and 250 bytes, in that order. The second is lost; the first and third arrive, and A later sends the second again, which arrives. B uses plain cumulative acknowledgments. Which statements are true?",
+    "options": [
+      "When the third segment arrives, B acknowledges 2,251",
+      "The second segment's sequence number is 1,401",
+      "Once the second segment has arrived at last, B acknowledges 2,251",
+      "The third segment's sequence number is 2,001",
+      "The second segment's sequence number is 1,400",
+      "When the third segment arrives, B again acknowledges 1,401"
+    ],
+    "answer": [
+      1,
+      2,
+      3,
+      5
+    ],
+    "explanation": "The segments start at 1,001, 1,001 + 400 = 1,401 and 1,401 + 600 = 2,001. A cumulative acknowledgment names the next byte wanted in order, so it stays at 1,401 until the gap is filled and then jumps to 2,001 + 250 = 2,251."
+  },
+  {
+    "id": 2,
+    "kind": "multi",
+    "difficulty": 1,
+    "text": "Which of these describe TCP?",
+    "options": [
+      "It delivers a stream of bytes in order",
+      "It sends again whatever is lost",
+      "It is connectionless",
+      "It is connection-oriented",
+      "It keeps the boundary between one send call and the next"
+    ],
+    "answer": [
+      0,
+      1,
+      3
+    ],
+    "explanation": "TCP sets up a connection and gives a reliable, ordered byte stream. A stream has no message boundaries, and connectionless describes UDP."
+  },
+  {
+    "id": 3,
+    "kind": "multi",
+    "difficulty": 1,
+    "text": "Each of these is true of TCP. Which are true of UDP as well?",
+    "options": [
+      "It sends lost data again",
+      "Its header carries a checksum",
+      "It uses 16-bit source and destination port numbers",
+      "It opens a connection with a handshake before any data is sent",
+      "It hands data to the application in the order it was sent",
+      "It runs on top of IP"
+    ],
+    "answer": [
+      1,
+      2,
+      5
+    ],
+    "explanation": "UDP shares ports, a checksum and IP as its carrier with TCP. It has no handshake, no retransmission and no ordering."
+  },
+  {
+    "id": 4,
+    "kind": "multi",
+    "difficulty": 3,
+    "text": "A TCP sender has a congestion window of 8,000 bytes, and the receiver has advertised a window of 12,000 bytes. The sender has 3,000 bytes sent but not yet acknowledged. Which statements are true?",
+    "options": [
+      "It may send 9,000 more bytes now",
+      "If the advertised window fell to 2,000 bytes, it could send nothing new until more data is acknowledged",
+      "It may send 5,000 more bytes now",
+      "At most 8,000 bytes may be unacknowledged at one time",
+      "It may send 8,000 more bytes now"
+    ],
+    "answer": [
+      1,
+      2,
+      3
+    ],
+    "explanation": "The limit is the smaller window, min(8,000, 12,000) = 8,000 bytes, of which 3,000 are in use, leaving 8,000 - 3,000 = 5,000. With an advertised window of 2,000 the limit would be below the 3,000 bytes already outstanding."
+  },
+  {
+    "id": 5,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "Which statements about the normal closing of a TCP connection are true?",
+    "options": [
+      "A single FIN closes both directions at once",
+      "A FIN uses up one sequence number",
+      "After one side has sent its FIN, it can still receive data from the other side",
+      "Each side sends its own FIN, and each FIN is acknowledged",
+      "A normal close is signalled with the RST flag"
+    ],
+    "answer": [
+      1,
+      2,
+      3
+    ],
+    "explanation": "Each direction is closed separately by a FIN and its acknowledgment, so a side that has finished sending can go on receiving. Like a SYN, a FIN takes one sequence number; RST is for aborting, not for a normal close."
+  },
+  {
+    "id": 6,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "A host has no firewall, and no program is listening on port 5,000. One packet arrives for TCP port 5,000 with SYN set, and another arrives for UDP port 5,000. Which statements are true?",
+    "options": [
+      "The host answers the SYN with SYN-ACK",
+      "No connection is opened in either case",
+      "The host answers the SYN with a segment that has RST set",
+      "The host answers the UDP datagram with a UDP segment that has RST set",
+      "The host normally answers the UDP datagram with an ICMP Port Unreachable message"
+    ],
+    "answer": [
+      1,
+      2,
+      4
+    ],
+    "explanation": "TCP refuses a connection to a closed port with RST. UDP has no flags and no replies of its own, so the host reports the closed port with ICMP Port Unreachable."
+  },
+  {
+    "id": 7,
+    "kind": "multi",
+    "difficulty": 3,
+    "text": "Mei's program calls send three times, with 100, 200 and 300 bytes, and no packet is lost. Which statements about what the receiving program sees are true?",
+    "options": [
+      "Over TCP, one read may return all 600 bytes at once",
+      "Over TCP, it is sure to get three reads of 100, 200 and 300 bytes",
+      "Over UDP, each datagram it receives holds exactly the bytes of one send call",
+      "Over UDP, the three datagrams are sure to arrive in the order they were sent",
+      "Over TCP, the 600 bytes come out in the order they were sent"
+    ],
+    "answer": [
+      0,
+      2,
+      4
+    ],
+    "explanation": "UDP keeps message boundaries but may deliver datagrams out of order. TCP keeps the order of all 100 + 200 + 300 = 600 bytes but not the boundaries, so a read may return any part of the stream, even all of it."
+  },
+  {
+    "id": 8,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "A UDP datagram is dropped by a congested router on its way to the receiver. Which statements are true?",
+    "options": [
+      "UDP on the sending host is not told and does not send it again",
+      "Datagrams sent after it are still handed to the application as they arrive",
+      "UDP on the sending host sends it again when a timer runs out",
+      "UDP on the receiving host asks for the missing datagram",
+      "The application may notice the gap itself and send the data again"
+    ],
+    "answer": [
+      0,
+      1,
+      4
+    ],
+    "explanation": "UDP keeps no record of what it sent and has no acknowledgments or timers, so the loss goes unnoticed at the transport layer and later datagrams are not held up. Any recovery has to be written into the application."
+  },
+  {
+    "id": 9,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "Which statements about the flags in the TCP header are true?",
+    "options": [
+      "SYN is set in the first two segments of the three-way handshake",
+      "PSH closes the connection",
+      "ACK is set only in the last segment of a connection",
+      "FIN says that its sender has no more data to send",
+      "RST breaks a connection off at once"
+    ],
+    "answer": [
+      0,
+      3,
+      4
+    ],
+    "explanation": "SYN appears in the SYN and the SYN-ACK, FIN ends one direction of sending and RST aborts. ACK is set in every segment after the first SYN, and PSH only asks for data to be passed up without delay."
+  }
+]

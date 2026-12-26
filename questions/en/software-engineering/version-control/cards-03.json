@@ -1,0 +1,65 @@
+[
+  {
+    "id": 1,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "A large monorepo is slow to clone and work with. What Git techniques help?",
+    "explanation": "A shallow clone with --depth fetches only recent history, which is enough for a CI build that does not need old commits. A partial clone with a blob filter skips downloading file contents until they are actually needed. Sparse checkout lets a developer check out only the folders of the service they work on instead of the whole tree. Large binary files such as images or models should be stored with Git LFS, so the repository keeps only small pointers instead of every version of the binary. Together these cut clone time and disk use, at the cost of some commands needing network access later."
+  },
+  {
+    "id": 2,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "How does Git decide whether a merge has a conflict? Explain the role of the merge base.",
+    "explanation": "Git does a three-way merge using three versions: the tip of my branch, the tip of the other branch, and their merge base, which is the most recent common ancestor commit. For each region of a file, Git compares both tips with the base. If only one side changed a region, Git takes that change automatically; if both sides changed the same region differently, that is a conflict. This is why two people editing different functions in the same file usually merge cleanly. It also explains why Git cannot catch semantic conflicts, such as one person renaming a function while another adds a new call to the old name, which merges cleanly but fails to build."
+  },
+  {
+    "id": 3,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "You added a file to .gitignore, but Git still shows changes to it. Why, and how do you fix it?",
+    "explanation": ".gitignore only affects files that are not tracked yet. If the file was committed earlier, Git keeps tracking it and reports every change, no matter what .gitignore says. The fix is to remove it from the index while keeping it on disk with git rm --cached followed by the file name, and then commit that change. From then on the ignore rule applies. If the file contained a secret, removing it this way is not enough, because it is still in the earlier commits, so the secret must also be rotated."
+  },
+  {
+    "id": 4,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Should a product keep long-lived release branches, or should every release simply be a tag on main? When is each right?",
+    "explanation": "If releases are tags on main, there is one line of history, every fix lands once and the next release automatically contains it, which is simple and suits a web service that always runs the latest version. Long-lived release branches are needed when you must support several versions at the same time, for example a mobile app or a library where some customers stay on version 2 while you build version 3. Then a security fix has to be applied to each supported branch, usually by cherry-picking, and that work grows with every branch you keep alive. So I would tag main by default and create a release branch only for a version that still needs patches after main has moved on. The cost to watch is fixes being made on a release branch and never brought back to main."
+  },
+  {
+    "id": 5,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "Compare Git Flow with trunk-based development as branching strategies.",
+    "explanation": "Git Flow uses several long-lived branches, such as a main branch for releases and a develop branch for integration, plus feature, release and hotfix branches. It suits products with planned, versioned releases, but the long-lived branches drift apart and merges can become large and painful. In trunk-based development everyone integrates small changes into one main branch at least daily, using short-lived branches, and hides unfinished work behind feature flags. Trunk-based development fits continuous delivery because main is always close to releasable, but it demands good automated tests and discipline about small changes."
+  },
+  {
+    "id": 6,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "A teammate force-pushed to the shared main branch and some of your commits disappeared. How can you recover them?",
+    "explanation": "The commits are usually not lost, because Git keeps them in the repository until garbage collection runs. On my own machine, git reflog shows where my branches pointed before, including my commits, so I can create a branch at that commit or cherry-pick the missing ones back. If I had already pulled the overwritten main, the old commits are still reachable through the reflog for a while. Other teammates who have the old main locally can also push it to a new branch. To prevent it happening again, main should be protected so force pushes are blocked and changes go through pull requests."
+  },
+  {
+    "id": 7,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "Would you generate the changelog automatically from commit messages, for example with Conventional Commits, or write it by hand for each release?",
+    "explanation": "With Conventional Commits every message starts with a type such as feat, fix or chore, so a tool can collect them, decide the next semantic version and produce a changelog without anyone remembering to write one. The cost is discipline in every commit, and the result reads like a list of developer notes, which may not mean much to users. A hand-written changelog takes time at each release, but it can group changes by what users notice, explain upgrade steps and leave out internal noise. For a library used by other developers, generated notes from good commits often work well. For an app with non-technical users I would generate a draft automatically and then have a person edit it into plain language before the release."
+  },
+  {
+    "id": 8,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Your company has twelve small services. Would you keep them in one monorepo or in twelve separate repositories, and what does each choice cost?",
+    "explanation": "A monorepo puts all services in one repository, so a change that touches a shared library and three services can be made, reviewed and tested in a single commit, and everyone always uses the latest shared code. The cost is tooling: CI must work out which services a change affects, clones grow large, and access control per service is harder. Separate repositories give each team clear ownership, small fast checkouts and independent release cycles. Their cost is coordination, because a change to shared code means publishing a new library version and then updating twelve repositories one by one. I would choose a monorepo when the services are owned by one team and change together often, and separate repositories when different teams own them and release them on their own schedules."
+  },
+  {
+    "id": 9,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "When merging a pull request, what is the difference between a merge commit, a squash merge and a rebase merge?",
+    "explanation": "A merge commit keeps every commit of the branch and adds one commit with two parents, so the full history and the point of joining are visible. A squash merge combines all the branch's commits into one new commit on main, which keeps main's history short and makes reverting the whole feature a single step, but loses the individual commits. A rebase merge replays each commit on top of main without a merge commit, giving a straight history with all commits kept. Squash suits branches with messy work-in-progress commits, while merge or rebase suit branches whose commits are already clean and meaningful."
+  }
+]

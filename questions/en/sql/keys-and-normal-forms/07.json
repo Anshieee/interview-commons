@@ -1,0 +1,128 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Copy(isbn, copy_no, shelf) lists the copies of books in a library. Many copies share one ISBN, and copy_no starts again at 1 for each ISBN. Which is the primary key?",
+    "options": [
+      "copy_no",
+      "(isbn, copy_no)",
+      "isbn",
+      "(isbn, shelf)"
+    ],
+    "answer": 1,
+    "explanation": "Neither isbn nor copy_no is unique alone, but the pair names exactly one copy. Two copies of a title can stand on the same shelf, so (isbn, shelf) can repeat."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A designer proposes (first_name, last_name) as the primary key of Customer. What is the strongest objection?",
+    "options": [
+      "Text columns cannot be part of a primary key",
+      "A primary key may not be made of two columns",
+      "Two customers can have the same first and last name",
+      "Names take more storage than numbers"
+    ],
+    "answer": 2,
+    "explanation": "A key must be unique for every row that could ever exist, and two people can share a full name. Composite keys and text keys are both legal."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "OrderItem(order_id, product_id, qty, list_price, order_date) has the key (order_id, product_id). list_price depends on product_id alone, and order_date on order_id alone. Which split reaches 2NF and loses nothing?",
+    "options": [
+      "OrderItem(order_id, product_id, qty, list_price, order_date), Product(product_id, list_price)",
+      "OrderItem(order_id, qty), Product(product_id, list_price), Orders(order_id, order_date)",
+      "OrderItem(order_id, product_id, qty, order_date), Product(product_id, list_price)",
+      "OrderItem(order_id, product_id, qty), Product(product_id, list_price), Orders(order_id, order_date)"
+    ],
+    "answer": 3,
+    "explanation": "Each column that depends on part of the key moves to a table keyed by that part, and OrderItem keeps both key columns with qty. Leaving order_date behind keeps a partial dependency, and dropping product_id from OrderItem loses which product was ordered."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Person_Info(person, hobby, language) pairs every hobby of a person with every language that person speaks, as the two are unrelated. Mirela has 3 hobbies and speaks 4 languages. After the table is split into (person, hobby) and (person, language), how many rows in all hold Mirela's facts?",
+    "options": [
+      "12",
+      "4",
+      "7",
+      "14"
+    ],
+    "answer": 2,
+    "explanation": "Before the split she needs $3 \\times 4 = 12$ rows, one per pair. Afterwards she has 3 rows in one table and 4 in the other: $3 + 4 = 7$."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Tutoring(student, subject, tutor) follows two rules: a student has one tutor for each subject, and each tutor teaches only one subject. To reach BCNF it is split into (tutor, subject) and (student, tutor). Which rule can no longer be checked inside a single table?",
+    "options": [
+      "A tutor may teach many students",
+      "A student may study many subjects",
+      "Each tutor teaches only one subject",
+      "A student has one tutor for each subject"
+    ],
+    "answer": 3,
+    "explanation": "The rule (student, subject) → tutor needs all three columns, and no table holds all three after the split. tutor → subject is still enforced by making tutor the key of (tutor, subject)."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Employee(emp_id, name, office_id, office_city) has the key emp_id, and office_id decides office_city. Which split stores each office's city exactly once and still tells which office every employee sits in?",
+    "options": [
+      "Employee(emp_id, name, office_id) and Office(office_id, office_city)",
+      "Employee(emp_id, name, office_id, office_city) and Office(office_id)",
+      "Employee(emp_id, name) and Office(office_id, office_city)",
+      "Employee(emp_id, name, office_city) and Office(emp_id, office_id)"
+    ],
+    "answer": 0,
+    "explanation": "The dependent column moves out with its determinant, and office_id stays in Employee as the link. With no shared column the employee's office is lost, and keeping office_city in Employee still repeats it for every employee."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "In Shipment(shipment_id, truck_id, driver_id, depot_id, depot_city), each truck has one fixed driver, each driver works from one depot, and each depot is in one city. Besides itself, which columns does truck_id determine?",
+    "options": [
+      "driver_id and depot_id only",
+      "driver_id, depot_id and depot_city",
+      "driver_id only",
+      "shipment_id and driver_id"
+    ],
+    "answer": 1,
+    "explanation": "Dependencies chain: truck_id fixes driver_id, which fixes depot_id, which fixes depot_city. A truck makes many shipments, so it does not determine shipment_id."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Ticket.queue_id is declared `DEFAULT 1` with a foreign key to Queue.id ON DELETE SET DEFAULT. Queues 1 and 4 exist, and three tickets are in queue 4. Queue 4 is deleted. Where are the three tickets now?",
+    "options": [
+      "In queue 1",
+      "Deleted with their queue",
+      "Still in queue 4, because the delete was refused",
+      "In no queue: queue_id is NULL"
+    ],
+    "answer": 0,
+    "explanation": "SET DEFAULT replaces the foreign key of each referring row with the column's default, here 1. Queue 1 exists, so the three tickets move there and the delete succeeds."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Flight(flight_no, travel_date, departure_time, captain) has the key (flight_no, travel_date). A flight number leaves at the same time on every date, while the captain changes from date to date. Which column breaks 2NF?",
+    "options": [
+      "departure_time, because it depends on flight_no alone",
+      "captain, because it depends on the whole key",
+      "travel_date, because it is part of the key",
+      "captain, because it depends on travel_date alone"
+    ],
+    "answer": 0,
+    "explanation": "2NF forbids a non-key column that depends on only part of a composite key. departure_time is fixed by flight_no alone, while captain needs both the flight and the date."
+  }
+]

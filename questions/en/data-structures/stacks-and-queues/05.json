@@ -1,0 +1,128 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "The shunting-yard method converts `p * q + r / s - t` to postfix, with the usual precedence and left-to-right grouping. Which operators leave the operator stack for the output at the moment the `-` is read?",
+    "options": [
+      "`+` only",
+      "`/` only",
+      "No operator; `-` is simply pushed on top",
+      "`/` and then `+`"
+    ],
+    "answer": 3,
+    "explanation": "When `-` arrives the stack holds `+` with `/` above it, the `*` having left when `+` was read. `/` binds tighter than `-` and `+` has equal precedence and groups from the left, so both are moved to the output before `-` is pushed."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A double-ended queue starts empty. Then: add 2 at the front, add 5 at the back, add 8 at the front, remove from the back, add 1 at the back, remove from the front. What does it hold from front to back?",
+    "options": [
+      "2, 5",
+      "2, 1",
+      "1, 2",
+      "8, 2"
+    ],
+    "answer": 1,
+    "explanation": "After the three additions it reads 8, 2, 5. Removing from the back drops 5, adding 1 gives 8, 2, 1, and removing from the front drops 8."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "An empty stack receives these operations in order: push 14, push 29, pop, push 32, push 47, pop, push 55. Read from bottom to top, what does the stack hold now?",
+    "options": [
+      "14, 29, 55",
+      "32, 47, 55",
+      "55, 32, 14",
+      "14, 32, 55"
+    ],
+    "answer": 3,
+    "explanation": "Each pop removes the newest item, so 29 leaves first and 47 leaves later. That keeps 14 and 32, and 55 is pushed on top."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A queue is built from two stacks. Enqueue pushes onto stack `in`. Dequeue pops from stack `out`; only when `out` is empty does it first move every item from `in` to `out`, one at a time. After enqueue 1, 2, 3, then a dequeue, then enqueue 4, 5, then another dequeue, what do the stacks hold from bottom to top?",
+    "options": [
+      "`in`: 3, 4, 5 and `out`: empty",
+      "`in`: 4, 5 and `out`: 3",
+      "`in`: empty and `out`: 5, 4, 3",
+      "`in`: 4, 5 and `out`: 2, 3"
+    ],
+    "answer": 1,
+    "explanation": "The first dequeue moves 3, 2, 1 into `out` (1 on top) and pops 1. Then 4 and 5 go onto `in`. The second dequeue finds `out` not empty, so it only pops 2, leaving 3 there."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "The values 3, 1, 4, 1, 5, 9, 2, 6 are fed to a stack one at a time. Before each push, every item on the stack that is less than or equal to the incoming value is popped. How many pops happen in all?",
+    "options": [
+      "6",
+      "2",
+      "8",
+      "5"
+    ],
+    "answer": 0,
+    "explanation": "4 pops 1 and 3; 5 pops 1 and 4; 9 pops 5; 6 pops 2. That is 2 + 2 + 1 + 1 = 6 pops, and 9 and 6 are left on the stack."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A postfix evaluator pops its operands like this. What does the program print?\n```python\ndef ev(tokens):\n    st = []\n    for t in tokens.split():\n        if t.isdigit():\n            st.append(int(t))\n        else:\n            a = st.pop()\n            b = st.pop()\n            st.append(a - b if t == \"-\" else a + b)\n    return st.pop()\n\nprint(ev(\"9 4 - 2 - 6 +\"))\n```",
+    "options": [
+      "-1",
+      "9",
+      "13",
+      "1"
+    ],
+    "answer": 2,
+    "explanation": "The value popped first is the right operand, but the code computes `a - b` with it on the left. So `9 4 -` gives 4 - 9 = -5, then `2 -` gives 2 - (-5) = 7, and 7 + 6 = 13 rather than the correct 9."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A stack evaluates the postfix expression `4 9 3 - * 2 +`. What does the stack hold, from bottom to top, just after the token `-` has been handled?",
+    "options": [
+      "4, -6",
+      "24",
+      "4, 9, 3",
+      "4, 6"
+    ],
+    "answer": 3,
+    "explanation": "The `-` pops 3 and then 9 and pushes 9 - 3 = 6: the value popped second is the left operand. The 4 underneath is untouched until `*`."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "For each element of 4, 7, 3, 5, 9, 2, a monotonic stack finds the next greater element to its right, writing -1 when there is none. What is the result?",
+    "options": [
+      "7, 9, 5, 9, -1, -1",
+      "7, 9, 5, 9, -1, 2",
+      "-1, -1, 7, 7, -1, 9",
+      "7, 9, 9, 9, -1, -1"
+    ],
+    "answer": 0,
+    "explanation": "The answer for each element is the first larger value met when walking right: 4 meets 7, 7 meets 9, 3 meets 5, 5 meets 9. Nothing to the right of 9 or of 2 is larger."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A stack is empty. After push 12, push 25, push 31, pop, peek, pop, which value did the peek return?",
+    "options": [
+      "12",
+      "No value, because the stack was empty",
+      "25",
+      "31"
+    ],
+    "answer": 2,
+    "explanation": "The first pop removes 31, so 25 is on top when peek looks at it. Peek does not remove anything; the last pop then removes 25."
+  }
+]

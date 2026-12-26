@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "What does this program log?\n```js\nconst grid = new Array(3).fill([]);\ngrid[0].push(\"x\");\nconsole.log(grid[2].length, grid.length, grid[0] === grid[1]);\n```",
+    "options": [
+      "`1 3 true`",
+      "`0 3 true`",
+      "`1 4 true`",
+      "`0 3 false`"
+    ],
+    "answer": 0,
+    "explanation": "`fill([])` puts the same single array into all three slots. A push through `grid[0]` therefore shows through `grid[2]` as well."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this code log?\n```js\nconst loads = [4, 6, 10];\nconst plain = loads.reduce((sum, n) => sum + n);\nconst seeded = loads.reduce((sum, n) => sum + n, \"\");\nconsole.log(plain, seeded);\n```",
+    "options": [
+      "`4610 4610`",
+      "`20 4610`",
+      "`20 20`",
+      "`16 4610`"
+    ],
+    "answer": 1,
+    "explanation": "With no start value `reduce` begins with the first item: `4 + 6 + 10 = 20`. Starting from `\"\"` makes every `+` join text, giving `\"4610\"`."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "What is logged?\n```js\nconst noop = function () {};\nconsole.log(!!\"0\", !!0, !\"\", !!NaN, !!noop);\n```",
+    "options": [
+      "`true false false false true`",
+      "`false false true false true`",
+      "`true false true false true`",
+      "`true false true false false`"
+    ],
+    "answer": 2,
+    "explanation": "`\"0\"` is a non-empty string and a function is an object, so both are truthy. `0` and `NaN` are falsy, and `\"\"` is falsy, so `!\"\"` is true."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "What does this program log?\n```js\nconst zeroList = [0];\nconst emptyList = [];\nconsole.log(\n  zeroList == false,\n  emptyList == false,\n  !!emptyList,\n  emptyList == emptyList.slice()\n);\n```",
+    "options": [
+      "`true true false false`",
+      "`true true true false`",
+      "`true true true true`",
+      "`false false true false`"
+    ],
+    "answer": 1,
+    "explanation": "Against a boolean, `==` turns both sides into numbers: `[0]` becomes `\"0\"` then 0, and `[]` becomes `\"\"` then 0, and `false` is 0 too. Yet every array is truthy, and two different arrays are never equal because objects are compared by reference."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "What does this program log?\n```js\nconst crates = \"4\";\nconst extra = 2;\nconsole.log(crates + extra, crates * extra);\n```",
+    "options": [
+      "`6 8`",
+      "`6 NaN`",
+      "`42 8`",
+      "`42 42`"
+    ],
+    "answer": 2,
+    "explanation": "When one side of `+` is a string the two are joined as text, so `\"4\" + 2` is `\"42\"`. `*` works only on numbers, so `\"4\"` is converted and `4 * 2` is 8."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this program log?\n```js\nconst profile = { tags: [\"new\"], visits: 1 };\nlet { tags, visits } = profile;\ntags.push(\"vip\");\nvisits += 1;\nconsole.log(profile.tags.length, profile.visits);\n```",
+    "options": [
+      "`1 2`",
+      "`2 2`",
+      "`1 1`",
+      "`2 1`"
+    ],
+    "answer": 3,
+    "explanation": "Destructuring copies each property's value. For `tags` that value is a reference to the same array, so the push shows in `profile`; for `visits` it is a number, so changing the copy changes nothing in `profile`."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What is logged?\n```js\nconst labels = [\"x\", \"y\", \"z\"];\nconst printers = [];\nlabels.forEach((label, spot) => {\n  printers.push(() => label + spot);\n});\nlabels[0] = \"q\";\nconsole.log(printers.map((print) => print()).join(\" \"));\n```",
+    "options": [
+      "`z2 z2 z2`",
+      "`q0 y1 z2`",
+      "`x3 y3 z3`",
+      "`x0 y1 z2`"
+    ],
+    "answer": 3,
+    "explanation": "`label` and `spot` are parameters, so each call of the callback has its own pair, and `label` holds its own copy of the string. Changing `labels[0]` afterwards does not reach it."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "How many values pass the filter? What is logged?\n```js\nconst samples = [0, \"0\", \"\", \" \", null, [], {}, NaN];\nconsole.log(samples.filter(Boolean).length);\n```",
+    "options": [
+      "`2`",
+      "`5`",
+      "`4`",
+      "`3`"
+    ],
+    "answer": 2,
+    "explanation": "The falsy values here are `0`, `\"\"`, `null` and `NaN`. The strings `\"0\"` and `\" \"` are not empty, and every array and object is truthy, so 4 values pass."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this code log?\n```js\nconst temps = [5, -10, 40, -3, 12];\nconsole.log(temps.sort().join(\" \"));\n```",
+    "options": [
+      "`-10 -3 12 40 5`",
+      "`-3 -10 12 40 5`",
+      "`-10 -3 5 12 40`",
+      "`12 40 5 -10 -3`"
+    ],
+    "answer": 0,
+    "explanation": "With no compare function `sort` compares the items as strings. `-` sorts before the digits, and `\"-10\"` comes before `\"-3\"` because `\"1\"` is before `\"3\"`; then come `\"12\"`, `\"40\"` and `\"5\"` by their first characters."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "What does this snippet log?\n```js\nconst batch = [1, 2];\nconsole.log(typeof batch, Array.isArray(batch), batch instanceof Object, typeof batch.length);\n```",
+    "options": [
+      "`array true false number`",
+      "`array true true number`",
+      "`object true true number`",
+      "`object true false number`"
+    ],
+    "answer": 2,
+    "explanation": "`typeof` gives `\"object\"` for an array, which is why `Array.isArray` exists. Arrays are objects, so `instanceof Object` is true, and `length` is a number."
+  }
+]

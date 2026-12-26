@@ -1,0 +1,79 @@
+[
+  {
+    "id": 1,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "A cache builds its key by joining a shop ID and an item ID as strings, and some requests get data for a different item. What went wrong?",
+    "explanation": "Plain concatenation can map different pairs to the same string: shop 1 with item 23 and shop 12 with item 3 both give the key '123'. A hash map treats equal strings as the same key, so one item's entry overwrites the other or is returned in its place. This is not a hash collision, which the map resolves safely, but two different logical keys becoming the same key. The fix is to use a tuple or a key object with proper equality, or a separator that cannot appear in the fields, such as '1:23', escaping it if it might. The bug is hard to spot in testing because it needs two specific ID pairs to meet."
+  },
+  {
+    "id": 2,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "A HashMap whose keys are your own class has become very slow, and profiling shows that most keys have the same hashCode. What is the impact, and what does Java do about it?",
+    "explanation": "When many keys share a hash code they all fall into one bucket, so every get or put has to search that bucket and the average O(1) cost becomes O(n). A typical cause is a weak hashCode, such as returning a constant, the length of a string field, or the sum of a few small fields. Since Java 8, a bucket that grows past eight entries in a large enough table is turned into a red-black tree, which limits the damage to O(log n), and that works best when the keys are Comparable. That is only a safety net, so the real fix is a hashCode that mixes all the fields used by equals, for example with Objects.hash. You can confirm the fix by counting distinct hash codes across your keys."
+  },
+  {
+    "id": 3,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Given a list of words, how would you group together the words that are anagrams of each other?",
+    "explanation": "Give every word a canonical key that is the same for all its anagrams, and use a hash map from key to a list of words. One key is the word with its letters sorted, so \"listen\" and \"silent\" both become \"eilnst\". Sorting costs O(L log L) per word of length L; for a small alphabet you can instead use a count of each letter as the key, which is O(L). The whole grouping is then roughly linear in the total number of characters."
+  },
+  {
+    "id": 4,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "What is cuckoo hashing, and what guarantee does it give that ordinary hashing does not?",
+    "explanation": "Cuckoo hashing uses two hash functions, so every key has exactly two possible slots, often in two separate tables. A lookup checks just those two slots, so it is O(1) in the worst case, not only on average, which is valuable for network routers and other latency-critical systems. To insert, you place the key in one of its slots, and if that slot is taken, you kick out the old key, which moves to its other slot, possibly kicking out another key in turn. Inserts are expected O(1), but a long chain of evictions or a cycle forces a rehash with new hash functions. It also needs the load factor kept below about 50 percent with two tables, so it trades memory for predictable lookups."
+  },
+  {
+    "id": 5,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "Why can iterating over a hash map that holds only a few entries still be slow?",
+    "explanation": "Iterating over a typical hash map visits every bucket in the underlying array, so its cost is proportional to the capacity, not to the number of entries. Most hash tables grow when they fill up but do not shrink when keys are removed. So if a map once held a million entries and you then deleted almost all of them, iterating over it still walks a million mostly empty slots. The same thing happens if you create a map with a very large initial capacity just in case. The fix is to copy the remaining entries into a fresh map after mass deletions, so the new table is sized to what is left. Another option is a map that iterates over a linked list of its entries rather than over the buckets, such as Java's LinkedHashMap, whose iteration cost depends only on the number of entries."
+  },
+  {
+    "id": 6,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "You need to find near-duplicate articles among a million news pages, and comparing every pair is impossible. How would you approach it?",
+    "explanation": "Comparing all pairs is about half a trillion comparisons, so you need a way to find likely pairs without trying them all. First represent each article as a set of shingles, such as every run of five words, so similarity is the Jaccard overlap of two sets. MinHash then keeps, for each of, say, 100 hash functions, the smallest hash of any shingle, and the share of positions where two signatures match estimates their Jaccard similarity. Locality-sensitive hashing splits each signature into bands and puts articles with an identical band into the same bucket, so only articles that share a bucket are compared. The result is approximate, so you check the candidate pairs exactly, and tune the bands to trade missed pairs against extra work."
+  },
+  {
+    "id": 7,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Why should the keys of a hash map not be changed after they are inserted?",
+    "explanation": "A hash map decides where to store an entry from the hash of its key at the moment of insertion. If the key object is later modified so that its hash changes, a lookup with the same key computes the new hash, searches the wrong bucket and fails to find the entry, even though it is still in the map. That is why immutable types such as strings, integers and tuples are the usual keys. Python enforces this by refusing to use a list as a dictionary key, while in Java it is the programmer's job not to mutate an object used as a key."
+  },
+  {
+    "id": 8,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "You have a file of one billion URLs, about 100 GB, and must find the duplicates on a machine with 8 GB of memory. How would you do it?",
+    "explanation": "A hash set of all URLs will not fit, so you split the problem by hashing. Read the file once and write each URL into one of, say, 1,000 smaller files chosen by hash of the URL modulo 1,000. Identical URLs always have the same hash, so all copies of a URL end up in the same small file. Each file is then about 100 MB, which fits in memory, and you find its duplicates with an ordinary hash set. The whole job is two sequential passes over the data, which is what disks handle best. An external sort followed by comparing neighbours also works, but it costs more passes."
+  },
+  {
+    "id": 9,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What happens if you change a field of an object after putting it into a HashSet or using it as a HashMap key?",
+    "explanation": "A hash-based collection stores each key in a bucket chosen from its hash code at the moment of insertion. If you later change a field that is used in hashCode and equals, the object's hash changes but it stays in the old bucket. Then contains or get looks in the new bucket and does not find it, even though the object is still inside, and you may even add it a second time. The object becomes a kind of ghost that you cannot remove normally. This is why keys should be immutable, like strings or integers, or at least the fields used in equals and hashCode should never change while the object is in the collection."
+  },
+  {
+    "id": 10,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "What makes a good hash function for a hash table?",
+    "explanation": "A good hash function is deterministic, so the same key always gives the same hash, and it is fast to compute. It should spread keys evenly over the buckets so that few keys collide, and it should use the whole key, not just part of it. Keys that are equal must always produce equal hashes, otherwise lookups fail. For example, hashing a string by simply adding its character codes is a poor choice, because \"listen\" and \"silent\" and every other rearrangement of the same letters collide."
+  },
+  {
+    "id": 11,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "Growing a hash table makes one request in a low-latency service take far longer than the others. Why does this happen, and how can the cost be spread out?",
+    "explanation": "When the load factor passes its limit, the table allocates a larger array, usually twice the size, and reinserts every existing entry, so that one insert costs O(n) even though the average cost stays O(1). With tens of millions of entries this can be a pause of hundreds of milliseconds, which shows up as a latency spike. If the final size is known, the simplest fix is to create the table with enough capacity from the start. Otherwise you can use incremental rehashing, as Redis does for its dictionaries: keep the old and new tables side by side, move a few buckets on each operation, and look in both tables until the move is complete. The cost is roughly double memory during the move and slightly slower lookups while both tables exist."
+  }
+]

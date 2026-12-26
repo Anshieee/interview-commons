@@ -1,0 +1,90 @@
+[
+  {
+    "id": 1,
+    "kind": "tf",
+    "difficulty": 1,
+    "text": "This Python code prints `eve`.\n```python\nword = \"level\"\nprint(word[1:4])\n```",
+    "answer": true,
+    "explanation": "The slice takes indexes 1, 2 and 3, the characters `e`, `v`, `e`; index 4 is left out."
+  },
+  {
+    "id": 2,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "This Python code prints `14 0`.\n```python\ngen = (n * n for n in range(4))\ntotal = sum(gen)\nprint(total, sum(gen))\n```",
+    "answer": true,
+    "explanation": "The first `sum` uses up the generator: 0 + 1 + 4 + 9 = 14. A generator cannot be restarted, so the second `sum` gets nothing and gives 0."
+  },
+  {
+    "id": 3,
+    "kind": "tf",
+    "difficulty": 1,
+    "text": "The body of this Python loop runs four times.\n```python\nfor k in range(2, 10, 3):\n    print(k)\n```",
+    "answer": false,
+    "explanation": "`range(2, 10, 3)` gives 2, 5 and 8; the next value, 11, is past the stop, so the body runs three times."
+  },
+  {
+    "id": 4,
+    "kind": "tf",
+    "difficulty": 1,
+    "text": "In Python, a tuple of integers can be used as a dictionary key, but a list of integers cannot.",
+    "answer": true,
+    "explanation": "Keys must be hashable. A tuple of hashable items is hashable; a list is mutable and unhashable, so using one as a key raises `TypeError`."
+  },
+  {
+    "id": 5,
+    "kind": "tf",
+    "difficulty": 3,
+    "text": "This Python code prints `[2, 2, 2]`.\n```python\nmakers = [lambda: i for i in range(3)]\nprint([f() for f in makers])\n```",
+    "answer": true,
+    "explanation": "Each lambda looks up `i` when it is called, not when it is made. By then the comprehension's `i` has reached 2, so all three calls return 2."
+  },
+  {
+    "id": 6,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "This Python code prints `[3, 4]`.\n```python\nhalves = [2.5, 3.5]\nrounded = [round(h) for h in halves]\nprint(rounded)\n```",
+    "answer": false,
+    "explanation": "Python rounds an exact half to the nearest even whole number, so `round(2.5)` is 2 and `round(3.5)` is 4. The output is `[2, 4]`."
+  },
+  {
+    "id": 7,
+    "kind": "tf",
+    "difficulty": 1,
+    "text": "In Python, the statement `a = b = []` creates two separate empty lists.",
+    "answer": false,
+    "explanation": "The list is created once and both names are bound to it, so `a.append(1)` also shows through `b`. Two lists need `a, b = [], []`."
+  },
+  {
+    "id": 8,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "This Python code prints `all even` and then `done`.\n```python\nfor n in [4, 6, 9]:\n    if n % 2:\n        break\nelse:\n    print(\"all even\")\nprint(\"done\")\n```",
+    "answer": false,
+    "explanation": "A loop's `else` block runs only when the loop ends without `break`. Here 9 is odd, the loop breaks, and only `done` is printed."
+  },
+  {
+    "id": 9,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "This Python code prints `6`.\n```python\nbase = 10\n\ndef scale(n, factor=base):\n    return n * factor\n\nbase = 3\nprint(scale(2))\n```",
+    "answer": false,
+    "explanation": "A default value is evaluated once, when the `def` statement runs, so `factor` stays 10 whatever `base` becomes later. The code prints `20`."
+  },
+  {
+    "id": 10,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "This Python code lists the keys of the dictionary in the order `['b', 'c', 'a']`.\n```python\nshelf = {\"a\": 1, \"b\": 2}\nshelf[\"a\"] = 5\nshelf[\"c\"] = 0\nprint(list(shelf))\n```",
+    "answer": false,
+    "explanation": "A dict keeps its keys in the order they were first inserted, and assigning to a key that already exists does not move it. The output is `['a', 'b', 'c']`."
+  },
+  {
+    "id": 11,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "This Python code prints `2`.\n```python\ntags = {1, True, 1.0, \"1\"}\nprint(len(tags))\n```",
+    "answer": true,
+    "explanation": "`1`, `True` and `1.0` are equal and hash alike, so a set keeps only one of them; the string `\"1\"` is a different value. Two elements remain."
+  }
+]

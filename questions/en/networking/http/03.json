@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A server sets a cookie with no `Expires` and no `Max-Age` attribute. How long does the browser keep it?",
+    "options": [
+      "Until the browsing session ends, typically when the browser is closed",
+      "For exactly 24 hours from the moment it was set",
+      "For ever, or until the user deletes it by hand",
+      "Only for the single response that set it"
+    ],
+    "answer": 0,
+    "explanation": "A cookie without an expiry is a session cookie and is dropped when the browsing session ends. `Expires` or `Max-Age` turns it into a persistent cookie with a fixed lifetime."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A login form sends the password as a query parameter, as in `GET /login?user=kai&password=...`. Why is this a poor design even when the site uses HTTPS?",
+    "options": [
+      "Query strings are sent before the TLS handshake, so they cross the network unencrypted",
+      "URLs are written to server logs and browser history, so the password ends up stored there in plain text",
+      "A GET request cannot carry more than one query parameter",
+      "Browsers refuse to send GET requests over an HTTPS connection"
+    ],
+    "answer": 1,
+    "explanation": "HTTPS does encrypt the query string in transit, but the full URL is kept in access logs, browser history and similar places. A password belongs in the body of a POST request."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "During a two-hour maintenance window, a server wants clients that POST to `/orders` to repeat the same POST, body included, at `/orders-b`, and to go back to `/orders` afterwards. Which status code fits?",
+    "options": [
+      "307 Temporary Redirect",
+      "302 Found",
+      "303 See Other",
+      "308 Permanent Redirect"
+    ],
+    "answer": 0,
+    "explanation": "307 is temporary and requires the client to repeat the request with the same method and body. With 302 clients may change the POST into a GET, 303 always switches to GET, and 308 is permanent."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A browser has a cached file that came with a `Last-Modified` date. Which request header does it send to ask whether the file has changed since that date?",
+    "options": [
+      "`Expires`",
+      "`Last-Modified`",
+      "`If-Modified-Since`",
+      "`If-None-Match`"
+    ],
+    "answer": 2,
+    "explanation": "`If-Modified-Since` carries the stored date back to the server, which answers 304 if the file is unchanged. `If-None-Match` does the same job with an ETag."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A sync tool wants to learn the size and last-modified date of a 2 GB file on a web server without downloading the file. Which HTTP method fits?",
+    "options": [
+      "TRACE",
+      "HEAD",
+      "OPTIONS",
+      "GET"
+    ],
+    "answer": 1,
+    "explanation": "HEAD returns the same status line and headers as GET would, including `Content-Length` and `Last-Modified`, but with no body."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A mobile app sends a request that places an order. The connection drops before the reply arrives, and the app automatically sends the same request again. With which method is the retry most likely to create a second order?",
+    "options": [
+      "GET, because it is not a safe method",
+      "POST, because it is not idempotent",
+      "PUT, because it is not idempotent",
+      "DELETE, because it is neither safe nor idempotent"
+    ],
+    "answer": 1,
+    "explanation": "POST is not idempotent: sending it twice may do the work twice. PUT and DELETE are idempotent and GET is safe, so repeating them leaves the server in the same state as sending them once."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A browser asks for `Range: bytes=0-999` of a 5 MB video file, and the server supports range requests. What comes back?",
+    "options": [
+      "206 Partial Content with 999 bytes",
+      "200 OK with 1000 bytes",
+      "416 Range Not Satisfiable with no bytes",
+      "206 Partial Content with 1000 bytes"
+    ],
+    "answer": 3,
+    "explanation": "Byte positions count from 0 and both ends of the range are included, so 0 to 999 is 1000 bytes. A reply that holds only part of the resource has the status 206."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A bank's session cookie is set with `SameSite=Lax`. On a different website, a user clicks an ordinary link to the bank's home page; separately, that website shows a hidden form that submits a POST to the bank by itself. In which of these two requests does the browser include the cookie?",
+    "options": [
+      "In the form POST, but not in the link click",
+      "In neither of the two requests",
+      "In the link click and in the form POST alike",
+      "In the link click, but not in the form POST"
+    ],
+    "answer": 3,
+    "explanation": "`Lax` sends the cookie on cross-site requests only when they are top-level navigations with a safe method, such as following a link. A cross-site POST goes without the cookie, which blocks this kind of forged request."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "An attacker manages to run a script inside a page of a site (cross-site scripting). Which cookie attribute stops that script from reading the session cookie through `document.cookie`?",
+    "options": [
+      "`HttpOnly`",
+      "`Path=/`",
+      "`SameSite=Strict`",
+      "`Secure`"
+    ],
+    "answer": 0,
+    "explanation": "A cookie marked `HttpOnly` is sent with requests but is hidden from JavaScript. `Secure` and `SameSite` control when the cookie is sent, not whether scripts can read it."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A `POST /articles` request succeeds, and the server makes a new article at `/articles/88`. Which status code reports this most precisely?",
+    "options": [
+      "201 Created",
+      "204 No Content",
+      "302 Found",
+      "200 OK"
+    ],
+    "answer": 0,
+    "explanation": "201 Created says that the request made a new resource, and the reply usually carries a `Location` header with its URL."
+  }
+]

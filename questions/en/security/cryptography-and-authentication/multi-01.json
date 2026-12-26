@@ -1,0 +1,197 @@
+[
+  {
+    "id": 1,
+    "kind": "multi",
+    "difficulty": 3,
+    "text": "A webhook receiver checks each incoming message with the function below. Which of these statements are true?\n```python\nimport hashlib, hmac\n\ndef valid(key, body, tag):\n    good = hmac.new(key, body, hashlib.sha256).hexdigest()\n    return tag == good\n```",
+    "options": [
+      "Comparing with `==` can stop at the first character that differs, so response times can leak how much of a forged tag is right",
+      "Replacing the HMAC with `hashlib.sha256(body).hexdigest()` would protect the message just as well",
+      "A valid tag stops an attacker from sending a captured message a second time",
+      "`hmac.compare_digest(tag, good)` is the comparison to use here",
+      "The sender and the receiver must both hold `key`, and nobody else may"
+    ],
+    "answer": [
+      0,
+      3,
+      4
+    ],
+    "explanation": "An HMAC is only as good as the secrecy of its shared key, and its tag should be compared in constant time. A plain hash can be recomputed by anyone who alters the body, and a captured message keeps its valid tag, so replays need a separate defence."
+  },
+  {
+    "id": 2,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "A garage door opens when it receives a radio message carrying a valid HMAC tag for the text `OPEN`. Someone nearby records one such message and plays it back later. Which of these changes make the door refuse the recording?",
+    "options": [
+      "SHA-512 replaces SHA-256 inside the HMAC",
+      "The door first sends a fresh random challenge, and the tag must cover that challenge",
+      "The message includes a counter covered by the tag, and the door refuses any counter not higher than the last one it accepted",
+      "A longer HMAC key is used",
+      "The message is also encrypted, under a second fixed key"
+    ],
+    "answer": [
+      1,
+      2
+    ],
+    "explanation": "A replay is a genuine message sent again, so the fix is to make every accepted message different: a counter that must rise, or a challenge that is new each time. A stronger key, hash or cipher leaves the recorded message as valid as it was."
+  },
+  {
+    "id": 3,
+    "kind": "multi",
+    "difficulty": 1,
+    "text": "Turning a password into a stored hash calls for a function that is deliberately costly to compute. Which of these functions were built to be costly in that way?",
+    "options": [
+      "bcrypt",
+      "Argon2",
+      "MD5",
+      "PBKDF2",
+      "scrypt",
+      "SHA-256"
+    ],
+    "answer": [
+      0,
+      1,
+      3,
+      4
+    ],
+    "explanation": "bcrypt, scrypt, Argon2 and PBKDF2 each have a setting that raises the work, and in some the memory, needed for every guess. SHA-256 and MD5 are general-purpose hashes built to be fast, which helps whoever is guessing."
+  },
+  {
+    "id": 4,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "A developer needs an unguessable 256-bit session token. Which of these produce one from a cryptographically secure random source?",
+    "options": [
+      "JavaScript: `crypto.getRandomValues(new Uint8Array(32))`",
+      "JavaScript: `Math.random().toString(36)`",
+      "Python: `os.urandom(32)`",
+      "Python: `random.getrandbits(256)`",
+      "Python: `secrets.token_hex(32)`",
+      "Python: `hashlib.sha256(str(time.time()).encode()).hexdigest()`"
+    ],
+    "answer": [
+      0,
+      2,
+      4
+    ],
+    "explanation": "`secrets`, `os.urandom` and `crypto.getRandomValues` draw on the operating system's secure generator. `random` and `Math.random` are predictable generators meant for simulations, and hashing the clock only hides a value that an attacker can guess."
+  },
+  {
+    "id": 5,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "An authenticator app shows a six-digit code that changes every 30 seconds. Which of these statements about such time-based codes are true?",
+    "options": [
+      "The phone needs no network connection to show a valid code",
+      "Each code is bound to the address of the site it is typed into",
+      "A code typed into a fake site can be used at once on the real site by whoever runs the fake one",
+      "The server sends the next code to the phone every 30 seconds",
+      "The server must keep the shared secret in a form it can read back, not just a hash of it",
+      "The app works out each code from the current time and a secret shared with the server at set-up"
+    ],
+    "answer": [
+      0,
+      2,
+      4,
+      5
+    ],
+    "explanation": "Both sides compute the code from the shared secret and the clock, so nothing is sent to the phone and the server needs the secret itself. The code knows nothing about where it is typed, which is why it can be relayed by a phishing page."
+  },
+  {
+    "id": 6,
+    "kind": "multi",
+    "difficulty": 1,
+    "text": "A team must decide where the password of its production database is kept. Which of these places are acceptable?",
+    "options": [
+      "A pinned message in the team's chat channel",
+      "A secrets manager that hands it to the application at start-up and records each access",
+      "A configuration file on the server, outside the repository, readable only by the application's service account",
+      "A constant in the source code, committed to the team's repository",
+      "The JavaScript bundle that is sent to every visitor's browser"
+    ],
+    "answer": [
+      1,
+      2
+    ],
+    "explanation": "A secret belongs where only the application that needs it can read it. Source code, browser bundles and chat messages are copied widely and kept indefinitely."
+  },
+  {
+    "id": 7,
+    "kind": "multi",
+    "difficulty": 1,
+    "text": "Hashing cannot be undone; encryption can be undone by whoever holds the key. Which of these jobs call for a hash and not for encryption?",
+    "options": [
+      "Publishing a short fingerprint with which people can check that a downloaded file arrived complete",
+      "Sending a contract that only the receiving lawyer should be able to read",
+      "Telling quickly whether two large files are identical",
+      "Storing users' passwords so that logins can be checked",
+      "Keeping customers' delivery addresses so that parcels can be sent to them"
+    ],
+    "answer": [
+      0,
+      2,
+      3
+    ],
+    "explanation": "A login check, a fingerprint and a comparison need only to recognise the data, never to recover it, so a hash fits. Addresses and a contract must be read again later, which needs encryption."
+  },
+  {
+    "id": 8,
+    "kind": "multi",
+    "difficulty": 1,
+    "text": "A login service keeps an audit log of sign-in attempts. Which of these belong in each entry?",
+    "options": [
+      "The account name that was tried",
+      "The network address the attempt came from",
+      "The session token issued after a successful login",
+      "The date and time of the attempt",
+      "The password that was typed",
+      "Whether the attempt succeeded or failed"
+    ],
+    "answer": [
+      0,
+      1,
+      3,
+      5
+    ],
+    "explanation": "Who, when, from where and with what result is what an investigator needs. A typed password, even a wrong one, and a session token are secrets that would turn the log itself into a target."
+  },
+  {
+    "id": 9,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "Ayasha has a key pair: a private key that she keeps and a public key that she gives out. For which of these operations is her private key needed?",
+    "options": [
+      "Checking a signature that Ayasha made",
+      "Proving to a visitor's browser that her web server, which presents her certificate, holds the matching key",
+      "Decrypting a message that was encrypted for Ayasha",
+      "Signing a document as Ayasha",
+      "Encrypting a message so that only Ayasha can read it"
+    ],
+    "answer": [
+      1,
+      2,
+      3
+    ],
+    "explanation": "The private key signs, decrypts and proves possession; these are the things only the owner should be able to do. Checking her signature and encrypting to her use the public key, which is why anyone can do them."
+  },
+  {
+    "id": 10,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "An attacker wants to learn which email addresses have accounts on a site. Which of these behaviours tell the attacker that an address is registered?",
+    "options": [
+      "The login page says \"Wrong email or password\" in every failing case and does the same amount of work each time",
+      "A failed login takes 300 ms for known addresses, because a slow hash is computed, and 5 ms for unknown ones",
+      "The sign-up page says \"This address is already in use\"",
+      "The password-reset page always says \"If that address has an account, a link has been sent\"",
+      "The login page says \"Wrong password\" for known addresses and \"No such account\" for unknown ones"
+    ],
+    "answer": [
+      1,
+      2,
+      4
+    ],
+    "explanation": "Any difference between the two cases, in wording or in timing, lets an attacker sort addresses into registered and unregistered. Identical messages and identical work give nothing away."
+  }
+]

@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Staff are grouped by shift with `reduce`. What is logged?\n```js\nconst crew = [\n  { name: \"Aiko\", shift: \"day\" },\n  { name: \"Mateo\", shift: \"night\" },\n  { name: \"Zainab\", shift: \"day\" },\n];\nconst byShift = crew.reduce((groups, person) => {\n  (groups[person.shift] ??= []).push(person.name);\n  return groups;\n}, {});\nconsole.log(byShift.day.join(\"+\"), Object.keys(byShift).length);\n```",
+    "options": [
+      "`Aiko+Zainab 3`",
+      "`Aiko+Mateo+Zainab 1`",
+      "`Zainab 2`",
+      "`Aiko+Zainab 2`"
+    ],
+    "answer": 3,
+    "explanation": "`??=` makes an empty array only the first time a shift is met, and every name is pushed onto the array of its shift. `day` ends with Aiko and Zainab, `night` with Mateo, so the object has 2 keys."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Both tests run on an array with nothing in it. What is logged?\n```js\nconst nobody = [];\nconsole.log(nobody.every((x) => x > 5), nobody.some((x) => x > 5));\n```",
+    "options": [
+      "`true false`",
+      "`false false`",
+      "`true true`",
+      "`false true`"
+    ],
+    "answer": 0,
+    "explanation": "`every` is `true` unless some element fails, and an empty array has no element that fails. `some` is `true` only if an element passes, and there is none."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "An empty list is reduced without a starting value. What does this code log?\n```js\nlet outcome;\ntry {\n  outcome = [].reduce((a, b) => a + b);\n} catch (err) {\n  outcome = err.name;\n}\nconsole.log(outcome);\n```",
+    "options": [
+      "`0`",
+      "`TypeError`",
+      "`NaN`",
+      "`undefined`"
+    ],
+    "answer": 1,
+    "explanation": "With no elements and no starting value `reduce` has nothing it could return, so it throws a `TypeError`. Passing a starting value, such as `0`, makes the call return that value instead."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A file path is split twice. What is logged?\n```js\nconst route = \"src/app/main.js\";\nconst pieces = route.split(\"/\");\nconsole.log(pieces.length, pieces.at(-1).split(\".\")[0]);\n```",
+    "options": [
+      "`2 main`",
+      "`3 main.js`",
+      "`3 js`",
+      "`3 main`"
+    ],
+    "answer": 3,
+    "explanation": "Splitting on \"/\" gives `[\"src\", \"app\", \"main.js\"]`, 3 pieces. The last piece split on \".\" gives `[\"main\", \"js\"]`, and index 0 is \"main\"."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Six values are converted to numbers. What does this code log?\n```js\nconsole.log(\n  Number(\"12px\"),\n  parseFloat(\"12.5px\"),\n  Number(\"\"),\n  Number(\" 7 \"),\n  Number(null),\n  Number(undefined)\n);\n```",
+    "options": [
+      "`NaN 12.5 NaN 7 0 NaN`",
+      "`NaN 12.5 0 7 0 NaN`",
+      "`12 12.5 0 7 0 NaN`",
+      "`NaN 12.5 0 NaN 0 0`"
+    ],
+    "answer": 1,
+    "explanation": "`Number` needs the whole string to be a number, so \"12px\" gives `NaN`, while `parseFloat` reads as far as it can and gives 12.5. `Number` ignores spaces around the digits, turns an empty string and `null` into 0, and turns `undefined` into `NaN`."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Two lines of text are split into words with `map` and with `flatMap`. What does this program log?\n```js\nconst rows = [\"red blue\", \"green\"];\nconst nested = rows.map((s) => s.split(\" \"));\nconst level = rows.flatMap((s) => s.split(\" \"));\nconsole.log(nested.length, level.length, level[1]);\n```",
+    "options": [
+      "`3 3 blue`",
+      "`2 3 green`",
+      "`2 3 blue`",
+      "`2 2 blue`"
+    ],
+    "answer": 2,
+    "explanation": "`map` keeps one result for each line, so `nested` holds 2 arrays. `flatMap` joins the arrays that the callback returns into one list, `[\"red\", \"blue\", \"green\"]`, which has 3 words with \"blue\" at index 1."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "The second argument of `replace` is a function. What does this snippet log?\n```js\nconst recipe = \"2 eggs, 10 nuts\";\nconst tripled = recipe.replace(/\\d+/g, (m) => m * 3);\nconsole.log(tripled);\n```",
+    "options": [
+      "`6 eggs, 10 nuts`",
+      "`6 eggs, 30 nuts`",
+      "`222 eggs, 101010 nuts`",
+      "`6 eggs, 3 nuts`"
+    ],
+    "answer": 1,
+    "explanation": "The function is called once for each match and its return value replaces that match. `*` converts the matched strings \"2\" and \"10\" to numbers, giving 6 and 30, and the `g` flag makes both numbers change."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "The entries of an object are filtered and turned back into an object. What is logged?\n```js\nconst pantry = { apples: 0, pears: 4, limes: 0, figs: 9 };\nconst inStock = Object.fromEntries(Object.entries(pantry).filter(([, n]) => n));\nconsole.log(Object.keys(inStock).join(), Object.keys(pantry).length);\n```",
+    "options": [
+      "`pears,figs 2`",
+      "`apples,limes 4`",
+      "`4,9 4`",
+      "`pears,figs 4`"
+    ],
+    "answer": 3,
+    "explanation": "The filter keeps a pair when its value is truthy, and 0 is falsy, so only pears and figs stay. `filter` works on the array of entries, not on `pantry`, which keeps its 4 keys."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "The same pattern is used with and without the `g` flag. What does this program log?\n```js\nconst text = \"x=10, y=25\";\nconst one = text.match(/(\\w)=(\\d+)/);\nconst all = text.match(/(\\w)=(\\d+)/g);\nconsole.log(one[0], one[2], all.length, all[1]);\n```",
+    "options": [
+      "`x=10 10 4 y`",
+      "`x=10 x 2 y=25`",
+      "`x=10 10 2 y=25`",
+      "`x=10 10 2 25`"
+    ],
+    "answer": 2,
+    "explanation": "Without `g`, `match` returns the first match with its groups: index 0 is the whole match and index 2 is the second group, \"10\". With `g` it returns every whole match and no groups: `[\"x=10\", \"y=25\"]`."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A function is used as the tag of a template literal. What does this code log?\n```js\nfunction tag(strings, ...values) {\n  return strings.length + \":\" + values.length + \":\" + strings[0] + values.join(\"\");\n}\nconst a = 1;\nconst b = 2;\nconsole.log(tag`x${a}y${b}`);\n```",
+    "options": [
+      "`3:2:x12`",
+      "`1:2:x12`",
+      "`3:2:x1y2`",
+      "`2:2:x12`"
+    ],
+    "answer": 0,
+    "explanation": "A tag function receives the fixed pieces of text as an array and the values as further arguments. Two placeholders always give three pieces, here \"x\", \"y\" and an empty string after the last placeholder, so the result is `3:2:x12`."
+  }
+]

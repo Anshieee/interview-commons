@@ -1,0 +1,196 @@
+[
+  {
+    "id": 1,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "Relation R(A, B, C, D) has the functional dependencies A → B and B → C. Which of these splits of R into two tables are lossless, so that joining the two tables always gives back exactly R?",
+    "options": [
+      "(A, B) and (B, C, D)",
+      "(A, C) and (B, C, D)",
+      "(A, B) and (A, C, D)",
+      "(A, B, C) and (A, D)",
+      "(A, B, D) and (B, C)"
+    ],
+    "answer": [
+      2,
+      3,
+      4
+    ],
+    "explanation": "A split into two tables is lossless when their common attributes determine all of one of the tables. Common A gives A → AB and A → ABC, and common B gives B → BC, so those three splits are safe. In (A, B) with (B, C, D), B determines neither A nor D; in (A, C) with (B, C, D), C determines nothing."
+  },
+  {
+    "id": 2,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "Table Parcel(parcel_id, weight, depot_id, depot_phone) has the single-column key parcel_id. Each parcel is at one depot, and depot_id decides depot_phone. Which of these statements are true?",
+    "options": [
+      "Splitting it into Parcel(parcel_id, weight, depot_id) and Depot(depot_id, depot_phone) gives two tables in third normal form",
+      "depot_phone depends on the key only through depot_id, a transitive dependency",
+      "As it stands, the table can store a depot's phone number before any parcel is at that depot",
+      "The table is in second normal form",
+      "The table is in third normal form"
+    ],
+    "answer": [
+      0,
+      1,
+      3
+    ],
+    "explanation": "With a one-column key there can be no partial dependency, so the table is in 2NF. parcel_id → depot_id → depot_phone is a transitive dependency, which breaks 3NF and means a depot's phone exists only on parcel rows. Moving depot_id and depot_phone to their own table removes it."
+  },
+  {
+    "id": 3,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "A designer lists six functional dependencies for R(A, B, C, D): A → B, B → C, A → C, AB → C, C → D and A → D. Which of them are redundant, meaning that the one dependency already follows from the other five?",
+    "options": [
+      "A → D",
+      "C → D",
+      "AB → C",
+      "A → B",
+      "A → C",
+      "B → C"
+    ],
+    "answer": [
+      0,
+      2,
+      4
+    ],
+    "explanation": "A → C follows from A → B and B → C; AB → C follows from B → C; A → D follows from A → C and C → D. Without A → B nothing gives B from A, without B → C the closure of B is only {B}, and without C → D the closure of C is only {C}."
+  },
+  {
+    "id": 4,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "A school timetable is stored in Slot(room, hour, teacher, class). In any one hour a room holds one class with one teacher, a teacher is in one room with one class, and a class is in one room with one teacher. Which of these are candidate keys of Slot?",
+    "options": [
+      "{hour}",
+      "{teacher, hour}",
+      "{room, hour}",
+      "{room, teacher}",
+      "{room, hour, class}"
+    ],
+    "answer": [
+      1,
+      2
+    ],
+    "explanation": "Given the hour, any one of room, teacher or class fixes the other two, so each of them paired with hour is a minimal key. hour alone repeats across rooms, {room, teacher} repeats across hours, and {room, hour, class} has an attribute to spare."
+  },
+  {
+    "id": 5,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "Relation R(P, Q, R, S, T, U, V) has the functional dependencies P → Q, QR → S, S → T and TU → V. Which of these attributes belong to the closure {P, R}⁺?",
+    "options": [
+      "S",
+      "Q",
+      "T",
+      "U",
+      "V"
+    ],
+    "answer": [
+      0,
+      1,
+      2
+    ],
+    "explanation": "From P and R: P → Q adds Q, then QR → S adds S, then S → T adds T. TU → V cannot fire, because nothing gives U. So {P, R}⁺ = {P, Q, R, S, T}."
+  },
+  {
+    "id": 6,
+    "kind": "multi",
+    "difficulty": 3,
+    "text": "A relation with the four attributes A, B, C and D has exactly two candidate keys: {A} and {B, C}. Which of these statements are true?",
+    "options": [
+      "{B, D} is a superkey",
+      "It has 10 superkeys in all",
+      "Every superkey contains A",
+      "{A, D} is a superkey",
+      "D is its only non-prime attribute"
+    ],
+    "answer": [
+      1,
+      3,
+      4
+    ],
+    "explanation": "A superkey is any set that contains a candidate key. The sets containing A number $2^3 = 8$; those containing B and C but not A are {B, C} and {B, C, D}, which makes 10. {A, D} contains the key {A}, while {B, D} contains neither key. A, B and C each belong to a key, so only D is non-prime."
+  },
+  {
+    "id": 7,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "Relation R(A, B, C, D) has the functional dependencies A → B, BC → D and D → A. Which of these are candidate keys of R?",
+    "options": [
+      "{A, D}",
+      "{A, C}",
+      "{B, C}",
+      "{C, D}",
+      "{A, B}",
+      "{A, C, D}"
+    ],
+    "answer": [
+      1,
+      2,
+      3
+    ],
+    "explanation": "C is on no right-hand side, so every key contains C. {A, C}⁺, {B, C}⁺ and {C, D}⁺ each reach all four attributes, and C alone determines nothing, so these three are the candidate keys. {A, B} and {A, D} lack C, and {A, C, D} is a superkey that is not minimal."
+  },
+  {
+    "id": 8,
+    "kind": "multi",
+    "difficulty": 3,
+    "text": "Table Shipment(crate, weight, truck, driver, day) records which crate travelled on which truck on which day. A crate has one weight and a truck has one driver; nothing else is fixed, so the key is (crate, truck, day). The table is brought to Boyce-Codd normal form by splitting off every dependency whose left side is not a key. Which of these tables are in the final design?",
+    "options": [
+      "(weight, driver)",
+      "(truck, driver, day)",
+      "(crate, weight)",
+      "(crate, weight, truck)",
+      "(crate, truck, day)",
+      "(truck, driver)"
+    ],
+    "answer": [
+      2,
+      4,
+      5
+    ],
+    "explanation": "crate → weight and truck → driver both have a left side that is not a key, so each moves to its own table, keyed by crate and by truck. What is left is (crate, truck, day), which is all key. Each of the three tables is in BCNF, and joining them gives back the original rows."
+  },
+  {
+    "id": 9,
+    "kind": "multi",
+    "difficulty": 1,
+    "text": "Which of these statements about a table's primary key are true?",
+    "options": [
+      "No column of the primary key may hold NULL",
+      "A primary key must be a single column",
+      "A table has at most one primary key",
+      "No two rows may have the same primary-key value",
+      "A primary key must be a number"
+    ],
+    "answer": [
+      0,
+      2,
+      3
+    ],
+    "explanation": "A primary key is unique and never NULL, and a table has only one, though other columns can be declared UNIQUE. It may be made of several columns and of any data type that can be compared."
+  },
+  {
+    "id": 10,
+    "kind": "multi",
+    "difficulty": 1,
+    "text": "Which of these statements about foreign keys are true?",
+    "options": [
+      "A table may have more than one foreign key",
+      "The values in a foreign key column must be different in every row",
+      "A foreign key column must have the same name as the column it refers to",
+      "A foreign key must refer to a primary key or to columns declared UNIQUE",
+      "A foreign key may refer to the table it is in",
+      "A foreign key column may hold NULL unless it is declared NOT NULL"
+    ],
+    "answer": [
+      0,
+      3,
+      4,
+      5
+    ],
+    "explanation": "A foreign key points at a unique row of the referenced table, so its target must be a primary key or UNIQUE columns. Many rows may point at the same target, a NULL simply points nowhere, the names need not match, and a table can refer to others or to itself as often as needed."
+  }
+]

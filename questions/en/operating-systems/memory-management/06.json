@@ -1,0 +1,128 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Pages are 512 bytes. A process's page table, with its valid bits, is shown.\n| Page | Frame | Valid |\n| --- | --- | --- |\n| 0 | 9 | 1 |\n| 1 | 4 | 1 |\n| 2 | 6 | 0 |\n| 3 | 1 | 1 |\nWhat happens when the process reads logical address 1,500?",
+    "options": [
+      "A trap to the operating system (a page fault), because page 2 is marked invalid",
+      "Physical address 988 is read",
+      "Physical address 2,524 is read",
+      "Physical address 3,548 is read"
+    ],
+    "answer": 0,
+    "explanation": "1,500 = 2 × 512 + 476, so the address is on page 2. The valid bit of page 2 is 0, so the frame number in that entry is not used and the hardware traps to the operating system with a page fault."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A reference string has 15 references to 6 different pages. The process has 6 frames, all empty at the start. How many page faults occur, whichever replacement policy is in use?",
+    "options": [
+      "6",
+      "15",
+      "0",
+      "9"
+    ],
+    "answer": 0,
+    "explanation": "Each of the 6 pages faults once, when it is first touched. With 6 frames nothing is ever replaced, so there are no further faults."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "An array of 6,000 bytes starts at logical address 7,000. Pages are 2,048 bytes. How many different pages does the array lie on?",
+    "options": [
+      "6",
+      "3",
+      "4",
+      "5"
+    ],
+    "answer": 2,
+    "explanation": "The first byte is on page 7,000 ÷ 2,048 = 3 (rounded down) and the last byte, at address 12,999, is on page 6. Pages 3, 4, 5 and 6 make 4 pages; 6,000 ÷ 2,048 rounded up gives only 3 because the array does not start on a page boundary."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A system uses four-level paging, and the TLB does not hold the translation needed. Counting the page table reads and the data itself, how many memory accesses does reading one byte of data take?",
+    "options": [
+      "8",
+      "2",
+      "4",
+      "5"
+    ],
+    "answer": 3,
+    "explanation": "The page table walk reads one entry at each of the four levels, and then the data is read: 4 + 1 = 5 memory accesses."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A process's logical address space is 256 pages of 4 KB each, and physical memory has 64 frames. How many bits are there in a logical address and in a physical address?",
+    "options": [
+      "20 bits and 16 bits",
+      "8 bits and 6 bits",
+      "18 bits and 20 bits",
+      "20 bits and 18 bits"
+    ],
+    "answer": 3,
+    "explanation": "The offset needs 12 bits for a 4 KB page. 256 pages need 8 bits, so a logical address is 8 + 12 = 20 bits; 64 frames need 6 bits, so a physical address is 6 + 12 = 18 bits."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Ngozi works the optimal policy (replace the page whose next use is farthest away) by hand with 3 frames that start empty. How many faults should she get for 5 2 9 5 2 4 5 7 2 5 9 2 4 5?",
+    "options": [
+      "9",
+      "7",
+      "10",
+      "6"
+    ],
+    "answer": 1,
+    "explanation": "5, 2 and 9 fault while filling the frames. Then 4 replaces 9, 7 replaces 4, 9 replaces 7 and the last 4 replaces 9 (or 2, which is also never used again); every other reference is a hit. That is 3 + 4 = 7 faults."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A 24-bit virtual address is split into a 6-bit outer index, an 8-bit inner index and a 10-bit offset, in that order from the top bit. What are the three fields, in decimal, for address 0xA3C5F1?",
+    "options": [
+      "49, 23 and 655",
+      "163, 197 and 241",
+      "40, 241 and 497",
+      "163, 49 and 497"
+    ],
+    "answer": 2,
+    "explanation": "0xA3C5F1 is 101000 11110001 0111110001 in binary when grouped as 6, 8 and 10 bits. Those groups are 40, 241 and 497 in decimal."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A system pages its segments, using 1 KB pages. Segment 3 of a process has its own page table, in which page 2 maps to frame 40 and page 3 maps to frame 17. Which physical address does the logical address (segment 3, offset 2,500) reach?",
+    "options": [
+      "17,860",
+      "41,412",
+      "41,460",
+      "43,460"
+    ],
+    "answer": 1,
+    "explanation": "Inside the segment, offset 2,500 = 2 × 1,024 + 452, so it is page 2 at offset 452. Page 2 is in frame 40, giving 40 × 1,024 + 452 = 41,412."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Pages are 4 KB (4,096 bytes) and are numbered from 0. Which range of logical addresses makes up page 5?",
+    "options": [
+      "16,384 to 20,479",
+      "20,480 to 24,575",
+      "20,000 to 23,999",
+      "20,480 to 24,576"
+    ],
+    "answer": 1,
+    "explanation": "Page 5 starts at 5 × 4,096 = 20,480 and holds 4,096 addresses, so its last address is 20,480 + 4,095 = 24,575."
+  }
+]

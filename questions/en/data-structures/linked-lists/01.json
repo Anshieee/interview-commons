@@ -1,0 +1,128 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A singly linked list stores 1,000 values. Each node is one 4-byte value plus one 8-byte pointer, with no padding. How many bytes would the nodes take if the list were changed to a doubly linked list?",
+    "options": [
+      "24,000",
+      "20,000",
+      "12,000",
+      "16,000"
+    ],
+    "answer": 1,
+    "explanation": "A doubly linked node holds the value and two pointers: 4 + 8 + 8 = 20 bytes, and 1,000 * 20 = 20,000. The singly linked version takes 12,000."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A circular singly linked list keeps one pointer only, to its last node. Which insertions can be done in O(1)?",
+    "options": [
+      "Neither, since the first node must be searched for",
+      "At the front and at the end",
+      "At the end only",
+      "At the front only"
+    ],
+    "answer": 1,
+    "explanation": "The first node is `last.next`, so a new node can be linked in between the last and first nodes at once. It becomes the new front as it stands, or the new end if the `last` pointer is moved to it."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A list is partitioned around the value 4: every node with a value less than 4 comes first, then all the others, and inside each part the original order is kept. What does 5 -> 1 -> 8 -> 3 -> 4 -> 2 become?",
+    "options": [
+      "1 -> 3 -> 4 -> 2 -> 5 -> 8",
+      "1 -> 2 -> 3 -> 4 -> 5 -> 8",
+      "1 -> 3 -> 2 -> 4 -> 5 -> 8",
+      "1 -> 3 -> 2 -> 5 -> 8 -> 4"
+    ],
+    "answer": 3,
+    "explanation": "The values below 4, in their original order, are 1, 3, 2. The rest, also in original order, are 5, 8, 4. The parts are joined, not sorted."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Nodes have `val` and `next`.\n```python\ndef mid(head):\n    slow = fast = head\n    while fast and fast.next:\n        slow = slow.next\n        fast = fast.next.next\n    return slow.val\n```\nWhat does `mid` return for the list 11 -> 22 -> 33 -> 44 -> 55 -> 66?",
+    "options": [
+      "55",
+      "33",
+      "44",
+      "66"
+    ],
+    "answer": 2,
+    "explanation": "`fast` goes 11, 33, 55 and then past the end, which is three passes, so `slow` moves three nodes to 44. With an even number of nodes this loop condition gives the second of the two middle nodes."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A linked list has 4 nodes that lead into a cycle of 5 further nodes. `slow` and `fast` both start at the head; each step moves `slow` by one node and `fast` by two. After how many steps do they first point to the same node again?",
+    "options": [
+      "5",
+      "10",
+      "9",
+      "4"
+    ],
+    "answer": 0,
+    "explanation": "After k steps `fast` is k nodes ahead of `slow`. They coincide once both are inside the cycle (k is at least 4) and k is a multiple of the cycle length 5, so the first meeting is at k = 5."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Nodes have `val` and `next`.\n```python\ndef drop(head, x):\n    cur = head\n    while cur and cur.next:\n        if cur.next.val == x:\n            cur.next = cur.next.next\n        cur = cur.next\n    return head\n```\nWhat does `drop(head, 3)` return for the list 3 -> 3 -> 1 -> 3 -> 3 -> 2?",
+    "options": [
+      "3 -> 1 -> 2",
+      "1 -> 2",
+      "1 -> 3 -> 2",
+      "3 -> 1 -> 3 -> 2"
+    ],
+    "answer": 3,
+    "explanation": "The head is never tested, so the first 3 stays. After each removal `cur` still steps forward, so the node that slid into place is skipped: the second 3 of the later pair survives too."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Only a pointer `node` to the node holding 9 is known in the list 4 -> 9 -> 2 -> 7. Two statements run: `node.val = node.next.val`, then `node.next = node.next.next`. What is the list afterwards?",
+    "options": [
+      "4 -> 2 -> 7",
+      "4 -> 9 -> 7",
+      "4 -> 2 -> 2 -> 7",
+      "4 -> 9 -> 2"
+    ],
+    "answer": 0,
+    "explanation": "The first statement copies 2 into the node that held 9, giving 4 -> 2 -> 2 -> 7. The second unlinks the following node, the original holder of 2, leaving 4 -> 2 -> 7."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A singly linked list of n nodes keeps pointers to both its head and its tail. Which operation still takes O(n) time?",
+    "options": [
+      "Appending a node at the end",
+      "Removing the last node",
+      "Removing the first node",
+      "Inserting a node at the start"
+    ],
+    "answer": 1,
+    "explanation": "To remove the tail, the node before it must have its `next` cleared, and with no backward pointers that node is found only by walking from the head. Appending uses the tail pointer directly."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "List X has 5 nodes of its own and list Y has 2 nodes of its own; both then run into the same 4 shared nodes. `x` and `y` are the two heads.\n```python\ndef meet(x, y):\n    a, b = x, y\n    steps = 0\n    while a is not b:\n        a = a.next if a else y\n        b = b.next if b else x\n        steps += 1\n    return steps\n```\nWhat does `meet(x, y)` return?",
+    "options": [
+      "7",
+      "5",
+      "12",
+      "11"
+    ],
+    "answer": 2,
+    "explanation": "`a` needs 9 steps to walk off list X, 1 step to jump to `y` and 2 more to reach the first shared node. `b` needs 6 steps to walk off list Y, 1 to jump to `x` and 5 more. Both arrive after 12 steps."
+  }
+]

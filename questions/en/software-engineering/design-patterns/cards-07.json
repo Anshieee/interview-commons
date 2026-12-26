@@ -1,0 +1,72 @@
+[
+  {
+    "id": 1,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "What is an anti-corruption layer, and when would you build one?",
+    "explanation": "An anti-corruption layer is a translation layer placed between your own code and an external or legacy system whose model you do not want leaking into yours. It is built from adapters, facades and translators that convert the other system's data and terms, such as a bank's cryptic status codes, into your own clear domain types and back again. Without it, odd field names, special cases and assumptions from the other system spread through your code, and replacing that system later means changing everything. With it, only the layer needs to change. It costs extra mapping code and some duplicated data types, so it is worth it when the external model is messy, differs strongly from yours, or is likely to be replaced, and overkill for a small, clean API."
+  },
+  {
+    "id": 2,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is the Composite pattern?",
+    "explanation": "The Composite pattern lets you treat a single object and a group of objects in the same way by giving both the same interface, so tree structures can be handled uniformly. A composite node holds a list of children, which may be leaves or other composites, and implements each operation by passing it on to its children. A file system is the classic example: a file and a folder both have a size method, and a folder's size is the sum of its children's sizes. Client code can then ask for the size of anything without checking whether it is a file or a folder. The trade-off is that the shared interface may include operations, such as adding a child, that make no sense for a leaf."
+  },
+  {
+    "id": 3,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "Modern Java has sealed interfaces and switch with pattern matching. When would you use those instead of the Visitor pattern?",
+    "explanation": "Both let you add new operations over a fixed set of types without putting every operation into the types themselves. Visitor does it with an accept method in each class and a visit method per type in each visitor, which is a lot of boilerplate and double dispatch that juniors find hard to follow. With a sealed interface, the compiler knows every permitted subtype, so a switch over them can be checked for completeness, and adding a new subtype makes every incomplete switch fail to compile, just as Visitor would. The switch is plain code in one place, easy to read and needs no changes to the data classes. I would keep Visitor only on older Java versions or where traversal of a deep tree is shared between visitors."
+  },
+  {
+    "id": 4,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "What is the Mediator pattern?",
+    "explanation": "The Mediator pattern reduces direct dependencies between many objects by making them communicate through a central mediator object instead of with each other. Without it, n objects that all talk to each other can need on the order of n squared connections, and each object must know about the others. With a mediator, each object knows only the mediator, which contains the coordination rules. A classic example is an air traffic control tower: planes do not negotiate runways with each other, they talk to the tower. In a user interface form, a dialog acting as mediator can enable the Submit button only when several fields are valid. The risk is that the mediator itself grows into a large, complex class."
+  },
+  {
+    "id": 5,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "What is the Visitor pattern, and what is its main drawback?",
+    "explanation": "The Visitor pattern lets you add new operations to a fixed set of classes without changing those classes. Each class in the structure has an accept method that calls back a visitor method specific to its own type, a technique called double dispatch, and each new operation is written as a separate visitor class. A compiler is the typical example: the syntax tree's node classes stay the same, while type checking, optimisation and code generation are each a visitor. The main drawback is the opposite trade-off: adding a new element class means adding a method to every existing visitor. So Visitor suits stable class hierarchies with frequently changing operations, and it also weakens encapsulation because visitors often need access to element internals."
+  },
+  {
+    "id": 6,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Do you still need the Strategy pattern as separate classes in a language with lambdas or first-class functions?",
+    "explanation": "Often you do not. The Strategy pattern exists to pass a behaviour as an object, and in Java 8 and later, Python or JavaScript you can pass a function or lambda directly, such as giving a sort function a comparator lambda instead of writing a ByPriceComparator class. This removes a lot of small classes and keeps the behaviour next to where it is used. Separate strategy classes are still worth it when the behaviour has its own state or configuration, needs several related methods, is large enough to deserve its own tests, or must be chosen by name from configuration. So the idea of the pattern stays the same; only the amount of code changes."
+  },
+  {
+    "id": 7,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Your team uses a builder for exam objects, but bugs show up in production because people call build() without setting the exam date. How would you make the builder safer?",
+    "explanation": "A plain builder treats every field as optional, so the compiler cannot catch a missing required value. The simplest fix is to make build() validate the object and throw a clear error if required fields are missing or invalid, so the mistake is found at the first test instead of in production. Better still, required values can be passed to the builder's own constructor, as in new ExamBuilder(subject, date), so it is impossible to start without them, and only optional fields use setter-style methods. Some teams use a step builder, where each method returns a different interface that offers only the next required step, which gives full compile-time safety at the cost of more code. Whatever the approach, the built object should also validate itself in its constructor, so no path can create an invalid exam."
+  },
+  {
+    "id": 8,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "What is double dispatch, and why does the Visitor pattern need it?",
+    "explanation": "Most object-oriented languages use single dispatch: which method runs depends on the runtime type of only one object, the receiver, while overloaded methods are chosen by the compile-time types of the arguments. If you have a list of Shape and call render(shape) with overloads for Circle and Square, the compiler picks the Shape version, not the specific one. Double dispatch means choosing the method based on the runtime types of two objects. Visitor gets this with two virtual calls: the shape's accept(visitor) method runs the shape's own version, which then calls visitor.visit(this), and now 'this' has the exact type, so the right overload is chosen. Languages with multiple dispatch or pattern matching on types can do this directly without the pattern."
+  },
+  {
+    "id": 9,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "Code loops over two hundred students and calls student.getResult() on each, which looks like a local call but is a proxy that calls a remote service. The page takes ten seconds. What is the design issue, and how would you fix it?",
+    "explanation": "The proxy makes a network call look like a cheap method call, so the caller writes a loop of two hundred round trips without noticing, and each round trip may cost tens of milliseconds. This is a leaky abstraction: latency and failure are real properties of remote calls, and hiding them leads to slow, fragile code. The immediate fix is to add a batch operation, such as getResults for a list of student IDs, so the page makes one call instead of two hundred. In the longer term I would make remote calls look remote, for example by naming them clearly, making them asynchronous, and returning errors that force the caller to think about timeouts. Proxies are still useful, but the interface should be designed for the network, with coarse calls rather than chatty fine-grained ones."
+  },
+  {
+    "id": 10,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "What is the Facade pattern?",
+    "explanation": "The Facade pattern provides one simple interface in front of a complicated subsystem of many classes. Callers use the facade's few high-level methods instead of coordinating the subsystem's classes themselves, which reduces coupling and makes the subsystem easier to use. For example, a placeOrder method on an OrderFacade might check stock, charge the payment, create the invoice and send a confirmation email, all through separate classes behind it. The subsystem classes are still available to callers who need finer control. The risk is that a facade keeps growing until it becomes a God class itself."
+  }
+]

@@ -1,0 +1,91 @@
+[
+  {
+    "id": 1,
+    "kind": "num",
+    "difficulty": 3,
+    "text": "A 16-bit two's complement register holds FF38 in hexadecimal. What decimal value does it stand for? Give it with its sign.",
+    "answer": -200,
+    "explanation": "FF38 is 65536 - 200 as an unsigned number (0x100 - 0x38 = 0xC8 = 200). Its top bit is 1, so the signed value is 65336 - 65536 = -200."
+  },
+  {
+    "id": 2,
+    "kind": "num",
+    "difficulty": 3,
+    "text": "The subtraction 256 - 164 is written in base 7. What is its result, given in decimal?",
+    "answer": 44,
+    "explanation": "In decimal, 256 in base 7 is 2 * 49 + 5 * 7 + 6 = 139 and 164 in base 7 is 49 + 6 * 7 + 4 = 95. The difference is 44 (which is 62 in base 7)."
+  },
+  {
+    "id": 3,
+    "kind": "num",
+    "difficulty": 3,
+    "text": "A number given in hexadecimal is turned into binary text. What does the program print?\n```python\nn = 0x1F4\ns = format(n, \"b\")\nprint(len(s) + s.count(\"0\"))\n```",
+    "answer": 12,
+    "explanation": "0x1F4 is 500, which is 111110100 in binary with no leading zeros: 9 digits, 3 of them zeros. The program prints 9 + 3 = 12."
+  },
+  {
+    "id": 4,
+    "kind": "num",
+    "difficulty": 2,
+    "text": "What is the decimal value of the binary number 101.011? Give it to three decimal places.",
+    "answer": 5.375,
+    "explanation": "The whole part 101 is 5. After the point the places are worth 1/2, 1/4 and 1/8, so .011 is 0.25 + 0.125 = 0.375. The value is 5.375."
+  },
+  {
+    "id": 5,
+    "kind": "num",
+    "difficulty": 2,
+    "text": "An old terminal prints the octal number 1750. What is the same number in decimal?",
+    "answer": 1000,
+    "explanation": "1 * 512 + 7 * 64 + 5 * 8 + 0 = 512 + 448 + 40 = 1000."
+  },
+  {
+    "id": 6,
+    "kind": "num",
+    "difficulty": 2,
+    "text": "How many hexadecimal digits are needed to write the decimal number 70000, with no leading zeros?",
+    "answer": 5,
+    "unit": "digits",
+    "explanation": "Four hexadecimal digits reach only 65535 (FFFF), and five reach 1048575. Since 70000 lies between them, it needs 5 digits (it is 11170 in hexadecimal)."
+  },
+  {
+    "id": 7,
+    "kind": "num",
+    "difficulty": 2,
+    "text": "The loop peels off the digits of 2024 as written in another base. What number is printed?\n```python\nn = 2024\ndigits = 0\nwhile n:\n    digits += n % 8\n    n //= 8\nprint(digits)\n```",
+    "answer": 15,
+    "explanation": "Dividing by 8 again and again gives the remainders 0, 5, 7 and 3, so 2024 is 3750 in octal. The sum of those digits is 3 + 7 + 5 + 0 = 15."
+  },
+  {
+    "id": 8,
+    "kind": "num",
+    "difficulty": 1,
+    "text": "What is the decimal value of the octal number 317?",
+    "answer": 207,
+    "explanation": "The octal places are worth 64, 8 and 1: 3 * 64 + 1 * 8 + 7 = 192 + 8 + 7 = 207."
+  },
+  {
+    "id": 9,
+    "kind": "num",
+    "difficulty": 3,
+    "text": "The same three characters are read in two different bases. What number does the program print?\n```python\nlow = int(\"777\", 8)\nhigh = int(\"777\", 16)\nprint(low - high % low)\n```",
+    "answer": 133,
+    "explanation": "Octal 777 is 511 and hexadecimal 777 is 7 * 256 + 7 * 16 + 7 = 1911. `%` is done before `-`: 1911 % 511 = 1911 - 1533 = 378, and 511 - 378 = 133."
+  },
+  {
+    "id": 10,
+    "kind": "num",
+    "difficulty": 2,
+    "text": "A 16-bit port number travels as two bytes, the high byte first. The bytes arrive as 3 and then 44, both given in decimal. What is the port number?",
+    "answer": 812,
+    "explanation": "The high byte counts units of 256, so the number is 3 * 256 + 44 = 768 + 44 = 812."
+  },
+  {
+    "id": 11,
+    "kind": "num",
+    "difficulty": 3,
+    "text": "In a certain base b, the sum 34 + 25 is written 62. What is b?",
+    "answer": 7,
+    "explanation": "In base b the sum is (3b + 4) + (2b + 5) = 5b + 9, and 62 means 6b + 2. Setting 5b + 9 = 6b + 2 gives b = 7. Check: 4 + 5 = 9 is written 12 in base 7, so 2 is written and 1 is carried, and 3 + 2 + 1 = 6."
+  }
+]

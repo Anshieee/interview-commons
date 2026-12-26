@@ -1,0 +1,72 @@
+[
+  {
+    "id": 1,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "What is the difference between a linter and a formatter? Explain with an example.",
+    "explanation": "A formatter changes only how code looks, such as indentation, line length, quotes and spacing, and it rewrites the file automatically so everyone's code has the same layout. Black for Python and Prettier for JavaScript are examples. A linter reads the code and reports likely mistakes or bad patterns, such as an unused variable, a variable used before it is assigned, or comparing to None with double equals, and only some of its findings can be fixed automatically. So a formatter would turn x=1 into x = 1, while a linter would warn that x is never used. Using both in CI means reviewers stop arguing about style and can spend their attention on the logic."
+  },
+  {
+    "id": 2,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "A nightly cron job that sends reminder emails starts sending every email three times after the app was scaled to three instances. Why, and how do you fix it?",
+    "explanation": "The job is scheduled inside the application, so every running instance has its own scheduler and all three fire at the same time. With one instance this was invisible. One fix is to run scheduled jobs in a single place, such as a separate worker or the platform's scheduler, instead of in every web instance. Another is to take a distributed lock, for example in the database or Redis, so only the instance that gets the lock runs the job. It is also wise to make the job itself idempotent, recording which reminders were sent, so a rerun after a crash does not send them again."
+  },
+  {
+    "id": 3,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "Should you write pseudocode before writing real code in an interview?",
+    "explanation": "For anything beyond a few lines, a short outline of the steps is worth it, and it can be just three or four comment lines. It lets the interviewer agree with the plan before I spend time on syntax, so a flaw in the idea is caught early. It also splits the problem into pieces that I can turn into helper functions. I keep it brief, because the interviewer wants to see real code in the end and time is limited. For a very small problem I may skip it and say the plan aloud instead."
+  },
+  {
+    "id": 4,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "A team must write a tool that processes 50 GB of log files every night. How would you choose between C and Python for it?",
+    "explanation": "C compiles to native machine code, so a tight loop that parses bytes can run ten to a hundred times faster than the same loop in pure Python, and it uses far less memory per record. The cost is development time and risk: manual memory management, buffer overflows and harder debugging. Python is much quicker to write and change, has excellent libraries, and much of its heavy lifting, such as regular expressions, gzip and NumPy, already runs in C underneath. For a nightly job the real question is whether Python finishes in time, and log processing is often limited by disk speed rather than CPU, which narrows the gap. I would write it in Python first, measure, and only move the proven hot loop to C or a compiled extension if it is truly too slow."
+  },
+  {
+    "id": 5,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "What is pair programming, and what are its advantages and disadvantages?",
+    "explanation": "In pair programming two developers work on one task at one computer: the driver types while the navigator reviews each line and thinks about the overall direction, and they swap roles often. Its advantages are fewer defects, continuous code review and fast sharing of knowledge, which is especially useful for training new team members. Its cost is that two people spend time on one task, and it can be tiring or awkward if the pair does not communicate well. Teams usually use it for tricky problems or onboarding rather than for every routine change."
+  },
+  {
+    "id": 6,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "You are asked to review code in a part of the system you do not know well. How do you give a useful review?",
+    "explanation": "I would first read the description and the linked ticket to understand what the change is meant to do, then read the code in the order that it runs rather than file by file. Where I do not understand something, I ask a real question in the comment, which often uncovers a missing case or a place that needs a comment in the code. I can still review the parts that do not need domain knowledge, such as error handling, tests, naming and edge cases like empty input. If possible I check out the branch and run it. I would also say honestly in the review what I could not judge, so a domain expert can look at that part."
+  },
+  {
+    "id": 7,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "Would you write a method as several nested if blocks or with guard clauses that return early? Explain with an example.",
+    "explanation": "Suppose a method issues an admit card only if the student exists, has paid the fee and is not blocked. With nested ifs, the real work sits three levels deep and the else branches with error messages are far from the conditions they belong to. With guard clauses, you check each failure first and return or throw at once, for example 'if not paid, return an error', and the happy path then runs at the left margin with no nesting. This is easier to read and to extend with a new check. The only caution is with code that must always clean up, where many early returns can skip cleanup unless you use finally blocks or a with or try-with-resources statement."
+  },
+  {
+    "id": 8,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "The memory use of a long-running service keeps growing until it is restarted. How would you find the cause?",
+    "explanation": "Steadily rising memory that only drops on restart points to a leak, meaning objects stay reachable when they are no longer needed. I would first confirm the pattern on a memory graph and check whether it grows with traffic or with time. Then I would take heap snapshots at two points and compare which object types are growing, using a profiler for the language. Typical causes are a cache or map with no size limit or expiry, event listeners that are added but never removed, and connections or file handles that are never closed. After fixing it, I would add a memory alert so a slow leak is caught before it crashes the service."
+  },
+  {
+    "id": 9,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "How do you think aloud during a coding interview without rambling?",
+    "explanation": "I speak at the level of decisions, not keystrokes: I say what I am about to do and why, for example: \"I will keep a hash map from value to index so I can find the complement in one step.\" I do not read every line of code aloud while typing, but I pause at the important points, like a loop condition or an edge case, and explain them. When I am thinking hard I can say so and take a short quiet moment, then share the conclusion. After finishing a part, I give a one-sentence summary of where I am. This lets the interviewer follow my reasoning and give hints, without drowning them in detail."
+  },
+  {
+    "id": 10,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "What is the difference between retries with exponential backoff and simple retries, and why does it matter during an outage?",
+    "explanation": "With simple retries, a client that gets an error tries again immediately, often several times. During an outage, thousands of clients doing this multiply the load on an already struggling service and can keep it down, which is called a retry storm. Exponential backoff waits longer after each failure, for example one, two, four and eight seconds, and adding random jitter stops all clients from retrying at the same moment. Retries should also have a maximum count and only be used for operations that are safe to repeat, which is why idempotency keys matter for things like payments. A circuit breaker can stop calls entirely for a while when a dependency keeps failing."
+  }
+]

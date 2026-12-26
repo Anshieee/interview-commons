@@ -1,0 +1,141 @@
+[
+  {
+    "id": 1,
+    "kind": "order",
+    "difficulty": 3,
+    "text": "Table `pupils`:\n| name | house | grade |\n| --- | --- | --- |\n| Sami | oak | 9 |\n| Tess | elm | 9 |\n| Udo | oak | 8 |\n| Vera | elm | 9 |\n| Wim | oak | 9 |\n| Xena | elm | 8 |\n```sql\nSELECT name FROM pupils ORDER BY grade DESC, house, name DESC;\n```\nPut the six pupils in the order of the result, top row first.",
+    "options": [
+      "Vera",
+      "Tess",
+      "Wim",
+      "Sami",
+      "Xena",
+      "Udo"
+    ],
+    "explanation": "Grade 9 comes before grade 8. Inside a grade, elm comes before oak because house is ascending, and inside a house the names run backwards: Vera, Tess; Wim, Sami; then Xena (elm) and Udo (oak)."
+  },
+  {
+    "id": 2,
+    "kind": "order",
+    "difficulty": 3,
+    "text": "Table `riders`:\n| name | bike_id |\n| --- | --- |\n| Aziz | 1 |\n| Berit | 2 |\n| Cai | 2 |\n| Dara | NULL |\n| Enzo | 7 |\nTable `bikes`:\n| id | colour |\n| --- | --- |\n| 1 | red |\n| 2 | blue |\n| 3 | green |\n| 4 | black |\n| 5 | white |\nEach join below is written `FROM riders ... bikes`, with `ON riders.bike_id = bikes.id` for all but the cross join. Put the joins in order of the number of rows they return, fewest first.",
+    "options": [
+      "`INNER JOIN`",
+      "`LEFT JOIN`",
+      "`RIGHT JOIN`",
+      "`FULL OUTER JOIN`",
+      "`CROSS JOIN`"
+    ],
+    "explanation": "Three riders match a bike, so the inner join gives 3 rows. The left join adds the 2 riders without a match (5), the right join adds the 3 bikes without a rider (6), the full join adds both (8), and the cross join gives 5 x 5 = 25."
+  },
+  {
+    "id": 3,
+    "kind": "order",
+    "difficulty": 2,
+    "text": "`LIMIT 3 OFFSET 1` skips one row of the sorted result and keeps the next three.\nTable `talks`:\n| title | minutes |\n| --- | --- |\n| keynote | 60 |\n| demo | 25 |\n| panel | 45 |\n| workshop | 90 |\n| recap | 10 |\n| lightning | 5 |\n```sql\nSELECT title FROM talks ORDER BY minutes DESC LIMIT 3 OFFSET 1;\n```\nPut the three titles returned in order, first row first.",
+    "options": [
+      "keynote",
+      "panel",
+      "demo"
+    ],
+    "explanation": "Sorted by minutes descending the talks are workshop 90, keynote 60, panel 45, demo 25, recap 10, lightning 5. OFFSET 1 skips workshop and LIMIT 3 keeps the next three."
+  },
+  {
+    "id": 4,
+    "kind": "order",
+    "difficulty": 2,
+    "text": "Put the steps in the order in which the database logically carries them out for this query, first to last.\n```sql\nSELECT DISTINCT c.country\nFROM customers AS c\nJOIN orders AS o ON o.customer_id = c.id\nWHERE o.total > 100\nORDER BY c.country\nLIMIT 5;\n```",
+    "options": [
+      "Pair each customer with that customer's orders",
+      "Drop the pairs whose order total is 100 or less",
+      "Take the country from each pair that is left",
+      "Remove repeated countries",
+      "Sort the countries",
+      "Keep the first five countries"
+    ],
+    "explanation": "FROM and JOIN run first and WHERE next; the SELECT list is then computed and DISTINCT removes its repeats. ORDER BY sorts what remains and LIMIT cuts the sorted list last."
+  },
+  {
+    "id": 5,
+    "kind": "order",
+    "difficulty": 3,
+    "text": "Table `sales`:\n| rep | region | amount |\n| --- | --- | --- |\n| Kofi | east | 70 |\n| Lena | east | 95 |\n| Milo | west | 60 |\n| Nia | west | 40 |\n| Oto | north | 85 |\n| Pia | south | 50 |\n| Raj | south | 55 |\n```sql\nSELECT rep FROM (\n  SELECT rep, amount,\n         ROW_NUMBER() OVER (PARTITION BY region ORDER BY amount DESC) AS rn\n  FROM sales\n) AS ranked\nWHERE rn = 1\nORDER BY amount;\n```\nPut the reps in the order the query returns them, first to last.",
+    "options": [
+      "Raj",
+      "Milo",
+      "Oto",
+      "Lena"
+    ],
+    "explanation": "`rn = 1` keeps the largest sale of each region: Lena 95 (east), Milo 60 (west), Oto 85 (north) and Raj 55 (south). The outer ORDER BY then sorts these by amount ascending: 55, 60, 85, 95."
+  },
+  {
+    "id": 6,
+    "kind": "order",
+    "difficulty": 2,
+    "text": "`LENGTH(name)` gives the number of characters in `name`.\nTable `fruit`:\n| name |\n| --- |\n| fig |\n| papaya |\n| plum |\n| kiwi |\n| mango |\n| date |\n```sql\nSELECT name FROM fruit ORDER BY LENGTH(name), name;\n```\nPut the six names in the order returned, top row first.",
+    "options": [
+      "fig",
+      "date",
+      "kiwi",
+      "plum",
+      "mango",
+      "papaya"
+    ],
+    "explanation": "The first key is the length: fig 3, then the three names of length 4, then mango 5 and papaya 6. The second key puts the names of length 4 in alphabetical order: date, kiwi, plum."
+  },
+  {
+    "id": 7,
+    "kind": "order",
+    "difficulty": 2,
+    "text": "Table `staff`:\n| name | dept | salary |\n| --- | --- | --- |\n| Amara | ops | 4100 |\n| Bjorn | lab | 3900 |\n| Chen | ops | 5200 |\n| Dalia | lab | 4500 |\n| Emeka | ops | 3600 |\n```sql\nSELECT name FROM staff ORDER BY dept, salary DESC;\n```\nPut the five names in the order returned, first row first.",
+    "options": [
+      "Dalia",
+      "Bjorn",
+      "Chen",
+      "Amara",
+      "Emeka"
+    ],
+    "explanation": "Rows are sorted by dept ascending first, so lab comes before ops; DESC applies to salary only. Within lab: 4500, 3900; within ops: 5200, 4100, 3600."
+  },
+  {
+    "id": 8,
+    "kind": "order",
+    "difficulty": 1,
+    "text": "Table `tools`:\n| name | shelf |\n| --- | --- |\n| saw | 2 |\n| drill | 1 |\n| hammer | 3 |\n| chisel | 1 |\n| wrench | 2 |\n```sql\nSELECT name FROM tools ORDER BY name DESC;\n```\nIn what order do the five rows come back? Put them top row first.",
+    "options": [
+      "wrench",
+      "saw",
+      "hammer",
+      "drill",
+      "chisel"
+    ],
+    "explanation": "DESC on a text column gives reverse alphabetical order: w, s, h, d, c. The shelf column plays no part."
+  },
+  {
+    "id": 9,
+    "kind": "order",
+    "difficulty": 2,
+    "text": "Table `books`:\n| title | pages | year |\n| --- | --- | --- |\n| Atlas | 320 | 2001 |\n| Brook | 150 | 2015 |\n| Cedar | 480 | 1999 |\n| Drift | 275 | 2010 |\n```sql\nSELECT title, pages, year FROM books ORDER BY 2 DESC;\n```\nPut the titles in the order the rows are returned, first to last.",
+    "options": [
+      "Cedar",
+      "Atlas",
+      "Drift",
+      "Brook"
+    ],
+    "explanation": "A number in ORDER BY names a column of the select list by position, so 2 means pages. Descending by pages: 480, 320, 275, 150."
+  },
+  {
+    "id": 10,
+    "kind": "order",
+    "difficulty": 3,
+    "text": "The column `held_on` is text (VARCHAR) holding dates written day-month-year.\nTable `events`:\n| name | held_on |\n| --- | --- |\n| launch | 05-11-2021 |\n| review | 17-02-2022 |\n| audit | 09-08-2020 |\n| summit | 23-01-2023 |\n| retreat | 12-06-2019 |\n```sql\nSELECT name FROM events ORDER BY held_on;\n```\nPut the event names in the order the rows come back, first row first.",
+    "options": [
+      "launch",
+      "audit",
+      "retreat",
+      "review",
+      "summit"
+    ],
+    "explanation": "The column is text, so the rows are sorted by the characters from the left, which start with the day: 05, 09, 12, 17, 23. The true date order would need a DATE column or year-month-day text."
+  }
+]

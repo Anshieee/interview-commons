@@ -1,0 +1,65 @@
+[
+  {
+    "id": 1,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "A developer put the secret key for a paid maps API inside your Android app, and soon the bill jumped because others were using the key. What went wrong, and what is the right design?",
+    "explanation": "Anything shipped inside a mobile app or a web page can be extracted, because the user has the app on their own device and can decompile it or watch its network traffic, so a secret there is not secret. The right design is to keep the secret key on your backend and have the app call your own API, which adds the key and forwards the request, with your own user authentication and rate limits in front. If the provider offers client keys, they should be restricted, for example to your app's package and signature or to your website's domain, and given low quotas. The leaked key must be revoked and replaced at once. Usage alerts on paid APIs help catch such leaks early."
+  },
+  {
+    "id": 2,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What does the Referrer-Policy header control, and which value would you choose for a normal website?",
+    "explanation": "When a user clicks a link or a page loads an image or script, the browser may send the address of the current page to the other site in the Referer header. That can leak private details if your URLs contain things like reset tokens, search terms or order numbers. Referrer-Policy controls how much is sent, from the full URL down to only the origin or nothing at all. The value strict-origin-when-cross-origin, which modern browsers use by default, sends the full URL within your own site, only the origin to other sites, and nothing when going from HTTPS to HTTP. For pages that handle very sensitive URLs, such as a password reset page, no-referrer is a sensible stricter choice."
+  },
+  {
+    "id": 3,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "Should your API's access tokens be JWTs or opaque tokens checked against the auth server?",
+    "explanation": "A JWT carries the user ID, roles and expiry inside the token with a signature, so any API server can check it locally without a database or network call, which is fast and scales well across services. The cost is that it cannot be cancelled easily before it expires, and its claims, such as roles, can be out of date. An opaque token is a random string that means nothing by itself, and the API looks it up in a store or calls the auth server's introspection endpoint to find out who it belongs to. That allows instant revocation and current permissions but adds a lookup to every request, which is usually reduced with a short cache. Many systems use short-lived JWTs for speed and keep revocation for the longer-lived refresh tokens."
+  },
+  {
+    "id": 4,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is a pepper in password storage, and how is it different from a salt?",
+    "explanation": "A salt is a random value created for each user and stored next to their hash in the database; it makes identical passwords hash differently and stops precomputed tables, but it is not secret. A pepper is one secret value added to every password before hashing, and it is kept outside the database, for example in a secrets manager or a hardware security module. The benefit is that an attacker who steals only the database cannot even begin guessing passwords without the pepper. The cost is key management: if the pepper is lost, no one can log in, and rotating it is awkward because you cannot rehash passwords you do not know. A pepper is an extra layer on top of a slow salted hash, never a replacement for it."
+  },
+  {
+    "id": 5,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is SNI in TLS, and why was it needed?",
+    "explanation": "Server Name Indication is a field in the TLS ClientHello where the client says which hostname it wants to reach. It was needed because one IP address often hosts many HTTPS sites, but the server has to pick which certificate to present before any HTTP request, and therefore before the Host header, is seen. Without SNI, each HTTPS site needed its own IP address, which was a real problem with the shortage of IPv4 addresses. A side effect is that SNI is sent in clear text, so networks can see which site you are visiting even though the content is encrypted. Encrypted Client Hello is a newer extension that hides this name as well."
+  },
+  {
+    "id": 6,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "Attackers are trying thousands of passwords against your login API. If you lock an account after five wrong attempts, what new problem do you create, and what would you do instead?",
+    "explanation": "A hard lockout lets an attacker lock real users out on purpose just by sending five wrong passwords for each username, which is a denial of service. It also does not stop password spraying, where one common password is tried against thousands of accounts. A better approach combines rate limits per IP address and per account, increasing delays after failures, and a CAPTCHA or extra check only when the pattern looks suspicious. Checking new passwords against lists of leaked passwords and offering two-factor authentication reduce the damage even if guessing succeeds. Alerts on unusual failure rates help you notice an attack early."
+  },
+  {
+    "id": 7,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "To prevent XSS, should you clean user input when it is saved, or encode it when it is shown? Why?",
+    "explanation": "The safer main approach is to encode at output, because the correct encoding depends on where the data is placed: inside HTML text, an HTML attribute, a URL or a JavaScript string each need different escaping. When you save input you do not yet know all the places it will be shown, so a single cleaning step at input will be wrong for some of them, and it also corrupts legitimate data, for example a student's name that contains an apostrophe. Templating engines such as Jinja or React encode by default, which is why they prevent most XSS when you do not bypass them. Input validation is still useful to reject clearly invalid data, like letters in a phone number. If you must accept rich HTML, such as a blog editor, then you also run it through a well-tested HTML sanitiser that keeps only an allowed set of tags."
+  },
+  {
+    "id": 8,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is the difference between a vulnerability, a threat and a risk?",
+    "explanation": "A vulnerability is a weakness in a system, such as unpatched software or a weak password. A threat is something that could exploit a weakness and cause harm, such as an attacker, malware or even a flood. Risk combines the two: the likelihood that a threat exploits a vulnerability, multiplied by the impact if it does. For example, an unpatched server holding no sensitive data and unreachable from the internet may carry low risk, while the same flaw on a public payment server carries high risk, so risk guides which problems to fix first."
+  },
+  {
+    "id": 9,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "What is certificate pinning in a mobile app, and what are its risks?",
+    "explanation": "Certificate pinning means the app ships with the expected certificate or public key of its server and refuses to connect if the server presents anything else, even a certificate signed by a trusted CA. This protects against a compromised or wrongly issued CA certificate and against users who install a proxy's root certificate to inspect traffic. The danger is operational: if the server certificate is replaced with a new key and the app has not been updated, every installed copy stops working at once. To reduce that risk, teams pin the public key rather than the whole certificate and always include a backup key. Because of these outages, browsers dropped HTTP-based pinning, and many teams now rely on Certificate Transparency instead."
+  }
+]

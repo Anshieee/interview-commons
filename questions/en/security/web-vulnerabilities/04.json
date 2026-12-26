@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A site authenticates its users with a session cookie. Which of these requests most needs a CSRF token?",
+    "options": [
+      "`GET /help/contact`",
+      "`POST /settings/password`",
+      "`GET /products?page=2`",
+      "`GET /static/logo.png`"
+    ],
+    "answer": 1,
+    "explanation": "CSRF tokens protect requests that change state on behalf of the logged-in user, such as a password change. The three GET requests only read public pages or files."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A site lets users upload text files and serves them back. A browser may guess a different type from a file's content and treat it as script. Which header tells the browser to keep to the declared `Content-Type` and not guess?",
+    "options": [
+      "`X-Content-Type-Options: nosniff`",
+      "`Cache-Control: no-store`",
+      "`X-Frame-Options: DENY`",
+      "`Strict-Transport-Security: max-age=600`"
+    ],
+    "answer": 0,
+    "explanation": "`nosniff` switches off MIME type sniffing, so a file declared as plain text is not run as a script or style sheet."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A team HTML-encodes every form field before saving it. Later a customer's name appears as `Ama &amp; Co` in a PDF invoice, an email subject and a JSON API. Which approach is better?",
+    "options": [
+      "Keep encoding on input, and decode it again in the browser with JavaScript",
+      "Store the text as typed, and encode it at output time for each context it is written into",
+      "Encode twice on input, so that one layer survives every output",
+      "Refuse every name that contains a punctuation character"
+    ],
+    "answer": 1,
+    "explanation": "The right encoding depends on where the data is going: HTML, a URL, JSON and plain text all differ. Encoding once on input corrupts the data for every non-HTML use, and may still be wrong for some HTML contexts."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A page reads `location.hash` and writes it into the document with `innerHTML`. An attack link looks like `https://shop.example/help#<img src=x onerror=...>`. The server's request log and its input filters show nothing unusual. Why?",
+    "options": [
+      "The server removes fragments from its logs for privacy",
+      "HTTPS hides the path and the fragment from the web server itself",
+      "The part of a URL after `#` is never sent to the server, so only the browser sees the payload",
+      "The payload travels in a cookie, not in the URL"
+    ],
+    "answer": 2,
+    "explanation": "The fragment stays in the browser; it is not part of the HTTP request. That is why DOM-based XSS has to be fixed in the client code, here by not passing the value to `innerHTML`."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A search box feeds `term` into this query through Python's `sqlite3` module. Which replacement is safe from SQL injection and still finds every name that contains `term`?\n```python\ncur.execute(\"SELECT name FROM items WHERE name LIKE '%\" + term + \"%'\")\n```",
+    "options": [
+      "`cur.execute(\"SELECT name FROM items WHERE name LIKE ?\", (\"%\" + term + \"%\",))`",
+      "`cur.execute(\"SELECT name FROM items WHERE name LIKE '%{}%'\".format(term))`",
+      "`cur.execute(\"SELECT name FROM items WHERE name = ?\", (term,))`",
+      "`cur.execute(\"SELECT name FROM items WHERE name LIKE '%?%'\", (term,))`"
+    ],
+    "answer": 0,
+    "explanation": "The wildcards belong in the bound value, not in the SQL text. A `?` inside a quoted literal is just a character, so that call fails with a binding error; `format` is still concatenation; and `name = ?` is safe but finds exact matches only."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "This handler is meant to refuse requests that lack a valid CSRF token. Which forged request gets through?\n```python\n@app.post(\"/email\")\ndef change_email():\n    token = request.form.get(\"csrf_token\")\n    if token and token != session[\"csrf_token\"]:\n        abort(403)\n    update_email(session[\"user_id\"], request.form[\"email\"])\n    return \"saved\"\n```",
+    "options": [
+      "One that sends a random 32-character token",
+      "One that sends the token from the attacker's own session",
+      "One that leaves the `csrf_token` field out altogether",
+      "One that sends the text `null` as the token"
+    ],
+    "answer": 2,
+    "explanation": "With the field missing, `token` is `None`, so `token and ...` is false and the comparison is skipped. Any token that is present but wrong is refused; the test should be `if not token or token != session[\"csrf_token\"]`."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A page is served with the header below. Which of these will the browser run?\n```http\nContent-Security-Policy: script-src 'self'\n```",
+    "options": [
+      "`<script>startApp()</script>`",
+      "`<script src=\"https://cdn.other.example/lib.js\"></script>`",
+      "`<button onclick=\"startApp()\">Go</button>`",
+      "`<script src=\"/js/app.js\"></script>`"
+    ],
+    "answer": 3,
+    "explanation": "`'self'` allows script files from the page's own origin only. Inline script blocks and inline event handlers are blocked unless the policy allows them, and other hosts are not listed."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A filter removes `../` from file names in a single pass. What does this print?\n```python\nname = \"....//....//etc/hostname\"\nprint(name.replace(\"../\", \"\"))\n```",
+    "options": [
+      "`..//..//etc/hostname`",
+      "`....//....//etc/hostname`",
+      "`../../etc/hostname`",
+      "`etc/hostname`"
+    ],
+    "answer": 2,
+    "explanation": "Each `....//` holds one `../` in its middle; removing it leaves `..` and `/`, which join into a new `../`. Stripping patterns is unreliable: resolve the path and check where it ends up."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A template helper calls `html.escape` on user text before writing it into a page. What does this print?\n```python\nimport html\nprint(html.escape('<img src=x onerror=\"go()\">'))\n```",
+    "options": [
+      "`&lt;img src=x onerror=&quot;go()&quot;&gt;`",
+      "`%3Cimg src=x onerror=%22go()%22%3E`",
+      "`<img src=x onerror=\"go()\">`",
+      "`&lt;img src=x onerror=\"go()\"&gt;`"
+    ],
+    "answer": 0,
+    "explanation": "`html.escape` turns `<` into `&lt;`, `>` into `&gt;` and, by default, the double quote into `&quot;`. The browser then shows the characters instead of building an `img` element. Percent signs belong to URL encoding, a different context."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A fetcher accepts only addresses that pass this test. Which address passes it and yet is served by a different host?\n```python\nif not url.startswith(\"https://images.example.com\"):\n    abort(400)\n```",
+    "options": [
+      "`https://images.example.org/a.png`",
+      "`http://images.example.com/a.png`",
+      "`https://attacker.net/images.example.com/a.png`",
+      "`https://images.example.com.attacker.net/a.png`"
+    ],
+    "answer": 3,
+    "explanation": "The text begins with the expected prefix, but the host is `images.example.com.attacker.net`, a name the attacker controls. Parse the URL and compare its hostname exactly; the other three addresses fail the prefix test."
+  }
+]

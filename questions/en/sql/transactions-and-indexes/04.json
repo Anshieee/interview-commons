@@ -1,0 +1,128 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Two sessions move stock between bins, in opposite directions.\n```sql\nA: BEGIN;\nA: UPDATE bins SET qty = qty - 1 WHERE id = 1;\nB: BEGIN;\nB: UPDATE bins SET qty = qty - 1 WHERE id = 2;\nA: UPDATE bins SET qty = qty + 1 WHERE id = 2;   -- waits for B\nB: UPDATE bins SET qty = qty + 1 WHERE id = 1;\n```\nWhat happens when B runs its last statement?",
+    "options": [
+      "The database detects a deadlock and returns an error to one session, which lets the other go on",
+      "Both sessions get an error and both lose all their changes",
+      "B's statement succeeds, because A is only waiting and not writing",
+      "Both sessions wait for each other until the server is restarted"
+    ],
+    "answer": 0,
+    "explanation": "A waits for B's lock on row 2 and B now waits for A's lock on row 1: a cycle that can never clear by itself. The database finds the cycle and fails one of the waiting statements so that the other session can finish."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "`purse` has a single row with `amount` 500.\n```sql\nBEGIN;\nUPDATE purse SET amount = amount - 120;\nSAVEPOINT half;\nUPDATE purse SET amount = amount * 2;\nROLLBACK TO SAVEPOINT half;\nUPDATE purse SET amount = amount + 45;\nCOMMIT;\n```\nWhat is `amount` at the end?",
+    "options": [
+      "805",
+      "545",
+      "380",
+      "425"
+    ],
+    "answer": 3,
+    "explanation": "$500 - 120 = 380$ before the savepoint. The doubling is undone by ROLLBACK TO SAVEPOINT, so the amount is 380 again, and $380 + 45 = 425$ is committed."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "In PostgreSQL, `gauges.level` for gauge 2 starts at 50. Session A works in autocommit mode.\n```sql\nB: BEGIN ISOLATION LEVEL REPEATABLE READ;\nA: UPDATE gauges SET level = 75 WHERE id = 2;\nB: SELECT level FROM gauges WHERE id = 2;\nA: UPDATE gauges SET level = 80 WHERE id = 2;\nB: SELECT level FROM gauges WHERE id = 2;\n```\nWhat do B's two reads return?",
+    "options": [
+      "75, then 80",
+      "50, then 75",
+      "75, then 75",
+      "50, then 50"
+    ],
+    "answer": 2,
+    "explanation": "The snapshot of a REPEATABLE READ transaction is taken when its first query runs, not at BEGIN. A's first update was already committed by then, so B sees 75 both times and never sees 80."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "`marks` is empty at the start. The same savepoint name is used twice.\n```sql\nBEGIN;\nSAVEPOINT p;\nINSERT INTO marks (id) VALUES (1);\nSAVEPOINT p;\nINSERT INTO marks (id) VALUES (2);\nROLLBACK TO SAVEPOINT p;\nINSERT INTO marks (id) VALUES (3);\nCOMMIT;\n```\nWhich ids are in `marks` after the COMMIT?",
+    "options": [
+      "1, 2 and 3",
+      "3 only",
+      "1 and 3",
+      "2 and 3"
+    ],
+    "answer": 2,
+    "explanation": "ROLLBACK TO SAVEPOINT p goes back to the most recent savepoint of that name, the one set after row 1. Only row 2 is undone; rows 1 and 3 are committed."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Three PostgreSQL sessions: B runs at READ COMMITTED, A in autocommit mode, and C never commits. `bookings` holds 3 rows for room 12 at the start.\n```sql\nB: BEGIN;\nB: SELECT COUNT(*) FROM bookings WHERE room = 12;   -- 3\nA: INSERT INTO bookings (room, guest) VALUES (12, 'Okafor'), (12, 'Lindqvist');\nC: BEGIN;\nC: INSERT INTO bookings (room, guest) VALUES (12, 'Reyes');\nB: SELECT COUNT(*) FROM bookings WHERE room = 12;\n```\nWhat does B's second count return?",
+    "options": [
+      "3",
+      "6",
+      "4",
+      "5"
+    ],
+    "answer": 3,
+    "explanation": "At READ COMMITTED B's second statement sees every row committed before it starts: the 3 old rows and A's 2 new ones, $3 + 2 = 5$. C's row is uncommitted and stays invisible. The two extra rows are phantoms."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "`steps` has one integer column `n` and no rows.\n```sql\nBEGIN;\nINSERT INTO steps VALUES (10);\nSAVEPOINT a;\nINSERT INTO steps VALUES (20);\nSAVEPOINT b;\nINSERT INTO steps VALUES (30);\nROLLBACK TO SAVEPOINT a;\nINSERT INTO steps VALUES (40);\nCOMMIT;\n```\nWhat does `SELECT SUM(n) FROM steps` return afterwards?",
+    "options": [
+      "50",
+      "100",
+      "10",
+      "70"
+    ],
+    "answer": 0,
+    "explanation": "Rolling back to savepoint a undoes everything after it, including savepoint b and the rows 20 and 30. Rows 10 and 40 are committed: $10 + 40 = 50$."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "In PostgreSQL, `codes.code` is the primary key and the table is empty.\n```sql\nBEGIN;\nINSERT INTO codes (code) VALUES ('A1');\nINSERT INTO codes (code) VALUES ('A1');   -- fails: duplicate key\nINSERT INTO codes (code) VALUES ('B2');\nCOMMIT;\n```\nWhich rows does `codes` hold afterwards?",
+    "options": [
+      "'A1' and 'B2'",
+      "None",
+      "'B2' only",
+      "'A1' only"
+    ],
+    "answer": 1,
+    "explanation": "In PostgreSQL an error puts the whole transaction into an aborted state: every later statement is refused, and the final COMMIT ends the transaction as a rollback. Nothing is stored."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "`items.price` has a B-tree index. The condition `WHERE price * 1.2 > 60` does not use it. Which condition selects the same rows and can use the index?",
+    "options": [
+      "`WHERE price > 50`",
+      "`WHERE price > 72`",
+      "`WHERE price + 0 > 50`",
+      "`WHERE price * 1.2 > 60.0`"
+    ],
+    "answer": 0,
+    "explanation": "Dividing both sides by 1.2 leaves the column alone on one side: `price > 50`, since $60 / 1.2 = 50$. Arithmetic on the column itself keeps the index out of reach."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "In PostgreSQL, `members.email` has a unique index and no row holds 'kai@example.com'.\n```sql\nA: BEGIN;\nA: INSERT INTO members (email) VALUES ('kai@example.com');\nB: INSERT INTO members (email) VALUES ('kai@example.com');\nA: ROLLBACK;\n```\nWhat happens to B's INSERT?",
+    "options": [
+      "It waits for A, then fails with a duplicate-key error",
+      "It fails at once with a duplicate-key error",
+      "It succeeds at once, and A's ROLLBACK then fails",
+      "It waits for A, then succeeds when A rolls back"
+    ],
+    "answer": 3,
+    "explanation": "B cannot know whether A's row will survive, so it waits for A's transaction to end. A rolls back, the email is free, and B's insert succeeds; had A committed, B would have got a duplicate-key error."
+  }
+]

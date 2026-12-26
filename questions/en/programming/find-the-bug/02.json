@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "`transpose` should swap the rows and columns of a rectangular matrix: `[[1, 2, 3], [4, 5, 6]]` should become `[[1, 4], [2, 5], [3, 6]]`.\n```python\ndef transpose(m):\n    rows, cols = len(m), len(m[0])\n    out = []\n    for c in range(rows):\n        out.append([m[r][c] for r in range(rows)])\n    return out\n```\nWhich line holds the bug?",
+    "options": [
+      "`for c in range(rows):`",
+      "`rows, cols = len(m), len(m[0])`",
+      "`out.append([m[r][c] for r in range(rows)])`",
+      "`return out`"
+    ],
+    "answer": 0,
+    "explanation": "The outer loop walks along the columns, so it must run `cols` times, not `rows` times. As written the 2-by-3 example loses its third column and returns `[[1, 4], [2, 5]]`."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Members get 25% off. `finalPrice(80, true)` should be 60, but it comes out as 80.\n```js\nfunction finalPrice(price, isMember) {\n  let rate = 0;\n  if (isMember) {\n    let rate = 0.25;\n  }\n  return price * (1 - rate);\n}\n```\nWhich line holds the bug?",
+    "options": [
+      "`return price * (1 - rate);`",
+      "`let rate = 0.25;`",
+      "`let rate = 0;`",
+      "`if (isMember) {`"
+    ],
+    "answer": 1,
+    "explanation": "The `let` inside the block declares a second `rate` that shadows the outer one and disappears at the closing brace, so the outer `rate` is still 0 at the `return`. Dropping that `let`, to leave `rate = 0.25;`, gives 60."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "`tally` should count how many times each word appears: for `['up', 'down', 'up']` it should return `{'up': 2, 'down': 1}`, but it returns `{'up': 3, 'down': 2}`.\n```python\ndef tally(words):\n    counts = {}\n    for w in words:\n        counts[w] = counts.get(w, 1) + 1\n    return counts\n```\nWhich line must be changed?",
+    "options": [
+      "`counts[w] = counts.get(w, 1) + 1`",
+      "`counts = {}`",
+      "`return counts`",
+      "`for w in words:`"
+    ],
+    "answer": 0,
+    "explanation": "A word seen for the first time gets `counts.get(w, 1) + 1`, which is 2, so every count ends up one too high. The default must be 0: `counts.get(w, 0) + 1`."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "`sumAll` should add up every number in an array.\n```js\nfunction sumAll(nums) {\n  let total = 0;\n  for (let i = 0; i <= nums.length; i++) {\n    total += nums[i];\n  }\n  return total;\n}\n```\nWhat does `sumAll([2, 4, 6])` return?",
+    "options": [
+      "`12`",
+      "`NaN`",
+      "`'12undefined'`",
+      "`undefined`"
+    ],
+    "answer": 1,
+    "explanation": "The condition `i <= nums.length` allows one pass too many; `nums[3]` is `undefined`, and adding `undefined` to 12 gives `NaN`. With `i < nums.length` the result is 12."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Every `Basket` should keep its own list of items.\n```python\nclass Basket:\n    items = []\n\n    def add(self, item):\n        self.items.append(item)\n\na = Basket()\nb = Basket()\na.add('milk')\nb.add('rice')\nprint(len(a.items))\n```\nWhat does this print?",
+    "options": [
+      "`2`",
+      "`0`",
+      "`1`",
+      "Nothing: `a.add('milk')` raises `AttributeError`"
+    ],
+    "answer": 0,
+    "explanation": "`items` is a class attribute, one list shared by all instances, so both `add` calls append to the same list and its length is 2. Creating the list in `__init__` with `self.items = []` gives each basket its own."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "`highest` should return the best score in an array.\n```js\nfunction highest(scores) {\n  return Math.max(scores);\n}\n```\nWhat does `highest([3, 9, 4])` return?",
+    "options": [
+      "`9`",
+      "`undefined`",
+      "`3`",
+      "`NaN`"
+    ],
+    "answer": 3,
+    "explanation": "`Math.max` expects separate numbers; handed one array, it tries to turn the array into a number, and `[3, 9, 4]` becomes `NaN`. Spreading the array, `Math.max(...scores)`, gives 9."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "`with_first_cleared` should return a copy of the grid whose top-left cell is 0, without changing the grid it was given.\n```python\ndef with_first_cleared(grid):\n    copy = grid[:]\n    copy[0][0] = 0\n    return copy\n\nboard = [[7, 8], [9, 6]]\nwith_first_cleared(board)\nprint(board)\n```\nWhat does this print?",
+    "options": [
+      "`[[7, 8], [9, 6]]`",
+      "`[[0, 0], [9, 6]]`",
+      "`[[0, 8], [9, 6]]`",
+      "`[[0, 8], [0, 6]]`"
+    ],
+    "answer": 2,
+    "explanation": "`grid[:]` copies only the outer list; its rows are still the very same inner lists, so writing to `copy[0][0]` changes `board` too. Copying each row, `[row[:] for row in grid]`, leaves `board` as it was."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "`ordered` should return the values in rising order.\n```python\ndef ordered(values):\n    return values.sort()\n```\nWhat does `ordered([3, 1, 2])` return?",
+    "options": [
+      "`[1, 2, 3]`",
+      "`[3, 1, 2]`",
+      "`None`",
+      "`[3, 2, 1]`"
+    ],
+    "answer": 2,
+    "explanation": "`list.sort()` sorts the list in place and returns `None`, and that `None` is what the function hands back. `return sorted(values)` gives `[1, 2, 3]`."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "`top_two` should return the two highest scores and leave the caller's list exactly as it was.\n```python\ndef top_two(scores):\n    scores.sort(reverse=True)\n    return scores[:2]\n\nmarks = [40, 90, 65]\nbest = top_two(marks)\nprint(marks)\n```\nWhat does this print?",
+    "options": [
+      "`[40, 90, 65]`",
+      "`[90, 65]`",
+      "`[90, 65, 40]`",
+      "`[40, 65, 90]`"
+    ],
+    "answer": 2,
+    "explanation": "`scores.sort()` sorts the caller's own list in place, so `marks` is now in falling order. `sorted(scores, reverse=True)[:2]` builds a new list and would leave `marks` as `[40, 90, 65]`."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "`same_items` should return `True` only when the two lists hold the same items in the same order.\n```python\ndef same_items(a, b):\n    for x, y in zip(a, b):\n        if x != y:\n            return False\n    return True\n```\nWhich call returns the wrong answer?",
+    "options": [
+      "`same_items([1, 2], [1, 2])`",
+      "`same_items([], [])`",
+      "`same_items([1, 2], [2, 1])`",
+      "`same_items([1, 2, 3], [1, 2])`"
+    ],
+    "answer": 3,
+    "explanation": "`zip` stops at the end of the shorter list, so the extra 3 is never compared and the function returns `True`. Checking `len(a) != len(b)` before the loop fixes it."
+  }
+]

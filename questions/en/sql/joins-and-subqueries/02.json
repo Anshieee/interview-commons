@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Table `Author`:\n| id | name |\n| --- | --- |\n| 1 | Aiko |\n| 2 | Bram |\n| 3 | Chidi |\nTable `Book`:\n| id | title | author_id |\n| --- | --- | --- |\n| 10 | Tides | 1 |\n| 11 | Ember | 1 |\n| 12 | Quartz | 3 |\n| 13 | Lantern | 4 |\nHow many rows does this query return?\n```sql\nSELECT a.name, b.title\nFROM Author a\nINNER JOIN Book b ON b.author_id = a.id;\n```",
+    "options": [
+      "2",
+      "12",
+      "4",
+      "3"
+    ],
+    "answer": 3,
+    "explanation": "An inner join keeps only the pairs that match: Tides and Ember go with Aiko and Quartz goes with Chidi, so 3 rows. Lantern points at author 4, who is not in `Author`, and Bram has no book."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Table `Ticket`:\n| id | price |\n| --- | --- |\n| 1 | 20 |\n| 2 | 35 |\n| 3 | 50 |\n| 4 | 15 |\nTable `Promo`:\n| code | floor_price |\n| --- | --- |\n| SUN | 30 |\n| MOON | 10 |\n| DAWN | 45 |\nHow many rows does this query return?\n```sql\nSELECT id\nFROM Ticket\nWHERE price > (SELECT floor_price FROM Promo WHERE code = 'STAR');\n```",
+    "options": [
+      "1",
+      "4",
+      "0",
+      "2"
+    ],
+    "answer": 2,
+    "explanation": "No promo has the code STAR, so the scalar subquery returns no row and its value is NULL. `price > NULL` is unknown for every ticket, so no row is returned."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Table `Room`:\n| num | wing |\n| --- | --- |\n| 101 | east |\n| 102 | east |\n| 201 | west |\n| 202 | west |\n| 301 | north |\nTable `Booking`:\n| id | room_num |\n| --- | --- |\n| 1 | 101 |\n| 2 | 201 |\n| 3 | 201 |\nHow many rows does this query return?\n```sql\nSELECT num\nFROM Room\nWHERE num NOT IN (SELECT room_num FROM Booking);\n```",
+    "options": [
+      "3",
+      "5",
+      "0",
+      "2"
+    ],
+    "answer": 0,
+    "explanation": "The subquery gives 101, 201 and 201, with no NULL among them. The rooms not in that list are 102, 202 and 301, so 3 rows."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Table `Shop`:\n| id | town |\n| --- | --- |\n| 1 | Alder |\n| 2 | Birch |\n| 3 | Cedar |\nTable `Sale`:\n| id | shop_id | amount |\n| --- | --- | --- |\n| 1 | 1 | 50 |\n| 2 | 1 | 200 |\n| 3 | 2 | 80 |\n| 4 | 3 | 300 |\nHow many rows does this query return?\n```sql\nSELECT s.town, x.amount\nFROM Shop s\nLEFT JOIN Sale x ON x.shop_id = s.id AND x.amount > 100;\n```",
+    "options": [
+      "2",
+      "3",
+      "4",
+      "1"
+    ],
+    "answer": 1,
+    "explanation": "The test on amount is part of the ON clause, so it only decides which sales match; it cannot remove a shop. Alder matches the 200 sale, Cedar the 300 sale, and Birch matches nothing and is kept with NULL: 3 rows."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Table `Shelf`:\n| code | room |\n| --- | --- |\n| A1 | north |\n| B2 | south |\n| C3 | east |\nTable `Crate`:\n| id | shelf_code |\n| --- | --- |\n| 1 | A1 |\n| 2 | A1 |\n| 3 | D4 |\n| 4 | NULL |\nHow many rows does this query return?\n```sql\nSELECT s.code, c.id\nFROM Shelf s\nFULL OUTER JOIN Crate c ON c.shelf_code = s.code;\n```",
+    "options": [
+      "2",
+      "7",
+      "4",
+      "6"
+    ],
+    "answer": 3,
+    "explanation": "Crates 1 and 2 match shelf A1, which gives 2 rows. A full outer join then adds the unmatched rows of both sides: shelves B2 and C3, and crates 3 and 4. That is 2 + 2 + 2 = 6."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Table `Sensor`:\n| id | area_id |\n| --- | --- |\n| 1 | 10 |\n| 2 | NULL |\n| 3 | 30 |\n| 4 | 20 |\n| 5 | NULL |\nTable `Area`:\n| id | status |\n| --- | --- |\n| 10 | closed |\n| 20 | open |\n| 30 | closed |\nHow many rows does this query return?\n```sql\nSELECT id\nFROM Sensor\nWHERE area_id NOT IN (SELECT id FROM Area WHERE status = 'closed');\n```",
+    "options": [
+      "1",
+      "3",
+      "2",
+      "0"
+    ],
+    "answer": 0,
+    "explanation": "The list is 10 and 30. Sensor 4 (area 20) passes and sensors 1 and 3 fail. For sensors 2 and 5 the test is `NULL NOT IN (10, 30)`, which is unknown, so they are left out too: 1 row."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Table `Band`:\n| id | name |\n| --- | --- |\n| 1 | Tundra |\n| 2 | Vesper |\n| 3 | Wren |\nTable `Gig`:\n| id | band_id | hall |\n| --- | --- | --- |\n| 1 | 1 | Apex |\n| 2 | 1 | Bay |\n| 3 | 1 | Cove |\n| 4 | 3 | Apex |\nHow many rows do the first and the second of these queries return?\n```sql\nSELECT b.name\nFROM Band b\nJOIN Gig g ON g.band_id = b.id;\n\nSELECT name\nFROM Band\nWHERE id IN (SELECT band_id FROM Gig);\n```",
+    "options": [
+      "2 and 2",
+      "4 and 2",
+      "3 and 2",
+      "4 and 4"
+    ],
+    "answer": 1,
+    "explanation": "The join returns one row for each matching gig: 3 for Tundra and 1 for Wren, so 4. IN only tests membership, so each band appears at most once: Tundra and Wren, 2 rows."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Table `Borrower`:\n| id | name |\n| --- | --- |\n| 1 | Ines |\n| 2 | Jorge |\n| 3 | Kaito |\n| 4 | Lucia |\n| 5 | Mei |\nTable `Loan`:\n| id | borrower_id |\n| --- | --- |\n| 1 | 2 |\n| 2 | 2 |\n| 3 | 5 |\nHow many rows does this query return?\n```sql\nSELECT b.name\nFROM Borrower b\nLEFT JOIN Loan l ON l.borrower_id = b.id\nWHERE l.id IS NULL;\n```",
+    "options": [
+      "3",
+      "0",
+      "6",
+      "2"
+    ],
+    "answer": 0,
+    "explanation": "The left join gives NULL in `l.id` exactly for the borrowers with no loan. Jorge and Mei have loans, so the filter keeps Ines, Kaito and Lucia: 3 rows."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Table `Stock`:\n| shop | item | qty |\n| --- | --- | --- |\n| north | pen | 5 |\n| north | ink | 2 |\n| south | pen | 7 |\n| south | pad | 1 |\nTable `Price`:\n| shop | item | cost |\n| --- | --- | --- |\n| north | pen | 3 |\n| south | pen | 4 |\n| south | ink | 6 |\n| north | pad | 2 |\nHow many rows does this query return?\n```sql\nSELECT *\nFROM Stock\nNATURAL JOIN Price;\n```",
+    "options": [
+      "8",
+      "6",
+      "2",
+      "4"
+    ],
+    "answer": 2,
+    "explanation": "A natural join matches on every column name the two tables share, here both shop and item. Only north pen and south pen are in both tables with the same shop and item, so 2 rows; matching on item alone would give 6."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Table `Customer`:\n| id | name |\n| --- | --- |\n| 1 | Priya |\n| 2 | Quentin |\n| 3 | Rosa |\n| 4 | Sven |\nTable `Purchase`:\n| id | customer_id | total |\n| --- | --- | --- |\n| 1 | 1 | 40 |\n| 2 | 1 | 25 |\n| 3 | 3 | 60 |\n| 4 | 3 | 15 |\n| 5 | 3 | 30 |\nHow many rows does this query return?\n```sql\nSELECT name\nFROM Customer\nWHERE id IN (SELECT customer_id FROM Purchase);\n```",
+    "options": [
+      "4",
+      "5",
+      "2",
+      "3"
+    ],
+    "answer": 2,
+    "explanation": "IN only tests whether a customer's id is in the list, so each customer comes back at most once however many purchases there are. Ids 1 and 3 are in the list: Priya and Rosa, 2 rows."
+  }
+]

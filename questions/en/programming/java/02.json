@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this Java program print?\n```java\nimport java.util.HashMap;\nimport java.util.Map;\n\npublic class Shop {\n    public static void main(String[] args) {\n        Map<String, Integer> stock = new HashMap<>();\n        stock.put(\"pen\", 3);\n        int pens = stock.get(\"pen\");\n        int caps = stock.get(\"cap\");\n        System.out.println(pens + caps);\n    }\n}\n```",
+    "options": [
+      "`30`",
+      "It throws `NullPointerException`",
+      "It does not compile",
+      "`3`"
+    ],
+    "answer": 1,
+    "explanation": "`get` returns null for a key that is absent. Storing that in an `int` unboxes it, and unboxing null throws `NullPointerException` before anything is printed."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this Java program print?\n```java\npublic class Compass {\n    public static void main(String[] args) {\n        String route = \"north\";\n        String saved = route;\n        route += \"west\";\n        System.out.println(saved + \" \" + route + \" \" + (saved == route));\n    }\n}\n```",
+    "options": [
+      "`northwest northwest false`",
+      "`northwest northwest true`",
+      "`north northwest false`",
+      "`north northwest true`"
+    ],
+    "answer": 2,
+    "explanation": "`route += \"west\"` cannot change the string object; it makes a new string `northwest` and points `route` at it. `saved` still refers to the old `north`, so the two references differ."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "What does this Java program print?\n```java\nclass Ticket {\n    static int issued = 0;\n    int number;\n    Ticket() {\n        issued++;\n        number = issued;\n    }\n}\npublic class Booth {\n    public static void main(String[] args) {\n        Ticket t1 = new Ticket();\n        Ticket t2 = new Ticket();\n        Ticket t3 = new Ticket();\n        System.out.println(t1.number + \" \" + t3.number + \" \" + Ticket.issued);\n    }\n}\n```",
+    "options": [
+      "`1 3 1`",
+      "`1 1 3`",
+      "`3 3 3`",
+      "`1 3 3`"
+    ],
+    "answer": 3,
+    "explanation": "`issued` is static, so there is one copy that every constructor call raises: 1, 2, 3. `number` is an instance field, so each ticket keeps the value copied when it was made."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "What does this Java program print?\n```java\npublic class Gradebook {\n    public static void main(String[] args) {\n        int[] quizMarks = {3, 6, 9};\n        int termTotal = 0;\n        for (int paper = 0; paper <= quizMarks.length; paper++) {\n            termTotal += quizMarks[paper];\n        }\n        System.out.println(termTotal);\n    }\n}\n```",
+    "options": [
+      "It throws `ArrayIndexOutOfBoundsException`",
+      "`18`",
+      "`9`",
+      "It does not compile"
+    ],
+    "answer": 0,
+    "explanation": "The valid indexes are 0 to 2, but `paper <= quizMarks.length` lets `paper` reach 3. Reading `quizMarks[3]` throws before anything is printed; the test should use `<`."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "What does this Java program print?\n```java\npublic class Alphabet {\n    public static void main(String[] args) {\n        char initial = 'a';\n        initial++;\n        initial += 2;\n        char neighbour = initial;\n        neighbour--;\n        System.out.println(initial + \"\" + neighbour);\n    }\n}\n```",
+    "options": [
+      "It does not compile",
+      "`10099`",
+      "`dc`",
+      "`cb`"
+    ],
+    "answer": 2,
+    "explanation": "`++`, `--` and `+=` keep the type `char`. `initial` moves three letters on from `a` to `d`, and `neighbour` is copied from it and moved one letter back to `c`."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this Java program print?\n```java\npublic class Greengrocer {\n    public static void main(String[] args) {\n        int plums = 4, pears = 7;\n        int basket = plums > pears ? plums++ : pears--;\n        System.out.println(basket + \" \" + plums + \" \" + pears);\n    }\n}\n```",
+    "options": [
+      "`6 4 6`",
+      "`7 4 7`",
+      "`7 4 6`",
+      "`7 5 6`"
+    ],
+    "answer": 2,
+    "explanation": "Only the chosen branch is evaluated. `plums > pears` is false, so `pears--` runs: it gives the old value 7 to `basket` and then lowers `pears` to 6, while `plums++` never runs."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "What does this Java program print?\n```java\nimport java.util.ArrayList;\nimport java.util.List;\n\npublic class Roster {\n    public static void main(String[] args) {\n        List<Integer> ids = new ArrayList<>(List.of(10, 20, 30, 1));\n        ids.remove(1);\n        ids.remove(Integer.valueOf(1));\n        System.out.println(ids);\n    }\n}\n```",
+    "options": [
+      "`[10, 30]`",
+      "`[20, 30]`",
+      "`[10, 1]`",
+      "`[10, 20, 30]`"
+    ],
+    "answer": 0,
+    "explanation": "`remove(1)` with an `int` picks `remove(int index)` and deletes the element at index 1, which is 20. `remove(Integer.valueOf(1))` picks `remove(Object)` and deletes the value 1, leaving 10 and 30."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "What does this Java program print?\n```java\npublic class Slices {\n    public static void main(String[] args) {\n        int cakePieces = 17 / 5;\n        double rough = 17 / 5;\n        double precise = 17 / 5.0;\n        System.out.println(cakePieces + \" \" + rough + \" \" + precise);\n    }\n}\n```",
+    "options": [
+      "`3.4 3.4 3.4`",
+      "`3 3 3.4`",
+      "`3 3.4 3.4`",
+      "`3 3.0 3.4`"
+    ],
+    "answer": 3,
+    "explanation": "`17 / 5` divides two ints, so it is 3 before it is stored anywhere; stored in a `double` it prints as 3.0. Only `17 / 5.0` is a floating-point division, giving 3.4."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "What does this Java program print?\n```java\npublic class Train {\n    public static void main(String[] args) {\n        StringBuilder[] carriages = {new StringBuilder(\"a\"), new StringBuilder(\"b\")};\n        for (StringBuilder wagon : carriages) {\n            wagon.append(\"z\");\n            wagon = new StringBuilder(\"q\");\n        }\n        System.out.println(carriages[0] + \"\" + carriages[1]);\n    }\n}\n```",
+    "options": [
+      "`azbz`",
+      "`qq`",
+      "`ab`",
+      "`azb`"
+    ],
+    "answer": 0,
+    "explanation": "`wagon` is a copy of each reference, so `append` changes the builder that the array holds. Pointing `wagon` at a new builder afterwards changes only the loop variable, not the array."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "What does this Java program print?\n```java\npublic class Defaults {\n    static int count;\n    static boolean ready;\n    static String name;\n    static double ratio;\n    public static void main(String[] args) {\n        System.out.println(count + \" \" + ready + \" \" + name + \" \" + ratio);\n    }\n}\n```",
+    "options": [
+      "It throws `NullPointerException`",
+      "`0 false null 0.0`",
+      "`0 false null 0`",
+      "It does not compile"
+    ],
+    "answer": 1,
+    "explanation": "Fields, unlike local variables, get default values: 0 for `int`, `false` for `boolean`, `null` for a reference and 0.0 for `double`. Joining a null reference to a string prints the text `null`."
+  }
+]

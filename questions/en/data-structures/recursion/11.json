@@ -1,0 +1,128 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Count every call of `g`, including calls that are answered straight from `memo`. How many calls does `g(10)` cause, and how many would it cause if the three lines that use `memo` were removed so that nothing was stored?\n```python\nmemo = {}\n\ndef g(n):\n    if n in memo:\n        return memo[n]\n    memo[n] = 1 if n == 0 else g(n - 1) + g(n - 1)\n    return memo[n]\n\ng(10)\n```",
+    "options": [
+      "11 and 2047",
+      "11 and 1024",
+      "21 and 1023",
+      "21 and 2047"
+    ],
+    "answer": 3,
+    "explanation": "With the memo, each of g(10) down to g(1) makes two calls, the second answered at once: 1 + 2 × 10 = 21. Without it the number of calls doubles at every level: $2^{11} - 1 = 2047$."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "How many lines does this program print?\n```python\ndef subsets(items, chosen):\n    if not items:\n        print(chosen)\n        return\n    subsets(items[1:], chosen)\n    subsets(items[1:], chosen + [items[0]])\n\nsubsets([1, 2, 3, 4], [])\n```",
+    "options": [
+      "16",
+      "24",
+      "15",
+      "31"
+    ],
+    "answer": 0,
+    "explanation": "Each element is either left out or taken, and a line is printed only when no elements remain, so there is one line per subset: 2 × 2 × 2 × 2 = 16. The 31 is the number of calls made, not of lines."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "The standard recursive solution of the Tower of Hanoi shifts 5 discs to another peg in 31 moves. How many of those 31 moves are moves of the smallest disc?",
+    "options": [
+      "16",
+      "15",
+      "1",
+      "5"
+    ],
+    "answer": 0,
+    "explanation": "The smallest disc moves on every other move, starting with the first: moves 1, 3, 5, ..., 31, which is 16 moves. The largest disc moves once, the next 2 times, then 4, 8 and 16, adding up to 31."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "How many multiplications are carried out while this program runs?\n```python\ndef fact(n):\n    if n == 1:\n        return 1\n    return n * fact(n - 1)\n\nprint(fact(6))\n```",
+    "options": [
+      "5",
+      "720",
+      "6",
+      "7"
+    ],
+    "answer": 0,
+    "explanation": "fact(6), fact(5), fact(4), fact(3) and fact(2) each multiply once, and fact(1) returns without multiplying: 5 multiplications in 6 calls."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "What does this doubly recursive function print?\n```python\ndef a(m, n):\n    if m == 0:\n        return n + 1\n    if n == 0:\n        return a(m - 1, 1)\n    return a(m - 1, a(m, n - 1))\n\nprint(a(2, 2))\n```",
+    "options": [
+      "6",
+      "9",
+      "7",
+      "5"
+    ],
+    "answer": 2,
+    "explanation": "Working upward, a(0, n) = n + 1, then a(1, n) = n + 2, then a(2, n) = 2n + 3. So a(2, 2) = 7."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "This program prints 10. Counting the first call, how many calls of `paths` does it make?\n```python\ndef paths(r, c):\n    if r == 0 or c == 0:\n        return 1\n    return paths(r - 1, c) + paths(r, c - 1)\n\nprint(paths(2, 3))\n```",
+    "options": [
+      "12",
+      "19",
+      "10",
+      "20"
+    ],
+    "answer": 1,
+    "explanation": "Every base-case call returns 1, so the result 10 is the number of base-case calls. Each other call makes exactly two calls, and such a tree has one inner node fewer than it has leaves: 10 + 9 = 19 calls."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "The list passed in has 200 numbers. Counting the first call, how many calls of `total` are made?\n```python\ndef total(xs):\n    if not xs:\n        return 0\n    return xs[0] + total(xs[1:])\n\ntotal(list(range(200)))\n```",
+    "options": [
+      "199",
+      "200",
+      "8",
+      "201"
+    ],
+    "answer": 3,
+    "explanation": "There is one call for each of the 200 elements, plus the final call on the empty list, which returns 0: 201 calls."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Counting the first call, how many calls of `f` are made when this runs?\n```python\ndef f(n):\n    if n == 0:\n        return\n    f(n - 1)\n    f(n - 1)\n    f(n - 1)\n\nf(4)\n```",
+    "options": [
+      "120",
+      "121",
+      "243",
+      "81"
+    ],
+    "answer": 1,
+    "explanation": "Each level of the call tree has three times as many calls as the level above it: 1 + 3 + 9 + 27 + 81 = 121."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A recursive merge sort splits a list of n elements into parts of n // 2 and n - n // 2 elements (// is whole-number division), sorts the first part completely before starting on the second, and stops at lists of one element. While it sorts 10 elements, what is the greatest number of its calls that are on the call stack at the same moment?",
+    "options": [
+      "10",
+      "19",
+      "4",
+      "5"
+    ],
+    "answer": 3,
+    "explanation": "The deepest chain of list sizes is 10, 5, 3, 2, 1, which is 5 nested calls. The depth grows like $\\log_2 n$, even though 19 calls are made in all."
+  }
+]

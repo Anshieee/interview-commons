@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Which pair of properties, checked for every generated list, can be satisfied only by a correct `sort` function?",
+    "options": [
+      "Each item of the output is no greater than the next, and the output holds the same items the same number of times as the input",
+      "Each item of the output is no greater than the next, and every item of the output appears in the input",
+      "The output is as long as the input, and its first item is the smallest item of the input",
+      "Each item of the output is no greater than the next, and the output is as long as the input"
+    ],
+    "answer": 0,
+    "explanation": "Being in order and being a rearrangement of the input together define sorting. The other pairs let a wrong function through, for example one that returns `[1, 1, 1]` for `[3, 1, 2]`, or one that drops repeated items."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "```python\ndef pages(items, per_page):\n    return items // per_page\n\ndef test_pages():\n    assert pages(20, 10) == 2\n    assert pages(21, 10) == 3\n```\nThe second assertion fails. What does it show?",
+    "options": [
+      "`pages(21, 10)` returned 3, so the test is wrong",
+      "`pages(20, 10)` returned 3",
+      "`pages(21, 10)` returned 2: whole-number division drops the page that holds the last item",
+      "`pages(21, 10)` returned 2.1, which is not a whole number"
+    ],
+    "answer": 2,
+    "explanation": "`21 // 10` is 2, but 21 items need a third page for the last one. The function has to round up, not down."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A team's answer to every flaky test is to rerun it automatically up to five times and to count any pass as a pass. What is the main danger of doing only this?",
+    "options": [
+      "The coverage figure falls with each rerun",
+      "The suite reports more failures than it did before",
+      "The reruns make the tests depend on the order in which they run",
+      "A real fault that shows only sometimes, such as a race condition, is hidden and reaches users"
+    ],
+    "answer": 3,
+    "explanation": "Some intermittent failures come from the product, not the test: a race that loses one time in twenty will pass on a rerun. Retrying without finding the cause turns that signal off."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "The order service writes dates as `31/01/2030`, but the billing service that reads its messages expects `2030-01-31`. Each service has thorough unit tests in which the other service is replaced by a test double, and all of them pass. Which test is designed to catch this fault?",
+    "options": [
+      "An integration test that passes a real message from the order service to the billing service",
+      "More unit tests of the order service, with billing still replaced by a double",
+      "A higher statement-coverage target for both services",
+      "A stress test of the order service on its own"
+    ],
+    "answer": 0,
+    "explanation": "The fault lies in what the two services assume about each other, and each double repeats its own side's assumption. Only a test in which the real parts meet can show the mismatch."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A courier prices parcels by whole kilograms: 1 to 5 kg costs 4 units, 6 to 20 kg costs 9 units, 21 to 50 kg costs 15 units, and any other weight is refused. Two-value boundary analysis tests the weight on each side of every place where the result changes. How many different weights is that?",
+    "options": [
+      "8",
+      "6",
+      "4",
+      "12"
+    ],
+    "answer": 0,
+    "explanation": "The result changes between 0 and 1, 5 and 6, 20 and 21, and 50 and 51. Two weights at each of the four places gives 8: 0, 1, 5, 6, 20, 21, 50 and 51."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Ebo writes `encode` and `decode` for a text format. Which property is the natural one to check for every generated value `x`?",
+    "options": [
+      "`encode(encode(x)) == encode(x)`",
+      "`decode(encode(x)) == x`",
+      "`len(encode(x)) == len(x)`",
+      "`encode(x) == x`"
+    ],
+    "answer": 1,
+    "explanation": "Encoding and then decoding should give back the value you started with. This round-trip property needs no hand-written expected outputs and applies to any input."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A function takes a month number, valid from 1 to 12. Which set of inputs has exactly one value from each equivalence partition?",
+    "options": [
+      "1, 6, 12",
+      "0, 13",
+      "-3, 7, 15",
+      "0, 1, 12, 13"
+    ],
+    "answer": 2,
+    "explanation": "The partitions are below 1, 1 to 12, and above 12. The set -3, 7, 15 takes one from each; the others leave a partition out or take two values from the valid one."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A test has just gone green. Li sees duplicated code in what she wrote, and she has also thought of a new rule for a quantity of zero. In test-driven development, what comes next?",
+    "options": [
+      "Write tests for every remaining rule before touching the code again",
+      "Write the code for the zero rule now and its test later",
+      "Remove the duplication while the tests stay green, then write a failing test for the zero rule",
+      "Add the zero rule and remove the duplication in one edit, to save a test run"
+    ],
+    "answer": 2,
+    "explanation": "After green comes refactor: tidy with the tests passing and no new behaviour. New behaviour then starts its own cycle with a failing test."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "```python\ndef test_created_today():\n    order = make_order()   # stores datetime.now() in order.created\n    assert order.created.date() == date.today()\n```\nOn rare nights this test fails in the build pipeline, and it passes when run again. What is the cause?",
+    "options": [
+      "The order is saved a day late when the machine is busy",
+      "The clock is read twice, and midnight can fall between the two reads",
+      "`datetime.now()` is rounded to the nearest day",
+      "`date.today()` returns a different type from `order.created.date()`"
+    ],
+    "answer": 1,
+    "explanation": "`make_order` reads the clock, and `date.today()` reads it again a moment later. If the first read is just before midnight and the second just after, the dates differ; passing a fixed clock into the code removes the problem."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Siti's stand-in for the mail sender keeps a list of every message it is asked to send. No expectation is set on it beforehand. After the code under test has run, her test reads the list and asserts that exactly one message went to `ana@example.com`. In the usual naming of test doubles, what is this stand-in?",
+    "options": [
+      "A mock",
+      "A fake",
+      "A dummy",
+      "A spy"
+    ],
+    "answer": 3,
+    "explanation": "A spy records how it was used, and the test inspects the record afterwards. A mock is told what to expect before the code runs and checks it by itself."
+  }
+]

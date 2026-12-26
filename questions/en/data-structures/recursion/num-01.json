@@ -1,0 +1,71 @@
+[
+  {
+    "id": 1,
+    "kind": "num",
+    "difficulty": 1,
+    "text": "What does this JavaScript print?\n```js\nfunction digits(n) {\n  return n < 10 ? n : (n % 10) + digits(Math.floor(n / 10));\n}\nconsole.log(digits(98765));\n```",
+    "answer": 35,
+    "explanation": "The function adds the last digit to the digit sum of the rest of the number: 5 + 6 + 7 + 8 + 9 = 35."
+  },
+  {
+    "id": 2,
+    "kind": "num",
+    "difficulty": 2,
+    "text": "How many times is `fib` entered in all, counting the first call, when `fib(7)` is evaluated?\n```python\ndef fib(n):\n    if n < 2:\n        return n\n    return fib(n - 1) + fib(n - 2)\n```",
+    "answer": 41,
+    "unit": "calls",
+    "explanation": "If C(n) is the number of calls, then C(0) = C(1) = 1 and C(n) = 1 + C(n - 1) + C(n - 2). This gives 3, 5, 9, 15, 25 and 41 for n = 2 to 7."
+  },
+  {
+    "id": 3,
+    "kind": "num",
+    "difficulty": 2,
+    "text": "A robot's possible routes across a grid are counted by this function. What does `routes(5, 3)` give?\n```python\ndef routes(r, c):\n    if r == 0 or c == 0:\n        return 1\n    return routes(r - 1, c) + routes(r, c - 1)\n```",
+    "answer": 56,
+    "unit": "routes",
+    "explanation": "Each route is a sequence of 5 steps of one kind and 3 of the other, and the function counts every such ordering. C(8, 3) = 56."
+  },
+  {
+    "id": 4,
+    "kind": "num",
+    "difficulty": 3,
+    "text": "The counter `calls` records every entry into `walk`. Which number is printed?\n```python\ncalls = 0\n\ndef walk(i, n):\n    global calls\n    calls += 1\n    if i == n:\n        return\n    walk(i + 1, n)\n    walk(i + 1, n)\n\nwalk(0, 5)\nprint(calls)\n```",
+    "answer": 63,
+    "unit": "calls",
+    "explanation": "Every call with i below 5 makes two more calls, so there are 1, 2, 4, 8, 16 and 32 calls for i = 0 to 5. The total is 2^6 - 1 = 63."
+  },
+  {
+    "id": 5,
+    "kind": "num",
+    "difficulty": 2,
+    "text": "What is the result of `f(8)` for this Java method?\n```java\nstatic int f(int n) {\n    if (n < 3) return n;\n    return f(n - 1) + f(n - 3);\n}\n```",
+    "answer": 15,
+    "explanation": "f(0), f(1) and f(2) are 0, 1 and 2. Then f(3) = 2 + 0 = 2, f(4) = 2 + 1 = 3, f(5) = 3 + 2 = 5, f(6) = 5 + 2 = 7, f(7) = 7 + 3 = 10 and f(8) = 10 + 5 = 15."
+  },
+  {
+    "id": 6,
+    "kind": "num",
+    "difficulty": 1,
+    "text": "The Tower of Hanoi puzzle is solved recursively: move n - 1 discs aside, move the largest disc, then move the n - 1 discs back on top of it. How many single-disc moves does this make for 8 discs?",
+    "answer": 255,
+    "unit": "moves",
+    "explanation": "The moves satisfy M(n) = 2 * M(n - 1) + 1 with M(1) = 1, which gives M(n) = 2^n - 1. For 8 discs that is 256 - 1 = 255."
+  },
+  {
+    "id": 7,
+    "kind": "num",
+    "difficulty": 2,
+    "text": "Starting from 7, how many hops does this recursion count before it reaches 1? Give the value of `hops(7)`.\n```python\ndef hops(n):\n    if n == 1:\n        return 0\n    if n % 2 == 0:\n        return 1 + hops(n // 2)\n    return 1 + hops(3 * n + 1)\n```",
+    "answer": 16,
+    "unit": "hops",
+    "explanation": "The argument follows 7, 22, 11, 34, 17, 52, 26, 13, 40, 20, 10, 5, 16, 8, 4, 2, 1. That is 16 steps, and each step adds 1."
+  },
+  {
+    "id": 8,
+    "kind": "num",
+    "difficulty": 1,
+    "text": "Lars calls `odd_product(9)`. What value comes back?\n```python\ndef odd_product(n):\n    if n <= 1:\n        return 1\n    return n * odd_product(n - 2)\n```",
+    "answer": 945,
+    "explanation": "The calls unwind as 9 * 7 * 5 * 3 * odd_product(1), and odd_product(1) is 1. 9 * 7 * 5 * 3 = 945."
+  }
+]

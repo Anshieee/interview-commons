@@ -1,0 +1,156 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Processes W, X, Y and Z are scheduled with preemptive shortest job first (shortest remaining time first).\n| Process | Arrival time (ms) | Burst time (ms) |\n| --- | --- | --- |\n| W | 0 | 6 |\n| X | 2 | 3 |\n| Y | 3 | 1 |\n| Z | 4 | 5 |\nIn what order do they complete?",
+    "options": [
+      "Y, X, Z, W",
+      "W, X, Y, Z",
+      "W, Y, X, Z",
+      "Y, X, W, Z"
+    ],
+    "answer": 3,
+    "explanation": "Gantt chart: W 0-2, X 2-3, Y 3-4, X 4-6, W 6-10, Z 10-15. X preempts W at 2 and Y preempts X at 3; after that the shortest remaining time is X (2), then W (4), then Z (5)."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Five processes are all in the ready queue at time 0. The CPU uses non-preemptive shortest job first.\n| Process | Burst (ms) |\n| --- | --- |\n| P1 | 6 |\n| P2 | 3 |\n| P3 | 8 |\n| P4 | 1 |\n| P5 | 2 |\nWhat is the average waiting time?",
+    "options": [
+      "5.5 ms",
+      "4.4 ms",
+      "8.4 ms",
+      "10 ms"
+    ],
+    "answer": 1,
+    "explanation": "The run order is P4, P5, P2, P1, P3, with start times 0, 1, 3, 6 and 12 ms. The average wait is 22 / 5 = 4.4 ms."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Four jobs with run times of 8, 3, 5 and 2 minutes are all waiting when a machine becomes free. The machine runs one job at a time without interruption, in whatever order the operator chooses. What is the smallest average waiting time that any order can give?",
+    "options": [
+      "8.75 minutes",
+      "4.25 minutes",
+      "4.5 minutes",
+      "9.25 minutes"
+    ],
+    "answer": 1,
+    "explanation": "Running the shortest job first minimises the average wait. In the order 2, 3, 5, 8 the waits are 0, 2, 5 and 10 minutes, and 17 / 4 = 4.25 minutes."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Five processes are served in arrival order by a scheduler that never preempts.\n| Process | Arrival time (ms) | Burst time (ms) |\n| --- | --- | --- |\n| P1 | 0 | 8 |\n| P2 | 1 | 1 |\n| P3 | 3 | 5 |\n| P4 | 12 | 2 |\n| P5 | 13 | 6 |\nWhich process spends the longest time waiting in the ready queue?",
+    "options": [
+      "P2",
+      "P1",
+      "P3",
+      "P5"
+    ],
+    "answer": 0,
+    "explanation": "Gantt chart: P1 0-8, P2 8-9, P3 9-14, P4 14-16, P5 16-22. The waits (start minus arrival) are 0, 7, 6, 2 and 3 ms, so P2, the shortest job, waits longest: 7 ms behind P1."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Four processes are in the ready queue at time 0 in the order P1, P2, P3, P4. The scheduler is round robin with a time quantum of 3 ms.\n| Process | Burst time (ms) |\n| --- | --- |\n| P1 | 5 |\n| P2 | 8 |\n| P3 | 2 |\n| P4 | 6 |\nWhat is the average waiting time?",
+    "options": [
+      "5.5 ms",
+      "8.25 ms",
+      "15.25 ms",
+      "10 ms"
+    ],
+    "answer": 3,
+    "explanation": "Gantt chart: P1 0-3, P2 3-6, P3 6-8, P4 8-11, P1 11-13, P2 13-16, P4 16-19, P2 19-21. Waiting time is completion minus burst: 8, 13, 6 and 13 ms, and 40 / 4 = 10 ms."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Three processes were run on one CPU.\n| Process | Arrival time (ms) | Burst time (ms) |\n| --- | --- | --- |\n| P1 | 0 | 6 |\n| P2 | 1 | 2 |\n| P3 | 3 | 4 |\nThe resulting Gantt chart was: P1 0-1, P2 1-3, P3 3-7, P1 7-12. Which scheduling algorithm produced it?",
+    "options": [
+      "First come, first served",
+      "Round robin with a 1 ms quantum",
+      "Non-preemptive shortest job first",
+      "Shortest remaining time first"
+    ],
+    "answer": 3,
+    "explanation": "P1 is preempted at 1, the instant the shorter P2 arrives, and it resumes only after P3 (4 ms) because it still has 5 ms left: that is shortest remaining time first. A non-preemptive algorithm would never cut P1 off at 1, and round robin would not let P2 and P3 run to completion without a break."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Four processes are ready at time 0, queued in the order shown. They are run round robin twice: once with a quantum of 6 ms and once with a quantum of 2 ms.\n| Process | Burst time (ms) |\n| --- | --- |\n| P1 | 4 |\n| P2 | 2 |\n| P3 | 6 |\n| P4 | 4 |\nHow does the average turnaround time with the 2 ms quantum compare with the 6 ms quantum?",
+    "options": [
+      "It is 1.5 ms higher",
+      "It is 6 ms higher",
+      "It is 1.5 ms lower",
+      "It is the same"
+    ],
+    "answer": 0,
+    "explanation": "With 6 ms no process is ever cut short, so the completions are 4, 6, 12 and 16 ms, average 9.5. With 2 ms: P1 0-2, P2 2-4, P3 4-6, P4 6-8, P1 8-10, P3 10-12, P4 12-14, P3 14-16, completions 10, 4, 16 and 14 ms, average 11."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A preemptive priority scheduler treats a smaller priority number as a higher priority: an arriving process with a higher priority takes the CPU at once.\n| Process | Arrival time (ms) | Burst time (ms) | Priority |\n| --- | --- | --- | --- |\n| P1 | 0 | 6 | 3 |\n| P2 | 1 | 3 | 1 |\n| P3 | 2 | 4 | 4 |\n| P4 | 4 | 2 | 2 |\nWhat is the average waiting time?",
+    "options": [
+      "7.25 ms",
+      "4.75 ms",
+      "3.5 ms",
+      "5.25 ms"
+    ],
+    "answer": 2,
+    "explanation": "Gantt chart: P1 0-1, P2 1-4, P4 4-6, P1 6-11, P3 11-15. The waits (completion - arrival - burst) are 5, 0, 9 and 0 ms, and 14 / 4 = 3.5 ms."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Three processes are scheduled round robin with a 4 ms quantum. A process that arrives joins the back of the ready queue.\n| Process | Arrival time (ms) | Burst time (ms) |\n| --- | --- | --- |\n| P1 | 0 | 9 |\n| P2 | 1 | 5 |\n| P3 | 2 | 3 |\nWhat is the turnaround time of P2?",
+    "options": [
+      "15 ms",
+      "16 ms",
+      "10 ms",
+      "13 ms"
+    ],
+    "answer": 0,
+    "explanation": "Gantt chart: P1 0-4, P2 4-8, P3 8-11, P1 11-15, P2 15-16, P1 16-17. P2 completes at 16 and arrived at 1, so its turnaround is 15 ms."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A scheduler always serves the highest priority level that has a ready process, and here a larger number is a higher priority. Processes on the same level take turns round robin with a 2 ms quantum, in the order listed. All four are ready at time 0.\n| Process | Burst time (ms) | Priority |\n| --- | --- | --- |\n| P1 | 4 | 2 |\n| P2 | 3 | 3 |\n| P3 | 5 | 3 |\n| P4 | 2 | 1 |\nWhat is the average waiting time?",
+    "options": [
+      "5.75 ms",
+      "4.75 ms",
+      "6.25 ms",
+      "9.75 ms"
+    ],
+    "answer": 2,
+    "explanation": "Level 3 runs first, round robin: P2 0-2, P3 2-4, P2 4-5, P3 5-8. Then P1 runs 8-12 and P4 12-14. The waits are 8, 2, 3 and 12 ms for P1 to P4, and 25 / 4 = 6.25 ms."
+  },
+  {
+    "id": 11,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A CPU schedules the processes below first come, first served. Every switch from one process to the next costs 1 ms, during which nothing useful runs; there is no cost before the first process.\n| Process | Arrival time (ms) | Burst time (ms) |\n| --- | --- | --- |\n| P1 | 0 | 5 |\n| P2 | 1 | 3 |\n| P3 | 2 | 4 |\n| P4 | 3 | 2 |\nWhat is the average turnaround time?",
+    "options": [
+      "6.25 ms",
+      "9.75 ms",
+      "10.75 ms",
+      "8.25 ms"
+    ],
+    "answer": 1,
+    "explanation": "P1 runs 0-5, P2 6-9, P3 10-14 and P4 15-17, with a 1 ms switch before each of the last three. The turnarounds are 5, 8, 12 and 14 ms, and 39 / 4 = 9.75 ms."
+  }
+]

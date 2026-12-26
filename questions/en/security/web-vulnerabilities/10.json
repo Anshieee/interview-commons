@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A service logs failed logins as plain text lines of the form `login failed user=NAME`. Someone submits a user name made of `x`, a line break, and `login ok user=admin`. What appears in the log, and what prevents it?",
+    "options": [
+      "A real administrator login is carried out; user names must be HTML-encoded to stop it",
+      "Nothing unusual: a log file ignores line breaks inside values, so one line is written",
+      "The log file is erased from that line on; logging must be switched off for failed logins",
+      "A forged second line that looks genuine; line breaks in logged values must be escaped"
+    ],
+    "answer": 3,
+    "explanation": "A log file is an output context too: a raw line break in a value starts what reads as a new entry. Escaping control characters, or writing each entry as one structured record, keeps a value inside its own line."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A login API refuses a client that has sent too many requests in a short time. Which HTTP status code is meant for this answer?",
+    "options": [
+      "`429 Too Many Requests`",
+      "`404 Not Found`",
+      "`500 Internal Server Error`",
+      "`401 Unauthorized`"
+    ],
+    "answer": 0,
+    "explanation": "`429` tells the client that it has been rate limited, and a `Retry-After` header can say how long to wait. `401` means that authentication is missing or wrong, which is a different matter."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "An avatar upload accepts a file whenever the request labels it `Content-Type: image/png`. Why is this check weak?",
+    "options": [
+      "The label is added by the web server, which writes `image/png` on every upload",
+      "It is not weak: browsers refuse to send a file under the wrong label",
+      "The label is written by the client and can say anything, whatever the file holds",
+      "PNG files cannot be checked by a server at all, so the label is all there is"
+    ],
+    "answer": 2,
+    "explanation": "Every part of a request, including the type it claims for a file, is chosen by the sender. The server has to decide what the file is from its bytes, and store it under a name and type of its own choosing."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A comment arrives at a server, is stored, and is later shown both in an HTML page and in a JSON API response. Which plan puts validation and encoding where they belong?",
+    "options": [
+      "On arrival, HTML-encode the text and store that form; write the stored form into the page and into the API response unchanged",
+      "On arrival, check length and type and store the text as typed; HTML-encode it for the page; let the JSON encoder escape it for the API",
+      "On arrival, do nothing; in both outputs, remove every `<` and `>` from the text just before it is written, whatever the format",
+      "On arrival, JSON-escape the text and store that form; write it unchanged into the page; HTML-encode it again for the API"
+    ],
+    "answer": 1,
+    "explanation": "Validation belongs at the input and decides whether the data is acceptable. Encoding belongs at each output and depends on that output's format, so the text is stored as typed and encoded differently for HTML and for JSON."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A login API counts failed attempts in a cookie that it sends to the client, and refuses the request when the cookie says 5 or more. Why does this not slow down an attacker's script?",
+    "options": [
+      "The script simply drops or rewrites the cookie, so the count never reaches 5",
+      "A cookie cannot hold a number greater than 4, so the count is cut off",
+      "Cookies are sent only with `GET` requests, and a login is a `POST`",
+      "It does slow the script down: a client is obliged to send back every cookie it receives"
+    ],
+    "answer": 0,
+    "explanation": "A cookie is stored by the client, and the client decides whether to send it and what it says. Anything used to limit a client has to live where the client cannot change it: on the server, counted per account or per address."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Today a team adds strict validation to its sign-up form: names may hold only letters, spaces, hyphens and apostrophes. The database already holds three years of names saved without that rule, and an import tool also writes names. Does the page that lists users still need output encoding?",
+    "options": [
+      "No: validation at the form now covers all the data the page can show",
+      "Yes: old rows and other entry routes never passed the new rule",
+      "No: apostrophes are the only risky character, and they are allowed",
+      "Yes, but only until every old row has been saved again once"
+    ],
+    "answer": 1,
+    "explanation": "Validation at one form says nothing about data that arrived earlier or by another route. Output encoding does not depend on where the data came from, which is why it stays in place as the defence against script injection."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A mobile app must translate text through a paid outside API that is called with a secret key. Where should the key be kept?",
+    "options": [
+      "On the team's own server, which the app calls and which then calls the translation API",
+      "In the app's resource files, encrypted with a second key that is also inside the app",
+      "In the app's local storage, downloaded from the team's server once when the app first starts",
+      "In the app's code, split into pieces that are joined together only when the app runs"
+    ],
+    "answer": 0,
+    "explanation": "Anything shipped inside an app or downloaded to it can be extracted by whoever has the device. Only a server the team controls can hold the key; the app talks to that server as an ordinary signed-in user."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A payment provider gives a shop two keys: a publishable key, which can only start a payment, and a secret key, which can also issue refunds. Which of them may appear in the JavaScript sent to customers' browsers?",
+    "options": [
+      "Both, if the page is served over HTTPS",
+      "Only the secret key",
+      "Only the publishable key",
+      "Both, if the script is minified"
+    ],
+    "answer": 2,
+    "explanation": "Everything sent to a browser can be read by its user, so only a key that is harmless in public may go there. Minifying hides nothing, and HTTPS protects data on the way, not from the person who receives it."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "To stop SQL injection and cross-site scripting, a team rejects every name that contains `'` or `<`. Sinéad O'Brien cannot register. Which design is sound?",
+    "options": [
+      "Accept the name, but silently delete the apostrophe before it is saved",
+      "Keep the rule, and ask such users to spell their names without the apostrophe when they register",
+      "Accept the name, and join it into the SQL text with the apostrophe doubled by hand",
+      "Accept the name, pass it to SQL as a query parameter, and encode it when writing it into a page"
+    ],
+    "answer": 3,
+    "explanation": "Validation should accept every legitimate value; an apostrophe in a name is legitimate. Injection is prevented where the data is used: parameters for SQL, and output encoding for HTML."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A site's \"choose a new password\" page includes a chat widget, loaded as a script from another company. The page's address carries the reset token. What can that script reach?",
+    "options": [
+      "Everything on the page, including the token in the address and the password as it is typed",
+      "Only the cookies of the company that wrote it, and nothing that is shown on the page",
+      "Nothing on the page, because scripts from other sites run in a separate sandbox by default",
+      "Only the chat window that it draws itself, and the messages typed into that window"
+    ],
+    "answer": 0,
+    "explanation": "A script included with a `script` tag runs with the full rights of the page that includes it. Pages that handle passwords and reset tokens should load no third-party scripts at all."
+  }
+]

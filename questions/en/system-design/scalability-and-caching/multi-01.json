@@ -1,0 +1,234 @@
+[
+  {
+    "id": 1,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "Ngozi's shop runs one PostgreSQL primary. About 95% of its queries read product details, which change a few times a day. Which of these changes reduce the number of queries that reach the primary?",
+    "options": [
+      "Let a CDN serve the product pages, refreshing each page every few minutes",
+      "Send product reads to read replicas",
+      "Raise the application's connection pool from 50 to 500 connections",
+      "Keep product details in an in-memory cache and query the database only on a miss",
+      "Add a second application server behind the load balancer"
+    ],
+    "answer": [
+      0,
+      1,
+      3
+    ],
+    "explanation": "A cache, replicas and a CDN each answer reads somewhere other than the primary. A larger pool or one more application server sends the same queries, only over more connections."
+  },
+  {
+    "id": 2,
+    "kind": "multi",
+    "difficulty": 3,
+    "text": "Which statements about cache write strategies are true?",
+    "options": [
+      "With read-through, the application code itself queries the database on a miss",
+      "Write-behind confirms a write more slowly than write-through, because it waits for the database",
+      "With cache-aside, the first read of a key after it is evicted goes to the database",
+      "With write-through, a write is confirmed only after the cache and the database both hold it",
+      "With write-behind, a confirmed write can be lost if the cache node fails before it flushes to the database"
+    ],
+    "answer": [
+      2,
+      3,
+      4
+    ],
+    "explanation": "Write-through writes both places before confirming; write-behind confirms after the cache alone and writes the database later, which is faster but can lose data. In read-through the cache layer, not the application, loads a missing key."
+  },
+  {
+    "id": 3,
+    "kind": "multi",
+    "difficulty": 1,
+    "text": "Which of these are real benefits of serving a site's static files through a CDN?",
+    "options": [
+      "Every user sees a changed file the instant it changes at the origin",
+      "The origin answers fewer requests",
+      "A sudden crowd asking for the same cached files is served mostly by the edge servers",
+      "Users far from the origin get the files from a server nearer to them",
+      "Writes to the site's database become faster"
+    ],
+    "answer": [
+      1,
+      2,
+      3
+    ],
+    "explanation": "A CDN keeps copies close to users and answers from them, which cuts delay and takes requests off the origin. A cached copy can be out of date until it expires or is purged, and a CDN does nothing for database writes."
+  },
+  {
+    "id": 4,
+    "kind": "multi",
+    "difficulty": 3,
+    "text": "A cache cluster grows from 4 nodes to 5. Assume the keys' hashes are spread evenly. Which statements are true?",
+    "options": [
+      "Giving each node many virtual positions on the ring evens out the share each node holds",
+      "With consistent hashing, every key that moves goes to the new node",
+      "If keys are placed by `hash mod N`, about 80% of the keys change node",
+      "With consistent hashing, about one key in five changes node",
+      "If keys are placed by `hash mod N`, only the keys of one old node change node",
+      "With consistent hashing, no key changes node when a node is added"
+    ],
+    "answer": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "explanation": "`hash mod 4` and `hash mod 5` agree only when the hash mod 20 is 0, 1, 2 or 3, so 4 keys in 20 stay and 80% move, from every old node. On a ring the new node takes only the keys that now fall to it, about one fifth, and virtual nodes smooth the shares."
+  },
+  {
+    "id": 5,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "Mateus's service uses cache-aside for user profiles. When a profile is updated in the database, which of these keep the cache from serving the old profile for ever?",
+    "options": [
+      "Give every cache entry a time to live",
+      "Delete the profile's cache key after the database write commits",
+      "Add more memory to the cache servers",
+      "Listen to the database's change stream and delete the key of each changed row",
+      "Write to the database only, with cache entries that never expire"
+    ],
+    "answer": [
+      0,
+      1,
+      3
+    ],
+    "explanation": "Deleting the key, whether from the application or from the change stream, forces the next read to reload it, and a time to live puts a limit on how long an old entry can last. More memory only lets old entries stay longer."
+  },
+  {
+    "id": 6,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "A site is built like this: one DNS name points at a single load balancer machine; behind it run four identical stateless application servers; they share a cache cluster of three nodes, each with a replica that takes over automatically; all data is in one database server with no standby. Which of these are single points of failure?",
+    "options": [
+      "Any one of the application servers",
+      "The database server",
+      "Any one of the cache nodes",
+      "The load balancer"
+    ],
+    "answer": [
+      1,
+      3
+    ],
+    "explanation": "There is only one load balancer and only one database server, so losing either stops the site. Three other application servers and a replica of each cache node cover the loss of one of those."
+  },
+  {
+    "id": 7,
+    "kind": "multi",
+    "difficulty": 1,
+    "text": "Which of these HTTP response headers tell a browser or proxy how long it may reuse a response, or help it check whether its stored copy is still good?",
+    "options": [
+      "`Cache-Control`",
+      "`Expires`",
+      "`Content-Length`",
+      "`Server`",
+      "`ETag`",
+      "`Last-Modified`"
+    ],
+    "answer": [
+      0,
+      1,
+      4,
+      5
+    ],
+    "explanation": "`Cache-Control` and `Expires` set how long a copy stays fresh; `ETag` and `Last-Modified` let the client ask whether its copy has changed. `Content-Length` gives the size of the body and `Server` names the software."
+  },
+  {
+    "id": 8,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "Which statements about how a load balancer chooses a server are true?",
+    "options": [
+      "Weighted round robin with weights 3 and 1 sends three quarters of the requests to the first server",
+      "Round robin hands requests to the servers in turn, whatever their current load",
+      "Round robin gives every server equal CPU load even when some requests cost far more than others",
+      "Hashing the client's IP address keeps one client on one server while the set of servers stays the same",
+      "Least connections picks the server with the fewest open connections"
+    ],
+    "answer": [
+      0,
+      1,
+      3,
+      4
+    ],
+    "explanation": "Round robin counts requests, not their cost, so equal turns do not mean equal load. With weights 3 and 1 the first server gets 3 of every 4 requests."
+  },
+  {
+    "id": 9,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "A CDN keys its stored pages by URL and honours the `Vary` response header. The origin returns `/home` in the language named by the request's `Accept-Language` header and sends no `Vary`, so some visitors get a stored page in the wrong language. Which changes fix this?",
+    "options": [
+      "Configure the CDN to include the `Accept-Language` header in its cache key",
+      "Add `Cache-Control: public` and change nothing else",
+      "Put the language in the URL, as in `/en/home` and `/fr/home`",
+      "Lengthen the page's time to live at the CDN",
+      "Send `Vary: Accept-Language` with the page"
+    ],
+    "answer": [
+      0,
+      2,
+      4
+    ],
+    "explanation": "The stored copy must be keyed by everything the answer depends on: `Vary`, a cache key that includes the header, or a URL per language all do that. A longer lifetime or `public` leaves one copy for all languages."
+  },
+  {
+    "id": 10,
+    "kind": "multi",
+    "difficulty": 3,
+    "text": "A request passes through a load balancer (99.9% available), then either of two application servers (each 99% available; one is enough), then a database (99.9% available). Failures are independent. Which statements are true?",
+    "options": [
+      "The chain can never be more available than its load balancer",
+      "The pair of application servers is 99.99% available",
+      "The whole chain is about 99.79% available",
+      "With only one application server the chain would be about 98.8% available",
+      "Adding a third application server lifts the whole chain above 99.9%"
+    ],
+    "answer": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "explanation": "The pair fails only when both fail: $1 - 0.01^2 = 0.9999$. The chain is $0.999 \\times 0.9999 \\times 0.999 \\approx 0.9979$, or $0.999 \\times 0.99 \\times 0.999 \\approx 0.988$ with one server; the load balancer and database alone cap it at about 99.8%, whatever is added in the middle."
+  },
+  {
+    "id": 11,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "At start-up a service loads its 20,000 most popular keys into a cache, all with a time to live of exactly one hour. An hour later they all expire in the same second and the database is flooded with misses. Which changes reduce that flood?",
+    "options": [
+      "Give every key a time to live of exactly ten minutes instead",
+      "Let only one request per key rebuild the entry while the others wait for it",
+      "Double the number of application servers, so that more requests can miss at once",
+      "Refresh popular keys in the background shortly before they expire",
+      "Add a random extra few minutes to each key's time to live"
+    ],
+    "answer": [
+      1,
+      3,
+      4
+    ],
+    "explanation": "Random spread stops the keys expiring together, one rebuild per key caps the queries, and early refresh avoids the miss altogether. A shorter but still identical time to live only makes the same flood come more often."
+  },
+  {
+    "id": 12,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "An LRU cache holds at most 3 pages. Reading a page that is present and storing a page both count as using it; reading a page that is absent changes nothing. The steps are: store `home`, store `cart`, store `help`, read `home`, store `news`, read `cart`, store `faq`. Which pages are in the cache at the end?",
+    "options": [
+      "`cart`",
+      "`faq`",
+      "`news`",
+      "`home`",
+      "`help`"
+    ],
+    "answer": [
+      1,
+      2,
+      3
+    ],
+    "explanation": "After reading `home` the least recently used page is `cart`, so storing `news` evicts it and the later read of `cart` misses. Storing `faq` then evicts `help`, leaving `home`, `news` and `faq`."
+  }
+]

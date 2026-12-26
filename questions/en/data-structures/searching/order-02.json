@@ -1,0 +1,122 @@
+[
+  {
+    "id": 1,
+    "kind": "order",
+    "difficulty": 3,
+    "text": "A sorted array has been rotated, and this program looks for its smallest value. Put the numbers in the order it prints them.\n```python\na = [31, 38, 44, 52, 60, 67, 73, 5, 12, 19, 25]\nstart, end = 0, len(a) - 1\nwhile start < end:\n    m = (start + end) // 2\n    print(a[m])\n    if a[m] > a[end]:\n        start = m + 1\n    else:\n        end = m\n```",
+    "options": [
+      "67",
+      "12",
+      "5",
+      "73"
+    ],
+    "explanation": "Index 5 holds 67, which is above the last value 25, so the smallest value lies to its right. Index 8 holds 12 and index 7 holds 5, each no larger than the value at the end of the range, so the range shrinks to 6 to 7. Index 6 holds 73, larger than 5, which leaves index 7."
+  },
+  {
+    "id": 2,
+    "kind": "order",
+    "difficulty": 2,
+    "text": "This program is an exponential search followed by a binary search. Put the numbers in the order it prints them.\n```python\na = [3, 7, 12, 16, 21, 25, 30, 34, 39, 43, 48, 52, 57, 61, 66, 70]\nx = 43\nbound = 1\nwhile bound < len(a) and a[bound] < x:\n    print(a[bound])\n    bound *= 2\nleft, right = bound // 2, min(bound, len(a) - 1)\nwhile left <= right:\n    mid = (left + right) // 2\n    print(a[mid])\n    if a[mid] == x:\n        break\n    if a[mid] < x:\n        left = mid + 1\n    else:\n        right = mid - 1\n```",
+    "options": [
+      "7",
+      "12",
+      "21",
+      "39",
+      "52",
+      "43"
+    ],
+    "explanation": "The first loop looks at indices 1, 2, 4 and 8 (values 7, 12, 21, 39), all below 43, and stops when the bound reaches 16. The binary search on indices 8 to 15 then examines index 11 (52) and index 9 (43)."
+  },
+  {
+    "id": 3,
+    "kind": "order",
+    "difficulty": 1,
+    "text": "Binary search looks for 52 in the sorted array 3, 8, 12, 17, 21, 26, 30, 35, 41, 46, 52, 57, 63, 68, 74. It keeps two indices, starting at 0 and 14, and each time examines the value at the floor of their average. Put the values it examines in order.",
+    "options": [
+      "35",
+      "57",
+      "46",
+      "52"
+    ],
+    "explanation": "The middle of indices 0 to 14 is index 7, holding 35, which is too small. The middle of 8 to 14 is index 11 (57, too big), the middle of 8 to 10 is index 9 (46, too small), and only index 10, holding 52, is left."
+  },
+  {
+    "id": 4,
+    "kind": "order",
+    "difficulty": 2,
+    "text": "The values in this array rise to a single peak and then fall, and the program homes in on the peak. Put the numbers in the order it prints them.\n```python\nh = [4, 9, 15, 22, 30, 41, 37, 26, 18, 7]\nleft, right = 0, len(h) - 1\nwhile left < right:\n    mid = (left + right) // 2\n    print(h[mid])\n    if h[mid] < h[mid + 1]:\n        left = mid + 1\n    else:\n        right = mid\n```",
+    "options": [
+      "30",
+      "26",
+      "37",
+      "41"
+    ],
+    "explanation": "At index 4 the value 30 is followed by a larger one, so the peak is to the right. At index 7 (26) and index 6 (37) the next value is smaller, so the right end moves down to 6. Index 5 holds 41, which is followed by 37, and the range closes on the peak."
+  },
+  {
+    "id": 5,
+    "kind": "order",
+    "difficulty": 2,
+    "text": "A binary search for 40 runs on the sorted array 4, 9, 15, 20, 28, 33, 39, 45, 51, 58, 64, 70, whose indices are 0 to 11. The search range starts as low = 0, high = 11; the middle index is the floor of (low + high) / 2; and the search stops when low passes high. Put the ranges that are examined in order.",
+    "options": [
+      "low = 0, high = 11",
+      "low = 6, high = 11",
+      "low = 6, high = 7",
+      "low = 7, high = 7"
+    ],
+    "explanation": "Index 5 holds 33, which is below 40, so low becomes 6. Index 8 holds 51, so high becomes 7. Index 6 holds 39, so low becomes 7. Index 7 holds 45, so high becomes 6, low has passed high, and 40 is reported missing."
+  },
+  {
+    "id": 6,
+    "kind": "order",
+    "difficulty": 1,
+    "text": "A hash table has 11 slots numbered 0 to 10 and uses $h(k) = k \\bmod 11$ with linear probing. Slots 9, 10, 0 and 1 are already occupied. Put the slots in the order they are examined when the key 53 is inserted, ending with the slot where it is stored.",
+    "options": [
+      "9",
+      "10",
+      "0",
+      "1",
+      "2"
+    ],
+    "explanation": "53 mod 11 = 9, so the search starts at slot 9. Linear probing moves one slot at a time and wraps round from slot 10 to slot 0, so it passes 10, 0 and 1 and stores the key in slot 2, the first empty one."
+  },
+  {
+    "id": 7,
+    "kind": "order",
+    "difficulty": 2,
+    "text": "Builds 1 to 20 of a program were made in order. Every build from some point onward contains a bug, and build 7 is the first bad one. A bisection keeps low = 1 and high = 20 and tests the build numbered floor((low + high) / 2); if that build is bad it sets high to it, and if it is good it sets low to one more than it, stopping when low equals high. Put the builds it tests in order.",
+    "options": [
+      "10",
+      "5",
+      "8",
+      "7",
+      "6"
+    ],
+    "explanation": "Build 10 is bad, so high = 10; build 5 is good, so low = 6; build 8 is bad, so high = 8; build 7 is bad, so high = 7; build 6 is good, so low = 7, which now equals high."
+  },
+  {
+    "id": 8,
+    "kind": "order",
+    "difficulty": 2,
+    "text": "The array 95, 88, 80, 71, 66, 59, 50, 43, 37, 28, 20, 14, 6 is sorted in FALLING order. A binary search adapted to this looks for 37: it takes the middle index as the floor of (low + high) / 2 and moves to the right-hand part when the middle value is larger than the target. Put the values it compares with 37 in order.",
+    "options": [
+      "50",
+      "28",
+      "43",
+      "37"
+    ],
+    "explanation": "The middle of indices 0 to 12 is index 6 (50, larger than 37, so go right). The middle of 7 to 12 is index 9 (28, smaller, so go left), the middle of 7 to 8 is index 7 (43, larger, so go right), and index 8 holds 37."
+  },
+  {
+    "id": 9,
+    "kind": "order",
+    "difficulty": 3,
+    "text": "Interpolation search looks for $x = 131$ in the sorted array 4, 77, 122, 131, 178, 188, 199, 210, 221, 232 (indices 0 to 9). With the current range running from index $lo$ to index $hi$, it probes index $lo + \\lfloor (x - a[lo])(hi - lo) / (a[hi] - a[lo]) \\rfloor$ and then narrows the range as binary search does. Put the values it probes in order.",
+    "options": [
+      "188",
+      "122",
+      "131"
+    ],
+    "explanation": "The first probe is index $\\lfloor 127 \\times 9 / 228 \\rfloor = 5$, holding 188, which is too big, so the range becomes 0 to 4. The next is index $\\lfloor 127 \\times 4 / 174 \\rfloor = 2$, holding 122, which is too small, so the range becomes 3 to 4, and the probe $3 + 0 = 3$ finds 131."
+  }
+]

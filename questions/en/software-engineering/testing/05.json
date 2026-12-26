@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A test run prints this:\n```\n>       assert apply_discount(200, 10) == 180\nE       assert 190 == 180\n```\nWhat does it show?",
+    "options": [
+      "The call raised an exception before it could return",
+      "The call returned 190, and the test expected 180",
+      "The test file has a syntax error on that line",
+      "The call returned 180, and the test expected 190"
+    ],
+    "answer": 1,
+    "explanation": "The second line repeats the comparison with the call replaced by its value: the left side, 190, is what `apply_discount(200, 10)` returned, and 180 is the expected value written in the test."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "```java\nString a = new String(\"ok\");\nString b = new String(\"ok\");\nassertTrue(a.equals(b));   // check 1\nassertTrue(a == b);        // check 2\n```\nWhat happens when these two JUnit checks run?",
+    "options": [
+      "Both checks fail, because strings made with `new` are never equal",
+      "Check 1 passes and check 2 fails, because `==` compares references, not contents",
+      "Check 1 fails and check 2 passes",
+      "Both checks pass, because the two strings hold the same text"
+    ],
+    "answer": 1,
+    "explanation": "`equals` compares the characters, which match. `new String` creates two separate objects, and `==` on objects asks whether they are the same object, which they are not."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Which check belongs in a smoke suite?",
+    "options": [
+      "An invoice dated on a leap day is numbered correctly",
+      "The site still answers within a second with 10,000 users at once",
+      "Every boundary of the discount rule gives the right price",
+      "The service starts and its health page answers"
+    ],
+    "answer": 3,
+    "explanation": "A smoke suite holds a few fast checks of the most basic functions, enough to say whether the build is worth testing further. Detailed rules, heavy load and rare cases belong to other suites."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "```python\ndef test_withdraw():\n    account = Account(balance=100)\n    account.withdraw(30)\n    assert account.balance == 70\n```\nIn the arrange, act, assert pattern, which line is the \"act\" step?",
+    "options": [
+      "`account = Account(balance=100)`",
+      "`def test_withdraw():`",
+      "`assert account.balance == 70`",
+      "`account.withdraw(30)`"
+    ],
+    "answer": 3,
+    "explanation": "Creating the account arranges the starting state, the call to `withdraw` is the action being tested, and the last line asserts the outcome."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Which order of steps is one turn of the test-driven development cycle?",
+    "options": [
+      "Write the code, write a test that passes, then tidy the code",
+      "Write a failing test, write just enough code to pass it, then tidy the code",
+      "Write every test for the feature, then all of the code, then tidy",
+      "Tidy the code, write a failing test, then write the code"
+    ],
+    "answer": 1,
+    "explanation": "The cycle is often called red, green, refactor: a failing test first, then the least code that makes it pass, then a clean-up with the tests still passing."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this print?\n```python\nfrom unittest.mock import Mock\n\nclock = Mock()\nclock.now.side_effect = [10, 25, 31]\nstart = clock.now()\nend = clock.now()\nprint(end - start, clock.now.call_count)\n```",
+    "options": [
+      "`21 2`",
+      "`15 3`",
+      "`15 2`",
+      "`0 2`"
+    ],
+    "answer": 2,
+    "explanation": "A list given as `side_effect` is handed out one value per call: 10, then 25. So the difference is 25 - 10 = 15, and `now` has been called twice."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "In the test pyramid, which kind of test should a project have the most of?",
+    "options": [
+      "Unit tests",
+      "Manual exploratory tests",
+      "Integration tests",
+      "End-to-end tests"
+    ],
+    "answer": 0,
+    "explanation": "Unit tests form the wide base of the pyramid: they are the fastest and cheapest to run, so a project can afford many of them."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "```python\ndef sign(n):\n    return \"negative\" if n < 0 else \"not negative\"\n```\nThe only test is `assert sign(5) == \"not negative\"`. What does a tool that measures line coverage report for this function?",
+    "options": [
+      "0%, because a function with a one-line body cannot be measured",
+      "50%, because one of the two results was never produced",
+      "100%, although the `\"negative\"` result was never produced",
+      "100%, which proves that both results are correct"
+    ],
+    "answer": 2,
+    "explanation": "The single line of the body ran, so every line counts as covered. Both outcomes share that line, so line coverage cannot see that one of them was never tried; branch coverage can."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Why does boundary value analysis put tests at the edges of a valid range rather than in its middle?",
+    "options": [
+      "Mistakes such as writing `<` where `<=` was meant only show at the edges",
+      "Edge values always raise statement coverage the most",
+      "Values at the edges make a test run faster",
+      "Values in the middle belong to a different partition"
+    ],
+    "answer": 0,
+    "explanation": "A wrong comparison operator or an off-by-one limit gives the right answer everywhere except at, or next to, the boundary. Tests in the middle of the range cannot tell the two versions apart."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Hana is doing test-driven development. Her only test is `assert add(2, 3) == 5`, and she makes it pass with `return 5`. What does the practice tell her to do next?",
+    "options": [
+      "Write another failing test, such as `add(1, 1) == 2`, that forces a general solution",
+      "Delete the test, since a constant can pass it",
+      "Stop: the test is green, so `add` is finished",
+      "Change the test so that it expects 5 for every input"
+    ],
+    "answer": 0,
+    "explanation": "Passing with the simplest code is allowed, and the next failing test then shows that a constant is not enough. Each new example pushes the code towards the general rule."
+  }
+]

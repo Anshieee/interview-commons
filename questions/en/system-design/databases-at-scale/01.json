@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Compared with eventual consistency, what does strong consistency across replicas usually cost?",
+    "options": [
+      "Lost writes whenever two clients update the same key",
+      "Stale reads for a short time after each write",
+      "Higher latency, and refused requests when replicas cannot reach each other",
+      "More disk space, because every replica keeps two copies of each row"
+    ],
+    "answer": 2,
+    "explanation": "To give every reader the latest value, replicas must coordinate before answering, which adds round trips. If they cannot reach each other, they have to refuse requests instead of risking a wrong answer."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Kenji uploads a new profile photo. The write goes to the leader and is acknowledged. He reloads the page 200 ms later, and the read is served by a follower that is 2 seconds behind the leader. What does he see?",
+    "options": [
+      "An error, because the follower detects that it is behind",
+      "A broken image, because only half of the change has arrived",
+      "His new photo, because the leader acknowledged the write",
+      "His old photo, because the follower has not applied the change yet"
+    ],
+    "answer": 3,
+    "explanation": "The follower applies changes about 2 seconds late, so 200 ms after the write it still holds the old row. A follower serves whatever it has applied; it does not check with the leader on each read."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A web app gives read-your-writes by saving the time of the user's last write in a browser cookie and reading from the leader for 10 seconds after it. Pavel saves a note on his phone and opens it on his laptop 2 seconds later. Followers lag by up to 5 seconds. What can go wrong, and what fixes it?",
+    "options": [
+      "The laptop has no such cookie and may read a stale follower; keep the last-write time on the server, per user",
+      "The phone's cookie expires too early; lengthen the leader window to 60 seconds",
+      "The two devices cause a write conflict; switch the store to last-write-wins",
+      "The laptop reads the leader and overloads it; shorten the leader window to 1 second"
+    ],
+    "answer": 0,
+    "explanation": "The cookie lives only in the phone's browser, so the laptop's request looks like one from a user who has not written, and it may go to a follower that is up to 5 seconds behind. Read-your-writes across devices needs the last-write marker stored centrally for the user."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A query reads `SELECT email FROM users WHERE username = ?`, and the table has an index on `(username, email)`. The database answers from the index alone, without visiting the table rows. What is such an index called for this query?",
+    "options": [
+      "A covering index",
+      "A clustered index",
+      "A hash index",
+      "A partial index"
+    ],
+    "answer": 0,
+    "explanation": "An index covers a query when it contains every column the query needs, so the lookup never has to fetch the row itself. Here the index holds both the filter column and the selected column."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Which feature is the best candidate for staying available during a partition and accepting briefly inconsistent data?",
+    "options": [
+      "Moving money between two accounts in a ledger",
+      "Assigning a seat that no two passengers may share",
+      "The number of likes shown under a post",
+      "Granting a lock that only one worker may hold"
+    ],
+    "answer": 2,
+    "explanation": "A like count that is a few seconds out of date harms nobody and can be reconciled later. The other three need a single agreed answer: a double-booked seat, a half-applied transfer or two lock holders are real errors."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A database replicates asynchronously. The leader acknowledges a write to the client and crashes before sending it to any follower. A follower is then promoted to leader. What happens to that write?",
+    "options": [
+      "It is held back until the old leader's clock catches up",
+      "It is replayed from the promoted follower's own log",
+      "It is missing from the new leader, although the client was told it succeeded",
+      "It is sent again automatically by the client's driver"
+    ],
+    "answer": 2,
+    "explanation": "With asynchronous replication the leader does not wait for followers, so the write existed only on the crashed node. The promoted follower never received it, so an acknowledged write is lost."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A cluster uses consistent hashing with many virtual nodes per server. It grows from 9 servers to 10. About what share of the keys moves?",
+    "options": [
+      "About 90%",
+      "About 50%",
+      "About 1%",
+      "About 10%"
+    ],
+    "answer": 3,
+    "explanation": "With consistent hashing only the keys taken over by the new server move. It ends up owning about 1/10 of the ring, so about 10% of the keys move and the rest stay where they are."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "What is denormalisation?",
+    "options": [
+      "Splitting a table so that each fact is stored exactly once",
+      "Deliberately storing redundant or precomputed data to make reads cheaper",
+      "Removing indexes that no query uses any longer",
+      "Encrypting the columns that hold personal data"
+    ],
+    "answer": 1,
+    "explanation": "Denormalising copies data, or stores results worked out in advance, so that reads avoid joins and aggregation. The price is that every copy must be kept correct when the original changes. Storing each fact once is normalisation."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Sofia wants to move some read traffic from the leader to a follower that is usually a few seconds behind. Which read is the safest to move?",
+    "options": [
+      "A nightly report totalling last month's sales",
+      "The balance check made just before approving a withdrawal",
+      "The confirmation page shown right after a customer places an order",
+      "The check that a username is still free during sign-up"
+    ],
+    "answer": 0,
+    "explanation": "Last month's sales do not change in the last few seconds, so a slightly stale follower gives the same report. The other three reads depend on the most recent writes and can go wrong on stale data."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Wanjiru's client code creates a fresh random idempotency key for every attempt, including each retry of the same payment. What is the effect?",
+    "options": [
+      "Nothing changes, since the key is used only for logging",
+      "The server treats each retry as a new payment, so duplicates remain possible",
+      "The server detects the retries anyway by comparing the amounts",
+      "The retries are rejected, because a key may be used only once"
+    ],
+    "answer": 1,
+    "explanation": "The server recognises a retry only by seeing the same key again. The key must be created once per logical operation and reused on every retry of it; a new key each time tells the server these are different payments."
+  }
+]

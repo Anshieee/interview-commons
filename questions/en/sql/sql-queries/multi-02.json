@@ -1,0 +1,189 @@
+[
+  {
+    "id": 1,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "Table `clerk(id, name, branch, pay)` has `id` as its primary key, and several clerks can share a branch. Which of these queries are valid in standard SQL?",
+    "options": [
+      "`SELECT branch FROM clerk WHERE COUNT(*) > 1 GROUP BY branch`",
+      "`SELECT branch, COUNT(*) FROM clerk GROUP BY branch HAVING COUNT(*) > 1`",
+      "`SELECT branch, MAX(pay) FROM clerk GROUP BY branch ORDER BY MAX(pay) DESC`",
+      "`SELECT branch, AVG(pay) FROM clerk WHERE pay > 30 GROUP BY branch`",
+      "`SELECT branch, name, COUNT(*) FROM clerk GROUP BY branch`",
+      "`SELECT name, pay FROM clerk WHERE pay = MAX(pay)`"
+    ],
+    "answer": [
+      1,
+      2,
+      3
+    ],
+    "explanation": "An aggregate may appear in the SELECT list, HAVING and ORDER BY, but never in WHERE, which is applied to single rows before any grouping. A grouped query may also select only the grouping columns and aggregates, so `name` beside `GROUP BY branch` is rejected."
+  },
+  {
+    "id": 2,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "The table `crew` holds these rows. Hana and Bruno are paid the same.\n| id | name | team | pay |\n| --- | --- | --- | --- |\n| 1 | Hana | Web | 70 |\n| 2 | Bruno | Web | 70 |\n| 3 | Zainab | Data | 64 |\n| 4 | Erik | Data | 58 |\n| 5 | Priya | Web | 66 |\n| 6 | Tomas | Core | 81 |\nLook at this query.\n```sql\nSELECT name FROM crew c\nWHERE pay = (SELECT MAX(pay) FROM crew d WHERE d.team = c.team)\n```\nWhich of these queries return exactly the same rows as it on this data? The order of the rows does not matter.",
+    "options": [
+      "`SELECT c.name FROM crew c JOIN (SELECT team, MAX(pay) AS top FROM crew GROUP BY team) AS m ON m.team = c.team AND m.top = c.pay`",
+      "`SELECT name FROM (SELECT name, RANK() OVER (PARTITION BY team ORDER BY pay DESC) AS r FROM crew) AS t WHERE r = 1`",
+      "`SELECT name FROM crew c WHERE NOT EXISTS (SELECT 1 FROM crew d WHERE d.team = c.team AND d.pay > c.pay)`",
+      "`SELECT name FROM crew WHERE pay = (SELECT MAX(pay) FROM crew)`",
+      "`SELECT name FROM (SELECT name, ROW_NUMBER() OVER (PARTITION BY team ORDER BY pay DESC) AS r FROM crew) AS t WHERE r = 1`"
+    ],
+    "answer": [
+      0,
+      1,
+      2
+    ],
+    "explanation": "The query returns everyone on the top pay of their own team: Hana, Bruno, Zainab and Tomas. Joining to each team's maximum, taking RANK 1, and asking that nobody in the team earns more all keep both tied rows. ROW_NUMBER gives only one of Hana and Bruno the number 1, and the maximum over the whole table keeps only Tomas."
+  },
+  {
+    "id": 3,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "The table `part` holds these rows.\n| id | bin | qty |\n| --- | --- | --- |\n| 1 | A | 12 |\n| 2 | B | 7 |\n| 3 | A | 3 |\n| 4 | C | 9 |\n| 5 | B | 4 |\nThese two statements are then run, in this order.\n```sql\nUPDATE part SET qty = qty + 5 WHERE bin = 'A';\nDELETE FROM part WHERE qty < 8;\n```\nWhich of these statements are true afterwards?",
+    "options": [
+      "No row with bin B is left",
+      "Part 3 is still in the table",
+      "`SELECT SUM(qty) FROM part` now returns 34",
+      "Part 3 was deleted, because its qty started below 8",
+      "Part 4 now has qty 14",
+      "Three rows are left in the table"
+    ],
+    "answer": [
+      0,
+      1,
+      2,
+      5
+    ],
+    "explanation": "The UPDATE raises the bin A parts to 17 and 8 and leaves the others alone. The DELETE then removes the rows below 8, parts 2 and 5, both in bin B. Parts 1, 3 and 4 remain with $17 + 8 + 9 = 34$."
+  },
+  {
+    "id": 4,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "In the table `team`, `lead_id` is the `id` of the person's lead.\n| id | name | lead_id |\n| --- | --- | --- |\n| 1 | Ada | NULL |\n| 2 | Bao | 1 |\n| 3 | Carmen | 1 |\n| 4 | Dmitri | 2 |\n| 5 | Esi | 2 |\n| 6 | Farid | 4 |\nWhich statements about this query are true?\n```sql\nSELECT e.name AS member, b.name AS lead\nFROM team e\nJOIN team b ON e.lead_id = b.id\n```",
+    "options": [
+      "The query returns 5 rows",
+      "With LEFT JOIN in place of JOIN, the query would return 7 rows",
+      "Ada never appears in the `member` column",
+      "Bao appears three times in the `lead` column",
+      "Farid appears in the `lead` column"
+    ],
+    "answer": [
+      0,
+      2
+    ],
+    "explanation": "Each of the five people with a lead gives one row; Ada's `lead_id` is NULL, so she matches nobody and is left out as a member. Bao leads Dmitri and Esi, and nobody has Farid as lead. A LEFT JOIN would add only Ada's row, making 6."
+  },
+  {
+    "id": 5,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "The table `sale` holds these rows.\n| id | region | amount |\n| --- | --- | --- |\n| 1 | north | 40 |\n| 2 | south | 25 |\n| 3 | north | 35 |\n| 4 | east | 90 |\n| 5 | south | 30 |\n| 6 | west | 20 |\n| 7 | east | 15 |\n| 8 | north | 10 |\nWhich statements about the result of this query are true?\n```sql\nSELECT region, COUNT(*) AS n, SUM(amount) AS total\nFROM sale\nGROUP BY region\nHAVING SUM(amount) > 50\nORDER BY total DESC\n```",
+    "options": [
+      "south is removed by the HAVING clause",
+      "The result has 4 rows",
+      "The first row is for east",
+      "The row for west comes last",
+      "The row for north shows n = 3 and total = 85"
+    ],
+    "answer": [
+      2,
+      4
+    ],
+    "explanation": "The totals are east 105, north 85, south 55 and west 20. HAVING drops only west, and the three rows left are sorted from the largest total down: east, north, south."
+  },
+  {
+    "id": 6,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "The table `runner` holds these rows.\n| name | club | secs |\n| --- | --- | --- |\n| Idris | Hawks | 61 |\n| Paola | Owls | 58 |\n| Viktor | Hawks | 55 |\n| Lan | Owls | 52 |\n| Zoe | Finches | 64 |\n| Kai | Hawks | 67 |\nWhich statements about the result of `SELECT name FROM runner ORDER BY club, secs DESC` are true?",
+    "options": [
+      "Zoe is in the first row",
+      "Idris comes before Kai",
+      "Paola comes before Kai",
+      "Lan is in the last row",
+      "Viktor is in the first row"
+    ],
+    "answer": [
+      0,
+      3
+    ],
+    "explanation": "Rows are sorted by club from A to Z first (Finches, Hawks, Owls); DESC applies only to `secs`, inside each club. The order is Zoe, Kai, Idris, Viktor, Paola, Lan."
+  },
+  {
+    "id": 7,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "The seven rows of table `exam` have these values in the column `score`: 72, 45, NULL, 50, 38, NULL, 90. Which statements about the result of this query are true?\n```sql\nSELECT result, COUNT(*) AS n\nFROM (SELECT CASE WHEN score >= 50 THEN 'pass'\n                  WHEN score < 50 THEN 'fail'\n                  ELSE 'absent' END AS result\n      FROM exam) AS t\nGROUP BY result\n```",
+    "options": [
+      "The row for fail shows n = 4",
+      "The score of exactly 50 is counted as fail",
+      "The row for absent shows n = 2",
+      "The row for pass shows n = 3",
+      "The result has only two rows, because rows with a NULL score are dropped"
+    ],
+    "answer": [
+      2,
+      3
+    ],
+    "explanation": "72, 50 and 90 satisfy `score >= 50`, and 45 and 38 satisfy `score < 50`. For a NULL score both comparisons are unknown, so CASE falls through to ELSE and the two NULL rows are counted as absent: three rows, with counts 3, 2 and 2."
+  },
+  {
+    "id": 8,
+    "kind": "multi",
+    "difficulty": 1,
+    "text": "Column `kind` of table `asset` holds short words such as van, bike, car and boat, and no NULLs. Which of these conditions keep exactly the same rows as `WHERE kind IN ('van', 'bike')`, whatever the data?",
+    "options": [
+      "`WHERE kind BETWEEN 'bike' AND 'van'`",
+      "`WHERE kind = 'van' OR kind = 'bike'`",
+      "`WHERE NOT (kind <> 'van' AND kind <> 'bike')`",
+      "`WHERE kind = 'van' AND kind = 'bike'`"
+    ],
+    "answer": [
+      1,
+      2
+    ],
+    "explanation": "IN is a chain of equality tests joined by OR, and by De Morgan's rule that equals \"not (different from van and different from bike)\". No value equals both words at once, so AND keeps nothing, and BETWEEN also keeps every word that sorts between bike and van, such as car."
+  },
+  {
+    "id": 9,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "Table `p` has one column `x` with the five values 1, 2, 2, 3, 5. Table `q` has one column `x` with the four values 2, 3, 3, 4. Which of these statements are true?",
+    "options": [
+      "`SELECT x FROM p UNION ALL SELECT x FROM q` returns 9 rows",
+      "`SELECT x FROM q EXCEPT SELECT x FROM p` returns 2 rows",
+      "`SELECT x FROM p INTERSECT SELECT x FROM q` returns 2 rows",
+      "`SELECT x FROM p UNION SELECT x FROM q` returns 5 rows",
+      "`SELECT x FROM p EXCEPT SELECT x FROM q` returns 2 rows"
+    ],
+    "answer": [
+      0,
+      2,
+      3,
+      4
+    ],
+    "explanation": "UNION, INTERSECT and EXCEPT remove duplicates; UNION ALL does not. The union is 1, 2, 3, 4, 5 (5 rows), UNION ALL keeps all $5 + 4 = 9$ rows, the intersection is 2 and 3 (2 rows), `p` EXCEPT `q` is 1 and 5, and `q` EXCEPT `p` is only 4."
+  },
+  {
+    "id": 10,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "The tables `customer` and `orders` hold these rows.\nTable `customer`:\n| id | name |\n| --- | --- |\n| 1 | Sana |\n| 2 | Diego |\n| 3 | Mei |\n| 4 | Olu |\nTable `orders`:\n| id | cust_id | total |\n| --- | --- | --- |\n| 101 | 1 | 80 |\n| 102 | 1 | 150 |\n| 103 | 2 | 60 |\n| 104 | 3 | 220 |\n| 105 | 3 | 130 |\nWhich statements about the result of this query are true?\n```sql\nSELECT c.name, o.id\nFROM customer c\nLEFT JOIN orders o ON o.cust_id = c.id AND o.total > 100\n```",
+    "options": [
+      "Olu is missing from the result",
+      "Sana appears in two rows",
+      "If `o.total > 100` were moved out of ON into a WHERE clause, the result would have 3 rows",
+      "The result has 4 rows",
+      "Diego appears with NULL in the `id` column"
+    ],
+    "answer": [
+      2,
+      4
+    ],
+    "explanation": "A condition in ON only decides which orders match; every customer is still kept. Sana matches order 102, Mei matches 104 and 105, and Diego and Olu get one row each with NULL: 5 rows. In WHERE the same test would throw the NULL rows away, leaving the 3 matched rows."
+  }
+]

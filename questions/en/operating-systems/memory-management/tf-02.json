@@ -1,0 +1,58 @@
+[
+  {
+    "id": 1,
+    "kind": "tf",
+    "difficulty": 3,
+    "text": "Doubling the page size halves the number of page-table entries and also reduces internal fragmentation.",
+    "answer": false,
+    "explanation": "Larger pages do shrink the page table, but internal fragmentation grows: on average about half of the last page is wasted, and that half is now twice as large."
+  },
+  {
+    "id": 2,
+    "kind": "tf",
+    "difficulty": 1,
+    "text": "Two processes can use the same virtual address at the same time and still refer to different physical memory.",
+    "answer": true,
+    "explanation": "Each process has its own page table, so the same virtual page number can map to a different frame in each process."
+  },
+  {
+    "id": 3,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "Virtual memory lets one process use more address space than there is RAM, but the virtual memory of all processes together can never exceed the RAM.",
+    "answer": false,
+    "explanation": "The total can exceed the RAM as well. Pages that do not fit in physical memory are kept on disk and brought in when they are touched."
+  },
+  {
+    "id": 4,
+    "kind": "tf",
+    "difficulty": 1,
+    "text": "A page fault does not by itself mean the program has a bug: it also happens when a legal page is simply not in physical memory yet.",
+    "answer": true,
+    "explanation": "Under demand paging, pages are loaded on first use. The fault lets the kernel bring the page in and restart the instruction, and the program never notices."
+  },
+  {
+    "id": 5,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "A two-level page table saves memory because second-level tables need not exist for parts of the address space that the process does not use.",
+    "answer": true,
+    "explanation": "Most of a large address space is unused. The top-level entry for an unused region is simply marked invalid, and no second-level table is allocated for it."
+  },
+  {
+    "id": 6,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "A page that has not been modified since it was read from disk must still be written back to disk before its frame can be reused.",
+    "answer": false,
+    "explanation": "An unmodified page already has an identical copy on disk, so its frame can be reused at once. The dirty bit tells the kernel which pages have to be written out first."
+  },
+  {
+    "id": 7,
+    "kind": "tf",
+    "difficulty": 1,
+    "text": "With copy-on-write, a parent and child share the same physical pages after `fork()` until one of them writes to a page.",
+    "answer": true,
+    "explanation": "The shared pages are marked read-only. The first write to a page faults, and the kernel then gives the writer a private copy of that one page."
+  }
+]

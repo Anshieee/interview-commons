@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A divide-and-conquer routine splits its input in half, recurses on both halves, and then sorts while combining: $T(n) = 2T(n/2) + n \\log n$. What is its time complexity?",
+    "options": [
+      "$O(n^2)$",
+      "$O(n \\log^2 n)$",
+      "$O(n \\log \\log n)$",
+      "$O(n \\log n)$"
+    ],
+    "answer": 1,
+    "explanation": "Level k of the recursion tree costs about $n \\log(n/2^k)$. Adding this over the $\\log n$ levels gives about $\\frac{1}{2} n \\log^2 n$, which is $O(n \\log^2 n)$."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A function performs exactly $4n^3 + 200n^2 + 9000$ basic steps on an input of size n. Which is the tightest Big-O bound on its running time?",
+    "options": [
+      "$O(n^2)$",
+      "$O(4^n)$",
+      "$O(n^5)$",
+      "$O(n^3)$"
+    ],
+    "answer": 3,
+    "explanation": "For large n the $n^3$ term outgrows the other two, and constant factors such as 4 are dropped, leaving $O(n^3)$."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "An unbalanced divide-and-conquer routine splits its input into one third and two thirds, recurses on both parts and does linear work: $T(n) = T(n/3) + T(2n/3) + n$. What is its time complexity?",
+    "options": [
+      "$O(n)$",
+      "$O(n^{1.5})$",
+      "$O(n^2)$",
+      "$O(n \\log n)$"
+    ],
+    "answer": 3,
+    "explanation": "The pieces on any level of the recursion tree add up to at most n, and the longest branch shrinks by a factor of 2/3 per step, so there are about $\\log_{3/2} n$ levels: $O(n \\log n)$."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "To place the n-th item, a routine first handles the other n - 1 items recursively and then does one binary search among them: $T(n) = T(n - 1) + \\log n$. What is its time complexity?",
+    "options": [
+      "$O(n)$",
+      "$O(n^2)$",
+      "$O(n \\log n)$",
+      "$O(\\log n)$"
+    ],
+    "answer": 2,
+    "explanation": "Unrolling gives $\\log 1 + \\log 2 + \\dots + \\log n = \\log(n!)$, which grows like $n \\log n$."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "For each `i` the while loop below keeps halving a copy of it. What is printed?\n```python\ncount = 0\nfor i in range(1, 16):\n    j = i\n    while j > 0:\n        j //= 2\n        count += 1\nprint(count)\n```",
+    "options": [
+      "49",
+      "45",
+      "64",
+      "60"
+    ],
+    "answer": 0,
+    "explanation": "The while loop runs once for every binary digit of i: 1 time for i = 1, 2 times for 2 and 3, 3 times for 4 to 7 and 4 times for 8 to 15. That is 1 + 4 + 12 + 32 = 49."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "The inner loop below steps through the multiples of `i`. What is printed?\n```python\ncount = 0\nfor i in range(1, 21):\n    for j in range(i, 21, i):\n        count += 1\nprint(count)\n```",
+    "options": [
+      "66",
+      "210",
+      "60",
+      "400"
+    ],
+    "answer": 0,
+    "explanation": "For each i the inner loop visits the 20 // i multiples of i up to 20: 20 + 10 + 6 + 5 + 4 + 3 + 2 + 2 + 2 + 2, plus 1 for each i from 11 to 20, which is 56 + 10 = 66."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "The straightforward block method for multiplying two n by n matrices makes eight recursive calls on blocks of half the side and adds blocks in $n^2$ time: $T(n) = 8T(n/2) + n^2$. What does this recurrence solve to?",
+    "options": [
+      "$O(n^3)$",
+      "$O(n^2 \\log n)$",
+      "$O(n^8)$",
+      "$O(n^2)$"
+    ],
+    "answer": 0,
+    "explanation": "$n^{\\log_2 8} = n^3$ grows faster than the $n^2$ of extra work, so the leaves of the recursion tree dominate and the total is $O(n^3)$."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A dynamic array starts empty with capacity 1. Whenever an append finds it full, it doubles its capacity and copies every existing element into the new storage. Seventeen elements are appended one by one. How many element copies are made altogether?",
+    "options": [
+      "17",
+      "31",
+      "136",
+      "16"
+    ],
+    "answer": 1,
+    "explanation": "A copy happens when the array is full at sizes 1, 2, 4, 8 and 16: 1 + 2 + 4 + 8 + 16 = 31 copies. That is under 2 per append, which is why appending is O(1) on average."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A multiplication routine makes three recursive calls on inputs of half the size and does a linear amount of extra work, so $T(n) = 3T(n/2) + n$. What is its time complexity?",
+    "options": [
+      "$O(n \\log n)$",
+      "$O(n^{\\log_2 3})$, about $n^{1.58}$",
+      "$O(n^2)$",
+      "$O(n^{\\log_3 2})$, about $n^{0.63}$"
+    ],
+    "answer": 1,
+    "explanation": "The work triples each time the size halves, so the bottom level of the recursion tree dominates: it has $3^{\\log_2 n} = n^{\\log_2 3}$ calls."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "What is printed by this program?\n```python\ncount = 0\nfor a in range(30):\n    count += 1\nfor b in range(45):\n    count += 1\nprint(count)\n```",
+    "options": [
+      "45",
+      "75",
+      "74",
+      "1350"
+    ],
+    "answer": 1,
+    "explanation": "The loops run one after the other, not one inside the other, so their counts add: 30 + 45 = 75."
+  }
+]

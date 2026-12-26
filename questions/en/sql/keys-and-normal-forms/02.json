@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "In an Exam_Hall table, hall_no alone is unique for every row. The set {hall_no, capacity} also identifies each row. What is {hall_no, capacity}?",
+    "options": [
+      "A super key but not a candidate key",
+      "A composite primary key",
+      "A foreign key",
+      "A candidate key"
+    ],
+    "answer": 0,
+    "explanation": "It identifies every row, so it is a super key, but capacity can be removed and hall_no still works, so it is not minimal and not a candidate key."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Table Enrol(student_id, course_id, student_name, grade) has the key (student_id, course_id), and student_id → student_name holds. What is the highest normal form it is in?",
+    "options": [
+      "2NF",
+      "1NF",
+      "BCNF",
+      "3NF"
+    ],
+    "answer": 1,
+    "explanation": "student_name depends on only part of the composite key, which is a partial dependency, so the table fails 2NF."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "R(A, B, C, D) has the functional dependencies AB → C, C → D and D → A. How many candidate keys does R have?",
+    "options": [
+      "2",
+      "4",
+      "1",
+      "3"
+    ],
+    "answer": 3,
+    "explanation": "B appears on no right side, so every key holds B. AB, BC and BD each determine all of A, B, C, D, and none contains another: 3 candidate keys."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Relation R(A, B, C, D, E) has the dependencies A -> B, B -> C and C -> D. Which set is a candidate key?",
+    "options": [
+      "AE",
+      "A",
+      "AB",
+      "ABCDE"
+    ],
+    "answer": 0,
+    "explanation": "A gives A, B, C, D but not E, and nothing gives E, so AE is needed; ABCDE is a super key but not minimal."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Relation R(P, Q, R, S) has the dependencies P -> Q, Q -> R and R -> S. What is the closure of Q?",
+    "options": [
+      "{Q, R}",
+      "{Q, R, S}",
+      "{P, Q, R, S}",
+      "{Q}"
+    ],
+    "answer": 1,
+    "explanation": "Q gives R, and R gives S, so Q+ = {Q, R, S}; nothing leads back to P."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A gym table Locker(member, branch, trainer) has the dependencies (member, branch) → trainer and trainer → branch. Which statement is true?",
+    "options": [
+      "It is in 3NF but not in BCNF",
+      "It is not in 1NF",
+      "It is not in 2NF",
+      "It is in BCNF"
+    ],
+    "answer": 0,
+    "explanation": "The keys are (member, branch) and (member, trainer), so branch is a prime attribute and 3NF holds; but trainer is not a super key, so trainer → branch breaks BCNF."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "R(A, B, C, D, E) has the functional dependencies A → B, BC → D and D → E. What is the closure {A, C}⁺?",
+    "options": [
+      "{A, B, C}",
+      "{A, C, E}",
+      "{A, B, C, D}",
+      "{A, B, C, D, E}"
+    ],
+    "answer": 3,
+    "explanation": "Start with A, C; A → B adds B; now B and C give D; D → E adds E. So the closure is all five attributes."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Which kind of key column is allowed to hold NULL values?",
+    "options": [
+      "Any part of a composite primary key",
+      "A primary key",
+      "A foreign key",
+      "The candidate key chosen as primary key"
+    ],
+    "answer": 2,
+    "explanation": "A primary key must be unique and NOT NULL; a foreign key may be NULL when a row is not linked to any parent row."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A superkey from which no attribute can be removed without losing uniqueness is called a",
+    "options": [
+      "composite key",
+      "candidate key",
+      "surrogate key",
+      "foreign key"
+    ],
+    "answer": 1,
+    "explanation": "A candidate key is a minimal superkey; one of the candidate keys is then chosen as the primary key."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Enrol(StudentID, CourseID, StudentName, Grade) has the key (StudentID, CourseID), and StudentID → StudentName holds. Why is Enrol not in 2NF?",
+    "options": [
+      "Grade depends on the whole key",
+      "The key has more than one attribute",
+      "StudentName depends on only part of the key",
+      "StudentName depends on a non-key attribute"
+    ],
+    "answer": 2,
+    "explanation": "2NF forbids a non-key attribute from depending on part of a composite key; StudentName depends on StudentID alone, a partial dependency."
+  }
+]

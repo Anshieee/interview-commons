@@ -1,0 +1,132 @@
+[
+  {
+    "id": 1,
+    "kind": "order",
+    "difficulty": 2,
+    "text": "This is the core of Kadane's algorithm for the largest sum of a contiguous run. Put the numbers in the order the program prints them.\n```python\nxs = [5, -8, 6, -3, 7, -9]\nhere = 0\nfor x in xs:\n    here = max(x, here + x)\n    print(here)\n```",
+    "options": [
+      "5",
+      "-3",
+      "6",
+      "3",
+      "10",
+      "1"
+    ],
+    "explanation": "`here` is the best sum of a run ending at the current value: 5, then max(-8, 5 - 8) = -3, then max(6, -3 + 6) = 6, then 6 - 3 = 3, then 3 + 7 = 10, then 10 - 9 = 1."
+  },
+  {
+    "id": 2,
+    "kind": "order",
+    "difficulty": 1,
+    "text": "Rank these jobs by how their worst-case running time grows with $n$, from the slowest-growing to the fastest-growing.",
+    "options": [
+      "Binary search in a sorted array of $n$ items",
+      "Finding the largest of $n$ unsorted items",
+      "Merge sort of $n$ items",
+      "Bubble sort of $n$ items",
+      "Printing every subset of a set of $n$ items"
+    ],
+    "explanation": "Binary search is $O(\\log n)$, a single scan for the largest item is $O(n)$, merge sort is $O(n \\log n)$, bubble sort is $O(n^2)$, and a set of $n$ items has $2^n$ subsets to print."
+  },
+  {
+    "id": 3,
+    "kind": "order",
+    "difficulty": 3,
+    "text": "An analyst writes down six cost formulas for an input of size $n$. Rank them by asymptotic growth, slowest first.",
+    "options": [
+      "$\\log \\log n$",
+      "$\\log n$",
+      "$(\\log n)^2$",
+      "$\\sqrt{n}$",
+      "$n / \\log n$",
+      "$n$"
+    ],
+    "explanation": "Any power of $\\log n$ grows more slowly than any positive power of $n$, so $\\log \\log n$, $\\log n$ and $(\\log n)^2$ all come before $\\sqrt{n}$. Then $n / \\log n$ is far above $\\sqrt{n}$ but below $n$ by a factor of $\\log n$."
+  },
+  {
+    "id": 4,
+    "kind": "order",
+    "difficulty": 3,
+    "text": "Each recurrence below gives the running time of a recursive algorithm, with $T(1)$ a constant. Order the recurrences by how fast their solutions grow, slowest first.",
+    "options": [
+      "$T(n) = T(n/2) + 1$",
+      "$T(n) = 2T(n/2) + 1$",
+      "$T(n) = 2T(n/2) + n$",
+      "$T(n) = 4T(n/2) + n$",
+      "$T(n) = 2T(n-1) + 1$"
+    ],
+    "explanation": "Their solutions are $\\Theta(\\log n)$, $\\Theta(n)$, $\\Theta(n \\log n)$, $\\Theta(n^2)$ and $\\Theta(2^n)$ in that order. The first four follow from the master theorem, and the last doubles with every step down from $n$ to 1."
+  },
+  {
+    "id": 5,
+    "kind": "order",
+    "difficulty": 2,
+    "text": "Put the numbers in the order this recursive function prints them.\n```python\ndef show(n):\n    if n > 6:\n        return\n    show(2 * n)\n    print(n)\n    show(2 * n + 1)\n\nshow(1)\n```",
+    "options": [
+      "4",
+      "2",
+      "5",
+      "1",
+      "6",
+      "3"
+    ],
+    "explanation": "Each call prints its own number between its two recursive calls, so the output is an inorder walk of the tree in which $n$ has children $2n$ and $2n + 1$. The left part gives 4, 2, 5, then the root 1 is printed, then the right part gives 6, 3."
+  },
+  {
+    "id": 6,
+    "kind": "order",
+    "difficulty": 2,
+    "text": "A greedy algorithm for the fractional knapsack problem takes items in falling order of value per kilogram. Put the items in the order it takes them, first to last.\n| Item | Weight (kg) | Value (units) |\n| --- | --- | --- |\n| Lamp | 4 | 36 |\n| Rug | 10 | 70 |\n| Vase | 3 | 33 |\n| Clock | 5 | 40 |\n| Stool | 8 | 48 |",
+    "options": [
+      "Vase",
+      "Lamp",
+      "Clock",
+      "Rug",
+      "Stool"
+    ],
+    "explanation": "The values per kilogram are Vase 33/3 = 11, Lamp 36/4 = 9, Clock 40/5 = 8, Rug 70/10 = 7 and Stool 48/8 = 6. The greedy rule takes the highest ratio first."
+  },
+  {
+    "id": 7,
+    "kind": "order",
+    "difficulty": 1,
+    "text": "A stack machine evaluates the postfix expression `9 4 - 6 *` one token at a time: a number is pushed, and an operator pops two values and pushes the result. Put the contents of the stack after each token in order (the bottom of the stack is on the left).",
+    "options": [
+      "[9]",
+      "[9, 4]",
+      "[5]",
+      "[5, 6]",
+      "[30]"
+    ],
+    "explanation": "9 and 4 are pushed; the minus sign pops them and pushes 9 - 4 = 5; 6 is pushed; the times sign pops 5 and 6 and pushes 30."
+  },
+  {
+    "id": 8,
+    "kind": "order",
+    "difficulty": 3,
+    "text": "Put the numbers in the order this program prints them, first to last.\n```python\ndef power(base, exp, mod):\n    result = 1\n    while exp > 0:\n        if exp % 2 == 1:\n            result = result * base % mod\n        print(result)\n        base = base * base % mod\n        exp //= 2\n    return result\n\npower(5, 31, 23)\n```",
+    "options": [
+      "5",
+      "10",
+      "17",
+      "19",
+      "11"
+    ],
+    "explanation": "31 is 11111 in binary, so every pass multiplies `result` by the current `base`, which runs 5, 2, 4, 16, 3 (each the square of the one before, mod 23). The results are 5, then 5 x 2 = 10, 10 x 4 = 40 = 17 (mod 23), 17 x 16 = 272 = 19 (mod 23) and 19 x 3 = 57 = 11 (mod 23)."
+  },
+  {
+    "id": 9,
+    "kind": "order",
+    "difficulty": 2,
+    "text": "Three discs (disc 1 the smallest, disc 3 the largest) are stacked on peg A. The shortest solution of the Tower of Hanoi moves the whole stack to peg C in seven moves, using peg B as the spare. Put its first six moves in order.",
+    "options": [
+      "Disc 1 from A to C",
+      "Disc 2 from A to B",
+      "Disc 1 from C to B",
+      "Disc 3 from A to C",
+      "Disc 1 from B to A",
+      "Disc 2 from B to C"
+    ],
+    "explanation": "The two small discs must first be parked on B: disc 1 to C, disc 2 to B, disc 1 to B. Then disc 3 goes to C, and the pair is moved from B onto it: disc 1 to A, disc 2 to C, and the seventh move puts disc 1 on C."
+  }
+]

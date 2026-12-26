@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Which single route summarises exactly the four networks 192.168.4.0/24, 192.168.5.0/24, 192.168.6.0/24 and 192.168.7.0/24?",
+    "options": [
+      "192.168.4.0/22",
+      "192.168.4.0/23",
+      "192.168.4.0/21",
+      "192.168.0.0/21"
+    ],
+    "answer": 0,
+    "explanation": "Four /24s need 2 fewer prefix bits, and 4 is a multiple of 4 in the third octet, so 192.168.4.0/22 covers 4-7 and nothing else."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What is the network address of the host 192.168.10.77/27?",
+    "options": [
+      "192.168.10.96",
+      "192.168.10.77",
+      "192.168.10.64",
+      "192.168.10.32"
+    ],
+    "answer": 2,
+    "explanation": "A /27 makes blocks of 32: 64-95 contains 77, so the network address is 192.168.10.64."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "An ISP divides a /16 block into equal /22 subnets. How many subnets does it get?",
+    "options": [
+      "64",
+      "128",
+      "32",
+      "1024"
+    ],
+    "answer": 0,
+    "explanation": "Going from /16 to /22 borrows 6 bits, giving 2^6 = 64 subnets."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Into how many /28 subnets can one /24 network be divided?",
+    "options": [
+      "28",
+      "8",
+      "16",
+      "14"
+    ],
+    "answer": 2,
+    "explanation": "Going from /24 to /28 borrows 4 bits: 2⁴ = 16 subnets."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "What is the last usable host address of the network 10.0.0.0/22?",
+    "options": [
+      "10.0.3.254",
+      "10.0.2.254",
+      "10.0.3.255",
+      "10.0.4.254"
+    ],
+    "answer": 0,
+    "explanation": "A /22 spans four values of the third octet, 10.0.0.0 to 10.0.3.255; the last address is the broadcast, so the last host is 10.0.3.254."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A shop's PC has address 192.168.10.77/27. What is its network address?",
+    "options": [
+      "192.168.10.72",
+      "192.168.10.96",
+      "192.168.10.32",
+      "192.168.10.64"
+    ],
+    "answer": 3,
+    "explanation": "A /27 makes blocks of 32: 0, 32, 64, 96, ...; 77 falls in 64 to 95, so the network is 192.168.10.64."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A lab network is 10.4.8.64/27. How many usable host addresses does it have?",
+    "options": [
+      "31",
+      "30",
+      "27",
+      "32"
+    ],
+    "answer": 1,
+    "explanation": "A /27 leaves 32 - 27 = 5 host bits, so $2^5 = 32$ addresses; take away the network and broadcast addresses to get 30."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Every IPv6 interface makes itself an address that works only on the local link. Which prefix do these link-local addresses use?",
+    "options": [
+      "fc00::/7",
+      "fe80::/10",
+      "ff00::/8",
+      "2000::/3"
+    ],
+    "answer": 1,
+    "explanation": "Link-local addresses come from fe80::/10; ff00::/8 is multicast, 2000::/3 is global unicast and fc00::/7 is unique local."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "How many usable host addresses does a /26 IPv4 subnet have?",
+    "options": [
+      "64",
+      "30",
+      "126",
+      "62"
+    ],
+    "answer": 3,
+    "explanation": "A /26 leaves 32 - 26 = 6 host bits: 2⁶ - 2 = 62 usable hosts (network and broadcast addresses removed)."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Which host is in the same subnet as 10.1.1.100/26?",
+    "options": [
+      "10.1.1.130",
+      "10.1.1.60",
+      "10.1.1.70",
+      "10.1.1.128"
+    ],
+    "answer": 2,
+    "explanation": "A /26 makes blocks of 64; 100 lies in 64-127, and of the choices only 10.1.1.70 is in that block."
+  }
+]

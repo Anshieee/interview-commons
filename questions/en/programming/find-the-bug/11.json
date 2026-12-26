@@ -1,0 +1,156 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "This is meant to be Euclid's method for the greatest common divisor; `mod` gives the remainder.\n```text\nfunction gcd(a, b)\n    while b ≠ 0\n        a ← b\n        b ← a mod b\n    return a\n```\nWhat does `gcd(12, 18)` return?",
+    "options": [
+      "6",
+      "18",
+      "0",
+      "12"
+    ],
+    "answer": 1,
+    "explanation": "`a` is overwritten with 18 before the remainder is taken, so `b` becomes 18 mod 18 = 0 and the loop stops with a = 18. The remainder must be worked out from the old `a`, which would lead to the right answer, 6."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "This insertion sort should return the list in ascending order.\n```python\ndef insertion_sort(a):\n    for i in range(1, len(a)):\n        key = a[i]\n        j = i - 1\n        while j > 0 and a[j] > key:\n            a[j + 1] = a[j]\n            j -= 1\n        a[j + 1] = key\n    return a\n```\nWhich call returns the list in the wrong order?",
+    "options": [
+      "`insertion_sort([1, 2, 3])`",
+      "`insertion_sort([2, 1, 3])`",
+      "`insertion_sort([1, 4, 3, 2])`",
+      "`insertion_sort([1, 3, 2])`"
+    ],
+    "answer": 1,
+    "explanation": "`j > 0` stops the inner loop before index 0 is compared, so the element at index 0 is never shifted. Lists whose first value is already the smallest still come out right, but `[2, 1, 3]` is returned unchanged; the test should be `j >= 0`."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "`chunks` should cut a list into consecutive pieces of length `k`; only the final piece may be shorter.\n```python\ndef chunks(xs, k):\n    out = []\n    for start in range(0, len(xs) - k, k):\n        out.append(xs[start:start + k])\n    return out\n```\nHow many pieces does `chunks([1, 2, 3, 4, 5, 6], 2)` return?",
+    "options": [
+      "1",
+      "4",
+      "3",
+      "2"
+    ],
+    "answer": 3,
+    "explanation": "`range(0, 6 - 2, 2)` yields only the starts 0 and 2, so the piece `[5, 6]` is never cut. The starts should run over `range(0, len(xs), k)`, which gives the three pieces."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "`isqrt(n)` should return the largest whole number whose square is at most `n`, for any whole number `n` from 0 upwards. As written, `isqrt(2)` never returns.\n```python\ndef isqrt(n):\n    lo, hi = 0, n\n    while lo < hi:\n        mid = (lo + hi) // 2\n        if mid * mid <= n:\n            lo = mid\n        else:\n            hi = mid - 1\n    return lo\n```\nWhich single change fixes it?",
+    "options": [
+      "Change `lo = mid` to `lo = mid + 1`",
+      "Change the loop test to `lo <= hi`",
+      "Round the midpoint up: `mid = (lo + hi + 1) // 2`",
+      "Change `hi = mid - 1` to `hi = mid`"
+    ],
+    "answer": 2,
+    "explanation": "When `hi = lo + 1` the midpoint rounds down to `lo`, and `lo = mid` then changes nothing. Rounding the midpoint up makes every step shrink the range; `lo = mid + 1` would end the loop but can step past the answer."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "This recursive binary search is called as `search(xs, t, 0, len(xs) - 1)` on a sorted list. It finds values that are present, but for a value that is absent it ends in a `RecursionError`.\n```python\ndef search(xs, t, lo, hi):\n    mid = (lo + hi) // 2\n    if xs[mid] == t:\n        return mid\n    if xs[mid] < t:\n        return search(xs, t, mid + 1, hi)\n    return search(xs, t, lo, mid - 1)\n```\nWhich base case, placed on the first line of the function, is missing?",
+    "options": [
+      "`if t == xs[0]: return 0`",
+      "`if lo > hi: return -1`",
+      "`if lo == hi: return lo`",
+      "`if len(xs) == 1: return 0`"
+    ],
+    "answer": 1,
+    "explanation": "Each call narrows the range, and when the value is absent the range becomes empty, with `lo` above `hi`. Nothing stops the function there, so it must return -1 for an empty range; stopping at `lo == hi` would report a position without checking the value."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "`best_block` should return the largest sum of a non-empty run of neighbouring elements.\n```python\ndef best_block(xs):\n    best = 0\n    cur = 0\n    for x in xs:\n        cur = max(x, cur + x)\n        best = max(best, cur)\n    return best\n```\nWhich call exposes the bug?",
+    "options": [
+      "`best_block([-2, 6, -1])`",
+      "`best_block([2, -5, 3])`",
+      "`best_block([-3, -1, -4])`",
+      "`best_block([4, -1, 2])`"
+    ],
+    "answer": 2,
+    "explanation": "`best` starts at 0, a value that no run in an all-negative list can reach, so `[-3, -1, -4]` gives 0 instead of -1. As soon as the list holds a positive number the true answer is above 0 and the bad start is hidden."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "`balanced` should return `True` only when every bracket in the text is properly opened and closed. It wrongly accepts `\"(()\"`.\n```python\ndef balanced(text):\n    depth = 0\n    for ch in text:\n        if ch == \"(\":\n            depth += 1\n        elif ch == \")\":\n            depth -= 1\n            if depth < 0:\n                return False\n    return True\n```\nWhich smallest change fixes it?",
+    "options": [
+      "End with `return depth == 0`",
+      "Test `depth <= 0` inside the loop",
+      "End with `return False`",
+      "Start with `depth = 1`"
+    ],
+    "answer": 0,
+    "explanation": "The loop only catches a closing bracket that has no partner. A bracket that is opened and never closed leaves `depth` above 0 at the end, so the final answer must be `depth == 0` and not a plain `True`."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "`drop` should delete every copy of `bad` from the list.\n```python\ndef drop(xs, bad):\n    i = 0\n    while i < len(xs):\n        if xs[i] == bad:\n            del xs[i]\n        i += 1\n    return xs\n```\nWhich call leaves a copy behind?",
+    "options": [
+      "`drop([1, 2, 3, 2], 2)`",
+      "`drop([2, 1, 3], 2)`",
+      "`drop([2, 1, 2, 3], 2)`",
+      "`drop([1, 2, 2, 3], 2)`"
+    ],
+    "answer": 3,
+    "explanation": "After a deletion the next element slides into position `i`, and `i += 1` then steps over it. That only matters when two copies stand side by side, as in `[1, 2, 2, 3]`, which comes back as `[1, 2, 3]`."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "`first_index` should return the index of the FIRST occurrence of `t` in a sorted list that may hold repeated values.\n```python\ndef first_index(nums, t):\n    a, b = 0, len(nums) - 1\n    while a <= b:\n        c = (a + b) // 2\n        if nums[c] == t:\n            return c\n        elif nums[c] < t:\n            a = c + 1\n        else:\n            b = c - 1\n    return -1\n```\nWhat does `first_index([4, 4, 4, 7, 9], 4)` return?",
+    "options": [
+      "2",
+      "0",
+      "-1",
+      "1"
+    ],
+    "answer": 0,
+    "explanation": "The first midpoint is index 2, which holds 4, so the function returns 2 at once. To find the first occurrence it would have to keep searching to the left after a match instead of returning."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "`contains([3, 7, 11, 15, 19], x)` should be `True` for every `x` in the list.\n```python\ndef contains(sorted_vals, x):\n    start, end = 0, len(sorted_vals) - 1\n    while start < end:\n        m = (start + end) // 2\n        if sorted_vals[m] == x:\n            return True\n        if sorted_vals[m] < x:\n            start = m + 1\n        else:\n            end = m - 1\n    return False\n```\nFor which of these values of `x` does it return `False`?",
+    "options": [
+      "11",
+      "3",
+      "15",
+      "7"
+    ],
+    "answer": 3,
+    "explanation": "For 7 the range becomes `start = 0, end = 1`, index 0 holds 3, so `start` becomes 1; now `start < end` is false and index 1 is never looked at. The test must be `start <= end` so that a range of one element is still checked."
+  },
+  {
+    "id": 11,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Yuki's function adds up the decimal digits of a whole number. Python's `//` always rounds down, towards minus infinity.\n```python\ndef digit_sum(n):\n    total = 0\n    while n != 0:\n        total += n % 10\n        n = n // 10\n    return total\n```\nWhich call never returns?",
+    "options": [
+      "`digit_sum(1000)`",
+      "`digit_sum(-45)`",
+      "`digit_sum(45)`",
+      "`digit_sum(0)`"
+    ],
+    "answer": 1,
+    "explanation": "Rounding down turns -45 into -5 and then into -1, and `-1 // 10` is -1 again, so `n` never reaches 0. For 0 and for positive numbers the division does arrive at 0."
+  }
+]

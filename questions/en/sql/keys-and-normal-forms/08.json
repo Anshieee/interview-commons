@@ -1,0 +1,128 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Employees may have several phone numbers, and two employees may share one desk phone. The numbers move into a new table Emp_Phone(emp_id, phone). Which primary key fits?",
+    "options": [
+      "(emp_id, phone)",
+      "phone",
+      "No key is possible, because both columns repeat",
+      "emp_id"
+    ],
+    "answer": 0,
+    "explanation": "emp_id repeats for an employee with several numbers and phone repeats for a shared desk phone, but each pairing is stored once. The pair is therefore the key."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Account.currency refers to Currency.code with ON UPDATE CASCADE. Five accounts hold 'EU'. The code in the Currency row is changed from 'EU' to 'EUR'. What happens to the five accounts?",
+    "options": [
+      "Their currency becomes 'EUR'",
+      "Their currency becomes NULL",
+      "They are deleted",
+      "They keep 'EU', and the update is rejected"
+    ],
+    "answer": 0,
+    "explanation": "ON UPDATE CASCADE copies a change of the referenced key into every referring row, so the five accounts follow the new code."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Booking(room_no, night, guest_id) has one row for each room on each night it is taken. A room is held by one guest on a night, while a guest may hold several rooms on the same night. Which primary key makes a double booking of a room impossible?",
+    "options": [
+      "(room_no, guest_id)",
+      "(guest_id, night)",
+      "(room_no, night, guest_id)",
+      "(room_no, night)"
+    ],
+    "answer": 3,
+    "explanation": "With (room_no, night) as the key, a second row for the same room and night is rejected whoever the guest is. Adding guest_id to the key would let two different guests book the same room for the same night."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Orders.customer_id refers to Customer.id ON DELETE CASCADE. Customer 8 has three orders, and one of them is deleted. What happens to the Customer 8 row?",
+    "options": [
+      "It is deleted, and the two remaining orders stay",
+      "Its id is set to NULL",
+      "Nothing: a cascade runs from the referenced row to the rows that refer to it, never back",
+      "It is deleted, along with the two remaining orders"
+    ],
+    "answer": 2,
+    "explanation": "ON DELETE CASCADE acts when a Customer row is deleted, removing its orders. Deleting an order breaks no reference, so nothing else changes."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Seat.zone_id is a foreign key to Zone.id, and Zone holds only the ids 1, 2 and 3. Seat 50 is in zone 2. What does `UPDATE Seat SET zone_id = 9 WHERE seat_id = 50` do?",
+    "options": [
+      "It succeeds, and zone 9 is added to Zone",
+      "It fails, because a foreign key is checked on updates as well as on inserts",
+      "It succeeds, because a foreign key is checked only when a row is inserted",
+      "It succeeds, and zone_id is set to NULL"
+    ],
+    "answer": 1,
+    "explanation": "A foreign key must hold at all times, so changing zone_id to a value with no matching Zone row is refused. The database never invents the missing row."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Category(id, parent_id) is a tree: parent_id refers to Category.id ON DELETE CASCADE.\n| id | parent_id |\n| --- | --- |\n| 1 | NULL |\n| 2 | 1 |\n| 3 | 1 |\n| 4 | 2 |\n| 5 | 2 |\n| 6 | 4 |\n| 7 | 3 |\nCategory 2 is deleted. How many rows are left?",
+    "options": [
+      "6",
+      "3",
+      "0",
+      "4"
+    ],
+    "answer": 1,
+    "explanation": "The cascade removes 2, then its children 4 and 5, then 6, the child of 4: four rows in all. Categories 1, 3 and 7 remain, so $7 - 4 = 3$."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Enrol(student_id, course_id, course_title) has the key (student_id, course_id). A new course that no student has joined yet cannot be recorded, because student_id may not be NULL. What is this problem called?",
+    "options": [
+      "Update anomaly",
+      "Deletion anomaly",
+      "Insertion anomaly",
+      "Dangling reference"
+    ],
+    "answer": 2,
+    "explanation": "An insertion anomaly is a fact that cannot be stored until some unrelated fact exists: here a course cannot be entered without a student. Moving course_title to a Course table removes it."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Rental(car_id, rental_date, customer_id, customer_phone, daily_rate) has the key (car_id, rental_date). car_id decides daily_rate, and customer_id decides customer_phone. Which dependency is transitive, not partial?",
+    "options": [
+      "customer_id → customer_phone",
+      "(car_id, rental_date) → customer_id",
+      "car_id → daily_rate",
+      "rental_date → customer_id"
+    ],
+    "answer": 0,
+    "explanation": "customer_id is a non-key column that determines another non-key column, so customer_phone hangs on the key only through it: a transitive dependency. car_id → daily_rate starts from part of the key, which makes it partial."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A table keeps each order's products as a list in one cell. Order 1 lists 2 products, order 2 lists 4 and order 3 lists 1. To reach 1NF every product gets a row of its own. How many rows does the table have then?",
+    "options": [
+      "8",
+      "4",
+      "3",
+      "7"
+    ],
+    "answer": 3,
+    "explanation": "One row per order and product: $2 + 4 + 1 = 7$."
+  }
+]

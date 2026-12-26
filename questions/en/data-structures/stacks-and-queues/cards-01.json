@@ -1,0 +1,58 @@
+[
+  {
+    "id": 1,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "How is a stack used to evaluate a postfix expression such as \"2 3 4 * +\"?",
+    "explanation": "Read the tokens from left to right. Push each number onto a stack; when an operator appears, pop two numbers, apply the operator and push the result back. At the end exactly one value should be left, which is the answer: here 3 times 4 gives 12, and 2 plus 12 gives 14. It runs in O(n) time and needs no brackets or precedence rules, which is why compilers convert expressions to postfix. The pitfall is operand order: the first value popped is the right operand, so you compute second-popped minus first-popped for subtraction, and second-popped divided by first-popped for division."
+  },
+  {
+    "id": 2,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "A breadth-first search written in Python uses a list as the queue and removes items with pop(0). It runs fine on small graphs but is very slow on a graph with a million vertices. Why?",
+    "explanation": "Removing the first element of a Python list shifts every remaining element one place to the left, so pop(0) is O(n), not O(1). Since every vertex is removed from the queue once, the search becomes O(V squared) instead of O(V + E). The fix is to use collections.deque, whose popleft runs in O(1) because it is built from linked blocks. Another fix is to keep the list and move a head index forward instead of removing items, at the cost of keeping old entries in memory. Java has the same pitfall if you use ArrayList.remove(0) as a queue, where ArrayDeque is the right choice."
+  },
+  {
+    "id": 3,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "How would you implement undo and redo in a text editor, and how would you keep its memory under control?",
+    "explanation": "The usual design is two stacks. Every edit is pushed onto the undo stack; undo pops an edit, reverses it and pushes it onto the redo stack, and redo does the opposite. Any new edit clears the redo stack, because the old future no longer makes sense. To keep memory low, each entry stores the change itself, such as inserting a given text at a given position, rather than a full copy of the document, so it costs space proportional to the edit and not to the file. You can also merge many small typing edits into one entry and cap the stack at a fixed number of steps, dropping the oldest."
+  },
+  {
+    "id": 4,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "For the maximum of every window of size k, compare using a heap with using a deque.",
+    "explanation": "With a max-heap you push each new element with its index and, before reading the top, throw away tops whose index has fallen out of the window. That is easy to write and runs in O(n log n), because the heap can grow to n entries in the worst case. A deque keeps indices whose values are in decreasing order: you pop from the back anything smaller than the new value, pop from the front any index outside the window, and the front is always the maximum. Since each index enters and leaves the deque once, it runs in O(n) with at most k entries. I would mention the heap as a safe first idea and then present the deque as the improvement, explaining why dropping smaller back elements never loses an answer."
+  },
+  {
+    "id": 5,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "How would you convert an infix expression such as \"a + b * c\" into postfix form?",
+    "explanation": "Use a stack for operators, as in the shunting-yard algorithm. Scan from left to right: copy operands straight to the output; for an operator, pop to the output every operator on the stack with higher or equal precedence, stopping at an opening bracket, then push the new one; push an opening bracket, and on a closing bracket pop operators to the output until the matching opening bracket, which is discarded. At the end, pop all remaining operators. For the example the output is \"a b c * +\". A common pitfall is right-associative operators such as power, where an equal-precedence operator should not be popped."
+  },
+  {
+    "id": 6,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Explain the monotonic stack technique to a junior using the next greater element problem.",
+    "explanation": "The task is, for each element, to find the first element to its right that is larger. The brute force checks every later element and costs O(n squared). With a monotonic stack you walk left to right and keep a stack of indices still waiting for their answer, whose values are decreasing from bottom to top. When a new value is larger than the value at the top, it is the answer for that index, so you pop and record it, and keep popping while that holds, then push the new index. For 2, 1, 5 the stack holds 2 and 1, then 5 pops both and becomes the answer for each. Every index is pushed and popped at most once, so the whole thing is O(n) even though there is a loop inside a loop."
+  },
+  {
+    "id": 7,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "How would you implement a stack using queues?",
+    "explanation": "One simple way uses a single queue. To push an element, add it to the back of the queue and then rotate the queue by removing and re-adding each of the older elements, so the new element ends up at the front. Pop and top then just take from the front. Push costs O(n) and pop costs O(1); you could instead make push cheap and pop expensive. It is mainly an exercise in understanding the LIFO and FIFO orders, since in real code you would use a stack directly."
+  },
+  {
+    "id": 8,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "How would you design a stack that can return its minimum element in O(1) time?",
+    "explanation": "Keep a second stack alongside the main one that stores the minimum at each level. On every push, push onto the second stack the smaller of the new value and its current top; on every pop, pop both stacks together. The top of the second stack is then always the minimum of everything in the main stack, so push, pop and get-minimum are all O(1). The cost is up to O(n) extra memory; a common saving is to push onto the second stack only when the new value is less than or equal to the current minimum, but then equal values must be handled carefully on pop."
+  }
+]

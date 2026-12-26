@@ -1,0 +1,156 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Table `lots`:\n| sku | qty |\n| --- | --- |\n| nut | 4 |\n| nut | 3 |\n| bolt | 6 |\n| bolt | 1 |\n| pin | 2 |\n| pin | 2 |\nWhat does this query return?\n```sql\nSELECT sku, SUM(qty) AS q\nFROM lots\nWHERE qty > 2\nGROUP BY sku\nORDER BY sku;\n```",
+    "options": [
+      "bolt 7 and nut 7",
+      "bolt 6 and nut 7",
+      "bolt 7, nut 7 and pin 4",
+      "bolt 6, nut 7 and pin 0"
+    ],
+    "answer": 1,
+    "explanation": "WHERE removes single rows before grouping, so the bolt row of 1 and both pin rows are gone. What is left gives bolt 6 and nut 4 + 3 = 7, and pin has no rows left, so it forms no group."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Table `stores`:\n| branch | takings |\n| --- | --- |\n| north | 40 |\n| north | 60 |\n| south | 20 |\n| south | 30 |\n| east | 70 |\n| east | 50 |\n| west | 45 |\nWhich branches does this query return?\n```sql\nSELECT branch\nFROM stores\nGROUP BY branch\nHAVING AVG(takings) > (SELECT AVG(takings) FROM stores);\n```",
+    "options": [
+      "east only",
+      "north, south and east",
+      "north, east and west",
+      "north and east"
+    ],
+    "answer": 3,
+    "explanation": "The subquery gives the overall average, 315 / 7 = 45. The branch averages are north 50, south 25, east 60 and west 45. Only north and east are strictly above 45; west equals it and is left out."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Table `tests`:\n| build | ms |\n| --- | --- |\n| b1 | 120 |\n| b1 | 180 |\n| b2 | 90 |\n| b2 | 95 |\n| b2 | 99 |\n| b3 | 60 |\n| b3 | 210 |\n| b4 | 100 |\nWhich builds does this query return?\n```sql\nSELECT build\nFROM tests\nGROUP BY build\nHAVING MAX(ms) < 150\nORDER BY build;\n```",
+    "options": [
+      "b2 only",
+      "b1 and b3",
+      "b2 and b4",
+      "b1, b2, b3 and b4"
+    ],
+    "answer": 2,
+    "explanation": "HAVING tests each build's slowest run. The maxima are b1 180, b2 99, b3 210 and b4 100, so only b2 and b4 have every run under 150. A WHERE on `ms < 150` would instead have kept at least one row of every build."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Table `lockers`:\n| locker | holder |\n| --- | --- |\n| 1 | Tuan |\n| 2 | NULL |\n| 3 | Aroha |\n| 4 | NULL |\n| 5 | Mirela |\nWhat does this query return?\n```sql\nSELECT COUNT(holder)\nFROM lockers\nWHERE holder IS NULL;\n```",
+    "options": [
+      "2",
+      "NULL",
+      "3",
+      "0"
+    ],
+    "answer": 3,
+    "explanation": "WHERE keeps the two rows whose `holder` is NULL, but `COUNT(holder)` counts only non-NULL values, and there are none in those rows. The result is 0; `COUNT(*)` would be needed to get 2."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Table `refunds`:\n| id | state | amount |\n| --- | --- | --- |\n| 1 | paid | 40 |\n| 2 | paid | 25 |\n| 3 | open | 60 |\n| 4 | paid | 15 |\nNo row has the state `lost`. What do query A and query B return?\n```sql\n-- A\nSELECT COUNT(*)\nFROM refunds\nWHERE state = 'lost';\n-- B\nSELECT state, COUNT(*)\nFROM refunds\nWHERE state = 'lost'\nGROUP BY state;\n```",
+    "options": [
+      "A returns no rows; B returns one row holding 0",
+      "A and B each return one row holding 0",
+      "A returns one row holding 0; B returns no rows",
+      "A and B both return no rows"
+    ],
+    "answer": 2,
+    "explanation": "An aggregate query without GROUP BY always returns exactly one row, so A reports 0. With GROUP BY there is one row per group, and since no rows survive the WHERE there are no groups, so B returns nothing."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Table `trips`:\n| id | driver | km |\n| --- | --- | --- |\n| 1 | Lior | 30 |\n| 2 | Mina | 90 |\n| 3 | Nuno | 10 |\n| 4 | Lior | 50 |\n| 5 | Nuno | 20 |\n| 6 | Nuno | 40 |\nWhat does this query return?\n```sql\nSELECT SUM(km)\nFROM trips\nWHERE driver IN (SELECT driver\n                 FROM trips\n                 GROUP BY driver\n                 HAVING COUNT(*) >= 2);\n```",
+    "options": [
+      "90",
+      "240",
+      "150",
+      "80"
+    ],
+    "answer": 2,
+    "explanation": "The subquery lists the drivers with at least two trips: Lior (2) and Nuno (3). The outer query adds the km of their trips: 30 + 50 + 10 + 20 + 40 = 150; Mina's single trip of 90 is left out."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Table `hops`:\n| origin | dest |\n| --- | --- |\n| T1 | T2 |\n| T1 | T3 |\n| T1 | T2 |\n| T2 | T1 |\n| T3 | T1 |\n| T2 | T1 |\n| T1 | T3 |\nHow many rows does this query return?\n```sql\nSELECT DISTINCT origin, dest\nFROM hops;\n```",
+    "options": [
+      "7",
+      "2",
+      "3",
+      "4"
+    ],
+    "answer": 3,
+    "explanation": "DISTINCT applies to the whole selected row, so each different pair is kept once: (T1, T2), (T1, T3), (T2, T1) and (T3, T1). A pair and its reverse are different rows, so the answer is 4."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Table `rsvps`:\n| id | event |\n| --- | --- |\n| 1 | gala |\n| 2 | picnic |\n| 3 | gala |\n| 4 | quiz |\n| 5 | picnic |\n| 6 | gala |\n| 7 | hike |\nWhich events does this query return?\n```sql\nSELECT event\nFROM rsvps\nGROUP BY event\nHAVING COUNT(*) >= 2;\n```",
+    "options": [
+      "gala, picnic, quiz and hike",
+      "quiz and hike",
+      "gala and picnic",
+      "gala only"
+    ],
+    "answer": 2,
+    "explanation": "The rows are grouped by event and HAVING keeps the groups with at least two rows. Gala has 3 rows and picnic has 2; quiz and hike have one each and are dropped."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Table `authors`:\n| id | name |\n| --- | --- |\n| 1 | Ngozi |\n| 2 | Pavel |\n| 3 | Sana |\nTable `books`:\n| id | author_id |\n| --- | --- |\n| 10 | 1 |\n| 11 | 1 |\n| 12 | 3 |\nWhat does the row for Pavel show?\n```sql\nSELECT a.name, COUNT(*) AS c1, COUNT(b.id) AS c2\nFROM authors a\nLEFT JOIN books b ON b.author_id = a.id\nGROUP BY a.name;\n```",
+    "options": [
+      "c1 = 1 and c2 = 0",
+      "Pavel has no row in the result",
+      "c1 = 1 and c2 = 1",
+      "c1 = 0 and c2 = 0"
+    ],
+    "answer": 0,
+    "explanation": "The LEFT JOIN keeps Pavel as one row whose book columns are all NULL. `COUNT(*)` counts that row, giving 1, while `COUNT(b.id)` skips the NULL and gives 0, which is the true number of his books."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Table `receipts`:\n| buyer | total |\n| --- | --- |\n| Zofia | 30 |\n| Zofia | 50 |\n| Abebe | 45 |\n| Chloe | 20 |\n| Chloe | 15 |\n| Deniz | 80 |\nWhat does this query return?\n```sql\nSELECT COUNT(*)\nFROM (SELECT buyer, SUM(total) AS spent\n      FROM receipts\n      GROUP BY buyer) AS s\nWHERE spent > (SELECT AVG(total) FROM receipts);\n```",
+    "options": [
+      "3",
+      "1",
+      "4",
+      "2"
+    ],
+    "answer": 0,
+    "explanation": "The average receipt is 240 / 6 = 40. Spending per buyer is Zofia 80, Abebe 45, Chloe 35 and Deniz 80. Three buyers spent more than 40; Chloe did not."
+  },
+  {
+    "id": 11,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Table `vaults`:\n| gymnast_no | score |\n| --- | --- |\n| 1 | 14 |\n| 2 | NULL |\n| 3 | 16 |\n| 4 | 13 |\n| 5 | NULL |\nWhat does this query return?\n```sql\nSELECT MAX(score), MIN(score)\nFROM vaults;\n```",
+    "options": [
+      "16 and NULL",
+      "16 and 13",
+      "NULL and NULL",
+      "16 and 0"
+    ],
+    "answer": 1,
+    "explanation": "MAX and MIN ignore NULLs and look only at the values 14, 16 and 13. The largest is 16 and the smallest is 13; a NULL is neither the smallest value nor zero."
+  }
+]

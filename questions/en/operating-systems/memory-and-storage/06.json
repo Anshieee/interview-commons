@@ -1,0 +1,170 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "On average, the last page of a process is half full. With 8 KB pages and 40 processes in memory, about how much memory is lost to internal fragmentation?",
+    "options": [
+      "4 KB",
+      "160 KB",
+      "320 KB",
+      "80 KB"
+    ],
+    "answer": 1,
+    "explanation": "Each process wastes about half a page, 4 KB, and 40 × 4 KB = 160 KB."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Holes of 30 KB, 70 KB, 45 KB, 90 KB and 55 KB are free, in that order. Which hole does best fit choose for a 50 KB request?",
+    "options": [
+      "The 70 KB hole",
+      "The 45 KB hole",
+      "The 90 KB hole",
+      "The 55 KB hole"
+    ],
+    "answer": 3,
+    "explanation": "Best fit takes the smallest hole that is large enough. The holes of at least 50 KB are 70, 90 and 55 KB, and the smallest of them is 55 KB."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Servicing a page fault takes 6 ms when the page being replaced is clean, and 14 ms when it is dirty and must first be written to disk. 25% of replaced pages are dirty. A memory access takes 100 ns and one reference in 10,000 faults. About what is the effective access time?",
+    "options": [
+      "About 1,100 ns",
+      "About 700 ns",
+      "About 900 ns",
+      "About 1,500 ns"
+    ],
+    "answer": 2,
+    "explanation": "The average service time is 0.75 × 6 + 0.25 × 14 = 8 ms = 8,000,000 ns. One fault in 10,000 references adds 800 ns each on average, so the effective time is about 100 + 800 = 900 ns."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A 1,000 KB memory starts empty, and each new block is placed at the lowest free address: A (200 KB), B (300 KB), C (150 KB), then D (250 KB). Later B and D finish and free their memory, and holes that touch each other are merged. Which holes exist now?",
+    "options": [
+      "A single 650 KB hole",
+      "Holes of 300 KB, 250 KB and 100 KB",
+      "A 550 KB hole and a 100 KB hole",
+      "A 300 KB hole and a 350 KB hole"
+    ],
+    "answer": 3,
+    "explanation": "B's 300 KB (addresses 200 to 500) lies between A and C, so it stays a separate hole. D's 250 KB (650 to 900) touches the 100 KB that was never used (900 to 1,000), and the two merge into one 350 KB hole."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A buddy allocator starts with one free block of 1,024 KB and serves requests of 100 KB, 240 KB and 60 KB in that order. What is the total internal fragmentation, and how big is the largest free block left?",
+    "options": [
+      "0 KB wasted, and a 624 KB block is the largest left",
+      "48 KB wasted, and a 256 KB block is the largest left",
+      "48 KB wasted, and a 512 KB block is the largest left",
+      "48 KB wasted, and a 576 KB block is the largest left"
+    ],
+    "answer": 2,
+    "explanation": "The requests get blocks of 128, 256 and 64 KB, wasting 28 + 16 + 4 = 48 KB. All three come out of the lower 512 KB half, which also keeps one free 64 KB block; the upper 512 KB half is never split, so it is the largest free block."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A memory access takes 100 ns. One reference in 100,000 causes a page fault, and servicing a fault from disk takes 8 ms in all. Roughly what is the effective access time?",
+    "options": [
+      "About 100.08 ns",
+      "About 8,100 ns",
+      "About 900 ns",
+      "About 180 ns"
+    ],
+    "answer": 3,
+    "explanation": "8 ms is 8,000,000 ns. Spread over 100,000 references, a fault adds 8,000,000 ÷ 100,000 = 80 ns to each one on average, so the effective time is about 100 + 80 = 180 ns."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A 1 GB region can be mapped with 4 KB pages or with 2 MB huge pages. How many pages are needed in each case?",
+    "options": [
+      "262,144 pages of 4 KB, or 512 pages of 2 MB",
+      "262,144 pages of 4 KB, or 2,048 pages of 2 MB",
+      "250,000 pages of 4 KB, or 500 pages of 2 MB",
+      "1,024 pages of 4 KB, or 2 pages of 2 MB"
+    ],
+    "answer": 0,
+    "explanation": "1 GB = $2^{30}$ bytes. Dividing by $2^{12}$ gives $2^{18}$ = 262,144 small pages; dividing by $2^{21}$ gives $2^{9}$ = 512 huge pages."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Holes of 200 KB, 640 KB, 350 KB and 450 KB are free. Worst fit is used for requests of 250 KB, 300 KB and then 180 KB. From which hole is the 180 KB request cut, and how much of that hole is left?",
+    "options": [
+      "From the 350 KB hole, leaving 170 KB",
+      "From the 390 KB left of the 640 KB hole, leaving 210 KB",
+      "From the 450 KB hole, leaving 270 KB",
+      "From the 200 KB hole, leaving 20 KB"
+    ],
+    "answer": 1,
+    "explanation": "Worst fit always cuts from the largest hole. 250 KB comes out of 640 KB (390 left), 300 KB out of 450 KB (150 left), and the largest hole is then 390 KB, so 180 KB is cut from it and 210 KB remains."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A 1,000 KB memory holds, from address 0 upward: process A (150 KB), a hole (70 KB), process B (300 KB), a hole (120 KB), process C (200 KB) and a final hole (160 KB). Compaction slides the processes down toward address 0. What does free memory look like afterwards?",
+    "options": [
+      "One hole of 350 KB starting at address 350 KB",
+      "One hole of 350 KB starting at address 650 KB",
+      "One hole of 160 KB starting at address 840 KB",
+      "One hole of 280 KB starting at address 720 KB"
+    ],
+    "answer": 1,
+    "explanation": "After compaction the processes fill 150 + 300 + 200 = 650 KB from address 0. The three holes join into one of 70 + 120 + 160 = 350 KB, which starts at 650 KB."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Next fit works like first fit, except that each search carries on from the place where the previous allocation was made instead of going back to the start of the list. The holes, in address order, are 150 KB, 400 KB, 130 KB, 350 KB and 200 KB, and requests of 380 KB and then 120 KB arrive. Which hole takes the 120 KB request under next fit?",
+    "options": [
+      "The 130 KB hole",
+      "The 150 KB hole",
+      "The 200 KB hole",
+      "The 350 KB hole"
+    ],
+    "answer": 0,
+    "explanation": "The 380 KB request takes the 400 KB hole and leaves 20 KB there. The next search carries on from that point: 20 KB is too small, and the following hole, 130 KB, is large enough. First fit would have gone back to the 150 KB hole at the start."
+  },
+  {
+    "id": 11,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Holes of 300 KB, 120 KB, 500 KB, 200 KB and 350 KB are free, in address order. Requests for 180 KB, 110 KB, 290 KB and 320 KB arrive in that order. Once all four are placed, how large is the biggest remaining hole under first fit and under best fit?",
+    "options": [
+      "210 KB under both",
+      "500 KB under first fit, 210 KB under best fit",
+      "210 KB under first fit, 500 KB under best fit",
+      "320 KB under first fit, 500 KB under best fit"
+    ],
+    "answer": 2,
+    "explanation": "First fit cuts 180 and then 110 from the 300 KB hole, 290 from the 500 KB hole (leaving 210) and 320 from the 350 KB hole; the holes left are 10, 120, 210, 200 and 30 KB. Best fit uses the 200, 120, 300 and 350 KB holes, so the 500 KB hole is untouched."
+  },
+  {
+    "id": 12,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Three processes of 9,000 bytes, 16,384 bytes and 21,000 bytes are loaded on a system with 4 KB (4,096-byte) pages. How many bytes are lost to internal fragmentation in all?",
+    "options": [
+      "6,144",
+      "12,288",
+      "10,960",
+      "6,864"
+    ],
+    "answer": 3,
+    "explanation": "The processes need 3, 4 and 6 pages. The first wastes 12,288 - 9,000 = 3,288 bytes, the second fits exactly, and the third wastes 24,576 - 21,000 = 3,576 bytes: 6,864 bytes in all."
+  }
+]

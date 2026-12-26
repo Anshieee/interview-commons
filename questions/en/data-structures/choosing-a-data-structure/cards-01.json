@@ -1,0 +1,72 @@
+[
+  {
+    "id": 1,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "What are the inorder, preorder and postorder traversals of a binary tree?",
+    "explanation": "All three are depth-first traversals that differ in when the node itself is visited. Preorder visits the node, then the left subtree, then the right subtree; inorder visits left, node, right; postorder visits left, right, node. Inorder traversal of a binary search tree gives the keys in sorted order. Postorder is handy for deleting a tree, because children are handled before their parent."
+  },
+  {
+    "id": 2,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Explain a Bloom filter to a junior developer with a small example of where it saves work.",
+    "explanation": "A Bloom filter is a compact bit array, with a few hash functions, that answers whether an item might be in a set. To add a username, you hash it with, say, three functions and set those three bits to 1; to check a name, you see whether all three of its bits are 1. If any bit is 0, the name is definitely not in the set; if all are 1, it is probably there, because other names may have set those bits. For example, a signup page can check whether a username is taken in memory and skip the database call for most new names, querying the database only on a maybe. The trade-offs are a small, tunable rate of false positives and the fact that you cannot easily remove items."
+  },
+  {
+    "id": 3,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "What is the difference between a tree and a graph?",
+    "explanation": "A graph is a set of nodes connected by edges, and it may contain cycles, be disconnected and have edges with directions or weights. A tree is a special kind of graph that is connected and has no cycles, so there is exactly one path between any two nodes and a tree with n nodes has n - 1 edges. Trees are often given a root, which creates parent and child relationships. Graphs model networks such as roads or friendships, while trees model hierarchies such as folders or an organisation chart."
+  },
+  {
+    "id": 4,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "Your product wants a cache that evicts the least frequently used item instead of the least recently used one. How would you build it with O(1) operations, and what is the catch?",
+    "explanation": "Keep a hash map from key to a node that stores the value and its use count, and a second map from each count to a doubly linked list of nodes with that count, ordered by recency. On every access you move the node from the list for count c to the list for count c plus 1, which is O(1), and you track the smallest count that currently has items. To evict, you remove the oldest node from the list for that smallest count. The catch is that plain LFU never forgets: an item that was popular last month keeps a high count and stays even if nobody uses it now. Real systems therefore age or halve the counts over time, or use hybrids that mix recency and frequency."
+  },
+  {
+    "id": 5,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "How does a hash map store data, and how does it handle collisions?",
+    "explanation": "A hash map passes each key through a hash function to get an index into an array of buckets, so a lookup goes straight to one bucket instead of searching everything. A collision happens when two keys map to the same bucket. Chaining handles it by keeping a small list (or tree) of entries in each bucket, while open addressing probes for another free slot in the array. With a good hash function and resizing when the table gets full, insert and lookup take O(1) time on average."
+  },
+  {
+    "id": 6,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "When would you choose an ordered map such as TreeMap over a hash map?",
+    "explanation": "A hash map gives average O(1) insert and lookup but keeps no order, so asking for the smallest key, or the largest key below x, means scanning everything. An ordered map is usually a balanced binary search tree, so each operation costs O(log n), but it keeps keys sorted and supports floor, ceiling, first, last and range queries in O(log n). For example, in a booking system you can find the booking that starts just before a new request and check for a clash. So if the problem only needs exact lookups, the hash map is faster; if it needs the nearest key or sorted iteration while data keeps changing, the ordered map is the right tool."
+  },
+  {
+    "id": 7,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "How would you design a set that supports insert, remove and returning a random element, all in O(1) average time?",
+    "explanation": "An array alone gives a random element in O(1) but needs O(n) to find an item to remove, and a hash set alone removes in O(1) but cannot pick a random element without walking it. So I would combine a dynamic array of values with a hash map from each value to its index in the array. Insert appends to the array and records the index; get-random picks a random index. Remove looks up the index i, moves the last element of the array into position i, updates that element's index in the map, then pops the end and deletes the removed value from the map, which is O(1) because the order of the array does not matter. The edge case to test is removing the element that is already last, and if duplicates are allowed the map must hold a set of indexes for each value."
+  },
+  {
+    "id": 8,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "How would you implement a queue using two stacks?",
+    "explanation": "Push every new item onto an \"in\" stack. To dequeue, pop from an \"out\" stack; if the out stack is empty, first pop everything from the in stack and push it onto the out stack, which reverses the order so the oldest item is on top. Each item is moved between stacks at most once, so although a single dequeue may cost O(n), the amortised cost of each operation is O(1)."
+  },
+  {
+    "id": 9,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "How can you tell whether a singly linked list contains a cycle, using only constant extra memory?",
+    "explanation": "Use Floyd's tortoise-and-hare method: move one pointer one step at a time and a second pointer two steps at a time. If the list has no cycle, the fast pointer reaches the end. If there is a cycle, the fast pointer eventually catches up with the slow one inside the loop, so the two meet. This runs in O(n) time and O(1) space, unlike storing every visited node in a set, which needs O(n) space."
+  },
+  {
+    "id": 10,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is a doubly linked list, and when is it better than a singly linked list?",
+    "explanation": "In a doubly linked list each node keeps a pointer to the next node and to the previous one. That lets you walk the list in both directions and remove a node in O(1) time when you already hold a reference to it, because you can reach its neighbour on the left directly. The cost is one extra pointer per node and a little more work to keep both links correct. It suits cases such as an LRU cache or a browser's back and forward history."
+  }
+]

@@ -1,0 +1,72 @@
+[
+  {
+    "id": 1,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "How would you choose the TTL for a cached value?",
+    "explanation": "The TTL should match how stale the data is allowed to be and how often it changes. A list of districts or exam syllabus topics changes rarely, so it can be cached for hours, while a stock count in a shop may need only seconds or explicit invalidation. A longer TTL gives a higher hit rate and less database load, but users may see old data longer. A very short TTL keeps data fresh but makes the cache less useful and increases misses. I would also add some random jitter to TTLs so many keys do not expire at the same time, and still delete keys on updates where freshness matters."
+  },
+  {
+    "id": 2,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "What is a dead letter queue, and why is it useful?",
+    "explanation": "A dead letter queue is a separate queue where messages go after failing a set number of times, for example after five delivery attempts. Without it, a message that can never succeed, such as one with corrupt data, would be retried forever, wasting workers and sometimes blocking the messages behind it. Moving it aside lets the rest of the queue flow normally. Engineers can then inspect the failed messages, fix the bug and send them back to the main queue. It is important to set up an alert on the dead letter queue size, otherwise failures pile up silently."
+  },
+  {
+    "id": 3,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Your message queue keeps growing longer every hour. What does that tell you, and what can you do?",
+    "explanation": "It means producers are adding messages faster than consumers can process them, so the backlog and the waiting time for each job keep growing. First I would check whether consumers are slow because of a bug, a slow database or a failing downstream service, since adding more workers will not help if they all wait on the same bottleneck. If the work is simply larger than capacity, I would add more consumers or process messages in batches. If the load is too high even then, I would apply backpressure, such as rejecting or rate limiting new work at the source, or drop low-priority messages. An alert on queue length and message age helps catch this early."
+  },
+  {
+    "id": 4,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Your API must handle 3,000 requests per second at peak, and load testing shows one server handles 400 per second comfortably. How many servers would you run?",
+    "explanation": "Dividing 3,000 by 400 gives 7.5, so at least eight servers just to carry the peak. But running servers at their limit makes latency jump, so I would plan for about 70 percent use, which means 3,000 divided by 280, or about 11 servers. Then I would add room for failures: if one server or one zone of a few servers can go down, the rest must still carry the peak, so I would run 12 or 13. With autoscaling the number can drop at night and rise before the peak, but the minimum should still survive one failure. The reasoning matters more than the exact number: raw division, a utilisation target, then spare capacity for failure."
+  },
+  {
+    "id": 5,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Should an API server cache data in its own process memory or in a shared cache like Redis?",
+    "explanation": "An in-process cache, such as a dictionary or an LRU cache inside the application, is the fastest possible option because a lookup is a memory access with no network trip and no serialisation. The cost is that each server has its own copy, so with four servers you have four caches that can disagree after an update, and every restart or deploy empties it. Redis is shared, so all servers see the same value and one delete invalidates it for everyone, but each read costs a network round trip of around a millisecond plus serialising the data. In-process caching suits small data that rarely changes and can be slightly stale, such as a list of districts or feature flags. Data that changes often and must look the same to all users, such as stock counts or sessions, belongs in the shared cache, and some systems use both layers together."
+  },
+  {
+    "id": 6,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What should a CDN cache, and what should the application's own cache such as Redis cache instead?",
+    "explanation": "A CDN keeps copies of responses on servers close to users, so it is ideal for content that is the same for everyone, such as images, scripts, style sheets, videos and public pages. It cuts latency for users far away and takes most of the bandwidth off your servers. An application cache like Redis sits beside your servers and stores data that is built per user or needs fine control, such as a user's cart, session data or the result of an expensive query. A CDN cannot safely cache a personal page unless the cache key includes the user, which defeats the purpose. So static, shared content goes to the CDN, and personal or frequently changing data goes to the application cache."
+  },
+  {
+    "id": 7,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "A service stores 10,000 new posts a day, each with about 2 KB of text and one 200 KB image. How much storage will it need over five years?",
+    "explanation": "The text is 10,000 times 2 KB, which is about 20 MB a day, so it is tiny. The images are 10,000 times 200 KB, which is about 2 GB a day. Over a year that is roughly 730 GB, and over five years about 3.6 TB, almost all of it images. If the storage keeps three copies for safety, the raw space becomes about 11 TB. This estimate tells me the text can live comfortably in an ordinary database, while the images belong in object storage behind a CDN rather than inside the database."
+  },
+  {
+    "id": 8,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Redis and Memcached are both in-memory caches. How would you choose between them?",
+    "explanation": "Memcached is a simple key-value cache for strings, multi-threaded and very fast, and it is a good choice when you only need get, set and expiry for a plain cache. Redis offers richer data types such as lists, hashes, sets and sorted sets, with atomic operations on them, so you can build counters, rate limiters, queues and leaderboards directly in the cache. Redis can also save data to disk and replicate it, so it survives a restart, which Memcached does not attempt. The cost is that Redis does more and is mostly single-threaded per instance for commands, so heavy work on large values can block other clients. For most new projects I would pick Redis for its flexibility, unless the need is only a plain, very large multi-threaded cache."
+  },
+  {
+    "id": 9,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "When data changes, why do many systems delete the cache entry instead of updating it, and what race condition can still leave stale data?",
+    "explanation": "If two requests update the same row and each also writes the new value into the cache, the cache writes can arrive in a different order from the database writes, leaving the older value cached. Deleting the key is safer because the next read simply loads the current value from the database. A race can still happen: a reader misses the cache and reads the old value from the database, then a writer updates the database and deletes the key, and then the slow reader puts its old value into the cache. The stale value now stays until its TTL expires. Common defences are a short TTL as a safety net, deleting the key a second time after a short delay, or using version numbers so an older value cannot overwrite a newer one."
+  },
+  {
+    "id": 10,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "Exam results go live at 3 PM and you must send an SMS and an app notification to 100,000 students. How would you design this?",
+    "explanation": "I would not send the messages inside the web request; instead, a job reads the list of students and puts one message per student, or small batches, onto a queue. A pool of workers takes messages from the queue and calls the SMS gateway and the push notification service. These providers have rate limits, so the workers must throttle themselves and use retries with backoff for temporary failures, sending permanent failures to a dead letter queue. Each message should have an ID so a retry does not send the same student two SMS. The results website itself also needs caching and extra capacity, because the notifications will make everyone open it at the same moment."
+  }
+]

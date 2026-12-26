@@ -1,0 +1,82 @@
+[
+  {
+    "id": 1,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "The single column `v` of table `Tag` holds NULL, NULL, 4, 4 and 7 in its five rows. This query produces exactly 3 rows.\n```sql\nSELECT DISTINCT v FROM Tag;\n```",
+    "answer": true,
+    "explanation": "DISTINCT treats the two NULLs as duplicates of each other, although `NULL = NULL` is not true, so the result is NULL, 4 and 7. GROUP BY and UNION treat NULLs the same way."
+  },
+  {
+    "id": 2,
+    "kind": "tf",
+    "difficulty": 3,
+    "text": "In SQL's three-valued logic, `NULL AND FALSE` evaluates to UNKNOWN, because any operation that involves NULL gives NULL.",
+    "answer": false,
+    "explanation": "`NULL AND FALSE` is FALSE: whatever the unknown value is, the AND cannot be true. In the same way `NULL OR TRUE` is TRUE; only `NULL AND TRUE` and `NULL OR FALSE` stay UNKNOWN."
+  },
+  {
+    "id": 3,
+    "kind": "tf",
+    "difficulty": 3,
+    "text": "Table `Entry` holds these rows.\n| grp | val |\n| --- | --- |\n| A | 10 |\n| A | 60 |\n| A | 25 |\n| B | 40 |\n| B | 45 |\nThe query below returns only the group B.\n```sql\nSELECT grp\nFROM Entry\nWHERE val > 30\nGROUP BY grp\nHAVING SUM(val) > 80;\n```",
+    "answer": true,
+    "explanation": "WHERE first drops the rows of 30 or less, leaving 60 for A and 40 + 45 = 85 for B. HAVING then keeps the groups whose remaining total is above 80, which is B alone, even though all of A's rows add up to 95."
+  },
+  {
+    "id": 4,
+    "kind": "tf",
+    "difficulty": 3,
+    "text": "Table `Box` has two rows: in one `x` is 3 and in the other `x` is NULL. The query below gives 'some' for both of them.\n```sql\nSELECT CASE x WHEN NULL THEN 'none' ELSE 'some' END FROM Box;\n```",
+    "answer": true,
+    "explanation": "The simple CASE form tests `x = NULL`, which is never true, not even when x is NULL, so every row falls through to ELSE. Catching the NULL needs the searched form, `CASE WHEN x IS NULL THEN ...`."
+  },
+  {
+    "id": 5,
+    "kind": "tf",
+    "difficulty": 1,
+    "text": "The statement below returns 7, because COALESCE skips empty values such as NULL and 0.\n```sql\nSELECT COALESCE(NULL, 0, 7);\n```",
+    "answer": false,
+    "explanation": "It returns 0. COALESCE returns its first argument that is not NULL, and 0 is an ordinary value, not a missing one."
+  },
+  {
+    "id": 6,
+    "kind": "tf",
+    "difficulty": 1,
+    "text": "Table `Staff` holds these rows.\n| name | bonus |\n| --- | --- |\n| Amara | 100 |\n| Kenji | NULL |\n| Lucia | 300 |\n| Tariq | NULL |\nThe query below returns 2 rows: the two people with no bonus recorded.\n```sql\nSELECT name FROM Staff WHERE bonus = NULL;\n```",
+    "answer": false,
+    "explanation": "It returns no rows. `bonus = NULL` evaluates to UNKNOWN for every row, never to true, so nothing passes the filter; the test for a missing value is `bonus IS NULL`."
+  },
+  {
+    "id": 7,
+    "kind": "tf",
+    "difficulty": 1,
+    "text": "In a grouped query, a condition on an aggregate such as `SUM(amount) > 500` may be written in the WHERE clause.",
+    "answer": false,
+    "explanation": "WHERE filters single rows before any groups exist, so it cannot hold an aggregate. A condition on a group's total belongs in HAVING, which runs after the grouping."
+  },
+  {
+    "id": 8,
+    "kind": "tf",
+    "difficulty": 3,
+    "text": "Table `Orders` has three rows, with `amount` 40, 75 and 120. The query below returns one row, holding 0 and NULL.\n```sql\nSELECT COUNT(*), SUM(amount) FROM Orders WHERE amount > 500;\n```",
+    "answer": true,
+    "explanation": "An aggregate query with no GROUP BY always returns one row, even when no row passes the filter. Over that empty set COUNT gives 0, but SUM (like AVG, MIN and MAX) gives NULL."
+  },
+  {
+    "id": 9,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "Table `Result` holds these rows.\n| name | score |\n| --- | --- |\n| Lena | 70 |\n| Kofi | 90 |\n| Aiko | 70 |\n| Raul | 90 |\nThe query below lists the names in the order Kofi, Raul, Aiko, Lena.\n```sql\nSELECT name FROM Result ORDER BY score DESC, name;\n```",
+    "answer": true,
+    "explanation": "Rows are sorted by score from high to low first. The second key, name in ascending order by default, only settles ties: Kofi before Raul at 90, Aiko before Lena at 70."
+  },
+  {
+    "id": 10,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "Standard SQL accepts the query below, because the alias `total` is defined in the SELECT list of the same query.\n```sql\nSELECT price * qty AS total\nFROM Sale\nWHERE total > 100;\n```",
+    "answer": false,
+    "explanation": "WHERE is evaluated before the SELECT list, so the alias does not exist yet when the filter runs. The expression has to be repeated (`WHERE price * qty > 100`) or the query wrapped in a derived table; ORDER BY, which runs last, may use the alias."
+  }
+]

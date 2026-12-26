@@ -1,0 +1,193 @@
+[
+  {
+    "id": 1,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "A language school stores Advise(student, subject, tutor). Each tutor teaches exactly one subject, and a student has exactly one tutor for each subject they study. Which of these statements are true?",
+    "options": [
+      "{student, subject} is a candidate key",
+      "The table is in third normal form",
+      "{student, tutor} is a candidate key",
+      "The table can record which subject a tutor teaches before that tutor has any student",
+      "The table is in Boyce-Codd normal form",
+      "tutor is a non-prime attribute"
+    ],
+    "answer": [
+      0,
+      1,
+      2
+    ],
+    "explanation": "The dependencies are tutor → subject and (student, subject) → tutor, which give the two keys. Every column is in some key, so nothing can break 3NF, but tutor → subject has a left side that is not a key, so BCNF fails. That is why a tutor's subject is stored only on a student's row."
+  },
+  {
+    "id": 2,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "A table is created like this.\n```sql\nCREATE TABLE enrol (\n  student_id INT NOT NULL,\n  course_id  INT NOT NULL,\n  grade      TEXT,\n  PRIMARY KEY (student_id, course_id)\n);\n```\nIt holds the rows (7, 101, 'B'), (7, 102, 'A') and (8, 101, NULL). Each statement below is tried by itself on the table as it stands. Which of them are rejected?",
+    "options": [
+      "`INSERT INTO enrol VALUES (8, 101, 'C')`",
+      "`INSERT INTO enrol VALUES (NULL, 103, 'C')`",
+      "`INSERT INTO enrol VALUES (7, 103, 'B')`",
+      "`INSERT INTO enrol VALUES (7, 101, 'A')`",
+      "`INSERT INTO enrol VALUES (8, 102, 'B')`",
+      "`INSERT INTO enrol VALUES (9, 101, NULL)`"
+    ],
+    "answer": [
+      0,
+      1,
+      3
+    ],
+    "explanation": "With a two-column primary key only the pair must be unique: (7, 101) and (8, 101) are already there, so those inserts fail, and a NULL in a key column is refused. A student or a course may repeat as long as the pair is new, and `grade` may be NULL."
+  },
+  {
+    "id": 3,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "Table Lesson(tutor_id, room_id, hours, tutor_name, room_floor, room_seats) has the primary key (tutor_id, room_id). A tutor's name depends only on tutor_id, a room's floor and seats depend only on room_id, and hours depends on both. Which columns depend on only part of the key, so that they must be moved out to reach second normal form?",
+    "options": [
+      "room_floor",
+      "room_seats",
+      "room_id",
+      "tutor_name",
+      "hours"
+    ],
+    "answer": [
+      0,
+      1,
+      3
+    ],
+    "explanation": "A partial dependency is a non-key column decided by only part of a composite key. tutor_name hangs on tutor_id alone, and room_floor and room_seats on room_id alone. hours needs the whole key, and room_id is part of the key itself."
+  },
+  {
+    "id": 4,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "Relation R(A, B, C, D, E) has the functional dependencies AB → C, C → A, B → D and D → E. Which of its attributes are prime, that is, part of at least one candidate key?",
+    "options": [
+      "C",
+      "E",
+      "A",
+      "D",
+      "B"
+    ],
+    "answer": [
+      0,
+      2,
+      4
+    ],
+    "explanation": "B is on no right-hand side, so it is in every key. {A, B}⁺ and {B, C}⁺ both give all five attributes, and these are the only candidate keys, so A, B and C are prime. D and E are only ever determined by other attributes and belong to no key."
+  },
+  {
+    "id": 5,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "Relation R(A, B, C, D, E) has the functional dependencies A → B, B → C and CD → E. Which of these dependencies follow from them?",
+    "options": [
+      "B → A",
+      "AD → C",
+      "C → B",
+      "A → C",
+      "BD → E",
+      "AD → E"
+    ],
+    "answer": [
+      1,
+      3,
+      4,
+      5
+    ],
+    "explanation": "X → Y follows when Y lies in X⁺. A⁺ = {A, B, C}, so A, and with it {A, D}, gives C. {A, D}⁺ and {B, D}⁺ both contain E, through C and then CD → E. But B⁺ = {B, C} has no A, and C⁺ = {C} has no B."
+  },
+  {
+    "id": 6,
+    "kind": "multi",
+    "difficulty": 1,
+    "text": "A club league keeps everything in one table Roster(player_id, player_name, club_id, club_name, club_ground), with one row per player. Which of these problems does this design have?",
+    "options": [
+      "Renaming a club means changing the row of every one of its players",
+      "Two players cannot belong to the same club",
+      "Deleting a club's last player also deletes the club's name and ground",
+      "A club that has no players yet cannot be recorded without leaving player_id empty",
+      "A player's name cannot be found from player_id"
+    ],
+    "answer": [
+      0,
+      2,
+      3
+    ],
+    "explanation": "Club facts are repeated on every player row, which gives an insertion anomaly (no club without a player), an update anomaly (many rows to change) and a deletion anomaly (the club vanishes with its last player). Nothing stops players sharing a club or looking a player up by the key."
+  },
+  {
+    "id": 7,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "Relation R(A, B, C, D, E, F) has the functional dependencies ABF → C, C → B, C → D and D → E. Which of these attributes appear in every candidate key of R?",
+    "options": [
+      "C",
+      "A",
+      "B",
+      "F",
+      "D"
+    ],
+    "answer": [
+      1,
+      3
+    ],
+    "explanation": "A and F are on no right-hand side, so no other attributes can supply them and every key holds both. The candidate keys are {A, B, F} and {A, C, F}: B is missing from one, C from the other, and D is in neither."
+  },
+  {
+    "id": 8,
+    "kind": "multi",
+    "difficulty": 3,
+    "text": "Each relation below is given with the functional dependencies that hold in it. Which of the relations are in Boyce-Codd normal form?",
+    "options": [
+      "R5(A, B, C) with no non-trivial dependencies at all",
+      "R4(A, B, C, D) with AB → C and AB → D",
+      "R1(A, B, C) with A → B and B → C",
+      "R2(A, B, C) with AB → C and C → A",
+      "R3(A, B, C) with A → B, B → A and A → C"
+    ],
+    "answer": [
+      0,
+      1,
+      4
+    ],
+    "explanation": "BCNF needs the left side of every non-trivial dependency to be a superkey. In R1 the key is A, so B → C breaks it; in R2 the keys are AB and BC, so C → A breaks it. In R3 both A and B are keys, in R4 AB is the key, and R5 has no dependency that could break the rule."
+  },
+  {
+    "id": 9,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "Three tables are created like this.\n```sql\nCREATE TABLE team (id INT PRIMARY KEY, name TEXT);\nCREATE TABLE player (\n  id INT PRIMARY KEY,\n  team_id INT REFERENCES team(id) ON DELETE SET NULL\n);\nCREATE TABLE fixture (\n  id INT PRIMARY KEY,\n  team_id INT NOT NULL REFERENCES team(id) ON DELETE CASCADE\n);\n```\n`team` has the ids 1, 2 and 3. The four players have team_id 1, 2, 2 and 3. The five fixtures have team_id 2, 2, 1, 3 and 2. Then `DELETE FROM team WHERE id = 2` is run. Which of these statements are true afterwards?",
+    "options": [
+      "Two rows of `player` now have NULL in `team_id`",
+      "`fixture` now has 2 rows",
+      "The DELETE is rejected, because team 2 is still referred to",
+      "`player` still has 4 rows",
+      "`fixture` still has 5 rows, three of them with NULL in `team_id`"
+    ],
+    "answer": [
+      0,
+      1,
+      3
+    ],
+    "explanation": "Both foreign keys say what to do when a team is deleted, so the DELETE succeeds. SET NULL keeps the two players of team 2 and empties their team_id; CASCADE deletes the three fixtures of team 2, leaving 2."
+  },
+  {
+    "id": 10,
+    "kind": "multi",
+    "difficulty": 1,
+    "text": "Relation R(A, B, C, D) has only the functional dependencies A → B and B → C. Which of these attribute sets are superkeys of R?",
+    "options": [
+      "{B, D}",
+      "{A}",
+      "{A, D}",
+      "{A, B, D}"
+    ],
+    "answer": [
+      2,
+      3
+    ],
+    "explanation": "D appears on no right-hand side, so a superkey must contain D, and it also needs A, since {B, D}⁺ = {B, C, D} misses A. {A, D}⁺ = {A, B, C, D}, so {A, D} and every set that contains it is a superkey."
+  }
+]

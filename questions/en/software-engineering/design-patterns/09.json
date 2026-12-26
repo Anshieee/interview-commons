@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Each entry of `shipping` is one interchangeable way of working out a cost. What does this JavaScript print?\n```js\nconst shipping = {\n  ground: w => 5 + w * 1,\n  air: w => 10 + w * 3,\n  pickup: () => 0,\n};\n\nfunction quote(method, weight) {\n  return shipping[method](weight);\n}\n\nconsole.log(quote(\"air\", 4) - quote(\"ground\", 4));\n```",
+    "options": [
+      "`9`",
+      "`31`",
+      "`13`",
+      "`22`"
+    ],
+    "answer": 2,
+    "explanation": "The air strategy gives 10 + 4 × 3 = 22 and the ground strategy gives 5 + 4 × 1 = 9, so the difference is 13. Functions kept in a map are a lightweight form of Strategy."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Jin's `Archiver` must switch between fast and small compression on the same object while the program runs, depending on battery level. A colleague suggests Template Method with subclasses `FastArchiver` and `SmallArchiver`. Why does Strategy fit better?",
+    "options": [
+      "Template Method cannot share any code between the two subclasses",
+      "Template Method forces every step to be abstract, including the shared ones",
+      "A strategy can be replaced on a live `Archiver`; a subclass is fixed at creation",
+      "Strategy needs fewer classes, because the two algorithms merge into one"
+    ],
+    "answer": 2,
+    "explanation": "Strategy varies behaviour by composition, so the context can be given another strategy at any time. Template Method varies it by inheritance, and an object cannot change its class."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Layla wraps a `FileSource` in a `CachedSource` decorator; both classes implement the interface `Source`. Older Java code tests `src instanceof FileSource` before it enables seeking. What happens for the wrapped object, and what does this show?",
+    "options": [
+      "The code does not compile, because a decorated object has no static type",
+      "The test is true, because a decorator inherits from the class it wraps",
+      "The test is true, because `instanceof` looks through to the innermost wrapped object",
+      "The test is false: the decorator implements `Source` but is not a `FileSource`"
+    ],
+    "answer": 3,
+    "explanation": "`CachedSource` implements `Source` and holds a `FileSource`; it does not extend it, so the type test fails. A decorated object is not identical to its component, which is a known drawback of the pattern."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A game creates a terrain, a set of enemies and a soundtrack for each level, and the three must always come from the same theme (ice, desert or jungle). The level code should not name any concrete class. Which pattern fits best?",
+    "options": [
+      "Builder",
+      "Abstract Factory",
+      "Decorator",
+      "Singleton"
+    ],
+    "answer": 1,
+    "explanation": "The need is a family of related objects that must match, created without naming concrete classes: one factory per theme, all behind one interface. Builder assembles a single complex object step by step."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "The user interface calls only `OrderDesk.place`. Which pattern is `OrderDesk`?\n```java\nclass OrderDesk {\n    private final Stock stock = new Stock();\n    private final Payments payments = new Payments();\n    private final Courier courier = new Courier();\n\n    void place(Order o) {\n        stock.reserve(o.items());\n        payments.charge(o.customer(), o.total());\n        courier.book(o.address());\n    }\n}\n```",
+    "options": [
+      "Facade",
+      "Proxy",
+      "Composite",
+      "Adapter"
+    ],
+    "answer": 0,
+    "explanation": "`OrderDesk` gives one simple entry point to several subsystem classes and runs them in the right order. The caller no longer depends on `Stock`, `Payments` or `Courier`."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "What does this Python code print?\n```python\ndef twice(fn):\n    def wrapper(x):\n        return fn(fn(x))\n    return wrapper\n\ndef plus_one(fn):\n    def wrapper(x):\n        return fn(x) + 1\n    return wrapper\n\n@twice\n@plus_one\ndef double(x):\n    return x * 2\n\nprint(double(3))\n```",
+    "options": [
+      "`12`",
+      "`14`",
+      "`13`",
+      "`15`"
+    ],
+    "answer": 3,
+    "explanation": "The decorator nearest the function is applied first, so `plus_one` turns `double` into x → 2x + 1, and `twice` applies that function two times: 3 → 7 → 15. The answer 13 would come from the opposite stacking order."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "An Abstract Factory `Kit` has four concrete factories, one per theme, and each makes a button, a checkbox and a menu. Which change touches the most existing code?",
+    "options": [
+      "Rewriting the menu class of one theme",
+      "Choosing a different kit when the program starts",
+      "Adding a fourth product, a slider, to what every kit makes",
+      "Adding a fifth theme with its own kit and widgets"
+    ],
+    "answer": 2,
+    "explanation": "A new product kind means a new method on the `Kit` interface and an implementation in all four existing factories. A new theme is only new classes, and swapping the kit is one line where it is created."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Other modules call only `build(path)`. Which pattern is this JavaScript function playing?\n```js\nfunction build(path) {\n  const tokens = new Lexer().scan(readSource(path));\n  const tree = new Parser().parse(tokens);\n  new Checker().verify(tree);\n  return new Emitter().emit(tree);\n}\n```",
+    "options": [
+      "Builder",
+      "Template Method",
+      "Iterator",
+      "Facade"
+    ],
+    "answer": 3,
+    "explanation": "One call hides four subsystem classes and the order in which they must be used, which is what a facade does. It is not Template Method, because no subclass fills in or overrides any step."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Chidi's `Folder.size()` adds up its children by recursion on every call. To speed it up, each folder now caches its total. A file four levels down then grows. What must the design provide so that no stale total is returned?",
+    "options": [
+      "A second cache inside every file, because files are where the sizes change",
+      "A way to reach every ancestor folder, such as a parent reference, so each can drop its total",
+      "Nothing more: only the folder that directly holds the file has a total that changed",
+      "A rule that folders may never be nested more than three levels deep in the tree"
+    ],
+    "answer": 1,
+    "explanation": "The file's size is part of the total of every folder on the path up to the root, so all of those caches are now wrong. Invalidating them needs child-to-parent links or an equivalent notification."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A third database must be supported, with its own connection class and its own command class. Following the same design, what is the least that must be written?\n```python\nclass PgFactory:\n    def connection(self): return PgConnection()\n    def command(self): return PgCommand()\n\nclass LiteFactory:\n    def connection(self): return LiteConnection()\n    def command(self): return LiteCommand()\n\ndef run(factory):\n    conn = factory.connection()\n    cmd = factory.command()\n    cmd.execute(conn)\n```",
+    "options": [
+      "Three new classes (one factory, two products); `run` stays as it is",
+      "Two new classes (the products) and a new branch inside `run`",
+      "Three new classes and a second version of `run` for the new factory",
+      "One new class (a factory) that returns the existing products"
+    ],
+    "answer": 0,
+    "explanation": "A new family needs its two products and one factory that creates them: 2 + 1 = 3 classes. `run` depends only on the factory's two methods, so it does not change."
+  }
+]

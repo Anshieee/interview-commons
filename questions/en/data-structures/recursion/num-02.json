@@ -1,0 +1,60 @@
+[
+  {
+    "id": 1,
+    "kind": "num",
+    "difficulty": 3,
+    "text": "Ibrahim evaluates `m(95)` with the nested recursion below. What does he get?\n```python\ndef m(n):\n    if n > 100:\n        return n - 10\n    return m(m(n + 11))\n```",
+    "answer": 91,
+    "explanation": "m(95) = m(m(106)) = m(96), and in the same way it becomes m(97), m(98), m(99) and m(100), then m(m(111)) = m(101). Finally m(101) = 101 - 10 = 91."
+  },
+  {
+    "id": 2,
+    "kind": "num",
+    "difficulty": 2,
+    "text": "Hannah calls `mix(13, 11)` in C. Which integer does the function hand back?\n```c\nint mix(int a, int b) {\n    if (b == 0) return 0;\n    if (b % 2 == 0) return mix(a + a, b / 2);\n    return a + mix(a + a, b / 2);\n}\n```",
+    "answer": 143,
+    "explanation": "The function doubles a and halves b, adding a whenever b is odd. With b = 11, 5, 2, 1 the value of a is 13, 26, 52, 104, and 52 is skipped because 2 is even: 13 + 26 + 104 = 143, which is 13 * 11."
+  },
+  {
+    "id": 3,
+    "kind": "num",
+    "difficulty": 3,
+    "text": "The dictionary `memo` stores every Fibonacci result once it is known. What does the program output?\n```python\ncalls = 0\nmemo = {}\n\ndef fib(n):\n    global calls\n    calls += 1\n    if n in memo:\n        return memo[n]\n    memo[n] = n if n < 2 else fib(n - 1) + fib(n - 2)\n    return memo[n]\n\nfib(10)\nprint(calls)\n```",
+    "answer": 19,
+    "unit": "calls",
+    "explanation": "Only fib(10), fib(9), ..., fib(2) get past the memo check and make two calls each, 9 * 2 = 18 calls; every other call returns at once from memo or as a base case. With the first call fib(10) that makes 19."
+  },
+  {
+    "id": 4,
+    "kind": "num",
+    "difficulty": 3,
+    "text": "This is the Ackermann function. What does the last line print?\n```python\ndef ack(m, n):\n    if m == 0:\n        return n + 1\n    if n == 0:\n        return ack(m - 1, 1)\n    return ack(m - 1, ack(m, n - 1))\n\nprint(ack(2, 3))\n```",
+    "answer": 9,
+    "explanation": "From the rules, ack(1, n) works out to n + 2, so ack(2, n) = ack(1, ack(2, n - 1)) adds 2 for each step up from ack(2, 0) = ack(1, 1) = 3. Hence ack(2, 3) = 3 + 2 * 3 = 9."
+  },
+  {
+    "id": 5,
+    "kind": "num",
+    "difficulty": 2,
+    "text": "Evaluating `gcd(252, 105)` with this function makes how many calls to `gcd`, including the outermost one?\n```python\ndef gcd(a, b):\n    if b == 0:\n        return a\n    return gcd(b, a % b)\n```",
+    "answer": 4,
+    "unit": "calls",
+    "explanation": "The calls are gcd(252, 105), gcd(105, 42), gcd(42, 21) and gcd(21, 0), which returns 21. That is 4 calls."
+  },
+  {
+    "id": 6,
+    "kind": "num",
+    "difficulty": 1,
+    "text": "The cost of a recursive routine satisfies T(1) = 2 and T(n) = T(n - 1) + 3 for n > 1. What is T(10)?",
+    "answer": 29,
+    "explanation": "Going from T(1) to T(10) adds 3 nine times: 2 + 9 * 3 = 29."
+  },
+  {
+    "id": 7,
+    "kind": "num",
+    "difficulty": 2,
+    "text": "Mei traces the call `pieces(20)` by hand. What result should she get?\n```python\ndef pieces(n):\n    if n < 2:\n        return 1\n    return pieces(n // 2) + pieces(n // 3) + 1\n```",
+    "answer": 17,
+    "explanation": "pieces(2) = pieces(3) = 3, pieces(5) = 3 + 1 + 1 = 5, pieces(6) = 3 + 3 + 1 = 7 and pieces(10) = 5 + 3 + 1 = 9. So pieces(20) = pieces(10) + pieces(6) + 1 = 17."
+  }
+]

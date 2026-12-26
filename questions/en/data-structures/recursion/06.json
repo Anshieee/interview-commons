@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A function is written as f(n) = n * f(n - 1), with no base case at all. What happens when f(3) is called?",
+    "options": [
+      "It keeps calling itself until the call stack overflows",
+      "It returns 6",
+      "It returns 0",
+      "It returns 3"
+    ],
+    "answer": 0,
+    "explanation": "Without a base case nothing stops the calls f(2), f(1), f(0), f(-1), ..., so the stack eventually runs out."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Given f(n) = 1 if n <= 0, otherwise 2 * f(n - 4), what is f(15)?",
+    "options": [
+      "30",
+      "8",
+      "16",
+      "32"
+    ],
+    "answer": 2,
+    "explanation": "The calls go 15, 11, 7, 3, -1: four doublings before the base case, so f(15) = $2^4$ = 16."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "The recursive Tower of Hanoi solution moves 25 discs. Roughly how many moves does it make?",
+    "options": [
+      "About 33 million",
+      "About 50",
+      "About 1 billion",
+      "About 625"
+    ],
+    "answer": 0,
+    "explanation": "It makes $2^{25} - 1$ moves; $2^{25} = 32 \\times 2^{20}$, about 33.5 million."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Given g(n) = 1 if n <= 2, otherwise g(n - 1) + g(n - 3), with no stored results, how many calls of g are made in all when g(6) is called (counting the first call)?",
+    "options": [
+      "7",
+      "11",
+      "9",
+      "6"
+    ],
+    "answer": 1,
+    "explanation": "g(6) calls g(5) and g(3); g(5) calls g(4) and g(2); g(4) calls g(3) and g(1); each of the two g(3) calls g(2) and g(0). That is 1 + 1 + 1 + 2 + 3 + 1 + 2 = 11 calls for n = 6, 5, 4, 3, 2, 1, 0."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Given f(m, n) = if m = 0 then n else f(m - 1, n + 1), what is f(17, 25)?",
+    "options": [
+      "17",
+      "25",
+      "8",
+      "42"
+    ],
+    "answer": 3,
+    "explanation": "Each call moves 1 from m to n, so the total stays 17 + 25 = 42 until m reaches 0."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Given f(n) = n if n < 3, otherwise f(n - 1) + f(n - 3), what is f(8)?",
+    "options": [
+      "10",
+      "21",
+      "13",
+      "15"
+    ],
+    "answer": 3,
+    "explanation": "From f(0), f(1), f(2) = 0, 1, 2 the values run 2, 3, 5, 7, 10, 15 for n = 3 to 8."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Given show(n) = if n > 0 { print n; show(n - 2) }, what does show(7) print?",
+    "options": [
+      "7 5 3 1 -1",
+      "7 5 3 1",
+      "1 3 5 7",
+      "7 5 3"
+    ],
+    "answer": 1,
+    "explanation": "It prints 7, 5, 3, 1 and then the call show(-1) does nothing."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "s(n) = if n = 0 then 0 else n + s(n - 1). If s(k) = 36, what is k?",
+    "options": [
+      "9",
+      "8",
+      "36",
+      "6"
+    ],
+    "answer": 1,
+    "explanation": "s(k) = k(k + 1)/2, and 8 x 9 / 2 = 36."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "fib(n) = if n <= 1 then n else fib(n - 1) + fib(n - 2) is called as fib(30). Roughly how many calls are made in total?",
+    "options": [
+      "About 1 billion",
+      "About 60",
+      "About 2.7 million",
+      "About 900"
+    ],
+    "answer": 2,
+    "explanation": "The call count is 2 x F(31) - 1 where F(31) = 1,346,269, giving 2,692,537 calls."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "P(e) = 2 * P(e - 1) with P(0) = 1, and Q(e) = Q(e / 2) squared with Q(1) = 2. How many multiplications do P(16) and Q(16) use?",
+    "options": [
+      "4 and 16",
+      "16 and 8",
+      "8 and 4",
+      "16 and 4"
+    ],
+    "answer": 3,
+    "explanation": "P multiplies once per step from 16 down to 0, which is 16 times; Q squares at 16, 8, 4 and 2, which is 4 times."
+  }
+]

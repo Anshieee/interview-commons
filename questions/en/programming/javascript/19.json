@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A comparator uses `||` to add a second sorting rule. What is logged?\n```js\nconst squad = [\n  { name: \"Chidi\", age: 31 },\n  { name: \"Ana\", age: 27 },\n  { name: \"Bao\", age: 31 },\n];\nsquad.sort((p, q) => q.age - p.age || p.name.localeCompare(q.name));\nconsole.log(squad.map((p) => p.name).join(\" \"));\n```",
+    "options": [
+      "`Ana Chidi Bao`",
+      "`Bao Chidi Ana`",
+      "`Ana Bao Chidi`",
+      "`Chidi Bao Ana`"
+    ],
+    "answer": 1,
+    "explanation": "`q.age - p.age` puts the older people first. For Chidi and Bao it is 0, which is falsy, so `||` falls through to the name comparison and Bao goes before Chidi; Ana, aged 27, is last."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "The pattern has two named groups. What does this program log?\n```js\nconst m = \"seat K27\".match(/(?<row>[A-Z])(?<num>\\d+)/);\nconsole.log(m.groups.row, m[2], typeof m.groups.num, m.index);\n```",
+    "options": [
+      "`K K27 string 5`",
+      "`K 27 number 5`",
+      "`K 27 string 0`",
+      "`K 27 string 5`"
+    ],
+    "answer": 3,
+    "explanation": "Named groups are found under `groups` and also by number, so `m[2]` is the second group, \"27\". Captured text is always a string, and `index` is where the match starts: \"K\" is at index 5."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A string is split by a pattern, first without and then with a capturing group. What is logged?\n```js\nconst row = \"a1b22c\";\nconsole.log(row.split(/\\d+/).join(\"|\"), row.split(/(\\d+)/).length);\n```",
+    "options": [
+      "`a|b|c 5`",
+      "`a|b|c 2`",
+      "`a|1|b|22|c 5`",
+      "`a|b|c 3`"
+    ],
+    "answer": 0,
+    "explanation": "Splitting on runs of digits leaves \"a\", \"b\" and \"c\". When the pattern has a capturing group, the captured separators are kept in the result too: `[\"a\", \"1\", \"b\", \"22\", \"c\"]`, 5 items."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Vowels are counted with and without the `i` flag. What does this snippet log?\n```js\nconst phrase = \"Regular Expression\";\nconst small = phrase.match(/[aeiou]/g).length;\nconst anyCase = phrase.match(/[aeiou]/gi).length;\nconsole.log(small, anyCase);\n```",
+    "options": [
+      "`5 7`",
+      "`7 7`",
+      "`6 7`",
+      "`6 6`"
+    ],
+    "answer": 2,
+    "explanation": "The small vowels are e, u, a in \"Regular\" and e, i, o in \"Expression\", which makes 6. The `i` flag also lets the class match the capital \"E\", making 7."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "One template literal runs over two lines, and two others hold a backslash. What does this program log?\n```js\nconst memo = `a\nb`;\nconsole.log(memo.length, memo.split(\"\\n\").length, `x\\ty`.length, String.raw`x\\ty`.length);\n```",
+    "options": [
+      "`3 2 4 4`",
+      "`3 2 3 4`",
+      "`2 2 3 4`",
+      "`3 2 3 3`"
+    ],
+    "answer": 1,
+    "explanation": "The line break inside the backticks is part of the string, so `memo` is \"a\", a newline and \"b\": 3 characters on 2 lines. In an ordinary template `\\t` is one tab character, giving length 3, but `String.raw` keeps the backslash and the \"t\" as two characters, giving 4."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Nothing in the array passes the test. What does this program log?\n```js\nconst bins = [3, 8, 5];\nconst one = bins.find((n) => n > 10);\nconst many = bins.filter((n) => n > 10);\nconsole.log(one, many.length, Boolean(many), one ?? \"none\");\n```",
+    "options": [
+      "`undefined 0 true none`",
+      "`undefined 0 false none`",
+      "`-1 0 true -1`",
+      "`null 0 true none`"
+    ],
+    "answer": 0,
+    "explanation": "With no match `find` returns `undefined`, and `filter` returns an empty array. An empty array is still truthy, and `??` swaps the `undefined` for \"none\"."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A book is looked up with `find`, changed, and the list is then filtered. What is logged?\n```js\nconst books = [{ title: \"Dune\", lent: false }, { title: \"Emma\", lent: false }];\nconst hit = books.find((b) => b.title === \"Emma\");\nhit.lent = true;\nconst out = books.filter((b) => b.lent);\nout.pop();\nconsole.log(books[1].lent, books.length, out.length);\n```",
+    "options": [
+      "`true 1 0`",
+      "`true 2 0`",
+      "`true 2 1`",
+      "`false 2 0`"
+    ],
+    "answer": 1,
+    "explanation": "`find` returns the object itself, not a copy, so setting `hit.lent` changes the object inside `books`. `filter` returns a new array, so `pop` empties `out` and leaves `books` with its 2 elements."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "The prices in this array are strings. What does the program log?\n```js\nconst tags = [\"40\", \"7\", \"150\"];\nconst plain = [...tags].sort();\nconst numeric = [...tags].sort((x, y) => x - y);\nconsole.log(plain.join(), numeric.join());\n```",
+    "options": [
+      "`150,40,7 150,40,7`",
+      "`150,40,7 7,40,150`",
+      "`7,40,150 7,40,150`",
+      "`40,7,150 7,40,150`"
+    ],
+    "answer": 1,
+    "explanation": "With no comparator the values are compared as text, character by character, so \"150\" comes before \"40\" and \"40\" before \"7\". In `x - y` the strings are converted to numbers, which gives the numeric order 7, 40, 150."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A line of numbers has stray spaces in it. What is logged?\n```js\nconst raw = \" 4, 8 ,15 \";\nconst cells = raw.split(\",\").map((s) => s.trim());\nconsole.log(cells.join(\"|\"), raw.trim().length, raw.length);\n```",
+    "options": [
+      "`4| 8 |15 8 10`",
+      "`4|8|15 10 10`",
+      "`4|8|15 8 10`",
+      "`4|8|15 6 10`"
+    ],
+    "answer": 2,
+    "explanation": "Each piece is trimmed, so the cells are \"4\", \"8\" and \"15\". `trim` on the whole string removes only the space at each end, leaving 8 of the 10 characters, and `raw` is not changed."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Three checks are made on a file name. What is logged?\n```js\nconst upload = \"report.final.pdf\";\nconsole.log(upload.endsWith(\".pdf\"), upload.startsWith(\"final\"), upload.includes(\"final\"));\n```",
+    "options": [
+      "`true true true`",
+      "`true false false`",
+      "`false false true`",
+      "`true false true`"
+    ],
+    "answer": 3,
+    "explanation": "The name ends with \".pdf\" and has \"final\" in the middle, so `endsWith` and `includes` are `true`. It starts with \"report\", so `startsWith(\"final\")` is `false`."
+  }
+]

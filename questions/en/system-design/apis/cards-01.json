@@ -1,0 +1,72 @@
+[
+  {
+    "id": 1,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Should a mobile app refresh new messages by polling every few seconds or by using push notifications?",
+    "explanation": "Polling is simple: the app asks the API at a fixed interval whether anything is new, and it works with any server. But most polls return nothing, each one wakes the radio and drains the battery, and the server must handle requests from every open app all the time. Push notifications through services like Firebase Cloud Messaging let the server send a small message only when something happens, and the phone's operating system delivers it even when the app is in the background. The cost is extra setup, dependence on a third-party service, and delivery that is fast but not guaranteed. A common design is to push a short signal and then let the app fetch the actual messages from the API."
+  },
+  {
+    "id": 2,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "When an API rejects a client for exceeding its rate limit, what should the response contain, and how should a well-behaved client react?",
+    "explanation": "The server should return 429 Too Many Requests, not a 500 or a 403, so the client knows the problem is speed and not permission. It should include a Retry-After header with the number of seconds to wait, and many APIs also send headers showing the limit, the remaining requests and when the window resets. A good client reads these headers and slows down before hitting the limit, rather than waiting for errors. When it does get a 429, it waits for the time given, or uses exponential backoff with jitter if no time is given, and does not retry in a tight loop. Clients that ignore this often get blocked for longer, and their retries make the overload worse for everyone."
+  },
+  {
+    "id": 3,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Which changes to an API are breaking changes, and which are safe for existing clients?",
+    "explanation": "A breaking change is one that can make a client that worked yesterday fail today. Examples are removing or renaming a field or endpoint, changing a field's type or meaning, making an optional input required, and tightening validation. Safe, additive changes include adding a new endpoint, adding an optional input, and adding a new field to a response, provided clients are written to ignore fields they do not know. Breaking changes should go into a new API version, with the old one kept for a stated period and clear deprecation notices. A subtle trap is adding a new value to an enum, which can break clients that handle only the values they knew about."
+  },
+  {
+    "id": 4,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Should an API send pagination links in the Link header or in the JSON body?",
+    "explanation": "The Link header, as used by GitHub's API, puts URLs with rel values like next and prev in the headers, so the body stays a plain list and generic HTTP tools can follow pages. The cost is that many front-end developers never look at headers, some browser code cannot read them across origins unless the server exposes them through CORS, and the header is awkward to parse. Putting a next cursor or next URL in the JSON body is easier to discover, easier to log and works with any client library. Most modern public APIs put it in the body, often inside a wrapper object with the list. Either works, as long as the client is never asked to build the next page's URL itself."
+  },
+  {
+    "id": 5,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "A mobile app's home screen calls an API that returns 2 MB of JSON, and users on slow mobile data wait a long time. What would you change?",
+    "explanation": "First I would see what the screen actually shows, because such responses often include full objects, long descriptions and nested lists that the screen never uses. I would return only the needed fields, either through a lighter endpoint for this screen or a fields parameter, and paginate long lists so the first screen loads only the first twenty items. I would also make sure the response is compressed with gzip or Brotli, which often shrinks JSON to a fifth of its size. Images should be sent as URLs to properly sized files instead of being embedded in the JSON. Together these changes can easily cut the payload from megabytes to tens of kilobytes, which matters a lot on a slow connection."
+  },
+  {
+    "id": 6,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "How would you name the URLs and choose the methods for a REST API that manages books?",
+    "explanation": "Resources are named with plural nouns and the HTTP method says what to do with them, instead of putting verbs in the URL. So GET /books lists books, POST /books creates one, GET /books/42 reads book 42, PUT or PATCH /books/42 updates it, and DELETE /books/42 removes it. Related data can be nested one level, such as GET /books/42/reviews, while filtering, sorting and paging go in the query string, such as GET /books?author=sharma&sort=title. A common mistake is a URL like /getAllBooks or /deleteBook?id=42, which ignores the methods and makes the API inconsistent."
+  },
+  {
+    "id": 7,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "An API returns database entity objects directly as JSON, and after a developer added a field to the User entity, password hashes started appearing in responses. How would you prevent this?",
+    "explanation": "When entities are serialized directly, every field added to the database model automatically becomes part of the public API, including sensitive or internal ones. I would introduce separate response objects, often called DTOs, that list exactly which fields the client receives, and map entities to them in one place. The API then changes only when someone deliberately edits the DTO, and the database schema can evolve without breaking clients. The same applies to input, where a request DTO stops users from setting fields like isAdmin through mass assignment. The cost is some mapping code, which can be reduced with a mapper library, but it is far cheaper than a data leak."
+  },
+  {
+    "id": 8,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is a chatty API, and why is it a problem for a mobile app?",
+    "explanation": "A chatty API forces the client to make many small calls to build one screen, for example one call for the user, one for their courses, and one more for every course to get progress. On a mobile network each round trip can cost 100 to 300 milliseconds, so ten sequential calls make the screen feel slow even if each call is fast on the server. It also drains battery and multiplies the chance that one call fails. The fixes are to add endpoints shaped around what the screen needs, to allow embedding or expanding related data in one response, or to use GraphQL so the client asks for everything at once. The trade-off is that very coarse endpoints send more data than some clients need, so the design should follow real usage."
+  },
+  {
+    "id": 9,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "Which status codes should a REST API return after a successful POST that creates a record and after a successful DELETE, and why?",
+    "explanation": "For a POST that creates a resource, the right code is 201 Created, together with a Location header that gives the URL of the new resource, and usually the created object in the body so the client sees the ID and defaults. Returning a plain 200 works but hides the fact that something new was made. For a DELETE that succeeds, 204 No Content is common because there is nothing useful to return, though 200 with a small body is also fine. If the work will happen later rather than immediately, 202 Accepted tells the client that the request was received but not finished. Using these codes correctly lets generic clients and monitoring tools understand results without reading the body."
+  },
+  {
+    "id": 10,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "What is PKCE in OAuth, and why do mobile apps and single-page applications need it?",
+    "explanation": "PKCE, Proof Key for Code Exchange, protects the authorization code flow for clients that cannot keep a secret, such as mobile apps or JavaScript running in a browser. Before redirecting the user to log in, the app creates a random code verifier and sends only its hash, the code challenge, with the request. When the app later exchanges the authorization code for tokens, it must present the original verifier, and the server checks that it hashes to the challenge. If another app on the phone intercepts the redirect and steals the code, it cannot use it because it never saw the verifier. Current OAuth guidance recommends PKCE for every client, including server-side ones, as extra protection."
+  }
+]

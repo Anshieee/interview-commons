@@ -1,0 +1,72 @@
+[
+  {
+    "id": 1,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "Why do Python style guides say to write if x is None rather than if x == None?",
+    "explanation": "None is a single object in Python, so the identity test asks exactly the question you mean: is this variable that one object. The equality test == calls the __eq__ method of x, and a class is free to define __eq__ however it likes, so x == None can return True for an object that is not None, or even return something that is not a boolean. A NumPy array is a good example: arr == None compares every element and returns an array, and putting that in an if statement raises an error. The is check is also slightly faster because it only compares two addresses and never calls a method. For numbers and strings, though, you should still compare with ==, because equal values are often different objects."
+  },
+  {
+    "id": 2,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "What goes wrong if you remove items from a list while looping over it, and how do you avoid it?",
+    "explanation": "A for loop over a list walks forward by an internal index, so removing an item shifts the later items one place left and the loop skips the item that moved into the current position. No error is raised; the result is just silently wrong, for example removing even numbers from [2, 4, 5] this way leaves [4, 5]. A dictionary is stricter and raises a RuntimeError if its size changes during iteration. The safe approaches are to build a new list with a comprehension that keeps only the wanted items, or to loop over a copy of the list while removing from the original."
+  },
+  {
+    "id": 3,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is a decorator in Python?",
+    "explanation": "A decorator is a function that takes another function and returns a new function that usually wraps the original with extra behaviour. Writing @timer on the line above def work is just shorthand for work = timer(work). Decorators are used for logging, measuring time, checking permissions, caching results and registering routes in web frameworks, without repeating that code in every function. A common pitfall is that the wrapper hides the original function's name and docstring, which is why wrappers are usually written with functools.wraps."
+  },
+  {
+    "id": 4,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Your script opens thousands of files in a loop and eventually crashes with 'Too many open files'. What is the cause and the idiomatic fix?",
+    "explanation": "Each open call takes a file descriptor from the operating system, and every process has a limit on how many it can hold at once. If the code never closes the files, or relies on the garbage collector to close them later, the descriptors pile up until open fails. The idiomatic fix is the with statement, with open(path) as f, which calls close automatically when the block ends, even if an exception is raised. Relying on reference counting to close files happens to work quickly in CPython but not in other implementations such as PyPy, so it is not a safe habit. The same pattern applies to sockets, database connections and locks."
+  },
+  {
+    "id": 5,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Why is using a mutable default argument, such as an empty list, a common bug in Python?",
+    "explanation": "Default argument values are evaluated only once, when the def statement runs, not each time the function is called. So in a function like def add(item, items=[]), every call that leaves out items shares the very same list, and items pile up from earlier calls. The bug is easy to miss because the first call works correctly. The standard fix is to use None as the default and create a fresh list inside the function when the argument is None."
+  },
+  {
+    "id": 6,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "A loop removes items from a list while iterating over it with for x in items, and some items that should be removed are skipped. Explain the cause and two safe ways to do it.",
+    "explanation": "A for loop over a list walks an internal index, and removing an element shifts every later element one place to the left. The loop then moves to the next index, so the element that slid into the current position is never checked. One safe way is to build a new list with a comprehension that keeps only the wanted items, which is also O(n) instead of O(n squared) for repeated remove calls. Another is to iterate over a copy, for x in items[:], while removing from the original. Changing a dict's size during iteration is worse: Python raises RuntimeError, so the same rule of iterating over a copy or building a new dict applies."
+  },
+  {
+    "id": 7,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "In Python, a class inherits from a LoggingMixin and a Base class, but the mixin's __init__ never runs, so its attributes are missing. Why, and how do you fix it?",
+    "explanation": "Python calls only the first __init__ it finds along the method resolution order, the MRO, and the next one runs only if that method calls super().__init__(). If the class's own __init__ calls Base.__init__(self) directly, or if one class in the chain does not call super, the chain stops and the mixin is skipped. The fix is cooperative inheritance: every class in the hierarchy, including the mixin and the base, calls super().__init__(**kwargs) and passes along the arguments it does not use. You can print ClassName.__mro__ to see the exact order Python will follow. Because this is easy to get wrong, many teams keep mixins free of __init__ and state altogether, so they only add methods."
+  },
+  {
+    "id": 8,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What happens if you add or delete keys in a Python dictionary while looping over it, and how should you do it instead?",
+    "explanation": "If the dictionary changes size during a for loop over it, Python raises RuntimeError: dictionary changed size during iteration. The iterator walks the internal table in order, and inserting or deleting keys can resize or reorder that table, so continuing would skip or repeat entries. Changing the value of an existing key is allowed because it does not change the table layout. The safe approaches are to loop over a snapshot such as list(d.keys()) while deleting, or to build a new dictionary with a comprehension like {k: v for k, v in d.items() if v > 0}. The comprehension is usually clearer and avoids the problem completely."
+  },
+  {
+    "id": 9,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "A recursive binary search in Python passes arr[:mid] or arr[mid + 1:] to the next call. What is wrong with its complexity?",
+    "explanation": "In Python a slice is a new list, so arr[:mid] copies about half the elements, which takes time and memory proportional to its length. The copies cost n/2 plus n/4 plus n/8 and so on, which adds up to about n, so the search becomes O(n) time instead of O(log n), with extra memory as well. There is also a correctness trap, because the index found inside a slice is relative to that slice, and forgetting to add the offset returns the wrong position. The fix is to keep the original list and pass low and high indexes, or simply use the bisect module. The same mistake happens with slice in JavaScript and Arrays.copyOfRange in Java."
+  },
+  {
+    "id": 10,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "Explain to a junior why name[0] = 'R' raises TypeError in Python when the same idea works on a char array in C.",
+    "explanation": "Python strings are immutable: once a str object is created its characters can never change, so item assignment is simply not supported. To get a changed string you build a new one, for example name = 'R' + name[1:], and the variable now points to the new object while the old one is freed if nothing else uses it. Python makes strings immutable so they can be used as dictionary keys with a fixed hash, shared safely between parts of a program, and interned to save memory. In C a string is just an array of bytes ending in a zero byte, so you can change name[0] in place, but you are also responsible for the array's size and the terminating zero. When you really need many in-place edits in Python, collect pieces in a list and join them, or use a bytearray for raw bytes."
+  }
+]

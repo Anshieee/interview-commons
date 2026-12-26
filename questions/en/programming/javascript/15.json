@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What temperature is logged?\n```js\nconst thermostat = {\n  _t: 20,\n  get temp() {\n    return this._t;\n  },\n  set temp(v) {\n    if (v >= 5 && v <= 30) this._t = v;\n  },\n};\nthermostat.temp = 45;\nthermostat.temp = 18;\nthermostat.temp += 20;\nconsole.log(thermostat.temp);\n```",
+    "options": [
+      "20",
+      "38",
+      "45",
+      "18"
+    ],
+    "answer": 3,
+    "explanation": "The setter ignores 45 and accepts 18. `temp += 20` reads 18 through the getter and passes 38 to the setter, which ignores it, so the value stays 18."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "In what order are the two words logged?\n```js\nconst basket = Promise.resolve('kiwi');\nbasket.then((fruit) => console.log(fruit));\nconsole.log('plum');\n```",
+    "options": [
+      "kiwi, plum",
+      "plum, undefined",
+      "plum, kiwi",
+      "plum"
+    ],
+    "answer": 2,
+    "explanation": "A `then` callback never runs at once, even on a promise that is already fulfilled: it is queued as a microtask. The script logs `plum` first, and then the microtask logs `kiwi`."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "What is logged?\n```js\nconst p = new Promise((resolve, reject) => {\n  resolve('first');\n  resolve('second');\n  reject(new Error('third'));\n});\np.then(\n  (v) => console.log(v),\n  (e) => console.log(e.message)\n);\n```",
+    "options": [
+      "second",
+      "first",
+      "third",
+      "first, second"
+    ],
+    "answer": 1,
+    "explanation": "A promise settles once. After the first `resolve` call, later calls to `resolve` or `reject` have no effect."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "What does this print?\n```js\nconst opts = { retries: 0, timeout: undefined };\nopts.retries ??= 3;\nopts.timeout ??= 500;\nopts.retries ||= 5;\nconsole.log(opts.retries, opts.timeout);\n```",
+    "options": [
+      "0 500",
+      "3 500",
+      "5 undefined",
+      "5 500"
+    ],
+    "answer": 3,
+    "explanation": "`??=` assigns only when the current value is `null` or `undefined`, so `retries` stays 0 and `timeout` becomes 500. `||=` assigns when the value is falsy, and 0 is falsy, so `retries` becomes 5."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A frozen object holds another object. In strict mode, what two lines are printed?\n```js\n'use strict';\nconst config = Object.freeze({ mode: 'fast', limits: { max: 10 } });\nconfig.limits.max = 99;\ntry {\n  config.mode = 'slow';\n} catch (e) {\n  console.log(e.name);\n}\nconsole.log(config.mode, config.limits.max);\n```",
+    "options": [
+      "`TypeError` then `fast 99`",
+      "`TypeError` then `slow 99`",
+      "`slow 99` only",
+      "`TypeError` then `fast 10`"
+    ],
+    "answer": 0,
+    "explanation": "`Object.freeze` is shallow: it locks the object's own properties, not the objects they point to, so `limits.max` can still change. Writing to `mode` on the frozen object throws a `TypeError` in strict mode."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "What does this print?\n```js\nPromise.allSettled([Promise.resolve(8), Promise.reject('late'), 5]).then((out) => {\n  const sum = out\n    .filter((o) => o.status === 'fulfilled')\n    .reduce((s, o) => s + o.value, 0);\n  const why = out.find((o) => o.status === 'rejected').reason;\n  console.log(sum, why);\n});\n```",
+    "options": [
+      "13 late",
+      "13 undefined",
+      "NaN late",
+      "8 late"
+    ],
+    "answer": 0,
+    "explanation": "A fulfilled entry carries `value` and a rejected entry carries `reason`. The plain 5 counts as fulfilled too, so the sum is 8 + 5 = 13 and the reason is `late`."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "What two lines does this print?\n```js\nconst point = { x: 1 };\npoint.x = 2;\npoint.y = 3;\ntry {\n  point = { x: 9 };\n} catch (e) {\n  console.log(e.name);\n}\nconsole.log(point.x, point.y);\n```",
+    "options": [
+      "`TypeError` then `1 undefined`",
+      "`SyntaxError` then `2 3`",
+      "`TypeError` then `2 3`",
+      "`9 undefined` only"
+    ],
+    "answer": 2,
+    "explanation": "`const` stops the name from being given a new value; it does not make the object read-only. Changing and adding properties works, while assigning to `point` again throws a `TypeError` when that line runs."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "The second argument of `JSON.stringify` is an array. What string is printed?\n```js\nconst row = { id: 3, name: 'Zofia', email: 'z@example.org' };\nconsole.log(JSON.stringify(row, ['name', 'id']));\n```",
+    "options": [
+      "`[\"name\",\"id\"]`",
+      "`{\"id\":3,\"name\":\"Zofia\",\"email\":\"z@example.org\"}`",
+      "`{\"name\":\"Zofia\",\"id\":3}`",
+      "`{\"id\":3,\"name\":\"Zofia\"}`"
+    ],
+    "answer": 2,
+    "explanation": "An array as the second argument is a list of the property names to keep. Only those are written, and in the order of that list, so `name` comes before `id` and `email` is dropped."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Three callbacks are attached to promises here. In what order are the numbers logged?\n```js\nconst base = Promise.resolve(10);\nconst plus = base.then((n) => n + 5);\nconst times = base.then((n) => n * 5);\nplus.then((n) => console.log(n));\ntimes.then((n) => console.log(n));\nbase.then((n) => console.log(n));\n```",
+    "options": [
+      "15, 50, 10",
+      "10, 15, 50",
+      "15, 75, 75",
+      "10, 15, 75"
+    ],
+    "answer": 1,
+    "explanation": "`plus` and `times` both branch from `base`, so they get 10 and give 15 and 50; they are not chained to each other. The three callbacks on `base` run first, in the order attached, and the third of them logs 10 before the callbacks on `plus` and `times` get their turn."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "What does this print?\n```js\nasync function fetchPrice() {\n  throw new Error('offline');\n}\nasync function show() {\n  try {\n    const p = await fetchPrice();\n    console.log('price ' + p);\n  } catch (err) {\n    console.log('failed: ' + err.message);\n  } finally {\n    console.log('closed');\n  }\n}\nshow();\n```",
+    "options": [
+      "closed, failed: offline",
+      "failed: offline, closed",
+      "failed: offline",
+      "price undefined, closed"
+    ],
+    "answer": 1,
+    "explanation": "`await` on a rejected promise throws the error inside the async function, so the `try` block stops and `catch` runs. `finally` always runs after it."
+  }
+]

@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Table `refunds(id, customer_id, amount)`; `amount` is never NULL, and customer 7 may have no refunds at all. Which query returns the total refunded to customer 7 and gives 0, not NULL, when there are none?",
+    "options": [
+      "`SELECT COALESCE(amount, 0) FROM refunds WHERE customer_id = 7`",
+      "`SELECT SUM(COALESCE(amount, 0)) FROM refunds WHERE customer_id = 7`",
+      "`SELECT SUM(amount) FROM refunds WHERE customer_id = 7`",
+      "`SELECT COALESCE(SUM(amount), 0) FROM refunds WHERE customer_id = 7`"
+    ],
+    "answer": 3,
+    "explanation": "`SUM` over no rows is NULL, so `COALESCE` must wrap the aggregate. `COALESCE` inside the `SUM` has no row to work on and the result is still NULL, and without an aggregate the query returns no row at all."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "In table `donors(id, name, phone)` the column `phone` is NULL where no number is on file. Which query returns the number of donors who have a phone number on file?",
+    "options": [
+      "`SELECT COUNT(phone) FROM donors`",
+      "`SELECT COUNT(*) FROM donors WHERE phone <> NULL`",
+      "`SELECT COUNT(*) FROM donors`",
+      "`SELECT COUNT(*) FROM donors WHERE phone IS NULL`"
+    ],
+    "answer": 0,
+    "explanation": "`COUNT(phone)` counts only the rows where `phone` is not NULL. `COUNT(*)` counts every donor, `IS NULL` counts those without a number, and `<> NULL` is never true, so it counts none."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Table `cart_lines(cart_id, amount)` has several lines per cart. Which query returns the average value of a whole cart, where a cart's value is the sum of its lines?",
+    "options": [
+      "`SELECT AVG(amount) FROM cart_lines`",
+      "`SELECT SUM(amount) * 1.0 / COUNT(*) FROM cart_lines`",
+      "`SELECT SUM(amount) * 1.0 / COUNT(DISTINCT cart_id) FROM cart_lines`",
+      "`SELECT AVG(amount) FROM cart_lines GROUP BY cart_id`"
+    ],
+    "answer": 2,
+    "explanation": "The total of all the lines divided by the number of different carts is the average cart value. `AVG(amount)` is the average line, dividing by `COUNT(*)` divides by the number of lines and so gives the average line again, and `AVG` with `GROUP BY cart_id` gives the average line of each cart."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "In table `reviews(id, stars)` the column `stars` is NULL where a reviewer left no rating. Which query gives the average number of stars when a missing rating is to be counted as 0?",
+    "options": [
+      "`SELECT COALESCE(AVG(stars), 0) FROM reviews`",
+      "`SELECT SUM(stars) * 1.0 / COUNT(stars) FROM reviews`",
+      "`SELECT AVG(stars) FROM reviews`",
+      "`SELECT AVG(COALESCE(stars, 0)) FROM reviews`"
+    ],
+    "answer": 3,
+    "explanation": "`AVG` skips NULLs, so they must be turned into 0 inside the aggregate to be counted. `AVG(stars)` and `SUM(stars) * 1.0 / COUNT(stars)` both average the rated reviews only, and `COALESCE` outside the aggregate changes nothing unless every rating is missing."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Table `engineers(name, team, salary)`; two people in a team may earn the same. A query of the form `SELECT name FROM (SELECT name, X AS r FROM engineers) t WHERE r = 2` must return everyone who earns the second highest salary of their own team. Which expression should stand in place of X?",
+    "options": [
+      "`DENSE_RANK() OVER (ORDER BY salary DESC)`",
+      "`RANK() OVER (PARTITION BY team ORDER BY salary DESC)`",
+      "`DENSE_RANK() OVER (PARTITION BY team ORDER BY salary DESC)`",
+      "`ROW_NUMBER() OVER (PARTITION BY team ORDER BY salary DESC)`"
+    ],
+    "answer": 2,
+    "explanation": "`DENSE_RANK` gives tied salaries the same rank and leaves no gap, so rank 2 is always the second highest salary of the team. `ROW_NUMBER` gives 2 to one of two people tied at the top, `RANK` skips 2 after such a tie, and without `PARTITION BY` the ranking covers all the teams together."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Table `gauge(day, level)` has one river level per day, with the days numbered 1, 2, 3 and so on. Which expression gives, on each row, the change in level since the day before?",
+    "options": [
+      "`level - FIRST_VALUE(level) OVER (ORDER BY day)`",
+      "`level - LAG(level) OVER (ORDER BY day)`",
+      "`level - LAG(level) OVER (ORDER BY level)`",
+      "`LEAD(level) OVER (ORDER BY day) - level`"
+    ],
+    "answer": 1,
+    "explanation": "`LAG(level) OVER (ORDER BY day)` is the level of the previous day, so subtracting it from the current level gives the change. `LEAD` looks at the next day, ordering the window by `level` compares with the next lower level and not with the day before, and `FIRST_VALUE` measures from day 1."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Table `cases(id, agent, status)`, where `status` is 'open' or 'closed'. Which query shows every agent with the number of that agent's open cases, giving 0 for an agent whose cases are all closed?",
+    "options": [
+      "`SELECT agent, COUNT(CASE WHEN status = 'open' THEN 1 ELSE 0 END) FROM cases GROUP BY agent`",
+      "`SELECT agent, SUM(CASE WHEN status = 'open' THEN 1 ELSE 0 END) FROM cases GROUP BY agent`",
+      "`SELECT agent, COUNT(*) FROM cases WHERE status = 'open' GROUP BY agent`",
+      "`SELECT agent, SUM(CASE WHEN status = 'open' THEN 1 END) FROM cases GROUP BY agent`"
+    ],
+    "answer": 1,
+    "explanation": "The `CASE` gives 1 for an open case and 0 otherwise, so the sum is the number of open cases and can be 0. `COUNT` counts the 1s and the 0s alike, filtering in `WHERE` removes an agent with no open case, and without `ELSE 0` such an agent gets NULL."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Table `scans(category, product, qty)` has one row per sale, and no two products of a category have the same total quantity. A query of the form `SELECT category, product FROM (SELECT category, product, X AS r FROM scans GROUP BY category, product) t WHERE r <= 2` must return the two best-selling products of each category by total quantity. Which expression should stand in place of X?",
+    "options": [
+      "`ROW_NUMBER() OVER (PARTITION BY category ORDER BY SUM(qty) DESC)`",
+      "`ROW_NUMBER() OVER (ORDER BY SUM(qty) DESC)`",
+      "`ROW_NUMBER() OVER (PARTITION BY category ORDER BY COUNT(*) DESC)`",
+      "`ROW_NUMBER() OVER (PARTITION BY product ORDER BY SUM(qty) DESC)`"
+    ],
+    "answer": 0,
+    "explanation": "After grouping, `SUM(qty)` is each product's total, and the window ranks those totals inside each category from the highest down. Without `PARTITION BY category` only the two best products overall get through, `COUNT(*)` ranks by number of sales, and partitioning by product makes every product number 1 in its own window."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Table `entries(account, day, amount)` has one entry per account per day. Which window expression gives a running total of `amount` in day order that starts again from zero for each account?",
+    "options": [
+      "`SUM(amount) OVER (PARTITION BY account ORDER BY day)`",
+      "`SUM(amount) OVER (PARTITION BY account)`",
+      "`SUM(amount) OVER (PARTITION BY day ORDER BY account)`",
+      "`SUM(amount) OVER (ORDER BY account, day)`"
+    ],
+    "answer": 0,
+    "explanation": "`PARTITION BY account` starts the sum again for each account and `ORDER BY day` makes it cumulative. Ordering by account and day without a partition carries the total on from one account to the next, and a partition with no `ORDER BY` shows the account's full total on every row."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "In table `attempts(id, passed)` the column `passed` is 1 for a pass and 0 for a fail, never NULL. Which query returns the percentage of attempts that were passes?",
+    "options": [
+      "`SELECT COUNT(*) * 100.0 / SUM(passed) FROM attempts`",
+      "`SELECT COUNT(passed) * 100.0 / COUNT(*) FROM attempts`",
+      "`SELECT SUM(passed) * 100.0 / COUNT(*) FROM attempts`",
+      "`SELECT AVG(passed) FROM attempts`"
+    ],
+    "answer": 2,
+    "explanation": "The sum of the 1s is the number of passes; multiplied by 100.0 and divided by the number of rows it is the percentage. `COUNT(passed)` counts the fails too and gives 100, `AVG(passed)` is a fraction such as 0.6, and the remaining query divides the wrong way round."
+  }
+]

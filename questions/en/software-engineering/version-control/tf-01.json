@@ -1,0 +1,66 @@
+[
+  {
+    "id": 1,
+    "kind": "tf",
+    "difficulty": 3,
+    "text": "`git push --force-with-lease` overwrites the remote branch even when a teammate has pushed new commits to it since your last fetch.",
+    "answer": false,
+    "explanation": "The lease is a check that the remote branch still sits where your remote-tracking ref says it does. If someone has pushed in between, the push is refused, which is what a plain `--force` would not do."
+  },
+  {
+    "id": 2,
+    "kind": "tf",
+    "difficulty": 3,
+    "text": "Once `git reset --hard HEAD~1` has moved a branch off its last commit, that commit is erased from the repository immediately and cannot be recovered.",
+    "answer": false,
+    "explanation": "The commit object stays in the repository and `git reflog` still shows where the branch was. It can be restored with a new branch or another reset until garbage collection prunes it much later."
+  },
+  {
+    "id": 3,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "Nadia edits a file and stages the whole change with `git add`. A plain `git diff` with no arguments now shows that change.",
+    "answer": false,
+    "explanation": "Plain `git diff` compares the working tree with the index, and after staging those two are the same. The staged change is shown by `git diff --staged`."
+  },
+  {
+    "id": 4,
+    "kind": "tf",
+    "difficulty": 1,
+    "text": "In a detached HEAD state, `HEAD` points directly at a commit and not at a branch name.",
+    "answer": true,
+    "explanation": "Normally `HEAD` names a branch, which in turn points at a commit. Detached means `HEAD` holds a commit directly, so new commits belong to no branch."
+  },
+  {
+    "id": 5,
+    "kind": "tf",
+    "difficulty": 3,
+    "text": "`git merge --squash feature` followed by `git commit` records one new commit on the current branch, and that commit has a single parent.",
+    "answer": true,
+    "explanation": "A squash stages the combined change of the branch without recording the branch as a parent. The result is an ordinary one-parent commit, so the history does not show that `feature` was merged."
+  },
+  {
+    "id": 6,
+    "kind": "tf",
+    "difficulty": 1,
+    "text": "`git pull` is `git fetch` followed by a second step that integrates the fetched commits into the current branch, by a merge or by a rebase.",
+    "answer": true,
+    "explanation": "Fetching only updates the remote-tracking refs. Pull adds the integration step, which is why it can change the checked-out branch and a fetch alone cannot."
+  },
+  {
+    "id": 7,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "Changing only the message of the latest commit with `git commit --amend` gives that commit a new hash.",
+    "answer": true,
+    "explanation": "A commit's hash is computed from everything in it, the message included. The amended commit is a new object that takes the old one's place on the branch."
+  },
+  {
+    "id": 8,
+    "kind": "tf",
+    "difficulty": 3,
+    "text": "With 64 candidate commits between a known good commit and a known bad one, `git bisect` needs about 64 test steps in the worst case to find the first bad commit.",
+    "answer": false,
+    "explanation": "Bisect is a binary search: each test halves the candidates. Since 2 to the power 6 is 64, about 6 steps are enough."
+  }
+]

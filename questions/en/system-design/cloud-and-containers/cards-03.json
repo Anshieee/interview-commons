@@ -1,0 +1,72 @@
+[
+  {
+    "id": 1,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "What is the Terraform state file, and what is configuration drift?",
+    "explanation": "Terraform keeps a state file that maps each resource in your code to the real resource it created in the cloud, along with its current attributes. On each plan it compares the code, the state and the real infrastructure to decide what to create, change or destroy. Because the state can contain secrets and must not be edited by two people at once, teams store it remotely with encryption and locking. Configuration drift happens when someone changes infrastructure by hand in the cloud console, so reality no longer matches the code. The next plan will show the difference and may undo the manual change, which is why changes should go through code only."
+  },
+  {
+    "id": 2,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "For a small app made of a web server, a worker and a database, would you use Docker Compose or Kubernetes?",
+    "explanation": "Docker Compose describes several containers in one short file and starts them all with one command, which is perfect for local development and quite reasonable for a small app on a single server. It has no real self-healing across machines, no rolling updates out of the box and no scaling over several servers. Kubernetes gives you all of those, but a cluster is complex to set up and run, and learning it takes a team real time. For a small app with modest traffic, I would use Compose locally and a single server or a simple platform service in production. I would move to Kubernetes only when there are many services, several machines or real needs such as autoscaling and zero-downtime deploys across nodes."
+  },
+  {
+    "id": 3,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Your team's cloud bill doubled this month with no big change in traffic. How would you investigate?",
+    "explanation": "I would open the billing breakdown by service and by resource tag and compare it with the previous month to see which line grew. Common surprises are forgotten resources such as test servers, unattached disks and old snapshots, and data transfer charges, for example traffic between zones or through a NAT gateway. Logging is another frequent cause, when a debug log level left on in production sends huge volumes to a paid logging service. Once the cause is found, fix it and add a budget alert so a jump is noticed in days, not at the end of the month. Tagging every resource with its owner and project makes this search much faster next time."
+  },
+  {
+    "id": 4,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "How does autoscaling work, and why can it fail to save you during a sudden traffic spike?",
+    "explanation": "An autoscaler watches a metric such as average CPU or requests per second and adds instances when it goes above a target, removing them when it falls. It reacts with some delay, because it needs to see the metric rise, then start new instances, which must pull the image, start the app and pass readiness checks, often taking a minute or more. During that time a sudden spike, such as exam results being published, can overload the existing instances. If the cluster itself has no spare nodes, new pods also wait for a new machine. Teams handle this by keeping some headroom, scaling up ahead of known events, and making startup fast."
+  },
+  {
+    "id": 5,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "For a container base image, how do you choose between Alpine, a Debian slim image and a distroless image?",
+    "explanation": "Alpine is tiny, around five megabytes, but it uses the musl C library instead of glibc, so compiled packages published only for glibc, such as some Python wheels, do not work and must be built from source, and small behaviour differences can cause odd bugs. A Debian slim image is larger but uses glibc, so most software works as expected, and it still has a shell and package manager, which helps debugging. A distroless image contains only the runtime and your application, with no shell and no package manager, which gives the smallest attack surface and fewest vulnerabilities to patch. Its cost is that you cannot open a shell inside it to look around, so you debug with logs or a separate debug container. I would use slim for most services, and distroless for statically built apps such as Go binaries in production."
+  },
+  {
+    "id": 6,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "In Kubernetes, when would you run a workload as a StatefulSet instead of a Deployment?",
+    "explanation": "A Deployment treats its pods as interchangeable: they get random names, can start in any order, and if they use a volume they would all share the same claim. That is right for stateless web servers. A StatefulSet gives each pod a stable name and network identity, such as db-0 and db-1, starts and stops them in order, and gives each pod its own persistent volume that follows it if it is rescheduled. That fits systems where each member has its own data and role, such as a database cluster, Kafka or Elasticsearch. The cost is slower, more careful rollouts and more operational work, so many teams prefer a managed database service instead of running a stateful system in the cluster themselves."
+  },
+  {
+    "id": 7,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "What is serverless computing, and what are its drawbacks?",
+    "explanation": "In serverless computing you deploy small functions or services, and the provider runs them on demand, scaling automatically and charging only for the time they actually run. It removes server management and is cheap for spiky or low traffic, such as processing an uploaded file or handling an occasional webhook. Drawbacks include cold starts, where a function that has been idle takes extra time to start, limits on run time and memory, harder local testing and debugging, and closer dependence on one provider. For steady high traffic or long-running jobs, ordinary servers or containers are often cheaper and more predictable."
+  },
+  {
+    "id": 8,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "How would you make a container image smaller and more secure?",
+    "explanation": "Start from a small base image that contains only what the application needs, rather than a full operating system with many tools. Use a multi-stage build: compile and install build tools in the first stage, then copy only the finished application into a clean final stage, so compilers and source code are left behind. Run the application as a non-root user, keep secrets out of the image, and exclude unneeded files with a dockerignore file. Smaller images download and start faster and give an attacker fewer tools to use, and they should still be scanned for known vulnerabilities and rebuilt when the base image gets fixes."
+  },
+  {
+    "id": 9,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "In Kubernetes, how do a Deployment, a Service and an Ingress work together?",
+    "explanation": "A Deployment describes how many copies of a pod to run and which image to use, and it replaces pods gradually during an update. Pods come and go with changing IP addresses, so a Service gives them one stable name and virtual IP and load-balances traffic across the healthy pods that match its label selector. An Ingress sits at the edge and routes outside HTTP traffic to Services based on the host name or path, for example sending api.example.com to the API service, and often handles TLS. So the Deployment keeps the pods running, the Service finds them, and the Ingress lets the outside world reach them."
+  },
+  {
+    "id": 10,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Your app in Kubernetes keeps restarting and its status shows CrashLoopBackOff. What does that mean and how do you investigate?",
+    "explanation": "CrashLoopBackOff means the container starts, crashes or is killed, and Kubernetes keeps restarting it with longer and longer waits in between. I would run kubectl describe pod to see the last state, exit code and events, such as OOMKilled or a failed liveness probe. Then kubectl logs with the previous flag shows the output of the crashed attempt, which often contains the real error like a missing config value or a database it cannot reach. A liveness probe that is too strict, for example checking before the app has finished starting, can also kill a healthy app repeatedly. Fixes range from correcting configuration to raising memory limits or giving the probe a longer initial delay."
+  }
+]

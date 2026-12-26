@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Prim's algorithm grows a minimum spanning tree from the vertex D in the undirected graph A-B (4), A-C (9), B-C (3), B-D (8), C-D (2), C-E (7), D-E (5), D-F (6), E-F (1). In what order do the vertices join the tree?",
+    "options": [
+      "D, B, C, E, F, A",
+      "D, C, E, F, B, A",
+      "D, C, B, A, E, F",
+      "D, C, B, A, F, E"
+    ],
+    "answer": 2,
+    "explanation": "Prim always adds the lightest edge leaving the tree: D-C (2), C-B (3), B-A (4), then D-E (5), which beats D-F (6), and finally E-F (1)."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Depth-first search starts at A on the directed graph with edges A → B, B → C, A → C, C → D, D → B, A → E, E → D; out-neighbours are tried in alphabetical order. How is the edge E → D classified?",
+    "options": [
+      "Back edge",
+      "Tree edge",
+      "Forward edge",
+      "Cross edge"
+    ],
+    "answer": 3,
+    "explanation": "The search goes A, B, C, D and finishes all of D, C and B before A moves on to E. When E → D is examined, D is already finished and is neither an ancestor nor a descendant of E, which makes it a cross edge."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A task graph has the dependencies P → Q, Q → R, P → S, S → R, R → T and can be topologically sorted. Adding which one of these edges would make a topological sort impossible?",
+    "options": [
+      "T → Q",
+      "S → Q",
+      "Q → T",
+      "P → T"
+    ],
+    "answer": 0,
+    "explanation": "T → Q closes the directed cycle Q → R → T → Q, and a graph with a cycle has no topological order. Each of the other edges points from an earlier vertex to a later one in some valid order, so no cycle appears."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A directed graph has one negative edge. Bellman-Ford starts at S and in each pass relaxes the edges in this order, using new values immediately: A → C (2), S → A (5), B → A (-6), S → B (8), C → D (3). What distances are stored for C and D after the second pass?",
+    "options": [
+      "C = 4, D = 10",
+      "C = 7, D = 10",
+      "C = 4, D = 7",
+      "C = 7, D = infinity"
+    ],
+    "answer": 1,
+    "explanation": "Pass 1 gives A = 5 and B = 8. In pass 2, A → C runs first and sets C = 7; then B → A lowers A to 2, and C → D sets D = 10. The better values C = 4 and D = 7 appear only in pass 3."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A network has these two-way links.\n| Link | Cost |\n| --- | --- |\n| S-A | 7 |\n| S-B | 2 |\n| B-A | 3 |\n| A-C | 4 |\n| B-D | 6 |\n| C-D | 1 |\n| C-T | 6 |\n| D-T | 3 |\n| S-T | 14 |\nWhat is the cost of the cheapest route from S to T?",
+    "options": [
+      "13",
+      "14",
+      "11",
+      "17"
+    ],
+    "answer": 2,
+    "explanation": "Dijkstra's algorithm settles B at 2, A at 5 and D at 8, so T costs 8 + 3 = 11 along S, B, D, T. The direct link costs 14, and always following the cheapest next link costs 13."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Depth-first search starts at A on the undirected graph with edges A-B, A-E, B-C, B-D, D-E, E-F; neighbours are tried in alphabetical order. A vertex is finished when all its neighbours have been handled. In what order do the vertices finish?",
+    "options": [
+      "A, B, C, D, E, F",
+      "F, D, C, E, B, A",
+      "F, E, D, C, B, A",
+      "C, F, E, D, B, A"
+    ],
+    "answer": 3,
+    "explanation": "The search discovers A, B, C, D, E, F. C is a dead end and finishes first; the path then runs B, D, E, F and unwinds, so the finishing order is C, F, E, D, B, A."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "On a photo site, x → y means that x follows y. The follow list is Rui → Sam, Tia → Sam, Uma → Sam, Sam → Vik, Vik → Rui, Uma → Vik, Sam → Tia. How many followers does Sam have, and how many people does Sam follow?",
+    "options": [
+      "3 followers; follows 3",
+      "3 followers; follows 2",
+      "5 followers; follows 5",
+      "2 followers; follows 3"
+    ],
+    "answer": 1,
+    "explanation": "Sam's followers are the arrows pointing at Sam: Rui, Tia and Uma, an in-degree of 3. The arrows leaving Sam go to Vik and Tia, an out-degree of 2."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Kruskal's algorithm stops as soon as its tree spans every vertex. On the undirected graph K-L (1), L-M (2), K-M (3), M-N (4), L-N (5), K-N (6), N-O (7), M-O (8), how many edges has it examined, accepted and rejected together, when it stops?",
+    "options": [
+      "3",
+      "7",
+      "8",
+      "4"
+    ],
+    "answer": 1,
+    "explanation": "It accepts K-L, L-M, M-N and N-O and rejects K-M, L-N and K-N on the way, because each of those joins vertices already connected. That is 4 + 3 = 7 edges; M-O (8) is never looked at."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Chloe runs Dijkstra's algorithm from vertex 1 on this directed graph.\n| Edge | Weight |\n| --- | --- |\n| 1 → 2 | 10 |\n| 1 → 3 | 3 |\n| 3 → 2 | 4 |\n| 2 → 4 | 2 |\n| 3 → 4 | 8 |\n| 3 → 5 | 2 |\n| 5 → 4 | 6 |\n| 4 → 6 | 1 |\n| 5 → 6 | 7 |\nIn what order do the vertices get their final distances?",
+    "options": [
+      "1, 3, 2, 5, 4, 6",
+      "1, 3, 5, 4, 2, 6",
+      "1, 2, 3, 4, 5, 6",
+      "1, 3, 5, 2, 4, 6"
+    ],
+    "answer": 3,
+    "explanation": "The distances are vertex 1: 0, vertex 3: 3, vertex 5: 5, vertex 2: 7, vertex 4: 9, vertex 6: 10. Vertex 5 (distance 5) is settled before vertex 2 (distance 7, through 3), and 4 follows at 9."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Kruskal's algorithm is running on a graph with 9 vertices. So far it has accepted 4 edges. Counting a lone vertex as a tree, how many separate trees does its forest contain at this moment?",
+    "options": [
+      "5",
+      "6",
+      "3",
+      "4"
+    ],
+    "answer": 0,
+    "explanation": "The forest starts as 9 single-vertex trees, and every accepted edge merges two trees into one, so 9 - 4 = 5 remain."
+  }
+]

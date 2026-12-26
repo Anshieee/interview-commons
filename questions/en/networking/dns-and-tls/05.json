@@ -1,0 +1,128 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A server's certificate lists only the name `www.example.com`. Paulo opens `https://api.example.com/`, which is served by the same machine. The certificate is unexpired and chains to a trusted root. What does his browser do?",
+    "options": [
+      "It accepts the certificate, because both names belong to the same domain",
+      "It shows a certificate error, because the hostname is not among the names in the certificate",
+      "It accepts the certificate, because both names resolve to the same IP address",
+      "It quietly falls back to plain HTTP for this one hostname"
+    ],
+    "answer": 1,
+    "explanation": "The browser checks that the hostname in the URL matches one of the names listed in the certificate. A valid chain does not help if `api.example.com` is not on that list."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Returning visitors reconnect to a site using TLS session resumption. What does resumption save?",
+    "options": [
+      "The DNS lookup, since the server's address is stored inside the session ticket",
+      "The certificate exchange and its public-key work, since both sides reuse a secret kept from the earlier session",
+      "The TCP handshake, which is skipped altogether on a resumed session",
+      "Encryption of the data, which a resumed session no longer needs"
+    ],
+    "answer": 1,
+    "explanation": "In a resumed session the two sides start from a secret they already share, so the server need not send and prove its certificate again. The connection is still encrypted, and TCP still has to be set up."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Lina's team is launching a service that can be reached only over IPv6. Which DNS record type holds the IPv6 address for its hostname?",
+    "options": [
+      "A",
+      "NS",
+      "PTR",
+      "AAAA"
+    ],
+    "answer": 3,
+    "explanation": "An AAAA record maps a name to a 128-bit IPv6 address. An A record holds an IPv4 address, PTR maps an address back to a name, and NS names a zone's name servers."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Both sides end a TLS handshake with a Finished message that depends on a hash of every handshake message sent so far. What does this protect against?",
+    "options": [
+      "An attacker altering earlier handshake messages, such as removing the strong cipher suites from the client's list",
+      "An attacker reading the server's certificate while it crosses the network",
+      "The server's certificate expiring while the connection is still open",
+      "The client connecting to an IP address that DNS returned by mistake"
+    ],
+    "answer": 0,
+    "explanation": "If anyone changed a handshake message in transit, the two sides would hash different transcripts and the Finished check would fail. This stops an attacker from quietly forcing weaker settings."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "The only certificate chain for a site is: leaf, then intermediate X, then root R. The leaf is unexpired and names the right host, and R is in the browser's trust store, but intermediate X expired yesterday. What is the result?",
+    "options": [
+      "Validation fails, because every certificate in the chain must be within its validity period",
+      "Validation succeeds, but the connection is downgraded to an older TLS version",
+      "Validation succeeds, because a trusted root overrides any problem lower in the chain",
+      "Validation succeeds, because only the dates of the leaf certificate are checked"
+    ],
+    "answer": 0,
+    "explanation": "A chain is only as good as each of its links. The browser checks the signature and the validity dates of every certificate from the leaf up to the root, so an expired intermediate breaks the chain."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "`shop.example.com` is a CNAME for `stores.example.net`, where the site is actually hosted. Customers open `https://shop.example.com/`. Which name must the certificate presented by the hosting server cover?",
+    "options": [
+      "Neither name, since a certificate is checked against the IP address only",
+      "`stores.example.net`, the name that the alias points to",
+      "`shop.example.com`, the name in the address the customer asked for",
+      "Either of the two names, since DNS links them together"
+    ],
+    "answer": 2,
+    "explanation": "The browser compares the certificate with the hostname in the URL and knows nothing of the alias chain behind it. The hosting server therefore needs a certificate for `shop.example.com`."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A certificate is issued for the wildcard name `*.example.com` and no other name. Which of these hostnames does it cover?",
+    "options": [
+      "`pay.shop.example.com`",
+      "`shop.example.org`",
+      "`shop.example.com`",
+      "`example.com`"
+    ],
+    "answer": 2,
+    "explanation": "The `*` stands for exactly one label. It matches `shop.example.com`, but not the bare `example.com` (no label), not `pay.shop.example.com` (two labels), and not a name in another domain."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Ines uses the Wi-Fi in a café and does not want other people on that network to see which names her laptop looks up. What does DNS over HTTPS (DoH) do about this?",
+    "options": [
+      "It removes the need for a recursive resolver",
+      "It signs every DNS record so that none can be forged",
+      "It hides her IP address from the websites she visits",
+      "It encrypts the queries between her laptop and the resolver"
+    ],
+    "answer": 3,
+    "explanation": "DoH carries DNS queries inside an encrypted HTTPS connection to the resolver, so people on the local network cannot read or change them. The resolver itself still sees the queries."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "In a standard zone file whose origin is `example.com`, Hye-jin writes the target of the MX record as `mail.example.com`, with no dot at the end. Which name does the MX record really point to?",
+    "options": [
+      "`mail.example.com`",
+      "`example.com`",
+      "`mail.example.com.example.com`",
+      "`mail`"
+    ],
+    "answer": 2,
+    "explanation": "In a zone file a name without a final dot is relative, and the zone's origin is added to it. The target becomes `mail.example.com.example.com`, which does not exist, so mail delivery fails."
+  }
+]

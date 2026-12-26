@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "What does the second line print?\n```bash\nuser=Ada\necho 'Hi $user' \"Hi $user\"\n```",
+    "options": [
+      "`Hi $user Hi Ada`",
+      "`Hi Ada Hi Ada`",
+      "`Hi $user Hi $user`",
+      "`Hi Ada Hi $user`"
+    ],
+    "answer": 0,
+    "explanation": "Inside single quotes every character is kept as it is, so `$user` stays as text. Inside double quotes a variable is still replaced by its value."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Anders runs `chmod 754 deploy.sh`. Which permission string does `ls -l` then show for the file, after the leading `-`?",
+    "options": [
+      "`rwxr-x-w-`",
+      "`rw-r-xr--`",
+      "`rwxrw-r-x`",
+      "`rwxr-xr--`"
+    ],
+    "answer": 3,
+    "explanation": "Each digit is read 4, write 2, execute 1 added up: 7 = `rwx` for the owner, 5 = `r-x` for the group, 4 = `r--` for others."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this print in bash with its default settings?\n```bash\nfalse | true\necho $?\n```",
+    "options": [
+      "`0`",
+      "`127`",
+      "`1`",
+      "`2`"
+    ],
+    "answer": 0,
+    "explanation": "The exit status of a pipeline is the status of its last command, unless the `pipefail` option is on. `true` ends with 0, so the failure of `false` is not seen."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "`MODE` is not set beforehand. What do these two commands print?\n```bash\nMODE=fast bash -c 'echo \"$MODE\"'\necho \"[$MODE]\"\n```",
+    "options": [
+      "`fast` then `[fast]`",
+      "An empty line then `[]`",
+      "`fast` then `[]`",
+      "An empty line then `[fast]`"
+    ],
+    "answer": 2,
+    "explanation": "An assignment written in front of a command is placed in the environment of that one command only. The child `bash` sees `MODE=fast`, while the shell that started it never has the variable."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Three files exist. `a.txt` holds the lines `TODO fix` and `done`. `b.txt` holds the line `done`. `c.txt` holds the lines `TODO test` and `TODO doc`. What does this print?\n```bash\ngrep -l TODO a.txt b.txt c.txt\n```",
+    "options": [
+      "`a.txt:1`, `b.txt:0`, `c.txt:2`",
+      "`a.txt` then `c.txt`",
+      "`a.txt:TODO fix`, `c.txt:TODO test`, `c.txt:TODO doc`",
+      "`3`"
+    ],
+    "answer": 1,
+    "explanation": "`-l` prints only the names of the files that hold at least one match, each name once."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A directory holds exactly these four entries: `.env`, `.git` (a directory), `app.py` and `README`. How many names does `ls -a` list there?",
+    "options": [
+      "4",
+      "6",
+      "5",
+      "2"
+    ],
+    "answer": 1,
+    "explanation": "`-a` shows the hidden names too, and that includes the two special entries `.` and `..`: 4 + 2 = 6. (`ls -A` would leave those two out and show 4.)"
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Process 900 is a running download. What is true of it after both commands?\n```bash\nkill -STOP 900\nkill -CONT 900\n```",
+    "options": [
+      "It has ended, because every `kill` ends a process",
+      "It has started again from the very beginning",
+      "It is still paused, because only `fg` can resume a process",
+      "It is running again, carrying on from where it was paused"
+    ],
+    "answer": 3,
+    "explanation": "`kill` only sends a signal. SIGSTOP pauses the process without ending it, and SIGCONT lets it carry on from the same point."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Wanjiru presses Ctrl+Z while a long `sort` runs in the foreground. What state is the job in now?",
+    "options": [
+      "Running in the background, as if it had been started with `&`",
+      "Stopped (suspended) by SIGTSTP, until `fg` or `bg` continues it",
+      "Ended by SIGINT, so it has to be started again",
+      "Ended by SIGKILL, with its output so far lost"
+    ],
+    "answer": 1,
+    "explanation": "Ctrl+Z sends SIGTSTP, which pauses the job and gives the prompt back. `fg` continues it in the foreground and `bg` continues it in the background."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A bash script has this line. What does bash do with it?\n```bash\ncount = 5\n```",
+    "options": [
+      "Sets the variable `count` to `5`; spaces around `=` do not matter",
+      "Sets the variable `count` to ` 5`, with the space in front",
+      "Creates an empty variable `count` and then runs a command named `5`",
+      "Looks for a command named `count` and gives it the arguments `=` and `5`"
+    ],
+    "answer": 3,
+    "explanation": "An assignment has no spaces around the `=`: `count=5`. With spaces, the first word is taken as a command name and the rest as its arguments, which usually ends in \"command not found\"."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A directory holds only `notes.md`. In bash with its default settings, Yuki runs:\n```bash\nrm *.log\n```\nWhat happens?",
+    "options": [
+      "`notes.md` is removed, because `*` matches every name",
+      "bash refuses to start `rm` and prints a syntax error",
+      "The pattern is passed on unchanged, so `rm` reports that it cannot remove `*.log`",
+      "Nothing is printed and the command succeeds, having had nothing to remove"
+    ],
+    "answer": 2,
+    "explanation": "When a pattern matches no file, bash by default leaves it as the literal text. `rm` then looks for a file really named `*.log`, finds none, and fails."
+  }
+]

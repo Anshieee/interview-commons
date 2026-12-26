@@ -1,0 +1,79 @@
+[
+  {
+    "id": 1,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "What is the contract between equals and hashCode in Java, and what breaks if you override only one of them?",
+    "explanation": "The rule is that two objects that are equal according to equals must return the same hashCode; unequal objects may share a hash code but ideally rarely do. Hash-based collections such as HashMap and HashSet first use hashCode to choose a bucket and only then use equals inside that bucket. If you override equals but not hashCode, two equal objects usually get different hash codes and land in different buckets, so a HashSet can hold duplicates and map.get with an equal key returns null. For example, if two Student objects count as equal when their roll numbers match, both equals and hashCode should be computed from the roll number, and that field should not change while the object is a key."
+  },
+  {
+    "id": 2,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Java has a garbage collector, so how can a Java program still leak memory?",
+    "explanation": "The garbage collector only frees objects that are unreachable, so a leak in Java means objects you no longer need are still reachable from somewhere. A common case is a static map used as a cache that only ever grows. Another is an event listener that is registered but never removed, so the publisher keeps the whole listener object alive. ThreadLocal values in a thread pool are another trap, because pool threads are reused for as long as the pool exists and keep their values unless you call remove. The symptom is old-generation memory that rises after every full collection, and the tool to find it is a heap dump analysed for the largest retained objects."
+  },
+  {
+    "id": 3,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "Why can a non-static inner class in Java cause a memory leak, and how does a static nested class avoid it?",
+    "explanation": "An instance of a non-static inner class, including an anonymous class, holds a hidden reference to the outer object that created it. If the inner object lives longer than the outer one, for example because it is registered as a callback, stored in a static field or posted to a long-running task, it keeps the entire outer object and everything it references alive. A classic case is an Android activity that cannot be collected because a delayed handler task still points to it. A static nested class has no such hidden reference, so it only keeps what you explicitly pass to it. If it truly needs the outer object, you pass a WeakReference so the outer object can still be collected."
+  },
+  {
+    "id": 4,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "A Java service throws ConcurrentModificationException when one loop removes elements from an ArrayList it is iterating over. Why does this happen, and how do you remove safely?",
+    "explanation": "Java's standard collections keep a modification count, and their iterators check it on every step. When the loop calls list.remove directly, the count changes behind the iterator's back, so the next call to next detects it and throws, which is the fail-fast behaviour. In a single thread the safe ways are to use the iterator's own remove method, or the simpler list.removeIf with a condition. If several threads share the list, the exception is a sign of a real data race, and the fix is proper synchronization or a concurrent collection. CopyOnWriteArrayList is one option when reads far outnumber writes, but it copies the whole array on every change."
+  },
+  {
+    "id": 5,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is the difference between checked and unchecked exceptions in Java, and why does the language have both?",
+    "explanation": "Checked exceptions, such as IOException, must be either caught or declared in the method's throws clause, and the compiler enforces this. Unchecked exceptions are subclasses of RuntimeException, such as NullPointerException or IllegalArgumentException, and the compiler does not force you to handle them. The idea is that checked exceptions represent conditions outside the program's control that a caller can reasonably recover from, like a missing file. Unchecked exceptions usually represent programming bugs, where the right fix is to correct the code rather than catch the error. In practice many teams find checked exceptions noisy in large APIs, so modern libraries often wrap them in unchecked exceptions."
+  },
+  {
+    "id": 6,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Why does removing elements from an ArrayList inside a for-each loop throw ConcurrentModificationException, even with a single thread?",
+    "explanation": "A for-each loop over a list uses an Iterator behind the scenes, and the list keeps a modification counter that changes on every structural change. When you call list.remove inside the loop, the counter changes but the iterator does not know about it, so on its next step it sees the mismatch and throws ConcurrentModificationException. The name is misleading, because no second thread is needed. The check is fail-fast and best-effort, meant to stop the loop from silently skipping elements. The correct ways are to use the iterator's own remove method, or simply call list.removeIf with a condition, which is clearer and runs in linear time."
+  },
+  {
+    "id": 7,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "What are wrapper classes and autoboxing in Java, and what pitfalls do they bring?",
+    "explanation": "Wrapper classes such as Integer and Double turn primitive values into objects so they can be stored in collections like ArrayList, which cannot hold primitives. Autoboxing and unboxing are the automatic conversions between int and Integer that the compiler inserts for you. One pitfall is that unboxing null throws a NullPointerException, for example int count = map.get(key) when the key is missing. Another is that == on two Integer objects compares references; it happens to work for small values because values from -128 to 127 are cached, but fails for larger ones, so use equals. Boxing in tight loops also creates many objects and slows the program down."
+  },
+  {
+    "id": 8,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "Why is the main method in Java declared public static void main(String[] args)?",
+    "explanation": "It is public so that the JVM, which is outside the class, is allowed to call it. It is static so the JVM can call it without first creating an object of the class. It is void because it returns nothing to the JVM; a program that wants to report an exit code uses System.exit instead. The String array holds any command-line arguments, so running the program with two words gives an array of length two."
+  },
+  {
+    "id": 9,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "You need to store ten million integers in Java. Compare an int array with an ArrayList<Integer> in memory and speed.",
+    "explanation": "An int array stores the raw values next to each other, four bytes each, so ten million values take about 40 megabytes and reading them is fast because they sit together in memory. An ArrayList<Integer> stores references to separate Integer objects, and each object has a header plus the value, around 16 bytes, plus a four or eight byte reference, so the same data takes roughly 200 megabytes or more, five times the int array. Every add and get also boxes or unboxes the value, and the objects are scattered on the heap, which makes the CPU cache less effective and creates work for the garbage collector. ArrayList is still the right choice when the size changes often and you want the collection API. For large, mostly fixed numeric data I use an int array, or IntStream for processing."
+  },
+  {
+    "id": 10,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "A Java application slowly runs out of heap and finally throws OutOfMemoryError after a few days. How can a garbage-collected language leak memory, and how would you find the cause?",
+    "explanation": "Garbage collection frees only objects that are unreachable, so a leak in Java means something still holds references to objects you no longer need. Common causes are a static map used as a cache that never evicts, listeners that are registered but never removed, ThreadLocal values in thread pools, and unclosed resources. To find it I would enable a heap dump on OutOfMemoryError and open it in a tool such as Eclipse MAT or VisualVM. The dominator tree shows which objects keep the most memory alive, and the path to the GC root shows who holds them. The fix is usually a bounded cache with eviction, removing listeners, or using weak references where ownership is unclear."
+  },
+  {
+    "id": 11,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "In Java, if both the try block and the finally block contain a return statement, which value is returned, and when does finally not run?",
+    "explanation": "The value from the finally block wins, because finally runs after the try's return expression has been evaluated but before the method actually returns. A return in finally also swallows any exception that was thrown in try or catch, which hides errors and is why most style guides forbid it. Finally runs on normal completion, on return, on break and on exceptions. It does not run if the JVM stops, for example through System.exit, a crash or the process being killed, and it is never reached if the thread stays stuck forever inside try, for example in an endless loop. That is why finally is for cleanup such as closing resources, never for producing results."
+  }
+]

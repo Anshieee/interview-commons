@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Integer division and remainder with a negative operand: what does this program print?\n```c\n#include <stdio.h>\n\nint main(void) {\n    printf(\"%d %d %d\\n\", -7 / 2, -7 % 2, 7 / 2 * 2);\n    return 0;\n}\n```",
+    "options": [
+      "`-3 -1 6`",
+      "`-4 1 6`",
+      "`-4 -1 7`",
+      "`-3 1 7`"
+    ],
+    "answer": 0,
+    "explanation": "Integer division truncates towards zero, so -7 / 2 is -3, and the remainder takes the sign of the dividend: -7 - (-3 × 2) = -1. `/` and `*` group left to right: (7 / 2) × 2 = 3 × 2 = 6."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Both calls to `malloc` succeed. What is wrong with this C code?\n```c\nstruct Record { char *name; };\n\nstruct Record *rec = malloc(sizeof *rec);\nrec->name = malloc(32);\n/* ... */\nfree(rec);\n```",
+    "options": [
+      "The 32-byte block is freed twice",
+      "The 32-byte block is leaked: freeing `rec` does not free what its members point to",
+      "Nothing: `free(rec)` also releases `rec->name`",
+      "`rec->name` should have been freed after `rec`, not before"
+    ],
+    "answer": 1,
+    "explanation": "`free` releases exactly one block and knows nothing about pointers stored inside it. `rec->name` has to be freed first, while `rec` can still be read, and then `rec` itself."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Assume `int` is 4 bytes and `malloc` succeeds. What is the mistake in this C code?\n```c\nint *marks = malloc(10);\nfor (int i = 0; i < 10; i++)\n    marks[i] = i;\nfree(marks);\n```",
+    "options": [
+      "Nothing: `malloc(10)` allocates room for 10 elements of the pointer's type",
+      "`malloc` returns `void *`, which cannot be assigned to an `int *` in C",
+      "Only 10 bytes are allocated, so the loop writes past the end of the block",
+      "The block is not zeroed, so assigning to `marks[i]` is undefined"
+    ],
+    "answer": 2,
+    "explanation": "`malloc` counts bytes, not elements. Ten `int` values need `malloc(10 * sizeof *marks)`, 40 bytes here; with 10 bytes the writes from `marks[2]` onwards overflow the block."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A cast is placed in two different spots. What is printed?\n```c\n#include <stdio.h>\n\nint main(void) {\n    double direct = (double)7 / 2;\n    double after = (double)(7 / 2);\n    printf(\"%.1f %.1f\\n\", direct, after);\n    return 0;\n}\n```",
+    "options": [
+      "`3.0 3.5`",
+      "`3.5 3.5`",
+      "`3.0 3.0`",
+      "`3.5 3.0`"
+    ],
+    "answer": 3,
+    "explanation": "A cast binds tighter than `/`, so `(double)7 / 2` divides 7.0 by 2 and gives 3.5. In the second line the integer division 7 / 2 = 3 happens first, and only the result is converted."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "For the array `int marks[5];`, which statement about the pointer value `marks + 5` is correct in C?",
+    "options": [
+      "It may be formed and compared with other pointers into `marks`, but it must not be dereferenced",
+      "Merely computing it is undefined behaviour",
+      "Dereferencing it reads 0, because every array ends with a zero element",
+      "It points at `marks[4]`, the last element"
+    ],
+    "answer": 0,
+    "explanation": "C allows a pointer one past the last element so that loops such as `p < marks + 5` work. It points at no element, so reading or writing through it is undefined."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Subscripting is defined through pointer addition. What does this program print?\n```c\n#include <stdio.h>\n\nint main(void) {\n    int codes[] = {7, 14, 21, 28};\n    printf(\"%d\\n\", 2[codes] + *(codes + 3));\n    return 0;\n}\n```",
+    "options": [
+      "35",
+      "49",
+      "42",
+      "It does not compile, because `2[codes]` is not valid C"
+    ],
+    "answer": 1,
+    "explanation": "`a[b]` is defined as `*(a + b)`, and addition commutes, so `2[codes]` is `codes[2]` = 21. Adding `codes[3]` = 28 gives 49."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A string literal with a null character in the middle initialises an array. What is the output?\n```c\n#include <stdio.h>\n#include <string.h>\n\nint main(void) {\n    char note[] = \"ab\\0cd\";\n    printf(\"%zu %zu\\n\", strlen(note), sizeof note);\n    return 0;\n}\n```",
+    "options": [
+      "`4 5`",
+      "`5 6`",
+      "`2 6`",
+      "`2 3`"
+    ],
+    "answer": 2,
+    "explanation": "`strlen` stops at the first null character, after `a` and `b`. The array still holds all of a, b, null, c, d and the closing terminator: 6 bytes."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "On a machine where `int` is 4 bytes, what is the output of this program?\n```c\n#include <stdio.h>\n\nint main(void) {\n    int lane[8] = {0};\n    int *first = &lane[2];\n    int *last = &lane[7];\n    printf(\"%d\\n\", (int)(last - first));\n    return 0;\n}\n```",
+    "options": [
+      "7",
+      "20",
+      "5",
+      "6"
+    ],
+    "answer": 2,
+    "explanation": "Subtracting two pointers into the same array gives the number of elements between them: 7 - 2 = 5. The 20-byte distance is divided by the element size automatically."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Two functions differ only in the word `static`. What does the program print?\n```c\n#include <stdio.h>\n\nvoid plain(void) {\n    int hits = 0;\n    hits++;\n    printf(\"%d\", hits);\n}\n\nvoid sticky(void) {\n    static int hits = 0;\n    hits++;\n    printf(\"%d\", hits);\n}\n\nint main(void) {\n    for (int i = 0; i < 3; i++)\n        plain();\n    printf(\" \");\n    for (int i = 0; i < 3; i++)\n        sticky();\n    printf(\"\\n\");\n    return 0;\n}\n```",
+    "options": [
+      "`123 123`",
+      "`111 111`",
+      "`123 111`",
+      "`111 123`"
+    ],
+    "answer": 3,
+    "explanation": "The ordinary local is created and set to 0 on every call, so `plain` always prints 1. The `static` local is initialised only once and lives for the whole program, so `sticky` prints 1, 2, 3."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "An array is measured twice, the second time after adding 0 to it. Assume `int` is 4 bytes and a pointer is 8 bytes. What is the output?\n```c\n#include <stdio.h>\n\nint main(void) {\n    int ledger[6] = {0};\n    printf(\"%zu %zu\\n\", sizeof ledger, sizeof(ledger + 0));\n    return 0;\n}\n```",
+    "options": [
+      "`24 8`",
+      "`24 24`",
+      "`8 8`",
+      "`6 8`"
+    ],
+    "answer": 0,
+    "explanation": "`sizeof ledger` sees the array itself: 6 × 4 = 24 bytes. In `ledger + 0` the array has already decayed to an `int *`, so `sizeof` gives the size of a pointer, 8."
+  }
+]

@@ -1,0 +1,72 @@
+[
+  {
+    "id": 1,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "An API key for your cloud account was accidentally pushed to a public Git repository. What should you do, in what order?",
+    "explanation": "The first step is to revoke or rotate the key at once, because bots scan public repositories for secrets within minutes, so deleting the file is not enough. Then I would check the cloud account's activity logs for anything done with that key, such as new servers started or data read, and clean up any damage. Next I would remove the secret from the code and keep it in environment variables or a secrets manager. Removing it from the Git history is worth doing, but the key must be treated as leaked regardless. Finally I would add a secret-scanning hook or CI check so the same mistake is caught before it reaches the repository."
+  },
+  {
+    "id": 2,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is address space layout randomisation, and why do operating systems use it?",
+    "explanation": "Address space layout randomisation, or ASLR, places the stack, heap, shared libraries and often the program itself at random addresses each time a process starts. Many memory corruption attacks, such as a buffer overflow that overwrites a return address, need to know where useful code or data sits in memory. With ASLR the attacker has to guess those addresses, and a wrong guess usually crashes the process instead of giving control. It is cheap, since it only changes where things are mapped, but it is not complete protection, because a separate bug that leaks a single pointer can reveal the layout. That is why it is combined with other defences such as non-executable memory and stack canaries."
+  },
+  {
+    "id": 3,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "What is a reflection and amplification DDoS attack, for example using DNS?",
+    "explanation": "In this attack the attacker sends small requests to many public servers, such as open DNS resolvers, NTP or memcached servers, with the source address spoofed to the victim's IP. Each server sends its reply to the victim, so the attacker's traffic is reflected and its own address is hidden. If the reply is much larger than the request, the attack is amplified; a 60 byte DNS query asking for a large record can produce a reply of several kilobytes, so the attacker multiplies their bandwidth many times. Defences include closing open resolvers and unused UDP services, rate-limiting responses, ingress filtering against spoofed sources and, for the victim, scrubbing services or a CDN with enough capacity to absorb the flood."
+  },
+  {
+    "id": 4,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "What is a buffer overflow, and how can it be exploited?",
+    "explanation": "A buffer overflow happens when a program writes more data into a fixed-size memory buffer than it can hold, so the extra bytes overwrite neighbouring memory. It is mainly a problem in languages like C and C++ that do not check array bounds automatically. If the buffer is on the stack, an attacker can overwrite the saved return address so that the function returns into code the attacker chose, taking control of the program. Defences include bounds-checked functions, stack canaries that detect the overwrite, non-executable memory, and address space layout randomisation. Using memory-safe languages removes most of this class of bug."
+  },
+  {
+    "id": 5,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Monitoring shows one of your web servers sending large amounts of traffic to unknown addresses at night. What would you do, and in what order?",
+    "explanation": "I would treat it as a possible compromise and first contain it without destroying evidence: isolate the server from the network or restrict its traffic with a firewall rule, instead of simply rebooting or deleting it. Then I would preserve evidence, such as a snapshot of the disk and memory, the running processes, open connections and logs, so we can learn how the attacker got in. Next I would find the entry point, for example an unpatched package, a leaked key or a weak password, because rebuilding without fixing it only invites the same attacker back. Recovery means building a fresh server from a known good image, patching the hole and rotating every secret the server could read. Finally I would inform the people responsible and record what we learned."
+  },
+  {
+    "id": 6,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "Why is it a bad idea to put an API key or token in the URL query string, even over HTTPS?",
+    "explanation": "HTTPS encrypts the URL on the wire, so someone on the network cannot read it, but the full URL is still written in many other places. Web servers, load balancers and proxies usually log every URL, browsers keep it in history, and it can leak to other sites through the Referer header when a page links out. Users also copy and paste URLs into chats and support tickets without noticing a secret in them. Headers such as Authorization are not logged by default and are never sent in a Referer. So tokens belong in headers or HttpOnly cookies, and the rare exceptions, such as signed download links, should be short-lived and limited to one file."
+  },
+  {
+    "id": 7,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is the difference between a brute-force attack and credential stuffing, and how do you defend a login page against both?",
+    "explanation": "A brute-force attack tries many guesses of a password for an account, while credential stuffing takes username and password pairs leaked from another site and tries them, relying on people reusing passwords. Both are automated and send large numbers of login attempts. Defences include rate limiting and temporary lockouts per account and per IP address, CAPTCHA after repeated failures, and multi-factor authentication. Checking new passwords against lists of known breached passwords also helps. Care is needed with hard lockouts, because an attacker can use them to lock real users out on purpose."
+  },
+  {
+    "id": 8,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Many systems end TLS at the load balancer. What are the benefits, and what is the risk?",
+    "explanation": "TLS termination means the load balancer holds the certificate, decrypts incoming HTTPS and forwards plain HTTP to the application servers. This centralises certificate management, lets the load balancer read HTTP headers to route by path or add security headers, and takes the encryption work away from application servers. The risk is that traffic from the load balancer to the servers travels unencrypted, so anyone who gets into that internal network, or a cloud provider network that is shared, can read passwords and tokens. Under a zero-trust approach you therefore either re-encrypt to the backends with another TLS connection or use a private network you fully trust. The app also needs to know the original request was HTTPS, usually through the X-Forwarded-Proto header, so it builds correct links and secure cookies."
+  },
+  {
+    "id": 9,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "If asymmetric encryption solves the key-sharing problem, why don't we use it for all the data?",
+    "explanation": "Asymmetric algorithms are many times slower than symmetric ones and are practical only for small amounts of data, so encrypting a large file or a video stream with them would be far too costly. Real systems therefore use hybrid encryption: asymmetric cryptography is used once to agree on or protect a random symmetric session key, and the bulk data is then encrypted with that fast symmetric key. TLS works this way, and so do encrypted email tools. This gives the convenience of public keys together with the speed of symmetric ciphers."
+  },
+  {
+    "id": 10,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Your internal tools use self-signed certificates, and staff have got used to clicking through the browser warning. Why is this dangerous, and what would you do instead?",
+    "explanation": "The warning exists to tell the user that nobody vouches for the server's identity, so an attacker on the network could present their own certificate and read everything. If people click through every day, they will also click through when a real attack happens, because the two warnings look the same. The better approach is to run a small private certificate authority, issue proper certificates from it for each internal host, and install the private root certificate on company devices through device management. Then the browsers trust the internal sites without warnings, and any warning that does appear is a real signal. Tools such as an internal ACME server can automate the issuing and renewal."
+  }
+]

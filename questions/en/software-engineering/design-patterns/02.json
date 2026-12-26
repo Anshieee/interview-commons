@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "In the Gang of Four form of Builder, a `Director` calls `builder.walls()`, `builder.roof()` and `builder.door()` in a fixed order, and can be given a `WoodBuilder` or a `StoneBuilder`. What does the director own, and what does each builder own?",
+    "options": [
+      "The director owns the finished house; each builder owns the order of the steps",
+      "The director owns nothing and only forwards calls; each builder owns both the order and the material",
+      "The director owns the choice of material; each builder owns the decision of when to stop",
+      "The director owns the order of the steps; each builder owns how a step is carried out"
+    ],
+    "answer": 3,
+    "explanation": "The director fixes the construction sequence and can reuse it with any builder. Each concrete builder decides the representation, and the finished product is fetched from the builder."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this Python code print?\n```python\nclass QueryBuilder:\n    def __init__(self):\n        self.parts = []\n\n    def where(self, cond):\n        self.parts.append(cond)\n        return self\n\n    def build(self):\n        return \" AND \".join(self.parts)\n\nb = QueryBuilder()\nq1 = b.where(\"a=1\").build()\nq2 = b.where(\"b=2\").build()\nprint(q2)\n```",
+    "options": [
+      "`b=2`",
+      "`b=2 AND a=1`",
+      "`a=1`",
+      "`a=1 AND b=2`"
+    ],
+    "answer": 3,
+    "explanation": "`build()` does not reset the builder, so the same `parts` list still holds \"a=1\" when \"b=2\" is appended. Reusing one builder for two products carries state from the first into the second."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "When a build finishes, a chat notifier, a dashboard and a mail sender must each react. More reactions will be added later, and the build code must not be edited each time or know these classes by name. Which pattern fits?",
+    "options": [
+      "State",
+      "Observer",
+      "Facade",
+      "Strategy"
+    ],
+    "answer": 1,
+    "explanation": "The build is a subject with a list of registered listeners that it notifies when it finishes. New reactions are added by registering another listener, without touching the build code."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A text field has 4 independent optional features: a border, scrolling, spell checking and masking. Design X writes one subclass for every combination of features, the plain field included. Design Y writes the plain field plus one decorator per feature. How many concrete classes does each design need?",
+    "options": [
+      "X needs 16 and Y needs 5",
+      "X needs 24 and Y needs 5",
+      "X needs 16 and Y needs 4",
+      "X needs 8 and Y needs 4"
+    ],
+    "answer": 0,
+    "explanation": "Each feature is either on or off, so X needs 2 × 2 × 2 × 2 = 16 classes. Y needs the plain field and 4 decorators, 1 + 4 = 5, and builds every combination by stacking them."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "In pattern terms, what roles do the comparator and `sort` play?\n```java\nList<String> names = new ArrayList<>(List.of(\"Li\", \"Oksana\", \"Abe\"));\nnames.sort(Comparator.comparing(String::length));\n```",
+    "options": [
+      "The comparator is a command, and `sort` is its receiver",
+      "The comparator is a strategy, and `sort` is the context that uses it",
+      "The comparator is an observer, and `sort` is the subject that notifies it",
+      "The comparator is an adapter, and `sort` is the adaptee"
+    ],
+    "answer": 1,
+    "explanation": "The sorting routine stays the same while the rule for ordering two elements is supplied as an interchangeable object. That is Strategy, with the sort as context."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "In one State design, each state class creates its successor, as in `machine.state = new Heating()`. What does this choice cost?",
+    "options": [
+      "Only one state object can ever be created during a whole run of the program",
+      "The context can no longer delegate calls to the object for its current state",
+      "State classes depend on one another, so a new state means editing those that lead to it",
+      "Clients must pass the next state as an argument to every call they make"
+    ],
+    "answer": 2,
+    "explanation": "Letting states decide their successors keeps the transition logic near the behaviour, but each state must then know other state classes. Putting the transitions in the context or in a table removes that dependency."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this Python code print?\n```python\nclass Pipeline:\n    def run(self, xs):\n        xs = self.clean(xs)\n        xs = [self.step(x) for x in xs]\n        return self.finish(xs)\n\n    def clean(self, xs):\n        return xs\n\n    def finish(self, xs):\n        return sum(xs)\n\nclass Squares(Pipeline):\n    def clean(self, xs):\n        return [x for x in xs if x > 0]\n\n    def step(self, x):\n        return x * x\n\nprint(Squares().run([-2, 1, 3]))\n```",
+    "options": [
+      "`4`",
+      "`14`",
+      "`10`",
+      "`2`"
+    ],
+    "answer": 2,
+    "explanation": "The inherited `run` calls the overridden `clean`, which drops −2, then squares 1 and 3, and the default `finish` adds them: 1 + 9 = 10."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Consider this Java singleton.\n```java\npublic enum Settings {\n    INSTANCE;\n\n    private int level = 1;\n\n    public int level() { return level; }\n    public void raise() { level++; }\n}\n```\nWhich statement about it is true?",
+    "options": [
+      "Calling `raise()` from several threads is safe without locks, because enum values are immutable",
+      "The JVM creates `INSTANCE` exactly once, even if several threads use `Settings` for the first time together",
+      "Another class can make a second instance by writing `new Settings()`",
+      "Each mention of `Settings.INSTANCE` builds a fresh object with `level` back at 1"
+    ],
+    "answer": 1,
+    "explanation": "Enum constants are created during class initialisation, which the JVM performs once under its own lock, and an enum cannot be instantiated with `new`. The field `level` is ordinary mutable state, so `level++` still needs synchronising."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "In Java, what can a singleton object do that a class holding only static methods and static fields cannot?",
+    "options": [
+      "Implement an interface and be passed to code that expects it",
+      "Guarantee that only one copy of its data exists",
+      "Keep data that lasts for the whole run of the program",
+      "Be reached from any class without being passed in"
+    ],
+    "answer": 0,
+    "explanation": "A singleton is still an object, so it can implement an interface, be passed as an argument and be replaced by another implementation. Static members also live for the whole run, are reachable everywhere and exist once per class."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "What does this JavaScript print?\n```js\nconst target = { a: 1 };\nconst p = new Proxy(target, {\n  get(obj, key) { return key in obj ? obj[key] : 0; }\n});\np.b = 5;\nconsole.log(p.a + p.b + p.c, target.b);\n```",
+    "options": [
+      "`NaN 5`",
+      "`1 undefined`",
+      "`6 5`",
+      "`6 undefined`"
+    ],
+    "answer": 2,
+    "explanation": "There is no `set` trap, so `p.b = 5` is passed through and stored on `target`. The `get` trap returns 1, 5 and, for the missing key `c`, 0: the sum is 6 and `target.b` is 5."
+  }
+]

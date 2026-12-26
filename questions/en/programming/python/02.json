@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this print?\n```python\ntag = \"xx--report--xx\"\nclean = tag.strip(\"x-\")\nleft_only = tag.lstrip(\"x\")\nending = clean.endswith((\"rt\", \"xx\"))\nprint(clean, left_only, ending)\n```",
+    "options": [
+      "`report --report--xx False`",
+      "`--report-- --report--xx False`",
+      "`report --report--xx True`",
+      "`report report--xx True`"
+    ],
+    "answer": 2,
+    "explanation": "The argument of `strip` is a set of characters, not a prefix: every `x` and `-` is removed from both ends, leaving `report`. `lstrip(\"x\")` removes only the leading `x`s. `endswith` accepts a tuple and is true if any of its entries matches."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this program print?\n```python\ndef extend_a(items):\n    items += [0]\n\ndef extend_b(items):\n    items = items + [0]\n\ndata = [1]\nextend_a(data)\nextend_b(data)\nextend_a(data)\nprint(data)\n```",
+    "options": [
+      "`[1, 0, 0]`",
+      "`[1, 0, 0, 0]`",
+      "`[1, 0]`",
+      "`[1]`"
+    ],
+    "answer": 0,
+    "explanation": "On a list, `+=` extends the same object in place, so each `extend_a` call adds a 0 to `data`. `items = items + [0]` builds a new list and rebinds only the local name, so `extend_b` leaves `data` alone."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this program print?\n```python\nkeys = [\"id\", \"lang\", \"level\"]\nvalues = [7, \"py\", 3]\nrecord = dict(zip(keys, values))\ncolumns = list(zip(*[(1, \"a\"), (2, \"b\"), (3, \"c\")]))\nprint(record[\"lang\"], len(record), columns)\n```",
+    "options": [
+      "`py 3 [(1, 'a'), (2, 'b'), (3, 'c')]`",
+      "`lang 3 [(1, 2, 3), ('a', 'b', 'c')]`",
+      "`py 3 [(1, 2, 3), ('a', 'b', 'c')]`",
+      "`py 3 [[1, 2, 3], ['a', 'b', 'c']]`"
+    ],
+    "answer": 2,
+    "explanation": "`dict(zip(keys, values))` pairs each key with its value. The star passes the three pairs as three separate arguments, so `zip` groups all the first items together and all the second items together, as tuples."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "What is printed when this code runs?\n```python\nlevels = [3, 1, 2]\nresult = levels.sort()\nordered = sorted(levels, reverse=True)\ntop = ordered[0]\nprint(result, levels, ordered, top)\n```",
+    "options": [
+      "`None [3, 1, 2] [3, 2, 1] 3`",
+      "`[1, 2, 3] [1, 2, 3] [3, 2, 1] 3`",
+      "`[1, 2, 3] [3, 1, 2] [3, 2, 1] 3`",
+      "`None [1, 2, 3] [3, 2, 1] 3`"
+    ],
+    "answer": 3,
+    "explanation": "`list.sort()` sorts the list in place and returns `None`. `sorted()` returns a new list, here in descending order, and leaves `levels` as it is."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this print?\n```python\ndef tidy(names):\n    names.sort()\n    return names\n\ndef tidy_copy(names):\n    return sorted(names)\n\ncrew = [\"Omar\", \"Ines\", \"Kofi\"]\none = tidy_copy(crew)\ntwo = tidy(crew)\nprint(one is crew, two is crew, one == two, crew[0])\n```",
+    "options": [
+      "`False True True Ines`",
+      "`False False True Ines`",
+      "`True True True Ines`",
+      "`False True False Omar`"
+    ],
+    "answer": 0,
+    "explanation": "`sorted` returns a new list and leaves its argument alone, so `one` is not `crew`. `sort` reorders the list in place and the function returns that same object. Both end with the same sorted contents, starting with `Ines`."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "What is printed when this code runs?\n```python\nvotes = {\"tea\": 4, \"coffee\": 7, \"juice\": 4, \"water\": 7}\nvotes[\"cocoa\"] = 5\nranking = sorted(votes, key=votes.get, reverse=True)\nwinner = ranking[0]\nprint(ranking, winner)\n```",
+    "options": [
+      "`['coffee', 'water', 'cocoa', 'tea', 'juice'] coffee`",
+      "`['coffee', 'water', 'cocoa', 'juice', 'tea'] coffee`",
+      "`[('coffee', 7), ('water', 7), ('cocoa', 5), ('tea', 4), ('juice', 4)] ('coffee', 7)`",
+      "`['water', 'coffee', 'cocoa', 'juice', 'tea'] water`"
+    ],
+    "answer": 0,
+    "explanation": "Iterating a dict gives its keys, so the result is a list of names ordered by their counts, highest first. `reverse=True` keeps the sort stable: items with equal counts stay in their original order, so `coffee` precedes `water` and `tea` precedes `juice`, with `cocoa` (5) between the two groups."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this print?\n```python\nletters = \"abc\"\nnumbers = [1, 2, 3]\npaired = zip(letters, numbers)\nfirst_pass = list(paired)\nsecond_pass = list(paired)\nprint(len(first_pass), len(second_pass), first_pass[0])\n```",
+    "options": [
+      "`3 3 ('a', 1)`",
+      "`3 0 ('a', 1)`",
+      "`3 0 ['a', 1]`",
+      "`6 0 ('a', 1)`"
+    ],
+    "answer": 1,
+    "explanation": "`zip` returns an iterator, which can be consumed only once. The first `list()` call takes all three pairs, so the second call finds nothing left and gives an empty list."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "What is the output of this program?\n```python\nports = {\"http\": 80, \"https\": 443, \"ssh\": 22}\nby_number = {number: name for name, number in ports.items()}\nsmall = [name for name, number in ports.items() if number < 100]\nfound = 80 in by_number\nprint(by_number[22], small, found)\n```",
+    "options": [
+      "`ssh ['http', 'ssh'] False`",
+      "`ssh ['http', 'ssh'] True`",
+      "`ssh ['ssh', 'http'] True`",
+      "`22 ['http', 'ssh'] True`"
+    ],
+    "answer": 1,
+    "explanation": "The comprehension swaps keys and values, so `by_number[22]` is `ssh` and 80 is now a key. `small` follows the dict's insertion order, so `http` comes before `ssh`."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "What does this program print?\n```python\na = 17\nb = 5\nwhole = a // b\nleft = a % b\nexact = a / b\nprint(whole, left, exact, divmod(a, b))\n```",
+    "options": [
+      "`3.4 2 3.4 (3, 2)`",
+      "`3 2 3.4 (3, 2)`",
+      "`3 2 3.4 [3, 2]`",
+      "`3 2 3 (3, 2)`"
+    ],
+    "answer": 1,
+    "explanation": "`//` is floor division (3), `%` is the remainder (2) and `/` is true division, which always gives a float (3.4). `divmod` returns the quotient and remainder together as a tuple."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What is printed when this code runs?\n```python\nbase = 5\n\ndef scale(value, factor=base * 2):\n    return value * factor\n\nbase = 100\nprint(scale(3), scale(3, base))\n```",
+    "options": [
+      "`600 300`",
+      "`30 30`",
+      "`15 300`",
+      "`30 300`"
+    ],
+    "answer": 3,
+    "explanation": "A default value is worked out once, when `def` runs, so `factor` is fixed at `5 * 2 = 10` and later changes to `base` do not affect it. `scale(3)` is 30, and the second call passes 100 itself, giving 300."
+  }
+]

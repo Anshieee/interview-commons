@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "The list `boxes` holds 500 elements. Why is this loop slow, and what fixes it?\n```js\nfor (const box of boxes) {\n  box.style.width = container.offsetWidth / 2 + 'px';\n}\n```",
+    "options": [
+      "Each style write repaints the screen at once; wrap every write in `setTimeout`",
+      "Each style write sends a network request; collect the writes into one request",
+      "A `for...of` loop is far slower than a counting loop; loop with an index instead",
+      "Reading `offsetWidth` after a style write forces a new layout on each pass; read it once before the loop"
+    ],
+    "answer": 3,
+    "explanation": "A style write marks the layout as out of date, and reading a layout property such as `offsetWidth` makes the browser recompute it at once. Alternating the two repeats that up to 500 times; reading the width once into a variable leaves a single layout."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "What does Time to First Byte (TTFB) measure?",
+    "options": [
+      "The time from the start of the request until the first byte of the response arrives",
+      "The time until the page first reacts to a tap or click",
+      "The time until the first text or image is painted on the screen",
+      "The time the server spends compressing the response"
+    ],
+    "answer": 0,
+    "explanation": "TTFB covers connection setup, the request's journey and the server's thinking time, ending when the response begins to arrive. First paint and first reaction are measured by other metrics."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Total Blocking Time adds up, for each main-thread task longer than 50 ms, the part beyond 50 ms. Between First Contentful Paint and Time to Interactive a page runs tasks of 40, 90, 250, 50 and 120 ms. What is its Total Blocking Time?",
+    "options": [
+      "460 ms",
+      "300 ms",
+      "310 ms",
+      "550 ms"
+    ],
+    "answer": 2,
+    "explanation": "Only the 90, 250 and 120 ms tasks are longer than 50 ms. Their blocking parts are 40 + 200 + 70 = 310 ms."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A response is stored with `Cache-Control: max-age=60, stale-while-revalidate=300`. At which of these ages will a cache answer at once with the stored copy while it refreshes that copy in the background?",
+    "options": [
+      "400 seconds",
+      "3,600 seconds",
+      "30 seconds",
+      "200 seconds"
+    ],
+    "answer": 3,
+    "explanation": "Up to 60 seconds the copy is fresh and needs no refresh. From 60 to 360 seconds (60 + 300) it may be served stale while a refresh runs in the background; after that it must be revalidated first."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Mei taps 'Add to basket'. A long script is running, and 400 ms pass before the screen shows any change. Which metric is designed to capture this delay?",
+    "options": [
+      "Interaction to Next Paint",
+      "Largest Contentful Paint",
+      "Cumulative Layout Shift",
+      "Time to First Byte"
+    ],
+    "answer": 0,
+    "explanation": "Interaction to Next Paint measures the time from a user's input to the next frame that shows a response. The other three concern loading and layout movement."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A browser receives a response through a CDN with the headers `Cache-Control: max-age=3600` and `Age: 3000`. For how long after it arrives may the browser reuse it without revalidating?",
+    "options": [
+      "600 seconds",
+      "3,000 seconds",
+      "3,600 seconds",
+      "6,600 seconds"
+    ],
+    "answer": 0,
+    "explanation": "`Age` says the response has already spent 3,000 seconds in a cache, and that time counts against its lifetime: 3600 - 3000 = 600 seconds remain."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "An account page is sent with `Cache-Control: private, max-age=300`. Which caches may store it?",
+    "options": [
+      "Both the user's browser and any CDN on the way",
+      "Only the browser of the user who requested it",
+      "Only shared caches such as a CDN or a company proxy",
+      "No cache at all, because `private` means the same as `no-store`"
+    ],
+    "answer": 1,
+    "explanation": "`private` marks a response as meant for one user, so shared caches must not store it, while that user's own browser may keep it for 300 seconds."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A page's HTML arrives at 350 ms. Its hero image, the largest element, is named only in the stylesheet, which takes 450 ms to download after the HTML arrives; the image itself takes 900 ms to download. A `<link rel=\"preload\" as=\"image\">` for it in the HTML would let that download start as soon as the HTML arrives. Ignoring parsing and painting time, how does the Largest Contentful Paint change?",
+    "options": [
+      "It falls from 1,350 ms to 900 ms",
+      "It stays at 1,700 ms, because the stylesheet must still arrive first",
+      "It falls from 1,700 ms to 1,250 ms",
+      "It falls from 1,700 ms to 800 ms"
+    ],
+    "answer": 2,
+    "explanation": "Without the hint the image is found only after the CSS: 350 + 450 + 900 = 1,700 ms. With it the image and the CSS download side by side: 350 + 900 = 1,250 ms, by which time the CSS (ready at 800 ms) has long arrived."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "When a browser revalidates a stored response that has an ETag, which request header carries that ETag back to the server?",
+    "options": [
+      "`If-Modified-Since`",
+      "`Accept-Encoding`",
+      "`If-None-Match`",
+      "`If-Match`"
+    ],
+    "answer": 2,
+    "explanation": "`If-None-Match` asks the server to send the body only if no current version has that ETag. `If-Modified-Since` carries a date, and `If-Match` guards updates, not cache checks."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A script is sent with `Cache-Control: no-cache` and `ETag: \"v7\"`. Five seconds later the same browser needs it again, and the file has not changed on the server. What happens?",
+    "options": [
+      "The browser sends `If-None-Match: \"v7\"` and the server answers 200 with the whole file",
+      "The browser sends `If-None-Match: \"v7\"` and the server answers 304 with no body",
+      "The browser reuses its copy with no request, because only five seconds have passed",
+      "The browser kept no copy, so the whole file is downloaded again with status 200"
+    ],
+    "answer": 1,
+    "explanation": "`no-cache` allows the copy to be stored but demands revalidation before every reuse. The ETag still matches, so the server replies 304 Not Modified and the stored body is used."
+  }
+]

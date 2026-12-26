@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "BGP, which carries routes between the networks of different organisations, records the whole list of networks a route has passed through. What kind of routing protocol is it?",
+    "options": [
+      "Flooding",
+      "Path vector",
+      "Distance vector with hop count",
+      "Link state"
+    ],
+    "answer": 1,
+    "explanation": "BGP advertises each destination with the full path of autonomous systems to it, which also lets a router reject any path that already contains its own network. That is path-vector routing."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Switches X and Y each have PCs in VLAN 10 and in VLAN 20. One cable joins the two switches and must carry both VLANs. How should the ports at its two ends be set?",
+    "options": [
+      "As trunk ports, which tag each frame with its VLAN",
+      "As access ports in VLAN 20",
+      "As access ports in VLAN 10",
+      "As routed ports with one IP address each"
+    ],
+    "answer": 0,
+    "explanation": "A trunk carries frames of many VLANs over one link and marks each with an 802.1Q tag, so the far switch knows which VLAN the frame belongs to. An access port carries a single VLAN."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "An edge router has three routes: 203.0.113.0/24 through neighbour H, 203.0.113.128/25 through neighbour I, and 0.0.0.0/0 through neighbour G. Which neighbour receives a packet whose destination is 203.0.114.200?",
+    "options": [
+      "Neighbour G",
+      "Neighbour I",
+      "None of them: the packet is dropped",
+      "Neighbour H"
+    ],
+    "answer": 0,
+    "explanation": "The third byte is 114, not 113, so neither the /24 nor the /25 matches, even though the last byte is above 128. Only the default route 0.0.0.0/0 matches, so the packet goes to G."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A router knows only 10.1.0.0/16 and 10.2.0.0/16 and has no default route. What does it do with a packet for 10.3.0.5?",
+    "options": [
+      "Forwards it along the 10.2.0.0/16 route, the nearest prefix by number",
+      "Sends a copy out of every interface",
+      "Holds it in a queue until a matching route is learned",
+      "Drops it and sends an ICMP destination-unreachable message to the sender"
+    ],
+    "answer": 3,
+    "explanation": "No entry matches 10.3.0.5 and there is no default route, so the router cannot forward the packet. It discards it and reports the failure to the source with ICMP."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Two paths join routers S and T. Path 1 has three links of cost 10 each. Path 2 has two links, of cost 20 and 15. RIP counts hops; OSPF adds link costs. Which path does each protocol choose?",
+    "options": [
+      "Both take path 2",
+      "Both take path 1",
+      "RIP takes path 2 and OSPF takes path 1",
+      "RIP takes path 1 and OSPF takes path 2"
+    ],
+    "answer": 2,
+    "explanation": "RIP compares hops: 2 on path 2 against 3 on path 1, so it picks path 2. OSPF compares total cost: 30 on path 1 against 20 + 15 = 35 on path 2, so it picks path 1."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "What is the job of the Spanning Tree Protocol in a network of switches joined by spare links?",
+    "options": [
+      "It finds the shortest IP route between two subnets",
+      "It blocks some ports so that no loop of switches stays active",
+      "It hands out IP addresses to the switches",
+      "It shares traffic evenly over all the spare links"
+    ],
+    "answer": 1,
+    "explanation": "Spare links between switches form loops, round which frames would travel for ever. Spanning tree puts selected ports into a blocking state, leaving one loop-free tree, and unblocks them if a link fails."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "After the only link to a network fails, router B accepts router A's advertised route to that network, and the two start counting to infinity. What was wrong with A's route?",
+    "options": [
+      "It had a higher cost than B's old route",
+      "It was sent as a broadcast and not to B alone",
+      "It had been worked out with Dijkstra's algorithm",
+      "It ran through B itself, so it was no longer valid"
+    ],
+    "answer": 3,
+    "explanation": "A's distance was learned from B in the first place. A distance vector does not say which way the route goes, so B cannot see that A's path leads back through itself to the dead link."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "All eight ports of a switch are in use and belong to one VLAN. A frame addressed to ff:ff:ff:ff:ff:ff arrives on port 3. Out of how many ports is it sent?",
+    "options": [
+      "1",
+      "7",
+      "8",
+      "0"
+    ],
+    "answer": 1,
+    "explanation": "ff:ff:ff:ff:ff:ff is the broadcast address, so the frame goes out of every port in the VLAN except the one it arrived on: 8 - 1 = 7."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A router forwards by longest prefix match and holds these routes.\n| Prefix | Next hop |\n| --- | --- |\n| 10.0.0.0/8 | R1 |\n| 10.20.0.0/16 | R2 |\n| 10.20.30.0/24 | R3 |\n| 0.0.0.0/0 | R4 |\nWhich next hop gets a packet addressed to 10.20.31.7?",
+    "options": [
+      "R2",
+      "R4",
+      "R1",
+      "R3"
+    ],
+    "answer": 0,
+    "explanation": "10.20.31.7 lies inside 10.0.0.0/8 and 10.20.0.0/16 but not inside 10.20.30.0/24, whose third byte must be 30. Of the entries that match, the /16 is the longest, so the packet goes to R2."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Four routers form a line, W to X to Y to Z, and every link costs 1. At the start each router knows only its direct neighbours. In each round every router sends its current distance vector to its neighbours, and all of them update together. After how many rounds does W first hold a route to Z?",
+    "options": [
+      "4",
+      "1",
+      "2",
+      "3"
+    ],
+    "answer": 2,
+    "explanation": "In round 1 X learns of Z from Y, while W learns only of Y. In round 2 X passes its new route to Z on to W, which records distance 3. So W first knows Z after 2 rounds."
+  }
+]

@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Every input rejects. What does this print?\n```js\nPromise.any([\n  Promise.reject(new Error('p')),\n  Promise.reject(new Error('q')),\n]).catch((e) => console.log(e.name, e.errors.length));\n```",
+    "options": [
+      "Error 1",
+      "AggregateError 2",
+      "TypeError 2",
+      "AggregateError 1"
+    ],
+    "answer": 1,
+    "explanation": "When no input fulfils, `Promise.any` rejects with an `AggregateError`. Its `errors` property holds every rejection reason, here two of them."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Two async functions are started one after the other. What is logged, in order?\n```js\nasync function left() {\n  console.log('L1');\n  await null;\n  console.log('L2');\n  await null;\n  console.log('L3');\n}\nasync function right() {\n  console.log('R1');\n  await null;\n  console.log('R2');\n}\nleft();\nright();\nconsole.log('end');\n```",
+    "options": [
+      "L1, R1, end, L2, L3, R2",
+      "L1, L2, L3, R1, R2, end",
+      "end, L1, R1, L2, R2, L3",
+      "L1, R1, end, L2, R2, L3"
+    ],
+    "answer": 3,
+    "explanation": "Each call runs to its first `await` (`L1`, `R1`), then the script logs `end`. The two functions then take turns in the microtask queue: `L2`, `R2`, and `left` needs one more turn for `L3`."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this print?\n```js\nconst votes = ['tea', 'coffee', 'tea', 'water', 'tea', 'coffee'];\nconst tally = new Map();\nfor (const v of votes) tally.set(v, (tally.get(v) ?? 0) + 1);\nconst [top] = [...tally].sort((x, y) => y[1] - x[1]);\nconsole.log(top.join(':'), tally.size);\n```",
+    "options": [
+      "tea:3 6",
+      "tea:3 3",
+      "tea:2 3",
+      "coffee:2 3"
+    ],
+    "answer": 1,
+    "explanation": "`get` gives `undefined` for a new key, which `??` turns into 0, so the Map counts tea 3, coffee 2, water 1. Spreading a Map gives `[key, value]` pairs; the largest count is `tea` with 3, and there are 3 keys."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "The same keys are put in a Map and in a plain object. What does this print?\n```js\nconst m = new Map([\n  [1, 'num'],\n  ['1', 'str'],\n]);\nconst o = {};\no[1] = 'num';\no['1'] = 'str';\nconsole.log(m.size, Object.keys(o).length, m.get(1), o[1]);\n```",
+    "options": [
+      "2 1 num num",
+      "2 2 num num",
+      "2 1 num str",
+      "1 1 str str"
+    ],
+    "answer": 2,
+    "explanation": "A Map keeps the number 1 and the string `'1'` as two different keys. An object turns property keys into strings, so both assignments write the same property and the second value wins."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this print?\n```js\nclass Track {\n  #secs = 0;\n  get minutes() {\n    return this.#secs / 60;\n  }\n  set minutes(m) {\n    this.#secs = m * 60;\n  }\n  get secs() {\n    return this.#secs;\n  }\n}\nconst tr = new Track();\ntr.minutes = 2.5;\nconsole.log(tr.secs, tr.minutes);\n```",
+    "options": [
+      "150 150",
+      "2.5 2.5",
+      "0 2.5",
+      "150 2.5"
+    ],
+    "answer": 3,
+    "explanation": "Assigning to `minutes` runs the setter, which stores 2.5 × 60 = 150 seconds. Reading `minutes` runs the getter, which turns 150 back into 2.5."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "One getter is written in an object literal, the other in a class. What does this print?\n```js\nconst lit = {\n  n: 2,\n  get twice() {\n    return this.n * 2;\n  },\n};\nclass Box {\n  constructor() {\n    this.n = 2;\n  }\n  get twice() {\n    return this.n * 2;\n  }\n}\nconsole.log(JSON.stringify(lit), JSON.stringify(new Box()));\n```",
+    "options": [
+      "`{\"n\":2,\"twice\":4} {\"n\":2}`",
+      "`{\"n\":2} {\"n\":2}`",
+      "`{\"n\":2} {\"n\":2,\"twice\":4}`",
+      "`{\"n\":2,\"twice\":4} {\"n\":2,\"twice\":4}`"
+    ],
+    "answer": 0,
+    "explanation": "`JSON.stringify` writes an object's own enumerable properties, calling getters to read them. The literal's getter is an own property of `lit`, but a class getter lives on the prototype, so it is left out."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this chain print, in order?\n```js\nPromise.resolve(1)\n  .then((n) => {\n    throw new Error('bad ' + n);\n  })\n  .then(() => console.log('two'))\n  .then(() => console.log('three'))\n  .catch((e) => console.log(e.message))\n  .finally(() => console.log('end'));\n```",
+    "options": [
+      "end, bad 1",
+      "bad 1",
+      "bad 1, end",
+      "two, three, bad 1, end"
+    ],
+    "answer": 2,
+    "explanation": "Throwing inside a `then` callback rejects the chain, so the next two `then` callbacks are skipped and `catch` logs the message. `finally` runs whether the chain ended well or badly."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "The class is used above the line that declares it. What is logged?\n```js\ntry {\n  const p = new Parcel();\n  console.log('made');\n} catch (e) {\n  console.log(e.name);\n}\nclass Parcel {}\n```",
+    "options": [
+      "made",
+      "ReferenceError",
+      "SyntaxError",
+      "TypeError"
+    ],
+    "answer": 1,
+    "explanation": "Unlike a function declaration, a class declaration cannot be used before the line that declares it has run. Until then the name is in its temporal dead zone, and reading it throws a `ReferenceError`."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A Map is frozen and then `set` is called on it. What does this print?\n```js\nconst reg = Object.freeze(new Map());\nreg.set('k', 1);\nconsole.log(reg.size, Object.isFrozen(reg));\n```",
+    "options": [
+      "1 false",
+      "0 true",
+      "1 true",
+      "Nothing: a TypeError is thrown"
+    ],
+    "answer": 2,
+    "explanation": "Freezing locks an object's ordinary properties, but a Map keeps its entries in internal storage that freezing does not touch. `set` still works, so the size is 1 although the object counts as frozen."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "In what order are the three words printed?\n```js\nqueueMicrotask(() => console.log('micro'));\nsetTimeout(() => console.log('macro'), 0);\nconsole.log('main');\n```",
+    "options": [
+      "main, micro, macro",
+      "micro, macro, main",
+      "main, macro, micro",
+      "micro, main, macro"
+    ],
+    "answer": 0,
+    "explanation": "The running script finishes first (`main`). `queueMicrotask` puts its callback in the microtask queue, which is emptied before any timer callback runs."
+  }
+]

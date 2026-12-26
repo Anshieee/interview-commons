@@ -1,0 +1,72 @@
+[
+  {
+    "id": 1,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "As a database grows, in what order would you consider scaling up the server, adding read replicas and sharding, and why?",
+    "explanation": "I would first make sure the queries and indexes are good, because a missing index can waste more capacity than any hardware gives back. Next comes scaling up, a bigger machine with more memory and faster disks, because it needs no code change and modern servers are very large. If reads are the bottleneck, read replicas spread them out with modest changes to the app. Sharding comes last because it changes everything: queries across shards, joins, unique checks and transactions become hard, and moving data between shards later is painful. Sharding is justified only when the write volume or data size truly cannot fit on one primary, which is much later than most teams expect."
+  },
+  {
+    "id": 2,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "Why is storing a comma-separated list of values, such as tags 'sql,python,java', in one column a bad design, and what would you do instead?",
+    "explanation": "A comma-separated column breaks first normal form because one cell holds many values. You cannot index the individual tags, so finding every post tagged python needs a slow pattern search that can also wrongly match a tag like python3. You cannot put a foreign key on each tag, so typos and deleted tags go unnoticed, and adding or removing one tag means rewriting the whole string. The normal design is a tags table and a junction table post_tags with one row per post and tag pair, with a composite primary key. Then queries such as counting posts per tag become simple joins and GROUP BY, and each lookup can use an index."
+  },
+  {
+    "id": 3,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "Why use a database management system instead of storing data in plain files?",
+    "explanation": "A DBMS gives you structured storage plus services that you would otherwise have to build yourself on top of files. It handles many users reading and writing at the same time without corrupting the data, and it uses transactions so a half-finished change is never left behind after a crash. It enforces constraints such as keys and data types, so bad data is rejected at the door. It also offers a query language, indexes for fast searching, access control and backup tools. With plain files, two programs writing the same file at once can easily overwrite each other's changes, and every program has to know the file's exact layout."
+  },
+  {
+    "id": 4,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is index selectivity, and how does the query optimiser use table statistics to decide whether to use an index?",
+    "explanation": "Selectivity is the fraction of rows a condition keeps; a condition that matches one row in a million is highly selective, while one that matches half the table is not. The optimiser does not know the real answer in advance, so it reads statistics the database keeps about each column, such as the number of distinct values, the most common values and a histogram of the value spread. From these it estimates how many rows each step will return and picks the plan with the lowest estimated cost. If the statistics are stale, for example after a large bulk load, the estimate can be badly wrong and the optimiser may choose a full scan or a poor join order. That is why running ANALYZE or updating statistics is often the first fix for a query that suddenly became slow."
+  },
+  {
+    "id": 5,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "How do you read a query execution plan when a query is slow?",
+    "explanation": "You ask the database for the plan, usually with EXPLAIN, and it shows the steps it will take: which tables it scans, which indexes it uses, the join method, and the estimated number of rows and cost at each step. First look for full table scans on large tables where you expected an index lookup. Then look at the join methods, such as nested loop, hash join or merge join, and at expensive sorts. If the database can run the query and report actual row counts, compare them with the estimates, because a large gap usually means outdated statistics and a poor plan choice. For example, a plan that scans a million-row orders table for one customer_id points to a missing index on that column."
+  },
+  {
+    "id": 6,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "You have a composite index on (last_name, first_name). Which queries can use it, and why does column order matter?",
+    "explanation": "A composite index is sorted by the first column and then by the second within each value of the first, like a phone book sorted by surname and then by first name. So it helps a query that filters on last_name alone, or on last_name and first_name together. It usually cannot be used efficiently for a filter on first_name alone, because people with the same first name are scattered all over the index. This is often called the leftmost prefix rule. When choosing the order, put the columns that are used in equality filters most often first, and remember that one index on (a, b) can often replace a separate index on a alone."
+  },
+  {
+    "id": 7,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Would you put business logic in stored procedures or in the application layer? What are the trade-offs?",
+    "explanation": "Stored procedures run next to the data, so a job that touches many rows, like a month-end calculation, avoids sending thousands of rows across the network, and the database can enforce that every client goes through the same logic. Logic in the application is easier to test with normal unit tests, easier to version in Git, easier to scale by adding more app servers, and it does not tie you to one database vendor's language. Stored procedures also put CPU load on the database, which is usually the hardest part of the system to scale. Most teams keep business rules in the application and use procedures only for heavy set-based data work or where several different applications must share exactly the same operation."
+  },
+  {
+    "id": 8,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Users can delete their account, which only sets a deleted_at column, but when they sign up again with the same email the database rejects it. How would you fix this?",
+    "explanation": "The unique constraint on email still sees the soft-deleted row, because to the database it is just another row with that value. In PostgreSQL the clean fix is to replace the constraint with a partial unique index on email WHERE deleted_at IS NULL, so uniqueness is enforced only among live accounts and any number of deleted rows can share an address. MySQL has no partial indexes, so a common workaround is a generated column that holds the email for live rows and NULL for deleted ones, with a unique index on it, since a unique index allows many NULLs. Another option is to change the email of the deleted row, for example by appending the deletion time, but that loses the original value. Whichever I choose, I would also decide what happens to the old account's data, because a returning user should not suddenly see their old orders unless that is intended."
+  },
+  {
+    "id": 9,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is an expression or function-based index, and when would you create one?",
+    "explanation": "An expression index stores the result of an expression over a column instead of the raw column value, for example LOWER(email). If your application always searches with WHERE LOWER(email) = 'ram@example.com', a normal index on email cannot help because the stored values are not lowercased, but an index on LOWER(email) can be searched directly. The same idea works for things like the date part of a timestamp or a value pulled out of a JSON column. The query must use exactly the same expression as the index, or the optimiser will not match them. Like any index it costs extra storage and extra work on every write, since the expression is computed for each new or changed row."
+  },
+  {
+    "id": 10,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Can a column with a unique constraint hold more than one NULL? Explain why with an example.",
+    "explanation": "In most databases, including PostgreSQL, MySQL and Oracle, yes, because NULL means unknown and two unknown values are not considered equal, so they do not count as duplicates. For example, if a users table has a unique phone column, many users who have not given a phone number can all have NULL there without breaking the rule. This is usually what you want for an optional field. SQL Server is the main exception: a unique constraint there allows only one NULL, and you need a filtered unique index to allow many. PostgreSQL 15 also lets you write UNIQUE NULLS NOT DISTINCT when you want NULLs to count as duplicates."
+  }
+]

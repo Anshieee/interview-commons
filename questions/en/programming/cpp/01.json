@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "What does this program print?\n```cpp\n#include <iostream>\n\nint counter = 0;\nint fresh() { return ++counter; }\nint show(int n = fresh()) { return n * 10; }\n\nint main() {\n    int early = show();\n    int given = show(7);\n    int late = show();\n    std::cout << early << \" \" << given << \" \" << late << \" \" << counter;\n}\n```",
+    "options": [
+      "`10 70 30 3`",
+      "`10 70 20 2`",
+      "`10 70 10 1`",
+      "`10 70 20 3`"
+    ],
+    "answer": 1,
+    "explanation": "A default argument is evaluated afresh at each call that uses it, and not at all when the caller supplies a value. `fresh()` therefore runs twice, giving 1 and then 2, and `show(7)` leaves the counter alone."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "What does this program print?\n```cpp\n#include <iostream>\n\nstruct Step {\n    virtual int cost() const { return 1; }\n    int total() const { return cost() * 10; }\n};\n\nstruct BigStep : Step {\n    int cost() const override { return Step::cost() + 4; }\n};\n\nint main() {\n    BigStep stride;\n    const Step& seen = stride;\n    std::cout << seen.total() << \" \" << stride.Step::cost();\n}\n```",
+    "options": [
+      "`10 1`",
+      "`50 5`",
+      "`10 5`",
+      "`50 1`"
+    ],
+    "answer": 3,
+    "explanation": "Inside the non-virtual `total`, the call `cost()` is still virtual, so it reaches `BigStep::cost`, which gives 1 + 4 = 5, and 5 * 10 = 50. A qualified call such as `stride.Step::cost()` switches the virtual mechanism off and returns 1."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "What does this program print?\n```cpp\n#include <iostream>\n#include <string>\n\nvoid describe(bool) { std::cout << \"bool \"; }\nvoid describe(const std::string&) { std::cout << \"string \"; }\n\nint main() {\n    describe(\"hi\");\n    describe(std::string(\"hi\"));\n}\n```",
+    "options": [
+      "`bool string`",
+      "`string string`",
+      "`bool bool`",
+      "Nothing: the call `describe(\"hi\")` is ambiguous and does not compile"
+    ],
+    "answer": 0,
+    "explanation": "A string literal decays to `const char*`. Pointer to `bool` is a built-in conversion, while `const char*` to `std::string` needs a constructor call; built-in conversions are preferred, so `describe(bool)` is chosen for the literal."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Which statement about a pointer `int* p` and a reference `int& r` is correct?",
+    "options": [
+      "`p` can later be made to point at a different `int`, while `r` refers to the same object for its whole life",
+      "Reading the value behind `r` needs `*r`, just as reading the value behind `p` needs `*p`",
+      "Both must be given a value on the line where they are declared",
+      "`r` can be set to `nullptr`, while `p` cannot"
+    ],
+    "answer": 0,
+    "explanation": "A pointer is an object holding an address that can be changed or be null. A reference is bound once, at its declaration, and is used with no `*`."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this program print?\n```cpp\n#include <iostream>\n#include <vector>\n\nvoid addA(std::vector<int> v) { v.push_back(1); }\nvoid addB(std::vector<int>& v) { v.push_back(2); }\nvoid addC(std::vector<int>* v) { v->push_back(3); }\n\nint main() {\n    std::vector<int> basket;\n    addA(basket);\n    addB(basket);\n    addC(&basket);\n    addA(basket);\n    std::cout << basket.size() << basket.back();\n}\n```",
+    "options": [
+      "`41`",
+      "`22`",
+      "`23`",
+      "`13`"
+    ],
+    "answer": 2,
+    "explanation": "`addA` works on a copy of the whole vector, so its `push_back` is lost each time. `addB` (reference) and `addC` (pointer) both reach the caller's vector, which ends as 2, 3: size 2, last element 3."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "What does this program print?\n```cpp\n#include <iostream>\n\nstruct Reader {\n    virtual void read(int n) { std::cout << \"R\" << n; }\n};\n\nstruct Fast : Reader {\n    void read(long n) { std::cout << \"F\" << n; }\n};\n\nint main() {\n    Fast quick;\n    Reader* plain = &quick;\n    plain->read(4);\n    quick.read(4);\n}\n```",
+    "options": [
+      "`R4R4`",
+      "`F4F4`",
+      "`R4F4`",
+      "`F4R4`"
+    ],
+    "answer": 2,
+    "explanation": "`read(long)` has a different parameter type, so it does not override `read(int)`; it only hides it. Through the base pointer the un-overridden `Reader::read(int)` runs, while on a `Fast` object name lookup finds only `Fast::read(long)`."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this program print?\n```cpp\n#include <iostream>\n\nstruct Node {\n    int k;\n    Node(int v) : k(v) { std::cout << \"c\" << k << \" \"; }\n    ~Node() { std::cout << \"d\" << k << \" \"; }\n};\n\nint main() {\n    Node head(1);\n    Node* heap = new Node(2);\n    Node tail(3);\n    delete heap;\n    std::cout << \"end \";\n}\n```",
+    "options": [
+      "`c1 c2 c3 end d3 d2 d1`",
+      "`c1 c2 c3 d2 end d3 d1`",
+      "`c1 c2 c3 d2 end d1 d3`",
+      "`c1 c2 c3 end d3 d1`"
+    ],
+    "answer": 1,
+    "explanation": "An object made with `new` lives until `delete`, so `d2` comes when `delete heap` runs. The two local objects are destroyed after `end`, in reverse order of construction."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "What does this program print?\n```cpp\n#include <iostream>\n\nint volume(int wide, int high = 2, int deep = 3) { return wide * high * deep; }\n\nint main() {\n    std::cout << volume(4) << \" \" << volume(4, 5) << \" \" << volume(1, 1, 1);\n}\n```",
+    "options": [
+      "`24 60 1`",
+      "`24 40 1`",
+      "`24 20 1`",
+      "`4 20 1`"
+    ],
+    "answer": 0,
+    "explanation": "Arguments fill the parameters from the left and defaults fill the rest: `volume(4)` is 4 * 2 * 3 = 24, `volume(4, 5)` is 4 * 5 * 3 = 60, and `volume(1, 1, 1)` is 1."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this program print?\n```cpp\n#include <iostream>\n#include <map>\n\nint main() {\n    std::map<int, int> table = {{3, 30}, {1, 10}, {2, 20}};\n    table.erase(2);\n    auto hit = table.find(3);\n    std::cout << table.begin()->second << \" \" << hit->second << \" \" << (table.find(2) == table.end());\n}\n```",
+    "options": [
+      "`10 30 0`",
+      "`30 30 1`",
+      "`10 20 1`",
+      "`10 30 1`"
+    ],
+    "answer": 3,
+    "explanation": "`begin()` is the entry with the smallest key, 1, whose value is 10. `find(3)` reaches the value 30. Key 2 was erased, so `find(2)` returns `end()` and the comparison prints 1."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "What does this program print?\n```cpp\n#include <iostream>\n#include <string>\n\nint main() {\n    std::string pet = \"cat\";\n    std::string prey = pet;\n    prey[0] = 'b';\n    pet.push_back('s');\n    std::cout << pet << \" \" << prey << \" \" << (pet == prey);\n}\n```",
+    "options": [
+      "`bats bat 0`",
+      "`cats bats 0`",
+      "`cats bat 0`",
+      "`bats bats 1`"
+    ],
+    "answer": 2,
+    "explanation": "Copying a `std::string` copies its characters, so `pet` and `prey` are independent afterwards: `pet` becomes `cats`, `prey` becomes `bat`, and they are not equal."
+  }
+]

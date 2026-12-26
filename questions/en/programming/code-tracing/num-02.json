@@ -1,0 +1,95 @@
+[
+  {
+    "id": 1,
+    "kind": "num",
+    "difficulty": 2,
+    "text": "Two indexes move toward each other over a sorted list, looking for pairs that add up to 12. How many times does the body of the `while` loop run?\n```python\nvals = [1, 2, 4, 5, 7, 8, 11]\ni, j = 0, len(vals) - 1\npairs = 0\nwhile i < j:\n    s = vals[i] + vals[j]\n    if s == 12:\n        pairs += 1\n        i += 1\n        j -= 1\n    elif s < 12:\n        i += 1\n    else:\n        j -= 1\n```",
+    "answer": 4,
+    "unit": "times",
+    "explanation": "Pass 1: 1 + 11 = 12, both indexes move. Pass 2: 2 + 8 = 10, only `i` moves. Pass 3: 4 + 8 = 12, both move. Pass 4: 5 + 7 = 12, both move, and now `i` is past `j`. The body ran 4 times."
+  },
+  {
+    "id": 2,
+    "kind": "num",
+    "difficulty": 1,
+    "text": "Follow the two variables line by line. What number is printed?\n```python\na = 7\nb = a + 5\na = b * 2 - a\nb = a % b\nprint(a + b)\n```",
+    "answer": 22,
+    "explanation": "`b` becomes 12, then `a` becomes 24 - 7 = 17, then `b` becomes 17 % 12 = 5. The sum printed is 17 + 5 = 22."
+  },
+  {
+    "id": 3,
+    "kind": "num",
+    "difficulty": 2,
+    "text": "What is the value of `x` once this loop has finished? Give it with its sign.\n```python\nx, y = 9, 4\nfor _ in range(5):\n    x, y = y, x - y\n```",
+    "answer": -7,
+    "explanation": "Both right-hand values are worked out before either name changes, so the pair goes (9, 4), (4, 5), (5, -1), (-1, 6), (6, -7), (-7, 13). After five steps `x` is -7."
+  },
+  {
+    "id": 4,
+    "kind": "num",
+    "difficulty": 3,
+    "text": "How many times does the line `runs += 1` execute?\n```python\nruns = 0\ni = 1\nwhile i <= 50:\n    j = i\n    while j > 0:\n        runs += 1\n        j //= 3\n    i += 6\n```",
+    "answer": 28,
+    "unit": "times",
+    "explanation": "`i` takes 1, 7, 13, 19, 25, 31, 37, 43 and 49. The inner loop runs once for each base-3 digit of `i`: 1 digit for 1, 2 for 7, 3 each for 13, 19 and 25, and 4 each for 31, 37, 43 and 49. So 1 + 2 + 9 + 16 = 28."
+  },
+  {
+    "id": 5,
+    "kind": "num",
+    "difficulty": 2,
+    "text": "This is a bubble sort that stops when a pass makes no swap. How many swaps does it count?\n```python\ndata = [4, 1, 3, 2, 5]\nswaps = 0\nchanged = True\nwhile changed:\n    changed = False\n    for i in range(len(data) - 1):\n        if data[i] > data[i + 1]:\n            data[i], data[i + 1] = data[i + 1], data[i]\n            swaps += 1\n            changed = True\nprint(swaps)\n```",
+    "answer": 4,
+    "unit": "swaps",
+    "explanation": "Each swap of neighbours removes exactly one out-of-order pair, and the list has four of them: (4, 1), (4, 3), (4, 2) and (3, 2). So 4 swaps are made: three in the first pass and one in the second."
+  },
+  {
+    "id": 6,
+    "kind": "num",
+    "difficulty": 2,
+    "text": "This search closes in on the whole-number square root of 2000 by halving a range. What number does it print?\n```python\nlo, hi = 0, 100\nturns = 0\nwhile hi - lo > 1:\n    mid = (lo + hi) // 2\n    if mid * mid <= 2000:\n        lo = mid\n    else:\n        hi = mid\n    turns += 1\nprint(turns)\n```",
+    "answer": 7,
+    "explanation": "`mid` is 50, 25, 37, 43, 46, 44 and 45 in turn, leaving `lo` = 44 and `hi` = 45. The gap is then 1, so the loop stops after 7 turns."
+  },
+  {
+    "id": 7,
+    "kind": "num",
+    "difficulty": 2,
+    "text": "Three jobs need 7, 3 and 4 units of work. A scheduler gives the job at the front 2 units, then sends it to the back if work is left. What does the program print?\n```python\nqueue = [7, 3, 4]\nticks = 0\nwhile queue:\n    job = queue.pop(0)\n    ticks += 1\n    if job > 2:\n        queue.append(job - 2)\nprint(ticks)\n```",
+    "answer": 8,
+    "explanation": "The jobs taken from the front are 7, 3, 4, 5, 1, 2, 3, 1: the job of 7 is served four times and the jobs of 3 and 4 twice each. That is 4 + 2 + 2 = 8 ticks."
+  },
+  {
+    "id": 8,
+    "kind": "num",
+    "difficulty": 3,
+    "text": "Trace the recursion. What number is printed?\n```python\ndef walk(n):\n    if n < 2:\n        return 1\n    return walk(n - 1) + walk(n - 3)\n\nprint(walk(8))\n```",
+    "answer": 19,
+    "explanation": "Every call with `n` below 2 gives 1. Then walk(2) = 1 + 1 = 2, walk(3) = 2 + 1 = 3, walk(4) = 3 + 1 = 4, walk(5) = 4 + 2 = 6, walk(6) = 6 + 3 = 9, walk(7) = 9 + 4 = 13 and walk(8) = 13 + 6 = 19."
+  },
+  {
+    "id": 9,
+    "kind": "num",
+    "difficulty": 2,
+    "text": "The function below calls itself twice for every `n` above 1. How many calls of `f` are made in all, counting the first one?\n```python\ncalls = 0\n\ndef f(n):\n    global calls\n    calls += 1\n    if n <= 1:\n        return n\n    return f(n - 1) + f(n - 2)\n\nf(7)\nprint(calls)\n```",
+    "answer": 41,
+    "unit": "calls",
+    "explanation": "If c(n) is the number of calls for `f(n)`, then c(0) = c(1) = 1 and c(n) = 1 + c(n - 1) + c(n - 2). That gives 3, 5, 9, 15, 25 and, for n = 7, 41."
+  },
+  {
+    "id": 10,
+    "kind": "num",
+    "difficulty": 3,
+    "text": "The function counts the ways to reach a total of `n` using steps of 1, 3 and 4, where the order of the steps matters. What does the program print?\n```python\nmemo = {}\n\ndef ways(n):\n    if n < 0:\n        return 0\n    if n == 0:\n        return 1\n    if n not in memo:\n        memo[n] = ways(n - 1) + ways(n - 3) + ways(n - 4)\n    return memo[n]\n\nprint(ways(8))\n```",
+    "answer": 25,
+    "unit": "ways",
+    "explanation": "With ways(0) = 1 and 0 for negative totals, the values for 1 to 8 are 1, 1, 2, 4, 6, 9, 15, 25. For example ways(8) = ways(7) + ways(5) + ways(4) = 15 + 6 + 4 = 25."
+  },
+  {
+    "id": 11,
+    "kind": "num",
+    "difficulty": 3,
+    "text": "The loop below follows the \"halve it or triple it and add one\" rule for at most 12 steps. What is printed?\n```python\nn = 27\npeak = n\nsteps = 0\nwhile n != 1 and steps < 12:\n    n = n // 2 if n % 2 == 0 else 3 * n + 1\n    peak = max(peak, n)\n    steps += 1\nprint(peak)\n```",
+    "answer": 322,
+    "explanation": "The twelve values after 27 are 82, 41, 124, 62, 31, 94, 47, 142, 71, 214, 107 and 322. The step limit stops the loop there, and the largest value seen is 322."
+  }
+]

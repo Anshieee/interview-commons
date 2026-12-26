@@ -1,0 +1,87 @@
+[
+  {
+    "id": 1,
+    "kind": "num",
+    "difficulty": 1,
+    "text": "A subnet mask is written 255.255.248.0. How many of its 32 bits are set to 1?",
+    "answer": 21,
+    "unit": "bits",
+    "explanation": "255 is eight ones and 248 is 11111000, five ones: 8 + 8 + 5 + 0 = 21, so the mask is the prefix /21."
+  },
+  {
+    "id": 2,
+    "kind": "num",
+    "difficulty": 2,
+    "text": "Subnets with the mask 255.255.255.240 are cut from one /21 block. How many of them fit?",
+    "answer": 128,
+    "unit": "subnets",
+    "explanation": "The mask 255.255.255.240 is /28. Going from /21 to /28 adds 7 subnet bits, so $2^7 = 128$ subnets fit."
+  },
+  {
+    "id": 3,
+    "kind": "num",
+    "difficulty": 2,
+    "text": "Routing software stores an IPv4 address as one unsigned 32-bit number, with the first octet as the most significant byte. As what number does it store 10.0.1.0?",
+    "answer": 167772416,
+    "explanation": "10 × $2^{24}$ + 0 × $2^{16}$ + 1 × $2^8$ + 0 = 167,772,160 + 256 = 167,772,416."
+  },
+  {
+    "id": 4,
+    "kind": "num",
+    "difficulty": 3,
+    "text": "In the subnet 172.16.8.0/21 the usable hosts are numbered 1, 2, 3 and so on from the first usable address. What number does 172.16.11.17 have?",
+    "answer": 785,
+    "explanation": "172.16.8.1 is host 1, so a host's number is its distance from the network address: (11 - 8) × 256 + 17 = 785."
+  },
+  {
+    "id": 5,
+    "kind": "num",
+    "difficulty": 2,
+    "text": "A DHCP pool runs from 10.2.6.50 to 10.2.9.20, both ends included, with no address left out. How many addresses are in the pool?",
+    "answer": 739,
+    "unit": "addresses",
+    "explanation": "From 10.2.6.50 to 10.2.9.50 is 3 × 256 = 768 steps; 10.2.9.20 is 30 steps earlier, so 738 steps, which is 739 addresses counting both ends."
+  },
+  {
+    "id": 6,
+    "kind": "num",
+    "difficulty": 3,
+    "text": "A router's table holds the routes 10.0.0.0/8, 10.4.0.0/14, 10.4.2.0/23 and 10.4.3.0/25. A packet arrives for 10.4.3.200, and the router uses the longest prefix that matches. What is the prefix length of the route it uses?",
+    "answer": 23,
+    "explanation": "10.4.3.0/25 covers only 10.4.3.0 to 10.4.3.127, so it does not match. 10.4.2.0/23 covers 10.4.2.0 to 10.4.3.255 and is the longest of the three routes that do match."
+  },
+  {
+    "id": 7,
+    "kind": "num",
+    "difficulty": 2,
+    "text": "A stadium's Wi-Fi must put 9,000 devices in one IPv4 subnet. What is the longest prefix length that is still big enough? Type only the number after the slash.",
+    "answer": 18,
+    "explanation": "A /19 has $2^{13} - 2 = 8,190$ usable addresses, too few; a /18 has $2^{14} - 2 = 16,382$, which is enough."
+  },
+  {
+    "id": 8,
+    "kind": "num",
+    "difficulty": 3,
+    "text": "An organisation needs 30 subnets of equal size, each with room for at least 1,000 hosts. What is the prefix length of the smallest single block that can supply them? Type only the number after the slash.",
+    "answer": 17,
+    "explanation": "1,000 hosts need 10 host bits (a /22, with 1,022 usable addresses) and 30 subnets need 5 subnet bits ($2^5 = 32$). That is 15 bits in all, so the block is a /17."
+  },
+  {
+    "id": 9,
+    "kind": "num",
+    "difficulty": 2,
+    "text": "A firewall rule covers every address from 10.0.4.0 to 10.0.11.255, both ends included. How many addresses is that?",
+    "answer": 2048,
+    "unit": "addresses",
+    "explanation": "The third octet takes the 8 values 4 to 11 and the fourth takes all 256 values: 8 × 256 = 2,048."
+  },
+  {
+    "id": 10,
+    "kind": "num",
+    "difficulty": 2,
+    "text": "Mai has the block 10.80.0.0/20 and 12 departments. She gives every department a subnet of the same size, as large as the block allows. How many usable host addresses does each department get?",
+    "answer": 254,
+    "unit": "hosts",
+    "explanation": "12 subnets need 4 borrowed bits ($2^3 = 8$ is too few, $2^4 = 16$ is enough), which makes each subnet a /24 with $2^8 - 2 = 254$ usable addresses."
+  }
+]

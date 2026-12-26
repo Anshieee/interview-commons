@@ -1,0 +1,98 @@
+[
+  {
+    "id": 1,
+    "kind": "num",
+    "difficulty": 2,
+    "text": "A 3 by 3 grid is built by repeating one inner list. What sum does the program print?\n```python\ngrid = [[0] * 3] * 3\ngrid[0][0] = 5\ngrid[1] = [1, 1, 1]\ngrid[2][2] = 2\nprint(sum(sum(row) for row in grid))\n```",
+    "answer": 17,
+    "explanation": "The outer list holds the same inner list three times, so rows 0 and 2 are one object and both become [5, 0, 2]. Row 1 is replaced by a new list [1, 1, 1]. The sum is 7 + 3 + 7 = 17."
+  },
+  {
+    "id": 2,
+    "kind": "num",
+    "difficulty": 2,
+    "text": "The inner loop has an `else` branch, which runs only when the loop ends without `break`. What is printed?\n```python\nfound = 0\nfor n in range(90, 100):\n    for d in range(2, 10):\n        if n % d == 0:\n            break\n    else:\n        found += n\nprint(found)\n```",
+    "answer": 97,
+    "explanation": "A number is added only if none of 2 to 9 divides it. From 90 to 99 that leaves just 97: for example 91 = 7 * 13 breaks on 7, and 93, 95 and 99 break on 3, 5 and 3."
+  },
+  {
+    "id": 3,
+    "kind": "num",
+    "difficulty": 2,
+    "text": "`zip` pairs two lists of different lengths and `enumerate` numbers the pairs from 1. What is printed?\n```python\nxs = [4, 7, 1]\nys = [2, 5, 9, 6]\nprint(sum(i * (x + y) for i, (x, y) in enumerate(zip(xs, ys), start=1)))\n```",
+    "answer": 60,
+    "explanation": "`zip` stops at the shorter list, giving (4, 2), (7, 5) and (1, 9); the 6 is never used. The sum is 1 * 6 + 2 * 12 + 3 * 10 = 60."
+  },
+  {
+    "id": 4,
+    "kind": "num",
+    "difficulty": 1,
+    "text": "One line mixes true division, floor division and remainder. What number does it print? Give it to one decimal place.\n```python\nprint(7 / 2 + 7 // 2 + 7 % 2)\n```",
+    "answer": 7.5,
+    "explanation": "`7 / 2` is 3.5, `7 // 2` is 3 and `7 % 2` is 1. Their sum is 7.5."
+  },
+  {
+    "id": 5,
+    "kind": "num",
+    "difficulty": 3,
+    "text": "A function returns from inside `try` and `except`, and also has a `finally` block. What does the program print?\n```python\ndef risky(n):\n    try:\n        if n % 2:\n            raise ValueError\n        return n\n    except ValueError:\n        return -n\n    finally:\n        log.append(n)\n\nlog = []\ntotal = sum(risky(k) for k in range(1, 6))\nprint(total + len(log))\n```",
+    "answer": 2,
+    "explanation": "Odd values come back negated and even ones unchanged: -1 + 2 - 3 + 4 - 5 = -3. The `finally` block runs on every call, even after a `return`, so `log` holds 5 items, and -3 + 5 = 2."
+  },
+  {
+    "id": 6,
+    "kind": "num",
+    "difficulty": 3,
+    "text": "An inner function changes a variable of the function around it. What number does the program print?\n```python\nx = 5\n\ndef outer():\n    x = 10\n    def inner():\n        nonlocal x\n        x += 1\n        return x\n    return inner() + inner()\n\nprint(outer() + x)\n```",
+    "answer": 28,
+    "explanation": "`nonlocal` makes `inner` change the `x` of `outer`, so the two calls return 11 and 12 and `outer()` gives 23. The global `x` is untouched and still 5, so 23 + 5 = 28."
+  },
+  {
+    "id": 7,
+    "kind": "num",
+    "difficulty": 2,
+    "text": "Three string methods search the same text. What number is printed?\n```python\ns = \"banana bandana\"\nprint(s.count(\"an\") + s.find(\"nd\") + s.rfind(\"b\"))\n```",
+    "answer": 20,
+    "explanation": "\"an\" occurs 4 times (twice in each word), \"nd\" first starts at index 9, and the last \"b\" is at index 7. So 4 + 9 + 7 = 20."
+  },
+  {
+    "id": 8,
+    "kind": "num",
+    "difficulty": 3,
+    "text": "Four lambdas are made in a list comprehension, and each one uses the loop variable `i`. What does the program print?\n```python\nfs = [lambda x: x + i for i in range(4)]\nprint(sum(f(10) for f in fs))\n```",
+    "answer": 52,
+    "explanation": "A lambda looks `i` up when it is called, not when it is made. By then the comprehension has finished and `i` is 3, so every call gives 13, and 4 * 13 = 52."
+  },
+  {
+    "id": 9,
+    "kind": "num",
+    "difficulty": 2,
+    "text": "Floor division and remainder with negative operands: what does this line print? Give the number with its sign.\n```python\nprint(-17 // 5 + 17 % -5)\n```",
+    "answer": -7,
+    "explanation": "`-17 // 5` rounds down to -4. `17 % -5` takes the sign of the divisor: 17 = (-5)(-4) + (-3), so it is -3. The sum is -7."
+  },
+  {
+    "id": 10,
+    "kind": "num",
+    "difficulty": 2,
+    "text": "The function has a list as a default argument. What does the last line print?\n```python\ndef add(item, bag=[]):\n    bag.append(item)\n    return len(bag)\n\nadd(1)\nadd(2, [])\nadd(3)\nprint(add(4))\n```",
+    "answer": 3,
+    "explanation": "The default list is made once, when the function is defined, and shared by every call that leaves `bag` out. Those calls add 1, 3 and 4 to it, so its length is 3; the call with 2 used its own new list."
+  },
+  {
+    "id": 11,
+    "kind": "num",
+    "difficulty": 2,
+    "text": "Two sets hold the multiples of 3 and of 5 below 30, zero included. What number is printed?\n```python\na = set(range(0, 30, 3))\nb = set(range(0, 30, 5))\nprint(len(a | b) + len(a & b) + len(a - b))\n```",
+    "answer": 24,
+    "explanation": "`a` has 10 members and `b` has 6; they share 0 and 15. So the union has 14, the intersection 2 and the difference 8, and 14 + 2 + 8 = 24."
+  },
+  {
+    "id": 12,
+    "kind": "num",
+    "difficulty": 2,
+    "text": "Three ways of turning a value into a whole number meet in one line. What is printed?\n```python\nprint(int(\"12\") + int(3.9) + round(2.5))\n```",
+    "answer": 17,
+    "explanation": "`int(\"12\")` is 12, `int(3.9)` cuts the fraction off to give 3, and `round(2.5)` rounds a tie to the even neighbour, 2. The sum is 17."
+  }
+]

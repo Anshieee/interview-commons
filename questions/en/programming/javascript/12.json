@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this print?\n```js\nclass Lamp {\n  constructor() {\n    this.on = false;\n  }\n  toggle() {\n    this.on = !this.on;\n  }\n}\nconst lamp = new Lamp();\nconsole.log(Object.keys(lamp).join(','), lamp.hasOwnProperty('toggle'), 'toggle' in lamp);\n```",
+    "options": [
+      "on,toggle true true",
+      "on false false",
+      "on,toggle false true",
+      "on false true"
+    ],
+    "answer": 3,
+    "explanation": "A class method lives on `Lamp.prototype`, not on each instance, so the only own key is `on` and `hasOwnProperty('toggle')` is false. The `in` operator also looks along the prototype chain, so it is true."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "All three timers have a delay of 0. In what order do they log?\n```js\nsetTimeout(() => console.log('one'), 0);\nPromise.resolve().then(() => {\n  setTimeout(() => console.log('two'), 0);\n});\nsetTimeout(() => console.log('three'), 0);\n```",
+    "options": [
+      "two, one, three",
+      "one, two, three",
+      "one, three, two",
+      "three, one, two"
+    ],
+    "answer": 2,
+    "explanation": "The timers for `one` and `three` are set while the script runs. The timer for `two` is set later, inside a microtask, so it joins the queue behind them; timers with the same delay fire in the order they were set."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this code log, first to last?\n```js\nasync function brew() {\n  console.log('grind');\n  await null;\n  console.log('pour');\n}\nbrew();\nconsole.log('serve');\n```",
+    "options": [
+      "grind, pour, serve",
+      "grind, serve, pour",
+      "grind, serve",
+      "serve, grind, pour"
+    ],
+    "answer": 1,
+    "explanation": "An async function runs synchronously up to its first `await`, so `grind` prints during the call. The rest of the function is resumed as a microtask after the script logs `serve`."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "What does this program print, in order?\n```js\nconsole.log('soup');\nsetTimeout(() => console.log('rice'), 0);\nconsole.log('tea');\n```",
+    "options": [
+      "soup, rice, tea",
+      "rice, soup, tea",
+      "soup, tea, rice",
+      "soup, tea"
+    ],
+    "answer": 2,
+    "explanation": "All the synchronous code runs first, so `soup` and `tea` print. A timer callback waits in the task queue until the script has finished, even when its delay is 0."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "How many times is `next` called?\n```js\nlet calls = 0;\nconst next = () => ++calls;\nconst a = null;\nconst b = { run: (n) => n };\na?.run(next());\nb?.run(next());\nconsole.log(calls);\n```",
+    "options": [
+      "1",
+      "0",
+      "Nothing is printed: a TypeError is thrown",
+      "2"
+    ],
+    "answer": 0,
+    "explanation": "When the value before `?.` is `null`, the whole rest of the expression is skipped, including working out the arguments. `next()` therefore runs only for `b`."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this print, first to last?\n```js\nasync function count() {\n  for (let i = 1; i <= 2; i++) {\n    console.log('tick' + i);\n    await i;\n  }\n  console.log('done');\n}\ncount();\nconsole.log('after');\n```",
+    "options": [
+      "tick1, tick2, after, done",
+      "tick1, after, tick2, done",
+      "tick1, tick2, done, after",
+      "after, tick1, tick2, done"
+    ],
+    "answer": 1,
+    "explanation": "The loop runs until the first `await`, which hands control back to the caller even though it awaits a plain number, so `after` is logged. The loop then continues in microtasks: `tick2`, then `done`."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What string is printed?\n```js\nconst state = {\n  seen: new Set([1, 2]),\n  byId: new Map([['a', 1]]),\n  list: [1, 2],\n};\nconsole.log(JSON.stringify(state));\n```",
+    "options": [
+      "`{\"seen\":[1,2],\"byId\":[[\"a\",1]],\"list\":[1,2]}`",
+      "`{\"seen\":{},\"byId\":{},\"list\":[1,2]}`",
+      "`{\"list\":[1,2]}`",
+      "`{\"seen\":[1,2],\"byId\":{\"a\":1},\"list\":[1,2]}`"
+    ],
+    "answer": 1,
+    "explanation": "The contents of a Set or Map are not enumerable properties, so each is written as an empty object `{}`. They must be turned into arrays or objects first if their contents are to be saved."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "The object has a getter for `full` but no setter. In strict mode, what is logged, in order?\n```js\n'use strict';\nconst user = {\n  first: 'Mei',\n  last: 'Tanaka',\n  get full() {\n    return this.first + ' ' + this.last;\n  },\n};\ntry {\n  user.full = 'Li Wei';\n} catch (e) {\n  console.log(e.name);\n}\nconsole.log(user.full);\n```",
+    "options": [
+      "TypeError, Li Wei",
+      "Li Wei",
+      "Mei Tanaka",
+      "TypeError, Mei Tanaka"
+    ],
+    "answer": 3,
+    "explanation": "A property with a getter and no setter cannot be assigned. In strict mode the attempt throws a `TypeError`, and the getter goes on returning the name built from `first` and `last`."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "What does this print?\n```js\nconst tags = new Set(['red', 'blue', 'red', 'green', 'blue']);\ntags.add('red');\nconsole.log(tags.size, [...tags].join(' '));\n```",
+    "options": [
+      "4 red blue green red",
+      "6 red blue red green blue red",
+      "3 red blue green",
+      "3 blue green red"
+    ],
+    "answer": 2,
+    "explanation": "A Set keeps each value once and remembers the order in which values were first added. Adding `red` again changes nothing."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "What does this print?\n```js\nconst animal = {\n  legs: 4,\n  sound() {\n    return 'generic';\n  },\n};\nconst bird = Object.create(animal);\nbird.legs = 2;\nconsole.log(bird.legs, bird.sound(), animal.legs);\n```",
+    "options": [
+      "2 generic 4",
+      "2 undefined 4",
+      "4 generic 4",
+      "2 generic 2"
+    ],
+    "answer": 0,
+    "explanation": "Assigning `bird.legs` creates an own property on `bird` that hides the one on its prototype; `animal` is untouched. `sound` is not found on `bird`, so it is looked up on `animal`."
+  }
+]

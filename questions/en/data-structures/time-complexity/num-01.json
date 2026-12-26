@@ -1,0 +1,71 @@
+[
+  {
+    "id": 1,
+    "kind": "num",
+    "difficulty": 1,
+    "text": "Kwame's script calls `log()` once for each of 30 records. It then runs 6 rounds, and each round calls `log()` 7 times. How many times is `log()` called altogether?",
+    "answer": 72,
+    "unit": "calls",
+    "explanation": "The two parts run one after the other, so their counts add: 30 + 6 * 7 = 72."
+  },
+  {
+    "id": 2,
+    "kind": "num",
+    "difficulty": 1,
+    "text": "A brute-force routine examines every non-empty contiguous substring of a 9-character string, treating substrings that start or end at different positions as different. How many substrings does it examine?",
+    "answer": 45,
+    "unit": "substrings",
+    "explanation": "There are 9 substrings of length 1, 8 of length 2, and so on down to 1 of length 9: 9 * 10 / 2 = 45."
+  },
+  {
+    "id": 3,
+    "kind": "num",
+    "difficulty": 1,
+    "text": "A duplicate finder compares each of 18 file checksums once with every checksum that comes later in its list. How many comparisons does it make?",
+    "answer": 153,
+    "unit": "comparisons",
+    "explanation": "Every pair of checksums is compared exactly once: 18 * 17 / 2 = 153."
+  },
+  {
+    "id": 4,
+    "kind": "num",
+    "difficulty": 2,
+    "text": "How often is the statement `steps += 1` executed before this loop ends?\n```python\nn = 5000\nsteps = 0\nwhile n > 1:\n    n //= 3\n    steps += 1\n```",
+    "answer": 8,
+    "unit": "times",
+    "explanation": "n goes 5000, 1666, 555, 185, 61, 20, 6, 2, 0. That is eight integer divisions by 3 before n is no longer above 1."
+  },
+  {
+    "id": 5,
+    "kind": "num",
+    "difficulty": 2,
+    "text": "The loop below stops as soon as the square of `i` is too large. How many times is `i += 1` carried out?\n```python\ni = 1\nwhile i * i <= 200:\n    i += 1\n```",
+    "answer": 14,
+    "unit": "times",
+    "explanation": "The test passes for i = 1 to 14, since 14 * 14 = 196, and fails for i = 15, since 15 * 15 = 225. The body therefore runs 14 times."
+  },
+  {
+    "id": 6,
+    "kind": "num",
+    "difficulty": 3,
+    "text": "For each `i` the inner loop keeps doubling `j`. What total does the program print?\n```python\nn = 20\ntotal = 0\nfor i in range(1, n + 1):\n    j = i\n    while j < n:\n        j *= 2\n        total += 1\nprint(total)\n```",
+    "answer": 35,
+    "explanation": "The inner loop runs 5 times for i = 1, 4 times for i = 2, 3 times for i = 3 and 4, twice for i = 5 to 9, once for i = 10 to 19 and not at all for i = 20. 5 + 4 + 6 + 10 + 10 = 35."
+  },
+  {
+    "id": 7,
+    "kind": "num",
+    "difficulty": 2,
+    "text": "Two indices close in on each other from the ends of a sorted list, hunting for a pair that adds up to 22. What value of `steps` is printed?\n```python\na = [1, 4, 6, 9, 13, 16, 20, 25]\nlo, hi = 0, len(a) - 1\nsteps = 0\nwhile lo < hi:\n    steps += 1\n    pair = a[lo] + a[hi]\n    if pair == 22:\n        break\n    if pair < 22:\n        lo += 1\n    else:\n        hi -= 1\nprint(steps)\n```",
+    "answer": 5,
+    "explanation": "The sums tried are 1 + 25 = 26, 1 + 20 = 21, 4 + 20 = 24, 4 + 16 = 20 and 6 + 16 = 22. The pair is found on the 5th pass of the loop."
+  },
+  {
+    "id": 8,
+    "kind": "num",
+    "difficulty": 2,
+    "text": "Tomas wants the final value of `count`. What does this print?\n```python\nn = 12\ncount = 0\nfor i in range(n):\n    for j in range(i, n, 2):\n        count += 1\nprint(count)\n```",
+    "answer": 42,
+    "explanation": "For i = 0 to 11 the inner loop runs 6, 6, 5, 5, 4, 4, 3, 3, 2, 2, 1, 1 times, because j goes up in steps of 2 from i. These add up to 42."
+  }
+]

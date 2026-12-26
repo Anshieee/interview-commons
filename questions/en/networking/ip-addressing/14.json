@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Which address is on the same /24 network as 10.44.7.19?",
+    "options": [
+      "10.44.17.19",
+      "10.44.8.19",
+      "10.45.7.19",
+      "10.44.7.240"
+    ],
+    "answer": 3,
+    "explanation": "With a /24 the first three octets are the network part. Only 10.44.7.240 also begins 10.44.7, so it is on 10.44.7.0/24."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A host is 10.77.130.5 and its mask is 255.255.224.0. Which is its network, written with the prefix?",
+    "options": [
+      "10.77.128.0/19",
+      "10.77.128.0/20",
+      "10.77.130.0/19",
+      "10.77.96.0/19"
+    ],
+    "answer": 0,
+    "explanation": "255.255.224.0 has 8 + 8 + 3 = 19 one-bits, so the prefix is /19 and networks step by 32 in the third octet. 130 lies in the block 128 to 159, so the network is 10.77.128.0/19."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "How many /24 networks fit inside the private block 192.168.0.0/16?",
+    "options": [
+      "65,536",
+      "254",
+      "16",
+      "256"
+    ],
+    "answer": 3,
+    "explanation": "24 − 16 = 8 bits separate the two prefixes, so the block holds $2^8 = 256$ networks, 192.168.0.0/24 to 192.168.255.0/24."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A data hall needs 1000 host addresses in one subnet. Which prefix gives the smallest subnet that is large enough?",
+    "options": [
+      "/22",
+      "/21",
+      "/24",
+      "/23"
+    ],
+    "answer": 0,
+    "explanation": "A /23 has 510 usable addresses, which is too few, and a /22 has $2^{10} - 2 = 1022$. So /22 is the smallest subnet that fits."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Which one prefix holds exactly the two networks 10.0.0.0/25 and 10.0.0.128/25?",
+    "options": [
+      "10.0.0.0/26",
+      "10.0.0.128/24",
+      "10.0.0.0/24",
+      "10.0.0.0/23"
+    ],
+    "answer": 2,
+    "explanation": "The two /25 blocks are the lower half (0 to 127) and upper half (128 to 255) of one /24. Together they make 10.0.0.0/24."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A router prints 2001:0db8:00a0:0000:0000:0000:0000:0b00 in compressed form. What appears?",
+    "options": [
+      "2001:db8:a::b00",
+      "2001:db8:a0::b00",
+      "2001:db8:a::b",
+      "2001:db8:a0::b"
+    ],
+    "answer": 1,
+    "explanation": "The four zero groups become `::`, and leading zeros go: 00a0 becomes a0 and 0b00 becomes b00. Trailing zeros inside a group are kept."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "What is the broadcast address of the network 192.168.60.0/25?",
+    "options": [
+      "192.168.60.126",
+      "192.168.60.127",
+      "192.168.60.255",
+      "192.168.60.128"
+    ],
+    "answer": 1,
+    "explanation": "A /25 holds 128 addresses, numbered 0 to 127 here. The last one, with all 7 host bits set, is the broadcast: 192.168.60.127."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "How many addresses does the largest private block, 10.0.0.0/8, contain?",
+    "options": [
+      "65,536",
+      "1,048,576",
+      "16,777,214",
+      "16,777,216"
+    ],
+    "answer": 3,
+    "explanation": "A /8 leaves 24 host bits, so the block contains $2^{24} = 16,777,216$ addresses."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A network team carves 10.0.8.0/24 for three teams of 60, 28 and 12 hosts. The biggest team is served first, and each team gets the smallest block that fits, starting where the last one ended. Which block goes to the 12-host team?",
+    "options": [
+      "10.0.8.92/28",
+      "10.0.8.96/28",
+      "10.0.8.128/28",
+      "10.0.8.96/27"
+    ],
+    "answer": 1,
+    "explanation": "60 hosts take 10.0.8.0/26 (addresses 0 to 63) and 28 hosts take 10.0.8.64/27 (64 to 95). The 12-host team needs a /28, which starts at 96: 10.0.8.96/28."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Two router interfaces are 198.51.100.158/27 and 198.51.100.161/27. On which networks do they sit?",
+    "options": [
+      "198.51.100.144 and 198.51.100.160",
+      "Both on 198.51.100.128",
+      "198.51.100.128 and 198.51.100.160",
+      "Both on 198.51.100.160"
+    ],
+    "answer": 2,
+    "explanation": "/27 subnets step by 32. 158 is in the block 128 to 159 and 161 is in the block 160 to 191, so the interfaces are on 198.51.100.128 and 198.51.100.160."
+  }
+]

@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "`hasValue` should say whether `value` is one of the items of the array.\n```js\nfunction hasValue(list, value) {\n  return value in list;\n}\n```\nWhich call returns the wrong answer?",
+    "options": [
+      "`hasValue([10, 20, 30], 7)`",
+      "`hasValue([5, 6], 9)`",
+      "`hasValue([10, 20, 30], 10)`",
+      "`hasValue([0, 1, 2], 1)`"
+    ],
+    "answer": 2,
+    "explanation": "For an array, `in` tests whether an index exists, not a value: a three-item array has no index 10, so the answer is `false` although 10 is an item. `list.includes(value)` tests the values; the call with 1 is right only because index 1 exists too."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "`hasItem` should return `true` when `wanted` is in the list and `false` otherwise. As written it returns `false` every time.\n```js\nfunction hasItem(list, wanted) {\n  list.forEach((item) => {\n    if (item === wanted) {\n      return true;\n    }\n  });\n  return false;\n}\n```\nWhich change fixes it?",
+    "options": [
+      "Change `return true;` to `return item;`",
+      "Put `return` in front of `list.forEach(`",
+      "Replace the `forEach` call with a `for (const item of list)` loop that holds the same `if`",
+      "Change `item === wanted` to `item == wanted`"
+    ],
+    "answer": 2,
+    "explanation": "`return true` only leaves the callback passed to `forEach`, and `forEach` ignores that value, so the outer function always reaches `return false`. In a `for...of` loop the `return` belongs to `hasItem` itself."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "`isOdd` should return `true` for every odd whole number, positive or negative.\n```js\nfunction isOdd(n) {\n  return n % 2 === 1;\n}\n```\nWhich call returns the wrong answer?",
+    "options": [
+      "`isOdd(-7)`",
+      "`isOdd(0)`",
+      "`isOdd(-4)`",
+      "`isOdd(7)`"
+    ],
+    "answer": 0,
+    "explanation": "The remainder takes the sign of the left operand, so `-7 % 2` is -1, not 1, and the test fails. `n % 2 !== 0` works for both signs."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "`cartTotal` should add up the `price` of every item in the cart.\n```js\nfunction cartTotal(items) {\n  return items.reduce((sum, item) => sum + item.price);\n}\n```\nWhat does `cartTotal([{ price: 5 }, { price: 7 }])` return?",
+    "options": [
+      "`NaN`",
+      "`'[object Object]7'`",
+      "`12`",
+      "`7`"
+    ],
+    "answer": 1,
+    "explanation": "With no starting value, `reduce` uses the first item, an object, as `sum`; adding 7 to an object turns the object into the text `[object Object]` and joins the 7 onto it. Passing 0 as the second argument of `reduce` gives 12."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "`ALLOWED` is meant to be a tuple with one item, so that `'csv'` is the only extension accepted.\n```python\nALLOWED = ('csv')\n\ndef can_open(extension):\n    return extension in ALLOWED\n```\nWhich call gives the wrong answer?",
+    "options": [
+      "`can_open('vsc')`",
+      "`can_open('csv')`",
+      "`can_open('cs')`",
+      "`can_open('txt')`"
+    ],
+    "answer": 2,
+    "explanation": "Brackets alone do not make a tuple, so `ALLOWED` is the string `'csv'` and `in` does a substring test: `'cs'` is found inside it. With the comma, `('csv',)`, only the whole extension matches; `'txt'` and `'vsc'` are not substrings anyway."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "`drop_even` should remove every even number from the list it is given and return that list.\n```python\ndef drop_even(nums):\n    for n in nums:\n        if n % 2 == 0:\n            nums.remove(n)\n    return nums\n```\nWhat does `drop_even([2, 4, 6, 7, 8])` return?",
+    "options": [
+      "`[4, 7, 8]`",
+      "`[4, 7]`",
+      "`[4, 6, 7, 8]`",
+      "`[7]`"
+    ],
+    "answer": 1,
+    "explanation": "Removing an item moves the rest one place left while the loop's position moves on, so the item after each removed one is skipped: 2, 6 and 8 go, but 4 is never looked at. Looping over a copy, `for n in nums[:]`, gives `[7]`."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "`rotate_left(items, k)` should move the first `k` items to the end. `k` may be larger than the list: rotating a 3-item list by 4 is the same as rotating it by 1.\n```python\ndef rotate_left(items, k):\n    return items[k:] + items[:k]\n```\nWhich call returns the wrong list?",
+    "options": [
+      "`rotate_left([1, 2, 3], 2)`",
+      "`rotate_left([1, 2, 3], 3)`",
+      "`rotate_left([1, 2, 3, 4], 0)`",
+      "`rotate_left([1, 2, 3], 4)`"
+    ],
+    "answer": 3,
+    "explanation": "With `k = 4` both slices run past the three items: `items[4:]` is empty and `items[:4]` is everything, so the list comes back unrotated instead of `[2, 3, 1]`. Reducing `k` first with `k % len(items)` fixes it; a `k` of 3 happens to give the right answer either way."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "`shift(word, k)` should move each lowercase letter `k` places along the alphabet, wrapping round from z to a, so `shift('xyz', 2)` should be `'zab'`. Note that `ord('a')` is 97.\n```python\ndef shift(word, k):\n    out = ''\n    for ch in word:\n        out += chr(ord(ch) + k)\n    return out\n```\nWhich replacement for `chr(ord(ch) + k)` makes it correct?",
+    "options": [
+      "`chr((ord(ch) - 97 + k) % 26 + 97)`",
+      "`chr((ord(ch) + k) % 26)`",
+      "`chr((ord(ch) + k) % 26 + 97)`",
+      "`chr(ord(ch) + k % 26)`"
+    ],
+    "answer": 0,
+    "explanation": "Without wrapping, letters pushed past z turn into other characters. Taking the letter's position from 0 to 25, adding `k`, reducing modulo 26 and then adding 97 back keeps the result between a and z."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "`digit_sum` should add up the decimal digits of a positive whole number, so `digit_sum(123)` should be 6.\n```python\ndef digit_sum(n):\n    total = 0\n    while n > 0:\n        total += n % 10\n        n = n / 10\n    return total\n```\nWhich change makes it correct?",
+    "options": [
+      "Change `n = n / 10` to `n = n // 10`",
+      "Change `while n > 0` to `while n >= 1`",
+      "Change `n = n / 10` to `n = n - 10`",
+      "Change `total += n % 10` to `total += n // 10`"
+    ],
+    "answer": 0,
+    "explanation": "`/` is true division, so `n` becomes 12.3, then 1.23, then 0.123 and so on, and fractions leak into the total. Floor division, `n // 10`, drops the final digit each time: 3 + 2 + 1 = 6."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "`sumOfIndexes` should add up the positions 0, 1, 2, ... of the items of an array.\n```js\nfunction sumOfIndexes(items) {\n  let total = 0;\n  for (const i in items) {\n    total += i;\n  }\n  return total;\n}\n```\nWhat does `sumOfIndexes(['x', 'y', 'z'])` return?",
+    "options": [
+      "`NaN`",
+      "`'012'`",
+      "`3`",
+      "`'0012'`"
+    ],
+    "answer": 3,
+    "explanation": "`for...in` yields the indexes as strings, so `+=` joins text: 0 + '0' is `'00'`, then `'001'`, then `'0012'`. Converting with `Number(i)` gives 0 + 1 + 2 = 3."
+  }
+]

@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A class could offer chained setters on itself, as in `new Order().item(x).qty(2)`, in place of a separate builder with `build()`. What does the separate `build()` step make possible?",
+    "options": [
+      "Leaving the choice of the concrete `Order` class to a subclass of the client",
+      "Calling the setters in any order, which chained setters on the object cannot allow",
+      "Creating exactly one `Order` for the whole program",
+      "Validating all the values together before any object is handed out"
+    ],
+    "answer": 3,
+    "explanation": "With a builder the product does not exist until `build()` runs, so that method can validate everything together and return an object with no setters. Chained setters on the object itself expose it half-configured."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Aiko's design uses Factory Method: the class `Creator` has one subclass for each product class. Which cost comes with this choice?",
+    "options": [
+      "The client must list every concrete product class in a conditional",
+      "Each new product tends to need a new creator subclass as well",
+      "The products can no longer share a common interface",
+      "Only one product object can exist in the whole program"
+    ],
+    "answer": 1,
+    "explanation": "Because the choice of product is made by overriding, each product tends to bring its own creator subclass, giving parallel hierarchies. The pattern exists to remove the conditional, and products still share an interface."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A screen is given a `Kit` and creates all its widgets through it. Which pattern is `Kit`?\n```java\ninterface Kit {\n    Button button();\n    Checkbox checkbox();\n}\n\nclass DarkKit implements Kit {\n    public Button button() { return new DarkButton(); }\n    public Checkbox checkbox() { return new DarkCheckbox(); }\n}\n\nclass LightKit implements Kit {\n    public Button button() { return new LightButton(); }\n    public Checkbox checkbox() { return new LightCheckbox(); }\n}\n```",
+    "options": [
+      "Facade",
+      "Prototype",
+      "Abstract Factory",
+      "Builder"
+    ],
+    "answer": 2,
+    "explanation": "`Kit` is an interface for creating a family of related products, and each concrete kit makes the members of one family. The client never names a concrete widget class."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A map view draws tiles. Each view may switch on grid lines, place labels and a traffic overlay in any combination, and the choice can change while the program runs. A subclass for every combination is not acceptable. Which pattern fits?",
+    "options": [
+      "Decorator",
+      "Adapter",
+      "Abstract Factory",
+      "Template Method"
+    ],
+    "answer": 0,
+    "explanation": "Each optional feature becomes a wrapper with the same interface as the tile renderer, and wrappers can be stacked in any combination at run time. That avoids one subclass per combination."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this JavaScript print?\n```js\nclass Item {\n  constructor(p) { this.p = p; }\n  price() { return this.p; }\n}\n\nclass Bundle {\n  constructor(items, off) { this.items = items; this.off = off; }\n  price() {\n    const sum = this.items.reduce((s, i) => s + i.price(), 0);\n    return sum - this.off;\n  }\n}\n\nconst inner = new Bundle([new Item(30), new Item(20)], 10);\nconst outer = new Bundle([new Item(50), inner, new Item(10)], 5);\nconsole.log(outer.price());\n```",
+    "options": [
+      "`100`",
+      "`95`",
+      "`105`",
+      "`110`"
+    ],
+    "answer": 1,
+    "explanation": "The inner bundle costs 30 + 20 − 10 = 40. The outer bundle treats it like any other item: 50 + 40 + 10 − 5 = 95."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Which pattern is `Action`?\n```java\ninterface Action {\n    void execute();\n    void undo();\n}\n\nclass Editor {\n    private final Deque<Action> history = new ArrayDeque<>();\n\n    void run(Action a) {\n        a.execute();\n        history.push(a);\n    }\n\n    void undoLast() {\n        if (!history.isEmpty()) history.pop().undo();\n    }\n}\n```",
+    "options": [
+      "Memento",
+      "Command",
+      "Observer",
+      "Strategy"
+    ],
+    "answer": 1,
+    "explanation": "Each request is an object that knows how to carry itself out and how to reverse itself, and the editor keeps them on a stack. A memento would store a snapshot of state, not an operation."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A class adapter inherits from the adaptee; an object adapter holds a reference to it. `Sensor` has subclasses `HeatSensor` and `LightSensor`, and instances of any of the three arrive at run time. Why is the object adapter the better fit?",
+    "options": [
+      "A class adapter cannot override any method of the adaptee, while an object adapter can",
+      "A class adapter must copy the adaptee's fields by hand, while an object adapter shares them",
+      "One object adapter can wrap any `Sensor`, subclasses included; a class adapter extends just one class",
+      "An object adapter needs no extra object at run time, while a class adapter needs two"
+    ],
+    "answer": 2,
+    "explanation": "A class adapter is a subclass of one concrete adaptee, so it cannot adapt objects of sibling or child classes that already exist. An object adapter holds a `Sensor` reference and so works with every subclass."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A device has 4 states and 5 operations. Version A writes each operation as one method with a 4-way branch on the state. Version B uses the State pattern: one class per state, each with the 5 operations. A fifth state is added, and the behaviour of the four old states stays the same. Leaving aside the one line that first switches into the new state, what changes in each version?",
+    "options": [
+      "A: all 5 existing methods gain a branch; B: all 4 existing classes gain a method",
+      "A: 4 existing methods gain a branch; B: 1 new class with 4 methods is written",
+      "A: 1 existing method gains a branch; B: 5 new classes are written",
+      "A: all 5 existing methods gain a branch; B: 1 new class with 5 methods is written"
+    ],
+    "answer": 3,
+    "explanation": "In A every operation branches on the state, so each of the 5 methods needs a fifth branch. In B the new state's behaviour for all 5 operations sits in one new class, and the old classes are left alone."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this Python code print?\n```python\nclass Add:\n    def __init__(self, doc, ch):\n        self.doc, self.ch = doc, ch\n\n    def do(self):\n        self.doc.append(self.ch)\n\n    def undo(self):\n        self.doc.pop()\n\ndoc, done = [], []\nfor ch in \"abcd\":\n    c = Add(doc, ch)\n    c.do()\n    done.append(c)\ndone.pop().undo()\ndone.pop().undo()\nc = Add(doc, \"z\")\nc.do()\ndone.append(c)\nprint(\"\".join(doc), len(done))\n```",
+    "options": [
+      "`abcdz 5`",
+      "`abcz 4`",
+      "`abz 5`",
+      "`abz 3`"
+    ],
+    "answer": 3,
+    "explanation": "Four commands build \"abcd\". Two are popped and undone, leaving \"ab\" and 2 commands on the stack; the new command adds \"z\", giving \"abz\" and 3 commands."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Two wrappers implement the interface `Document`. `Stamped` is handed any `Document` by the caller and adds a watermark to what it renders. `Guarded` creates the real document itself on first use and rejects calls from users who lack the reader role. Which names fit best?",
+    "options": [
+      "`Stamped` is a Decorator and `Guarded` is a Proxy",
+      "`Stamped` is a Proxy and `Guarded` is a Decorator",
+      "Both are Adapters, since both wrap another object",
+      "Both are Decorators, since both keep the `Document` interface"
+    ],
+    "answer": 0,
+    "explanation": "A decorator is composed by the client to add a responsibility to whatever it is given. A proxy controls access to its subject and often manages the subject's creation itself; here it does both."
+  }
+]

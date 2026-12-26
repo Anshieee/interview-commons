@@ -1,0 +1,72 @@
+[
+  {
+    "id": 1,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "What is the difference between a Docker image and a container?",
+    "explanation": "An image is a read-only template that contains the application, its libraries and settings, built from a set of instructions. A container is a running instance of an image, with its own process and a thin writable layer on top of the image. One image can start many containers at once, much like one class can create many objects. Changes made inside a running container are lost when it is removed unless they are written to a volume, so images should be rebuilt rather than patched by hand inside containers."
+  },
+  {
+    "id": 2,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "What is the difference between a public cloud's managed service and running the same software yourself on virtual machines?",
+    "explanation": "With a managed service, such as a managed PostgreSQL database, the cloud provider handles installation, patching, backups, replication and failover, and you mainly configure and use it. If you run the same database on your own virtual machines, you have full control over versions and settings, but your team must do all that operational work and be on call for it. Managed services usually cost more per unit of capacity but save engineering time, which is often the more expensive resource. The downsides are less control, provider-specific features that create lock-in, and limits you cannot change. Small teams usually benefit most from managed services."
+  },
+  {
+    "id": 3,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What are the twelve-factor app ideas about configuration and logging?",
+    "explanation": "The twelve-factor approach says configuration that changes between environments, such as database URLs and keys, should come from environment variables and not be written into the code. This means the same build can run in development, staging and production with different settings. For logging, the app should simply write logs as a stream of events to standard output and not manage log files itself. The platform then collects, routes and stores the logs centrally. Together these make apps easier to deploy in containers, where local files disappear when the container restarts."
+  },
+  {
+    "id": 4,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "A Docker container exits immediately after starting with no clear error. How would you debug it?",
+    "explanation": "A container stops as soon as its main process exits, so I would first look at docker logs for that container and its exit code with docker ps -a. Exit code 137 usually means it was killed for memory, 127 means the command was not found, and 1 is a general error in the app. A common mistake is a command that starts a service in the background and then returns, so the container has nothing left running. I would also start the same image with an interactive shell to check that files, environment variables and paths are what the program expects. Running the start command by hand inside that shell usually shows the real error."
+  },
+  {
+    "id": 5,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "User-uploaded photos for a web app: would you store them in object storage, on a block storage disk, or on a shared network file system?",
+    "explanation": "Object storage, such as Amazon S3, stores files as objects reached by a key over HTTP, scales almost without limit, keeps several copies for durability and is cheap per gigabyte, which fits photos well. Any number of app servers can read and write it, and users can download straight from it or through a CDN using signed URLs. A block storage disk is attached to one machine at a time, behaves like a local hard drive and is the right home for a database's files, but it ties the uploads to one server. A shared network file system can be mounted by many servers, which is easy for old code that expects a folder, but it is usually more expensive and slower. So I would choose object storage for uploads and keep only the file's key in the database."
+  },
+  {
+    "id": 6,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "Why does graceful shutdown matter for containers, and what is special about PID 1?",
+    "explanation": "When an orchestrator stops a container, it first sends SIGTERM to the main process, waits a grace period such as thirty seconds, and then sends SIGKILL. A well-behaved service catches SIGTERM, stops accepting new requests, finishes the ones in progress and closes database connections, so users see no errors during a deployment. The main process runs as PID 1 inside the container, and Linux gives PID 1 no default signal handlers, so if the application does not handle SIGTERM explicitly it is ignored and the container is killed after the timeout. A related trap is starting the app through a shell script without exec, so the signal goes to the shell and never reaches the app."
+  },
+  {
+    "id": 7,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Explain to a junior the difference between ENTRYPOINT and CMD in a Dockerfile, with an example.",
+    "explanation": "ENTRYPOINT sets the program the container always runs, and CMD supplies its default arguments, which a user can replace when starting the container. For example, an image for a Django app might have ENTRYPOINT python manage.py and CMD runserver, so docker run with no arguments starts the server, while docker run myimage migrate runs the migration instead. If you use only CMD, the whole command is the default and anything typed after the image name replaces all of it. You should write both in the exec form, a JSON list, so the program runs as PID 1 and receives stop signals directly instead of going through a shell. A common pattern is an ENTRYPOINT script that prepares the environment and then execs whatever CMD says."
+  },
+  {
+    "id": 8,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Compare on-demand, reserved and spot instances in the cloud. When would you use each?",
+    "explanation": "On-demand instances are billed by the second or hour with no commitment, so they suit unpredictable or short-lived workloads but are the most expensive per hour. Reserved instances or savings plans give a large discount, often 30 to 60 percent, in return for committing to a level of use for one or three years, so they suit the steady base load that runs all the time, such as the main database. Spot instances use the provider's spare capacity at a very deep discount, but the provider can take them back with only a short warning. That makes spot good for work that can be stopped and retried, such as CI runners, batch jobs or image processing, and bad for a single database. A typical mix is reserved for the base, on-demand for daily peaks and spot for interruptible jobs."
+  },
+  {
+    "id": 9,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "In Kubernetes, what is the difference between a liveness probe and a readiness probe?",
+    "explanation": "Both are health checks that the platform runs regularly against a container. A liveness probe asks whether the container is still working at all; if it fails repeatedly, the container is restarted, which recovers from hangs such as a deadlock. A readiness probe asks whether the container is ready to receive traffic; if it fails, the container is removed from the load balancer but not restarted, which is useful during start-up or while a dependency is unavailable. A common pitfall is making the liveness probe depend on the database, so a short database outage causes every container to be restarted over and over."
+  },
+  {
+    "id": 10,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What metric would you use to autoscale a web service, and why can scaling only on CPU go wrong?",
+    "explanation": "Autoscaling adds or removes instances when a metric crosses a threshold, and CPU usage is the common default because it is easy to measure. But if the service spends most of its time waiting on a database or an external API, CPU stays low while requests queue up and latency rises, so the scaler never reacts. Adding instances can even make things worse if the real bottleneck is the database, since more servers just open more connections. Better signals are often request rate per instance, latency, or queue length for workers. Scaling also needs a cooldown, so it does not keep adding and removing instances every minute, and a minimum count that can handle sudden spikes while new instances start."
+  }
+]

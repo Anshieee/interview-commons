@@ -1,0 +1,106 @@
+[
+  {
+    "id": 1,
+    "kind": "tf",
+    "difficulty": 3,
+    "text": "Inserting $n$ keys one at a time into an empty binary max-heap takes $O(n)$ time in the worst case, the same bound as building the heap bottom-up from an array.",
+    "answer": false,
+    "explanation": "An insert may sift its key up the whole height of the heap. If the keys arrive in ascending order every one climbs to the root, for a total of $\\Theta(n \\log n)$; only the bottom-up build is linear."
+  },
+  {
+    "id": 2,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "A dynamic array that grows by a fixed 10 slots each time it fills up still gives amortised $O(1)$ time per append.",
+    "answer": false,
+    "explanation": "It then copies everything once in every 10 appends, so $n$ appends cost $\\Theta(n^2)$ in all, or $\\Theta(n)$ each. Amortised $O(1)$ needs growth by a constant factor, such as doubling."
+  },
+  {
+    "id": 3,
+    "kind": "tf",
+    "difficulty": 3,
+    "text": "In the function below, the number of times `count += 1` runs grows as $\\Theta(n^2)$, because two loops are nested and each can run up to `n` times.\n```python\ndef g(n):\n    count = 0\n    for i in range(1, n + 1):\n        for j in range(i, n + 1, i):\n            count += 1\n    return count\n```",
+    "answer": false,
+    "explanation": "The inner loop steps by `i`, so it runs only about $n/i$ times. The total is $n(1 + 1/2 + 1/3 + \\dots + 1/n)$, which is $\\Theta(n \\log n)$."
+  },
+  {
+    "id": 4,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "The recurrence $T(n) = 3T(n/2) + n$ solves to $\\Theta(n^{\\log_2 3})$, which is roughly $n^{1.585}$.",
+    "answer": true,
+    "explanation": "There are $3^k$ subproblems at depth $k$ and the work per level grows by a factor of $3/2$, so the leaves dominate: $3^{\\log_2 n} = n^{\\log_2 3} \\approx n^{1.585}$."
+  },
+  {
+    "id": 5,
+    "kind": "tf",
+    "difficulty": 1,
+    "text": "Saying that an algorithm runs in $O(n^2)$ time means that on some input of size $n$ it takes at least about $n^2$ steps.",
+    "answer": false,
+    "explanation": "Big-O is only an upper bound, so an algorithm that always takes $n$ steps is also $O(n^2)$. A bound from below is written with $\\Omega$."
+  },
+  {
+    "id": 6,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "Building a binary heap from $n$ unordered items by sifting down every node from the last internal node back to the root takes $O(n)$ time in the worst case.",
+    "answer": true,
+    "explanation": "Most nodes sit near the bottom and sift down only a step or two: the total is at most $\\sum_h (n / 2^{h+1}) \\cdot h$, which is $O(n)$."
+  },
+  {
+    "id": 7,
+    "kind": "tf",
+    "difficulty": 1,
+    "text": "A binary search on a sorted array of 1,000,000 items never needs to examine more than 20 of them.",
+    "answer": true,
+    "explanation": "Each probe at least halves the range still in play, and $2^{20} = 1{,}048{,}576$ is more than 1,000,000, so 20 probes are always enough."
+  },
+  {
+    "id": 8,
+    "kind": "tf",
+    "difficulty": 3,
+    "text": "The recurrence $T(n) = 2T(n/2) + n^2$ solves to $\\Theta(n^2 \\log n)$.",
+    "answer": false,
+    "explanation": "The work per level is $n^2, n^2/2, n^2/4, \\dots$, a shrinking geometric series whose sum is below $2n^2$. The answer is $\\Theta(n^2)$, with no log factor."
+  },
+  {
+    "id": 9,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "An algorithm whose running time is $\\Theta(n^2)$ is slower than one whose running time is $\\Theta(n \\log n)$ for every input size $n$.",
+    "answer": false,
+    "explanation": "The classes compare growth for large $n$ only. With running times $2n^2$ and $100 n \\log_2 n$, at $n = 16$ the quadratic one takes 512 steps against 6400."
+  },
+  {
+    "id": 10,
+    "kind": "tf",
+    "difficulty": 1,
+    "text": "$\\log_2 n$ and $\\log_{10} n$ differ only by a constant factor, so $O(\\log_2 n)$ and $O(\\log_{10} n)$ describe the same class of functions.",
+    "answer": true,
+    "explanation": "$\\log_2 n = \\log_{10} n \\cdot \\log_2 10$, and $\\log_2 10 \\approx 3.32$ is a constant that Big-O ignores."
+  },
+  {
+    "id": 11,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "$2^{2n}$ is $O(2^n)$, just as $2^{n+1}$ is.",
+    "answer": false,
+    "explanation": "$2^{n+1} = 2 \\cdot 2^n$ is only a constant factor larger, but $2^{2n} = 4^n$ is $2^n$ times larger, and no constant covers that."
+  },
+  {
+    "id": 12,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "A procedure that does $n$ units of work and then carries on with just one half of its input, again and again until one item is left, does fewer than $2n$ units of work in all.",
+    "answer": true,
+    "explanation": "Only one subproblem is kept at each step, so the total is $n + n/2 + n/4 + \\dots < 2n$. This is linear, not $n \\log n$."
+  },
+  {
+    "id": 13,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "For the function below, `f(64)` returns 127, and `f(n)` is less than `2 * n` for every `n` from 1 up.\n```python\ndef f(n):\n    count = 0\n    i = n\n    while i >= 1:\n        for j in range(i):\n            count += 1\n        i //= 2\n    return count\n```",
+    "answer": true,
+    "explanation": "The inner loop runs $64 + 32 + 16 + 8 + 4 + 2 + 1 = 127$ times. In general the total is $n + n/2 + n/4 + \\dots < 2n$, so the function is linear although the outer loop runs about $\\log_2 n$ times."
+  }
+]

@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "One auth service issues JWTs and 12 other services must verify them. None of the 12 should be able to create a valid token, even if it is broken into. Which signing scheme gives this?",
+    "options": [
+      "A symmetric one such as HS256, with the same secret copied to all 13 services",
+      "No signature at all, with the tokens sent over HTTPS",
+      "A symmetric one such as HS256, with the secret carried in the token header",
+      "An asymmetric one such as RS256: the auth service signs with a private key and the others verify with the public key"
+    ],
+    "answer": 3,
+    "explanation": "With a shared HMAC secret, every service that can verify can also sign. With a key pair, the public key only verifies, so a compromised verifier cannot mint tokens."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "For which of these is a direct synchronous call a better fit than a message queue?",
+    "options": [
+      "Sending a welcome email after sign-up",
+      "Feeding click events to an analytics pipeline",
+      "Checking a coupon code while the customer waits to see the discounted price",
+      "Resizing uploaded photos into thumbnails"
+    ],
+    "answer": 2,
+    "explanation": "The caller cannot continue without the answer and needs it within the same request, which is what a synchronous call gives. The other three jobs can finish later, so a queue suits them."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A service issues JWT access tokens valid for 24 hours and checks them using only the signature and the `exp` claim. An account is disabled 1 hour after its token was issued. With no other mechanism, how much longer does that token keep working?",
+    "options": [
+      "Up to 23 hours",
+      "Up to 1 hour",
+      "Up to 24 hours",
+      "Not at all: disabling the account cancels the token at once"
+    ],
+    "answer": 0,
+    "explanation": "A stateless check never consults the account, so the token stays valid until `exp`: 24 − 1 = 23 more hours. This is why access tokens are kept short-lived or backed by a revocation list."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A photo-printing site wants to fetch Sofia's pictures from her cloud storage account. She should approve this on the storage service's own page, and the printing site must never learn her storage password. Which mechanism was designed for this?",
+    "options": [
+      "HTTP Basic authentication with her password",
+      "A JWT that the printing site signs for itself",
+      "OAuth 2.0",
+      "An API key that identifies the printing site"
+    ],
+    "answer": 2,
+    "explanation": "OAuth 2.0 is delegated authorisation: the user approves at the service that holds the data, and the third party receives a limited access token instead of the password."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "In cursor (keyset) pagination, what does the cursor handed back with a page normally stand for?",
+    "options": [
+      "The sort-key value, with a unique tie-breaker, of the last item on the page",
+      "The number of rows to skip from the start of the list",
+      "The total number of pages in the result",
+      "The time at which the page was sent"
+    ],
+    "answer": 0,
+    "explanation": "The next page is fetched as 'rows that come after this key', so the cursor encodes where the last page ended in the sort order. It is a position by value, not a count of rows to skip."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A consumer takes a message from an at-least-once queue, writes the result to its database and crashes before sending the acknowledgement. What happens next, and what does that require of the consumer?",
+    "options": [
+      "The message is lost, so producers must send everything twice",
+      "The message is delivered again, so processing must be idempotent",
+      "The message is delivered again only if the producer resends it",
+      "The queue deletes the message, because it was read once"
+    ],
+    "answer": 1,
+    "explanation": "Without an acknowledgement the queue cannot know that the work was done, so it redelivers. The consumer must therefore cope with seeing the same message twice without doing the work twice."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "An API lets clients choose their own ids. A client sends `PUT /devices/kitchen-sensor` with a full device description, and no device with that id exists yet. Following HTTP semantics, what should the server do?",
+    "options": [
+      "Create the device and answer 304 Not Modified",
+      "Answer 404 Not Found, because PUT can only update",
+      "Answer 405 Method Not Allowed, because only POST can create",
+      "Create the device and answer 201 Created"
+    ],
+    "answer": 3,
+    "explanation": "PUT means 'store this representation at this URL'. If nothing was there, the server creates the resource and must report 201 Created; if something was there, it replaces it and answers 200 or 204."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A fixed-window limiter allows 10 requests per 60-second window, and the first window starts at time 0. A client sends one request every 5 seconds: at 5, 10, 15 seconds and so on. At what time is the first request rejected?",
+    "options": [
+      "65 seconds",
+      "55 seconds",
+      "60 seconds",
+      "50 seconds"
+    ],
+    "answer": 1,
+    "explanation": "The requests at 5, 10, ..., 50 seconds are the 10 allowed in the first window. The one at 55 seconds is the eleventh in that window and is rejected; the one at 60 seconds falls in a new window."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A signed JWT is three base64url strings joined by dots. What are the three parts, in order?",
+    "options": [
+      "Key, payload, checksum",
+      "Header, payload, signature",
+      "Header, signature, payload",
+      "Payload, header, signature"
+    ],
+    "answer": 1,
+    "explanation": "The header names the algorithm, the payload carries the claims, and the signature, computed over the first two parts, comes last."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "An admin page lists items with a link to `GET /items/12/delete` beside each one. A search crawler follows every link on the page and the items vanish. Which rule did the design break?",
+    "options": [
+      "A crawler must be given status 429 on every request",
+      "GET must never carry an id in the path",
+      "Links must be idempotent, and this one was not",
+      "GET must be safe, so an action that deletes should use a method such as DELETE"
+    ],
+    "answer": 3,
+    "explanation": "Software such as crawlers, caches and prefetchers assumes that GET only reads. Putting a state change behind GET breaks that promise; deletion belongs to DELETE or another unsafe method."
+  }
+]

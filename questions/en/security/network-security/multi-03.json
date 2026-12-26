@@ -1,0 +1,192 @@
+[
+  {
+    "id": 1,
+    "kind": "multi",
+    "difficulty": 1,
+    "text": "Which of these network arrangements follow the principle of least privilege?",
+    "options": [
+      "A rule allowing all traffic from any address is added during testing and left in place",
+      "Every office PC can open a connection to every server, to keep the rules simple",
+      "Administrators reach the servers' SSH port only through the company VPN",
+      "The database port accepts connections only from the application servers",
+      "The firewall drops everything by default and opens only the ports each service needs"
+    ],
+    "answer": [
+      2,
+      3,
+      4
+    ],
+    "explanation": "Least privilege on a network means that a machine can reach only what its job requires. Open access from every PC and an allow-all rule give every machine, and every intruder on one, far more reach than that."
+  },
+  {
+    "id": 2,
+    "kind": "multi",
+    "difficulty": 1,
+    "text": "Which of these protocols, used in their plain form, send the user's login name and password across the network unencrypted?",
+    "options": [
+      "FTP",
+      "Telnet",
+      "SSH",
+      "HTTP Basic authentication over `http://`",
+      "HTTPS",
+      "SFTP"
+    ],
+    "answer": [
+      0,
+      1,
+      3
+    ],
+    "explanation": "Telnet, FTP and plain HTTP have no encryption of their own; Basic authentication only Base64-encodes the name and password. SSH, HTTPS and SFTP, which runs over SSH, encrypt the whole session."
+  },
+  {
+    "id": 3,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "Hemi sets up public-key login to a server over SSH. Which of these statements are true?",
+    "options": [
+      "Anyone who obtains his public key can log in as him",
+      "A passphrase on the private key file protects the key if the file is copied",
+      "The server keeps a copy of his public key",
+      "His private key is sent to the server each time he logs in",
+      "His private key stays on his own computer"
+    ],
+    "answer": [
+      1,
+      2,
+      4
+    ],
+    "explanation": "At login the client signs a challenge with the private key and the server checks the signature with the stored public key, so the private key never travels. A public key can verify but cannot sign, and a passphrase keeps a stolen key file encrypted."
+  },
+  {
+    "id": 4,
+    "kind": "multi",
+    "difficulty": 1,
+    "text": "A neighbour within radio range wants to read the traffic on a home Wi-Fi network. Which of these settings keep the traffic private from that neighbour?",
+    "options": [
+      "WPA2-Personal with AES and a long random passphrase",
+      "WEP, the original Wi-Fi encryption scheme",
+      "Hiding the network's name, with no encryption",
+      "Admitting only a list of known hardware (MAC) addresses, with no encryption",
+      "WPA3-Personal with a long random passphrase"
+    ],
+    "answer": [
+      0,
+      4
+    ],
+    "explanation": "WPA2 and WPA3 encrypt the traffic under keys derived from the passphrase. A hidden name and an address list encrypt nothing, and WEP's key can be recovered from captured traffic within minutes."
+  },
+  {
+    "id": 5,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "Sana works from a hotel's Wi-Fi, where another guest can intercept and alter traffic. Which of these keep that guest from reading what she exchanges with her bank?",
+    "options": [
+      "She opens the bank's site in a private browsing window",
+      "Her laptop uses a randomised hardware (MAC) address on that network",
+      "All her traffic goes through a VPN to her company's gateway",
+      "The hotel's network name is hidden and has to be typed in by hand",
+      "The bank's site uses HTTPS, and her browser checks its certificate"
+    ],
+    "answer": [
+      2,
+      4
+    ],
+    "explanation": "Only encryption that ends beyond the hotel's network keeps the guest out: TLS to the bank, or a tunnel to a trusted gateway. Private browsing affects what the laptop stores, and neither a random hardware address nor a hidden network name encrypts anything."
+  },
+  {
+    "id": 6,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "A firewall rule allows connections whose source address lies in 172.16.40.0/22. Which of these source addresses does the rule match?",
+    "options": [
+      "172.16.42.0",
+      "172.16.44.1",
+      "172.16.43.254",
+      "172.16.39.255",
+      "172.16.40.1",
+      "172.17.40.5"
+    ],
+    "answer": [
+      0,
+      2,
+      4
+    ],
+    "explanation": "A /22 leaves 10 host bits, or 1,024 addresses: 172.16.40.0 to 172.16.43.255. The other three addresses lie above, below or in a different second octet."
+  },
+  {
+    "id": 7,
+    "kind": "multi",
+    "difficulty": 3,
+    "text": "A packet filter tries its rules in order, and the first rule that matches a packet decides its fate.\n| Rule | Action | Source | Destination port |\n| --- | --- | --- | --- |\n| 1 | allow | 10.2.0.0/16 | 443 |\n| 2 | deny | 10.2.5.0/24 | 443 |\n| 3 | deny | any | 23 |\n| 4 | allow | 10.2.7.9 | 23 |\n| 5 | allow | 10.3.0.0/16 | 443 |\n| 6 | deny | 10.2.0.0/16 | 8080 |\nWhich rules can never decide any packet, because an earlier rule always matches first?",
+    "options": [
+      "Rule 4",
+      "Rule 5",
+      "Rule 2",
+      "Rule 6",
+      "Rule 3"
+    ],
+    "answer": [
+      0,
+      2
+    ],
+    "explanation": "Every packet that rule 2 describes comes from inside 10.2.0.0/16 and goes to port 443, so rule 1 takes it first; every packet for port 23 is taken by rule 3 before rule 4. Rules 3, 5 and 6 each cover packets that no earlier rule matches."
+  },
+  {
+    "id": 8,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "A web server needs to make only three kinds of outbound connection: DNS queries to the resolver 10.0.0.2, updates over HTTPS from 203.0.113.10, and database queries to 10.0.2.5 on port 5432. Which of these outbound rules fit the principle of least privilege?",
+    "options": [
+      "Allow TCP port 5432 to 10.0.2.5",
+      "Allow TCP port 25 to any address",
+      "Allow TCP port 443 to any address",
+      "Allow TCP port 443 to 203.0.113.10",
+      "Allow every protocol to any address",
+      "Allow UDP and TCP port 53 to 10.0.0.2"
+    ],
+    "answer": [
+      0,
+      3,
+      5
+    ],
+    "explanation": "Each of the three narrow rules matches one stated need, by destination and by port. The broader rules would also let an intruder on the server fetch tools, send mail or copy data out to any address."
+  },
+  {
+    "id": 9,
+    "kind": "multi",
+    "difficulty": 3,
+    "text": "A company reviews how its laptops look up names. Which of these statements about protecting DNS are true?",
+    "options": [
+      "DNSSEC encrypts queries and answers so that eavesdroppers cannot read them",
+      "A browser's certificate check still exposes a fake HTTPS server, even when a forged DNS answer led the browser to it",
+      "DNS over TLS and DNS over HTTPS hide a client's queries from eavesdroppers between the client and its resolver",
+      "With DNS over HTTPS, the resolver itself still sees every name the client asks for",
+      "DNSSEC lets a resolver check, through signatures, that an answer comes from the zone's owner and was not altered"
+    ],
+    "answer": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "explanation": "DNSSEC signs answers but leaves them readable; DNS over TLS or HTTPS encrypts the hop to the resolver, which must still read the query to answer it. Whatever DNS says, a server without the right certificate and key fails the browser's check."
+  },
+  {
+    "id": 10,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "A server must offer HTTPS to everyone. Its administrators use SSH, always from the company VPN, whose addresses are 10.20.0.0/24. Its database listens on port 5432 and is used only by the application on the same machine. Which of these inbound firewall rules fit the principle of least privilege?",
+    "options": [
+      "Allow TCP port 5432 from any address",
+      "Allow TCP port 22 from 10.20.0.0/24",
+      "Allow TCP port 443 from any address",
+      "Allow every TCP port from 10.20.0.0/24",
+      "Allow TCP port 22 from any address"
+    ],
+    "answer": [
+      1,
+      2
+    ],
+    "explanation": "The public needs port 443 and the administrators need port 22 from the VPN; nothing else has to come in. The database is used only locally, and the VPN's users need SSH, not every port."
+  }
+]

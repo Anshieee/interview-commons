@@ -1,0 +1,72 @@
+[
+  {
+    "id": 1,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "What is the difference between paging and segmentation?",
+    "explanation": "Paging splits memory into fixed-size blocks called pages and frames, so any free frame can hold any page and there is no external fragmentation, though the last page of a process may waste some space. Segmentation splits a program into variable-size logical parts such as code, data and stack, each with its own base and limit. Segments match how programmers think about a program and allow protection per part, but variable sizes cause external fragmentation. Many systems combine the two by paging each segment."
+  },
+  {
+    "id": 2,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "What is a process control block?",
+    "explanation": "A process control block, or PCB, is the data structure the kernel keeps for each process. It holds the process ID, its state, the saved program counter and CPU registers, scheduling information such as priority, memory-management details such as the page table pointer, and the list of open files. During a context switch, the kernel saves the running process's registers into its PCB and loads the next process's values from its PCB. In Linux this structure is called task_struct. Without the PCB, the system could not pause a process and later resume it exactly where it stopped."
+  },
+  {
+    "id": 3,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Your server suddenly fails with 'No space left on device', but df shows the disk is nearly full and you cannot find large files. What could be happening?",
+    "explanation": "One common cause is a file that was deleted while a process still has it open, such as a log file removed by hand while the app keeps writing to it. The name is gone, so du and ls do not show it, but the space is not freed until the process closes the file. I would check with lsof for deleted files that are still open, and fix it by restarting or signalling that process to reopen its logs. Another case is running out of inodes rather than bytes, which df -i shows and which happens when millions of tiny files, like session files, pile up. The lasting fix is proper log rotation and cleanup jobs, plus disk usage alerts before it reaches full."
+  },
+  {
+    "id": 4,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Several worker processes write to the same log file, and sometimes lines are missing or two lines are mixed together. Why, and how would you fix it?",
+    "explanation": "If each process opens the file normally, each keeps its own file offset, so two processes can write at the same position and one line overwrites the other. Opening the file with the O_APPEND flag makes the kernel move to the end and write as one step, which stops overwrites for local files. Mixed lines can still happen if a program's buffered output is flushed in pieces, so each log line should go out in one single write call. Over network file systems such as NFS, append is not reliable at all. The cleanest designs are to have one process own the file and receive log lines from the others, or to send logs to a logging service like syslog or the journal, which serialises them for you."
+  },
+  {
+    "id": 5,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "A Linux server shows high CPU usage and the site is slow. What steps would you follow to find the cause?",
+    "explanation": "I would start with top or htop to see which process is using the CPU and whether the time is user time, system time or I/O wait. If one application process is at the top, I would look inside it, for example with a profiler or by taking a few thread stack dumps to see which function keeps appearing. High system time points to too many system calls or context switches, and high I/O wait means the CPU is idle waiting for disk, so the real problem is storage, not computation. I would also check load average against the number of cores and look at recent changes, since a new deploy or a traffic spike often explains it. Only after finding the hot code path would I decide whether to optimise it, cache its result or add more servers."
+  },
+  {
+    "id": 6,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Why is Shortest Job First scheduling called optimal, and why is it hard to use in practice?",
+    "explanation": "Shortest Job First always picks the process with the smallest next CPU burst, and it can be proved that this gives the minimum average waiting time for a given set of jobs. The reason is that running a short job first delays the others only a little, while running a long job first delays everyone a lot. The practical problem is that the operating system does not know how long the next burst will be. Schedulers estimate it from past bursts, often with an exponential average, so the result is only approximate. It can also starve long jobs if short ones keep arriving."
+  },
+  {
+    "id": 7,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Compare contiguous, linked and indexed allocation of disk blocks for files.",
+    "explanation": "In contiguous allocation each file occupies a run of consecutive blocks, so reading is fast and random access is just arithmetic, but files are hard to grow and the disk suffers external fragmentation. In linked allocation each block points to the next, so files can grow anywhere, but random access needs walking the chain and one damaged pointer loses the rest of the file; FAT improves this by keeping all the links in one table in memory. In indexed allocation each file has an index block listing its data blocks, which gives direct random access without external fragmentation. The cost of indexing is the extra space for index blocks and an extra lookup. Unix inodes and modern extent-based file systems are refinements of the indexed approach."
+  },
+  {
+    "id": 8,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "A nightly report job and your web server run on the same Linux machine, and while the report runs the website becomes sluggish. How would you keep the website responsive without buying another server?",
+    "explanation": "First I would confirm with top or pidstat that the report job really is eating the CPU or the disk while it runs. The quickest fix is to start the job with a higher nice value so the scheduler gives the web server a larger share of CPU time, and to use ionice so its disk reads go behind the web server's. A stronger fix is to put the job in its own cgroup with a CPU limit and an I/O weight, which is what systemd slices and containers do. If the job only reads data, it can also run at a quiet hour or against a read replica. The cost is that the report takes longer, but a report finishing twenty minutes later is usually far cheaper than a slow website for users."
+  },
+  {
+    "id": 9,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "How is a directory implemented in a typical file system?",
+    "explanation": "A directory is itself a special file whose content is a list of entries, each pairing a file name with the number of an inode or other file record. Looking up a path means opening the root directory, finding the first name, reading that directory, and so on down the path. A simple linear list makes lookups O(n) in the number of files, which gets slow for directories with many thousands of entries. So modern file systems like ext4 and NTFS use hashed or B-tree indexes for large directories, giving roughly O(log n) lookups. The kernel also keeps a cache of recent name lookups, so repeated access to the same path rarely touches the disk."
+  },
+  {
+    "id": 10,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is virtual memory?",
+    "explanation": "Virtual memory gives each process its own address space that looks like one large, continuous block of memory, separate from the physical RAM. The operating system and the hardware map these virtual addresses to physical memory in fixed-size pages, using page tables. Pages that are not in use can be kept on disk and loaded when needed, which lets programs use more memory than is physically present. It also isolates processes, because one process cannot reach another's memory through its own addresses."
+  }
+]

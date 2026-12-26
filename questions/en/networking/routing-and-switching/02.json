@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "The default route is written 0.0.0.0/0. Why does a router use it only when no other entry matches?",
+    "options": [
+      "Its prefix length is 0, shorter than that of any other matching entry",
+      "It is stored at the bottom of the table, which is read from the top down",
+      "It always carries the highest metric in the table",
+      "It may be used only after an ICMP error has been sent"
+    ],
+    "answer": 0,
+    "explanation": "A /0 prefix fixes no bits, so it matches every address but is always the shortest match. Longest prefix match therefore prefers any other entry that matches."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Fifty office PCs share one public IPv4 address through PAT. How does the router know which PC a returning packet is for?",
+    "options": [
+      "By the source MAC address of the returning packet",
+      "By the TTL value of the returning packet",
+      "By the order in which the PCs sent their requests",
+      "By the port number that the connection was given on the public side"
+    ],
+    "answer": 3,
+    "explanation": "Each outgoing connection is given its own port on the public address, and the table records which inside address and port it stands for. The destination port of a reply picks out the row."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Router P has no routes yet to N1, N2 or N3. Its link to neighbour Q costs 1 and its link to neighbour R costs 4. It receives these vectors.\n| Destination | Distance reported by Q | Distance reported by R |\n| --- | --- | --- |\n| N1 | 5 | 1 |\n| N2 | 2 | 3 |\n| N3 | 7 | 2 |\nWhat distances to N1, N2 and N3 does P record, in that order?",
+    "options": [
+      "5, 3, 6",
+      "5, 7, 6",
+      "6, 3, 8",
+      "1, 2, 2"
+    ],
+    "answer": 0,
+    "explanation": "N1: 1 + 5 = 6 through Q against 4 + 1 = 5 through R, so 5. N2: 1 + 2 = 3 against 4 + 3 = 7, so 3. N3: 1 + 7 = 8 against 4 + 2 = 6, so 6."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Routing and forwarding are two different jobs inside a router. Which line describes them correctly?",
+    "options": [
+      "Routing is done by hosts; forwarding is done by routers",
+      "Routing moves each packet; forwarding builds the table",
+      "Routing works on MAC addresses; forwarding works on IP addresses",
+      "Routing builds the table; forwarding uses the table to move each packet"
+    ],
+    "answer": 3,
+    "explanation": "Routing is the work of learning paths and filling the table, by hand or with a routing protocol. Forwarding is the per-packet step of looking up the destination and sending the packet out of the right interface."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "When a link-state protocol has settled, what does each router in the area hold?",
+    "options": [
+      "A copy of the forwarding table of every other router",
+      "Only the distance and next hop that each neighbour reported",
+      "The same full map of the area, from which it computes its own shortest paths",
+      "A list of every host address in the area with its MAC address"
+    ],
+    "answer": 2,
+    "explanation": "Link-state routers flood descriptions of their links, so all of them build an identical database of the topology. Each then runs a shortest-path calculation with itself as the root."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Two PCs on the same switch are in VLAN 10 and VLAN 20, each with a correct address for its own subnet. What do they need in order to exchange packets?",
+    "options": [
+      "A router or layer-3 switch to route between the two VLANs",
+      "A crossover cable joining their two ports",
+      "A trunk port for each PC",
+      "Nothing more, since a switch forwards between all of its ports"
+    ],
+    "answer": 0,
+    "explanation": "A layer-2 switch never forwards a frame from one VLAN into another. The VLANs are separate IP subnets, so traffic between them has to be routed."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A routing table holds the five prefixes 10.0.0.0/8, 10.64.0.0/10, 10.96.0.0/11, 10.104.0.0/14 and 0.0.0.0/0. How many of them match the address 10.101.3.3?",
+    "options": [
+      "3",
+      "4",
+      "5",
+      "2"
+    ],
+    "answer": 1,
+    "explanation": "The /8 matches; the /10 covers second bytes 64 to 127 and the /11 covers 96 to 127, so both match; the default matches everything. The /14 covers only 104 to 107, so 101 is outside it, leaving 4 matches."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Routers A, B and C form a line: A is linked to B, and B to C, each link costing 1. They run plain distance-vector routing with no split horizon, so B reaches C at distance 1 and A reaches C at distance 2 through B. The link from B to C fails. B updates first from A's last advertisement, then A updates from B, and they keep taking turns. What distance to C does B hold after its third update?",
+    "options": [
+      "6",
+      "7",
+      "5",
+      "8"
+    ],
+    "answer": 1,
+    "explanation": "B takes A's 2 and adds 1 to get 3; A then holds 4; B holds 5; A holds 6; B holds 7. Each turn adds 1, so B's values run 3, 5, 7."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Two routes on one router match the address 10.5.9.9: 10.0.0.0/8 with metric 1 and 10.5.0.0/16 with metric 5. Which route carries the packet, and why?",
+    "options": [
+      "The /8, because its metric is lower",
+      "The /16, because prefix length is compared before metric",
+      "The /8, because it covers more addresses",
+      "Both in turn, because the router balances load between matching routes"
+    ],
+    "answer": 1,
+    "explanation": "Forwarding picks the longest matching prefix first. A metric only chooses between routes to the same prefix, so the more specific /16 is used whatever its metric."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Port 8 of the switch named Core is cabled to port 1 of the switch named Edge. A printer is on Core port 2 and a laptop on Edge port 5. Both tables are empty when the printer sends a frame to the laptop. Against which port does Edge record the printer's MAC address?",
+    "options": [
+      "Port 2 of Edge",
+      "Port 5 of Edge",
+      "Port 1 of Edge",
+      "Port 8 of Edge"
+    ],
+    "answer": 2,
+    "explanation": "Edge learns an address against the port where the frame entered it. The printer's frame comes into Edge over the cable from Core, which is Edge's port 1."
+  }
+]

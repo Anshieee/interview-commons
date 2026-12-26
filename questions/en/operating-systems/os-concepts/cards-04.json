@@ -1,0 +1,72 @@
+[
+  {
+    "id": 1,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is a real-time operating system, and what is the difference between hard and soft real time?",
+    "explanation": "A real-time operating system is designed so that tasks finish within known time limits, which matters more there than raw throughput. It uses priority-based preemptive scheduling, short and predictable interrupt handling and bounded time for every kernel operation. In a hard real-time system a missed deadline counts as a failure, as in an airbag controller or a pacemaker. In a soft real-time system an occasional late result only lowers quality, as when a video player drops a frame. A general desktop operating system is fast on average but cannot promise a worst-case response time, which is why it is not used for hard real-time control."
+  },
+  {
+    "id": 2,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "A music app on Linux plays audio with occasional clicks and dropouts whenever the system is busy compiling code. How would you make playback reliable?",
+    "explanation": "Dropouts mean the audio thread sometimes misses its deadline to refill the sound card's buffer, so the card plays silence or garbage. First, the audio thread should get a real-time scheduling class such as SCHED_FIFO with a high priority, so ordinary compile jobs can never delay it. Second, the audio callback itself must take bounded time: no memory allocation, no file or network I/O, and no waiting on locks that other threads may hold, because any of these can block for an unpredictable time. Data should be passed in through a lock-free ring buffer filled by another thread. A slightly larger buffer also helps, at the cost of more latency between pressing play and hearing sound, which matters for live music but not for playback."
+  },
+  {
+    "id": 3,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "When would you use a hard link and when a symbolic link on Linux?",
+    "explanation": "A hard link is a second directory entry pointing to the same inode, so both names are equal and the data stays until the last name is removed. A symbolic link is a small separate file that stores a path, and the kernel follows that path when you open it. Hard links cannot cross file systems and normally cannot point to directories, and you cannot tell which name is the original. Symbolic links can point anywhere, including directories and other disks, but they break if the target is moved or deleted. So I use symbolic links for things like pointing current to a versioned release folder, and hard links when I want cheap backups or deduplication where the data must survive deleting one name."
+  },
+  {
+    "id": 4,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Compare preemptive and cooperative multitasking. Why did desktop operating systems move to preemption?",
+    "explanation": "In cooperative multitasking a running task keeps the CPU until it voluntarily yields, for example by waiting for input, so the scheduler only gets control when the task allows it. This is simple and has no surprise interruptions, but one task stuck in a loop freezes the whole system, which is what happened in old Windows 3.1 and classic Mac OS. In preemptive multitasking a timer interrupt lets the kernel take the CPU away at the end of a time slice, so a misbehaving program cannot block others. The cost is that code can be interrupted at any point, so shared data needs proper locking. Cooperative scheduling survives inside programs, for example in async event loops and coroutines, where the code is written by one team and yields at known points."
+  },
+  {
+    "id": 5,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "A machine with plenty of CPU becomes very slow, and you see heavy disk activity and high swap usage. What is happening and what can you do?",
+    "explanation": "This is thrashing: the processes together need more memory than the machine has, so the operating system keeps moving pages out to swap and back in. Disk is thousands of times slower than RAM, so most time is spent waiting for page faults and the CPU looks idle. I would use free and vmstat to confirm high swap in and out, then find which processes hold the most memory. The fixes are to reduce memory use, for example smaller caches or fewer worker processes, to move some services to another machine, or to add RAM. Simply adding swap does not help, because the problem is the rate of swapping, not the space."
+  },
+  {
+    "id": 6,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "Compare rate-monotonic scheduling with earliest-deadline-first scheduling for real-time tasks.",
+    "explanation": "Rate-monotonic scheduling gives each periodic task a fixed priority, with a shorter period meaning a higher priority, so it is simple and predictable to analyse. Its weakness is that the simple utilisation test guarantees all deadlines only while total CPU utilisation stays below a bound of about 69 percent for a large number of tasks; above that an exact analysis is needed, and many real task sets still pass it. Earliest-deadline-first changes priorities dynamically and always runs the task whose deadline is nearest. On one processor it can schedule any set of independent periodic tasks, with deadlines equal to their periods, whose total utilisation is at most 100 percent, so it uses the CPU better. The cost is more runtime work and less predictable behaviour under overload, when EDF can miss many deadlines in a chain while rate-monotonic only sacrifices the lowest-priority tasks."
+  },
+  {
+    "id": 7,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "What does the nice value of a process do in Linux?",
+    "explanation": "The nice value is a hint from the user about how much CPU share a process should get, ranging from minus 20, the most favoured, to 19, the least favoured, with 0 as the default. It does not give strict priority; instead the scheduler turns it into a weight, and each step changes the share by roughly ten percent relative to a neighbouring value. So a nice 19 background job still runs, but only gets a small slice when other work is waiting. Ordinary users can only increase the nice value of their own processes, because lowering it would let them take CPU from others. A typical use is running a long backup or compile with nice so that interactive work on the same server stays responsive."
+  },
+  {
+    "id": 8,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "What is the difference between user mode and kernel mode?",
+    "explanation": "In kernel mode the CPU can run any instruction and access all memory and hardware; the operating system kernel runs here. In user mode, where ordinary applications run, privileged instructions and direct hardware access are blocked. When an application needs something only the kernel can do, such as reading a file, it makes a system call, which switches the CPU into kernel mode in a controlled way. This separation stops a buggy program from crashing the whole system."
+  },
+  {
+    "id": 9,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "You copy a 4 GB file to a USB drive, the copy says it finished in a few seconds, but then ejecting the drive takes another minute. Why?",
+    "explanation": "The operating system uses write-back caching: the copy program's writes go into the page cache in RAM, which is very fast, and the copy is reported as done once the data is in memory. The kernel then writes those dirty pages to the slow USB drive in the background. When you eject, the system must flush every remaining dirty page to the drive before it is safe to remove, and that is the minute you are waiting for. This is exactly why you should eject before unplugging, because pulling the drive early can leave the file incomplete or the file system damaged. Some systems mount removable drives with less caching to make the progress bar honest, at the cost of slower copying overall."
+  },
+  {
+    "id": 10,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "A server reports 'No space left on device' when creating new files, yet df -h shows 40 percent of the disk free. The app writes a small cache file for every request. What is the likely cause?",
+    "explanation": "The file system has probably run out of inodes rather than blocks. On file systems such as ext4, the number of inodes is fixed when the file system is created, and every file needs one inode no matter how small it is, so millions of tiny cache files can use all of them while plenty of block space remains. You can confirm it with df -i, which will show inode use at or near 100 percent. The immediate fix is to delete old cache files, ideally with a job that cleans them up on a schedule. The longer-term fix is to store the cache differently, for example in a single database file or a key-value store, or to recreate the file system with more inodes if many small files are really needed."
+  }
+]

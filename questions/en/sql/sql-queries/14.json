@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Table `pals`:\n| name | nick |\n| --- | --- |\n| Rosa | Ro |\n| Ali | NULL |\n| Koa | K |\n| Emeka | NULL |\n| Signe | Sig |\nWhat does this query return?\n```sql\nSELECT COUNT(1), COUNT(nick)\nFROM pals;\n```",
+    "options": [
+      "1 and 1",
+      "5 and 3",
+      "5 and 5",
+      "1 and 3"
+    ],
+    "answer": 1,
+    "explanation": "`COUNT(1)` evaluates the constant 1 for every row; it is never NULL, so it counts all 5 rows just as `COUNT(*)` does. `COUNT(nick)` skips the two NULL nicknames and gives 3."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Table `clients`:\n| id | name |\n| --- | --- |\n| 1 | Ayesha |\n| 2 | Benoit |\n| 3 | Cai |\nTable `jobs`:\n| id | client_id | fee |\n| --- | --- | --- |\n| 1 | 1 | 200 |\n| 2 | 2 | 150 |\n| 3 | 1 | 120 |\n| 4 | 2 | 90 |\n| 5 | 1 | 80 |\nWhat does this query return?\n```sql\nSELECT c.name, SUM(j.fee) AS fees\nFROM clients c\nJOIN jobs j ON j.client_id = c.id\nGROUP BY c.name\nORDER BY c.name;\n```",
+    "options": [
+      "Ayesha 400, Benoit 240 and Cai NULL",
+      "Ayesha 320 and Benoit 240",
+      "Ayesha 400, Benoit 240 and Cai 0",
+      "Ayesha 400 and Benoit 240"
+    ],
+    "answer": 3,
+    "explanation": "An inner join keeps only clients that have a job, so Cai never reaches the grouping. Ayesha's fees are 200 + 120 + 80 = 400 and Benoit's are 150 + 90 = 240."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Table `loans`:\n| id | genre |\n| --- | --- |\n| 1 | poetry |\n| 2 | crime |\n| 3 | poetry |\n| 4 | travel |\n| 5 | crime |\n| 6 | poetry |\n| 7 | science |\nHow many rows does this query return?\n```sql\nSELECT genre, COUNT(*)\nFROM loans\nGROUP BY genre;\n```",
+    "options": [
+      "7",
+      "3",
+      "4",
+      "1"
+    ],
+    "answer": 2,
+    "explanation": "GROUP BY returns one row for each different value of `genre`. There are four: poetry, crime, travel and science."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Table `purchases`:\n| id | buyer |\n| --- | --- |\n| 1 | Freya |\n| 2 | Gabriel |\n| 3 | Freya |\n| 4 | Hoang |\n| 5 | Freya |\n| 6 | Hoang |\nWhich query lists every buyer who has more than two purchases (here only Freya)?",
+    "options": [
+      "`SELECT DISTINCT buyer FROM purchases WHERE id > 2`",
+      "`SELECT buyer FROM purchases GROUP BY buyer HAVING COUNT(*) > 2`",
+      "`SELECT buyer FROM purchases WHERE COUNT(*) > 2 GROUP BY buyer`",
+      "`SELECT buyer FROM purchases GROUP BY buyer WHERE COUNT(*) > 2`"
+    ],
+    "answer": 1,
+    "explanation": "A condition on an aggregate belongs in HAVING, which is written after GROUP BY and filters whole groups. WHERE filters single rows before grouping and cannot contain `COUNT(*)`, and testing `id > 2` has nothing to do with how many purchases a buyer has."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Table `swipes`:\n| holder | door |\n| --- | --- |\n| Hana | lab |\n| Hana | lab |\n| Ivo | lab |\n| Ivo | gym |\n| Jamila | gym |\n| Jamila | roof |\n| Jamila | gym |\n| Kwame | roof |\nWhich holders does this query return?\n```sql\nSELECT holder\nFROM swipes\nGROUP BY holder\nHAVING COUNT(DISTINCT door) > 1\nORDER BY holder;\n```",
+    "options": [
+      "Ivo and Jamila",
+      "Hana, Ivo and Jamila",
+      "Jamila only",
+      "Ivo, Jamila and Kwame"
+    ],
+    "answer": 0,
+    "explanation": "`COUNT(DISTINCT door)` counts different doors, not swipes. Hana used one door twice (1), Ivo used two doors (2), Jamila two (2) and Kwame one (1), so only Ivo and Jamila pass."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Table `ovens`:\n| name | peak |\n| --- | --- |\n| K1 | 900 |\n| K2 | 1100 |\n| K3 | 1100 |\n| K4 | 950 |\nWhich names does this query return?\n```sql\nSELECT name\nFROM ovens\nWHERE peak = (SELECT MAX(peak) FROM ovens);\n```",
+    "options": [
+      "K1, K2, K3 and K4",
+      "K3 only",
+      "K2 and K3",
+      "K2 only"
+    ],
+    "answer": 2,
+    "explanation": "The subquery returns the single value 1100. The outer query then keeps every row whose `peak` equals it, and two ovens do, so both K2 and K3 are returned."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Table `fuel`:\n| truck | depot | litres |\n| --- | --- | --- |\n| T1 | east | 60 |\n| T2 | west | 45 |\n| T3 | east | 80 |\n| T4 | east | 30 |\n| T5 | west | 55 |\nWhat does this query return?\n```sql\nSELECT SUM(litres)\nFROM fuel\nWHERE depot = 'east';\n```",
+    "options": [
+      "3",
+      "270",
+      "170",
+      "100"
+    ],
+    "answer": 2,
+    "explanation": "WHERE keeps the three east rows before the aggregate runs, and SUM adds their litres: 60 + 80 + 30 = 170."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Table `wallet`:\n| owner | delta |\n| --- | --- |\n| Tala | 50 |\n| Tala | -80 |\n| Uri | -10 |\n| Uri | 40 |\n| Vera | -5 |\n| Vera | 5 |\nWhich owners does this query return?\n```sql\nSELECT owner\nFROM wallet\nGROUP BY owner\nHAVING SUM(delta) > 0;\n```",
+    "options": [
+      "Uri only",
+      "Tala and Uri",
+      "Uri and Vera",
+      "Tala, Uri and Vera"
+    ],
+    "answer": 0,
+    "explanation": "The sums are Tala 50 - 80 = -30, Uri -10 + 40 = 30 and Vera -5 + 5 = 0. Only Uri's total is greater than 0; Vera's is exactly 0 and fails the test."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Table `till_a`:\n| cash |\n| --- |\n| 10 |\n| 20 |\n| 20 |\nTable `till_b`:\n| cash |\n| --- |\n| 20 |\n| 30 |\nWhat does this query return?\n```sql\nSELECT SUM(cash)\nFROM (SELECT cash FROM till_a\n      UNION\n      SELECT cash FROM till_b) AS u;\n```",
+    "options": [
+      "30",
+      "80",
+      "100",
+      "60"
+    ],
+    "answer": 3,
+    "explanation": "UNION removes every duplicate row, both inside one table and across the two, leaving 10, 20 and 30, whose sum is 60. UNION ALL would have kept all five rows and given 100."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Table `tents`:\n| id | sleeps |\n| --- | --- |\n| 1 | 4 |\n| 2 | 6 |\n| 3 | 8 |\n| 4 | 2 |\nWhat does this query return?\n```sql\nSELECT AVG(sleeps)\nFROM tents\nWHERE sleeps > 3;\n```",
+    "options": [
+      "5",
+      "3",
+      "6",
+      "18"
+    ],
+    "answer": 2,
+    "explanation": "WHERE first removes the tent that sleeps 2. AVG then works on 4, 6 and 8: (4 + 6 + 8) / 3 = 6."
+  }
+]

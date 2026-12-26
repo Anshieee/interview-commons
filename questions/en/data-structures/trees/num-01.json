@@ -1,0 +1,73 @@
+[
+  {
+    "id": 1,
+    "kind": "num",
+    "difficulty": 1,
+    "text": "Each node of a binary tree stores a left pointer and a right pointer. In a tree of 37 nodes, how many of these pointers are null?",
+    "answer": 38,
+    "unit": "pointers",
+    "explanation": "37 nodes have 74 pointers, and exactly 36 of them point to the nodes other than the root. 74 - 36 = 38 are null."
+  },
+  {
+    "id": 2,
+    "kind": "num",
+    "difficulty": 2,
+    "text": "A complete binary tree with 50 nodes is stored in an array from index 1, so the children of index i are at 2i and 2i + 1. How many nodes are in the subtree rooted at index 3, counting index 3 itself?",
+    "answer": 18,
+    "unit": "nodes",
+    "explanation": "The subtree holds index 3, then 6 to 7, 12 to 15, 24 to 31 and, on the last level, only 48 to 50 of the range 48 to 63. 1 + 2 + 4 + 8 + 3 = 18."
+  },
+  {
+    "id": 3,
+    "kind": "num",
+    "difficulty": 3,
+    "text": "The preorder traversal of a binary search tree is 50, 30, 20, 25, 40, 35, 70, 60, 65, 68, 80. What is the height of the tree, counted in edges?",
+    "answer": 4,
+    "unit": "edges",
+    "explanation": "Rebuilding the tree gives 60 as the left child of 70, 65 as the right child of 60 and 68 as the right child of 65. The longest path is 50, 70, 60, 65, 68, which has 4 edges."
+  },
+  {
+    "id": 4,
+    "kind": "num",
+    "difficulty": 3,
+    "text": "How many different binary search trees can hold the six keys 10, 20, 30, 40, 50 and 60 if 30 must be the root?",
+    "answer": 10,
+    "unit": "trees",
+    "explanation": "The left subtree holds 10 and 20, which can form 2 trees, and the right subtree holds 40, 50 and 60, which can form 5 trees. Any left tree goes with any right tree: 2 * 5 = 10."
+  },
+  {
+    "id": 5,
+    "kind": "num",
+    "difficulty": 2,
+    "text": "A node of a binary tree is the tuple (left, key, right), and None stands for an empty subtree. What number is printed?\n```python\ndef f(t, d=0):\n    if t is None:\n        return 0\n    left, key, right = t\n    return d + f(left, d + 1) + f(right, d + 1)\n\na = (None, 4, None)\nb = (a, 9, None)\nc = (None, 20, (None, 25, None))\nprint(f((b, 15, c)))\n```",
+    "answer": 6,
+    "explanation": "f adds up the depths of all the nodes. 15 is at depth 0, 9 and 20 are at depth 1, and 4 and 25 are at depth 2: 0 + 1 + 1 + 2 + 2 = 6."
+  },
+  {
+    "id": 6,
+    "kind": "num",
+    "difficulty": 3,
+    "text": "A binary search tree starts empty and receives 30, 16, 44, 8, 23, 39, 51, 19, 27, 35 in this order. Every insertion compares the new key with each node it passes on its way down. How many key comparisons do the ten insertions make in total?",
+    "answer": 19,
+    "unit": "comparisons",
+    "explanation": "A key that lands at depth d was compared with d nodes. The depths are 0 for 30, 1 for 16 and 44, 2 for 8, 23, 39 and 51, and 3 for 19, 27 and 35, so the total is 2 + 8 + 9 = 19."
+  },
+  {
+    "id": 7,
+    "kind": "num",
+    "difficulty": 3,
+    "text": "Yuki's binary search tree was built by inserting 45, 22, 70, 10, 30, 58, 84, 26, 36, 52, 64, 90 in this order. Her breadth-first walk starts with only the root in a queue; every step takes the front node out and then puts its children in at the back. What is the largest number of nodes that are in the queue at the same moment?",
+    "answer": 5,
+    "unit": "nodes",
+    "explanation": "After 58 is taken out and its children are added, the queue holds 84, 26, 36, 52, 64; after 84 is taken out it holds 26, 36, 52, 64, 90. It never holds more than these 5 nodes."
+  },
+  {
+    "id": 8,
+    "kind": "num",
+    "difficulty": 2,
+    "text": "The words tea, team, ten, tent, to, top, tone, in, inn and ink are stored in a trie with one letter per node below an empty root. How many nodes of the trie have no children at all?",
+    "answer": 6,
+    "unit": "nodes",
+    "explanation": "A node without children ends a word that is not the beginning of another stored word: team, tent, top, tone, inn and ink. The words tea, ten, to and in end at nodes that have children."
+  }
+]

@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A site guarantees read-your-writes and nothing stronger. Fatima posts a comment and sees it at once. Her friend Jomo reloads the same page and does not see it for 3 seconds. Was the guarantee broken?",
+    "options": [
+      "Yes: 3 seconds is longer than the guarantee allows",
+      "Yes: every reader must see a write once its author has seen it",
+      "No: it covers only the writer's own later reads",
+      "No: but only because Jomo reloaded before Fatima did"
+    ],
+    "answer": 2,
+    "explanation": "Read-your-writes promises Fatima that she sees her own comment. It promises nothing to Jomo, whose read may come from a replica that has not received the comment yet."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Which operation is idempotent as written, so that repeating it is harmless?",
+    "options": [
+      "`UPDATE counters SET visits = visits + 1 WHERE page = 'home'`",
+      "`INSERT INTO payments (account_id, amount) VALUES (7, 50)` with an auto-generated id",
+      "`UPDATE accounts SET balance = balance - 50 WHERE id = 7`",
+      "`UPDATE accounts SET status = 'closed' WHERE id = 7`"
+    ],
+    "answer": 3,
+    "explanation": "Setting a column to a fixed value leaves the same state however many times it runs. The other three change the state again on every run: the balance drops by another 50, another payment row appears, the counter rises by one more."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "What makes an operation idempotent?",
+    "options": [
+      "It always finishes within a fixed time",
+      "It never reads data that another transaction has changed",
+      "Doing it several times has the same effect as doing it once",
+      "It can be undone by a compensating operation"
+    ],
+    "answer": 2,
+    "explanation": "Idempotent means repeating the operation changes nothing further after the first time. That is what makes a retry safe when the caller cannot tell whether the first attempt went through."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Four clusters use these settings.\n| Cluster | N | W | R |\n| --- | --- | --- | --- |\n| P | 3 | 1 | 3 |\n| Q | 5 | 3 | 3 |\n| S | 5 | 4 | 2 |\n| T | 7 | 3 | 4 |\nIn which cluster can a read miss the latest acknowledged write?",
+    "options": [
+      "T",
+      "S",
+      "Q",
+      "P"
+    ],
+    "answer": 0,
+    "explanation": "Overlap needs W + R > N. P: 1 + 3 = 4 > 3. Q: 3 + 3 = 6 > 5. S: 4 + 2 = 6 > 5. T: 3 + 4 = 7, which is not greater than 7, so a read of 4 replicas may be exactly the 4 that the write did not reach."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A dashboard reads a summary table. A refresh starts every 10 minutes; it reads a snapshot of the source tables taken at the moment it starts, and its result replaces the summary table when it finishes 2 minutes later. Up to how old can the data seen by a dashboard reader be?",
+    "options": [
+      "10 minutes",
+      "12 minutes",
+      "2 minutes",
+      "8 minutes"
+    ],
+    "answer": 1,
+    "explanation": "A result built from the snapshot at time T goes live at T + 2 and stays until the next result goes live at T + 10 + 2 = T + 12. Just before that moment a reader sees data that is 12 minutes old."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A web app must store login sessions: each is fetched only by its session id, must be read in about a millisecond, and expires after 30 minutes. Which kind of store fits best?",
+    "options": [
+      "A graph database",
+      "A full-text search engine",
+      "A key-value store with expiry times",
+      "A relational database with many joined tables"
+    ],
+    "answer": 2,
+    "explanation": "The only access pattern is \"get the value for this key\", which is what a key-value store does fastest, and built-in expiry removes old sessions. Joins, graph traversal and text search are not needed."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A request with idempotency key `K-9` and amount 50 has already succeeded. A later request arrives with the same key `K-9` but amount 70. What is the safest response?",
+    "options": [
+      "Process it as a payment of 20, the difference between the two",
+      "Process it as a new payment of 70",
+      "Return the saved result of the amount-50 request as if nothing differed",
+      "Reject it with an error saying the key was reused with different parameters"
+    ],
+    "answer": 3,
+    "explanation": "A key stands for one specific operation. The same key with a different body is a client bug: replaying the old result would hide it and charging 70 risks a double payment, so the server should refuse and report the mismatch."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Client A's write of x = 2 (previously 1) is acknowledged at time 10 ms. Client B, which has never read x before, starts a read at 20 ms and gets x = 1. Which consistency model does this outcome violate?",
+    "options": [
+      "Strong consistency (linearizability)",
+      "Eventual consistency",
+      "Read-your-writes consistency",
+      "Monotonic reads"
+    ],
+    "answer": 0,
+    "explanation": "Linearizability requires that once a write has completed, every later read by any client returns it. Eventual consistency allows stale reads, read-your-writes covers only A's own reads, and monotonic reads compares B's read only with B's earlier reads, of which there are none."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "After a network glitch a follower is promoted to leader, but the old leader comes back still believing it is the leader. Both now accept writes. What is this situation called?",
+    "options": [
+      "Cache stampede",
+      "Split brain",
+      "Thundering herd",
+      "Phantom read"
+    ],
+    "answer": 1,
+    "explanation": "Split brain is two nodes acting as leader at once. Each accepts writes the other does not know about, so data diverges; systems guard against it by fencing off the old leader."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A client sends a payment request with idempotency key `K-1`. The server charges the card, but the response is lost and the client times out. It retries with the same key. What should the server do?",
+    "options": [
+      "Charge again, since the client never received a confirmation",
+      "Return the saved result of the first request without charging again",
+      "Reject the retry with an error and refund the first charge",
+      "Ignore the retry and send no response at all"
+    ],
+    "answer": 1,
+    "explanation": "The server stored the key with the outcome of the first request. Seeing the key again, it knows this is the same operation, so it replays the saved response; the customer is charged once and the client learns the result."
+  }
+]

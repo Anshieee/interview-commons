@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A crossword helper searches its table `Term`.\n| t |\n| --- |\n| salt |\n| st |\n| start |\n| stat |\n| salts |\n| tests |\nWhat does this query return?\n```sql\nSELECT COUNT(*) FROM Term WHERE t LIKE 's%t';\n```",
+    "options": [
+      "5",
+      "3",
+      "2",
+      "4"
+    ],
+    "answer": 3,
+    "explanation": "The value must start with s and end with t, and `%` may stand for no characters at all, so 'st' matches too. salt, st, start and stat match; salts and tests end in s."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Table `Book` has eight rows. What does this query return?\n```sql\nSELECT COUNT(*) FROM Book LIMIT 5 OFFSET 1;\n```",
+    "options": [
+      "One row holding 7",
+      "One row holding 8",
+      "No rows",
+      "One row holding 5"
+    ],
+    "answer": 2,
+    "explanation": "COUNT(*) without GROUP BY first reduces the table to a single row holding 8. LIMIT and OFFSET are applied last, to that one-row result, and skipping one row leaves nothing."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "What does this statement return?\n```sql\nSELECT ABS(-12) + ABS(5 - 9);\n```",
+    "options": [
+      "16",
+      "8",
+      "-8",
+      "-16"
+    ],
+    "answer": 0,
+    "explanation": "ABS gives the size of a number without its sign: ABS(-12) = 12 and ABS(5 - 9) = ABS(-4) = 4, and 12 + 4 = 16."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A game stores each player's coins in `Wallet`.\n| owner | coins |\n| --- | --- |\n| Farid | 20 |\n| Greta | NULL |\n| Hoang | 5 |\nWhat does the SELECT return after the UPDATE?\n```sql\nUPDATE Wallet SET coins = coins + 10;\nSELECT SUM(coins) FROM Wallet;\n```",
+    "options": [
+      "NULL",
+      "25",
+      "45",
+      "55"
+    ],
+    "answer": 2,
+    "explanation": "NULL + 10 is still NULL, so Greta's row stays NULL while the others become 30 and 15. SUM skips the NULL: 30 + 15 = 45."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Column `x` of table `P` holds 1, 2 and 3. Column `x` of table `Q` holds 2, 3 and 4. Someone hoping for the values found in exactly one table writes this query with no brackets. What does it return?\n```sql\nSELECT x FROM P\nEXCEPT\nSELECT x FROM Q\nUNION\nSELECT x FROM Q\nEXCEPT\nSELECT x FROM P;\n```",
+    "options": [
+      "4 only",
+      "No rows",
+      "1 and 4",
+      "1 only"
+    ],
+    "answer": 0,
+    "explanation": "UNION and EXCEPT have equal precedence and are applied from left to right. P EXCEPT Q is 1; UNION Q gives 1, 2, 3, 4; EXCEPT P then removes 1, 2 and 3, leaving 4."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "These statements run one after another on an empty database. What happens?\n```sql\nCREATE TABLE Ticket (id INTEGER, age INTEGER CHECK (age >= 18));\nINSERT INTO Ticket VALUES (1, 30);\nINSERT INTO Ticket VALUES (2, NULL);\nINSERT INTO Ticket VALUES (3, 18);\nSELECT COUNT(*) FROM Ticket WHERE age >= 18;\n```",
+    "options": [
+      "The insert with NULL is rejected, and the count is 1",
+      "All three inserts succeed, and the count is 3",
+      "All three inserts succeed, and the count is 2",
+      "The insert with NULL is rejected, and the count is 2"
+    ],
+    "answer": 2,
+    "explanation": "A CHECK constraint rejects a row only when its condition is FALSE, so the NULL age, which gives UNKNOWN, is accepted. WHERE keeps a row only when the condition is TRUE, so that same row is not counted."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Column `code` of table `WeekA` holds 7, NULL, 3 and 7. Column `code` of table `WeekB` holds NULL, 7 and 5. Which values does this query return?\n```sql\nSELECT code FROM WeekA INTERSECT SELECT code FROM WeekB;\n```",
+    "options": [
+      "7, 7 and NULL",
+      "7 and NULL",
+      "No rows",
+      "7 only"
+    ],
+    "answer": 1,
+    "explanation": "Set operators treat two NULLs as the same value, unlike `=` in a join or a WHERE clause, so NULL is found in both tables. INTERSECT also removes duplicates, so 7 appears once."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "`SUBSTR(text, start, count)` counts positions from 1. What does this statement return?\n```sql\nSELECT SUBSTR('database', 3, 4);\n```",
+    "options": [
+      "tabase",
+      "taba",
+      "ta",
+      "abas"
+    ],
+    "answer": 1,
+    "explanation": "The third character of 'database' is t, and four characters from there are t, a, b, a."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "In a guessing game the target is 100, and the guesses are in `Bid`.\n| name | amount |\n| --- | --- |\n| Yara | 95 |\n| Zoltan | 108 |\n| Wei | 101 |\n| Uma | 90 |\nWhich names does this query return, in order?\n```sql\nSELECT name FROM Bid ORDER BY ABS(amount - 100), name LIMIT 2;\n```",
+    "options": [
+      "Wei, Zoltan",
+      "Wei, Yara",
+      "Uma, Yara",
+      "Zoltan, Wei"
+    ],
+    "answer": 1,
+    "explanation": "The distances from 100 are Yara 5, Zoltan 8, Wei 1 and Uma 10. Sorting on that distance puts Wei first and Yara second."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "No tips have been entered yet in the cafe's `Shift` table.\n| worker | tip |\n| --- | --- |\n| Ilse | NULL |\n| Jamal | NULL |\n| Keiko | NULL |\nWhat does this query return?\n```sql\nSELECT SUM(tip) FROM Shift;\n```",
+    "options": [
+      "3",
+      "0",
+      "An error, because there is nothing to add",
+      "NULL"
+    ],
+    "answer": 3,
+    "explanation": "SUM ignores NULLs, and when no non-NULL value is left it returns NULL, not 0. Wrap it as `COALESCE(SUM(tip), 0)` to show 0."
+  }
+]

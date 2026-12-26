@@ -1,0 +1,156 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Threads waiting for different conditions share one condition variable. A single signal sometimes wakes a thread whose condition is still false, which goes back to sleep, while the thread that could have proceeded stays asleep. What is the usual fix?",
+    "options": [
+      "Protect the shared state with a recursive mutex",
+      "Replace the `while` loop around each wait with an `if`",
+      "Wake all the waiters (broadcast or notify-all) so that each one re-checks its own condition",
+      "Call signal before changing the shared state instead of after"
+    ],
+    "answer": 2,
+    "explanation": "A signal wakes one waiter, and it may be the wrong one. Broadcasting wakes them all; those whose condition is false simply wait again. Giving each condition its own condition variable solves it too."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A bounded buffer of N slots is coded as below, with `empty` = N, `full` = 0 and `mutex` = 1 at the start.\n```c\nvoid producer(void) {\n    wait(&mutex);\n    wait(&empty);\n    add_item();\n    signal(&mutex);\n    signal(&full);\n}\n\nvoid consumer(void) {\n    wait(&full);\n    wait(&mutex);\n    remove_item();\n    signal(&mutex);\n    signal(&empty);\n}\n```\nWhat goes wrong?",
+    "options": [
+      "Two producers can add items at the same moment and corrupt the buffer",
+      "A consumer can remove an item from an empty buffer",
+      "When the buffer is empty, a consumer sleeps on `full` while holding `mutex`, so no producer can ever add an item",
+      "When the buffer is full, a producer sleeps on `empty` while holding `mutex`, so no consumer can ever free a slot"
+    ],
+    "answer": 3,
+    "explanation": "The producer takes `mutex` before it knows there is room. With a full buffer it blocks on `empty` still holding `mutex`; a consumer gets past `full` but blocks on `mutex`, and both wait for ever. The fix is to wait on `empty` first and on `mutex` second, as the consumer does with `full`."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "What does this Python program print?\n```python\nimport threading\n\ntotal = 0\nlock = threading.Lock()\n\ndef add(n):\n    global total\n    for _ in range(n):\n        with lock:\n            total += 1\n\nts = [threading.Thread(target=add, args=(k * 100,)) for k in (1, 2, 3)]\nfor t in ts:\n    t.start()\nfor t in ts:\n    t.join()\nprint(total)\n```",
+    "options": [
+      "300",
+      "100",
+      "600",
+      "A value below 600 that changes from run to run"
+    ],
+    "answer": 2,
+    "explanation": "The three threads add 100, 200 and 300 times, and every increment happens while holding the lock, so none is lost: 100 + 200 + 300 = 600. The joins make sure all three have finished before the print."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Thread A calls signal on a condition variable while no thread is waiting on it; a moment later thread B calls wait on it. Compare this with the same two calls, in the same order, on a semaphore that starts at 0.",
+    "options": [
+      "B blocks on the condition variable, because the signal was lost, but passes the semaphore, which remembered it",
+      "B continues at once in both cases",
+      "B blocks in both cases",
+      "B passes the condition variable, which remembered the signal, but blocks on the semaphore"
+    ],
+    "answer": 0,
+    "explanation": "A condition variable has no memory: a signal with no waiter does nothing. A semaphore signal adds 1 to the counter, so the later wait finds 1 and goes through."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this Python program print?\n```python\nimport threading\n\ns1 = threading.Semaphore(0)\ns2 = threading.Semaphore(0)\n\ndef a():\n    s2.acquire()\n    print(\"A\", end=\"\")\n\ndef b():\n    print(\"B\", end=\"\")\n    s1.release()\n\ndef c():\n    s1.acquire()\n    print(\"C\", end=\"\")\n    s2.release()\n\nts = [threading.Thread(target=f) for f in (a, b, c)]\nfor t in ts:\n    t.start()\nfor t in ts:\n    t.join()\n```",
+    "options": [
+      "It can differ from run to run",
+      "BCA",
+      "ABC",
+      "BAC"
+    ],
+    "answer": 1,
+    "explanation": "Both semaphores start at 0, so `a` blocks on `s2` and `c` blocks on `s1`, whatever order the threads start in. `b` prints B and releases `s1`; `c` then prints C and releases `s2`; only then can `a` print A."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Semaphore S starts at 2; its value never goes below 0, and a blocked wait is completed by the next signal. These calls happen in order: A wait, B wait, C wait, A signal, D wait, B signal, C signal. What is true at the end?",
+    "options": [
+      "S is 1 and no process is blocked",
+      "S is 0 and D is blocked",
+      "S is 2 and no process is blocked",
+      "S is 1 and D is blocked"
+    ],
+    "answer": 0,
+    "explanation": "A and B take S to 0 and C blocks. A's signal lets C through (S stays 0), D blocks, B's signal lets D through, and C's signal finds nobody waiting, so S rises to 1. Check: 2 - 4 waits + 3 signals = 1."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Shared `x` and `y` start at 0. Thread 1 runs `x = 1; print(y)`. Thread 2 runs `y = 1; print(x)`. Every statement is atomic and each thread runs its two statements in order. Which result can never happen?",
+    "options": [
+      "Both threads print 0",
+      "Both threads print 1",
+      "Thread 1 prints 0 and thread 2 prints 1",
+      "Thread 1 prints 1 and thread 2 prints 0"
+    ],
+    "answer": 0,
+    "explanation": "Whichever print runs first, its own thread's assignment has already happened, so the other thread's later print must see 1. For both to print 0, each print would have to come before the other thread's assignment, which contradicts the order inside each thread."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Two threads each run `count = count + 1` three times on a shared `count` that starts at 0. No lock is used, and each update is a separate load, add and store. What is the smallest final value that some interleaving can produce?",
+    "options": [
+      "3",
+      "1",
+      "6",
+      "2"
+    ],
+    "answer": 3,
+    "explanation": "Thread A loads 0; thread B completes two updates; A stores 1; B loads 1 for its last update; A completes its other two updates; B stores 2. A final value of 1 cannot be reached: checking every interleaving gives only the values 2 to 6."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "```java\nstatic Config instance;\n\nstatic Config get() {\n    if (instance == null) {\n        instance = new Config();\n    }\n    return instance;\n}\n```\nTwo threads call `get()` for the first time at the same moment, with no synchronisation. What can happen?",
+    "options": [
+      "Exactly one object is always created, because an assignment is atomic",
+      "The second thread waits until the first has stored the object",
+      "Both see `null`, so two `Config` objects are created and the callers may get different ones",
+      "One of the threads always gets a `NullPointerException`"
+    ],
+    "answer": 2,
+    "explanation": "The null test and the assignment are not one atomic step. Both threads can run the test before either assigns, and then each constructs its own object, which breaks the intent of having a single instance."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Under Mesa semantics, which POSIX threads and Java monitors follow, what is true when a thread waiting on a condition variable is signalled?",
+    "options": [
+      "It is only made ready to run; the condition may be false again by the time it runs, so it re-tests it in a `while` loop",
+      "It is certain to be the next thread to acquire the lock",
+      "It runs at once and the signalling thread is suspended, so a single `if` test is enough",
+      "The signalling thread must give up the lock before it is allowed to call signal"
+    ],
+    "answer": 0,
+    "explanation": "With Mesa (signal-and-continue) semantics the signaller keeps running and the woken thread must compete for the lock again; another thread may get in first and undo the condition. Immediate hand-over to the waiter is Hoare semantics."
+  },
+  {
+    "id": 11,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Many threads call `inc()` on one shared `Counter`.\n```java\nclass Counter {\n    private int n = 0;\n\n    void inc() {\n        synchronized (new Object()) {\n            n++;\n        }\n    }\n}\n```\nIs the update of `n` protected?",
+    "options": [
+      "No: a `synchronized` block has an effect only inside a `static` method",
+      "No: each call locks a brand-new object, so the threads never exclude one another and updates can be lost",
+      "Yes, but only if `n` is also declared `volatile`",
+      "Yes: any `synchronized` block makes the code inside it atomic"
+    ],
+    "answer": 1,
+    "explanation": "Mutual exclusion comes from threads competing for the same lock object. Here every call creates its own object and locks that, so nothing is shared; locking on `this` or on one shared field would protect `n`."
+  }
+]

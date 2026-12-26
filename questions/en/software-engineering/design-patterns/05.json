@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "The caller picks one of several interchangeable ways to price a cart. Which pattern is this?\n```python\nclass Checkout:\n    def __init__(self, pricing):\n        self.pricing = pricing\n\n    def total(self, cart):\n        return self.pricing.price(cart)\n\nCheckout(StudentPricing()).total(cart)\nCheckout(BulkPricing()).total(cart)\n```",
+    "options": [
+      "Strategy",
+      "Observer",
+      "Factory Method",
+      "Template Method"
+    ],
+    "answer": 0,
+    "explanation": "The algorithm lives in a separate object with a common interface, and `Checkout` delegates to whichever one it was given. Template Method would vary the algorithm through subclasses of `Checkout`."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Which pattern best describes `DequeStack` in this Java code?\n```java\ninterface Stack<T> {\n    void push(T x);\n    T pop();\n}\n\nclass DequeStack<T> implements Stack<T> {\n    private final Deque<T> d = new ArrayDeque<>();\n\n    public void push(T x) { d.addFirst(x); }\n    public T pop() { return d.removeFirst(); }\n}\n```",
+    "options": [
+      "Composite",
+      "Adapter",
+      "Decorator",
+      "Proxy"
+    ],
+    "answer": 1,
+    "explanation": "`DequeStack` offers the `Stack` interface that clients want by translating each call to a `Deque`, whose methods have other names. It adds no behaviour and does not keep the wrapped interface, so it is not a decorator or proxy."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Which benefit of Abstract Factory does the last line throw away?\n```java\nKit kit = new DarkKit();\nButton ok = kit.button();\nCheckbox agree = new LightCheckbox();\n```",
+    "options": [
+      "The guarantee that only one `Kit` object exists",
+      "The guarantee that widgets used together come from one family",
+      "The ability to assemble a widget in several steps",
+      "The ability to undo the creation of a widget"
+    ],
+    "answer": 1,
+    "explanation": "Creating every product through one factory keeps the products consistent. Calling `new LightCheckbox()` directly puts a light widget beside a dark one and ties the client to a concrete class."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Which pattern do `__iter__` and `__next__` implement in this Python class?\n```python\nclass Countdown:\n    def __init__(self, start):\n        self.n = start\n\n    def __iter__(self):\n        return self\n\n    def __next__(self):\n        if self.n <= 0:\n            raise StopIteration\n        self.n -= 1\n        return self.n + 1\n```",
+    "options": [
+      "State",
+      "Template Method",
+      "Iterator",
+      "Observer"
+    ],
+    "answer": 2,
+    "explanation": "The object hands out one element per call and signals when there are no more, keeping the position itself. That is Python's protocol for the Iterator pattern."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A graph library stores its edges in a private structure that may change between releases. Callers must be able to walk the nodes breadth-first or depth-first, and several walks may be in progress at once. Which pattern fits?",
+    "options": [
+      "Singleton: one shared cursor guarantees a consistent walk",
+      "Facade: one method returns the private structure for callers to loop over",
+      "Composite: every node is treated as a container of its neighbours",
+      "Iterator: each walk is an object holding its own position"
+    ],
+    "answer": 3,
+    "explanation": "Iterator gives access to the elements one after another without exposing the representation. Because each iterator object carries its own traversal state, different orders and simultaneous walks are possible."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Ama's `ReportService` reads the time by calling `Clock.getInstance().now()` inside its methods, where `Clock` is a singleton. What is the main cost of this for unit tests?",
+    "options": [
+      "A singleton's methods must all be static, and test frameworks cannot call static methods",
+      "The clock is fetched inside the methods, so a test cannot easily supply a fake one",
+      "A singleton cannot implement an interface, so no fake clock class can ever be written",
+      "Every call to `getInstance()` builds a new `Clock`, so the tests run slowly"
+    ],
+    "answer": 1,
+    "explanation": "The service reaches out to a global object by name, so nothing in its constructor or method arguments lets a test swap the clock. Passing the clock in (dependency injection) removes the problem."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "In a Composite design, `add(child)` is declared on the shared `Component` interface so that clients can treat leaves and containers alike. What follows for the `Leaf` class?",
+    "options": [
+      "It no longer needs to implement the component's other operations",
+      "It turns into a container automatically the first time `add` is called",
+      "The compiler rejects it until it stores a list of children",
+      "It still needs an `add` method, which typically throws an error or does nothing"
+    ],
+    "answer": 3,
+    "explanation": "Declaring child management on the common interface gives uniform treatment at the price of safety: a leaf has to accept a call that makes no sense for it, and the mistake cannot be caught at compile time."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "What does this JavaScript print?\n```js\nconst xs = [10, 20, 30];\nconst a = xs[Symbol.iterator]();\nconst b = xs[Symbol.iterator]();\na.next();\na.next();\nxs.push(40);\nconsole.log(a.next().value, b.next().value, [...a].length);\n```",
+    "options": [
+      "`30 10 1`",
+      "`20 10 2`",
+      "`30 10 0`",
+      "`30 30 1`"
+    ],
+    "answer": 0,
+    "explanation": "Each iterator keeps its own position: `a` has passed 10 and 20 and returns 30, while `b` starts at 10. An array iterator reads the array as it is now, so `a` still has the pushed 40 to give, and the spread has 1 element."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Which pattern does `Stock` implement?\n```js\nclass Stock {\n  #listeners = [];\n  subscribe(fn) { this.#listeners.push(fn); }\n  set price(p) {\n    this.#listeners.forEach(fn => fn(p));\n  }\n}\n```",
+    "options": [
+      "Iterator",
+      "Strategy",
+      "Observer",
+      "Command"
+    ],
+    "answer": 2,
+    "explanation": "Interested parties register themselves, and the object calls each of them whenever its price is set. A subject notifying a changeable list of dependents is Observer."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "`Trimmed` can wrap any `LineSource`, including another wrapper such as `Lowercased`. Which pattern is it?\n```java\ninterface LineSource {\n    String next();\n}\n\nclass Trimmed implements LineSource {\n    private final LineSource inner;\n\n    Trimmed(LineSource inner) { this.inner = inner; }\n\n    public String next() { return inner.next().trim(); }\n}\n```",
+    "options": [
+      "Facade",
+      "Composite",
+      "Adapter",
+      "Decorator"
+    ],
+    "answer": 3,
+    "explanation": "The class has the same interface as the object it wraps, forwards the call and adds its own behaviour to the result, and such wrappers can be stacked. An adapter would change the interface; a composite would hold many children."
+  }
+]

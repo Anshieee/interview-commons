@@ -1,0 +1,79 @@
+[
+  {
+    "id": 1,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "A page embeds three YouTube videos and loads slowly. Explain the facade technique to a junior developer.",
+    "explanation": "Each YouTube embed is an iframe that downloads its own player code, often more than half a megabyte of JavaScript, even if the user never presses play. A facade replaces each iframe with a lightweight placeholder: just the video's thumbnail image and a play button drawn with HTML and CSS. Only when the user clicks the placeholder does your script swap it for the real iframe, so the heavy player is loaded for the one video that is actually watched. On a page with three videos this can save well over a megabyte and several seconds of main-thread work on a cheap phone. The small cost is that the first play needs an extra moment to load the player, and the same pattern works for chat widgets and maps."
+  },
+  {
+    "id": 2,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "What is responsive web design, and how is it achieved?",
+    "explanation": "Responsive design means a single website adjusts its layout to look and work well on screens of every size, from phones to large monitors. It is built with fluid layouts using relative units such as percentages, rem and viewport units, flexible tools such as Flexbox and CSS Grid, and media queries that change styles at certain widths. Images are made flexible, for example with a maximum width of 100 percent, and the viewport meta tag tells mobile browsers not to zoom out. Many teams design mobile first, starting with the small screen and adding layout for larger ones. A pitfall is making tap targets too small or hiding important content on mobile."
+  },
+  {
+    "id": 3,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "For a product catalogue site, how would you choose between static site generation and server-side rendering?",
+    "explanation": "Static site generation builds every page into an HTML file at build time, so each request is just a file from the CDN, which is very fast and cheap and survives traffic spikes easily. Server-side rendering builds the HTML on each request, so the page can show live stock, prices and the logged-in user's name, but every request uses server CPU and the page is only as fast as the database. For a catalogue whose prices change a few times a day, static generation with regular rebuilds, or incremental regeneration of just the changed pages, is usually the better choice. If you have hundreds of thousands of products, full rebuilds become slow, and that pushes you towards rendering on demand and caching the result. A common middle path is a static page for the product details and a small client-side request for the stock and price that must be live."
+  },
+  {
+    "id": 4,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "How would you implement a remember me option on a login page securely?",
+    "explanation": "A normal session cookie has no expiry and is deleted when the browser closes, while remember me needs a persistent cookie that survives restarts for, say, thirty days. That cookie should hold a long random token, not the user's password or ID, and the server should store only a hash of the token with the user and an expiry, so a database leak does not give working tokens. When the token is used, issue a fresh session and ideally replace the token, and set the cookie as HttpOnly, Secure and SameSite. The user should be able to see and revoke these devices, and all tokens should be cleared when the password changes. Sensitive actions such as changing the email address should still ask for the password again."
+  },
+  {
+    "id": 5,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Where can a web application store data in the browser, and which is safest for an authentication token?",
+    "explanation": "The main options are cookies, localStorage and sessionStorage. Cookies are sent automatically with every request to the same site and can be marked HttpOnly so JavaScript cannot read them. localStorage keeps data until it is cleared and sessionStorage keeps it only for the life of the tab, but both are readable by any script on the page. That means a token in localStorage can be stolen by an XSS attack, so a token is usually safer in an HttpOnly, Secure cookie with a suitable SameSite setting. Because cookies are sent automatically, you must also protect against CSRF, for example with SameSite or anti-CSRF tokens."
+  },
+  {
+    "id": 6,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "After a user submits a form, pressing refresh shows a confirm resubmission warning and sometimes creates a duplicate record. How do you prevent this?",
+    "explanation": "The page shown after the submit is the direct response to a POST, so refreshing it asks the browser to send the same POST again. The standard fix is the Post Redirect Get pattern: the server handles the POST, saves the record, and replies with a 303 redirect to a normal page, such as the record's detail page. The browser then loads that page with GET, so a refresh only repeats a harmless GET. To guard against double clicks as well, disable the submit button after the first click and, for important actions, send a unique token with the form so the server can ignore a repeat. This makes the operation safe even if the user does something unexpected."
+  },
+  {
+    "id": 7,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "What are the parts of a URL such as https://shop.example.com:8443/items/42?color=red#reviews?",
+    "explanation": "The scheme is https, which says how to connect. The host is shop.example.com, found through DNS, and 8443 is the port; when it is left out, the default is 443 for https and 80 for http. The path /items/42 names the resource on that server, the query string color=red after the question mark passes extra parameters, and the fragment reviews after the hash points to a part of the page. The fragment is never sent to the server; the browser uses it on its own, for example to scroll to a section."
+  },
+  {
+    "id": 8,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "What is the difference between a cookie and a server-side session?",
+    "explanation": "A cookie is a small piece of data the server asks the browser to store and send back with every request to that site. A session keeps the user's data on the server and gives the browser only a session ID, usually stored in a cookie. Sessions are safer for sensitive data because the data never leaves the server. Cookies holding a session ID should be marked HttpOnly and Secure."
+  },
+  {
+    "id": 9,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "What is cross-site request forgery (CSRF), and how do you prevent it?",
+    "explanation": "CSRF tricks a logged-in user's browser into sending an unwanted request to a site, such as a form that changes their password, because the browser automatically attaches the site's cookies. The site cannot tell that the user did not intend the request. Common defences are a secret anti-CSRF token in each form that the server checks, setting cookies with the SameSite attribute, and never using GET requests for actions that change data."
+  },
+  {
+    "id": 10,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is a single-page application, and what are its advantages and drawbacks?",
+    "explanation": "A single-page application loads one HTML page and a JavaScript bundle, and then updates the page in the browser as the user moves around, fetching only data from an API instead of whole new pages. Navigation feels fast and app-like, and the same API can serve a mobile app too. The drawbacks are a heavier first load, a blank page until the JavaScript runs, extra work for search engines, browser history and accessibility, and a risk of memory leaks because the page is never reloaded. Server-side rendering or pre-rendering is often added so the first view arrives as ready HTML. A simple content site, such as a blog, usually does not need to be an SPA."
+  },
+  {
+    "id": 11,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "What is the difference between a web server and an application server?",
+    "explanation": "A web server handles HTTP connections and is very good at serving static files, handling TLS, compressing responses and passing requests on. An application server runs the program's code, the business logic that talks to the database and builds dynamic responses. In a typical setup, a web server sits in front as a reverse proxy: it serves images and scripts itself and forwards other requests to the application server. This split lets each part do what it is best at and lets you run several application processes behind one front door."
+  }
+]

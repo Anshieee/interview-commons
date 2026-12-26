@@ -1,0 +1,65 @@
+[
+  {
+    "id": 1,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "A multithreaded Java service sometimes stops responding completely, with CPU near zero. How would you diagnose it?",
+    "explanation": "A hang with idle CPU suggests threads are all waiting, most often a deadlock or every worker blocked on something slow like a database or a remote call with no timeout. I would take a thread dump with jstack or kill -3 while it is stuck, ideally two or three a few seconds apart. The JVM reports deadlocks directly, showing which thread holds which lock and waits for which. If there is no deadlock, I would look for many threads in the same waiting state, for example all waiting to get a connection from a pool that is exhausted. The fixes are acquiring locks in a fixed order, adding timeouts to every network call, and sizing pools so they cannot all be held by stuck work."
+  },
+  {
+    "id": 2,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Your server starts a new thread for every request. It works in testing, but under heavy load it fails with errors like 'unable to create native thread' and becomes very slow before that. Why, and what design would you choose?",
+    "explanation": "Every operating system thread needs its own stack, often reserving around one megabyte, plus kernel structures, so ten thousand threads take a lot of memory and can hit the per-process or per-user thread limit. Long before that, the scheduler spends more and more time switching between thousands of threads, and creating and destroying a thread for each short request is itself costly. The usual fix is a fixed-size thread pool with a bounded queue, so the number of threads stays near what the machine can actually run and extra requests wait or are rejected. For many slow, mostly idle connections, an event loop with non-blocking I/O, or lightweight virtual threads, handles far more connections with few kernel threads. The cost of a pool is that requests can queue, so you must set the queue size and a timeout deliberately."
+  },
+  {
+    "id": 3,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "What is a barrier in thread synchronisation, and where is it used?",
+    "explanation": "A barrier is a synchronisation point that a fixed number of threads must all reach before any of them may continue. Each thread calls wait on the barrier when it finishes its part of a phase, and the last one to arrive releases all of them. It is common in parallel numeric work, for example a simulation where each thread updates one part of a grid and every thread needs all neighbours' results from step k before computing step k plus one. Java's CyclicBarrier and pthread_barrier_t are typical implementations, and a cyclic barrier can be reused for every phase. The cost is that all threads wait for the slowest one, so uneven work splitting directly turns into idle time."
+  },
+  {
+    "id": 4,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is the difference between user-level threads and kernel-level threads?",
+    "explanation": "User-level threads are created and scheduled by a library inside the process, and the kernel sees only one process. Switching between them is very fast because no system call is needed, but if one thread makes a blocking system call the whole process blocks, and they cannot run on several cores at once. Kernel-level threads are known to and scheduled by the kernel, so one can block while others keep running, and they can run truly in parallel on multiple cores. The cost is that creating and switching kernel threads needs the kernel, which is slower. Most mainstream operating systems give each application thread its own kernel thread."
+  },
+  {
+    "id": 5,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Why is a context switch between two threads of the same process cheaper than a switch between two processes?",
+    "explanation": "Threads of the same process share one address space, so switching between them only means saving and restoring registers, the stack pointer and the program counter. Switching to another process also means changing the page table base register, which on many CPUs invalidates TLB entries, unless the hardware tags them with address space identifiers. After a process switch the new process also finds the caches full of the other process's data, so it suffers many misses for a while. These indirect costs are often larger than the switch itself. This is one reason why a server using threads or an event loop can handle more concurrent work than one using a process per request."
+  },
+  {
+    "id": 6,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "Compare kernel-level threads with user-level (green) threads. What does each give you and what does each cost?",
+    "explanation": "Kernel-level threads are known to the operating system, so it can schedule them on different cores and, when one blocks on I/O, run another thread of the same process. Creating and switching them needs the kernel, so each switch needs a trip into the kernel and each thread usually reserves a stack of a megabyte or more of address space. User-level threads are managed by a library or runtime inside the process, so creating and switching them is very cheap and you can have hundreds of thousands. The classic drawback is that the kernel sees only one thread, so one blocking system call stalls them all and they cannot use several cores. Modern runtimes such as Go and Java virtual threads use an M to N model, running many user threads on a few kernel threads and turning blocking calls into non-blocking ones, to get both benefits."
+  },
+  {
+    "id": 7,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "What is a thread pool, and why would you use one?",
+    "explanation": "A thread pool is a fixed or bounded set of worker threads created once and reused to run many small tasks taken from a queue. It avoids the cost of creating and destroying a thread for every task, which matters when a server handles thousands of short requests. It also limits how many threads exist at once, so a burst of requests cannot exhaust memory or make the CPU spend all its time switching. The size is a trade-off: for CPU-heavy tasks about one thread per core is enough, while tasks that wait on I/O can use more threads."
+  },
+  {
+    "id": 8,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What happens to the other threads if one thread of a process crashes, for example with a segmentation fault?",
+    "explanation": "Usually the whole process is terminated, taking all its threads with it. Threads share one address space, so the operating system cannot tell whether the bad memory access has corrupted data that the other threads rely on, and the default action of the fatal signal raised by a segmentation fault is to terminate the whole process. This is a key trade-off between threads and processes: processes isolate failures, so a crash in one does not damage another. That is why some browsers and servers put each tab or worker in a separate process, accepting the extra memory cost for better robustness."
+  },
+  {
+    "id": 9,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "For a server that holds 50,000 mostly idle WebSocket connections, would you use a thread per connection or an event loop, and why?",
+    "explanation": "With a thread per connection, each thread reserves stack memory, often around 1 MB of address space, and the operating system must schedule all of them, so 50,000 threads waste a lot of memory and context-switching time while they mostly sit waiting. The code is simple to write, because each thread reads and writes as if it were alone. An event loop uses one or a few threads with the operating system's readiness notification, such as epoll, and handles a connection only when data arrives, so idle connections cost only a few kilobytes each. The cost is that no handler may block or do heavy CPU work, since that freezes every connection on that loop, so slow work must go to a separate thread pool. For many idle connections the event loop is the clear choice, and a thread per connection suits fewer, busier connections."
+  }
+]

@@ -1,0 +1,128 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A device that has just been switched on has no IP address and does not know any server's address, so it broadcasts a request for its network settings. Why must this exchange use UDP rather than TCP?",
+    "options": [
+      "TCP needs a connection between two known addresses, while a connectionless datagram can be broadcast to whoever is listening",
+      "TCP headers are too large to fit in a broadcast frame",
+      "TCP may not be used between hosts on the same local network",
+      "UDP guarantees that a broadcast reaches every host, and TCP does not"
+    ],
+    "answer": 0,
+    "explanation": "A TCP handshake runs between two specific endpoints, and here neither address is known yet. UDP needs no connection, so a single datagram can be broadcast and any server may answer."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A TCP Reno sender has a congestion window of 40 MSS when three duplicate ACKs arrive. It retransmits the missing segment and the loss is repaired. Ignoring the temporary inflation during fast recovery, with which window does it resume congestion avoidance?",
+    "options": [
+      "20 MSS",
+      "40 MSS",
+      "37 MSS",
+      "1 MSS"
+    ],
+    "answer": 0,
+    "explanation": "Reno halves the window on three duplicate ACKs: the threshold becomes 40 / 2 = 20 MSS and congestion avoidance continues from there, with no return to slow start."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "In a SYN flood an attacker sends a stream of SYN segments from forged addresses and never completes the handshakes. Which resource of the server does this use up?",
+    "options": [
+      "The server's advertised receive window",
+      "The well-known port that the service listens on",
+      "The range of sequence numbers the server may use",
+      "The queue of half-open connections waiting for the final ACK"
+    ],
+    "answer": 3,
+    "explanation": "Each SYN makes the server record a half-open connection and wait for an ACK that never comes. When that queue is full, real clients' SYNs are turned away."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A receiver has taken in every byte up to 4,999. Five more 100-byte segments are sent, starting at 5,000, 5,100, 5,200, 5,300 and 5,400. The one starting at 5,100 goes missing and the receiver stores the three after it. The missing segment is then retransmitted and arrives. Which acknowledgement number goes back now?",
+    "options": [
+      "5,500",
+      "5,200",
+      "5,100",
+      "5,400"
+    ],
+    "answer": 0,
+    "explanation": "The retransmission fills the only hole, so the receiver now holds everything up to byte 5,499 and acknowledges with the next byte expected, 5,500."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A client needs one small answer from a server, and the round-trip time is 30 ms. With UDP it simply sends the query. With a new TCP connection it must exchange SYN and SYN-ACK first, and it sends the query together with its final handshake ACK. Ignoring processing time, how long until the answer arrives in each case?",
+    "options": [
+      "60 ms with UDP, 60 ms with TCP",
+      "30 ms with UDP, 60 ms with TCP",
+      "30 ms with UDP, 120 ms with TCP",
+      "30 ms with UDP, 90 ms with TCP"
+    ],
+    "answer": 1,
+    "explanation": "UDP needs one round trip: query out, answer back, 30 ms. TCP spends one round trip on SYN and SYN-ACK and a second on the query and answer: 60 ms."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A TCP sender starts with a congestion window of 1 MSS and a slow-start threshold of 8 MSS. It doubles the window each round trip while the window is below the threshold and adds 1 MSS per round trip from then on. With no loss, what is the window after 6 round trips?",
+    "options": [
+      "64 MSS",
+      "12 MSS",
+      "11 MSS",
+      "14 MSS"
+    ],
+    "answer": 2,
+    "explanation": "Three round trips of slow start give 2, 4, 8. The window has reached the threshold, so the next three add 1 MSS each: 9, 10, 11."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "During the handshake a receiver announced a window scale shift of 6. Later it sends a segment whose 16-bit Window field holds 2,000. How large is the window it is really advertising?",
+    "options": [
+      "12,000 bytes",
+      "32,000 bytes",
+      "128,000 bytes",
+      "2,006 bytes"
+    ],
+    "answer": 2,
+    "explanation": "The field is shifted left by the scale: 2,000 × 64 = 128,000 bytes. Scaling is how TCP advertises windows above 65,535 bytes."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A TCP Tahoe sender and a TCP Reno sender each have a congestion window of 32 MSS when three duplicate ACKs arrive. Which window does each use once the lost segment has been dealt with?",
+    "options": [
+      "Both 16 MSS",
+      "Tahoe 16 MSS, Reno 1 MSS",
+      "Tahoe 1 MSS, Reno 16 MSS",
+      "Both 1 MSS"
+    ],
+    "answer": 2,
+    "explanation": "Tahoe treats every loss like a timeout and restarts slow start from 1 MSS. Reno uses fast recovery and carries on from half the old window, 16 MSS."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A sender transmits six equal TCP segments in a row. The second is lost in the network and the other five arrive in the order sent. The receiver sends an ACK at once for every segment that arrives. How many duplicate ACKs reach the sender?",
+    "options": [
+      "5",
+      "1",
+      "3",
+      "4"
+    ],
+    "answer": 3,
+    "explanation": "The ACK for the first segment is new. The third, fourth, fifth and sixth segments each arrive out of order and each triggers a repeat of that same ACK: 4 duplicates."
+  }
+]

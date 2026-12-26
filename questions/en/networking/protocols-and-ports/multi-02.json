@@ -1,0 +1,181 @@
+[
+  {
+    "id": 1,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "A server's operating system holds thousands of TCP connections at once. Which of these values, taken together, tell one connection from every other?",
+    "options": [
+      "Destination port",
+      "Initial sequence number",
+      "Source port",
+      "Destination IP address",
+      "Source MAC address",
+      "Source IP address"
+    ],
+    "answer": [
+      0,
+      2,
+      3,
+      5
+    ],
+    "explanation": "A TCP connection is named by its two endpoints: source address and port, destination address and port. Sequence numbers are state inside the connection, and MAC addresses change at every hop."
+  },
+  {
+    "id": 2,
+    "kind": "multi",
+    "difficulty": 3,
+    "text": "Amara sends an email from her mail app to Kenji, whose mailbox is with a different provider. Which statements about the journey are true?",
+    "options": [
+      "Amara's app hands the message to her provider's server with SMTP",
+      "Kenji's app can collect the message with IMAP or POP3",
+      "Kenji's app collects the message with SNMP",
+      "The two providers' servers pass the message between them with SMTP",
+      "Her provider's server finds Kenji's mail server by asking DNS for an MX record",
+      "The two providers' servers pass the message between them with IMAP"
+    ],
+    "answer": [
+      0,
+      1,
+      3,
+      4
+    ],
+    "explanation": "SMTP carries mail from the sender's app to its server and from server to server, with the MX record naming the receiving server. IMAP and POP3 are only for a client reading its own mailbox, and SNMP has nothing to do with mail."
+  },
+  {
+    "id": 3,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "A firewall in front of a mail server lets in TCP ports 25, 110 and 143 and nothing else. Which of these services, on their default ports, can outside clients still reach?",
+    "options": [
+      "IMAP over TLS",
+      "SSH",
+      "HTTPS",
+      "SMTP",
+      "POP3 without TLS",
+      "IMAP without TLS"
+    ],
+    "answer": [
+      3,
+      4,
+      5
+    ],
+    "explanation": "Ports 25, 110 and 143 are SMTP, POP3 and IMAP. HTTPS needs 443, SSH needs 22 and IMAP over TLS needs 993, all of which are blocked."
+  },
+  {
+    "id": 4,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "Which statements about ICMP are true?",
+    "options": [
+      "The ping tool uses its Echo Request and Echo Reply messages",
+      "Traceroute relies on its Time Exceeded messages",
+      "It listens on port 7",
+      "It sends an error message again if the first copy is lost",
+      "Its messages are carried directly inside IP packets, with no TCP or UDP header"
+    ],
+    "answer": [
+      0,
+      1,
+      4
+    ],
+    "explanation": "ICMP rides straight on IP and has no port numbers at all. Ping uses Echo Request and Echo Reply, traceroute uses Time Exceeded, and ICMP itself gives no delivery guarantee."
+  },
+  {
+    "id": 5,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "Which statements about FTP are true?",
+    "options": [
+      "It uses one connection for commands and a separate one for file data",
+      "It runs over UDP",
+      "It encrypts the user name and password by default",
+      "The client opens the command connection to TCP port 21 on the server",
+      "In passive mode the client opens the data connection as well"
+    ],
+    "answer": [
+      0,
+      3,
+      4
+    ],
+    "explanation": "FTP keeps a command connection to port 21 and opens another TCP connection for each transfer; in passive mode the client opens that one too. It is TCP only and sends logins as plain text."
+  },
+  {
+    "id": 6,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "Which of these DNS record types hold an IP address as their data?",
+    "options": [
+      "TXT",
+      "A",
+      "MX",
+      "CNAME",
+      "AAAA",
+      "NS"
+    ],
+    "answer": [
+      1,
+      4
+    ],
+    "explanation": "An A record holds an IPv4 address and an AAAA record an IPv6 address. MX, CNAME and NS records hold host names, and a TXT record holds free text."
+  },
+  {
+    "id": 7,
+    "kind": "multi",
+    "difficulty": 3,
+    "text": "A laptop is switched on with nothing configured or cached and joins an IPv4 Ethernet LAN. The user then opens the address https://www.example.com/ in a browser. Which of these protocols does the laptop use before the page's first HTTP request can be sent?",
+    "options": [
+      "DHCP",
+      "ARP",
+      "SNMP",
+      "TLS",
+      "SMTP",
+      "DNS"
+    ],
+    "answer": [
+      0,
+      1,
+      3,
+      5
+    ],
+    "explanation": "DHCP gives the laptop its address, gateway and DNS server; ARP finds the MAC address it must send frames to; DNS turns the name into an address; and after the TCP handshake TLS sets up the encrypted channel that carries the request. SMTP is for mail and SNMP for device management."
+  },
+  {
+    "id": 8,
+    "kind": "multi",
+    "difficulty": 1,
+    "text": "Which of these protocols can a mail app use to fetch messages from the mailbox kept on its server?",
+    "options": [
+      "NTP",
+      "SNMP",
+      "POP3",
+      "IMAP",
+      "SMTP"
+    ],
+    "answer": [
+      2,
+      3
+    ],
+    "explanation": "POP3 and IMAP are the two mailbox-access protocols. SMTP only sends and relays mail, SNMP manages network devices and NTP sets clocks."
+  },
+  {
+    "id": 9,
+    "kind": "multi",
+    "difficulty": 1,
+    "text": "Which of these application protocols normally run over TCP?",
+    "options": [
+      "TFTP",
+      "SNMP",
+      "FTP",
+      "HTTP/1.1",
+      "SMTP",
+      "SSH"
+    ],
+    "answer": [
+      2,
+      3,
+      4,
+      5
+    ],
+    "explanation": "SMTP, SSH, FTP and HTTP/1.1 all need TCP's reliable byte stream. TFTP (port 69) and SNMP (port 161) send their messages over UDP."
+  }
+]

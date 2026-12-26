@@ -1,0 +1,79 @@
+[
+  {
+    "id": 1,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "A compiler project uses the Visitor pattern over its syntax tree, but new node types are added every week and each addition breaks a dozen visitor classes. What does this tell you, and what would you choose instead?",
+    "explanation": "Visitor makes it cheap to add new operations but expensive to add new types, because every visitor must gain a method for each new node. This team is changing in the other direction, adding types often while the set of operations stays fairly stable, so the pattern is fighting them. One option is to put the operations as methods on the node classes themselves, so a new node brings its own behaviour in one file. In a modern language, sealed types with pattern matching are another option, and the compiler then points out every place that does not handle the new case. This trade-off between adding types and adding operations is often called the expression problem, and the right choice depends on which of the two changes more often."
+  },
+  {
+    "id": 2,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "In a permission system, groups can contain users and other groups using the Composite pattern. After an admin made two groups contain each other, permission checks hang. How do you fix and prevent this?",
+    "explanation": "The Composite pattern assumes a tree, but the data now has a cycle, so the recursive check goes from one group to the other forever, or until the stack overflows. To fix the check right away, the traversal should keep a set of groups already visited and skip any group it has seen, which also avoids repeated work when a group appears in two places. To prevent it, adding a member group should first check whether the group being added already contains the target, directly or indirectly, and reject the change if so. If membership is deep and checked often, I would also cache the expanded permission set per user and rebuild it when membership changes. The lesson is that whenever users can link nodes freely, you must defend the tree shape the pattern relies on."
+  },
+  {
+    "id": 3,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "For an application form that moves through Draft, Submitted, Verified, Approved and Rejected, would you use the State pattern with a class per state or a transition table? Compare them.",
+    "explanation": "The State pattern puts each state's behaviour in its own class, which fits well when states behave very differently, for example Draft allows editing fields while Approved allows printing an admit card. A transition table, such as a map from current state and event to next state, keeps all the allowed moves in one place where they can be read, drawn as a diagram, or even loaded from configuration. The table is easier when the states mostly differ in which transitions are allowed rather than in behaviour. Its weakness is that per-state logic ends up as conditions elsewhere, while the State pattern spreads the transition rules across many classes. I choose a table for simple workflows and State classes when each state carries real behaviour."
+  },
+  {
+    "id": 4,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is the Null Object pattern?",
+    "explanation": "The Null Object pattern replaces a null reference with a real object that implements the expected interface but does nothing, or returns a neutral value. Callers can then call methods on it without checking for null every time, which removes repeated if-not-null checks and many null pointer bugs. For example, instead of returning null when no logger is configured, a method can return a NoOpLogger whose log method does nothing, or a Guest user object with no permissions instead of a null user. The pitfall is that it can hide a genuine error: if a missing object really indicates a problem, it is better to fail loudly than to silently do nothing."
+  },
+  {
+    "id": 5,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Would you write one generic Repository<T> with methods like findById and save for every entity, or a specific repository per entity such as StudentRepository? What does each cost?",
+    "explanation": "A generic repository removes repeated code, because saving and loading by id look the same for every table. Its weakness is that it says nothing about the domain, and it often grows a general query method that lets callers build any query, which spreads database logic everywhere. A specific repository exposes only meaningful operations, such as findStudentsWithPendingFees, which documents how the data is really used and keeps queries in one place. The cost is more classes and some duplicated boilerplate. A common compromise is to implement the specific repositories on top of a generic base class internally, while callers only see the narrow, named interface."
+  },
+  {
+    "id": 6,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is the Builder pattern, and when is it better than a constructor?",
+    "explanation": "The Builder pattern constructs a complex object step by step through a separate builder object, ending with a build call that returns the finished object. It is useful when a class has many parameters, especially optional ones, which would otherwise need a constructor with a long, error-prone argument list or many overloaded constructors. With a builder, setter calls such as setName and setPhone read clearly, can be given in any order and are followed by a final build call. The build method is also a good place to validate everything at once and to return an immutable object. For a class with two or three required fields, a plain constructor is simpler and a builder is overkill."
+  },
+  {
+    "id": 7,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "For an immutable Money or Address value object, would you create modified versions with a separate builder or with 'with' methods such as withDistrict? Compare the two.",
+    "explanation": "A 'with' method returns a new object that is a copy of the current one with one field changed, for example address.withDistrict('Thornton'), and the original stays untouched. This reads naturally when you change one or two fields of an existing value, and it needs no extra class. A builder is better when you create the object from scratch with many fields, some optional, because it collects everything and validates once in build(). Chaining many 'with' calls creates a temporary object at each step and may check invariants on half-finished states, which can fail when two fields must change together. So I use 'with' methods for small tweaks of an existing value, and a builder for constructing a complex value in one go."
+  },
+  {
+    "id": 8,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "In the Observer pattern, should the subject push the changed data to listeners or just tell them something changed and let them pull what they need?",
+    "explanation": "In the push model, the event carries the data, for example 'price changed from 500 to 450 for product 12', so listeners need nothing else and do not depend on the subject's methods. The cost is that the subject must guess what every listener wants, and the event type grows or changes as listeners are added. In the pull model, the event only says 'product 12 changed' and each listener queries the subject for the parts it needs. That keeps events small and stable but couples listeners to the subject's interface and can cause many extra reads, or a listener may read a newer value than the one that triggered it. I prefer push for events that cross module or network boundaries, and pull inside one small component where the extra reads are cheap."
+  },
+  {
+    "id": 9,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "In the Composite pattern, where should methods like addChild and removeChild be declared, and what is the trade-off?",
+    "explanation": "If you declare them in the common Component interface, you get transparency: client code can treat leaves and composites exactly the same way, which is the main point of the pattern. The cost is safety, because a leaf such as a single file must then either ignore addChild or throw an error, and calling it on a leaf is only caught at runtime. If you declare them only in the Composite class, the compiler prevents adding children to a leaf, but clients must check the type before adding children, which weakens the uniform treatment. Many libraries choose transparency for operations like render or size and safety for child management. The choice depends on whether clients mostly read the tree or mostly build it."
+  },
+  {
+    "id": 10,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is the State pattern, and why use it instead of a large switch statement?",
+    "explanation": "The State pattern lets an object change its behaviour when its internal state changes by delegating to a separate state object for each state. Each state class implements the same interface and decides what each action does in that state, and which state comes next. Without it, every method of the object contains a switch over the current state, and adding a new state means editing all those switches. For example, an order with states Placed, Paid, Shipped and Cancelled can have a cancel action that refunds in Paid but is refused in Shipped, each rule living in its own class. For an object with only two or three simple states, a switch or a small transition table is often clearer."
+  },
+  {
+    "id": 11,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "Compare the Observer and Mediator patterns. When is a Mediator the better choice?",
+    "explanation": "With Observer, one subject broadcasts changes and any number of listeners react, but the subject does not know what they do, which is great for one-to-many updates. With Mediator, many objects that would otherwise talk to each other send everything through one central object that contains the coordination rules. A Mediator is better when the interactions are many-to-many and the rules involve several objects at once, such as a booking screen where choosing a date changes available rooms, price and the confirm button. Putting that logic in a mediator makes it visible in one place instead of scattered across event handlers. The risk is that the mediator itself grows into a large class that knows too much, so it should coordinate only, not hold business logic."
+  }
+]

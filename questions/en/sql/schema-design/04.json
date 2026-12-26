@@ -1,0 +1,128 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Consider this table and statement.\n```sql\nCREATE TABLE Basket (\n  item VARCHAR(20),\n  qty INTEGER DEFAULT 1\n);\nINSERT INTO Basket (item, qty) VALUES ('pen', NULL);\n```\nWhat is stored in `qty` for the pen row?",
+    "options": [
+      "Nothing: the insert is rejected",
+      "1",
+      "0",
+      "NULL"
+    ],
+    "answer": 3,
+    "explanation": "A DEFAULT is used only when the INSERT leaves the column out. Here NULL is given explicitly and the column allows it, so NULL is stored."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Each statement below runs by itself.\n```sql\nCREATE TABLE Offer (\n  id INTEGER PRIMARY KEY,\n  discount INTEGER CHECK (discount BETWEEN 0 AND 50)\n);\nINSERT INTO Offer VALUES (1, 50);\nINSERT INTO Offer VALUES (2, NULL);\nINSERT INTO Offer VALUES (3, 51);\nINSERT INTO Offer VALUES (4, 0);\n```\nHow many rows does Offer hold at the end?",
+    "options": [
+      "4",
+      "1",
+      "2",
+      "3"
+    ],
+    "answer": 3,
+    "explanation": "A CHECK rejects a row only when its condition is false. 50 and 0 pass, 51 is false and is rejected, and NULL makes the condition unknown, not false, so that row is kept: 3 rows."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Tag and Article are linked through Article_Tag(article_id, tag_id). Article 1 carries 3 tags, article 2 carries 2 tags, article 3 carries none, and one tag is shared by articles 1 and 2. How many rows does Article_Tag hold?",
+    "options": [
+      "3",
+      "6",
+      "5",
+      "4"
+    ],
+    "answer": 2,
+    "explanation": "The junction table has one row per article-tag pair: $3 + 2 + 0 = 5$. The shared tag saves a row in Tag, not in Article_Tag."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Two people registered on a site with the same email address, and password resets now reach the wrong person. Which constraint on User.email stops a second such row?",
+    "options": [
+      "NOT NULL",
+      "CHECK",
+      "UNIQUE",
+      "DEFAULT"
+    ],
+    "answer": 2,
+    "explanation": "UNIQUE rejects a row whose email already exists in the table. NOT NULL only forces a value to be given, a CHECK sees only the row being saved, and DEFAULT only supplies a missing value."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A product was saved with a price of -5. Which constraint on Product.price rejects such a row?",
+    "options": [
+      "`DEFAULT 0`",
+      "`UNIQUE (price)`",
+      "`NOT NULL`",
+      "`CHECK (price >= 0)`"
+    ],
+    "answer": 3,
+    "explanation": "A CHECK constraint tests a condition on the row being saved and rejects the row when it is false. -5 is a value, so NOT NULL accepts it, and DEFAULT applies only when no value is given."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Consider this schema.\n```sql\nCREATE TABLE Person (\n  id INTEGER PRIMARY KEY,\n  name VARCHAR(60)\n);\nCREATE TABLE Passport (\n  passport_no VARCHAR(12) PRIMARY KEY,\n  person_id INTEGER NOT NULL UNIQUE REFERENCES Person (id)\n);\n```\nWhat relationship between Person and Passport does it allow?",
+    "options": [
+      "Each person has at most one passport, and each passport belongs to exactly one person",
+      "People and passports are linked many-to-many",
+      "Each person has exactly one passport, and a passport may be shared by many people",
+      "Each person may have many passports, and each passport belongs to exactly one person"
+    ],
+    "answer": 0,
+    "explanation": "NOT NULL with the foreign key gives every passport exactly one person, and UNIQUE stops a person appearing on two passports. Nothing forces a person to have a passport, so it is one-to-one and optional on the passport side."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A design has three entities. Author and Book are many-to-many. Publisher and Book are one-to-many: each book has one publisher. What is the smallest number of tables a normalised relational design needs?",
+    "options": [
+      "3",
+      "4",
+      "6",
+      "5"
+    ],
+    "answer": 1,
+    "explanation": "Author, Book and Publisher each get a table, and the many-to-many link needs a junction table: 4. The one-to-many link is just a publisher_id column in Book."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Staff(staff_id, name) is split so that rarely read medical details sit in Staff_Medical, with at most one row per staff member. Which key design for Staff_Medical enforces that?",
+    "options": [
+      "A new `medical_id` primary key, with `staff_id` as a plain foreign key",
+      "`staff_id` as its primary key and also a foreign key to Staff",
+      "(staff_id, blood_group) as a composite primary key",
+      "No primary key, and `staff_id` as a foreign key"
+    ],
+    "answer": 1,
+    "explanation": "As primary key, staff_id cannot repeat, so a staff member gets one detail row at most; as foreign key it must match a Staff row. The other designs accept a second row for the same staff_id."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Every employee reports to one manager, and a manager is also an employee. Which design records this with no repeated data?",
+    "options": [
+      "A `manager_id` column in Employee that is a foreign key to Employee's own primary key",
+      "A junction table with one row for every pair of employees",
+      "A separate Manager table that copies each manager's name and salary from Employee",
+      "A `manager_name` text column in Employee"
+    ],
+    "answer": 0,
+    "explanation": "A table may refer to itself: manager_id holds the emp_id of another Employee row. Copying managers into a second table or storing names as text repeats data that can drift apart."
+  }
+]

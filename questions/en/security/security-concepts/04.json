@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A home router leaves the factory with the administrator login `admin` / `admin` on every unit. Which change by the maker is the secure default?",
+    "options": [
+      "A different random password on each unit, or a forced choice of password at first setup",
+      "A printed note in the box advising buyers to change the password one day",
+      "The same login on every unit, with a stronger word such as the model name",
+      "The same login on every unit, with the admin page moved to another port"
+    ],
+    "answer": 0,
+    "explanation": "A login shared by every unit is public knowledge, and many owners never change it. Making each device's password unique, or forcing a change before first use, removes the weakness without relying on the owner."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "To keep a customer database confidential, a team encrypts it and stores the only copy of the key on one USB stick in a desk drawer. Which security property has this choice put at risk?",
+    "options": [
+      "Non-repudiation, because a USB stick is not able to hold a signature",
+      "Integrity, because encryption changes the values that are stored on disk",
+      "Availability, because losing or damaging the stick makes the data unreadable for good",
+      "Confidentiality, because encrypted data is easier to copy than plain data"
+    ],
+    "answer": 2,
+    "explanation": "Encryption ties access to the key, so a single copy of the key is a single point of failure: if it is lost, the owners are locked out of their own data. Keys need protected backups as well as secrecy."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A data-flow diagram shows a phone app sending requests to an API server, which reads and writes a database in the same private network. Where is the trust boundary at which the team must treat everything that arrives as untrusted?",
+    "options": [
+      "Between the API server and its database",
+      "Between two screens inside the phone app",
+      "Nowhere, since one team wrote both the app and the server",
+      "Between the phone app and the API server"
+    ],
+    "answer": 3,
+    "explanation": "The phone is in the user's hands, so anything it sends can be altered or produced by another program entirely; the server must check every request itself. The database sits behind the server in a zone the team controls."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "To open a parcel locker, a customer types a six-digit one-time code on its keypad; the locker asks a server over the mobile network whether the code is right. The team adds TLS with certificate checking to the link between locker and server. Which threat does that change leave untouched?",
+    "options": [
+      "Someone running a fake server that tells the locker every code is right",
+      "Someone at the keypad trying one code after another until a door opens",
+      "Someone altering the server's 'wrong code' reply into 'open' on its way to the locker",
+      "Someone listening to the link to learn which codes are valid"
+    ],
+    "answer": 1,
+    "explanation": "TLS with certificate checking keeps the link private, unaltered and tied to the real server, which answers eavesdropping, altered replies and a fake server. Guessing at the keypad uses the system exactly as designed, so it needs a different control, such as a limit on wrong attempts."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A web server process runs as the operating system's administrator. An attacker exploits a bug in it and can now run commands with the process's rights. What would running the process under a dedicated low-privilege account have changed?",
+    "options": [
+      "The web server would have refused all requests from unknown addresses",
+      "The bug would not have existed, because low-privilege code has fewer bugs",
+      "The attacker would hold only that account's limited rights, not control of the whole machine",
+      "The attacker's commands would have been encrypted and unreadable"
+    ],
+    "answer": 2,
+    "explanation": "Code that is taken over acts with the rights of the account it runs under. A low-privilege account does not remove the bug, but it limits what a successful attack can touch."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "STRIDE is a list of threat categories used in threat modelling. Which category does the letter R stand for?",
+    "options": [
+      "Replay",
+      "Reconnaissance",
+      "Ransomware",
+      "Repudiation"
+    ],
+    "answer": 3,
+    "explanation": "STRIDE is Spoofing, Tampering, Repudiation, Information disclosure, Denial of service and Elevation of privilege. Repudiation is a user denying an action when the system cannot prove otherwise."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Once an incident has been detected and confirmed, in which order does a response team normally work?",
+    "options": [
+      "Review lessons learned, contain, recover, eradicate",
+      "Eradicate, recover, contain, review lessons learned",
+      "Recover, contain, review lessons learned, eradicate",
+      "Contain, eradicate, recover, review lessons learned"
+    ],
+    "answer": 3,
+    "explanation": "First stop the damage spreading (contain), then remove the cause (eradicate), then bring systems back into service (recover), and finally study what happened in order to improve."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Farid moved from finance to marketing two years ago. He can still open the payroll system, which he no longer needs. What is this build-up of old access called, and which routine control catches it?",
+    "options": [
+      "Privilege creep; regular reviews of who has access to what",
+      "Privilege escalation; a stronger password policy",
+      "Privilege creep; a faster network connection",
+      "Privilege escalation; full-disk encryption"
+    ],
+    "answer": 0,
+    "explanation": "Rights collected across job changes and never removed are privilege creep. Periodic access reviews, and removing old rights when someone changes role, bring access back to what the present job needs."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Chidi means to send a spreadsheet of staff salaries to the payroll manager, but picks the wrong address and sends it to a mailing list of 300 colleagues. The file itself is unchanged and still on the server. Which security property has been broken?",
+    "options": [
+      "Authentication",
+      "Integrity",
+      "Confidentiality",
+      "Availability"
+    ],
+    "answer": 2,
+    "explanation": "People who were not meant to see the data have seen it, which is a loss of confidentiality. Nothing was altered or made unreachable."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A response team finds an attacker's backdoor on one of twelve servers. An engineer wants to delete it at once. The lead first has the other eleven servers and the accounts in use checked, and then removes all the attacker's access in one go. What is the reason for this order?",
+    "options": [
+      "Deleting a single file on one server corrupts the disks of the other servers in the same group",
+      "Removing one foothold alone warns the attacker, who may still hold others and use them to hide or to do damage",
+      "A backdoor may only be removed once it has been in place for thirty days, so that it can be studied",
+      "In incident response, eradication always comes before detection, so the checks had to wait"
+    ],
+    "answer": 1,
+    "explanation": "Until the full extent is known, a partial clean-up tips off the attacker while leaving other ways in. Finding every foothold first, then cutting them all together, gives the best chance that the attacker is really out."
+  }
+]

@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "What does this program print?\n```cpp\n#include <iostream>\n\nstruct Banner {\n    virtual void hang(int copies = 1) { std::cout << \"B\" << copies; }\n};\n\nstruct Poster : Banner {\n    void hang(int copies = 2) override { std::cout << \"P\" << copies; }\n};\n\nint main() {\n    Poster poster;\n    Banner* wall = &poster;\n    wall->hang();\n    poster.hang();\n}\n```",
+    "options": [
+      "`B1P2`",
+      "`P1P2`",
+      "`P1P1`",
+      "`P2P2`"
+    ],
+    "answer": 1,
+    "explanation": "Which function body runs is decided at run time from the object's real type, so both calls run `Poster::hang`. The default argument is filled in at compile time from the type the call is written against: `Banner` gives 1 through the pointer, `Poster` gives 2."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this program print?\n```cpp\n#include <iostream>\n\nvoid swapA(int* a, int* b) { int* spare = a; a = b; b = spare; }\nvoid swapB(int& a, int& b) { int spare = a; a = b; b = spare; }\n\nint main() {\n    int east = 3, west = 8;\n    swapA(&east, &west);\n    std::cout << east << west;\n    swapB(east, west);\n    std::cout << east << west;\n}\n```",
+    "options": [
+      "`3838`",
+      "`8383`",
+      "`3883`",
+      "`8338`"
+    ],
+    "answer": 2,
+    "explanation": "`swapA` only exchanges its own two pointer copies and never writes through them, so `east` and `west` are still 3 and 8. `swapB` exchanges the caller's variables through the references, giving 8 and 3."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "What does this program print?\n```cpp\n#include <iostream>\n#include <string>\n\nint main() {\n    std::string greeting = \"hello\";\n    greeting += \" world\";\n    std::cout << greeting.size() << \" \" << greeting[4] << \" \" << greeting.substr(6, 3);\n}\n```",
+    "options": [
+      "`11 l wor`",
+      "`11 o orl`",
+      "`10 o wor`",
+      "`11 o wor`"
+    ],
+    "answer": 3,
+    "explanation": "`hello world` has 11 characters counting the space. Index 4 is `o`, and `substr(6, 3)` takes 3 characters starting at index 6: `wor`."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this program print?\n```cpp\n#include <iostream>\n\nint main() {\n    int low = 1, high = 9;\n    int* arrow = &low;\n    int& alias = low;\n    arrow = &high;\n    *arrow += 1;\n    alias += 5;\n    std::cout << low << \" \" << high;\n}\n```",
+    "options": [
+      "`1 15`",
+      "`6 10`",
+      "`7 9`",
+      "`6 9`"
+    ],
+    "answer": 1,
+    "explanation": "The pointer is re-aimed at `high`, so `*arrow += 1` makes `high` 10. The reference stays bound to `low`, so `alias += 5` makes `low` 6."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "What happens when this program is compiled and run?\n```cpp\n#include <iostream>\n\nstruct Box {\n    int* slot;\n    int plain;\n};\n\nint main() {\n    int store = 5;\n    const Box b{&store, 1};\n    *b.slot = 9;\n    std::cout << store;\n}\n```",
+    "options": [
+      "It does not compile: nothing may be written through a member of a `const` object",
+      "It compiles, but the write is undefined behaviour because `b` is `const`",
+      "It prints `9`: in a `const Box` the pointer `slot` is itself const, but the `int` it points at is not",
+      "It prints `5`: `b` holds its own copy of `store`"
+    ],
+    "answer": 2,
+    "explanation": "Making `b` const makes its members const: `slot` becomes `int* const`, which cannot be re-aimed. The `int` it points at is the non-const variable `store`, so writing 9 through it is allowed and well defined."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Which statement about the two marked lines is correct?\n```cpp\n#include <memory>\n#include <string>\n#include <utility>\n#include <vector>\n\nstruct Roster {\n    std::vector<std::string> names;\n    std::unique_ptr<int> lead;\n};\n\nint main() {\n    Roster a;\n    Roster b = std::move(a);   // line 1\n    Roster c = b;              // line 2\n}\n```",
+    "options": [
+      "Line 1 compiles and line 2 does not: the `std::unique_ptr` member leaves `Roster` movable but not copyable",
+      "Both lines compile: the compiler writes a copy constructor that copies each member",
+      "Neither line compiles: a class with a `std::unique_ptr` member needs hand-written special member functions",
+      "Line 2 compiles and line 1 does not: `Roster` declares no move constructor"
+    ],
+    "answer": 0,
+    "explanation": "`Roster` follows the rule of zero: it declares no special member functions, so the compiler builds them from the members. Every member can be moved, but `unique_ptr` cannot be copied, so the implicit copy constructor is deleted."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "What does this program print?\n```cpp\n#include <iostream>\n\nstruct Log {\n    int n;\n    Log(int v) : n(v) { std::cout << \"+\" << n; }\n    ~Log() { std::cout << \"-\" << n; }\n};\n\nint main() {\n    Log outer(1);\n    {\n        Log inner(2);\n        Log{3};\n        std::cout << \"=\";\n    }\n    Log later(4);\n}\n```",
+    "options": [
+      "`+1+2+3-3=-2+4-4-1`",
+      "`+1+2+3=-3-2+4-4-1`",
+      "`+1+2+3-3=-2+4-1-4`",
+      "`+1+2+3=+4-4-3-2-1`"
+    ],
+    "answer": 0,
+    "explanation": "`Log{3};` makes a temporary, which dies at the end of that statement, before `=` is printed. `inner` dies at the closing brace of its block, and `later` and `outer` die at the end of `main` in reverse order."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "What does this program print?\n```cpp\n#include <iostream>\n#include <utility>\n\nstruct Trace {\n    Trace() { std::cout << \"D \"; }\n    Trace(const Trace&) { std::cout << \"C \"; }\n    Trace(Trace&&) noexcept { std::cout << \"M \"; }\n};\n\nint main() {\n    Trace origin;\n    Trace twin = origin;\n    Trace taker = std::move(origin);\n    Trace again(twin);\n}\n```",
+    "options": [
+      "`D C C C`",
+      "`D C M C`",
+      "`D M M C`",
+      "`D C M M`"
+    ],
+    "answer": 1,
+    "explanation": "`origin` is default-constructed. `twin` and `again` are initialised from named objects (lvalues), so the copy constructor runs; `std::move(origin)` is an rvalue, so `taker` uses the move constructor."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this program print?\n```cpp\n#include <iostream>\n#include <vector>\n\nint main() {\n    std::vector<int> master = {1, 2, 3};\n    std::vector<int> clone = master;\n    std::vector<int>& window = master;\n    clone[0] = 7;\n    window[1] = 8;\n    std::cout << master[0] << master[1] << clone[0] << clone[1];\n}\n```",
+    "options": [
+      "`1272`",
+      "`7878`",
+      "`1872`",
+      "`7872`"
+    ],
+    "answer": 2,
+    "explanation": "`clone` is a full copy with its own elements, so `clone[0] = 7` leaves `master` alone. `window` is a reference to `master`, so `window[1] = 8` changes `master[1]`. That gives `master` = 1 8 3 and `clone` = 7 2 3."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Which of these lines, written inside a function, does not compile?",
+    "options": [
+      "`int* total = nullptr;`",
+      "`const int& total = 8;`",
+      "`int* total;`",
+      "`int& total;`"
+    ],
+    "answer": 3,
+    "explanation": "A reference must be bound to something where it is declared, so `int& total;` is an error. A pointer may be left uninitialised or null, and a reference to const may bind to a temporary made from `8`."
+  }
+]

@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What is printed when this code runs?\n```python\nfrom collections import Counter\n\nstock = Counter(pens=5, pads=2, clips=1)\nsold = Counter(pens=3, pads=4)\nleft = stock - sold\nstock.subtract(sold)\nprint(dict(left), stock[\"pads\"])\n```",
+    "options": [
+      "`{'pens': 2, 'pads': -2, 'clips': 1} -2`",
+      "`{'pens': 2, 'clips': 1} 0`",
+      "`{'pens': 2, 'clips': 1} -2`",
+      "`{'pens': 2, 'pads': 0, 'clips': 1} -2`"
+    ],
+    "answer": 2,
+    "explanation": "The `-` operator keeps only positive results, so `pads` (2 - 4 = -2) is left out of `left`. The `subtract` method works in place and keeps zero and negative counts, so `stock[\"pads\"]` is -2."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "What is printed when this code runs?\n```python\norders = [(\"pen\", 3), (\"ink\", 5), (\"cap\", 3), (\"nib\", 5), (\"pad\", 1)]\ndown = sorted(orders, key=lambda o: o[1], reverse=True)\nflipped = sorted(orders, key=lambda o: o[1])[::-1]\nprint([n for n, q in down], [n for n, q in flipped])\n```",
+    "options": [
+      "`['ink', 'nib', 'pen', 'cap', 'pad'] ['ink', 'nib', 'pen', 'cap', 'pad']`",
+      "`['nib', 'ink', 'cap', 'pen', 'pad'] ['ink', 'nib', 'pen', 'cap', 'pad']`",
+      "`['nib', 'ink', 'cap', 'pen', 'pad'] ['nib', 'ink', 'cap', 'pen', 'pad']`",
+      "`['ink', 'nib', 'pen', 'cap', 'pad'] ['nib', 'ink', 'cap', 'pen', 'pad']`"
+    ],
+    "answer": 3,
+    "explanation": "Sorting is stable even with `reverse=True`: items with equal keys keep their original order, so `ink` stays before `nib` and `pen` before `cap`. Reversing an ascending result flips the ties as well, which puts `nib` before `ink` and `cap` before `pen`."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "What is printed when this code runs?\n```python\nstock = {\"a\": 0, \"b\": 5, \"c\": 0}\ntry:\n    for key in stock:\n        if stock[key] == 0:\n            del stock[key]\nexcept RuntimeError:\n    print(\"error\", len(stock))\nelse:\n    print(\"ok\", len(stock))\n```",
+    "options": [
+      "`error 2`",
+      "`error 1`",
+      "`ok 1`",
+      "`error 3`"
+    ],
+    "answer": 0,
+    "explanation": "Deleting `a` changes the size of the dictionary while the loop is still running over it, so the next step of the loop raises `RuntimeError`. By then only `a` has been removed, which leaves two keys."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What is printed when this code runs?\n```python\ndef show(a, b, c=\"-\"):\n    return a + b + c\n\nd = {\"b\": \"y\", \"a\": \"x\"}\nprint(show(*d), show(**d), show(*\"pq\", *\"r\"))\n```",
+    "options": [
+      "`ba- yx- pqr`",
+      "`ba- xy- pqr`",
+      "`yx- xy- pqr`",
+      "`ab- xy- pqr`"
+    ],
+    "answer": 1,
+    "explanation": "`*d` unpacks the keys in insertion order, so `a` receives `\"b\"` and `b` receives `\"a\"`. `**d` matches the keys to the parameter names, so `a` is `x` and `b` is `y`. The two starred strings supply p, q and r."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this print?\n```python\nfrom collections import deque\n\nrecent = deque(maxlen=3)\nfor page in [\"home\", \"docs\", \"blog\", \"shop\", \"help\"]:\n    recent.append(page)\nrecent.appendleft(\"cart\")\nprint(list(recent))\n```",
+    "options": [
+      "`['blog', 'shop', 'help']`",
+      "`['cart', 'blog', 'shop']`",
+      "`['cart', 'shop', 'help']`",
+      "`['cart', 'blog', 'shop', 'help']`"
+    ],
+    "answer": 1,
+    "explanation": "With `maxlen=3` an append to a full deque drops the item at the opposite end, so after the loop it holds blog, shop, help. `appendleft` then pushes `cart` in on the left and `help` falls off the right."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "What does this print?\n```python\nitem = \"tea\"\nqty = 7\nprice = 2.5\nprint(f\"{item:*<6}/{qty:03}/{price:.2f}\")\n```",
+    "options": [
+      "`tea***/007/2.5`",
+      "`***tea/007/2.50`",
+      "`tea***/007/2.50`",
+      "`tea***/700/2.50`"
+    ],
+    "answer": 2,
+    "explanation": "`*<6` left-aligns the text in six characters and fills the rest with `*`, `03` pads the integer with zeros on the left to width 3, and `.2f` shows two digits after the point."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What is the output of this program?\n```python\nfrom collections import namedtuple\n\nSeat = namedtuple(\"Seat\", \"row number\")\ns = Seat(\"C\", 14)\nt = s._replace(number=15)\ntry:\n    s.number = 16\nexcept AttributeError:\n    print(s.number, t.number, s == (\"C\", 14), t is s)\n```",
+    "options": [
+      "`16 15 True False`",
+      "`14 15 True False`",
+      "`14 15 False False`",
+      "`15 15 False True`"
+    ],
+    "answer": 1,
+    "explanation": "Named tuples are immutable, so the assignment raises `AttributeError` and `s` keeps 14. `_replace` returns a new object with `number` 15, and a named tuple compares equal to a plain tuple with the same items."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What is the output of this program?\n```python\nfrom itertools import islice, zip_longest\n\nids = [1, 2, 3, 4]\ntags = [\"a\", \"b\"]\npairs = list(zip_longest(ids, tags, fillvalue=\"-\"))\nprint(len(pairs), pairs[2], list(islice(ids, 1, None, 2)))\n```",
+    "options": [
+      "Nothing: it raises `IndexError`, because `pairs` has only two items",
+      "`4 (3, '-') [2, 3]`",
+      "`4 (3, None) [2, 4]`",
+      "`4 (3, '-') [2, 4]`"
+    ],
+    "answer": 3,
+    "explanation": "`zip_longest` runs to the end of the longer input and fills the gaps with `fillvalue`, so there are four pairs and the third is `(3, '-')`. `islice(ids, 1, None, 2)` starts at index 1 and takes every second item: 2 and 4."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this print?\n```python\nimport json\n\nbefore = {1: \"one\", \"pair\": (2, 3)}\nafter = json.loads(json.dumps(before))\nprint(after == before, list(after), type(after[\"pair\"]).__name__, 1 in after)\n```",
+    "options": [
+      "`False ['1', 'pair'] list False`",
+      "`True [1, 'pair'] tuple True`",
+      "`False [1, 'pair'] list True`",
+      "`False ['1', 'pair'] tuple False`"
+    ],
+    "answer": 0,
+    "explanation": "The keys of a JSON object are always strings, so the key 1 comes back as `\"1\"`, and JSON has only arrays, so the tuple comes back as a list. The result therefore differs from the original."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "What does this program print?\n```python\nfrom itertools import accumulate\n\ndeposits = [50, -20, 30, -70, 40]\nbalance = list(accumulate(deposits))\nprint(balance, min(balance))\n```",
+    "options": [
+      "`[30, 10, -40, -30] -40`",
+      "`[50, 30, 60, -10] -10`",
+      "`[50, 30, 60, -10, 30] -10`",
+      "`[0, 50, 30, 60, -10, 30] -10`"
+    ],
+    "answer": 2,
+    "explanation": "`accumulate` yields the running totals, one per input item: 50, 50 - 20 = 30, 30 + 30 = 60, 60 - 70 = -10 and -10 + 40 = 30. The smallest of them is -10."
+  }
+]

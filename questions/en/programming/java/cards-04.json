@@ -1,0 +1,72 @@
+[
+  {
+    "id": 1,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "What is the difference between StringBuilder and StringBuffer in Java, and which one should you use by default?",
+    "explanation": "Both are mutable sequences of characters with the same methods, such as append, insert and reverse, so building a string with them avoids creating a new String object on every step. The difference is that every public method of StringBuffer is synchronized, so it is safe to share between threads but pays for taking a lock on every call. StringBuilder has no synchronization, so it is faster, and it was added in Java 5 exactly for the common case where one thread builds the string. In practice a string is almost always built by one method in one thread, so StringBuilder is the default. If two threads truly need to append to the same buffer, that usually signals a design problem, and collecting results separately then joining them is cleaner."
+  },
+  {
+    "id": 2,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What goes wrong if you change a field of an object after using it as a key in a HashMap?",
+    "explanation": "A HashMap puts each entry in a bucket chosen from the key's hashCode at the moment of insertion. If you later change a field that hashCode depends on, the key now hashes to a different bucket, but the entry stays where it was. A later get with the same object looks in the new bucket and returns null, and containsKey returns false even though the entry is still in the map. The entry is effectively lost and can also cause a slow leak. The rule is to use immutable objects such as String, Integer or records as keys, or at least never change the fields used in equals and hashCode while the object is in a map or set."
+  },
+  {
+    "id": 3,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "What is double-checked locking, and why was it broken in older Java without volatile?",
+    "explanation": "Double-checked locking is a pattern for lazy initialisation of a singleton: check whether the instance is null without a lock, and only if it is, take the lock, check again and create it. The aim is to avoid locking on every call once the object exists. The bug is that creating an object involves allocating memory, running the constructor and storing the reference, and the compiler or CPU may reorder these so that the reference is published before the constructor finishes. Another thread then sees a non-null reference and uses a half-built object. Since Java 5, declaring the field volatile forbids that reordering and fixes the pattern, though a static holder class or an enum is often a simpler way to get a thread-safe lazy singleton."
+  },
+  {
+    "id": 4,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "In Java, if you have overloads print(Object o) and print(String s), which one runs for Object x = \"hello\"; print(x); and why?",
+    "explanation": "print(Object) runs, even though the object is actually a String. Overloading is resolved at compile time using the declared, or static, type of the arguments, and the declared type of x is Object. Overriding is different: which version of an overridden method runs is decided at runtime from the actual type of the receiver object. So Java uses dynamic dispatch only on the object before the dot, not on the arguments. This surprises people when they write equals(Point other) instead of equals(Object other); they have created an overload, not an override, so collections that call equals(Object) never use it. Using the @Override annotation catches this mistake at compile time."
+  },
+  {
+    "id": 5,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "Many threads read and update a shared map in Java. Compare ConcurrentHashMap with Collections.synchronizedMap.",
+    "explanation": "Collections.synchronizedMap wraps an ordinary map with one lock, so every get and put waits for that lock, and under heavy load the threads queue up one behind another. It also does not protect iteration, so you must synchronize on the map yourself while looping or risk ConcurrentModificationException. ConcurrentHashMap is designed for concurrency: reads normally take no lock at all, and writes lock only the single bucket they touch, so many threads make progress at the same time, and its iterators never throw ConcurrentModificationException. It also offers atomic compound operations such as computeIfAbsent and merge, which fix the classic check-then-put race. The trade-offs are that it rejects null keys and values, and that size and iteration give a weakly consistent snapshot rather than an exact one."
+  },
+  {
+    "id": 6,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "In Java, when would you use a ReentrantLock instead of a synchronized block?",
+    "explanation": "A synchronized block is the simplest choice: the lock is released automatically when the block ends, even on an exception, and the code is short and hard to get wrong. ReentrantLock gives extra abilities that synchronized does not: tryLock to give up instead of waiting forever, lockInterruptibly so a waiting thread can be cancelled, timed waiting, an optional fair ordering, and several Condition objects on one lock. The cost is that you must call unlock yourself in a finally block, and forgetting it leaves the lock held forever. So I use synchronized by default and switch to ReentrantLock only when I need one of those features, such as avoiding deadlock with tryLock and a timeout."
+  },
+  {
+    "id": 7,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Java passes objects to methods, yet a method that swaps two parameters does not swap them for the caller. Why?",
+    "explanation": "Java is always pass-by-value; for objects, the value that is copied is the reference. Inside swap(a, b), the parameters are local copies of the caller's references, so swapping them only changes which objects the local copies point to. The caller's variables still point to their original objects. However, if the method calls a.setName(\"x\"), the caller sees it, because both references lead to the same object on the heap. So you can mutate a passed object but cannot make the caller's variable point to a different object, which is why such helpers return a value or work on a holder object instead."
+  },
+  {
+    "id": 8,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is the difference between StackOverflowError and OutOfMemoryError in Java?",
+    "explanation": "Each Java thread has its own stack that holds method frames with local variables, and StackOverflowError is thrown when that stack runs out, almost always because of deep or infinite recursion. OutOfMemoryError means the heap, where objects live, is full and the garbage collector cannot free enough space, often because of a leak or too large a data set. The stack size per thread is set with -Xss and the maximum heap with -Xmx. Both are subclasses of Error, not Exception, which signals that a normal program should not try to catch and continue. The fix for the first is usually converting recursion to iteration, and for the second it is finding what is holding references, using a heap dump."
+  },
+  {
+    "id": 9,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Can you override a static method in Java?",
+    "explanation": "No. Static methods belong to the class, not to an object, and the call is decided at compile time by the declared type of the reference rather than by the actual object. If a subclass declares a static method with the same signature, it hides the parent's method instead of overriding it. So with Animal a = new Dog(), calling a static method through a runs Animal's version, while an instance method would run Dog's version. The compiler also rejects the @Override annotation on a static method, which is a good way to catch this mistake."
+  },
+  {
+    "id": 10,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Since Java 8 interfaces can have default methods. How do you now choose between an interface and an abstract class?",
+    "explanation": "A class can implement many interfaces but extend only one class, so an interface is the better choice for a capability that unrelated classes share, such as Comparable or Runnable. Default methods let an interface provide shared behaviour and let library authors add methods without breaking existing implementations. An abstract class can do things an interface cannot: it can hold instance fields, define constructors, and have protected or package-private members, so it fits a family of closely related classes that share state, such as a base Shape class storing a colour. The cost of an abstract class is that it uses up the single inheritance slot. My rule is to define the type as an interface first, and add an abstract class that implements it only when several implementations would otherwise repeat the same fields and code."
+  }
+]

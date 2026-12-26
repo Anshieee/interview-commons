@@ -1,0 +1,79 @@
+[
+  {
+    "id": 1,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Why should a process inside a container not run as root?",
+    "explanation": "By default many images run their process as root inside the container. Containers share the host kernel, so if an attacker breaks into the application and then finds a kernel or runtime vulnerability, root inside the container makes escaping to the host much easier. Running as a normal user limits what the attacker can do, such as not being able to install packages or modify system files in the image. You set this with a USER instruction in the Dockerfile, and orchestrators can enforce it with a policy. Dropping unneeded Linux capabilities and using a read-only root file system add further protection."
+  },
+  {
+    "id": 2,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "A service in Kubernetes has low average CPU use, yet it shows latency spikes. Someone suspects its CPU limit. How can a limit cause this?",
+    "explanation": "A CPU limit is enforced by the kernel's CFS quota, which gives the container a fixed amount of CPU time in each short period, usually 100 milliseconds. A multi-threaded process can use its whole quota in the first part of that period and is then paused until the next one, even though the average over a minute looks low. Those pauses add directly to request latency. You can confirm it with the container's throttling metrics, which count throttled periods. Common fixes are raising the limit, removing CPU limits while keeping requests for scheduling, or matching thread pool sizes to the CPU the container really gets."
+  },
+  {
+    "id": 3,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "A task must run every night at 2 a.m. Would you run it as a Kubernetes CronJob or as a long-running worker that schedules itself?",
+    "explanation": "A CronJob starts a fresh pod on a schedule, runs it to completion and stops it, so it uses no resources between runs, and the cluster records each run's success or failure. A long-running worker with its own scheduler library is always on, uses memory all day and, if you run more than one copy for high availability, needs locking so the task does not run twice. For a nightly report or cleanup, the CronJob is usually simpler and cheaper. You should still set its concurrency policy to forbid overlapping runs, set a deadline for starting late, and make the task safe to run again in case a retry happens. A worker makes more sense when tasks are frequent, such as every few seconds, where starting a pod each time would be wasteful."
+  },
+  {
+    "id": 4,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Should one container run a single process, or is it fine to run the web server and a background worker together in one container under a supervisor?",
+    "explanation": "The usual advice is one main process per container, so the container lives and dies with that process, and the platform can restart, scale and log each part separately. If the web server and worker share a container, you cannot run three web servers and one worker, a crash in the worker may go unnoticed while the container still looks healthy, and their logs are mixed together. A supervisor process inside the container can restart children, but that duplicates what Docker or Kubernetes already does and hides failures from it. Running them together is acceptable for a tiny hobby deployment on a platform that charges per container. For anything serious I would build one image and run it as two containers with different commands."
+  },
+  {
+    "id": 5,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "A Java service in Kubernetes keeps getting killed, with the status OOMKilled and exit code 137, even though its own heap usage looks normal. What is happening?",
+    "explanation": "Exit code 137 means the process received SIGKILL, and OOMKilled means the kernel killed it for exceeding the container's memory limit. The limit counts the whole process, not only the heap, so thread stacks, metaspace, direct buffers and native libraries all add to the total. If the heap is sized close to the limit, or the runtime chooses a heap size based on the node's memory rather than the container's, the total goes over. The fix is to set the heap explicitly or as a percentage of the container limit and leave headroom for non-heap memory, often a quarter of the limit. Then watch the container's real memory use in the metrics, not only the heap graph."
+  },
+  {
+    "id": 6,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "Explain to a junior what a multi-stage Docker build is and why it helps, with an example.",
+    "explanation": "A multi-stage build has several FROM lines in one Dockerfile, and each stage can copy files from an earlier stage. For example, to ship a React front end you can use a Node image in the first stage to install packages and run the build, then start a second stage from a small Nginx image and copy only the built static files into it. The final image does not contain Node, the node_modules folder or the source code, so it might be 30 megabytes instead of 1 gigabyte. Smaller images download faster, start faster and contain fewer packages with known vulnerabilities. The build tools are still used, they are simply left behind in a stage that is never shipped."
+  },
+  {
+    "id": 7,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "During a deployment, how do you remove a server without breaking requests that are still in progress?",
+    "explanation": "The technique is called connection draining or graceful shutdown. First the server is marked as not ready, so the load balancer stops sending it new requests. The server then keeps running until its in-flight requests finish, up to a time limit such as 30 seconds, and only then exits. The application must handle the stop signal properly, stop accepting new work, finish or hand back queued jobs and close database connections cleanly. Without this, every deployment causes a small burst of failed requests, which users see as random errors."
+  },
+  {
+    "id": 8,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "What is the difference between IaaS, PaaS and SaaS?",
+    "explanation": "These are levels of cloud service, differing in how much the provider manages for you. With Infrastructure as a Service you rent virtual machines, storage and networks, and you manage the operating system and everything above it. With Platform as a Service you just deploy your application code, and the provider runs the servers, operating system and runtime. With Software as a Service you simply use a finished application over the internet, such as web-based email; the further up you go, the less control and the less maintenance you have."
+  },
+  {
+    "id": 9,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "Explain to a junior why a container is lighter than a virtual machine, and give one consequence of that design.",
+    "explanation": "A virtual machine runs a whole guest operating system with its own kernel on top of a hypervisor, so it needs its own memory for that kernel and takes time to boot. A container is just a group of ordinary processes on the host, isolated with kernel features, and it shares the host's kernel, so it starts in about a second and uses only the memory its processes need. That is why one server can run dozens of containers where it might run only a few virtual machines. One consequence is that a container must suit the host kernel: a Linux container needs a Linux kernel, which is why Docker Desktop on Windows or macOS quietly runs a small Linux virtual machine. Another is weaker isolation, since a kernel bug can let a process escape its container and reach the host and the other containers on it."
+  },
+  {
+    "id": 10,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What are regions and availability zones in the cloud, and how do they help availability?",
+    "explanation": "A region is a geographic area where a cloud provider runs data centres, and each region contains several availability zones, each made of one or more data centres with their own power, cooling and networking, physically separate from the other zones. Spreading an application's instances and database replicas across multiple zones means the failure of one data centre does not take the application down. Running in more than one region protects against a whole-region outage and can bring the service closer to users, but it is more costly and makes data replication harder. A common mistake is placing every server in a single zone and assuming the cloud makes it highly available automatically."
+  },
+  {
+    "id": 11,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "After scaling a web app from one server to three behind a load balancer, users complain they are randomly logged out. What is the likely cause?",
+    "explanation": "The app most likely stores login sessions in the memory of each server, so a user who logged in on server A has no session when the load balancer sends the next request to server B. With one server this never showed. Sticky sessions on the load balancer hide the problem but break when a server restarts or is removed, and they spread load unevenly. The proper fix is to keep session data in a shared store such as Redis or the database, or to use signed tokens that any server can verify. Then any server can handle any request, which is what makes horizontal scaling work."
+  }
+]

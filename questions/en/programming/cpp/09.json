@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "What does this program print?\n```cpp\n#include <iostream>\n\nstruct Conn {\n    static int live;\n    Conn() { ++live; }\n    Conn(const Conn&) { ++live; }\n    ~Conn() { --live; }\n};\nint Conn::live = 0;\n\nvoid use(Conn c) { std::cout << Conn::live; }\n\nint main() {\n    Conn web;\n    Conn mail = web;\n    use(web);\n    { Conn temp; }\n    std::cout << Conn::live;\n}\n```",
+    "options": [
+      "`32`",
+      "`22`",
+      "`23`",
+      "`33`"
+    ],
+    "answer": 0,
+    "explanation": "`web` and `mail` make the count 2. Passing `web` by value copies it, so 3 is printed inside `use`, and the copy is destroyed on return. The object in the inner block comes and goes, leaving 2."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A `std::vector<int> v` is full: `v.size() == v.capacity()`. The code runs `auto it = v.begin();` and then `v.push_back(1);`. What is true of `it` afterwards?",
+    "options": [
+      "It compares equal to `v.end()`",
+      "It now points at the element that was just added",
+      "It is invalidated: the elements were moved to a new block of memory, so using `it` is undefined behaviour",
+      "It still points at the first element, because a vector never moves its elements"
+    ],
+    "answer": 2,
+    "explanation": "With no spare capacity, `push_back` must allocate a larger block and move every element into it. That invalidates all iterators, pointers and references into the vector."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this program print?\n```cpp\n#include <iostream>\n#include <memory>\n#include <vector>\n\nstruct Item {\n    virtual ~Item() = default;\n    virtual int price() const { return 10; }\n};\nstruct Gold : Item {\n    int price() const override { return 25; }\n};\n\nint main() {\n    std::vector<std::unique_ptr<Item>> bag;\n    bag.push_back(std::make_unique<Item>());\n    bag.push_back(std::make_unique<Gold>());\n    bag.push_back(std::make_unique<Gold>());\n    int sum = 0;\n    for (const auto& it : bag) sum += it->price();\n    std::cout << sum;\n}\n```",
+    "options": [
+      "75",
+      "60",
+      "35",
+      "30"
+    ],
+    "answer": 1,
+    "explanation": "The vector holds pointers to the base class, and `price` is virtual, so each call uses the real type: 10 + 25 + 25 = 60."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this program print?\n```cpp\n#include <iostream>\n\nstruct Ticket {\n    static int issued;\n    int number;\n    Ticket() : number(++issued) {}\n};\nint Ticket::issued = 100;\n\nint main() {\n    Ticket a, b;\n    {\n        Ticket c;\n    }\n    Ticket d;\n    std::cout << d.number << \" \" << Ticket::issued << \" \" << a.issued;\n}\n```",
+    "options": [
+      "`104 104 101`",
+      "`104 103 103`",
+      "`103 103 103`",
+      "`104 104 104`"
+    ],
+    "answer": 3,
+    "explanation": "There is one `issued` for the whole class, and nothing ever lowers it: four constructions take it from 100 to 104, and `d` is the fourth. `a.issued` is just another way to name that one shared variable."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "What does this program print?\n```cpp\n#include <iostream>\n#include <utility>\n\nstruct Reel {\n    Reel() { std::cout << \"made \"; }\n    Reel(const Reel&) { std::cout << \"copied \"; }\n    Reel(Reel&&) noexcept { std::cout << \"moved \"; }\n};\n\nint main() {\n    const Reel film;\n    Reel spool = std::move(film);\n}\n```",
+    "options": [
+      "`made copied`",
+      "`made moved`",
+      "Nothing: it does not compile, because a `const` object cannot be passed to `std::move`",
+      "`made`"
+    ],
+    "answer": 0,
+    "explanation": "`std::move(film)` has type `const Reel&&`. That cannot bind to the `Reel&&` of the move constructor, but it can bind to `const Reel&`, so the copy constructor is chosen without any error."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "What does this program print?\n```cpp\n#include <iostream>\n\nstruct Probe {\n    char id;\n    Probe(char c) : id(c) { std::cout << id; }\n    ~Probe() { std::cout << '~' << id; }\n};\n\nint main() {\n    Probe alpha('a');\n    Probe beta('b');\n    std::cout << '.';\n}\n```",
+    "options": [
+      "`ab~b~a.`",
+      "`ab.`",
+      "`ab.~b~a`",
+      "`ab.~a~b`"
+    ],
+    "answer": 2,
+    "explanation": "Local objects are constructed in the order they are declared and destroyed in the reverse order when `main` ends, after the dot has been printed."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "This class owns a block of memory. Which declaration is still missing if it is to follow the rule of five?\n```cpp\nclass Image {\n    unsigned char* pixels;\npublic:\n    Image();\n    ~Image();\n    Image(const Image&);\n    Image& operator=(const Image&);\n    Image(Image&&) noexcept;\n};\n```",
+    "options": [
+      "`Image& operator=(Image) const;`",
+      "`Image(Image&) noexcept;`",
+      "`~Image(Image&&);`",
+      "`Image& operator=(Image&&) noexcept;`"
+    ],
+    "answer": 3,
+    "explanation": "The five are the destructor, copy constructor, copy assignment operator, move constructor and move assignment operator. The class declares the first four, so the move assignment operator is the one missing."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "What does this program print?\n```cpp\n#include <iostream>\n\nvoid stepOn(int*& p) { ++p; }\nvoid bump(int* p) { ++p; ++*p; }\n\nint main() {\n    int data[4] = {10, 20, 30, 40};\n    int* cur = data;\n    stepOn(cur);\n    bump(cur);\n    std::cout << *cur << \" \" << data[1] << \" \" << data[2];\n}\n```",
+    "options": [
+      "`10 21 30`",
+      "`21 21 30`",
+      "`31 20 31`",
+      "`20 20 31`"
+    ],
+    "answer": 3,
+    "explanation": "`stepOn` takes the pointer by reference, so `cur` really moves to `data[1]`. `bump` gets a copy of the pointer: the copy moves to `data[2]` and raises it to 31, while `cur` stays on `data[1]`, which is 20."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "What does this program print?\n```cpp\n#include <iostream>\n\nstruct Greeter {\n    Greeter() { hello(); }\n    virtual void hello() { std::cout << \"plain \"; }\n};\n\nstruct LoudGreeter : Greeter {\n    LoudGreeter() { hello(); }\n    void hello() override { std::cout << \"loud \"; }\n};\n\nint main() {\n    LoudGreeter host;\n}\n```",
+    "options": [
+      "`loud loud`",
+      "`plain loud`",
+      "`plain plain`",
+      "`loud plain`"
+    ],
+    "answer": 1,
+    "explanation": "While the `Greeter` constructor runs, the object is still only a `Greeter`, so the virtual call there reaches `Greeter::hello`. Once the `LoudGreeter` constructor body runs, the call reaches `LoudGreeter::hello`."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "What does this program print?\n```cpp\n#include <iostream>\n#include <vector>\n\nint main() {\n    std::vector<char> letters = {'a', 'b', 'c', 'd', 'e'};\n    for (auto pos = letters.begin(); pos != letters.end(); ++pos) {\n        std::cout << *pos;\n        if (pos + 1 != letters.end()) ++pos;\n    }\n}\n```",
+    "options": [
+      "`abcde`",
+      "`ac`",
+      "`ace`",
+      "`bd`"
+    ],
+    "answer": 2,
+    "explanation": "Each pass prints one element and then the iterator moves twice, once in the body and once in the loop header, so a, c and e are printed. At `e` the next position is `end()`, so the body does not step, and the header's step ends the loop."
+  }
+]

@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A TLB has 64 entries and pages are 4 KB. How much memory can the TLB translate without a miss at any one time (its reach)?",
+    "options": [
+      "256 MB",
+      "64 KB",
+      "16 KB",
+      "256 KB"
+    ],
+    "answer": 3,
+    "explanation": "Each entry covers one 4 KB page, so the reach is 64 × 4 KB = 256 KB."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A toy machine has 6-bit logical addresses, pages of 8 bytes and 8 frames of physical memory. Page 5 is stored in frame 2. What is the physical address, in binary, for logical address 101101?",
+    "options": [
+      "010101",
+      "010011",
+      "101010",
+      "101101"
+    ],
+    "answer": 0,
+    "explanation": "Pages of 8 bytes need a 3-bit offset, so 101101 is page 101 (5) with offset 101. Replacing the page number by frame 2 (010) gives 010101."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A system uses pages of 1,024 bytes. Part of a process's page table is shown.\n| Page | Frame |\n| --- | --- |\n| 0 | 5 |\n| 1 | 2 |\n| 2 | 7 |\n| 3 | 0 |\nWhich physical address does logical address 2,300 map to?",
+    "options": [
+      "252",
+      "9,468",
+      "7,420",
+      "7,300"
+    ],
+    "answer": 2,
+    "explanation": "2,300 = 2 × 1,024 + 252, so the address is on page 2 at offset 252. Page 2 is in frame 7, so the physical address is 7 × 1,024 + 252 = 7,420."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A computer has 2 GB of physical memory (1 GB = $2^{30}$ bytes) and uses 16 KB pages. Into how many frames is the memory divided?",
+    "options": [
+      "131,072",
+      "65,536",
+      "125,000",
+      "524,288"
+    ],
+    "answer": 0,
+    "explanation": "2 GB = $2^{31}$ bytes and 16 KB = $2^{14}$ bytes, so there are $2^{31} / 2^{14} = 2^{17}$ = 131,072 frames."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Virtual addresses are 34 bits, pages are 16 KB and page table entries are 4 bytes. Two-level paging is used, and each inner table fills exactly one page. How many bits index the outer table?",
+    "options": [
+      "8",
+      "20",
+      "12",
+      "10"
+    ],
+    "answer": 0,
+    "explanation": "A 16 KB page holds 16,384 ÷ 4 = 4,096 entries, so the inner index is 12 bits, and the offset is 14 bits. That leaves 34 - 14 - 12 = 8 bits for the outer index."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A teaching simulator uses tiny pages of 100 bytes. For logical address 437, what are the page number and the offset?",
+    "options": [
+      "Page 3, offset 37",
+      "Page 4, offset 37",
+      "Page 43, offset 7",
+      "Page 37, offset 4"
+    ],
+    "answer": 1,
+    "explanation": "437 ÷ 100 = 4 remainder 37: the quotient is the page number and the remainder is the offset within the page."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "For the reference string 2 5 2 8 5 3 2 8 6 5 2 3 8 2 5 6 2 8 and 3 frames that start empty, how many more page faults does FIFO cause than the optimal policy?",
+    "options": [
+      "4",
+      "5",
+      "6",
+      "3"
+    ],
+    "answer": 1,
+    "explanation": "Under FIFO only 5 of the 18 references are hits (the 3rd, 5th, 8th, 11th and 17th), so there are 13 faults. The optimal policy has 10 hits and 8 faults, so FIFO causes 13 - 8 = 5 more."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A program sweeps again and again over a page-aligned 1 MB array. Its TLB has 128 entries. What is the smallest page size at which the whole array can be covered by the TLB at once?",
+    "options": [
+      "4 KB",
+      "128 KB",
+      "16 KB",
+      "8 KB"
+    ],
+    "answer": 3,
+    "explanation": "128 entries must cover 1 MB = 1,024 KB, so each page must be at least 1,024 ÷ 128 = 8 KB. With 4 KB pages the array would need 256 entries."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Pages are 2,048 bytes and a process has this page table.\n| Page | Frame |\n| --- | --- |\n| 0 | 3 |\n| 1 | 6 |\n| 2 | 1 |\n| 3 | 4 |\nA hardware trace shows the process touched physical address 13,000. Which logical address did it use?",
+    "options": [
+      "6,856",
+      "712",
+      "4,808",
+      "2,760"
+    ],
+    "answer": 3,
+    "explanation": "13,000 = 6 × 2,048 + 712, so the access was to frame 6 at offset 712. Frame 6 holds page 1, so the logical address was 1 × 2,048 + 712 = 2,760."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Four frames hold pages 3, 8, 5 and 6. The references still to come are 2 8 3 9 6 8 5 3. Under the optimal policy, which page is replaced to bring in page 2?",
+    "options": [
+      "Page 8",
+      "Page 5",
+      "Page 6",
+      "Page 3"
+    ],
+    "answer": 1,
+    "explanation": "After the reference to 2, page 8 is used next, then 3, then 6, and page 5 only after those. The optimal policy replaces the page whose next use is farthest away, which is page 5."
+  }
+]

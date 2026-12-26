@@ -1,0 +1,90 @@
+[
+  {
+    "id": 1,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "This JavaScript code prints `true`.\n```js\nconst parsed = Number(\"12px\");\nconsole.log(parsed === parsed);\n```",
+    "answer": false,
+    "explanation": "`Number(\"12px\")` is `NaN`, the one value that is not equal to itself, so the code prints `false`."
+  },
+  {
+    "id": 2,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "This JavaScript code prints `10 0`.\n```js\nconst retries = 0;\nconsole.log(retries || 10, retries ?? 10);\n```",
+    "answer": true,
+    "explanation": "`||` falls back for any falsy value, and 0 is falsy. `??` falls back only for `null` or `undefined`, so it keeps the 0."
+  },
+  {
+    "id": 3,
+    "kind": "tf",
+    "difficulty": 3,
+    "text": "This JavaScript code prints `5`.\n```js\nlet rate = 5;\n\nfunction show() {\n  console.log(rate);\n  let rate = 7;\n}\n\nshow();\n```",
+    "answer": false,
+    "explanation": "The inner `let rate` belongs to the whole function body and hides the outer one, but it cannot be read before its declaration has run. The call throws a `ReferenceError`."
+  },
+  {
+    "id": 4,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "This JavaScript code prints `3 3`.\n```js\nfunction make() {\n  let n = 0;\n  return () => ++n;\n}\n\nconst a = make();\nconst b = make();\na();\na();\nconsole.log(a(), b());\n```",
+    "answer": false,
+    "explanation": "Each call of `make` creates its own `n`. By the last line `a` is on its third call and `b` on its first, so the output is `3 1`."
+  },
+  {
+    "id": 5,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "This JavaScript code prints `4 4`.\n```js\nfunction pad(width = 4) {\n  return width;\n}\n\nconsole.log(pad(undefined), pad(null));\n```",
+    "answer": false,
+    "explanation": "A default value is used only when the argument is `undefined`. `null` is passed through as it is, so the output is `4 null`."
+  },
+  {
+    "id": 6,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "This JavaScript code throws a `TypeError` because the object is frozen.\n```js\nconst box = Object.freeze({ items: [1] });\nbox.items.push(2);\nconsole.log(box.items.length);\n```",
+    "answer": false,
+    "explanation": "`Object.freeze` is shallow: it fixes the object's own properties, but the array that `items` points to is not frozen. The push works and the code prints `2`."
+  },
+  {
+    "id": 7,
+    "kind": "tf",
+    "difficulty": 1,
+    "text": "This JavaScript code throws a `TypeError`.\n```js\nconst limit = 3;\nfor (let i = 0; i < 2; i++) {\n  limit += i;\n}\nconsole.log(limit);\n```",
+    "answer": true,
+    "explanation": "A name declared with `const` cannot be assigned again, and `limit += i` is an assignment, so the first pass of the loop throws `TypeError`."
+  },
+  {
+    "id": 8,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "This JavaScript code prints `Mei`.\n```js\nfunction rename(user) {\n  user.name = \"Mei\";\n  user = { name: \"Omar\" };\n}\n\nconst person = { name: \"Lena\" };\nrename(person);\nconsole.log(person.name);\n```",
+    "answer": true,
+    "explanation": "The function receives a copy of the reference, so `user.name = \"Mei\"` changes the caller's object. Assigning a new object to `user` only rebinds the local parameter."
+  },
+  {
+    "id": 9,
+    "kind": "tf",
+    "difficulty": 3,
+    "text": "This JavaScript code prints `3 false`.\n```js\nconst words = [\"b\", \"a\", \"c\"];\nconst sorted = words.sort();\nsorted.push(\"d\");\nconsole.log(words.length, words === sorted);\n```",
+    "answer": false,
+    "explanation": "`sort` sorts the array in place and returns that same array, so `sorted` and `words` are one object. The push adds a fourth item to it and the output is `4 true`."
+  },
+  {
+    "id": 10,
+    "kind": "tf",
+    "difficulty": 3,
+    "text": "This JavaScript code prints 1, then 3, then 2.\n```js\nasync function load() {\n  console.log(1);\n  await null;\n  console.log(2);\n}\n\nload();\nconsole.log(3);\n```",
+    "answer": true,
+    "explanation": "An async function runs synchronously up to its first `await`; the rest is queued as a microtask. So 1 is printed, the caller carries on and prints 3, and 2 comes last."
+  },
+  {
+    "id": 11,
+    "kind": "tf",
+    "difficulty": 1,
+    "text": "This JavaScript code prints `true false`.\n```js\nconst zero = 0;\nconst blank = \"\";\nconsole.log(zero == blank, zero === blank);\n```",
+    "answer": true,
+    "explanation": "`==` converts the empty string to the number 0 before comparing. `===` does no conversion, and a number is never strictly equal to a string."
+  }
+]

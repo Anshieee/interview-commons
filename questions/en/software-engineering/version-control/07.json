@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Zofia has a new local branch `maps` that does not exist on the server yet. She runs `git push -u origin maps`. What does `-u` add to an ordinary push?",
+    "options": [
+      "It records `origin/maps` as the upstream of `maps`, so that a later plain `git push` or `git pull` knows where to go",
+      "It uploads untracked files as well as commits",
+      "It updates every local branch from the server before pushing",
+      "It forces the push even if the server has newer commits"
+    ],
+    "answer": 0,
+    "explanation": "`-u` (`--set-upstream`) stores the link between the local branch and the branch it was pushed to. Git then uses that link for `git pull`, `git push` and the ahead and behind counts."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Aiko has changed the tracked file `a.py` without staging it, has staged a change to `b.py`, and has created a new file `c.py` that was never added. She runs `git stash` with no flags. What is in her working directory now?",
+    "options": [
+      "`a.py` and `b.py` still changed; only `c.py` was put away",
+      "`a.py` and `b.py` as in the last commit; `c.py` still there as an untracked file",
+      "All three files as in the last commit, so `c.py` is gone",
+      "`a.py` as in the last commit; `b.py` still changed and staged; `c.py` still there"
+    ],
+    "answer": 1,
+    "explanation": "A plain stash saves both staged and unstaged changes to tracked files and resets them to HEAD. Untracked files are left alone unless `-u` is given."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "```text\nA---B  main (HEAD)\n \\\n  P---Q---R---S  fixes\n```\nOn `main`, Elif runs `git cherry-pick Q..S`, where the letters stand for the hashes. Which commits are copied onto `main`?",
+    "options": [
+      "R and S",
+      "P, Q, R and S",
+      "Q and S",
+      "Q, R and S"
+    ],
+    "answer": 0,
+    "explanation": "`Q..S` means the commits reachable from S but not from Q, so Q itself is left out. R and S are copied, in that order."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "`main` on the server is `A-B-C-D`. C is broken, and the whole team has already pulled D. Which way of undoing C lets everyone keep using a normal `git pull` afterwards?",
+    "options": [
+      "`git commit --amend` on D and `git push --force`",
+      "`git reset --hard` to B and `git push --force`",
+      "`git rebase -i` to drop C and `git push --force`",
+      "`git revert` C and push the new commit"
+    ],
+    "answer": 3,
+    "explanation": "A revert only adds a commit, so everybody's history still fits and the fix arrives with the next pull. The other three rewrite commits that teammates already have and need a forced push."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Mariam runs `git rm --cached secrets.env`, adds `secrets.env` to `.gitignore`, commits and pushes. Her copy of the file is still on her disk. Ebo has an unmodified `secrets.env` in his clone and runs `git pull`. What happens to his copy?",
+    "options": [
+      "It stays on his disk as an ignored file, exactly as on Mariam's machine",
+      "The pull is refused until he deletes the file himself",
+      "It is deleted from his working tree, because the commit he pulled records the file as removed",
+      "It stays on his disk and shows as modified"
+    ],
+    "answer": 2,
+    "explanation": "`--cached` kept the file only on the machine where the command was run. To everyone else the commit is a deletion of a tracked file, and applying it removes their copy."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "`main` is `A-B-C-D`, with HEAD at D. Petra wants the tag `v0.9` on commit B. Which command does that?",
+    "options": [
+      "`git tag v0.9`",
+      "`git tag v0.9 <hash-of-B>`",
+      "`git branch v0.9 <hash-of-B>`",
+      "`git tag <hash-of-B> v0.9`"
+    ],
+    "answer": 1,
+    "explanation": "`git tag` takes the new tag's name and then, if wanted, the commit to tag. Without a commit it tags HEAD, which here is D."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "```text\nA---B---C---M  main (HEAD)\n     \\     /\n      D---E\n```\nM is a merge commit whose first parent is C and whose second parent is E. Which commits do `HEAD~2` and `HEAD^2` name?",
+    "options": [
+      "`HEAD~2` is B and `HEAD^2` is B",
+      "`HEAD~2` is E and `HEAD^2` is B",
+      "`HEAD~2` is D and `HEAD^2` is C",
+      "`HEAD~2` is B and `HEAD^2` is E"
+    ],
+    "answer": 3,
+    "explanation": "`~2` follows the first parent twice: from M to C, then to B. `^2` means the second parent of M, which is E."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A branch is `A-B-C-D`, with HEAD at D and a clean working tree. Hiroshi runs:\n```bash\ngit reset --soft HEAD~3\ngit commit -m \"One tidy commit\"\n```\nWhat does the branch look like?",
+    "options": [
+      "`A-B-C-D-E`, where E is an empty commit",
+      "`A-E`, where E holds the combined changes of B, C and D",
+      "`A-E`, where E holds only the changes of D",
+      "`A`, with the changes of B, C and D left unstaged in the working tree"
+    ],
+    "answer": 1,
+    "explanation": "The soft reset moves the branch back to A but keeps the snapshot of D staged. The commit then records that whole snapshot as one commit on top of A."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "```text\nA---B---C---D  main\n     \\\n      E---F  theme\n```\nWhen `theme` is merged into `main`, which commit is the merge base, the common ancestor that Git compares both tips against?",
+    "options": [
+      "F",
+      "D",
+      "B",
+      "A"
+    ],
+    "answer": 2,
+    "explanation": "The merge base is the newest commit that both branches contain. B is the last commit before the two lines split."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A clone has a local branch `main`, a remote-tracking branch `origin/main` and a tag `v2.1`. Which of these commands leaves HEAD attached to a branch instead of detaching it?",
+    "options": [
+      "`git checkout HEAD~2`",
+      "`git checkout origin/main`",
+      "`git checkout v2.1`",
+      "`git switch main`"
+    ],
+    "answer": 3,
+    "explanation": "Only checking out a local branch attaches HEAD to it. A tag, a remote-tracking branch and an expression such as `HEAD~2` each name a commit, so checking them out detaches HEAD."
+  }
+]

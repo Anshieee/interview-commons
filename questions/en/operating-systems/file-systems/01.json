@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Why can a hard link not point to a file on a different file system?",
+    "options": [
+      "Each file system allows only one name per file",
+      "The link count of a file is not allowed to rise above 1 across file systems",
+      "A hard link copies the file's data, and data cannot be copied across file systems",
+      "A hard link is a directory entry holding an inode number, and inode numbers have meaning only inside one file system"
+    ],
+    "answer": 3,
+    "explanation": "Inode 5120 on one volume and inode 5120 on another are unrelated files. A symbolic link stores a path instead, so it can cross file systems."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Mei's mail server refuses to create new files with the error 'no space left on device', yet the volume shows 40% of its blocks free. It stores millions of tiny files. What is the most likely cause?",
+    "options": [
+      "The journal has grown to fill the free blocks",
+      "Every inode on the volume is in use",
+      "The free blocks are too fragmented to hold a small file",
+      "The root directory has reached its largest allowed size"
+    ],
+    "answer": 1,
+    "explanation": "Each file needs an inode, and many file systems fix the number of inodes when the volume is formatted. Millions of small files can use them all up while data blocks remain free."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A file system runs in full data journaling mode, in which file data as well as metadata goes through the journal. How many times is each block of file data written to the disk?",
+    "options": [
+      "Once, in its final place only",
+      "Three times: journal, final place and a backup copy",
+      "Twice: once in the journal and once in its final place",
+      "Once, in the journal only"
+    ],
+    "answer": 2,
+    "explanation": "Every data block is logged first and later checkpointed to its home location. This doubling of writes is the price of full data journaling and the reason metadata-only modes are common."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "`ls -li` shows two file names in a directory with the same inode number. What does that tell you?",
+    "options": [
+      "One of them is a symbolic link to the other",
+      "One of them is a backup that the file system made by itself",
+      "They are separate copies that happen to hold the same contents",
+      "They are hard links: two names for one and the same file"
+    ],
+    "answer": 3,
+    "explanation": "The inode number identifies the file itself within a file system. Two names with the same number refer to one inode, so they share data, permissions and timestamps."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A file `data.csv` is created. Two hard links to it are then made, and after that one symbolic link. What link count does the file's inode now show?",
+    "options": [
+      "3",
+      "1",
+      "4",
+      "2"
+    ],
+    "answer": 0,
+    "explanation": "The link count is the number of directory entries that name the inode: the original name plus two hard links makes 3. A symbolic link is a separate file with its own inode and does not add to the count."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "An inode has 12 direct pointers plus a single and a double indirect pointer, and each indirect block holds 1,024 pointers. A file occupies 1,041 data blocks. How many extra blocks are needed just to hold pointers?",
+    "options": [
+      "3",
+      "6",
+      "2",
+      "1"
+    ],
+    "answer": 0,
+    "explanation": "Direct pointers cover 12 blocks and the single indirect block (1 pointer block) covers 1,024 more, 1,036 so far. The last 5 need the double indirect block and one second-level block under it: 1 + 2 = 3 pointer blocks."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "In the directory `/srv/app`, the command `ln -s ../shared/app.conf cfg` creates a symbolic link. Later the link is moved with `mv cfg bin/`, so it is now `/srv/app/bin/cfg`. Which file does the link now resolve to?",
+    "options": [
+      "`/srv/app/shared/app.conf`",
+      "`/shared/app.conf`",
+      "`/srv/shared/app.conf`",
+      "`/srv/app/bin/shared/app.conf`"
+    ],
+    "answer": 0,
+    "explanation": "A relative path in a symbolic link is resolved from the directory that holds the link. From `/srv/app/bin`, `..` is `/srv/app`, so the target becomes `/srv/app/shared/app.conf`; before the move it was `/srv/shared/app.conf`."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A shell has its umask set to 027. A program then creates a regular file and asks for mode 666. Which permissions does the new file get?",
+    "options": [
+      "750",
+      "639",
+      "640",
+      "027"
+    ],
+    "answer": 2,
+    "explanation": "The umask clears bits from the requested mode: 666 with the bits of 027 removed leaves 6, 4 and 0, so the file is `rw-r-----`. It is a bitwise operation, not a decimal subtraction."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A program often jumps straight to a record in the middle of a very large file. Which allocation method makes such a jump slowest?",
+    "options": [
+      "Contiguous allocation",
+      "Linked allocation, with each block holding the pointer to the next",
+      "Allocation by extents",
+      "Indexed allocation"
+    ],
+    "answer": 1,
+    "explanation": "With the pointers inside the data blocks, the only way to block k is to read every block before it. The other methods compute or look up the block's address without walking the file."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "On a traditional Unix file system, every directory contains the entries `.` and `..`, and these count as links. A directory `proj` holds 3 subdirectories and 5 regular files. What is the link count of `proj`?",
+    "options": [
+      "3",
+      "5",
+      "8",
+      "10"
+    ],
+    "answer": 1,
+    "explanation": "`proj` is named once in its parent and once by its own `.` entry, which makes 2. Each of the 3 subdirectories has a `..` entry pointing back to it: 2 + 3 = 5. Regular files add nothing."
+  }
+]

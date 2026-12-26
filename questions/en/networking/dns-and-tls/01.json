@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A recursive resolver with an empty cache knows only the addresses of the root servers. It resolves `www.example.com`, which has an A record and no CNAME. Every server it asks replies either with a referral that includes the next servers' addresses or with the final answer. How many queries does the resolver send?",
+    "options": [
+      "3",
+      "1",
+      "4",
+      "2"
+    ],
+    "answer": 0,
+    "explanation": "It asks a root server (referral to the `com` servers), a `com` server (referral to the `example.com` servers) and an `example.com` server (the A record). That is 3 queries."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Farid's site has an A record with a TTL of 86400 seconds. He will move the site to a new address at noon on Friday and wants almost every client to be using the new address within five minutes of the change. Which plan achieves this?",
+    "options": [
+      "Raise the TTL to a week before the move, so that resolvers refresh the record more often",
+      "Change the address and lower the TTL to 300 at the same moment at noon",
+      "Change the address at noon and leave the TTL alone, since resolvers are told of changes",
+      "Lower the TTL to 300 at least a day before the move, then change the address at noon"
+    ],
+    "answer": 3,
+    "explanation": "Copies cached under the old TTL can live for 86400 seconds, which is 24 hours, so the short TTL must be published at least a day ahead. After that every cached copy is at most 300 seconds old when the address changes."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "TLS 1.3 lets a returning client send 0-RTT 'early data' along with its first handshake message. Why should a server refuse a request such as 'move 50 units to account 7' when it arrives as early data?",
+    "options": [
+      "Early data can hold only headers, so the request body would be lost",
+      "Early data is sent before any keys exist, so it crosses the network unencrypted",
+      "An attacker who captures the early data can send it again, and the server may carry it out twice",
+      "Early data skips the TCP handshake, so it may reach the wrong server"
+    ],
+    "answer": 2,
+    "explanation": "Early data is encrypted, but it is not protected against replay in the way the rest of the connection is. It should therefore carry only requests that are harmless to repeat, such as a plain GET."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "On a plain DNS server with no extra features, the name `api.example.com` has three A records with three different addresses. What does a client get when it looks the name up?",
+    "options": [
+      "Only the numerically lowest of the three addresses",
+      "An error, because a name may have only one A record",
+      "One address, chosen after the DNS server checks which host is healthy",
+      "All three addresses in one answer, often in a different order each time"
+    ],
+    "answer": 3,
+    "explanation": "A name may have several A records, and a query returns the whole set. Servers commonly rotate the order, which spreads clients across the hosts, but plain DNS does not check whether a host is up."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Bongani opens an HTTPS page while on public Wi-Fi. What can someone listening on that network still learn?",
+    "options": [
+      "The cookies his browser sends with the request",
+      "The IP address of the server he is connected to",
+      "The text he types into a form on the page",
+      "The path and query string of the page he opened"
+    ],
+    "answer": 1,
+    "explanation": "TLS encrypts the whole HTTP message: path, headers, cookies and body. The IP addresses and ports stay visible, because the network needs them to deliver the packets."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "With no session resumption, how many round trips does the TLS handshake itself take before the client can send encrypted application data, in TLS 1.2 and in TLS 1.3?",
+    "options": [
+      "One in TLS 1.2 and two in TLS 1.3",
+      "Two in TLS 1.2 and two in TLS 1.3",
+      "Two in TLS 1.2 and one in TLS 1.3",
+      "Three in TLS 1.2 and two in TLS 1.3"
+    ],
+    "answer": 2,
+    "explanation": "TLS 1.3 has the client send its key share in the first message, so the keys are ready after one round trip. TLS 1.2 needs a second round trip to finish the key exchange."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A recursive resolver fetches a record whose TTL is 300 seconds and caches it. A client asks the resolver for the same record 120 seconds later. What TTL does the client see in the answer?",
+    "options": [
+      "120 seconds",
+      "300 seconds",
+      "180 seconds",
+      "0 seconds"
+    ],
+    "answer": 2,
+    "explanation": "A resolver counts the TTL down while the record sits in its cache and reports what is left: $300 - 120 = 180$ seconds."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Olu wants the bare domain `example.com`, the top of his zone, to be an alias for a hostname at his hosting provider. Why can he not use a standard CNAME record there?",
+    "options": [
+      "The top of a zone must hold SOA and NS records, and a CNAME may not share a name with other records",
+      "A CNAME record can point only to a name inside the same zone, never to another provider",
+      "A CNAME record at the top of a zone would be cached by resolvers for ever",
+      "A CNAME record works only for names that begin with `www`"
+    ],
+    "answer": 0,
+    "explanation": "A name that is a CNAME cannot carry other record data, but the top of every zone needs its SOA and NS records. The two rules cannot both hold, which is why providers offer special alias features for the bare domain."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "`blog.example.com` is a CNAME for `sites.host.example.net`. Nadia types `https://blog.example.com/` into her browser. Which name does the browser put in the HTTP `Host` header?",
+    "options": [
+      "The IP address that the lookup returned, because the name is no longer needed",
+      "Both names, written one after the other and separated by a comma",
+      "`sites.host.example.net`, because that is the canonical name of the server",
+      "`blog.example.com`, because a CNAME changes only where the name resolves, not the URL"
+    ],
+    "answer": 3,
+    "explanation": "A CNAME only affects the DNS lookup. The browser still builds its request from the URL it was given, so the `Host` header carries `blog.example.com`, and the hosting server must be set up to answer for that name."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A recursive resolver with nothing cached sends an iterative query for `www.example.org` to a root name server. What does the root server send back?",
+    "options": [
+      "A referral to the name servers for `org`",
+      "The IP address of `www.example.org`",
+      "A referral straight to the name servers of `example.org`",
+      "An error, because root servers answer only recursive queries"
+    ],
+    "answer": 0,
+    "explanation": "A root server knows only which servers handle each top-level domain. To an iterative query it gives the best it has: a referral to the `org` servers, which the resolver asks next."
+  }
+]

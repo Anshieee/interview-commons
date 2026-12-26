@@ -1,0 +1,128 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "In a doubly linked list, a new node X is placed between two neighbouring nodes A and B. How many pointer fields have to be written in all?",
+    "options": [
+      "2",
+      "3",
+      "6",
+      "4"
+    ],
+    "answer": 3,
+    "explanation": "X needs its `prev` set to A and its `next` set to B, A's `next` must become X, and B's `prev` must become X: four fields."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Nodes have `val` and `next`.\n```python\ndef probe(head):\n    a = b = head\n    for _ in range(3):\n        b = b.next\n    while b:\n        a = a.next\n        b = b.next\n    return a.val\n```\nWhat does `probe` return for 52 -> 17 -> 93 -> 48 -> 76 -> 21?",
+    "options": [
+      "76",
+      "93",
+      "48",
+      "21"
+    ],
+    "answer": 2,
+    "explanation": "`b` starts 3 nodes ahead of `a`, so when `b` falls off the end `a` is 3 nodes from the end. The 3rd node from the end holds 48."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Each node has `val` and `next`. This function is called on the list 3 -> 8 -> 1 -> 6.\n```python\ndef turn(head):\n    prev = None\n    while head:\n        nxt = head.next\n        head.next = prev\n        prev = head\n        head = nxt\n    return prev\n```\nRight after the loop body has run exactly twice, which list starts at `prev`, and where is `head`?",
+    "options": [
+      "`prev` starts 3 -> 8, and `head` is at 1",
+      "`prev` starts 8 -> 3, and `head` is at 1",
+      "`prev` starts 8 -> 3 -> 1, and `head` is at 6",
+      "`prev` starts 8 -> 3, and `head` is at 6"
+    ],
+    "answer": 1,
+    "explanation": "The first pass turns 3 into a one-node list. The second pass points 8 back at 3 and moves `prev` to 8, so `prev` starts 8 -> 3 while `head` has moved on to 1."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Each node has `val` and `next`.\n```python\ndef thin(head):\n    cur = head\n    while cur and cur.next:\n        cur.next = cur.next.next\n        cur = cur.next\n    return head\n```\nWhat list does `thin` return for 10 -> 20 -> 30 -> 40 -> 50 -> 60?",
+    "options": [
+      "10 -> 20 -> 40 -> 60",
+      "10 -> 30 -> 50",
+      "20 -> 40 -> 60",
+      "10 -> 30 -> 50 -> 60"
+    ],
+    "answer": 1,
+    "explanation": "Each pass unlinks the node after `cur` and then steps to the next node that is kept, so 20, 40 and 60 are removed and every node in an odd position stays."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A list has 7 nodes and no cycle. `slow` and `fast` both start at the head, and the loop `while fast and fast.next:` moves `slow` one node and `fast` two nodes on each pass. How many passes run before the loop stops?",
+    "options": [
+      "3",
+      "7",
+      "6",
+      "4"
+    ],
+    "answer": 0,
+    "explanation": "`fast` moves from node 1 to nodes 3, 5 and 7. At node 7 `fast.next` is empty, so the loop stops after 3 passes, with `slow` on node 4, the middle."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Nodes have `val` and `next`.\n```python\ndef pairs(head):\n    if head is None or head.next is None:\n        return head\n    second = head.next\n    head.next = pairs(second.next)\n    second.next = head\n    return second\n```\nWhat does `pairs` return for 15 -> 25 -> 35 -> 45 -> 55?",
+    "options": [
+      "55 -> 45 -> 35 -> 25 -> 15",
+      "25 -> 15 -> 45 -> 35 -> 55",
+      "25 -> 15 -> 45 -> 35",
+      "25 -> 15 -> 35 -> 45 -> 55"
+    ],
+    "answer": 1,
+    "explanation": "Each call swaps the first two nodes and joins them to the result for the rest. 15 and 25 swap, 35 and 45 swap, and the single node 55 is returned unchanged by the base case."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "`Node(v)` makes a node with value `v` and `next` set to `None`.\n```python\na, b, c = Node(1), Node(2), Node(3)\na.next = b\nb.next = c\np = a.next\na.next = c\np.next = a\n```\nStarting at `p` and following `next`, which values are visited?",
+    "options": [
+      "2, 1, 2, 1 and so on without end",
+      "2, 3",
+      "2, 1, 3",
+      "1, 3"
+    ],
+    "answer": 2,
+    "explanation": "`p` is the node holding 2. `a.next = c` makes 1 point to 3, and `p.next = a` makes 2 point to 1, so the chain is 2, 1, 3 and then ends."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Starting with an empty list, Mateus inserts 5 at the head, 2 at the tail, 9 at the head, 4 at the tail and 1 at the head. What is the list from head to tail?",
+    "options": [
+      "1 -> 9 -> 5 -> 2 -> 4",
+      "1 -> 9 -> 5 -> 4 -> 2",
+      "4 -> 2 -> 5 -> 9 -> 1",
+      "5 -> 2 -> 9 -> 4 -> 1"
+    ],
+    "answer": 0,
+    "explanation": "Head insertions pile up in front in reverse order (1, 9, 5) and tail insertions line up behind in arrival order (2, 4)."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A Java class `Node` has the fields `int val` and `Node next`.\n```java\nstatic int pick(Node head) {\n    Node a = head, b = head.next;\n    while (b != null && b.next != null) {\n        a = a.next;\n        b = b.next.next;\n    }\n    return a.val;\n}\n```\nWhat does `pick` return for 10 -> 20 -> 30 -> 40 -> 50 -> 60 -> 70 -> 80?",
+    "options": [
+      "80",
+      "50",
+      "30",
+      "40"
+    ],
+    "answer": 3,
+    "explanation": "`b` starts one node ahead, on 20, and visits 40, 60 and 80, where `b.next` is null. That is three passes, so `a` moves from 10 to 40, the first of the two middle nodes."
+  }
+]

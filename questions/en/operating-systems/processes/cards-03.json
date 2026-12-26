@@ -1,0 +1,58 @@
+[
+  {
+    "id": 1,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "What do the long-term, medium-term and short-term schedulers do?",
+    "explanation": "The short-term scheduler, or CPU scheduler, picks which ready process runs next and is invoked very often, at every interrupt or time-slice end, so it must be fast. The long-term scheduler decides which new jobs are admitted into memory at all, controlling the degree of multiprogramming; it matters mainly in batch systems and is almost absent in desktop systems. The medium-term scheduler temporarily swaps processes out of memory to disk and back in later, reducing memory pressure or improving the mix of CPU-bound and I/O-bound work. In practice, the short-term scheduler is the one people usually mean when they say the scheduler."
+  },
+  {
+    "id": 2,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Explain copy-on-write after fork to a junior with an example.",
+    "explanation": "When a process calls fork, the child needs what looks like a full copy of the parent's memory, which could be gigabytes. Instead of copying it all, the kernel lets parent and child share the same physical pages and marks them read-only. Only when one of them writes to a page does a fault occur, and the kernel then copies just that one 4 KB page for the writer. So if a shell forks and the child immediately calls exec to run another program, almost nothing is ever copied. The catch is that a parent that keeps writing to many pages after a fork, like a busy cache doing a background save, can see memory use and latency jump as pages are copied."
+  },
+  {
+    "id": 3,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Why does a browser such as Chrome run each site in a separate process instead of separate threads?",
+    "explanation": "Threads of one process share a single address space, so a crash or memory corruption in one thread can bring down the whole program and every tab with it. Separate processes are isolated by the operating system, so if one site's renderer crashes, only that tab dies and the browser survives. Isolation also helps security: a renderer process can be sandboxed with very few rights, and a malicious page that exploits a bug cannot directly read the memory of another site's process. The cost is more memory, since each process has its own copies of data structures, and communication between processes is slower than sharing memory between threads. Browsers accept that cost, and limit it by sharing processes when memory is low."
+  },
+  {
+    "id": 4,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "What is the difference between a program and a process?",
+    "explanation": "A program is a passive file on disk containing instructions and data, while a process is a program in execution with its own state. A process has a program counter, registers, a stack, a heap, open files and an entry in the kernel's process table. The same program can run as many processes at once, for example several windows of a text editor, and each has its own memory and state. So the program is like a recipe and the process is someone actually cooking from it."
+  },
+  {
+    "id": 5,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is a signal in Unix, and what is the difference between SIGTERM and SIGKILL?",
+    "explanation": "A signal is a small asynchronous notification sent to a process by the kernel or another process, for example when the user presses Ctrl+C, a child exits or a timer expires. A process can catch most signals with a handler, ignore them or let the default action happen. SIGTERM politely asks the process to terminate, so a well-written program can catch it, save its work, close files and exit cleanly. SIGKILL cannot be caught or ignored and the kernel stops the process immediately, so nothing gets cleaned up. That is why you should send SIGTERM first and use SIGKILL only when the process does not respond."
+  },
+  {
+    "id": 6,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is a daemon process?",
+    "explanation": "A daemon is a background process that runs without being attached to a terminal or a logged-in user, usually started at boot and kept running to provide a service. Examples are a web server waiting for connections, a scheduler that runs jobs at set times, or a logging service. To become a daemon a process typically detaches from its controlling terminal, changes its working directory to the root and closes or redirects its standard input and output. Because no user is watching it, a daemon reports problems through log files, so good logging is essential when one misbehaves."
+  },
+  {
+    "id": 7,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "How does a Unix shell run a pipeline such as ls | wc -l?",
+    "explanation": "The shell first calls pipe, which gives it two file descriptors, one for the read end and one for the write end. It then forks a child for ls, and in that child uses dup2 to make the write end become standard output, closes the unused descriptors, and calls exec to run ls. It forks a second child for wc, uses dup2 to make the read end its standard input, closes the rest, and execs wc. The parent closes both ends of the pipe and waits for both children. Closing the unused ends matters, because wc only sees end of file when every write end is closed, so a forgotten descriptor makes the pipeline hang."
+  },
+  {
+    "id": 8,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "Your program starts a child process, writes a large input to the child's standard input, and only then reads the child's output. With small inputs it works, but with large inputs both processes hang. Why?",
+    "explanation": "Pipes have a fixed kernel buffer, often 64 KB on Linux. The child reads some input and writes output, but nobody is reading its output pipe yet, so once that pipe is full the child blocks on its write and stops reading input. Then the parent's input pipe fills and the parent blocks on its write too, and each is waiting for the other, which is a deadlock. Small inputs fit in the buffers, so the bug stays hidden in testing. The fix is to read and write at the same time, using a separate thread for one direction, non-blocking I/O with poll, or a helper such as Python's communicate(), which handles both pipes together, or to write the input to a temporary file instead of a pipe."
+  }
+]

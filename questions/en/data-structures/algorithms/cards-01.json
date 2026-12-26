@@ -1,0 +1,79 @@
+[
+  {
+    "id": 1,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "When you have to pick between a short clever trick and a longer straightforward method in an interview, how do you explain the choice?",
+    "explanation": "I look at three things: whether I can prove the trick is correct, whether I can write it without bugs under time pressure, and whether it actually changes the complexity. For example, reversing words in a sentence by reversing the whole string and then each word is a neat O(1)-extra-space trick, while splitting and joining is O(n) extra space but obvious. If memory is not a stated concern, I would write the split-and-join version and mention the in-place trick as an option. If the interviewer asks for constant extra space, then the trick becomes the requirement and I explain why reversing twice puts the words in order. The point is to tie the choice to a stated requirement, not to showing off."
+  },
+  {
+    "id": 2,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "In an array, every number appears exactly twice except one. How would you find the single number, and how does the XOR method compare with using a hash set?",
+    "explanation": "With a hash set you add each number the first time you see it and remove it the second time, and the one left at the end is the answer, which takes O(n) time and O(n) memory. The XOR method uses the facts that a number XOR itself is 0, a number XOR 0 is itself, and XOR does not care about order. So XOR-ing all the elements together cancels every pair and leaves the single number, in O(n) time and O(1) memory; for example, 4, 1, 2, 1, 2 gives 4. The weakness of XOR is that it depends exactly on the twice rule: if the others appeared three times, you would need to count each bit modulo 3 instead. A hash map of counts handles any version of the problem and is easier for a reader to follow, so I would mention both and explain the trade-off."
+  },
+  {
+    "id": 3,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is the two-pointer technique? Give an example of a problem it solves.",
+    "explanation": "The two-pointer technique keeps two indexes into a sequence and moves them according to a rule, often one from each end or both moving forward at different speeds. For example, to check whether a sorted array has two numbers that add up to a target, start one pointer at each end: if the sum is too small move the left pointer right, if too large move the right pointer left. This finds the pair, or shows there is none, in O(n) time and O(1) extra memory. It also suits tasks such as checking a palindrome or removing duplicates from a sorted array in place."
+  },
+  {
+    "id": 4,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "How would you compute a to the power b, modulo m, when b can be as large as 10 to the 18?",
+    "explanation": "Multiplying a by itself b times is impossible at that size, so I would use fast exponentiation, also called square-and-multiply. Start with result equal to 1; while b is greater than zero, if b is odd multiply the result by a, then square a and halve b, taking everything modulo m at each step. This uses the binary digits of b, so it needs about 60 iterations for 10 to the 18 instead of a billion billion multiplications; for example 3 to the 13 is 3 to the 8 times 3 to the 4 times 3 to the 1, because 13 is 1101 in binary. Taking the remainder after every multiplication keeps the numbers small, but in C or Java a product of two values near 10 to the 18 overflows 64 bits, so for such a large m you need 128-bit arithmetic or a safe multiply routine. Python's built-in pow with three arguments already does all this, and the same idea is used in RSA and in computing modular inverses."
+  },
+  {
+    "id": 5,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What does Big-O notation mean? Give an example.",
+    "explanation": "Big-O notation describes how the running time or memory use of an algorithm grows as the input size $n$ grows, and it is most often quoted for the worst case. It keeps only the fastest-growing term and ignores constant factors, so an algorithm that takes $3n + 5$ steps is $O(n)$. For example, a linear search through an unsorted list of $n$ items is $O(n)$ because in the worst case it checks every item, while reading an array element by its index is $O(1)$ because it takes the same time whatever the size of the array. Two nested loops that each run over all $n$ items take $O(n^2)$ time. Big-O lets us compare algorithms independently of the hardware or the programming language."
+  },
+  {
+    "id": 6,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "How do you reverse a singly linked list?",
+    "explanation": "Walk the list once with three pointers: previous (starting as null), current, and next. At each step save current.next, point current.next back to previous, then move previous and current one step forward. When current becomes null, previous is the new head. This takes O(n) time and O(1) extra space; a recursive version also works but uses O(n) stack space."
+  },
+  {
+    "id": 7,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Compare merge sort and quick sort.",
+    "explanation": "Both are divide-and-conquer sorting algorithms with O(n log n) average time. Merge sort splits the array in half, sorts each half and merges them; it is always O(n log n), is stable, but needs O(n) extra memory for merging. Quick sort picks a pivot, partitions the items around it and sorts each side; it sorts in place and is usually fast in practice, but a consistently bad pivot gives O(n^2) in the worst case. Choosing the pivot at random makes that worst case very unlikely."
+  },
+  {
+    "id": 8,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "What do you do if you get stuck in the middle of a coding interview?",
+    "explanation": "I keep talking instead of going silent, because the interviewer can only help if they can see what I am thinking. I go back to a small concrete example and solve it by hand, watching what steps I take, since that often reveals the algorithm. I try common tools one by one: could sorting help, could a hash map remember something, is there a recursive structure, would two pointers work. If I still have nothing better, I write the brute force so there is a working solution. If the interviewer gives a hint, I take it openly and build on it, because using a hint well is a skill they also judge."
+  },
+  {
+    "id": 9,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "You must check whether some subset of 40 numbers adds up to a target value. Trying all subsets is too slow, and the numbers are too large for a DP table. What would you do?",
+    "explanation": "There are 2 to the power 40 subsets, about a trillion, which is too many to try, and the usual DP over sums needs a table as large as the target, which is impossible for large values. Meet in the middle splits the numbers into two halves of 20. You list all subset sums of each half, about a million each, and sort one list. For each sum s from the first half, you binary search the second list for target minus s. That costs about O(2 to the power n/2 times n), a few tens of millions of steps, at the cost of storing a million sums."
+  },
+  {
+    "id": 10,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is the time complexity of insertion sort, and when is it a good choice?",
+    "explanation": "Insertion sort takes each element and shifts it left into its place among the already sorted elements. It is O(n^2) in the average and worst cases but O(n) when the input is already sorted or nearly sorted. It is simple, stable, sorts in place and has very low overhead. That is why it is a good choice for small or nearly sorted arrays, and why hybrid sorts use it for short sub-arrays."
+  },
+  {
+    "id": 11,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "Comparison-based sorting cannot beat O(n log n) in the worst case. How does counting sort get around this?",
+    "explanation": "Any comparison sort can be drawn as a decision tree with at least n! leaves, so its height, the number of comparisons in the worst case, is at least log2(n!), which grows like n log n. Counting sort does not compare elements at all: it counts how many times each key value occurs and uses those counts to place items directly. It runs in O(n + k), where k is the range of key values. It is therefore fast only when keys are integers in a small range."
+  }
+]

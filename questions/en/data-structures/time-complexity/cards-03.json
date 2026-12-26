@@ -1,0 +1,65 @@
+[
+  {
+    "id": 1,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Explain to a junior developer why T(n) = 2T(n - 1) + 1 is exponential while T(n) = 2T(n / 2) + 1 is only linear.",
+    "explanation": "Both recurrences make two recursive calls, so the difference lies in how fast the problem shrinks. In the first, each call reduces the size by one, so the recursion is n levels deep and the number of calls doubles at every level, giving about 2 to the n calls; Tower of Hanoi is the classic example with 2 to the n minus 1 moves. In the second, each call halves the size, so there are only log base 2 of n levels. Level k has 2 to the k calls, and the bottom level has 2 to the log n, which is n calls, so the total is about 2n, which is O(n); finding the maximum of an array by splitting it in half behaves this way. The lesson is to draw the recursion tree and count its levels and its nodes rather than judge by the number of calls alone."
+  },
+  {
+    "id": 2,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "What is space complexity, and does a recursive function use extra space?",
+    "explanation": "Space complexity measures how much extra memory an algorithm needs as a function of its input size, beyond the input itself. Arrays, hash maps and other structures you create count, and so does the call stack. A recursive function uses one stack frame per active call, so it needs O(depth) space even if it allocates nothing else; recursive binary search uses O(log n), while summing a list recursively uses O(n). Merge sort needs O(n) extra space for merging, whereas heap sort sorts in place with O(1). Often you can trade space for time, such as storing results in a hash map to avoid recomputing them."
+  },
+  {
+    "id": 3,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "Explain to a junior developer why repeatedly halving gives O(log n), and why the base of the logarithm is not written in Big-O.",
+    "explanation": "If each step cuts the remaining work in half, after k steps n divided by 2 to the power k is left, and we stop when that reaches 1, so k is log base 2 of n. That grows very slowly: a million items need about 20 halvings and a billion need about 30. The same happens in a loop where i doubles each time until it reaches n. The base is dropped because a logarithm in one base is just a constant multiple of a logarithm in another base, and Big-O ignores constant factors, so log base 2, log base 10 and the natural log are all O(log n). Be careful not to extend this to exponents, though: 2 to the n and 3 to the n differ by a factor that grows without limit, so those bases do matter."
+  },
+  {
+    "id": 4,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "Is an algorithm that takes 2n steps slower than one that takes n steps in Big-O terms? Why are constants dropped?",
+    "explanation": "In Big-O terms both are O(n), because Big-O describes how the running time grows as the input grows, not the exact number of steps. Doubling the input doubles the time for both, so they belong to the same growth class, and constants also depend on the machine and language anyway. Lower-order terms are dropped for the same reason, so 3n^2 + 5n + 7 is O(n^2). In practice constants still matter: for small inputs an O(n^2) algorithm with tiny constants, such as insertion sort, can beat an O(n log n) one, which is why real sort libraries switch to it for small pieces."
+  },
+  {
+    "id": 5,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "When you state space complexity, should the output count? Explain auxiliary space versus total space.",
+    "explanation": "Total space includes the input, the output and everything else you allocate, while auxiliary space counts only the extra memory your algorithm uses beyond the input. Most interview answers quote auxiliary space, and many people also leave out the output, because any solution must produce it. For example, a function that returns all n squared pairs needs O(n squared) memory for the result, but if it uses only a few loop variables you could say its auxiliary space is O(1). The confusion comes when one person counts the output and another does not, so the safe habit is to say which you mean."
+  },
+  {
+    "id": 6,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "What hidden costs inside a loop can make a solution slower than it looks, and how do you point them out?",
+    "explanation": "Some operations look like one step but are not. Building a string by concatenation in a loop can copy the whole string each time in languages with immutable strings, giving O(n squared) in total, so I use a list and join at the end or a string builder. Taking a slice copies the elements, checking whether a value is in a list scans it in O(n), and removing the first element of an array list shifts every other element. Library calls such as sort inside a loop multiply the cost too. When I explain complexity I name these operations explicitly, which shows the interviewer I know what the language does underneath."
+  },
+  {
+    "id": 7,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "How would you explain O(log n) to a junior who finds it abstract?",
+    "explanation": "O(log n) means the work grows with the number of times you can halve the input until one item is left. Start with a million sorted names and look at the middle one: you can throw away half, leaving half a million, then a quarter million, and so on. After about 20 halvings only one name remains, because two to the power 20 is about a million. If the list grows to a billion names, you need only about 30 steps. That is why binary search and balanced trees stay fast even for very large inputs, while a linear scan would grow from a million steps to a billion."
+  },
+  {
+    "id": 8,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "The interviewer asks whether you can do better than your current solution. How do you decide whether further improvement is possible?",
+    "explanation": "I think about a lower bound, the least work any correct algorithm must do. If every element could affect the answer, any solution must read all n of them, so O(n) time is the best possible and an O(n) solution is already optimal in time. For sorting by comparisons, there is a known lower bound of about n log n comparisons in the worst case, written Omega(n log n), so I cannot beat it unless the values have special structure, such as small integers where counting sort works. If I am already at the bound, I can still offer improvements in extra space or constant factors. Explaining this reasoning is a strong answer even when the honest result is that no faster algorithm exists."
+  },
+  {
+    "id": 9,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "An algorithm splits its input in half, solves both halves recursively and does linear work to combine them. What is its running time, and why?",
+    "explanation": "The recurrence is T(n) = 2T(n/2) + n, which solves to O(n log n). Picture the recursion tree: the top level does n work, the next level has two problems of size n/2 doing n work in total, the next has four of size n/4, again n in total, and so on. Halving reaches size 1 after about log n levels, so the total is n times log n. Merge sort is exactly this pattern. Compare it with binary search, T(n) = T(n/2) + 1, which recurses into only one half with constant extra work and is O(log n)."
+  }
+]

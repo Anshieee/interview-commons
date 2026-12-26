@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A switch's management interface is 10.14.6.81/28. Which address reaches every host on that subnet at once?",
+    "options": [
+      "10.14.6.94",
+      "10.14.6.95",
+      "10.14.6.255",
+      "10.14.6.87"
+    ],
+    "answer": 1,
+    "explanation": "/28 subnets step by 16, so 81 is in the block 80 to 95. The top address of the block, 10.14.6.95, is the broadcast."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "The summary route 10.20.48.0/20 stands for how many /24 networks, and which is the last of them?",
+    "options": [
+      "16 networks, ending with 10.20.63.0/24",
+      "32 networks, ending with 10.20.79.0/24",
+      "16 networks, ending with 10.20.64.0/24",
+      "8 networks, ending with 10.20.55.0/24"
+    ],
+    "answer": 0,
+    "explanation": "24 − 20 = 4 bits, so the route holds $2^4 = 16$ networks. They run from third octet 48 to 48 + 15 = 63, so the last is 10.20.63.0/24."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A printer is set to 10.8.3.205 with the mask 255.255.255.224. What is the network address of its subnet?",
+    "options": [
+      "10.8.3.200",
+      "10.8.3.223",
+      "10.8.3.0",
+      "10.8.3.192"
+    ],
+    "answer": 3,
+    "explanation": "The mask 255.255.255.224 is /27, so subnets step by 32 in the last octet. The largest multiple of 32 not above 205 is 192, giving 10.8.3.192."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A subnet's network address is 172.16.88.0 and it holds 2046 usable hosts. What is its broadcast address?",
+    "options": [
+      "172.16.95.255",
+      "172.16.88.255",
+      "172.16.95.254",
+      "172.16.91.255"
+    ],
+    "answer": 0,
+    "explanation": "$2046 = 2^{11} - 2$, so there are 11 host bits and the prefix is /21, which spans 8 values of the third octet: 88 to 95. The broadcast is 172.16.95.255."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Four departments need 200, 100, 50 and 50 hosts, each in the smallest subnet that fits. Can 10.10.0.0/23 hold all four?",
+    "options": [
+      "Yes, with a /25 left over",
+      "Yes, and it is used up exactly",
+      "No, a /22 is needed",
+      "Yes, with a /26 left over"
+    ],
+    "answer": 1,
+    "explanation": "The departments need a /24, a /25 and two /26 blocks: 256 + 128 + 64 + 64 = 512 addresses. A /23 holds exactly 512, so everything fits with nothing left."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "The mask 255.255.240.0 leaves room for how many usable hosts in each subnet?",
+    "options": [
+      "2046",
+      "8190",
+      "4096",
+      "4094"
+    ],
+    "answer": 3,
+    "explanation": "255.255.240.0 is /20, which leaves 12 host bits. $2^{12} - 2 = 4094$ usable hosts."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "The networks 172.16.0.0/24, 172.16.1.0/24 and 172.16.2.0/24 must be advertised in as few routes as possible without covering any other address. Which routes?",
+    "options": [
+      "172.16.0.0/23 and 172.16.2.0/23",
+      "172.16.0.0/24 and 172.16.1.0/23",
+      "172.16.0.0/22 alone",
+      "172.16.0.0/23 and 172.16.2.0/24"
+    ],
+    "answer": 3,
+    "explanation": "0 and 1 pair up into 172.16.0.0/23, but 2 has no partner, because 172.16.3.0/24 is not in the list. A /22, or a /23 starting at 2, would also cover 172.16.3.0/24, so two routes are needed."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A /24 must supply two subnets for 50 hosts each, two for 25 hosts each, and four /30 links, each in the smallest block that fits. How many addresses of the /24 are left unassigned?",
+    "options": [
+      "32",
+      "98",
+      "48",
+      "64"
+    ],
+    "answer": 2,
+    "explanation": "50 hosts need a /26 (64 addresses) and 25 hosts need a /27 (32 addresses); a /30 holds 4. The blocks use 2 × 64 + 2 × 32 + 4 × 4 = 208 addresses, leaving 256 − 208 = 48."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "192.168.5.0/24 is divided into /27 subnets. Counting the subnet that starts at .0 as the first, what is the first usable host of the fifth subnet?",
+    "options": [
+      "192.168.5.128",
+      "192.168.5.129",
+      "192.168.5.97",
+      "192.168.5.161"
+    ],
+    "answer": 1,
+    "explanation": "/27 subnets start at 0, 32, 64, 96, 128 and so on, so the fifth starts at 4 × 32 = 128. Its first host is 192.168.5.129."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "The private block 172.16.0.0/12 is equal to how many /16 networks?",
+    "options": [
+      "12",
+      "32",
+      "16",
+      "256"
+    ],
+    "answer": 2,
+    "explanation": "16 − 12 = 4 bits, so the block holds $2^4 = 16$ networks of size /16: 172.16.0.0/16 to 172.31.0.0/16."
+  }
+]

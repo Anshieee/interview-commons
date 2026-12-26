@@ -1,0 +1,106 @@
+[
+  {
+    "id": 1,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "Selection sort on 10 items makes exactly 45 key comparisons whether the input is already sorted or in reverse order.",
+    "answer": true,
+    "explanation": "It always scans the whole unsorted part for the minimum: $9 + 8 + \\dots + 1 = 45$ comparisons, independent of the input order."
+  },
+  {
+    "id": 2,
+    "kind": "tf",
+    "difficulty": 1,
+    "text": "The standard top-down merge sort takes $\\Theta(n \\log n)$ time whether its input is already sorted, reversed or in random order.",
+    "answer": true,
+    "explanation": "It always halves the array down to single items and merges back up through about $\\log_2 n$ levels of $\\Theta(n)$ work each, whatever the order of the keys."
+  },
+  {
+    "id": 3,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "Counting sort orders $n$ integer keys drawn from the range 0 to $k$ in $O(n)$ time, no matter how large $k$ is.",
+    "answer": false,
+    "explanation": "It also sets up and walks a count array of $k + 1$ entries, so its time is $O(n + k)$. If $k$ is far larger than $n$, that term dominates."
+  },
+  {
+    "id": 4,
+    "kind": "tf",
+    "difficulty": 1,
+    "text": "Heapsort is a stable sort: records with equal keys always come out in the order they went in.",
+    "answer": false,
+    "explanation": "Building the heap and swapping the root with the last item move records over long distances, which can reorder equal keys. Heapsort is in-place but not stable."
+  },
+  {
+    "id": 5,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "This Python code prints `[('fig', 2), ('date', 2), ('kiwi', 3), ('plum', 3)]`.\n```python\npairs = [(\"kiwi\", 3), (\"fig\", 2), (\"plum\", 3), (\"date\", 2)]\nprint(sorted(pairs, key=lambda p: p[1]))\n```",
+    "answer": true,
+    "explanation": "Python's `sorted` is stable, so pairs with the same number keep their original order: fig before date, and kiwi before plum."
+  },
+  {
+    "id": 6,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "The usual selection sort, which swaps the smallest remaining item into place, is a stable sort.",
+    "answer": false,
+    "explanation": "The long-distance swap can jump one record over an equal one: on the keys 5a, 5b, 2 the first swap gives 2, 5b, 5a, with the two 5s reversed."
+  },
+  {
+    "id": 7,
+    "kind": "tf",
+    "difficulty": 3,
+    "text": "If every element of an array is at most $k$ positions away from its place in sorted order, insertion sort finishes in $O(nk)$ time.",
+    "answer": true,
+    "explanation": "Each element can be out of order with only $O(k)$ others, so there are $O(nk)$ inversions, and insertion sort does one shift per inversion plus $O(n)$ extra work."
+  },
+  {
+    "id": 8,
+    "kind": "tf",
+    "difficulty": 3,
+    "text": "Least-significant-digit radix sort still sorts correctly if each digit pass uses an unstable sorting method, provided that the pass orders its own digit correctly.",
+    "answer": false,
+    "explanation": "A later pass must keep the order that earlier passes set up among keys with the same current digit. An unstable pass can scramble that order, so every pass has to be stable."
+  },
+  {
+    "id": 9,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "Choosing the pivot uniformly at random makes quicksort's worst-case running time $O(n \\log n)$.",
+    "answer": false,
+    "explanation": "Random pivots make the expected time $O(n \\log n)$ on every input, but an unlucky run of picks can still split off one element at a time, so the worst case stays $\\Theta(n^2)$."
+  },
+  {
+    "id": 10,
+    "kind": "tf",
+    "difficulty": 1,
+    "text": "A bubble sort that stops after a pass with no swaps handles an already sorted array of 50 items in a single pass of 49 comparisons.",
+    "answer": true,
+    "explanation": "The first pass compares the 49 neighbouring pairs, swaps nothing, and the early exit ends the sort there. This is its linear best case."
+  },
+  {
+    "id": 11,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "Merging a sorted list of 6 items with a sorted list of 9 items by the standard two-pointer merge never takes more than 14 comparisons.",
+    "answer": true,
+    "explanation": "Every comparison sends one item to the output, and the last item never needs one, so the most is $6 + 9 - 1 = 14$."
+  },
+  {
+    "id": 12,
+    "kind": "tf",
+    "difficulty": 3,
+    "text": "No comparison-based sort can guarantee to sort 4 distinct keys with fewer than 5 comparisons in the worst case.",
+    "answer": true,
+    "explanation": "There are $4! = 24$ possible orders, and 4 yes/no comparisons can tell apart at most $2^4 = 16$ of them, so at least $\\lceil \\log_2 24 \\rceil = 5$ are needed."
+  },
+  {
+    "id": 13,
+    "kind": "tf",
+    "difficulty": 3,
+    "text": "Quicksort with the Lomuto partition and the last element as pivot runs in $O(n \\log n)$ time on an array whose $n$ keys are all equal.",
+    "answer": false,
+    "explanation": "With all keys equal, every other key lands on the same side of the pivot, so each call shrinks the problem by just one. That gives $(n-1) + (n-2) + \\dots + 1$ comparisons, which is $\\Theta(n^2)$."
+  }
+]

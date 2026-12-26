@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A warehouse subnet uses the mask 255.255.255.248. Leaving out the network and broadcast addresses, how many devices can it number?",
+    "options": [
+      "14",
+      "8",
+      "6",
+      "7"
+    ],
+    "answer": 2,
+    "explanation": "255.255.255.248 is /29, which leaves 3 host bits. $2^3 - 2 = 6$ usable addresses."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Which plan splits 192.168.0.0/24 into valid subnets that do not overlap?",
+    "options": [
+      "192.168.0.0/25, 192.168.0.128/26, 192.168.0.192/27",
+      "192.168.0.0/26, 192.168.0.64/25, 192.168.0.192/26",
+      "192.168.0.0/25, 192.168.0.64/26, 192.168.0.128/26",
+      "192.168.0.0/25, 192.168.0.128/25, 192.168.0.192/27"
+    ],
+    "answer": 0,
+    "explanation": "A /25 must start at 0 or 128 and a /26 at 0, 64, 128 or 192. The plan 0/25, 128/26, 192/27 covers 0 to 127, 128 to 191 and 192 to 223 with no overlap; each other plan has a block that overlaps another or starts off its boundary (64 is not a /25 boundary)."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Mateo's PC is 192.168.77.100/28. What is the highest address another host on his subnet could use?",
+    "options": [
+      "192.168.77.254",
+      "192.168.77.111",
+      "192.168.77.110",
+      "192.168.77.126"
+    ],
+    "answer": 2,
+    "explanation": "/28 subnets step by 16, so 100 is in the block 96 to 111. 111 is the broadcast, so the last usable host is 192.168.77.110."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "The eight networks 172.20.100.0/24 to 172.20.107.0/24 must be covered by a single route. Which is the most specific valid prefix that covers all eight?",
+    "options": [
+      "172.20.96.0/20",
+      "172.20.100.0/21",
+      "172.20.96.0/21",
+      "172.20.104.0/21"
+    ],
+    "answer": 0,
+    "explanation": "100 is 01100100 and 107 is 01101011, which share only their first four bits, 0110. The prefix is 16 + 4 = 20 bits long: 172.20.96.0/20. No /21 works, because the run does not start on a multiple of 8."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "What is the first usable host address in 10.60.4.128/25?",
+    "options": [
+      "10.60.4.128",
+      "10.60.4.1",
+      "10.60.4.130",
+      "10.60.4.129"
+    ],
+    "answer": 3,
+    "explanation": "The network address is 10.60.4.128 itself, and the first host is the address straight after it: 10.60.4.129."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Which of these is the same address as 2001:db8:0:0:1::?",
+    "options": [
+      "2001:db8:1::",
+      "2001:db8:0:1::",
+      "2001:db8::1:0:0:0",
+      "2001:db8::1"
+    ],
+    "answer": 2,
+    "explanation": "In full the address is 2001:0db8:0000:0000:0001:0000:0000:0000, with the 1 in the fifth group. 2001:db8::1:0:0:0 also has two zero groups before the 1 and three after it; the others put the 1 in another group."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Lucía configures 172.21.203.4/18 on a server. Which broadcast address will the server use?",
+    "options": [
+      "172.21.255.255",
+      "172.21.203.255",
+      "172.21.207.255",
+      "172.21.223.255"
+    ],
+    "answer": 0,
+    "explanation": "A /18 leaves 6 bits of the third octet for hosts, so networks step by 64 there. 203 is in the block 192 to 255, so the broadcast is 172.21.255.255."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A point-to-point link uses 203.0.113.64/30. Which of its four addresses is the broadcast?",
+    "options": [
+      "203.0.113.66",
+      "203.0.113.67",
+      "203.0.113.64",
+      "203.0.113.65"
+    ],
+    "answer": 1,
+    "explanation": "A /30 holds four addresses: 64 is the network, 65 and 66 are the two hosts, and 67, the last, is the broadcast."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Which host shares a subnet with 172.16.9.140/27?",
+    "options": [
+      "172.16.9.190",
+      "172.16.9.158",
+      "172.16.9.160",
+      "172.16.9.127"
+    ],
+    "answer": 1,
+    "explanation": "/27 subnets step by 32, so 140 is in the block 128 to 159, with hosts 129 to 158. Only 172.16.9.158 is inside it."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "How is 2001:db8::8:800:200c:417a written out in full?",
+    "options": [
+      "2001:0db8:0000:0000:0000:0008:0800:200c:417a",
+      "2001:db80:0000:0000:8000:8000:200c:417a",
+      "2001:0db8:0000:0008:0800:200c:417a",
+      "2001:0db8:0000:0000:0008:0800:200c:417a"
+    ],
+    "answer": 3,
+    "explanation": "Six groups are written, so `::` stands for the two missing all-zero groups, making eight. Each short group is then padded with zeros on the left: db8 becomes 0db8, 8 becomes 0008 and 800 becomes 0800."
+  }
+]

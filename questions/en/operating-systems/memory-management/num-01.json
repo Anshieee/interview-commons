@@ -1,0 +1,110 @@
+[
+  {
+    "id": 1,
+    "kind": "num",
+    "difficulty": 3,
+    "text": "A 32-bit system has 4 KiB pages and two-level paging: 10 bits index the outer table, 10 bits index an inner table and 12 bits are the offset. Every table fills exactly one page, and an inner table exists only if some page it maps is in use. A process uses just the lowest 6 MiB of its address space (code and data) and the highest 2 MiB (stack). How much memory do its page tables occupy? Answer in KiB.",
+    "answer": 16,
+    "unit": "KiB",
+    "explanation": "One inner table maps 1,024 pages of 4 KiB, which is 4 MiB. The lowest 6 MiB needs 2 inner tables and the top 2 MiB needs 1, so with the outer table there are 4 tables of 4 KiB each: 16 KiB."
+  },
+  {
+    "id": 2,
+    "kind": "num",
+    "difficulty": 2,
+    "text": "A buddy allocator holds a single free block of 1,024 KiB when a request for 70 KiB arrives. How many times does it split a block in two before it can hand over a block of the right size?",
+    "answer": 3,
+    "unit": "splits",
+    "explanation": "The smallest power-of-two block that holds 70 KiB is 128 KiB. Getting there takes three splits: 1,024 into 512, 512 into 256, and 256 into 128."
+  },
+  {
+    "id": 3,
+    "kind": "num",
+    "difficulty": 3,
+    "text": "On a demand-paged system a memory access normally takes 100 ns, and an access that causes a page fault takes an extra 20 ms on top of that. The designers want the effective access time to be no more than 110 ns. The largest page-fault rate that allows this is one fault in every N accesses. What is N?",
+    "answer": 2000000,
+    "unit": "accesses",
+    "explanation": "20 ms is 20,000,000 ns, so with fault rate p the effective time is 100 + p × 20,000,000 ns. Keeping it at or below 110 ns needs p × 20,000,000 ≤ 10, so p is at most 10 / 20,000,000, which is one fault in 2,000,000 accesses."
+  },
+  {
+    "id": 4,
+    "kind": "num",
+    "difficulty": 1,
+    "text": "A system uses pages of 64 KiB. How many bits of each logical address form the offset within the page?",
+    "answer": 16,
+    "unit": "bits",
+    "explanation": "64 KiB = $2^6 \\times 2^{10} = 2^{16}$ bytes, so 16 bits are needed to pick out one byte of a page."
+  },
+  {
+    "id": 5,
+    "kind": "num",
+    "difficulty": 3,
+    "text": "An `int` takes 4 bytes and pages are 256 bytes. The array below starts at a page boundary, and 16 frames, all empty at first, are available for its pages under least-recently-used replacement. The code itself and the loop counters cause no page faults.\n```c\nint grid[64][64];\nfor (int col = 0; col < 64; col++)\n    for (int row = 0; row < 64; row++)\n        grid[row][col] = 0;\n```\nHow many page faults do the assignments cause?",
+    "answer": 4096,
+    "unit": "page faults",
+    "explanation": "One row is 64 × 4 = 256 bytes, exactly one page, so the array covers 64 pages. The loop goes down a column, touching all 64 pages in turn, and with only 16 frames a page is always evicted long before it is touched again. Every one of the 64 × 64 = 4,096 assignments faults."
+  },
+  {
+    "id": 6,
+    "kind": "num",
+    "difficulty": 2,
+    "text": "A process image of 73,000 bytes is loaded on a system with 4,096-byte pages. How many bytes of its last page are left unused?",
+    "answer": 728,
+    "unit": "bytes",
+    "explanation": "73,000 / 4,096 is a little under 18, so 18 pages are needed, which hold 73,728 bytes. That leaves 73,728 - 73,000 = 728 bytes of internal fragmentation."
+  },
+  {
+    "id": 7,
+    "kind": "num",
+    "difficulty": 3,
+    "text": "With demand paging, a memory access takes 200 ns when the page is in memory. One access in every 10,000 causes a page fault, and such an access takes 10 ms in all. What is the effective access time? Answer in ns to two decimal places.",
+    "answer": 1199.98,
+    "unit": "ns",
+    "explanation": "10 ms is 10,000,000 ns. The effective time is 0.9999 × 200 + 0.0001 × 10,000,000 = 199.98 + 1,000 = 1,199.98 ns."
+  },
+  {
+    "id": 8,
+    "kind": "num",
+    "difficulty": 1,
+    "text": "A logical address is made of a 20-bit page number followed by a 12-bit offset. How many bytes are there in one page?",
+    "answer": 4096,
+    "unit": "bytes",
+    "explanation": "The offset must be able to name every byte of a page, so a page holds $2^{12}$ = 4,096 bytes."
+  },
+  {
+    "id": 9,
+    "kind": "num",
+    "difficulty": 2,
+    "text": "A TLB lookup takes 10 ns and one memory access takes 80 ns. The page table has a single level, and 90% of references are found in the TLB. What is the effective access time?",
+    "answer": 98,
+    "unit": "ns",
+    "explanation": "A hit costs 10 + 80 = 90 ns and a miss costs 10 + 80 + 80 = 170 ns, because the page table must be read first. So the effective time is 0.9 × 90 + 0.1 × 170 = 81 + 17 = 98 ns."
+  },
+  {
+    "id": 10,
+    "kind": "num",
+    "difficulty": 2,
+    "text": "A process has 3 frames, all empty at the start, and pages are replaced first-in, first-out. How many page faults does the reference string 4 7 1 7 2 4 7 5 1 7 4 2 cause?",
+    "answer": 10,
+    "unit": "page faults",
+    "explanation": "Each miss after the frames fill evicts the page that was loaded earliest. Marking every reference as a fault (F) or a hit (H): 4F 7F 1F 7H 2F 4F 7F 5F 1F 7H 4F 2F. That is 10 faults."
+  },
+  {
+    "id": 11,
+    "kind": "num",
+    "difficulty": 2,
+    "text": "Free memory consists of five holes, in address order, of 150, 400, 250, 600 and 350 KiB. Requests for 220, 380, 140 and 330 KiB arrive in that order and are placed by first fit, searching from the lowest address each time. How large is the biggest free hole once all four are placed?",
+    "answer": 250,
+    "unit": "KiB",
+    "explanation": "220 KiB goes into the 400 KiB hole; 380 KiB goes into the 600 KiB hole; 140 KiB goes into the 150 KiB hole; 330 KiB goes into the 350 KiB hole. The holes are then 10, 180, 250, 220, 20 KiB, so the biggest is 250 KiB."
+  },
+  {
+    "id": 12,
+    "kind": "num",
+    "difficulty": 2,
+    "text": "Tomás traces the optimal page replacement policy, which evicts the page that will not be needed for the longest time. With 3 frames that start empty, how many page faults does the reference string 6 2 9 2 5 6 3 9 2 5 6 3 cause?",
+    "answer": 7,
+    "unit": "page faults",
+    "explanation": "Each miss after the frames fill evicts the page whose next use lies furthest ahead, or that is never used again. Marking every reference as a fault (F) or a hit (H): 6F 2F 9F 2H 5F 6H 3F 9H 2F 5H 6F 3H. That is 7 faults."
+  }
+]

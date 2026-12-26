@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Table `checkins(member_id, gym, day)` has one row each time a member enters a gym, so a member appears many times. Which query shows, for each gym, how many different members have used it?",
+    "options": [
+      "`SELECT gym, COUNT(DISTINCT member_id) FROM checkins GROUP BY gym`",
+      "`SELECT DISTINCT gym, COUNT(member_id) FROM checkins GROUP BY gym`",
+      "`SELECT gym, COUNT(*) FROM checkins GROUP BY gym, member_id`",
+      "`SELECT gym, COUNT(member_id) FROM checkins GROUP BY gym`"
+    ],
+    "answer": 0,
+    "explanation": "`COUNT(DISTINCT member_id)` counts each member once per gym. `COUNT(member_id)` counts every visit, `DISTINCT` in front of the select list does not change that, and grouping by member as well gives a row for every member of every gym."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Table `wares(name, category, price)`. In `SELECT name FROM (SELECT name, X AS r FROM wares) t WHERE r = 1` the result has to be the cheapest item of every category, with all of them where several share the lowest price. What goes in place of X?",
+    "options": [
+      "`RANK() OVER (ORDER BY price)`",
+      "`RANK() OVER (PARTITION BY category ORDER BY price)`",
+      "`RANK() OVER (PARTITION BY category ORDER BY price DESC)`",
+      "`ROW_NUMBER() OVER (PARTITION BY category ORDER BY price)`"
+    ],
+    "answer": 1,
+    "explanation": "`RANK` gives rank 1 to every item that ties for the lowest price, and `PARTITION BY category` restarts the ranking in each category. `ROW_NUMBER` gives 1 to only one of the tied items, `DESC` ranks the dearest first, and without a partition only the cheapest item of the whole table has rank 1."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Table `gifts(id, donor, amount)` has several gifts per donor. Which query keeps one row for every gift and shows beside it the total given by that gift's donor?",
+    "options": [
+      "`SELECT id, amount, SUM(amount) OVER (ORDER BY id) FROM gifts`",
+      "`SELECT donor, SUM(amount) FROM gifts GROUP BY donor`",
+      "`SELECT id, amount, SUM(amount) OVER (PARTITION BY donor) FROM gifts`",
+      "`SELECT id, amount, SUM(amount) OVER () FROM gifts`"
+    ],
+    "answer": 2,
+    "explanation": "A window function adds a value to each row without merging rows, and `PARTITION BY donor` makes that value the donor's total. `GROUP BY` leaves one row per donor, `OVER ()` gives the grand total, and `ORDER BY id` gives a running total over all the donors."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Table `accounts(id, email)`. Which query lists the email addresses that are used by more than one account?",
+    "options": [
+      "`SELECT email FROM accounts GROUP BY email HAVING COUNT(*) > 1`",
+      "`SELECT email FROM accounts GROUP BY email HAVING COUNT(DISTINCT email) > 1`",
+      "`SELECT email FROM accounts WHERE COUNT(*) > 1`",
+      "`SELECT DISTINCT email FROM accounts`"
+    ],
+    "answer": 0,
+    "explanation": "Grouping by email and keeping the groups with more than one row finds the shared addresses. An aggregate is not allowed in `WHERE`, `DISTINCT` lists every email once, and inside one email group `COUNT(DISTINCT email)` is always 1."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Table `weather(day, temp)` has one row per day with no day missing. Which window expression gives, on each row, the average temperature over that day and the two days before it?",
+    "options": [
+      "`AVG(temp) OVER (ORDER BY day ROWS BETWEEN 1 PRECEDING AND 1 FOLLOWING)`",
+      "`AVG(temp) OVER (ORDER BY day ROWS BETWEEN 3 PRECEDING AND CURRENT ROW)`",
+      "`AVG(temp) OVER (ORDER BY day)`",
+      "`AVG(temp) OVER (ORDER BY day ROWS BETWEEN 2 PRECEDING AND CURRENT ROW)`"
+    ],
+    "answer": 3,
+    "explanation": "The frame `ROWS BETWEEN 2 PRECEDING AND CURRENT ROW` holds three rows: the day itself and the two before it. `3 PRECEDING` takes four days, `1 PRECEDING AND 1 FOLLOWING` uses the next day, and with no frame the average runs from the very first day."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Table `songs(id, title, genre)`, in a system that supports `LIMIT`; one genre has more songs than any other. Which query returns that genre?",
+    "options": [
+      "`SELECT genre FROM songs GROUP BY genre ORDER BY COUNT(*) LIMIT 1`",
+      "`SELECT genre FROM songs GROUP BY genre ORDER BY COUNT(*) DESC LIMIT 1`",
+      "`SELECT MAX(genre) FROM songs`",
+      "`SELECT genre FROM songs GROUP BY genre HAVING COUNT(*) = MAX(COUNT(*))`"
+    ],
+    "answer": 1,
+    "explanation": "Grouping by genre and sorting the groups by `COUNT(*)` from high to low puts the most common genre at the top. Ascending order gives the rarest, `MAX(genre)` is the last name in alphabetical order, and aggregates cannot be nested as `MAX(COUNT(*))`."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Table `marks(pupil, class, score)`. Which window expression shows, on every pupil's row, the highest score in that pupil's class?",
+    "options": [
+      "`MAX(score) OVER (PARTITION BY class ORDER BY score)`",
+      "`MAX(score) OVER (PARTITION BY class)`",
+      "`MAX(score) OVER (ORDER BY class)`",
+      "`MAX(score) OVER ()`"
+    ],
+    "answer": 1,
+    "explanation": "`PARTITION BY class` with no `ORDER BY` makes the window the whole class, so `MAX` is the class's top score on every row. Adding `ORDER BY score` turns it into a running maximum, which is the row's own score, `OVER ()` covers the whole table, and ordering by class lets the score of an earlier class carry over."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Table `punches(worker, clocked)` has one row each time a worker clocks in, with `clocked` holding the date and time. Which query shows every worker with that worker's earliest and latest clock-in?",
+    "options": [
+      "`SELECT clocked, MIN(worker), MAX(worker) FROM punches GROUP BY clocked`",
+      "`SELECT MIN(clocked), MAX(clocked) FROM punches`",
+      "`SELECT worker, MIN(clocked), MAX(clocked) FROM punches GROUP BY worker`",
+      "`SELECT worker, clocked FROM punches ORDER BY worker, clocked`"
+    ],
+    "answer": 2,
+    "explanation": "Grouping by worker gives one row per worker, and `MIN` and `MAX` pick the earliest and the latest time in each group. Without `GROUP BY` there is one row for the whole table, and grouping by `clocked` groups by time, not by worker."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Table `receipts(shop, month, amount)`. Which query gives one row for each shop in each month, showing the total amount for that shop in that month?",
+    "options": [
+      "`SELECT shop, SUM(amount) FROM receipts GROUP BY shop`",
+      "`SELECT shop, month, amount FROM receipts ORDER BY shop, month`",
+      "`SELECT month, SUM(amount) FROM receipts GROUP BY month`",
+      "`SELECT shop, month, SUM(amount) FROM receipts GROUP BY shop, month`"
+    ],
+    "answer": 3,
+    "explanation": "Grouping by both columns makes one group for each shop in each month, and `SUM` totals each group. Grouping by one column alone gives totals per shop or per month, and the query without `GROUP BY` lists the single receipts."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Table `finishers(name, secs)` holds 8 race times, all different. Which window expression puts the two fastest runners in group 1, the next two in group 2, and so on down to group 4?",
+    "options": [
+      "`NTILE(2) OVER (ORDER BY secs)`",
+      "`NTILE(4) OVER (ORDER BY secs DESC)`",
+      "`DENSE_RANK() OVER (ORDER BY secs)`",
+      "`NTILE(4) OVER (ORDER BY secs)`"
+    ],
+    "answer": 3,
+    "explanation": "`NTILE(4)` splits the rows, in the order given, into four groups of equal size numbered 1 to 4, and ascending `secs` puts the fastest runners in group 1. `NTILE(2)` makes two groups of four, `DENSE_RANK` numbers every runner separately, and `DESC` puts the slowest in group 1."
+  }
+]

@@ -1,0 +1,72 @@
+[
+  {
+    "id": 1,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Walk me through how you would find two numbers in an unsorted array that add up to a target value.",
+    "explanation": "The brute force checks every pair with two nested loops, which is O(n squared) time and O(1) extra space. The inner loop is really asking whether target minus the current number has appeared, so I can answer that with a hash map from value to index. I scan once, and for each number I first look up its complement in the map and then insert the number itself. Looking up before inserting matters, because otherwise a number could pair with itself, for example target 8 with a single 4. This gives O(n) average time and O(n) extra space. If the array were sorted, two pointers would give O(n) time with O(1) space instead."
+  },
+  {
+    "id": 2,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "What is a Bloom filter, and when would you use one?",
+    "explanation": "A Bloom filter is a compact structure for testing whether an item might be in a set. It is a bit array plus several hash functions; adding an item sets the bits at all its hash positions, and a query checks whether all those bits are set. It can give false positives but never false negatives, and it uses far less memory than storing the items themselves. A typical use is to skip an expensive disk or network lookup when the filter says the key is definitely absent. Plain Bloom filters do not support deletion, and the false-positive rate rises as more items are added."
+  },
+  {
+    "id": 3,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "A Java class overrides equals but not hashCode, and objects used as HashMap keys cannot be found again even with an equal object. Why does this happen?",
+    "explanation": "A HashMap first uses hashCode to pick a bucket and only then calls equals on the entries in that bucket. If hashCode is not overridden, it is based on the object's identity, so two objects that are equal by your definition usually get different hash codes and land in different buckets. The lookup then searches the wrong bucket and returns null, and a HashSet may even hold two copies of what you consider the same value. The rule is that equal objects must have equal hash codes, so whenever you override equals you override hashCode using the same fields. Java records and IDE-generated methods handle this for you."
+  },
+  {
+    "id": 4,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "You need the number of distinct visitors per page per day for millions of pages, and storing a set of visitor IDs for each page uses too much memory. What would you do?",
+    "explanation": "An exact set costs memory in proportion to the number of distinct visitors, which across millions of pages and days becomes huge. If a small error is acceptable, a HyperLogLog sketch estimates the count of distinct items using a fixed amount of memory, a few kilobytes per counter, with an error of around one percent. It works by hashing each ID and remembering, per bucket, the longest run of leading zero bits seen, because long runs are rare and suggest many distinct values. Sketches can also be merged, so daily counts combine into weekly counts without the raw IDs. The cost is that you get an estimate, not an exact number, and you cannot list or remove individual visitors, so for billing you would still keep exact data."
+  },
+  {
+    "id": 5,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "A cache spread over four servers picks a server with hash(key) mod 4. When a fifth server is added, the hit rate drops sharply. Why, and what is the better scheme?",
+    "explanation": "Changing the divisor from 4 to 5 changes the result of the mod for most keys: only about one key in five keeps the same server, so about 80 percent of the cache suddenly sits on the wrong server and every request for those keys misses. Consistent hashing places both servers and keys on a circle of hash values, and each key goes to the next server clockwise. Adding a server then moves only the keys in the arc it takes over, about one fifth here, and removing a server only moves that server's keys. To spread the load evenly, each server is placed at many points on the circle, called virtual nodes. The cost is a slightly more complex lookup, usually a binary search over the sorted points, which is O(log n)."
+  },
+  {
+    "id": 6,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "To count letters in a lowercase word, would you use a hash map or a fixed array of 26 integers, and why?",
+    "explanation": "Both give O(n) time for a word of length n, so the choice is about constant factors and clarity. A fixed array of 26 counters indexed by the letter minus 'a' needs no hashing, uses a small fixed amount of memory, and comparing two such arrays takes constant time, which is handy for anagram checks. A hash map is more general: it handles uppercase, digits, Unicode or any alphabet you did not expect, at the cost of hashing each character and a bit more memory. So I would ask the interviewer what characters can appear, choose the array if it really is only lowercase English letters, and mention that I would switch to a map if the input could be wider."
+  },
+  {
+    "id": 7,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "In a hash table that uses linear probing, why can you not delete a key by simply emptying its slot?",
+    "explanation": "With linear probing, a lookup starts at the key's home slot and walks forward until it finds the key or reaches an empty slot, which it takes to mean the key is absent. Suppose A and B both hash to slot 3, so A sits in slot 3 and B was pushed to slot 4. If I delete A by emptying slot 3, a later search for B stops immediately at the empty slot 3 and wrongly reports that B is missing. The usual fix is a tombstone, a special marker that lookups skip over but inserts are allowed to reuse. The cost is that tombstones pile up and lengthen searches, so the table is rebuilt from time to time to clear them."
+  },
+  {
+    "id": 8,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "Why do some hash tables use a prime number of buckets, while others, like Java's HashMap, use a power of two?",
+    "explanation": "The bucket index is usually the hash modulo the table size. With a power of two, the modulo is just a bitwise AND with size minus 1, which is very fast, but it keeps only the lowest bits of the hash. If those bits are poor, for example when all keys are multiples of 8, many keys pile into the same few buckets. A prime size mixes in all the bits of the hash, so it is more forgiving of weak hash functions, but the modulo is a slower division. Java chooses power-of-two sizes and compensates by XORing the high bits of the hash into the low bits before masking, getting both speed and a good spread."
+  },
+  {
+    "id": 9,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "Given an unsorted array of integers, how would you find the length of the longest run of consecutive numbers in O(n) time?",
+    "explanation": "Put all the numbers into a hash set. Then, for each number, check whether the number one less than it is in the set; if it is not, this number starts a run, so count upward while the next number is present. Only run starts begin a count, so every number is examined a constant number of times and the total is O(n) average time with O(n) extra space. For [100, 4, 200, 1, 3, 2] the answer is 4, from the run 1, 2, 3, 4. Sorting first also works but costs O(n log n), and counting upward from every number instead of only run starts can degrade to O(n^2)."
+  },
+  {
+    "id": 10,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "A hash table lookup is said to be O(1). What is its worst case, and when does it happen?",
+    "explanation": "The O(1) is an average that assumes the hash function spreads keys evenly and the load factor is kept bounded. In the worst case many keys land in the same bucket, and a lookup has to scan all of them, which is O(n) with chaining or a long probe sequence with open addressing. This can happen with a poor hash function, with keys that share a pattern the hash ignores, or on purpose when an attacker sends crafted keys. Defences include good or randomly seeded hash functions, and some libraries switch long chains to balanced trees so the worst case becomes O(log n)."
+  }
+]

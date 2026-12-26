@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Once a key exchange has given two parties a shared secret, what usually encrypts the bulk of the data they then send?",
+    "options": [
+      "A hash function, with the shared secret as its salt",
+      "The receiver's public key, applied to each message",
+      "A symmetric cipher using keys derived from that secret",
+      "The sender's private key, applied to each message"
+    ],
+    "answer": 2,
+    "explanation": "The exchange exists to set up symmetric keys, because symmetric ciphers are fast enough for bulk data. Public-key operations are kept for the handshake."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A site uses plain OAuth to obtain an access token for a user's calendar. Strictly, what has the site received?",
+    "options": [
+      "Permission to call the calendar API, not proof of who the user is",
+      "A signed certificate stating the name and address of the user",
+      "Permanent access to the calendar that the user cannot withdraw",
+      "The user's password, in an encrypted form"
+    ],
+    "answer": 0,
+    "explanation": "OAuth is about authorization: the token says what the holder may do at an API. Proving the user's identity to the site needs something built for that purpose, such as an identity token from a sign-in protocol layered on top."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A password database stores each user's salt in plain view next to that user's hash. Is this a weakness?",
+    "options": [
+      "No: the salt is ignored when a login is checked, so it reveals nothing",
+      "No: a salt need not be secret, only different for each user",
+      "Yes: the salt must be encrypted with the user's own password",
+      "Yes: anyone who knows the salt can reverse the hash directly"
+    ],
+    "answer": 1,
+    "explanation": "The salt must be available to recompute the hash at login, so it is stored with it. Its value is in being unique, not secret: an attacker must attack each hash separately and cannot reuse precomputed work."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A site's certificate is sent to every visitor, so Stefan copies it and sets up a fake site that presents the same certificate. Why does a browser still not accept his site as the real one?",
+    "options": [
+      "The handshake needs the matching private key, which he does not have",
+      "The browser asks the certificate authority to approve each connection as it is made",
+      "A copied certificate's signature changes when it is moved to another server",
+      "A certificate works only from the IP address that it was issued to"
+    ],
+    "answer": 0,
+    "explanation": "The certificate only names a public key; the handshake then requires an operation that needs the matching private key, such as signing the handshake data. Without that key Stefan cannot complete it."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "What does a digital certificate bind together?",
+    "options": [
+      "An IP address and the symmetric key used with it",
+      "A user's password and the session that it opened",
+      "A private key and the domain name that it belongs to",
+      "A public key and an identity such as a domain name"
+    ],
+    "answer": 3,
+    "explanation": "A certificate states that a given public key belongs to a named subject, and a certificate authority signs that statement. The private key never appears in it."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A browser is sent a server certificate signed by an intermediate authority, and the intermediate's certificate signed by a root authority. Which item must the browser already hold for the chain to be trusted?",
+    "options": [
+      "The root authority's certificate, in its trust store",
+      "The private key of the server",
+      "A copy of the server certificate from an earlier visit",
+      "The private key of the intermediate authority"
+    ],
+    "answer": 0,
+    "explanation": "Each signature in the chain is checked with the public key of the certificate above it, and the chain must end at a root the browser already trusts. Private keys never leave their owners."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Zainab receives a document together with Lucas's digital signature on it. Which key does she use to check the signature?",
+    "options": [
+      "Her own private key",
+      "Lucas's public key",
+      "Her own public key",
+      "Lucas's private key"
+    ],
+    "answer": 1,
+    "explanation": "A signature is made with the signer's private key and checked with the signer's public key. Only Lucas can sign, but anyone who has his public key can verify."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A vendor ships firmware to millions of devices, and each device must check that the firmware is genuine. Why is a digital signature a better fit than an HMAC?",
+    "options": [
+      "An HMAC needs a network connection to the vendor each time it is checked",
+      "A signature also keeps the firmware's contents secret from competitors",
+      "Devices then hold only a public key, which cannot be used to forge firmware",
+      "An HMAC cannot be computed over files as large as a firmware image"
+    ],
+    "answer": 2,
+    "explanation": "Verifying a signature needs only the public key, which is harmless if extracted. An HMAC key that can verify can also create tags, so placing it in every device hands out the power to forge."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Lin and Otto run a toy Diffie-Hellman exchange with prime 19 and base 2. Lin's secret is 5 and she sends 13. Otto's secret is 7 and he sends 14. What shared secret do both compute?",
+    "options": [
+      "16",
+      "8",
+      "10",
+      "11"
+    ],
+    "answer": 2,
+    "explanation": "Lin computes $14^5 \\bmod 19 = 10$ and Otto computes $13^7 \\bmod 19 = 10$; both equal $2^{35} \\bmod 19$. Multiplying or adding the two public values, or multiplying the two secrets, gives 11, 8 and 16."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A server creates fresh Diffie-Hellman values for every connection, deletes them afterwards, and uses its long-term private key only to sign the handshake. An attacker records a year of traffic and then steals the long-term key. What can be done with the recordings?",
+    "options": [
+      "They can be decrypted once the server's certificate has expired",
+      "Every session can be decrypted, since the long-term key protected each session key",
+      "Only the most recent session can be decrypted",
+      "Nothing: the session keys came from values that no longer exist"
+    ],
+    "answer": 3,
+    "explanation": "This is forward secrecy: the long-term key only authenticated the exchange and never encrypted a session key. Each session key depended on one-time secrets that no longer exist."
+  }
+]

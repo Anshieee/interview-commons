@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Relation R(P, Q, R, S) has the dependencies P → Q, Q → P and PR → S. Which attribute must be part of every candidate key?",
+    "options": [
+      "Q",
+      "S",
+      "P",
+      "R"
+    ],
+    "answer": 3,
+    "explanation": "R is never on the right side of any dependency, so nothing else can give it; the keys are PR and QR, and R is in both."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "If A → B and B → C hold in a relation, then A → C also holds. Which Armstrong rule gives this?",
+    "options": [
+      "Decomposition",
+      "Transitivity",
+      "Augmentation",
+      "Reflexivity"
+    ],
+    "answer": 1,
+    "explanation": "The transitivity rule says that if A determines B and B determines C, then A determines C."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "In a bank database, Account.branch_code must always match a code in Branch.code. What is Account.branch_code?",
+    "options": [
+      "A primary key",
+      "A foreign key",
+      "A candidate key of Account",
+      "A partial key"
+    ],
+    "answer": 1,
+    "explanation": "A column that refers to the primary key of another table is a foreign key; it keeps referential integrity."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Table Customer(citizenship_no, phone, name) has both citizenship_no and phone unique and never NULL. If citizenship_no is chosen as the primary key, what is phone called?",
+    "options": [
+      "Foreign key",
+      "Composite key",
+      "Surrogate key",
+      "Alternate key"
+    ],
+    "answer": 3,
+    "explanation": "Both are candidate keys; the one not chosen as primary key is an alternate key."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Relation R(A, B, C, D) has A as its only candidate key. How many super keys does R have?",
+    "options": [
+      "4",
+      "7",
+      "8",
+      "15"
+    ],
+    "answer": 2,
+    "explanation": "Every super key must contain A, and each of B, C and D may be in or out: 2 x 2 x 2 = 8."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Relation R(A, B, C, D) has the dependencies A -> B, B -> C and C -> A. How many candidate keys does R have?",
+    "options": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
+    "answer": 2,
+    "explanation": "D is on no right side, so every key holds D; AD, BD and CD each reach all attributes and are minimal, giving 3 keys."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Relation R(A, B, C) has only the dependency B → C. Which split into two tables is lossless?",
+    "options": [
+      "(A) and (B, C)",
+      "(A, C) and (B, C)",
+      "(A, B) and (A, C)",
+      "(A, B) and (B, C)"
+    ],
+    "answer": 3,
+    "explanation": "A split is lossless when the common attribute is a key of one part; B is common to (A, B) and (B, C), and B → C makes B the key of (B, C)."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "An airline table Booking(flight_no, seat_no, passenger, aircraft_type) has the key (flight_no, seat_no), and flight_no → aircraft_type holds. Into how many tables should it be split to reach 2NF without losing data?",
+    "options": [
+      "2",
+      "3",
+      "4",
+      "1"
+    ],
+    "answer": 0,
+    "explanation": "aircraft_type depends on only part of the key, so it moves to Flight(flight_no, aircraft_type), leaving Booking(flight_no, seat_no, passenger): 2 tables."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Which condition must hold for a relation to be in BCNF?",
+    "options": [
+      "For every non-trivial dependency X -> Y, X is a super key",
+      "Every non-key column depends on part of the key",
+      "There are no NULL values in any column",
+      "Every table has a single-column primary key"
+    ],
+    "answer": 0,
+    "explanation": "BCNF demands that the left side of every non-trivial functional dependency is a super key."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Relation R(A, B, C) has the dependencies AB -> C and C -> B. Which statement is true?",
+    "options": [
+      "It is in BCNF",
+      "It is in 3NF but not in BCNF",
+      "It is in 2NF but not in 3NF",
+      "It is in 1NF only"
+    ],
+    "answer": 1,
+    "explanation": "The candidate keys are AB and AC; in C -> B, C is not a super key, so BCNF fails, but B is a prime attribute, so 3NF holds."
+  }
+]

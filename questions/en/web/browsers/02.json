@@ -1,0 +1,156 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A page on `https://www.shop.example` fetches from an API whose every response carries `Access-Control-Allow-Origin: https://shop.example`. Can the page's script read the response?",
+    "options": [
+      "Yes: a subdomain is covered by its parent domain",
+      "No: this header may only hold `*`",
+      "No: the header must match the page's origin exactly, and `www.shop.example` is a different host",
+      "Yes: only the scheme has to match"
+    ],
+    "answer": 2,
+    "explanation": "The header's value is compared with the requesting origin as a whole; there is no subdomain matching. The server would have to send `https://www.shop.example` (or `*` for requests without credentials)."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A cross-origin API response can be read by the page's script and carries the header `X-Total-Count: 57`. Yet `response.headers.get('X-Total-Count')` returns `null`. Which response header fixes this?",
+    "options": [
+      "`Access-Control-Expose-Headers: X-Total-Count`",
+      "`Access-Control-Request-Headers: X-Total-Count`",
+      "`Access-Control-Allow-Headers: X-Total-Count`",
+      "`Access-Control-Allow-Methods: GET`"
+    ],
+    "answer": 0,
+    "explanation": "By default a script sees only a short list of safe response headers on a cross-origin response. `Access-Control-Expose-Headers` names further ones; `Allow-Headers` is about headers the request may send."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Which of these style changes makes the browser calculate layout again?",
+    "options": [
+      "`el.style.color = 'navy'`",
+      "`el.style.opacity = '0.5'`",
+      "`el.style.backgroundColor = 'gold'`",
+      "`el.style.width = '300px'`"
+    ],
+    "answer": 3,
+    "explanation": "Width changes the element's geometry and may move its neighbours, so layout must run again. Colour and background need only a repaint, and opacity can often be handled by the compositor."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "`big.js` takes 400 ms to download and `small.js` takes 30 ms. Each file logs its own name. What is logged?\n```html\n<head>\n  <script defer src=\"big.js\"></script>\n  <script defer src=\"small.js\"></script>\n</head>\n```",
+    "options": [
+      "Only `small`",
+      "`big`, then `small`",
+      "`small`, then `big`",
+      "Only `big`"
+    ],
+    "answer": 1,
+    "explanation": "Deferred scripts run after parsing, in the order they appear in the document, however long each download took. `small.js` waits for `big.js`."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A script has just changed some styles. Which of these reads does NOT force the browser to bring layout up to date before answering?",
+    "options": [
+      "`getComputedStyle(el).width`",
+      "`el.getBoundingClientRect()`",
+      "`el.style.width`",
+      "`el.offsetWidth`"
+    ],
+    "answer": 2,
+    "explanation": "`el.style.width` only returns the text of the element's inline style declaration. The other three need real, current geometry, so the browser must run any pending layout first."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A script tag carries both attributes: `<script async defer src=\"stats.js\"></script>`. How does a modern browser load it?",
+    "options": [
+      "As a blocking script: both attributes cancel out",
+      "As `defer`: it runs after parsing, in document order",
+      "As `async`: it runs as soon as it has downloaded",
+      "Twice: once on arrival and once after parsing"
+    ],
+    "answer": 2,
+    "explanation": "When both are present, `async` wins. `defer` is only a fallback for very old browsers that do not know `async`."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Which of these stores has the smallest limit, about 4 KB for one item?",
+    "options": [
+      "`localStorage`",
+      "IndexedDB",
+      "`sessionStorage`",
+      "A cookie"
+    ],
+    "answer": 3,
+    "explanation": "A cookie is limited to about 4 KB, since it travels in request headers. The Web Storage areas hold megabytes per origin, and IndexedDB far more."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "`a.js` logs `a` and `b.js` logs `b`. In what order are the four messages logged?\n```html\n<head>\n  <script src=\"a.js\"></script>\n  <script defer src=\"b.js\"></script>\n</head>\n<body>\n  <script>\n    document.addEventListener('DOMContentLoaded', () => console.log('ready'));\n    console.log('inline');\n  </script>\n</body>\n```",
+    "options": [
+      "`a`, `inline`, `b`, `ready`",
+      "`inline`, `a`, `b`, `ready`",
+      "`a`, `b`, `inline`, `ready`",
+      "`a`, `inline`, `ready`, `b`"
+    ],
+    "answer": 0,
+    "explanation": "The blocking script runs first, where the parser meets it, and the inline script runs when the parser reaches it. The deferred script runs once parsing is over, and `DOMContentLoaded` fires only after that."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Olusegun has `https://mail.example` open in one tab, where a script ran `sessionStorage.setItem('step', '3')`. He opens a new tab and types the same address. What does `sessionStorage.getItem('step')` return in the new tab?",
+    "options": [
+      "`'3'`, until the first tab is closed",
+      "`null`: the new tab starts with its own, empty sessionStorage",
+      "`'3'`: sessionStorage is shared by all tabs of one origin",
+      "`3`, as a number"
+    ],
+    "answer": 1,
+    "explanation": "`sessionStorage` belongs to one tab as well as one origin. A tab opened by hand starts a new session, so the key is missing there. Sharing across tabs is what `localStorage` does."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A page and an `<iframe>` from a different origin need to pass data to each other in the browser. Which API is made for this?",
+    "options": [
+      "`document.cookie`",
+      "`iframe.contentDocument`",
+      "`localStorage`, since both can read the same keys",
+      "`window.postMessage()`"
+    ],
+    "answer": 3,
+    "explanation": "`postMessage` lets windows of different origins send each other messages, and the receiver can check the sender's origin. Storage, cookies and the frame's document are all walled off by origin."
+  },
+  {
+    "id": 11,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "When is the data in `sessionStorage` cleared?",
+    "options": [
+      "When the page is reloaded",
+      "When the tab or window that holds it is closed",
+      "Only when a script or the user clears it",
+      "One day after it was written"
+    ],
+    "answer": 1,
+    "explanation": "`sessionStorage` lives for one page session: it survives reloads and navigation in the same tab and ends when the tab closes. Lasting until cleared is how `localStorage` behaves."
+  }
+]

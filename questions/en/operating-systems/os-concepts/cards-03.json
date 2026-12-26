@@ -1,0 +1,72 @@
+[
+  {
+    "id": 1,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is starvation in scheduling, and how does aging prevent it?",
+    "explanation": "Starvation happens when a process waits indefinitely because others keep being chosen ahead of it, for example a low-priority process in priority scheduling while high-priority work keeps arriving. Aging gradually raises the priority of a process the longer it waits. Eventually its priority becomes high enough for it to be scheduled, so every process is served in finite time."
+  },
+  {
+    "id": 2,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is the difference between a process and a thread?",
+    "explanation": "A process is a program in execution, with its own separate memory space and resources, such as open files, allocated by the operating system. A thread is the smallest unit of execution inside a process; all threads of a process share its code, data and heap memory, but each thread has its own stack, registers and program counter. Because of this sharing, creating a thread and switching between threads is cheaper than doing the same with processes, and threads can communicate with each other more easily. The trade-off is isolation: a crash in one process normally does not affect other processes, while a faulty thread can bring down its whole process, and shared data must be protected against race conditions."
+  },
+  {
+    "id": 3,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is a journaling file system, and what problem does it solve?",
+    "explanation": "A journaling file system writes a record of the changes it is about to make into a special log, the journal, before applying them to the main file system structures. Many operations, such as creating a file, change several places on disk, and a power cut in the middle can leave them inconsistent. After a crash the system simply replays the complete entries in the journal and discards the incomplete ones, so recovery takes seconds instead of a full disk scan. Many journaling systems log only metadata by default to save write time, which means the structure stays consistent but the last data written to a file may still be lost."
+  },
+  {
+    "id": 4,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What happens when a computer boots?",
+    "explanation": "When power comes on, the CPU starts running firmware, either BIOS or UEFI, stored on the motherboard. The firmware runs a power-on self-test to check hardware, then finds a bootable device according to the boot order. It loads a bootloader, such as GRUB on Linux or Windows Boot Manager, which in turn loads the operating system kernel into memory and passes control to it. The kernel initialises memory management, drivers and devices, mounts the root file system and starts the first user-space process, such as systemd on many Linux systems. That process starts services and finally the login screen."
+  },
+  {
+    "id": 5,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "What happens, step by step, when you run a program on an operating system?",
+    "explanation": "When you type a command, the shell asks the kernel to create a new process, on Unix with fork(), which gives the child its own process control block and puts it on the ready queue, and the child then asks the kernel to load the program with exec(). The loader reads the executable file's header, sets up a fresh virtual address space with code, data, heap and stack regions, and maps in the shared libraries the program needs, with a dynamic linker resolving their symbols. Pages are usually loaded lazily: the code is only mapped, and actual pages come in from disk through page faults when first touched. When the process is next scheduled, the CPU jumps to the program's entry point, which eventually calls main. When main returns, the process exits, the kernel frees its resources, and the parent collects the exit code."
+  },
+  {
+    "id": 6,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is a context switch?",
+    "explanation": "A context switch is when the CPU stops running one process or thread and starts running another. The operating system saves the state of the current one, such as its registers and program counter, and loads the saved state of the next one so it can continue where it left off. It happens on timer interrupts, when a task waits for input or output, or when a higher-priority task becomes ready. Context switches are pure overhead, so too many of them slow a system down."
+  },
+  {
+    "id": 7,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "What is the difference between a voluntary and an involuntary context switch, and what does a high count of each tell you about a program?",
+    "explanation": "A voluntary context switch happens when a thread gives up the CPU itself, usually because it blocks on I/O, a lock or a sleep. An involuntary context switch happens when the scheduler takes the CPU away, because the time slice ran out or a higher-priority task became ready. A high voluntary count suggests the program spends a lot of time waiting, perhaps on disk, the network or contended locks. A high involuntary count suggests it is CPU-bound and competing with other runnable threads, perhaps because there are more busy threads than cores. On Linux you can see both counters in /proc/PID/status, which makes them a quick first step when diagnosing a slow service."
+  },
+  {
+    "id": 8,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "What is an interrupt, and why is it better than polling?",
+    "explanation": "An interrupt is a signal from hardware or software that makes the CPU pause what it is doing and run a handler for an event, such as a key press or a disk read finishing. With polling, the CPU repeatedly checks a device to see if it needs attention, which wastes cycles when nothing has happened. With interrupts, the CPU does useful work and only reacts when the device signals it. After the handler runs, the CPU restores the saved state and continues the interrupted work. Polling can still win for very fast devices with constant traffic, which is why some high-speed network drivers switch to polling under heavy load."
+  },
+  {
+    "id": 9,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "A service must never lose an accepted message, so it calls fsync after writing each one. It now handles only a few hundred messages per second. How would you raise throughput without giving up durability?",
+    "explanation": "Each fsync waits for the storage device to confirm the data is durable, which can take from a fraction of a millisecond on a good SSD to several milliseconds on a hard disk, so one fsync per message caps the rate at a few hundred per second. The standard fix is group commit: collect all messages that arrive within a few milliseconds, write them together, call fsync once, and only then reply to all those senders. Every message is still durable before it is acknowledged, but one fsync now covers dozens or hundreds of messages. The cost is a small added latency per message, bounded by the batching window. Writing to an append-only log file, as databases do, also helps because sequential writes are much cheaper than scattered ones."
+  },
+  {
+    "id": 10,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What are the common ways for processes to communicate with each other?",
+    "explanation": "Inter-process communication is needed because each process has its own private address space. Pipes pass a stream of bytes in one direction, usually between a parent and child, as in a shell command like ls | grep txt; named pipes allow unrelated processes to do the same. Message queues pass discrete messages through the kernel, and shared memory lets processes map the same physical memory, which is the fastest method but needs a semaphore or mutex to avoid race conditions. Sockets work between processes on the same machine or across a network, and signals deliver simple notifications such as asking a process to stop. The choice is a trade-off between speed, ease of use and whether the processes are on the same machine."
+  }
+]

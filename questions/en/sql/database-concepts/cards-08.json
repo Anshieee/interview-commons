@@ -1,0 +1,72 @@
+[
+  {
+    "id": 1,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "Explain to a junior why a table should store date_of_birth instead of age.",
+    "explanation": "Age changes every year without any event in the system, so a stored age is correct on the day it is saved and silently wrong after the person's next birthday. Date of birth never changes, and the age can always be calculated from it and today's date at the moment you need it. For example, a student registered in 2024 as 18 years old will still show 18 in 2026 if you stored age, but a stored date of birth gives the correct 20. The same idea applies to any value that can be derived from a fixed fact and the current time, such as days since an account was opened. The calculation costs almost nothing, while a stored derived value needs a job to keep it updated."
+  },
+  {
+    "id": 2,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "In practice, do you normalise a design all the way to BCNF, or stop at third normal form? Explain the trade-off with an example.",
+    "explanation": "Most real tables in 3NF are already in BCNF, so the question only arises in the special case where a column that is not a superkey determines part of a candidate key. A classic example is a booking table (student, subject, teacher) where each teacher teaches only one subject: teacher determines subject, but teacher is not a key, so the table is in 3NF but not BCNF. Decomposing it into (teacher, subject) and (student, teacher) removes the redundancy, but the rule that a student has only one teacher per subject can no longer be checked by a simple unique constraint on one table. So BCNF removes more anomalies but may lose a dependency, while 3NF always preserves dependencies. I usually go to BCNF unless losing an important constraint makes it impractical, and then stay at 3NF and document the redundancy."
+  },
+  {
+    "id": 3,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "What is a bitmap index, and why is it common in data warehouses but avoided in busy transactional databases?",
+    "explanation": "A bitmap index keeps, for each distinct value of a column, a string of bits with one bit per row, set to 1 where the row has that value. For a column with few values such as province or gender, these bitmaps are small and can be combined with fast AND and OR operations, so a warehouse query filtering on several such columns at once becomes very cheap. A B-tree index stores one entry per row and suits columns with many distinct values and frequent single-row lookups. The weakness of a bitmap index is writing: updating one row can lock a large piece of a bitmap that covers many rows, so concurrent inserts and updates block each other. That is why databases like Oracle offer bitmap indexes for read-mostly reporting tables, while transactional tables use B-trees."
+  },
+  {
+    "id": 4,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "What is a view in a relational database?",
+    "explanation": "A view is a saved SELECT query that can be used like a table. It does not normally store data itself; each time you query it, the database runs the underlying query. Views simplify complex joins, give users a consistent interface, and can restrict access by showing only certain columns or rows. A materialized view is different because it stores the result and must be refreshed."
+  },
+  {
+    "id": 5,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "To fix slow responses, a teammate raised the database connection pool from 20 to 200 per app server, and latency got worse. Why?",
+    "explanation": "A database server can only run as many queries truly in parallel as it has CPU cores and disk capacity, so beyond a point more connections just means more queries competing for the same resources. With hundreds of active connections the server spends time switching between them, each connection uses its own memory, and contention on locks and shared buffers grows, so every query gets slower. A small pool with requests queuing in front of it is usually faster overall, because queries run with less interference and finish sooner. A common starting point is a small multiple of the database server's CPU cores, tuned by measurement. If requests wait for connections, the real fix is to make queries faster or hold connections for less time, not to open more."
+  },
+  {
+    "id": 6,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "When does adding read replicas fail to fix database load?",
+    "explanation": "Read replicas help only with reads, because every write must still go to the primary and is then replayed on every replica. If the workload is write-heavy, such as logging events or recording votes, the primary stays the bottleneck and each replica also has to apply all those writes. Replicas also do not help with a slow query caused by a missing index; they only spread the same slow query over more machines. And because replicas lag, reads that must see the latest write still go to the primary. For write load the answers are reducing writes, batching them, using a queue, or sharding the data."
+  },
+  {
+    "id": 7,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is a lost update, and how can you prevent it?",
+    "explanation": "A lost update happens when two transactions read the same value, both change it, and the second write overwrites the first one without taking it into account. For example, two clerks both read a stock of 10, one sells 2 and writes 8, the other sells 3 and writes 7, and the first sale has vanished. You can prevent it by doing the change in a single atomic statement such as UPDATE products SET stock = stock - 3 WHERE id = 7, by locking the row when reading it with SELECT ... FOR UPDATE, or by optimistic locking with a version column. A higher isolation level can also detect the conflict and make one of the transactions fail."
+  },
+  {
+    "id": 8,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Many NoSQL databases limit transactions to a single document or a single key. How does that affect the way you design your data?",
+    "explanation": "If only single-document writes are atomic, any change that must succeed or fail as a unit should live inside one document. For example, an order and its line items are embedded in one order document so that placing an order is one atomic write. When an operation must touch several documents, such as moving stock between two warehouses, you either use the multi-document transactions that some systems now offer at extra cost, or you design a multi-step process with compensating steps that undo earlier ones if a later step fails. You also rely more on idempotent operations and conditional updates, such as reduce stock only if the current version is still 7. This is a big reason why relational databases remain the default for strongly consistent business data like payments."
+  },
+  {
+    "id": 9,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "A worker opens a transaction and then loops, checking a job's status every second, but it never sees the change another process has already committed. Why?",
+    "explanation": "The transaction is probably running at repeatable read, which is the default in MySQL InnoDB. At that level every plain SELECT in the transaction reads from the snapshot taken at its first read, so changes other sessions commit later stay invisible until the transaction ends. That is exactly the purpose of the level, a stable view of the data, but it is wrong for a polling loop. The fix is not to keep one transaction open around the loop: run each check in its own short transaction, or in autocommit mode, so every check gets a fresh snapshot. Under read committed each statement would see new commits, but a long open transaction is still harmful, because in an MVCC database it holds back the cleanup of old row versions."
+  },
+  {
+    "id": 10,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "When would you choose SQLite instead of PostgreSQL for an application?",
+    "explanation": "SQLite is a library that stores the whole database in one file inside your application, with no server to install, so it is ideal for mobile apps, desktop tools, small websites, tests and local caches. It is fast for reads and handles many readers, but only one writer at a time for the whole database, and it is not designed for many app servers on different machines sharing it over a network. PostgreSQL is a separate server built for many concurrent writers, network access, user permissions, replication and richer types and indexes. For an exam app on a phone that stores offline questions, SQLite is the natural choice. For the backend that thousands of users write to at the same time, PostgreSQL is."
+  }
+]

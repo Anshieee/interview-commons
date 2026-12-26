@@ -1,0 +1,72 @@
+[
+  {
+    "id": 1,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "What is a hash flooding attack, and how do languages and web servers defend against it?",
+    "explanation": "If an attacker knows the hash function, they can send many keys that all land in the same bucket, for example thousands of form field names in one web request. Every insert then has to walk a long chain, so n inserts cost O(n squared) instead of O(n), and a single request can keep a server busy for seconds. The main defence is a keyed hash such as SipHash with a random secret seed chosen when the process starts, so the attacker cannot predict which keys collide. Python, for example, randomizes string hashing for this reason. Java takes a different route: when one bucket of its HashMap grows too long, it turns that bucket into a balanced tree, which caps the damage at O(log n) per operation. Servers also limit the number of parameters accepted in a request."
+  },
+  {
+    "id": 2,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Why can using long strings as hash map keys be much slower than expected, even though hash map lookups are called O(1)?",
+    "explanation": "The O(1) means the cost does not grow with the number of entries, but computing the hash of a string reads every character, so it is O(L) for a key of length L, and confirming a match compares the strings again in O(L). With a key that is the full text of a document, every lookup costs as much as reading that document. Java and CPython cache a string's hash after the first computation, but that helps only when the same string object is reused; a key rebuilt by concatenation on every request is hashed from scratch each time. The fix is to use short keys, such as an ID, or a fixed-size digest of the content when you can tolerate or check for collisions. When I state the complexity of such code, I say O(L) per lookup rather than O(1)."
+  },
+  {
+    "id": 3,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "You must record which of 10 million user IDs, numbered 0 to 9,999,999, have voted. Would you use a hash set or a bit array?",
+    "explanation": "With dense integer IDs in a known range I would use a bit array, where bit number i says whether user i has voted. Ten million bits take only about 1.25 MB, and each check or update is a direct index with no hashing and no collisions. A hash set of boxed Integer objects in Java can use dozens of bytes per entry, so if most users vote it grows to hundreds of megabytes and every lookup also pays for hashing. The bit array has its own cost: it always uses memory for the whole range, even if only a hundred people voted, and it only works when keys are small non-negative integers. So the choice depends on density, and for sparse or arbitrary keys such as 64-bit IDs or email addresses the hash set is the right tool."
+  },
+  {
+    "id": 4,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Every number in an array appears twice except one. Compare solving it with a hash set and with XOR.",
+    "explanation": "With a hash set you add a number when you first see it and remove it when you see it again, and the one left at the end is the answer; that is O(n) time and O(n) memory. With XOR you combine all numbers using XOR, and since x XOR x is zero and XOR is order-independent, every pair cancels and only the single number remains, in O(n) time and O(1) memory. For 4, 1, 2, 1, 2 the XOR is 4. The XOR trick is elegant but depends on the exact promise that everything else appears exactly twice; if some numbers could appear three times it breaks, while a hash map that counts each number adapts easily. I would present the hash set first, then the XOR improvement and its assumption."
+  },
+  {
+    "id": 5,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "How would you find the first non-repeating character in a string?",
+    "explanation": "Make two passes. In the first, count how many times each character appears using a hash map or a fixed-size array. In the second, scan the string again from the start and return the first character whose count is one. This is O(n) time, and the extra space is bounded by the size of the alphabet. Checking each character against all the others would be O(n squared)."
+  },
+  {
+    "id": 6,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is the load factor of a hash table, and what happens during rehashing?",
+    "explanation": "The load factor is the number of stored items divided by the number of buckets. As it grows, collisions become more frequent and lookups slow down, so when it passes a threshold, such as 0.75 in Java's HashMap, the table allocates a larger bucket array, usually about double the size. Every existing key must then be rehashed and placed again, because a key's bucket depends on the table size. That single insertion costs O(n), but since resizing happens rarely and the size doubles, the amortised cost per insertion stays O(1). If you know roughly how many items you will store, setting the initial capacity up front avoids repeated resizing."
+  },
+  {
+    "id": 7,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "A test compares the printed contents of a Python set of strings with an expected string, and it fails on some runs but not others without any code change. Why?",
+    "explanation": "Python randomizes the hash of strings for each process by default, as a defence against hash flooding attacks, and the iteration order of a set or of a hash map without ordering guarantees depends on those hashes. So the same set of strings can print in a different order on each run, and the test is relying on behaviour the language never promised. Java's HashMap and HashSet have the same rule: their iteration order is unspecified and can change between versions. The fix is to make the test compare the set itself, or sort the items before printing. Fixing PYTHONHASHSEED only hides the problem in the test and does nothing for the real code."
+  },
+  {
+    "id": 8,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "To group anagrams, compare using the sorted word as the key with using a letter-count signature.",
+    "explanation": "Both methods give every anagram the same key, so you can collect them in a hash map from key to a list of words. Sorting each word costs O(L log L) for a word of length L, so the whole job is O(n L log L). A count signature, such as a tuple of 26 letter counts, costs O(L) per word, so the total is O(n L), which is better for long words. For short words the sorted key is simpler to write and often just as fast in practice, because the count tuple always has 26 entries. I would write the sorted version first and mention the count signature as the improvement when words can be long."
+  },
+  {
+    "id": 9,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "In open addressing, why does linear probing suffer from clustering, and how do quadratic probing and double hashing help?",
+    "explanation": "With linear probing a key that collides tries the next slot, then the next, so filled slots form long runs, and any new key that hashes anywhere into a run is placed at its end, making the run even longer. This is called primary clustering, and the expected number of probes rises sharply as the table fills, roughly 50 probes for an unsuccessful search at 90 percent load. Quadratic probing jumps 1, 4, 9 slots away, which breaks up those runs, but keys with the same home slot still follow the same sequence, and it may fail to find a free slot unless the table size is prime and the load is kept under half. Double hashing takes the step size from a second hash function, so even keys that collide at first spread out along different paths. In practice linear probing is still popular because it reads neighbouring memory, so with a good hash function and a low load factor it is often the fastest."
+  },
+  {
+    "id": 10,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Compare separate chaining with open addressing for resolving collisions in a hash table. When does each one work better?",
+    "explanation": "In separate chaining every slot holds a small list, and colliding keys are simply added to that list. In open addressing all keys live in the table array itself, and a collision is resolved by probing other slots, for example the next slot in linear probing. Open addressing is very cache-friendly because it avoids pointers and extra allocations, so it is often faster while the table stays fairly empty. Its weakness is that performance collapses as the load factor approaches 1, so it is usually kept below about 0.7, and deletion needs special care. Chaining tolerates high load factors gracefully and makes deletion easy, but it pays for a pointer and a separate node per entry and jumps around memory more."
+  }
+]

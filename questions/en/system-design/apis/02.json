@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Which of these changes breaks existing clients even though it only adds something?",
+    "options": [
+      "Adding a new optional parameter that has a default",
+      "Adding a new optional field to a response",
+      "Adding a new required parameter to an existing request",
+      "Adding a new endpoint"
+    ],
+    "answer": 2,
+    "explanation": "Old clients do not send the new required parameter, so their requests start failing. The other three additions leave every existing call valid."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A company opens a simple read-mostly API to outside developers. It wants responses that CDNs and browsers can cache by URL, and calls that are easy to try with any HTTP tool. Which style fits best?",
+    "options": [
+      "REST over HTTP with JSON",
+      "GraphQL through a single POST endpoint",
+      "gRPC with Protocol Buffers",
+      "A message queue shared with the developers"
+    ],
+    "answer": 0,
+    "explanation": "REST gives every resource its own URL fetched with GET, which HTTP caches understand directly, and plain JSON over HTTP needs no special tooling."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Forty internal services written in four languages call each other thousands of times a second. The team wants compact binary messages, contracts from which client code is generated, and two-way streaming. Which style fits best?",
+    "options": [
+      "REST with JSON",
+      "Polling with long timeouts",
+      "GraphQL",
+      "gRPC"
+    ],
+    "answer": 3,
+    "explanation": "gRPC defines services in `.proto` files, generates clients and servers for many languages, sends compact Protocol Buffers messages and supports streaming in both directions over HTTP/2."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "By default, which pair does gRPC use for its message format and its transport?",
+    "options": [
+      "Protocol Buffers over HTTP/2",
+      "XML over SMTP",
+      "JSON over HTTP/1.1",
+      "Protocol Buffers over HTTP/1.0"
+    ],
+    "answer": 0,
+    "explanation": "gRPC serialises messages with Protocol Buffers and runs over HTTP/2, whose multiplexed streams it uses for streaming calls."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A cursor-paged endpoint lists rows newest first by `created_at` alone and fetches the next page with `WHERE created_at < :last_seen`. Five rows share one `created_at` value, and a page ends after the second of them. What goes wrong?",
+    "options": [
+      "The two rows already shown are repeated on the next page",
+      "The other three rows with that timestamp are skipped; the cursor needs a unique tie-breaker such as `id`",
+      "Nothing: rows with equal timestamps are always placed on one page",
+      "The query fails, because a cursor column must be declared unique"
+    ],
+    "answer": 1,
+    "explanation": "The next page asks for rows strictly older than the last timestamp seen, which leaves out the three remaining rows that carry the same timestamp. Ordering and comparing on (`created_at`, `id`) makes every position distinct."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "An API runs on 4 servers behind a round-robin load balancer. Each server keeps its own in-memory counter and allows a client 100 requests per minute. Roughly how many requests per minute can one client get through, and what fixes it?",
+    "options": [
+      "About 100; nothing needs fixing",
+      "About 25; raise each server's limit to 400",
+      "About 400; keep the counters in one store shared by all the servers",
+      "About 400; replace the counter on each server with a leaky bucket"
+    ],
+    "answer": 2,
+    "explanation": "Each server sees only a quarter of the client's traffic and allows 100 of it, so 4 × 100 = 400 pass. A counter held in one shared store makes all servers count against the same limit."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "An attacker takes his own valid JWT, changes `\"role\": \"user\"` to `\"role\": \"admin\"` in the payload and sends it. He does not know the signing key, and the server verifies tokens properly. What happens?",
+    "options": [
+      "The server accepts it until the `exp` time passes",
+      "The signature no longer matches the changed payload, so the token is rejected",
+      "The server accepts it, because the payload is not encrypted",
+      "The server removes the role claim and treats him as a guest"
+    ],
+    "answer": 1,
+    "explanation": "The signature is computed over the header and payload with the key. Any change to the payload needs a new signature, which cannot be produced without the key, so verification fails."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A client holds a cached copy of `/catalog/55` with ETag `\"v5\"` and sends `GET /catalog/55` with the header `If-None-Match: \"v5\"`. The resource has not changed. What should the server send?",
+    "options": [
+      "200 OK with the full body again",
+      "204 No Content with a new ETag",
+      "412 Precondition Failed",
+      "304 Not Modified with no body"
+    ],
+    "answer": 3,
+    "explanation": "`If-None-Match` on a GET asks 'send it only if it differs from my copy'. The ETags match, so the server answers 304 with no body and the client reuses its cache."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A sliding-window-counter limiter allows 100 requests per minute. Its estimate is: requests in the current fixed window, plus requests in the previous window multiplied by the fraction of that window still inside the sliding minute. The previous window had 80 requests, the current one has 30 so far, and the current window is 15 seconds old. What is the estimate?",
+    "options": [
+      "50",
+      "82.5",
+      "110",
+      "90"
+    ],
+    "answer": 3,
+    "explanation": "The sliding minute covers the 15 seconds of the current window and the last 45 seconds, or 0.75, of the previous one. 30 + 80 × 0.75 = 30 + 60 = 90, which is under 100, so the next request is allowed."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A provider waits 5 seconds for a webhook reply and resends the event if none comes. Dara's handler does 20 seconds of work before replying, so every event arrives again and again. What is the usual fix?",
+    "options": [
+      "Ask the provider to stop signing its requests",
+      "Store the event on a queue, reply with a 2xx status at once and do the work in the background",
+      "Reply with status 500 at once, so that the provider slows down",
+      "Raise the handler's own timeout to 60 seconds"
+    ],
+    "answer": 1,
+    "explanation": "The provider only needs to know that the event was received. Acknowledging quickly and working asynchronously keeps the reply inside the 5 seconds, so no resend is triggered."
+  }
+]

@@ -1,0 +1,72 @@
+[
+  {
+    "id": 1,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "JavaScript has only one Number type. What problem does that cause with large integers such as database IDs, and how do you handle it?",
+    "explanation": "Every JavaScript Number is a 64-bit IEEE 754 floating-point value, which can represent integers exactly only up to 2 to the power 53 minus 1, available as Number.MAX_SAFE_INTEGER. Beyond that, neighbouring integers collapse to the same value, so a 64-bit ID such as 9007199254740993 is silently read as 9007199254740992. This often happens when JSON.parse reads IDs produced by a Java or SQL backend. The common fix is to send such IDs as strings. For real arithmetic on huge integers, JavaScript has BigInt, written with an n suffix like 10n, but BigInt and Number cannot be mixed in one expression without an explicit conversion."
+  },
+  {
+    "id": 2,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "A form check uses if (age == '') and also accepts 0 as an empty field. What is happening, and what should be used instead?",
+    "explanation": "The == operator converts types before comparing, so 0 == '' is true because the empty string converts to the number 0. Loose equality has many such surprises, for example '0' == false is also true. The fix is strict equality, ===, which returns false whenever the types differ, so 0 === '' is false. For form input it is also cleaner to check the raw string first, for example value.trim() === '', and only then convert to a number with Number and check Number.isNaN. Most style guides and linters require === for exactly this reason."
+  },
+  {
+    "id": 3,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "What is the difference between null and undefined in JavaScript?",
+    "explanation": "undefined means a value was never assigned: a declared variable with no value, a missing object property, a missing argument, or the result of a function with no return. null is a value a programmer sets on purpose to say there is no object here. They are loosely equal, so null == undefined is true, but null === undefined is false. A well-known quirk is that typeof null gives \"object\", a historical mistake in the language, so test for null with === null."
+  },
+  {
+    "id": 4,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "In JavaScript, what is the difference between the microtask queue and the task queue, and in what order do Promise callbacks and setTimeout callbacks run?",
+    "explanation": "After the current script finishes, the event loop first empties the whole microtask queue, which holds Promise then callbacks, await continuations and queueMicrotask jobs, and only then takes one task from the task queue, such as a setTimeout callback or a click event. So if you log A, schedule B with setTimeout 0, schedule C with Promise.resolve().then, and log D, the output is A, D, C, B. The browser can render only between tasks, not between microtasks. That creates a pitfall: a microtask that keeps queueing new microtasks never lets the loop reach rendering or timers, so the page freezes even though every callback is short."
+  },
+  {
+    "id": 5,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What are truthy and falsy values in JavaScript?",
+    "explanation": "When a value is used in a condition, JavaScript converts it to true or false. The falsy values are false, 0, -0, 0n, the empty string, null, undefined and NaN; every other value is truthy, including \"0\", \"false\", an empty array and an empty object. This allows short checks such as if (name), but it causes bugs when 0 or an empty string is a valid value, for example if (count) skipping a real count of zero. In such cases compare explicitly, or use the ?? operator, which falls back only on null or undefined."
+  },
+  {
+    "id": 6,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "A loop uses var i to attach click handlers to five buttons, and every button shows 5 when clicked. Why, and what are two fixes?",
+    "explanation": "A variable declared with var is scoped to the whole function, not to the loop body, so there is only one i shared by all five handlers. The handlers run later, after the loop has finished, and by then i is 5. The simplest fix is to declare the loop variable with let, which creates a fresh binding for every iteration, so each handler captures its own value. The older fix is to wrap the body in a function that takes i as a parameter, which gives each handler its own copy. Using data attributes on the button and reading them in a single delegated handler also avoids the closure entirely."
+  },
+  {
+    "id": 7,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "In JavaScript, why does \"5\" + 1 give \"51\" but \"5\" - 1 gives 4?",
+    "explanation": "The plus operator does two jobs, numeric addition and string concatenation, and if either operand is a string after conversion to a primitive, JavaScript concatenates. So the 1 is turned into \"1\" and the result is \"51\". The minus operator only has a numeric meaning, so JavaScript converts \"5\" to the number 5 and returns 4. This implicit coercion is a common source of bugs with form inputs, because values read from input fields are always strings. The safe habit is to convert explicitly with Number(value) or parseInt(value, 10) before doing arithmetic."
+  },
+  {
+    "id": 8,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is the difference between debouncing and throttling an event handler, and which would you use for a scroll listener?",
+    "explanation": "Debouncing waits until the events stop for a set time, say 300 milliseconds, and then runs the handler once, so the timer restarts on every new event. Throttling runs the handler at most once per interval, say every 100 milliseconds, no matter how many events arrive in between. For a scroll listener that updates a progress bar or loads more items near the bottom, throttling is right, because the user needs updates while scrolling; a debounced handler would not run at all until scrolling stopped. Debouncing suits work that only matters at the end, such as validating a field after typing or recalculating layout after a window resize finishes. The cost of both is a small delay, so I keep the intervals short enough that the page still feels responsive."
+  },
+  {
+    "id": 9,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What are code splitting and tree shaking in a JavaScript build, and how do they help performance?",
+    "explanation": "Tree shaking is a build step that removes exported code which is never imported anywhere, so unused functions from a large library do not end up in the bundle. It works best with ES modules, because their imports and exports can be analysed statically, and it fails when a module has side effects the bundler cannot prove safe to drop. Code splitting breaks the application into several chunks that load on demand, usually by route or by using dynamic import for a heavy feature such as a chart or an editor. Together they reduce how much JavaScript the browser must download, parse and run before the first screen works. The trade-off is that too many tiny chunks cause many requests and a delay when the user first opens a feature."
+  },
+  {
+    "id": 10,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "A method passed as a callback, such as setTimeout(obj.save, 1000), fails because this inside save no longer refers to obj. Explain why and how to fix it.",
+    "explanation": "In JavaScript, this is set by how a function is called, not where it was defined. Calling obj.save() sets this to obj, but passing obj.save as a value hands over only the function, so when the timer calls it, this is not obj: a browser timer passes window, Node passes its Timeout object, and a plain call in strict mode gives undefined. Fixes are to bind it, obj.save.bind(obj), or to wrap it in an arrow function, () => obj.save(). Arrow functions do not have their own this; they use the this of the surrounding code, which is why they are popular for callbacks. In classes, defining the method as an arrow-function field also fixes the binding, at the cost of one function copy per instance instead of a shared prototype method."
+  }
+]

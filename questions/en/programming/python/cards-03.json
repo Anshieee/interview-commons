@@ -1,0 +1,72 @@
+[
+  {
+    "id": 1,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "In Python, would you expose an attribute directly, use a @property, or write explicit get and set methods?",
+    "explanation": "The Pythonic start is a plain public attribute, because Python lets you turn it into a @property later without changing any caller, so there is no need for Java-style getters in advance. A property is the right move when reading or writing needs logic, such as validating that a percentage stays between 0 and 100, or computing full_name from first and last names. Explicit methods are better when the operation is slow, has side effects or takes arguments, such as load_results_from_server, because attribute syntax suggests a cheap, simple read. A common pitfall is hiding a database call behind a property, so a harmless-looking loop becomes very slow. So use attributes first, properties for cheap logic, and methods for real work."
+  },
+  {
+    "id": 2,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "What is the difference between sorted(items) and items.sort() in Python, and when would you pick each?",
+    "explanation": "items.sort() is a method of lists that sorts the list in place and returns None, so it uses no extra list and is good when you no longer need the original order. sorted(items) accepts any iterable, such as a tuple, a set, a dictionary or a generator, and returns a brand-new list, leaving the original untouched. Both use Timsort, which is stable and runs in O(n log n), and both accept key and reverse arguments. A common mistake is writing items = items.sort(), which replaces your list with None. So I use sort() when I own the list and want to save memory, and sorted() when the input is not a list or other code still needs the original order."
+  },
+  {
+    "id": 3,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "What is a list comprehension, and when should you avoid one?",
+    "explanation": "A list comprehension builds a list in one expression, such as [x * x for x in numbers if x > 0], instead of creating an empty list and appending in a loop. It is usually shorter, easier to read and a little faster than the equivalent loop. The same syntax gives dictionary and set comprehensions, and with round brackets it gives a lazy generator expression. Avoid it when the logic needs several nested loops or conditions, or when you only want side effects such as printing, because a plain loop is clearer there."
+  },
+  {
+    "id": 4,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "You must download 500 web pages in Python. Would you use a thread pool or asyncio, and what does each choice cost?",
+    "explanation": "Both work well here because the job is waiting on the network, and Python releases the global interpreter lock while a thread waits on I/O. A thread pool such as ThreadPoolExecutor with 20 to 50 workers lets you keep using ordinary blocking libraries like requests, so it is the quickest change to existing code; the cost is that each thread has its own stack and is scheduled by the operating system, so thousands of threads become heavy. Asyncio runs everything on one thread, so it can keep thousands of connections open cheaply, but every library in the path must be async, for example aiohttp instead of requests. Its pitfall is that one blocking call, such as time.sleep or a slow CPU loop, freezes all tasks at once. So I would pick threads for a few hundred pages with existing code, and asyncio for a new service that holds many thousands of connections."
+  },
+  {
+    "id": 5,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Why do Python threads not speed up CPU-bound code, and what can you use instead?",
+    "explanation": "In CPython, the standard interpreter, a global interpreter lock or GIL lets only one thread execute Python bytecode at a time. It exists because CPython's memory management, especially reference counting, is not thread-safe without it. So for CPU-bound work like a big loop of calculations, two threads take about as long as one, or even longer due to lock contention. Threads still help for I/O-bound work, because the GIL is released while waiting for the network or disk. For CPU-bound work you use the multiprocessing module or a process pool, where each process has its own interpreter and GIL, or libraries like NumPy that do heavy work in C without holding the GIL; since Python 3.13 there is also an optional free-threaded build without the GIL."
+  },
+  {
+    "id": 6,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "A long-running Python program's memory keeps growing, and you suspect objects that reference each other in a cycle. How does Python free memory, and how would you investigate?",
+    "explanation": "CPython frees most objects through reference counting: when the count of references to an object drops to zero, it is destroyed immediately. Reference counting alone cannot free a cycle, such as a parent that points to a child that points back, so a separate cyclic garbage collector runs from time to time to find such groups. A steady growth usually means something still holds a reference, often a global cache, a list of callbacks or a module-level dict, rather than the collector failing. To investigate I would use tracemalloc to compare snapshots and see which lines allocate the growing memory, and gc.get_referrers to see who keeps an object alive. Weak references through the weakref module are a common fix for caches and back-pointers."
+  },
+  {
+    "id": 7,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Why does -7 // 2 give -4 in Python but -7 / 2 gives -3 in C and Java? Which rule is used where, and when does it cause bugs?",
+    "explanation": "Python's // operator is floor division, so it rounds toward negative infinity, and -3.5 becomes -4. C and Java integer division truncates toward zero, so -3.5 becomes -3. The remainder follows the same choice so that a equals b times quotient plus remainder: in Python -7 % 2 is 1, while in C and Java -7 % 2 is -1. This bites when code is ported between languages, and in the classic odd-number check n % 2 == 1, which works for negative numbers in Python but returns false for -7 in C and Java. The safe portable test is n % 2 != 0, and when you need floor behaviour in C or Java you can use Math.floorDiv and Math.floorMod in Java or adjust the result yourself in C."
+  },
+  {
+    "id": 8,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "An asyncio web service becomes completely unresponsive whenever one request runs a slow function. What is the likely cause, and how would you fix it?",
+    "explanation": "asyncio runs all coroutines on a single event loop thread, and a coroutine only gives up control at an await. If one handler calls a blocking function, such as time.sleep, a synchronous database driver or a heavy computation, the whole loop stops and no other request can make progress. The fix is to use async versions of the library where they exist, for example asyncio.sleep or an async HTTP client. For blocking code that has no async version, I would push it off the loop with asyncio.to_thread or run_in_executor, and use a process pool for CPU-heavy work because of the GIL. Turning on asyncio debug mode helps find the culprit because it logs callbacks that take too long."
+  },
+  {
+    "id": 9,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "You make a copy of a config dictionary with dict.copy(), change a nested list in the copy, and the original changes too. Why, and what should you use instead?",
+    "explanation": "dict.copy() makes a shallow copy: it creates a new outer dictionary, but the values inside are the same objects as in the original. So the nested list is shared, and appending to it through the copy changes what the original sees. copy.deepcopy walks the structure and copies nested containers too, which gives a fully independent copy. Deep copy costs more time and memory, and it can be surprising for objects that hold files or locks, so for large data it is often better to rebuild only the part you change. Treating config as read-only and creating a new dict for changes avoids the problem entirely."
+  },
+  {
+    "id": 10,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "You need a first-in, first-out queue in Python. Would you use a plain list with pop(0) or collections.deque, and why?",
+    "explanation": "I would use collections.deque. A list stores its items in one contiguous array, so pop(0) has to shift every remaining element one place to the left, which costs O(n) for each removal. A deque is built from linked blocks, so append and popleft at either end are both O(1). For example, draining a queue of one million items with list.pop(0) does roughly half a trillion element moves, while popleft finishes almost instantly. A list is still the right choice when you mostly add and remove at the end or need fast indexing in the middle, because indexing a deque in the middle is O(n). So the rule is: list for a stack or random access, deque for a queue."
+  }
+]

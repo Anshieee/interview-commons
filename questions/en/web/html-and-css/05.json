@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Which paragraphs turn red?\n```html\n<h2>Stock</h2>\n<p>A</p>\n<div>Note</div>\n<p>B</p>\n<p>C</p>\n```\n```css\ndiv ~ p { color: red; }\n```",
+    "options": [
+      "A only",
+      "A, B and C",
+      "B and C",
+      "B only"
+    ],
+    "answer": 2,
+    "explanation": "`~` selects every later sibling of the `div` that is a `p`, so B and C. A comes before the `div`, and `div + p` would have picked B alone."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "With the default `box-sizing`, how wide is this box from one border edge to the other?\n```css\n.card {\n  width: 200px;\n  padding: 20px;\n  border: 5px solid black;\n}\n```",
+    "options": [
+      "200px",
+      "240px",
+      "250px",
+      "225px"
+    ],
+    "answer": 2,
+    "explanation": "With `content-box`, `width` is the content only: 200 + 2 × 20 padding + 2 × 5 border = 250px."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "`.outer` has no padding and no border. How far below the header's bottom edge does the gold background begin?\n```html\n<header>Top bar</header>\n<div class=\"outer\">\n  <div class=\"inner\">Hello</div>\n</div>\n```\n```css\nheader { margin: 0; }\n.outer { margin-top: 10px; background: gold; }\n.inner { margin-top: 40px; }\n```",
+    "options": [
+      "40px",
+      "0",
+      "50px",
+      "10px"
+    ],
+    "answer": 0,
+    "explanation": "With no padding or border between them, the first child's top margin collapses with its parent's. The single margin is the larger one, 40px, and it lies above `.outer`."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "How wide is the gap between A and B?\n```html\n<div class=\"row\"><div>A</div><div>B</div><div>C</div></div>\n```\n```css\n.row { display: flex; justify-content: space-between; width: 600px; }\n.row div { width: 100px; }\n```",
+    "options": [
+      "300px",
+      "75px",
+      "100px",
+      "150px"
+    ],
+    "answer": 3,
+    "explanation": "The items use 300px, leaving 300px free. `space-between` puts all of it between the items, in two equal gaps of 150px, with none at the ends."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "The logo of a shop called Juniper Books is the only thing inside a link to the home page. Which `alt` text serves a screen-reader user best?\n```html\n<a href=\"/\"><img src=\"logo.png\" alt=\"____\"></a>\n```",
+    "options": [
+      "`alt=\"Picture of a green and white logo\"`",
+      "`alt=\"Juniper Books home\"`",
+      "`alt=\"\"`",
+      "`alt=\"logo.png\"`"
+    ],
+    "answer": 1,
+    "explanation": "When an image is a link's only content, its `alt` becomes the name of the link, so it should say where the link leads. An empty `alt` would leave the link with no name at all."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "How wide is the third column?\n```css\n.page {\n  display: grid;\n  grid-template-columns: 150px 1fr 2fr;\n  column-gap: 30px;\n  width: 900px;\n}\n```",
+    "options": [
+      "500px",
+      "600px",
+      "460px",
+      "480px"
+    ],
+    "answer": 2,
+    "explanation": "Two gaps take 60px and the fixed column 150px, leaving 900 − 210 = 690px for 3 fractions of 230px. The third column has two of them: 460px."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Which rule hides the site navigation only when the page is printed?",
+    "options": [
+      "`@print { nav { display: none; } }`",
+      "`@media screen { nav { display: none; } }`",
+      "`nav:print { display: none; }`",
+      "`@media print { nav { display: none; } }`"
+    ],
+    "answer": 3,
+    "explanation": "`@media print` holds rules that apply only to printed output. `@media screen` would hide the navigation on screens instead, and the other two are not valid CSS."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "`box-sizing` is left at its default. How wide is `.inner`, padding included?\n```html\n<div class=\"wrap\"><div class=\"inner\"></div></div>\n```\n```css\n.wrap { width: 400px; }\n.inner { width: 50%; padding: 10%; }\n```",
+    "options": [
+      "200px",
+      "280px",
+      "240px",
+      "220px"
+    ],
+    "answer": 1,
+    "explanation": "The width is 50% of 400 = 200px. Percentage padding is measured against the containing block's width, so it is 40px on each side: 200 + 80 = 280px."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "The checkbox has no `value` attribute. Which query string is sent when Join is pressed?\n```html\n<form action=\"/join\" method=\"get\">\n  <input type=\"checkbox\" name=\"news\" checked>\n  <button>Join</button>\n</form>\n```",
+    "options": [
+      "`news=on`",
+      "`news=checked`",
+      "`news=true`",
+      "`news=1`"
+    ],
+    "answer": 0,
+    "explanation": "A ticked checkbox sends its `value`, and when no `value` is written the default is the text `on`."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "With only this rule, links inside paragraphs keep the browser's own link colour. Which added rule makes a link take the colour of the text around it?\n```css\nbody { color: darkgreen; }\n```",
+    "options": [
+      "`a { color: auto; }`",
+      "`a { color: initial; }`",
+      "`a { color: none; }`",
+      "`a { color: inherit; }`"
+    ],
+    "answer": 3,
+    "explanation": "The browser's stylesheet sets a colour on links directly, and that beats inheritance. `inherit` asks for the parent's value; `initial` would give the property's starting value, not the parent's, and `auto` and `none` are not colours."
+  }
+]

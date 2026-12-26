@@ -1,0 +1,128 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Nodes have `val` and `next`.\n```python\ndef tally(head):\n    total = 0\n    node = head\n    while node and node.next:\n        total += node.val\n        node = node.next.next\n    return total\n```\nWhat does `tally` return for 40 -> 15 -> 60 -> 35 -> 50?",
+    "options": [
+      "100",
+      "200",
+      "150",
+      "50"
+    ],
+    "answer": 0,
+    "explanation": "The loop adds 40 and jumps to 60, adds 60 and jumps to 50. The node holding 50 has no `next`, so the loop ends before adding it: 40 + 60 = 100."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Node `n` must be inserted right after node `p` in a singly linked list. Which pair of statements, run in the order shown, does this correctly?",
+    "options": [
+      "`p.next = n.next` then `n.next = p`",
+      "`n.next = p.next` then `p.next = n`",
+      "`n.next = p` then `p.next = n`",
+      "`p.next = n` then `n.next = p.next`"
+    ],
+    "answer": 1,
+    "explanation": "The new node must take over `p`'s old successor before `p.next` is changed. Changing `p.next` first loses the rest of the list and leaves `n` pointing to itself."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "The list 1 -> 2 -> 3 -> 4 -> 5 is rotated to the right by 7 places, each place moving the last node to the front. What is the result?",
+    "options": [
+      "4 -> 5 -> 1 -> 2 -> 3",
+      "5 -> 1 -> 2 -> 3 -> 4",
+      "3 -> 4 -> 5 -> 1 -> 2",
+      "2 -> 3 -> 4 -> 5 -> 1"
+    ],
+    "answer": 0,
+    "explanation": "Five rotations bring the list back to where it started, so 7 places act like 7 mod 5 = 2. Moving 5 and then 4 to the front gives 4 -> 5 -> 1 -> 2 -> 3."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Nodes of a doubly linked list have `prev` and `next`.\n```python\ndef flip(head):\n    cur, last = head, None\n    while cur:\n        cur.prev, cur.next = cur.next, cur.prev\n        last = cur\n        cur = cur.next\n    return last\n```\n`flip` is called on the head of A <-> B <-> C. Which node does it return, and what is that node's `next` afterwards?",
+    "options": [
+      "A, whose `next` is still B",
+      "A, whose `next` is now `None`",
+      "C, whose `next` is now `None`",
+      "C, whose `next` is now B"
+    ],
+    "answer": 1,
+    "explanation": "After the swap in node A, its `next` holds the old `prev`, which is `None`, so `cur = cur.next` ends the loop after one pass. To walk on, the code must step with `cur = cur.prev`, which now holds the old `next`."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A stack is kept as a singly linked list whose head is the top. After push 3, push 6, pop, push 8, push 1, what are the values from the head onward?",
+    "options": [
+      "1 -> 8 -> 6 -> 3",
+      "8 -> 1 -> 3",
+      "1 -> 8 -> 3",
+      "3 -> 8 -> 1"
+    ],
+    "answer": 2,
+    "explanation": "Each push adds a new head and the pop removes the head, which is 6. That leaves 3, with 8 and then 1 added in front of it."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A list is rearranged so that the nodes in odd positions (1st, 3rd, 5th, ...) come first, followed by the nodes in even positions, each group keeping its order. What does 10 -> 20 -> 30 -> 40 -> 50 -> 60 -> 70 become?",
+    "options": [
+      "10 -> 30 -> 50 -> 70 -> 60 -> 40 -> 20",
+      "10 -> 30 -> 50 -> 20 -> 40 -> 60 -> 70",
+      "20 -> 40 -> 60 -> 10 -> 30 -> 50 -> 70",
+      "10 -> 30 -> 50 -> 70 -> 20 -> 40 -> 60"
+    ],
+    "answer": 3,
+    "explanation": "Positions 1, 3, 5 and 7 hold 10, 30, 50, 70. Positions 2, 4 and 6 hold 20, 40, 60 and follow in the same order."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A doubly linked list of 100 nodes keeps head and tail pointers, and a lookup starts from whichever end is nearer. How many links are followed to reach the 70th node, counting the head as the 1st?",
+    "options": [
+      "31",
+      "70",
+      "30",
+      "69"
+    ],
+    "answer": 2,
+    "explanation": "From the head it would take 69 links, but from the tail (the 100th node) it takes 100 - 70 = 30 `prev` links, so the lookup starts at the tail."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A queue is built on a singly linked list with head and tail pointers: items are enqueued at the tail and dequeued at the head. If the roles were swapped, so that items were enqueued at the head and dequeued at the tail, which operation would become O(n)?",
+    "options": [
+      "Enqueue, because the head has to be searched for",
+      "Neither; both stay O(1)",
+      "Both operations, because the list is walked every time",
+      "Dequeue, because removing the tail needs the node before it"
+    ],
+    "answer": 3,
+    "explanation": "Adding at the head is O(1). Removing the tail means finding its predecessor to make it the new tail, and a singly linked list can find it only by walking from the head."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Six nodes hold 1, 2, 3, 4, 5, 6 in that order, and the `next` of node 6 points back to node 3. Two pointers start at node 1; on every step `slow` moves one node and `fast` moves two. At which node are they first together again?",
+    "options": [
+      "Node 6",
+      "Node 4",
+      "Node 3",
+      "Node 5"
+    ],
+    "answer": 3,
+    "explanation": "After each step (slow, fast) is (2, 3), (3, 5), (4, 3), (5, 5): from 5, `fast` goes to 6 and wraps to 3, and from 3 it goes to 4 and 5. They meet at node 5 after four steps."
+  }
+]

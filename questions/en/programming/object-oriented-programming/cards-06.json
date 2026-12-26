@@ -1,0 +1,65 @@
+[
+  {
+    "id": 1,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is a mixin?",
+    "explanation": "A mixin is a small class that provides one piece of reusable behaviour meant to be combined with other classes, rather than to stand on its own as a parent. In Python it is added through multiple inheritance, and in Ruby through modules; other languages use traits for the same idea. A mixin usually has no state of its own and expects the host class to supply certain methods or attributes. For example, a JsonMixin might add a to_json method to any class that has a dictionary of fields. The pitfall is that many mixins together can make method resolution order and name clashes hard to follow."
+  },
+  {
+    "id": 2,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Why must you override hashCode whenever you override equals?",
+    "explanation": "Hash-based collections such as a HashMap or HashSet first use the hash code to pick a bucket and only then call equals inside that bucket. The rule is that two objects that are equal must return the same hash code, otherwise they land in different buckets and the collection never compares them. If you override equals but keep the default hash code, which is based on identity, two equal objects will usually get different hash codes. The result is a set that holds duplicates or a map where get returns nothing for a key that is logically present. The reverse is not required: unequal objects may share a hash code, which only costs some speed."
+  },
+  {
+    "id": 3,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Can an abstract class have a constructor if you cannot create an object of it?",
+    "explanation": "Yes. You cannot create an abstract class directly, but its constructor still runs whenever a concrete subclass is created, because the subclass constructor calls it first. That constructor is used to initialise the fields the abstract class declares and to enforce its rules. For example, an abstract Shape can take a colour in its constructor and validate it, so every Circle and Square gets a valid colour without repeating that code. Such constructors are often made protected, since only subclasses should call them."
+  },
+  {
+    "id": 4,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "How does a program decide at runtime which overridden method to call?",
+    "explanation": "This is called dynamic dispatch: the method chosen depends on the actual class of the object, not on the declared type of the variable. In languages such as C++ and Java, each class with overridable methods typically has a virtual method table, a list of pointers to the method versions that class uses. Every object carries a hidden pointer to its class's table, so a call looks up the right slot and jumps there, costing one or two extra memory reads. A subclass that overrides a method simply puts its own version in that slot. For example, if a Shape variable holds a Circle, calling area runs Circle's area because the lookup goes through the Circle object's table."
+  },
+  {
+    "id": 5,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Can a static method or a private method be overridden?",
+    "explanation": "In Java and C#, no. A private method is not visible to subclasses, so a subclass method with the same name is simply a new, unrelated method. A static method belongs to the class rather than to an object, so it is not dispatched at runtime; a subclass static method with the same signature only hides the parent's one, and the version called depends on the declared type of the reference, not the actual object. For example, if Parent and Child both define a static greet, calling it through a Parent-typed variable runs Parent's greet even when the variable holds a Child, which surprises people who expect overriding. Languages differ here: in C++ a private virtual function can be overridden by a subclass, which is the basis of the non-virtual interface idiom, and in Python a static method is looked up through the class at runtime, so a subclass's version is used."
+  },
+  {
+    "id": 6,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "Explain to a junior the difference between inheriting an interface and inheriting an implementation, and why it matters.",
+    "explanation": "Inheriting an interface means a class promises to support a set of operations, for example an SmsNotifier implementing Notifier with a send method, so any code that expects a Notifier can use it. Inheriting an implementation means the class also takes over the parent's code and fields, such as extending an existing EmailNotifier to reuse its formatting. Interface inheritance gives you substitution with very loose coupling, because the class only depends on a promise. Implementation inheritance ties the subclass to the parent's internal details, so a change in the parent's code can silently break it. That is why many designs implement interfaces freely but reuse code through composition, and keep implementation inheritance for small, stable hierarchies."
+  },
+  {
+    "id": 7,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is an immutable object, and what are its advantages?",
+    "explanation": "An immutable object is one whose state cannot change after it is created; any operation that seems to modify it returns a new object instead. Strings in Java and Python and tuples in Python are common examples. Immutable objects are safe to share between threads without locks, safe to use as keys in hash maps because their hash code never changes, and easier to reason about because nothing can alter them behind your back. The cost is that frequent modifications create many new objects, which is why Java offers StringBuilder for building long strings in a loop. To make a class immutable you typically make fields private and final, provide no setters, and copy any mutable objects passed in."
+  },
+  {
+    "id": 8,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "What are the four pillars of object-oriented programming?",
+    "explanation": "The four pillars are encapsulation, abstraction, inheritance and polymorphism. Encapsulation bundles data and the methods that work on it inside a class and restricts direct access to the internal state, usually through private fields and public methods. Abstraction exposes only what an object does and hides how it does it, for example through interfaces or abstract classes. Inheritance lets a new class reuse and extend the fields and methods of an existing class. Polymorphism lets the same method call behave differently depending on the actual type of the object, as in method overriding, or on the arguments passed, as in method overloading."
+  },
+  {
+    "id": 9,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "A teammate says virtual method calls and small objects are too slow, and wants to replace all polymorphism with switch statements in a game engine's update loop. How would you respond?",
+    "explanation": "A virtual call itself costs only a few nanoseconds, and JIT compilers often inline calls where only one or two types actually appear, so in most code it does not matter. What can matter in a loop over millions of objects is memory layout: objects scattered on the heap cause cache misses, and calls through many different types defeat branch prediction. So I would first profile and see where time really goes, rather than rewrite on a hunch. If the hot loop is the problem, a data-oriented design that stores each kind of entity in its own contiguous array and processes them type by type usually helps far more than switches. Everywhere outside that hot path, polymorphism should stay, because its benefit is in keeping the code easy to extend."
+  }
+]

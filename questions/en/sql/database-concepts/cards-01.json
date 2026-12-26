@@ -1,0 +1,72 @@
+[
+  {
+    "id": 1,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "What is a multivalued dependency, and what does fourth normal form require?",
+    "explanation": "A multivalued dependency arises when one column determines a set of values for a second column independently of a third column. For example, a teacher may teach several subjects and speak several languages, and if both are stored in one table (teacher, subject, language), every subject has to be paired with every language, which repeats data and invites anomalies. Fourth normal form requires that a table has no non-trivial multivalued dependency other than ones whose left side is a super key. The fix is to split the table into (teacher, subject) and (teacher, language). A table can already be in BCNF and still break 4NF, because BCNF only looks at functional dependencies."
+  },
+  {
+    "id": 2,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "When would you use an ORM, and when would you write raw SQL?",
+    "explanation": "An ORM saves a lot of repeated code for simple create, read, update and delete work, maps rows to objects, protects against SQL injection by default and makes switching between databases easier. Raw SQL is better for complex reports, window functions, bulk updates and any query where you need full control of the plan. The danger of an ORM is that it hides what runs, so a loop over objects can quietly fire hundreds of queries, or a simple-looking call can load whole tables into memory. My approach is to use the ORM for everyday work, write SQL by hand for the few heavy or complex queries, and always check the generated SQL in the logs for important endpoints. Both can live in the same project without problems."
+  },
+  {
+    "id": 3,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "A table has twenty optional columns that are empty for most rows. Would you keep them as nullable columns or move them into another table?",
+    "explanation": "Nullable columns are the simplest choice, and in most modern databases a NULL value takes very little space, so twenty mostly empty columns are not a storage problem by themselves. The bigger questions are meaning and access patterns. If the optional fields belong to a clear subtype, for example extra details that only corporate customers have, a separate one-to-one table keyed by the customer id makes the model clearer and lets you add NOT NULL rules inside that table. If the fields are rarely read, moving them out also keeps the main table narrower, so more rows fit in each page and common queries are faster. If they are truly unrelated, free-form attributes, a JSON column may fit better than either."
+  },
+  {
+    "id": 4,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "Explain to a junior what happens in PostgreSQL at READ COMMITTED when two transactions try to update the same row at the same time.",
+    "explanation": "The first transaction to update the row takes a row lock on it. The second transaction's UPDATE reaches the same row and waits, without failing, until the first one commits or rolls back. If the first rolls back, the second simply goes ahead. If the first commits, the second re-reads the newest version of the row, checks its WHERE condition again and applies its change on top of the new value. So UPDATE stock SET qty = qty - 1 WHERE id = 5 run by two users at once correctly takes 2 off, but if each transaction's code first read qty, say 10, into a variable and then wrote qty = 9, the second write would overwrite the first and one decrement would be lost."
+  },
+  {
+    "id": 5,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "What do COMMIT, ROLLBACK and SAVEPOINT do in a transaction?",
+    "explanation": "COMMIT makes all the changes of the current transaction permanent and visible to other transactions. ROLLBACK undoes every change made since the transaction began, leaving the data as it was. A SAVEPOINT marks a point inside a transaction, and ROLLBACK TO that savepoint undoes only the work done after it while keeping the earlier work pending. For example, in a money transfer, if the credit to the second account fails, the whole transaction is rolled back so the debit from the first account does not remain on its own."
+  },
+  {
+    "id": 6,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "When one database becomes too large, what is the difference between splitting it by feature into separate databases and sharding one table across servers, and which would you try first?",
+    "explanation": "Splitting by feature, often called functional or vertical partitioning, moves whole groups of tables to their own databases, such as users on one, orders on another and analytics on a third. It is simpler, because each database still holds complete tables and most queries stay unchanged, but cross-feature joins and transactions are lost. Sharding splits one big table, such as orders, by a key like customer ID across many servers, which can grow almost without limit. Its costs are much higher: a shard key that is hard to change, queries that must hit every shard, rebalancing and harder transactions. I would try functional splitting first, along with indexes, caching and replicas, and shard only the specific table that still outgrows one server."
+  },
+  {
+    "id": 7,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "What is the difference between synchronous and asynchronous replication, and how would you choose between them?",
+    "explanation": "With asynchronous replication the primary confirms a commit as soon as it is saved locally and sends the change to the replica afterwards, so writes are fast, but if the primary dies, the last few transactions may be lost. With synchronous replication the primary waits until at least one replica confirms it has received the change before telling the client the commit succeeded, so no confirmed transaction is lost on failover. The cost of synchronous mode is extra latency on every commit, equal to the network round trip to the replica, and if the replica becomes unreachable, writes can stall. A payments or banking system usually chooses synchronous replication to a nearby standby, while a social feed or analytics system usually accepts asynchronous replication for speed. Many setups combine both: one synchronous standby close by and asynchronous replicas further away."
+  },
+  {
+    "id": 8,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "A list endpoint gets slower and slower as the page size grows, even though each query is fast on its own. What would you suspect, and how would you confirm and fix it?",
+    "explanation": "This is the classic N plus 1 query problem: the code runs one query for the list and then one more query for each item to load something related, such as the author of every post. Each query takes a millisecond, but a page of 100 items becomes 101 round trips to the database. I would confirm it by turning on query logging or using an APM tool and counting the queries per request. The fix is to load the related data in one go, either with a join or with a second query that uses WHERE id IN the list of ids, which most ORMs offer as eager loading. After the fix the number of queries stays constant no matter how large the page is."
+  },
+  {
+    "id": 9,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "Comments can belong either to a post or to a photo. How would you model this in a relational database?",
+    "explanation": "A tempting design is a comments table with a target_type column and a target_id column, known as a polymorphic association, but then target_id cannot have a real foreign key, so the database cannot stop comments pointing to deleted or non-existent items. One cleaner option is two nullable foreign key columns, post_id and photo_id, with a CHECK constraint that exactly one of them is set. Another is separate junction tables, post_comments and photo_comments, each with proper foreign keys. A third is a shared parent table, such as commentable_items, which both posts and photos reference, so comments point to that one table. The right choice depends on how many target types you expect, but each of these keeps referential integrity enforced by the database rather than by application code."
+  },
+  {
+    "id": 10,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Your posts table keeps a comment_count column for speed, and you discover it no longer matches the real number of comments for many posts. How did it drift, and how would you keep it correct?",
+    "explanation": "A stored count is a denormalised copy of something that can be computed, and it stays right only if every path that adds or removes a comment also updates it. Drift usually comes from a path that forgot, such as an admin script, a bulk delete or a cascade delete of a user's comments, or from code that updates the count in a separate transaction from the comment, so a failure between the two leaves them out of step. Read-then-write updates, where the app reads the count and writes back count plus one, also lose increments under concurrency. To keep it correct I would update the count in the same transaction as the comment, always as comment_count = comment_count + 1, or let a database trigger do it so no code path can skip it. I would also run a periodic job that recomputes the counts from the comments table and fixes any differences. If the count is not read very often, the simplest choice is to drop the column and use COUNT with an index on post_id."
+  }
+]

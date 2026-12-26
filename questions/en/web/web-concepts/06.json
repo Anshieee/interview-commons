@@ -1,0 +1,128 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does `encodeURIComponent('café au lait')` return?",
+    "options": [
+      "`caf%E9%20au%20lait`",
+      "`caf%C3%A9+au+lait`",
+      "`café+au+lait`",
+      "`caf%C3%A9%20au%20lait`"
+    ],
+    "answer": 3,
+    "explanation": "A character outside ASCII is turned into its UTF-8 bytes, and `é` is the two bytes C3 A9, so it becomes `%C3%A9`. A space becomes `%20`, never `+`."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Emeka is looking at `https://example.com/list/items?page=2&sort=asc#top` and presses a button-styled link written as `<a href=\"?page=3\">Next</a>`. What is in the address bar afterwards?",
+    "options": [
+      "`https://example.com/list/items?page=3`",
+      "`https://example.com/list/?page=3`",
+      "`https://example.com/list/items?page=3&sort=asc`",
+      "`https://example.com/list/items?page=3#top`"
+    ],
+    "answer": 0,
+    "explanation": "A relative address that starts with `?` keeps the path and replaces the whole query string, so `sort=asc` is lost. The old fragment is dropped as well."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Kwame's page is `https://example.com/a/b/c.html`, and one of its links is written `<a href=\"notes.html\">`. Where does that link point?",
+    "options": [
+      "`https://example.com/notes.html`",
+      "`https://example.com/a/b/notes.html`",
+      "`https://example.com/a/notes.html`",
+      "`https://example.com/a/b/c.html/notes.html`"
+    ],
+    "answer": 1,
+    "explanation": "A bare file name is resolved in the folder of the current page: the last part of the path, `c.html`, is replaced by `notes.html`."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A document served from `https://www.example.com/news/today.html` includes `<script src=\"//cdn.example.net/lib/app.js\"></script>`. From where is the script fetched?",
+    "options": [
+      "`http://cdn.example.net/lib/app.js`",
+      "`https://www.example.com/news/cdn.example.net/lib/app.js`",
+      "`https://cdn.example.net/lib/app.js`",
+      "`https://www.example.com//cdn.example.net/lib/app.js`"
+    ],
+    "answer": 2,
+    "explanation": "An address that starts with `//` names another host and takes only the scheme from the current page, here `https`."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "The same relative link, `<a href=\"setup.html\">`, is placed on two pages: `https://example.com/docs/intro` and `https://example.com/docs/intro/`. To which paths does it lead, in that order?",
+    "options": [
+      "`/docs/setup.html` from both pages",
+      "`/docs/intro/setup.html`, then `/docs/setup.html`",
+      "`/docs/intro/setup.html` from both pages",
+      "`/docs/setup.html`, then `/docs/intro/setup.html`"
+    ],
+    "answer": 3,
+    "explanation": "A relative address replaces everything after the last `/` of the page's path. Without the trailing slash, `intro` is that last part and is replaced; with it, `intro/` is a folder and stays."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Two addresses share an origin when their scheme, host and port all match. How many different origins do these four have between them: `http://example.com/a`, `http://example.com:80/b?x=1`, `https://example.com/a` and `http://www.example.com/a`?",
+    "options": [
+      "4",
+      "3",
+      "2",
+      "1"
+    ],
+    "answer": 1,
+    "explanation": "The first two share the scheme `http`, the host `example.com` and port 80, which is the default for `http`, so they are one origin. The third differs in its scheme and the fourth in its host, which makes 3 origins."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Sana's script builds a link as `'/search?q=' + term` with no encoding, and `term` is `tea & milk`. When the link is followed, what does the server read as the value of `q`?",
+    "options": [
+      "`tea & milk`, exactly as typed",
+      "`tea`, `&` and `milk` as three separate values of `q`",
+      "`tea` followed by a space; ` milk` is read as the name of a second parameter",
+      "Nothing: the browser refuses to request an address that contains a space"
+    ],
+    "answer": 2,
+    "explanation": "`&` separates one parameter from the next, so the query is split there: `q` is `tea ` and a second parameter named ` milk` has no value. `encodeURIComponent(term)` gives `tea%20%26%20milk`, which keeps the whole phrase in `q`."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A link is written as `<a href=\"/find?cat=tea&amp;sort=price\">Tea</a>`. What does the browser request when Astrid clicks it?",
+    "options": [
+      "`/find?cat=tea&sort=price`",
+      "`/find?cat=tea%26amp%3Bsort=price`",
+      "`/find?cat=tea&amp;sort=price`",
+      "`/find?cat=tea`"
+    ],
+    "answer": 0,
+    "explanation": "`&amp;` is the HTML way to write an ampersand inside an attribute. The parser turns it back into `&` before the address is used, so the server sees two parameters."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "The page `https://example.com/blog/posts/travel.html` contains `<img src=\"/img/map.png\">`. Which address does the browser request for the image?",
+    "options": [
+      "`https://example.com/blog/posts/img/map.png`",
+      "`https://img/map.png`",
+      "`https://example.com/img/map.png`",
+      "`https://example.com/blog/img/map.png`"
+    ],
+    "answer": 2,
+    "explanation": "An address that starts with a single `/` is resolved from the root of the same site, so the folders `/blog/posts/` play no part."
+  }
+]

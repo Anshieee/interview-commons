@@ -1,0 +1,66 @@
+[
+  {
+    "id": 1,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "Pure paging suffers from external fragmentation, because the free frames are scattered all over physical memory.",
+    "answer": false,
+    "explanation": "Any free frame can hold any page, so scattered frames are all usable. The waste in paging is internal fragmentation: the unused part of a process's last page."
+  },
+  {
+    "id": 2,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "A TLB miss is not a page fault: the page can be in physical memory with only its translation missing from the TLB.",
+    "answer": true,
+    "explanation": "On a TLB miss the translation is fetched from the page table and execution continues. A page fault happens only if the page table shows the page is not in memory."
+  },
+  {
+    "id": 3,
+    "kind": "tf",
+    "difficulty": 3,
+    "text": "With 32-bit virtual addresses, 4 KiB pages and 4-byte entries, a single-level page table covering the whole address space takes 4 MiB.",
+    "answer": true,
+    "explanation": "The offset takes 12 bits, leaving 20 bits of page number, so there are $2^{20}$ entries. $2^{20} \\times 4$ bytes $= 4$ MiB."
+  },
+  {
+    "id": 4,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "With 4 KiB pages, a process that needs 10 KiB is given 3 pages, and 2 KiB is lost to internal fragmentation.",
+    "answer": true,
+    "explanation": "Two pages hold only 8 KiB, so 3 pages are needed: $3 \\times 4 = 12$ KiB. The unused part of the last page is $12 - 10 = 2$ KiB."
+  },
+  {
+    "id": 5,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "When a system is thrashing, admitting more processes is the right cure, because CPU utilisation is low.",
+    "answer": false,
+    "explanation": "The CPU is idle because processes are waiting for their pages. More processes mean fewer frames each and still more faults; the cure is to lower the number of processes or add memory."
+  },
+  {
+    "id": 6,
+    "kind": "tf",
+    "difficulty": 3,
+    "text": "Under FIFO page replacement, giving a process more frames can never increase its number of page faults.",
+    "answer": false,
+    "explanation": "FIFO shows Belady's anomaly: for some reference strings, more frames give more faults, because the pages kept with the larger number of frames are not a superset of those kept with the smaller."
+  },
+  {
+    "id": 7,
+    "kind": "tf",
+    "difficulty": 3,
+    "text": "With LRU page replacement, giving a process one more frame never increases its page faults on the same reference string.",
+    "answer": true,
+    "explanation": "LRU is a stack algorithm: the pages held with $n$ frames are always among those held with $n + 1$ frames, so any hit with fewer frames is also a hit with more."
+  },
+  {
+    "id": 8,
+    "kind": "tf",
+    "difficulty": 1,
+    "text": "On a system with paging, virtual addresses are translated to physical addresses once, when the program is loaded, and the running program then uses physical addresses directly.",
+    "answer": false,
+    "explanation": "The program uses virtual addresses for its whole life. The memory management unit translates every memory reference at run time, which is why a page can be moved or swapped out."
+  }
+]

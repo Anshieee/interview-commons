@@ -1,0 +1,175 @@
+[
+  {
+    "id": 1,
+    "kind": "multi",
+    "difficulty": 3,
+    "text": "A host sends a packet with TTL 3 towards a server that lies behind five routers in a row. Which statements are true?",
+    "options": [
+      "The router that discards it sends an ICMP Time Exceeded message back to the sending host",
+      "The third router discards it",
+      "The server receives it with TTL 0",
+      "The second router sends it on with TTL 1",
+      "The fourth router discards it"
+    ],
+    "answer": [
+      0,
+      1,
+      3
+    ],
+    "explanation": "Each router lowers the TTL by one: 3 to 2 at the first, 2 to 1 at the second, and 1 to 0 at the third, which therefore drops the packet and reports Time Exceeded to the source. The packet never reaches the fourth router or the server."
+  },
+  {
+    "id": 2,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "A router takes in an Ethernet frame that carries a TCP segment inside an IPv4 packet and sends the packet on through another Ethernet interface. It does no NAT and no fragmentation. Which of these values are different in what it sends out?",
+    "options": [
+      "The destination MAC address",
+      "The source IP address",
+      "The TTL in the IP header",
+      "The TCP destination port",
+      "The source MAC address",
+      "The IP header checksum"
+    ],
+    "answer": [
+      0,
+      2,
+      4,
+      5
+    ],
+    "explanation": "The router builds a new frame, from its own outgoing interface to the next hop, so both MAC addresses change. It lowers the TTL by one and so must recompute the header checksum; the IP addresses and the TCP segment pass through untouched."
+  },
+  {
+    "id": 3,
+    "kind": "multi",
+    "difficulty": 3,
+    "text": "Host A (10.1.1.10/24) sends an IPv4 packet to host B (10.1.2.20/24). The only path is A, switch S1, router R, switch S2, B; every link is Ethernet and there is no NAT. Which statements are true of the frame as it arrives at B?",
+    "options": [
+      "The source IP address inside it is R's",
+      "Its destination MAC address is B's",
+      "The packet's TTL is one less than when it left A",
+      "The source IP address inside it is A's",
+      "Its source MAC address is that of R's interface on B's LAN",
+      "Its source MAC address is A's"
+    ],
+    "answer": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "explanation": "R builds a new frame from its own interface to B, so MAC addresses are rewritten at the router while the IP addresses stay end to end. R is the only router, so the TTL has dropped by exactly one; switches leave the packet alone."
+  },
+  {
+    "id": 4,
+    "kind": "multi",
+    "difficulty": 1,
+    "text": "Which of these devices have to read the IP header of what they receive in order to do their main job?",
+    "options": [
+      "A router",
+      "A repeater",
+      "A layer-3 switch routing between VLANs",
+      "A layer-2 switch",
+      "A hub"
+    ],
+    "answer": [
+      0,
+      2
+    ],
+    "explanation": "A router and a layer-3 switch choose the way out by the destination IP address. A hub and a repeater only repeat signals, and a layer-2 switch forwards by MAC address."
+  },
+  {
+    "id": 5,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "A host on an Ethernet LAN sends an ARP request. Which statements about it are true?",
+    "options": [
+      "It is sent to the broadcast MAC address, so every host on the LAN receives it",
+      "A router passes it on to its other networks",
+      "It travels straight inside an Ethernet frame, with no IP header",
+      "The answer to it is normally broadcast to every host as well",
+      "It asks which MAC address belongs to a given IPv4 address"
+    ],
+    "answer": [
+      0,
+      2,
+      4
+    ],
+    "explanation": "An ARP request is a link-layer broadcast that asks for the MAC address of one IPv4 address and is not an IP packet, so no router forwards it. The owner of the address answers with a unicast frame to the asker."
+  },
+  {
+    "id": 6,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "Which of these protocols sit in the application layer of the TCP/IP model?",
+    "options": [
+      "ICMP",
+      "DNS",
+      "DHCP",
+      "UDP",
+      "ARP",
+      "SMTP"
+    ],
+    "answer": [
+      1,
+      2,
+      5
+    ],
+    "explanation": "DNS, DHCP and SMTP are services that use the transport layer below them. ICMP works beside IP at the internet layer, ARP serves the link below IP, and UDP is a transport protocol."
+  },
+  {
+    "id": 7,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "Which of these, taken on its own, divides the hosts attached to it into more than one broadcast domain?",
+    "options": [
+      "A router with a LAN on each of two interfaces",
+      "A repeater",
+      "A switch whose ports are divided between two VLANs",
+      "A switch with every port in the same VLAN",
+      "A hub"
+    ],
+    "answer": [
+      0,
+      2
+    ],
+    "explanation": "A router does not forward link-layer broadcasts, and a switch keeps a broadcast inside the VLAN it came from. A hub, a repeater and a single-VLAN switch pass a broadcast to every attached host."
+  },
+  {
+    "id": 8,
+    "kind": "multi",
+    "difficulty": 1,
+    "text": "Which of these devices pass on every signal they receive and never look at a MAC or IP address?",
+    "options": [
+      "A layer-2 switch",
+      "A router",
+      "A bridge",
+      "A hub",
+      "A repeater"
+    ],
+    "answer": [
+      3,
+      4
+    ],
+    "explanation": "A hub and a repeater work at the physical layer and simply regenerate the signal. A bridge and a switch read MAC addresses, and a router reads IP addresses."
+  },
+  {
+    "id": 9,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "Which statements about an ordinary layer-2 switch are true?",
+    "options": [
+      "It lowers the TTL of each packet it passes",
+      "It learns where a host is from the source MAC address of the frames arriving on a port",
+      "It needs an IP address on every port before it can forward frames",
+      "It sends a broadcast frame out of every other port in the same VLAN",
+      "It sends a frame for an unknown destination MAC address out of every other port"
+    ],
+    "answer": [
+      1,
+      3,
+      4
+    ],
+    "explanation": "A switch fills its table from source MAC addresses, floods frames for unknown destinations and floods broadcasts within the VLAN. It never opens the IP header, so it does not touch the TTL and needs no IP address to forward."
+  }
+]

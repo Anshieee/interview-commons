@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A `Person` class has four fields and four methods. No method uses fields from both groups.\n| Method | Fields used |\n| --- | --- |\n| `full_name` | `first`, `last` |\n| `initials` | `first`, `last` |\n| `dial` | `area_code`, `number` |\n| `format_phone` | `area_code`, `number` |\nWhich refactoring does the table suggest?",
+    "options": [
+      "Extract Class: move `area_code`, `number`, `dial` and `format_phone` into a `PhoneNumber` class",
+      "Inline Class: merge `Person` into its callers",
+      "Extract Subclass: make `PhonePerson` a subclass of `Person`",
+      "Pull Up Field: move all four fields into a superclass"
+    ],
+    "answer": 0,
+    "explanation": "The class falls into two groups of methods and fields that never touch, which means it holds two ideas and has low cohesion. Extract Class gives the phone number its own class, which `Person` then holds."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Module `billing` holds business rules and module `smtp_mailer` sends mail. At first `billing` imports `smtp_mailer`. Chidi then defines an interface `Notifier` inside `billing`, makes `billing` call only `Notifier`, and has `smtp_mailer` implement it. Which source-code dependency exists between the two modules now?",
+    "options": [
+      "Each module depends on the other",
+      "`smtp_mailer` depends on `billing`",
+      "Neither module depends on the other",
+      "`billing` depends on `smtp_mailer`"
+    ],
+    "answer": 1,
+    "explanation": "`smtp_mailer` must import `Notifier` from `billing` to implement it, while `billing` no longer names the mailer. The dependency now points from the detail to the policy, against the direction of the calls: that is the inversion."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "The program below has only ever needed this one greeting, and no other factory or greeter is planned. Which code smell does it show?\n```python\nclass AbstractGreeterFactory:\n    def create(self):\n        raise NotImplementedError\n\nclass EnglishGreeterFactory(AbstractGreeterFactory):\n    def create(self):\n        return EnglishGreeter()\n\nclass EnglishGreeter:\n    def greet(self, name):\n        return \"Hello, \" + name\n\nprint(EnglishGreeterFactory().create().greet(\"Lin\"))\n```",
+    "options": [
+      "Feature Envy",
+      "Shotgun Surgery",
+      "Speculative Generality",
+      "Data Clumps"
+    ],
+    "answer": 2,
+    "explanation": "Hooks and abstract layers built for cases that do not exist are Speculative Generality. One function returning `\"Hello, \" + name` does the same work."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "What does this print?\n```python\nclass Key:\n    def __init__(self, n):\n        self.n = n\n    def __eq__(self, other):\n        return self.n == other.n\n    def __hash__(self):\n        return hash(self.n)\n\nk = Key(1)\nseen = {k}\nk.n = 2\nprint(k in seen, len(seen))\n```",
+    "options": [
+      "False 1",
+      "True 2",
+      "True 1",
+      "False 0"
+    ],
+    "answer": 0,
+    "explanation": "The set filed `k` under the hash of 1. After the change `k` hashes as 2, so the lookup searches in the wrong place and fails, although the object is still inside the set. Objects used as set members or dictionary keys should be immutable."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A team building a to-do app for one user spends two weeks on a multi-tenant permission system 'because we might sell it to companies one day'. Nobody has asked for it. Which principle did the team ignore?",
+    "options": [
+      "YAGNI (you aren't gonna need it)",
+      "Liskov substitution principle",
+      "DRY (don't repeat yourself)",
+      "Law of Demeter"
+    ],
+    "answer": 0,
+    "explanation": "YAGNI says to build a capability when it is actually needed, not when it is merely imagined. Guessed-at features cost time now and often turn out wrong."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Which guideline does the line inside this function go against?\n```python\ndef begin_trip(driver):\n    driver.car.engine.fuel_pump.start()\n```",
+    "options": [
+      "Don't repeat yourself",
+      "Open-closed principle",
+      "Law of Demeter",
+      "Liskov substitution principle"
+    ],
+    "answer": 2,
+    "explanation": "The function reaches through the driver into the car, its engine and the engine's pump, so it depends on the inner structure of all of them. The Law of Demeter says to talk only to immediate collaborators, for example `driver.start_car()`."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "The functions `reset` and `per_try` live in different modules, but both use the global `config`. Which kind of coupling links them?\n```python\nconfig = {\"retries\": 3}      # shared global\n\ndef reset():                 # in module net\n    config[\"retries\"] = 0\n\ndef per_try(budget):         # in module billing\n    return budget // config[\"retries\"]\n```",
+    "options": [
+      "Stamp coupling",
+      "Control coupling",
+      "Data coupling",
+      "Common coupling"
+    ],
+    "answer": 3,
+    "explanation": "Modules that share global data are common-coupled. Neither function mentions the other, yet a call to `reset` makes `per_try` divide by zero."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this print?\n```js\nclass Robot {\n  constructor(mover) { this.mover = mover; }\n  move() { return this.mover.go(); }\n}\nconst wheels = { go: () => \"roll\" };\nconst legs = { go: () => \"walk\" };\n\nconst r = new Robot(wheels);\nconst first = r.move();\nr.mover = legs;\nconsole.log(first, r.move());\n```",
+    "options": [
+      "A TypeError is thrown at `r.mover = legs`",
+      "walk walk",
+      "roll walk",
+      "roll roll"
+    ],
+    "answer": 2,
+    "explanation": "The robot delegates movement to whatever object it currently holds, so swapping that object changes its behaviour while it runs. This is a benefit of composition: with inheritance the behaviour is fixed when the class is chosen."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Every other subclass of `Shape` returns a number from `area()`. `total_area` needs its type check only because of `Hexagon`. Which principle does `Hexagon` break?\n```python\nclass Hexagon(Shape):\n    def area(self):\n        raise NotImplementedError(\"use hex_area\")\n\n    def hex_area(self):\n        return 2.598 * self.side ** 2\n\ndef total_area(shapes):\n    total = 0\n    for s in shapes:\n        if isinstance(s, Hexagon):\n            total += s.hex_area()\n        else:\n            total += s.area()\n    return total\n```",
+    "options": [
+      "Don't repeat yourself",
+      "Interface segregation principle",
+      "Dependency inversion principle",
+      "Liskov substitution principle"
+    ],
+    "answer": 3,
+    "explanation": "A `Hexagon` cannot stand in for a `Shape`, because calling `area()` on it fails. Code that has to ask for an object's exact type before using it is the usual sign of a subtype that is not substitutable."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A module `startup` holds `open_log_file()`, `connect_database()`, `load_translations()` and `warm_cache()`. The functions share no data and do unrelated jobs; they sit together only because all of them run when the program starts. Which kind of cohesion is this?",
+    "options": [
+      "Communicational cohesion",
+      "Temporal cohesion",
+      "Functional cohesion",
+      "Sequential cohesion"
+    ],
+    "answer": 1,
+    "explanation": "Parts grouped because they run at the same moment have temporal cohesion. It is a weak kind: the grouping says when things happen, not what they have to do with each other."
+  }
+]

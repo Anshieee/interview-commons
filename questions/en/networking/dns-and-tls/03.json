@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Tomas runs a mail server on an address rented from a hosting company, and his own zone is `example.com`. Other servers complain that the address has no reverse DNS. Where must the missing PTR record be created?",
+    "options": [
+      "In the `com` zone, through the domain's registrar",
+      "In the `example.com` zone, next to the mail server's A record",
+      "In the reverse zone for the address block, which the hosting company controls",
+      "At the root servers, which hold every reverse record"
+    ],
+    "answer": 2,
+    "explanation": "PTR records live in the reverse (`in-addr.arpa`) zone of the address block, and that zone belongs to whoever holds the addresses. Tomas has to ask the hosting company to set the record; nothing in `example.com` can supply it."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A hosting service asks Amara to prove she controls her domain by publishing a random string it gives her in the domain's DNS. Which record type is meant for free-form text like this?",
+    "options": [
+      "NS",
+      "PTR",
+      "TXT",
+      "AAAA"
+    ],
+    "answer": 2,
+    "explanation": "A TXT record holds arbitrary text, which is why it is used for ownership checks and mail policies. The other types hold a name or an address in a fixed form."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "One IP address hosts forty HTTPS sites, each with its own certificate. The server has to choose a certificate before any HTTP request, with its `Host` header, has arrived. How does it know which site the client wants?",
+    "options": [
+      "The server does a reverse DNS lookup of the client's IP address",
+      "The client names the host in the Server Name Indication (SNI) extension of its ClientHello",
+      "The server reads the `Host` header from the client's TCP SYN packet",
+      "The server sends all forty certificates and lets the client pick one"
+    ],
+    "answer": 1,
+    "explanation": "The HTTP request is sent only after the handshake, so it is too late to help. The SNI extension puts the wanted hostname in the very first handshake message, and the server picks the matching certificate."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A mail server accepts a connection from 203.0.113.25 and wants to find the hostname registered for that IPv4 address. Which lookup does it make?",
+    "options": [
+      "An MX query for `25.113.0.203.in-addr.arpa`",
+      "A PTR query for `203.0.113.25.in-addr.arpa`",
+      "An A query for `203.0.113.25`",
+      "A PTR query for `25.113.0.203.in-addr.arpa`"
+    ],
+    "answer": 3,
+    "explanation": "Reverse lookups use PTR records under `in-addr.arpa`, with the four parts of the address written in reverse order, so 203.0.113.25 becomes `25.113.0.203.in-addr.arpa`."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "On laptops issued by her employer, Zainab sees no warnings even though a company proxy decrypts and inspects HTTPS traffic. On her own laptop, the same network gives certificate errors on every site. What explains the difference?",
+    "options": [
+      "The proxy holds the real private keys of every website, but shares them only with company laptops",
+      "The company's laptops use HTTP/3, which the proxy is unable to inspect",
+      "Her own laptop uses a newer version of TLS, which forbids every kind of proxy",
+      "The company's own root certificate is installed in the trust store of its laptops, so certificates made by the proxy are accepted there"
+    ],
+    "answer": 3,
+    "explanation": "The proxy issues its own certificate for each site, signed by the company's private authority. Laptops that have that authority's root in their trust store accept the chain; her own laptop does not have it and rejects it."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "The round-trip time between a client and a server is 40 ms. The client opens a new TCP connection, does a full TLS 1.3 handshake with no resumption, and sends one HTTP request. Ignoring DNS and processing time, how long after the first SYN does the start of the response arrive?",
+    "options": [
+      "40 ms",
+      "80 ms",
+      "120 ms",
+      "160 ms"
+    ],
+    "answer": 2,
+    "explanation": "The TCP handshake takes one round trip (40 ms) and the TLS 1.3 handshake one more (80 ms). The request leaves with the client's Finished message and the response returns one round trip later: $3 \\times 40 = 120$ ms."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A record has a TTL of 600 seconds. Resolver P cached it at 13:52 and resolver Q cached it at 13:59. The address is changed at 14:00, and neither cache is cleared. What is the latest time at which a user of either resolver could still be given the old address?",
+    "options": [
+      "14:09",
+      "14:02",
+      "14:00",
+      "14:10"
+    ],
+    "answer": 0,
+    "explanation": "600 seconds is 10 minutes. P keeps its copy until 13:52 + 10 min = 14:02 and Q until 13:59 + 10 min = 14:09, so 14:09 is the latest."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Which kind of DNS server holds the original records of a zone and answers from its own data, not from a cache?",
+    "options": [
+      "A caching forwarder",
+      "A stub resolver",
+      "A recursive resolver",
+      "An authoritative name server"
+    ],
+    "answer": 3,
+    "explanation": "An authoritative server is the source of a zone's records. Recursive resolvers and forwarders only fetch and cache what authoritative servers publish, and a stub resolver is the small client part inside a device."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "The owners of `example.com` want a separate team to run its own name servers for everything under `dev.example.com`. What do they add to the `example.com` zone?",
+    "options": [
+      "A TXT record for `dev.example.com` listing the other team's addresses",
+      "NS records for `dev.example.com` naming the other team's name servers",
+      "An MX record for `dev.example.com` naming the other team's name server",
+      "A CNAME record from `dev.example.com` to the other team's name server"
+    ],
+    "answer": 1,
+    "explanation": "A part of the name space is handed over by placing NS records for it in the parent zone. Resolvers that reach the parent are then referred to the servers those NS records name."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "The parent zone lists three name servers for `example.org`, but one of them was never set up to serve that zone and replies that it has no data for it. What are users most likely to notice?",
+    "options": [
+      "Some lookups are slow or fail, depending on which listed server a resolver happens to try",
+      "Every lookup fails, because all listed servers must agree before an answer is accepted",
+      "No effect at all, because resolvers only ever ask the first server in the list",
+      "Forward lookups work, but reverse lookups of the site's address stop working"
+    ],
+    "answer": 0,
+    "explanation": "Resolvers spread their queries over the listed servers. A query that lands on the broken one gets no usable answer and must be retried elsewhere, so lookups are sometimes slow and sometimes fail."
+  }
+]

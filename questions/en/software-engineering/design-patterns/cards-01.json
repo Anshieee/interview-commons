@@ -1,0 +1,79 @@
+[
+  {
+    "id": 1,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is the Repository pattern?",
+    "explanation": "The Repository pattern places a collection-like interface between the business logic and the data storage, with methods such as findById, findByEmail, save and delete. The business code works with domain objects and never writes SQL or knows whether the data comes from a database, a file or an external API. This keeps data-access code in one place and makes the business logic easy to unit test with an in-memory fake repository. For example, a StudentService can call studentRepository.findByRollNumber without caring how it is stored. The pitfall is adding a repository that merely repeats every method of an ORM, which adds a layer without hiding anything."
+  },
+  {
+    "id": 2,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "To add buffering, compression and encryption to a file stream, why do libraries wrap one stream inside another instead of creating subclasses like BufferedEncryptedFileStream?",
+    "explanation": "With subclassing you would need a class for every combination, so three optional features already give up to eight classes, and each new feature doubles the count. Wrapping, which is the Decorator pattern, gives one small class per feature, each implementing the same stream interface and passing calls to the stream inside it. You can then combine them at runtime in any order, such as compression inside encryption, and the same wrappers work on file, network or memory streams. The costs are that a call travels through several layers, the order of wrapping matters and is easy to get wrong, and debugging shows a deep chain of objects. Even so, for independent optional features the wrapper approach scales far better than a subclass for each mix."
+  },
+  {
+    "id": 3,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "Explain to a junior why naive double-checked locking for a lazy singleton can be broken, and how to fix it.",
+    "explanation": "The idea is to check whether the instance is null, and only if it is, take a lock, check again and create it, so the lock is taken just once. The problem is that instance = new Singleton() is not one step: memory is allocated, the constructor runs, and the reference is stored, and the compiler or CPU may store the reference before the constructor finishes. Another thread doing the first, unlocked check may then see a non-null reference and use a half-built object. In Java the fix is to declare the field volatile, which forbids that reordering, or more simply to use the holder-class idiom, where class loading guarantees safe lazy creation. In C++11 and later, a function-local static variable is initialized thread-safely by the language."
+  },
+  {
+    "id": 4,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "What is the Service Locator pattern, and why do many developers prefer dependency injection over it?",
+    "explanation": "A service locator is a central registry that classes ask for their dependencies, for example calling ServiceLocator.get(EmailSender) inside a method. It removes hard-coded new calls, but every class now depends on the locator, and its real dependencies are hidden inside method bodies instead of being visible in the constructor. You only find out that a service was not registered when that line runs, which may be in production. With dependency injection the dependencies are listed in the constructor, so the compiler or the container checks them at start-up and tests can simply pass fakes. A locator can still be useful at the very edge of an application or in plugin systems where the needed types are only known at runtime."
+  },
+  {
+    "id": 5,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Your app sends alerts by SMS through two different SMS providers and also by email, and the business wants to switch providers without touching the order code. How would you design this?",
+    "explanation": "I would define one interface owned by our code, for example a Notifier with a send method that takes a recipient and a message, and make the order code depend only on that. Each provider then gets its own adapter class that turns our call into that provider's API request and turns its errors into our own error types. Which adapter is used is decided in one place at startup, from configuration, so switching providers is a config change, and a fallback adapter can try the second provider if the first fails. The cost is one extra class per provider and the effort to keep our interface small enough that every provider can support it. I would not build a full plugin system until there is a real need for one."
+  },
+  {
+    "id": 6,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "A request must pass checks for login, rate limit and input format. Would you use a Chain of Responsibility that stops at the first handler that acts, or simply run a list of all validators?",
+    "explanation": "A Chain of Responsibility suits cases where each handler decides whether to handle the request or pass it on, and processing should stop early, such as rejecting an unauthenticated request before any expensive checks. It also lets a handler change the request for later handlers. A simple list of validators that all run is better when every check is independent and you want every failure reported together, as with form fields. The chain costs some clarity, because the final behaviour depends on the order and on each handler remembering to call the next one. So I use a chain when order and early exit matter, and a plain loop over validators when they are independent."
+  },
+  {
+    "id": 7,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "When is an object pool worth using, and when does it make things worse?",
+    "explanation": "An object pool keeps a set of ready objects and lends them out instead of creating new ones each time. It is worth it when creating an object is truly expensive or limited, such as database connections, threads or large native buffers, where opening a new connection can take many milliseconds and the server allows only a fixed number. For ordinary small objects in a language with a modern garbage collector, pooling usually makes things worse: allocation is very cheap, and pooled objects live long, which can make collection more expensive. Pools also bring bugs, such as an object returned to the pool with leftover state, or one used after it was given back. So use the well-tested pools your framework provides for connections and threads, and avoid hand-made pools for plain objects unless profiling shows a need."
+  },
+  {
+    "id": 8,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "What is the difference between the Factory Method and Abstract Factory patterns?",
+    "explanation": "Factory Method defines a method for creating one kind of object and lets subclasses decide which concrete class to create; it relies on inheritance. Abstract Factory is an object with several creation methods that produce a whole family of related objects meant to be used together; it relies on composition, since the client is given a factory object. For example, a Dialog class whose subclasses override createButton is a factory method, while a UIFactory interface with createButton, createCheckbox and createMenu, implemented once for a light theme and once for a dark theme, is an abstract factory. Abstract Factory guarantees the products match each other, but adding a new kind of product means changing every factory."
+  },
+  {
+    "id": 9,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is the Unit of Work pattern, and how does it work with a repository?",
+    "explanation": "A Unit of Work keeps track of every object loaded, created, changed or deleted during one business operation, and then writes all those changes to the database together, usually in a single transaction. Repositories load and add objects, while the unit of work remembers what happened to them and decides what to insert, update or delete at commit. For example, transferring money changes two account objects, and the unit of work saves both or neither. It also avoids sending an update after every small change, so fewer round trips reach the database. Most ORMs implement this for you, such as the session in SQLAlchemy or the DbContext in Entity Framework, so in practice you mostly need to understand when it flushes and commits."
+  },
+  {
+    "id": 10,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "A notification factory creates SMS, email or push senders from a string in a config file. Should it use a switch statement or a registry map from name to constructor?",
+    "explanation": "A switch statement is easy to read, keeps every option visible in one place and lets the compiler or a linter warn about missing cases when the keys are an enum. Its drawback is that every new sender means editing the factory, which is fine for three types that rarely change. A registry map lets each sender register itself under a name, so a new channel can be added, even from a plugin, without touching the factory. The price is that the full list is no longer visible in one place, a typo in a name fails only at runtime, and registration order or missing imports can cause surprises. I start with a switch and move to a registry only when types are added often or by other teams."
+  },
+  {
+    "id": 11,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "When is a factory unnecessary, and a plain constructor call the better choice?",
+    "explanation": "A factory is useful when the caller should not know which concrete class it gets, when creation is complex, or when objects are cached or pooled. If there is only one class, its construction is simple and that is unlikely to change, then a factory is just an extra layer that the reader has to jump through. For example, writing new Address(street, city) is clearer than an AddressFactory with a createAddress method that does exactly the same thing. Adding a factory later is a small, safe refactor, so there is no need to add one in advance. A good signal that you need one is when the same if-else that picks a class starts appearing in several places."
+  }
+]

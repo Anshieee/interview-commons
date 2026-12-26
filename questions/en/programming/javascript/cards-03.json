@@ -1,0 +1,72 @@
+[
+  {
+    "id": 1,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "A search box sends a request on every keystroke, and sometimes the results of an older, slower request overwrite the newer ones. How would you fix both the load and the wrong results?",
+    "explanation": "The wrong results are a race condition: responses can arrive in a different order from the requests, so the last response to arrive wins rather than the last request sent. To reduce load I would debounce the input, waiting for about 300 milliseconds of no typing before sending. To fix the race I would cancel the previous request with an AbortController when a new one starts, or tag each request with an increasing id and ignore any response that is not the latest. Cancelling also saves bandwidth and server work. A small cache of recent queries makes going back to an earlier term instant."
+  },
+  {
+    "id": 2,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "In JavaScript, a class method works when called as timer.tick(), but crashes with 'cannot read properties of undefined' when passed as a callback to setInterval. Why?",
+    "explanation": "In JavaScript, this inside a normal method is decided by how the function is called, not where it was defined. When you write setInterval(timer.tick, 1000), only the function is passed, without the object, so when it runs later this is no longer the timer: in a browser the timer API calls it with the global window object, and in Node.js with its own Timeout object. Fields such as this.display are therefore undefined, and reading a property of them, as in this.display.textContent, throws the error. The same detached method called directly, as in const f = timer.tick; f(), gets this as undefined, because class code is always strict mode. The fixes are to bind the method, as in timer.tick.bind(timer), to wrap it in an arrow function such as () => timer.tick(), or to define tick as an arrow-function class field so it captures the instance. The same bug appears with event handlers in the browser and in older React class components."
+  },
+  {
+    "id": 3,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "A function uses a variable before its let declaration and throws ReferenceError, while the same code with var printed undefined. Explain the difference.",
+    "explanation": "Both var and let declarations are hoisted, meaning the engine knows about the name from the start of its scope. A var is also initialized to undefined at that point, so reading it early quietly gives undefined, which can hide bugs. A let or const is not initialized until the declaration line runs, and the time before that is called the temporal dead zone, so reading it throws ReferenceError. That error is the safer behaviour because it reports the mistake instead of passing on undefined. Function declarations are hoisted completely, body included, which is why they can be called above where they are written."
+  },
+  {
+    "id": 4,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "To deep-copy an object in JavaScript, compare JSON.parse(JSON.stringify(obj)) with structuredClone(obj).",
+    "explanation": "The JSON round trip only keeps what JSON can represent, so a Date becomes a string, a Map or Set becomes an empty object, undefined values and functions are dropped, NaN and Infinity become null, and an object that refers to itself makes it throw an error. structuredClone, available in modern browsers and Node 17 and later, copies Dates, Maps, Sets, typed arrays and even circular references correctly. However, it throws on functions and DOM nodes, and it does not keep class prototypes, so a copied class instance becomes a plain object without its methods. JSON is fine for plain data that came from an API anyway, and it doubles as a check that the data is serialisable. For anything richer I use structuredClone, and for class instances I write an explicit clone method."
+  },
+  {
+    "id": 5,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "Explain to a junior why removing duplicates with a loop and array.includes becomes slow for 50,000 items, and what to use instead.",
+    "explanation": "array.includes scans the array from the start until it finds the value, so each check is O(n). If you loop over 50,000 items and call includes on a growing result array for each one, the total work is around a billion comparisons, which is O(n squared) and can freeze the page. A Set keeps its values in a hash table, so has and add are O(1) on average, and the whole job shrinks to one line: const unique = [...new Set(items)]. A Set also keeps the original order of first appearance. The catch is that it compares objects by reference, so two different objects with the same fields both stay; to remove duplicate records you need a key, for example a Map keyed by id."
+  },
+  {
+    "id": 6,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "What is the difference between for...in and for...of in JavaScript, and which should you use to loop over an array?",
+    "explanation": "for...in loops over the enumerable property names of an object, as strings, including names inherited from the prototype. On an array it gives the indexes '0', '1', '2' as strings, plus any extra properties someone added, so arithmetic like i + 1 produces '01' instead of 1. for...of uses the iterator protocol and gives the values themselves, and it works on arrays, strings, Maps, Sets and generators. So for arrays I use for...of, or forEach and map, and when I need the index as well, for (const [i, value] of arr.entries()). for...in is meant for plain objects, although Object.entries with for...of is usually clearer there too, because it ignores inherited properties."
+  },
+  {
+    "id": 7,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "A tester notices that a Promise.then callback runs before a setTimeout(fn, 0) callback that was scheduled earlier. Explain the order using the event loop.",
+    "explanation": "After each task, the event loop empties the whole microtask queue before it takes the next task. Promise callbacks go into the microtask queue, while setTimeout callbacks go into the task queue, sometimes called the macrotask queue. So when the current script finishes, all pending promise callbacks run first, and only then does the loop pick up the timer, even with a zero delay. This also means a chain of promises that keeps scheduling new microtasks can starve timers and rendering. Knowing this order matters when code depends on whether the DOM has updated or a state change has been applied before a callback runs."
+  },
+  {
+    "id": 8,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What do the array methods map, filter and reduce do?",
+    "explanation": "They are higher-order functions: each takes a function and applies it to the array without changing the original array. map returns a new array of the same length with each element transformed, filter returns a new array with only the elements that pass a test, and reduce combines all elements into one value using an accumulator. For example, a shopping cart total can be written as items.filter(i => i.inStock).map(i => i.price * i.qty).reduce((sum, x) => sum + x, 0). A pitfall is calling reduce on an empty array without an initial value, which throws a TypeError, so always pass the starting value."
+  },
+  {
+    "id": 9,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "If you copy an object in JavaScript with the spread syntax, {...obj}, why can changes to the copy still affect the original?",
+    "explanation": "The spread syntax and Object.assign make a shallow copy: they create a new top-level object, but nested objects and arrays are copied by reference. So copy.name = \"x\" does not touch the original, but copy.address.city = \"x\" changes the address object that both share. This matters a lot in frameworks such as React, where state must not be mutated, so you spread each nested level you change. For a full deep copy modern runtimes offer structuredClone, which handles nested objects, dates, maps and cycles but cannot copy functions. The old JSON.parse(JSON.stringify(obj)) trick loses dates, undefined values and functions, so it is risky."
+  },
+  {
+    "id": 10,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "How does the keyword this get its value in JavaScript, and how are arrow functions different?",
+    "explanation": "For a normal function, this is decided by how the function is called, not where it is written. In obj.method() it is obj; with new it is the newly created object; with call, apply or bind it is whatever you pass; and in a plain call it is undefined in strict mode but the global object in non-strict code. Arrow functions have no this of their own and use the this of the surrounding code, which makes them handy for callbacks inside methods but a poor choice for object methods. A frequent bug is passing obj.method as a callback, which loses obj; fix it with bind or by wrapping the call in an arrow function."
+  }
+]

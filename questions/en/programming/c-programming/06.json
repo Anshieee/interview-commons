@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Assume `unsigned char` is 8 bits and `int` is 32 bits in two's complement. What does this program print?\n```c\n#include <stdio.h>\n\nint main(void) {\n    unsigned char low = 0x0F;\n    int flipped = ~low;\n    unsigned char stored = ~low;\n    printf(\"%d %d\\n\", flipped, stored);\n    return 0;\n}\n```",
+    "options": [
+      "`240 240`",
+      "`-15 241`",
+      "`-16 240`",
+      "`-16 -16`"
+    ],
+    "answer": 2,
+    "explanation": "`low` is promoted to the `int` 15 before `~` is applied, so all 32 bits flip and the result is -16. Storing -16 in an 8-bit unsigned type keeps the low eight bits, 0xF0 = 240."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Three look-alike expressions are used one after another. What is printed?\n```c\n#include <stdio.h>\n\nint main(void) {\n    int chain[] = {5, 10, 15, 20};\n    int *link = chain;\n    int one = *link++;\n    int two = ++*link;\n    int three = *++link;\n    printf(\"%d %d %d %d\\n\", one, two, three, chain[1]);\n    return 0;\n}\n```",
+    "options": [
+      "`6 11 15 10`",
+      "`5 11 20 11`",
+      "`5 10 15 10`",
+      "`5 11 15 11`"
+    ],
+    "answer": 3,
+    "explanation": "`*link++` reads 5 and moves the pointer to `chain[1]`. `++*link` increments that element to 11 and gives 11. `*++link` moves to `chain[2]` first and reads 15."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "What does this program print for the three bitwise operators?\n```c\n#include <stdio.h>\n\nint main(void) {\n    printf(\"%d %d %d\\n\", 6 & 3, 6 | 3, 6 ^ 3);\n    return 0;\n}\n```",
+    "options": [
+      "`2 7 3`",
+      "`2 7 5`",
+      "`1 1 0`",
+      "`2 9 5`"
+    ],
+    "answer": 1,
+    "explanation": "In binary 6 is 110 and 3 is 011. AND keeps the bits set in both (010 = 2), OR keeps the bits set in either (111 = 7), and XOR keeps the bits that differ (101 = 5)."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "The same three numbers are passed inside a struct and as a bare array. What is printed?\n```c\n#include <stdio.h>\n\nstruct Pack { int item[3]; };\n\nvoid clear_pack(struct Pack pack) { pack.item[0] = 0; }\nvoid clear_bare(int item[3]) { item[0] = 0; }\n\nint main(void) {\n    struct Pack wrapped = {{7, 8, 9}};\n    int loose[3] = {7, 8, 9};\n    clear_pack(wrapped);\n    clear_bare(loose);\n    printf(\"%d %d\\n\", wrapped.item[0], loose[0]);\n    return 0;\n}\n```",
+    "options": [
+      "`0 7`",
+      "`0 0`",
+      "`7 7`",
+      "`7 0`"
+    ],
+    "answer": 3,
+    "explanation": "A struct is copied whole when passed by value, including an array inside it, so `clear_pack` changes only its copy. A bare array parameter is really a pointer, so `clear_bare` changes the caller's `loose[0]`."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "An array holds the addresses of three variables. What is printed?\n```c\n#include <stdio.h>\n\nint main(void) {\n    int alpha = 10, beta = 20, gamma = 30;\n    int *list[] = {&alpha, &beta, &gamma};\n    int **pick = list + 1;\n    **pick += *pick[1];\n    printf(\"%d %d %d\\n\", alpha, beta, gamma);\n    return 0;\n}\n```",
+    "options": [
+      "`10 40 30`",
+      "`10 20 50`",
+      "`30 20 30`",
+      "`10 50 30`"
+    ],
+    "answer": 3,
+    "explanation": "`pick` points at `list[1]`, so `**pick` is `beta`. `[]` binds tighter than `*`, so `*pick[1]` is `*list[2]`, which is `gamma` = 30; `beta` becomes 20 + 30 = 50."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A function hands back two results through pointer parameters. What is printed?\n```c\n#include <stdio.h>\n\nvoid split(int total, int parts, int *quot, int *rest) {\n    *quot = total / parts;\n    *rest = total % parts;\n}\n\nint main(void) {\n    int whole = 0, left = 0;\n    split(17, 5, &whole, &left);\n    printf(\"%d %d\\n\", whole, left);\n    return 0;\n}\n```",
+    "options": [
+      "`3 2`",
+      "`3 5`",
+      "`2 3`",
+      "`0 0`"
+    ],
+    "answer": 0,
+    "explanation": "The function writes through the two addresses it was given: 17 / 5 = 3 and 17 % 5 = 2. Because it has their addresses, the caller's variables change."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What is the mistake in this C function?\n```c\nint load(const char *name) {\n    char *buffer = malloc(256);\n    if (buffer == NULL)\n        return -1;\n    if (name[0] == '\\0')\n        return -2;\n    /* ... fill and use buffer ... */\n    free(buffer);\n    return 0;\n}\n```",
+    "options": [
+      "It dereferences a null pointer when `malloc` fails",
+      "It leaks `buffer` whenever `name` is an empty string",
+      "It frees `buffer` twice whenever `name` is an empty string",
+      "It returns a pointer to memory that has been freed"
+    ],
+    "answer": 1,
+    "explanation": "The early `return -2` leaves the function after the allocation but without calling `free`. Every path out of a function has to release what was allocated on the way in."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "`&&` and `||` stop early. What is printed?\n```c\n#include <stdio.h>\n\nint main(void) {\n    int gate = 0, ticks = 5;\n    if (gate && ticks++ > 0)\n        ticks += 10;\n    if (gate || ++ticks > 5)\n        ticks += 100;\n    printf(\"%d\\n\", ticks);\n    return 0;\n}\n```",
+    "options": [
+      "106",
+      "105",
+      "6",
+      "107"
+    ],
+    "answer": 0,
+    "explanation": "`gate` is 0, so `&&` never evaluates `ticks++` and `ticks` stays 5. With `||` the right side must be evaluated: `++ticks` makes 6, which is greater than 5, so 100 is added."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "An increment is written inside `sizeof`. On a machine whose `int` is 4 bytes, what comes out?\n```c\n#include <stdio.h>\n\nint main(void) {\n    int visits = 3;\n    size_t width = sizeof(visits++);\n    printf(\"%d %zu\\n\", visits, width);\n    return 0;\n}\n```",
+    "options": [
+      "`4 8`",
+      "`3 4`",
+      "`3 8`",
+      "`4 4`"
+    ],
+    "answer": 1,
+    "explanation": "The operand of `sizeof` is not evaluated (unless it is a variable-length array); only its type is used. So `visits` is never incremented, and the size of an `int` is 4."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "What is printed after the write through a pointer to a pointer?\n```c\n#include <stdio.h>\n\nint main(void) {\n    int stock = 5;\n    int *ref = &stock;\n    int **handle = &ref;\n    **handle = 9;\n    printf(\"%d\\n\", stock);\n    return 0;\n}\n```",
+    "options": [
+      "The address of `stock`",
+      "Nothing: `**handle = 9` does not compile",
+      "9",
+      "5"
+    ],
+    "answer": 2,
+    "explanation": "`*handle` is `ref`, and `**handle` is the `int` that `ref` points at, which is `stock`. Assigning through it changes `stock` to 9."
+  }
+]

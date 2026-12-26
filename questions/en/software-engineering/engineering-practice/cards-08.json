@@ -1,0 +1,65 @@
+[
+  {
+    "id": 1,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "You have just launched a new service. What would you monitor and alert on?",
+    "explanation": "A good starting point is the four golden signals: latency, traffic, errors and saturation. Latency should be tracked as percentiles such as p50 and p99, and separately for failed requests, which may be fast. Traffic is requests per second, errors is the rate of failed responses, and saturation is how full the most limited resource is, such as CPU, memory, connection pool or queue length. Alerts should fire on symptoms users feel, such as a high error rate or slow responses, rather than on every internal metric, otherwise the team gets alert fatigue. Logs with a request ID and dashboards for dependencies help find the cause once an alert fires."
+  },
+  {
+    "id": 2,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Your library throws a plain generic Exception with a message for every failure, and callers parse the message text to decide what to do. How would you redesign the error handling?",
+    "explanation": "Parsing messages is fragile, because any change in wording silently breaks the callers, and a generic exception gives them no reliable way to handle one case and not another. I would define a small set of exception types at the library's level of abstraction, for example a base LibraryError with subclasses such as NotFound, InvalidInput and ServiceUnavailable, each carrying useful fields like the ID that was not found. Low-level errors, such as an SQL error, should be wrapped in one of these while keeping the original as the cause, so callers do not depend on our internals but debugging still has the full story. I would keep the set small and organised by what the caller can do about it, for example retry, fix the input or give up. The messages are then for humans, and the types are for code."
+  },
+  {
+    "id": 3,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "How would you respond if a reviewer strongly disagrees with your design in a code review?",
+    "explanation": "I would first make sure I understand the concern by asking what problem they see, rather than defending my code immediately. If they are right, I change it and thank them. If I still think my approach is better, I explain my reasoning with concrete facts such as performance numbers, simplicity or consistency with existing code. If we still disagree after a short discussion, it is better to talk directly or bring in a tech lead than to have a long comment war. The goal is the best code for the team, not winning the argument."
+  },
+  {
+    "id": 4,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Many methods in your code catch an exception, log it and throw it again. What is wrong with this, and what would you do instead?",
+    "explanation": "When every layer logs and rethrows, one failure produces the same stack trace five times in the logs, which makes it hard to see how many errors really happened and which line matters. It also adds clutter to every method without handling anything. The better rule is to either handle an exception where you can do something useful, such as retrying or showing a message, or let it pass upward, and log it once at the boundary, for example in a global handler for the web request. If a lower layer has useful context, it can wrap the exception in a more meaningful one with that context, keeping the original as the cause. That way each error appears once in the logs with the full story."
+  },
+  {
+    "id": 5,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is the difference between static and dynamic typing, and between strong and weak typing? Place Python, Java, JavaScript and C on both scales.",
+    "explanation": "Static versus dynamic is about when types are checked: a statically typed language checks them at compile time, a dynamically typed one checks them while the program runs. Strong versus weak is about how freely the language converts between types on its own. Java is static and fairly strong, since most conversions must be explicit. Python is dynamic but strong, because \"1\" + 1 raises a TypeError instead of guessing. JavaScript is dynamic and weak, since \"1\" + 1 quietly gives \"11\". C is static but weak, because it allows many implicit conversions and lets you cast a pointer to almost any other type, so the compiler's checks can be bypassed."
+  },
+  {
+    "id": 6,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "How do you remove or change a function in a widely used library without breaking its users?",
+    "explanation": "Removing or changing a public function's signature is a breaking change, so it should not happen suddenly. First, add the new function or parameter alongside the old one and mark the old one as deprecated, so users get a warning in their editor or logs that names the replacement. Keep both working for at least one minor release or a stated period, and document the migration in the changelog. Only then remove the old function in the next major version, following semantic versioning. Usage data or searches of dependent projects help decide how long the deprecation period should be."
+  },
+  {
+    "id": 7,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "A legacy student management system is hard to change. Would you rewrite it from scratch or replace it piece by piece? What are the risks of each?",
+    "explanation": "A full rewrite is tempting because you start clean, but the old system contains years of hidden rules and edge cases that nobody wrote down, and the new one must reach feature parity before anyone can use it. Meanwhile, the old system still needs fixes, so the team maintains two systems and the rewrite often runs late or gets cancelled. Replacing piece by piece, often called the strangler fig approach, puts a routing layer in front and moves one feature at a time, such as attendance first, to new code. Value arrives early and each step can be rolled back, but you live with two systems for a long time and need careful syncing of shared data. I would rewrite only small systems, or when the platform itself is dead, and otherwise go step by step."
+  },
+  {
+    "id": 8,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is a code smell? Give a few examples.",
+    "explanation": "A code smell is a surface sign in the code that usually points to a deeper design problem, even though the code still works. Common examples are very long functions, a class that does too many things, duplicated code, long parameter lists, and magic numbers with no names. A smell is a hint to look closer, not an automatic bug, so you decide case by case whether refactoring is worth it. For example, a 400-line function that handles input, calculation and saving is hard to test and should probably be split into smaller functions."
+  },
+  {
+    "id": 9,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "Every hour, exactly on the hour, your API's p99 latency spikes for about a minute. How would you find the cause?",
+    "explanation": "A pattern tied to the clock points to something scheduled, not to user traffic. I would list everything that runs hourly, such as cron jobs, backups, report generation, cache entries with a one-hour expiry, or a batch job from another team sharing the same database. Then I compare the spike with database load, CPU, disk input and output and garbage collection metrics for the same minutes, which usually shows which resource is saturated. Once found, fixes include moving the job off peak or onto a replica, spreading cache expiry with random jitter, or making the job work in smaller batches. Adding a log line when each scheduled job starts makes such links easy to see next time."
+  }
+]

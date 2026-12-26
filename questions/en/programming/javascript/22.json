@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A grid is copied with spread and the copy is changed in two ways. What string is logged?\n```js\nconst grid = [[0, 0], [0, 0]];\nconst dup = [...grid];\ndup[0][1] = 7;\ndup[1] = [9, 9];\nconsole.log(JSON.stringify(grid));\n```",
+    "options": [
+      "`[[0,7],[9,9]]`",
+      "`[[0,7],[0,0]]`",
+      "`[[0,0],[0,0]]`",
+      "`[[0,0],[9,9]]`"
+    ],
+    "answer": 1,
+    "explanation": "Spread copies only the outer array, so `dup[0]` and `grid[0]` are the same inner array and the 7 shows in both. Putting a new array in `dup[1]` changes a slot of the copy only, so `grid[1]` stays `[0, 0]`."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "The callback of `flatMap` returns an array that has arrays inside it. What does this code log?\n```js\nconst pairs = [[1, 2], [3, 4]];\nconst out = pairs.flatMap((p) => [p, [p[0] + p[1]]]);\nconsole.log(out.length, JSON.stringify(out[1]), JSON.stringify(out[2]));\n```",
+    "options": [
+      "`6 2 3`",
+      "`2 [[3,4],[7]] undefined`",
+      "`4 3 [3,4]`",
+      "`4 [3] [3,4]`"
+    ],
+    "answer": 3,
+    "explanation": "`flatMap` removes only one level: the outer array that the callback returns. What is inside stays as it is, so `out` is `[[1, 2], [3], [3, 4], [7]]`, with 4 elements."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "The callback given to `reduce` has its body in braces. What does this snippet log?\n```js\nconst planks = [3, 5, 8];\nconst length = planks.reduce((acc, n) => { acc + n; }, 0);\nconsole.log(length);\n```",
+    "options": [
+      "`0`",
+      "`undefined`",
+      "`NaN`",
+      "`16`"
+    ],
+    "answer": 1,
+    "explanation": "An arrow function with a body in braces returns nothing unless it says `return`. Every call hands back `undefined`, and `reduce` gives the value returned by the last call, which is `undefined`."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Three checks are made on the sum of 0.1 and 0.2. What does this program log?\n```js\nconst sum = 0.1 + 0.2;\nconsole.log(sum === 0.3, sum.toFixed(2), Math.abs(sum - 0.3) < Number.EPSILON);\n```",
+    "options": [
+      "`false 0.30 true`",
+      "`true 0.30 true`",
+      "`false 0.30 false`",
+      "`false 0.3 true`"
+    ],
+    "answer": 0,
+    "explanation": "Neither 0.1 nor 0.2 can be stored exactly in binary, and their sum is 0.30000000000000004, not 0.3. `toFixed(2)` rounds it to the text \"0.30\", and the difference from 0.3 is smaller than `Number.EPSILON`, which is why a tolerance check works."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Five results of division and remainder are logged. What is the output?\n```js\nconsole.log(7 / 0, -7 / 0, 0 / 0, 7 % 0, 2 ** 0.5 * 2 ** 0.5 === 2);\n```",
+    "options": [
+      "`Infinity -Infinity NaN 0 false`",
+      "`Infinity -Infinity NaN NaN true`",
+      "`Infinity -Infinity NaN NaN false`",
+      "`Infinity -Infinity 0 NaN false`"
+    ],
+    "answer": 2,
+    "explanation": "Dividing a number other than zero by zero gives `Infinity` with the sign of the number; nothing is thrown. `0 / 0` and a remainder by zero are both `NaN`, and the square root of 2 is rounded when stored, so its square is 2.0000000000000004."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A string of numbers is split and added up. What does this code log?\n```js\nconst feed = \"2,4,6\";\nconsole.log(feed.split(\",\").map(Number).reduce((a, b) => a + b));\n```",
+    "options": [
+      "`2,4,6`",
+      "`12`",
+      "`NaN`",
+      "`246`"
+    ],
+    "answer": 1,
+    "explanation": "`split` gives the strings \"2\", \"4\" and \"6\", and `map(Number)` turns them into numbers, so `+` adds: $2 + 4 + 6 = 12$. Without the conversion `+` would join the strings into \"246\"."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "An object of scores is turned into a ranking. What does this snippet log?\n```js\nconst points = { Lena: 72, Omar: 91, Yuki: 85 };\nconst ranking = Object.entries(points)\n  .sort(([, a], [, b]) => b - a)\n  .map(([name]) => name);\nconsole.log(ranking.join(\" > \"));\n```",
+    "options": [
+      "`Lena > Omar > Yuki`",
+      "`Lena > Yuki > Omar`",
+      "`Yuki > Omar > Lena`",
+      "`Omar > Yuki > Lena`"
+    ],
+    "answer": 3,
+    "explanation": "`Object.entries` gives pairs of name and score. The comparator skips the name, sorts the scores from high to low (91, 85, 72), and `map` keeps only the names."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A pattern given as a string is replaced in two ways. What is logged?\n```js\nconst memo = \"a-b-c\";\nconsole.log(memo.replace(\"-\", \"+\"), memo.replaceAll(\"-\", \"+\"), memo);\n```",
+    "options": [
+      "`a+b-c a+b+c a+b+c`",
+      "`a+b-c a+b+c a+b-c`",
+      "`a+b-c a+b+c a-b-c`",
+      "`a+b+c a+b+c a-b-c`"
+    ],
+    "answer": 2,
+    "explanation": "With a string pattern `replace` changes only the first match, while `replaceAll` changes every match. Both return a new string; `memo` itself never changes."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A title with two spaces in a row is put into title case. What does this program log?\n```js\nconst title = \"the  quick fox\";\nconst out = title\n  .split(\" \")\n  .map((w) => w.charAt(0).toUpperCase() + w.slice(1))\n  .join(\" \");\nconsole.log(out.length, out.split(\" \").length, out.startsWith(\"The  Q\"));\n```",
+    "options": [
+      "`13 3 false`",
+      "`14 4 false`",
+      "`14 3 true`",
+      "`14 4 true`"
+    ],
+    "answer": 3,
+    "explanation": "Splitting on one space gives 4 pieces, one of them empty, where the two spaces meet. The empty piece stays empty, and joining with a space puts both spaces back, so the result is \"The  Quick Fox\": 14 characters and still 4 pieces."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Which of these calls can only ever return `true` or `false`?",
+    "options": [
+      "`/\\d/.test(\"a1\")`",
+      "`\"a1\".replace(/\\d/, \"\")`",
+      "`\"a1\".search(/\\d/)`",
+      "`\"a1\".match(/\\d/)`"
+    ],
+    "answer": 0,
+    "explanation": "`test` only says whether the pattern is found, so it returns a boolean. `match` returns an array or `null`, `search` returns an index or -1, and `replace` returns a new string."
+  }
+]

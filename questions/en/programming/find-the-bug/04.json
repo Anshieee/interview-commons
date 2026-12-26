@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "`isMirror` should return `true` when an array reads the same forwards and backwards.\n```js\nfunction isMirror(items) {\n  const flipped = items.reverse();\n  return items.join() === flipped.join();\n}\n```\nWhich call returns a wrong result?",
+    "options": [
+      "`isMirror([1, 2, 1])`",
+      "`isMirror([1, 2, 3])`",
+      "`isMirror([4, 4])`",
+      "`isMirror([])`"
+    ],
+    "answer": 1,
+    "explanation": "`reverse` reverses the array in place and returns that same array, so `items` and `flipped` are one object and always join to the same text: every call returns `true`. Reversing a copy, `[...items].reverse()`, makes `[1, 2, 3]` give `false`."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "`makeGetters` should return three functions that give 0, 1 and 2 when they are called. As written, all three give 3.\n```js\nfunction makeGetters() {\n  const getters = [];\n  for (var i = 0; i < 3; i++) {\n    getters.push(() => i);\n  }\n  return getters;\n}\n```\nWhich change fixes it?",
+    "options": [
+      "Change `getters.push` to `getters.unshift`",
+      "Change `i < 3` to `i <= 2`",
+      "Change `const getters` to `let getters`",
+      "Change `var i` to `let i`"
+    ],
+    "answer": 3,
+    "explanation": "`var` gives the whole function one shared `i`, which is 3 by the time the getters are called, so they all return 3. `let` creates a new `i` for each pass of the loop."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "`score` is read from a text box, so it arrives as a string such as `'20'`. `addBonus` should return the number that is 5 more.\n```js\nfunction addBonus(score) {\n  return score + 5;\n}\n```\nWhat does `addBonus('20')` return?",
+    "options": [
+      "`25`",
+      "`'205'`",
+      "`NaN`",
+      "`'25'`"
+    ],
+    "answer": 1,
+    "explanation": "With a string on one side, `+` joins text, so `'20' + 5` is `'205'`. Converting first, `Number(score) + 5`, gives 25."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "`make_counter()` should return a function that gives 1, 2, 3, ... on successive calls.\n```python\ndef make_counter():\n    count = 0\n    def step():\n        count += 1\n        return count\n    return step\n```\nWhat happens the first time the function returned by `make_counter()` is called?",
+    "options": [
+      "It raises `UnboundLocalError`",
+      "It returns `1`",
+      "It raises `TypeError`",
+      "It returns `0`"
+    ],
+    "answer": 0,
+    "explanation": "`count += 1` assigns to `count`, which makes it a local variable of `step`, and it is read before it has a value. Adding `nonlocal count` inside `step` lets it update the outer variable and return 1."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "`band` should give `'honours'` for 90 or more, `'merit'` for 75 to 89, `'pass'` for 50 to 74 and `'fail'` below 50.\n```python\ndef band(score):\n    if score >= 50:\n        return 'pass'\n    elif score >= 75:\n        return 'merit'\n    elif score >= 90:\n        return 'honours'\n    return 'fail'\n```\nWhat does `band(92)` return?",
+    "options": [
+      "`'fail'`",
+      "`'merit'`",
+      "`'pass'`",
+      "`'honours'`"
+    ],
+    "answer": 2,
+    "explanation": "The conditions are tried from the top and 92 already satisfies `score >= 50`, so the later branches are never reached. Testing the highest threshold first (90, then 75, then 50) gives `'honours'`."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "`retries` should return the caller's setting, and 3 only when no setting was given (`undefined` or `null`).\n```js\nfunction retries(setting) {\n  return setting || 3;\n}\n```\nWhich call returns the wrong value?",
+    "options": [
+      "`retries(0)`",
+      "`retries(null)`",
+      "`retries(undefined)`",
+      "`retries(5)`"
+    ],
+    "answer": 0,
+    "explanation": "`||` falls back for every falsy value, and 0 is falsy, so a setting of 0 retries is replaced by 3. `setting ?? 3` falls back only for `null` and `undefined`."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "`with_tax` should fetch the price and return twice that amount.\n```python\nimport asyncio\n\nasync def fetch_price():\n    await asyncio.sleep(0)\n    return 40\n\nasync def with_tax():\n    price = fetch_price()\n    return price * 2\n```\nWhat happens when `asyncio.run(with_tax())` is called?",
+    "options": [
+      "It returns `40`",
+      "It returns `80`",
+      "It raises `TypeError`",
+      "It returns `None`"
+    ],
+    "answer": 2,
+    "explanation": "Calling an `async` function without `await` gives a coroutine object, not its result, and multiplying that object by 2 raises `TypeError`. `price = await fetch_price()` waits for the real value, and the result is 80."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "`position` should return the index of the first item equal to `target`, or -1 when there is none.\n```python\ndef position(items, target):\n    for i in range(len(items)):\n        if items[i] == target:\n            return i\n        else:\n            return -1\n    return -1\n```\nWhat does `position(['a', 'b', 'c'], 'b')` return?",
+    "options": [
+      "`1`",
+      "`0`",
+      "`None`",
+      "`-1`"
+    ],
+    "answer": 3,
+    "explanation": "The `else` belongs to the `if`, so the function returns -1 as soon as the very first item fails to match and never reaches `'b'`. With the `else` branch removed the loop carries on and returns 1."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "`reset` is meant to set the module-level variable `score` back to 0.\n```python\nscore = 50\n\ndef reset():\n    score = 0\n\nreset()\nprint(score)\n```\nWhat does this print?",
+    "options": [
+      "`50`",
+      "`0`",
+      "`None`",
+      "Nothing: the call raises `UnboundLocalError`"
+    ],
+    "answer": 0,
+    "explanation": "Assigning to `score` inside the function creates a new local variable that shadows the module-level one, which stays at 50. Declaring `global score` first makes the assignment reach the outer name."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A ride admits anyone whose height is at least 120 cm. `can_ride` should return `True` exactly for those heights.\n```python\ndef can_ride(height_cm):\n    if height_cm > 120:\n        return True\n    return False\n```\nWhich call exposes the bug?",
+    "options": [
+      "`can_ride(119)`",
+      "`can_ride(150)`",
+      "`can_ride(120)`",
+      "`can_ride(121)`"
+    ],
+    "answer": 2,
+    "explanation": "`>` leaves out the boundary itself, so a height of exactly 120 gives `False` although it should be admitted; the test must be `>=`. The other three heights fall on the same side under either comparison."
+  }
+]

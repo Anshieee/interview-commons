@@ -1,0 +1,72 @@
+[
+  {
+    "id": 1,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "A chat app has 200,000 daily active users who each send about 50 messages a day of about 200 bytes. Estimate the write rate and the storage per year.",
+    "explanation": "Messages per day are 200,000 times 50, which is 10 million. Dividing by 86,400 seconds gives about 115 writes a second on average, and if the evening peak is five times the average, we should plan for around 600 writes a second. Storage is 10 million times 200 bytes, which is 2 GB a day of raw text, so about 730 GB a year. Adding indexes, metadata such as sender and timestamp, and replicas could easily double or triple that, so plan for roughly 2 TB a year. These numbers say one well-tuned database can handle the writes, but we should plan for partitioning old messages by time."
+  },
+  {
+    "id": 2,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Your chat app works on one server, but after you add a second server, users connected to different servers stop seeing each other's messages. How would you fix the design?",
+    "explanation": "Each WebSocket connection lives on one server, so a message arriving at server A only reaches the users whose connections are held by A. The servers need a shared channel to pass messages to each other, usually a publish-subscribe system such as Redis pub/sub, NATS or Kafka. When a message arrives, the server stores it and publishes it on the room's channel, and every server subscribed to that room delivers it to its own connected users. The cost is an extra hop of latency and one more system to run, but it lets you add servers freely. Sticky sessions alone do not solve this, because users in the same room can still be on different servers."
+  },
+  {
+    "id": 3,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Why should you size a system for peak load rather than average load, and how much headroom would you leave?",
+    "explanation": "Users do not arrive evenly; an exam result site, for example, may get most of its traffic in the first hour after results are published. If servers are sized for the average, they will be overloaded exactly when it matters, and overloaded systems usually slow down sharply rather than gradually because queues build up. So I estimate the peak, often two to ten times the average depending on the product, and then keep the busiest resource below about 60 to 70 percent of its capacity at that peak. The spare margin absorbs sudden spikes, a server failing, and the extra load during a deployment. Autoscaling can reduce the cost of this headroom, but it needs minutes to react, so some spare capacity is still needed."
+  },
+  {
+    "id": 4,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "What is the difference between active-passive and active-active failover, and what does each cost?",
+    "explanation": "In active-passive, one server or region handles all traffic while a standby copy waits and takes over if the active one fails. It is simpler because only one place accepts writes, so there are no write conflicts, but you pay for idle hardware and failover can take seconds to minutes, during which requests fail. In active-active, two or more sites serve traffic at the same time, so capacity is used fully and losing one site only reduces capacity. The hard part is data: if both sites accept writes to the same record, you need conflict resolution or must route each user to one home site. Active-passive suits most databases and small teams, while active-active suits stateless services or systems built to merge data."
+  },
+  {
+    "id": 5,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "When you use Redis as a cache in front of a database, how do you keep the cached data consistent with the database?",
+    "explanation": "The most common approach is cache-aside: on a read, the application checks Redis first, and on a miss it reads the database and stores the result in Redis with an expiry time. On a write, the application updates the database and then deletes the cached key rather than updating it, so the next read fetches fresh data. Deleting is safer than updating because two concurrent writers could otherwise leave the cache holding the older value. Even so, a short window of stale data is possible, which is why every key should also have a time-to-live as a safety net. For data that must never be stale, such as an account balance, read from the database directly instead of caching it."
+  },
+  {
+    "id": 6,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Why should retries use exponential backoff with jitter?",
+    "explanation": "If a service is failing because it is overloaded and every client retries immediately, the retries add even more load and keep it down. Exponential backoff makes each client wait longer after each failure, for example 100 milliseconds, then 200, then 400, giving the service time to recover. Jitter adds randomness to those waits, because without it thousands of clients that failed at the same moment would all retry at the same moment again. Retries should also be limited in number, used only for errors that are likely temporary such as timeouts, and only for operations that are idempotent. Otherwise a retry can repeat a charge or create a duplicate record."
+  },
+  {
+    "id": 7,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "What is a single point of failure, and how do you remove one?",
+    "explanation": "A single point of failure is any component whose failure brings the whole system down, such as the only database server or the only load balancer. It is removed with redundancy: run several application servers behind a load balancer, keep a database replica that can take over, and spread machines across separate data centres or zones. The redundant parts also need health checks and automatic failover, otherwise a human must notice and switch them over. A common oversight is a hidden dependency, such as one machine running all the scheduled jobs or a single DNS provider."
+  },
+  {
+    "id": 8,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "What are sticky sessions on a load balancer, and what is their downside?",
+    "explanation": "With sticky sessions, the load balancer sends every request from the same user to the same server, usually by setting a cookie or hashing the client address. It is used when the server keeps session data such as a login or a cart in its own memory. The downside is that load becomes uneven, because a few heavy users can pin themselves to one server. Worse, when that server crashes or is removed during a deployment, all its users lose their sessions and are logged out. The better approach is to store sessions in a shared store such as Redis or use signed tokens, so any server can handle any request."
+  },
+  {
+    "id": 9,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "Your service was slow for one hour, but the average response time on the dashboard looked fine. How is that possible, and what would you monitor instead?",
+    "explanation": "An average hides the slow tail: if ninety-nine percent of requests take fifty milliseconds and one percent take ten seconds, the average is only about 150 milliseconds and still looks acceptable while many users wait ten seconds. Users on pages that make several requests are even more likely to hit at least one slow one. That is why I would track percentiles such as p95 and p99 latency, along with the error rate, per endpoint. I would also check whether the slow requests share something, like one endpoint, one server or one customer with huge data. Alerts on p99 latency and error rate catch these problems much earlier than alerts on the average."
+  },
+  {
+    "id": 10,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Should your alerts fire on causes, such as high CPU, or on symptoms that users feel, such as error rate and latency? Why?",
+    "explanation": "Alerting on symptoms means paging someone when users are actually affected, for example when more than 1 percent of requests fail or the 95th percentile latency goes above one second for five minutes. Cause-based alerts, such as CPU above 80 percent, fire often when nothing is wrong, for instance during a busy but healthy hour, and they still miss failures that do not raise CPU at all, such as a broken configuration. Too many false alerts train people to ignore pages, which is dangerous. So I would page only on symptoms tied to the service's objectives, and keep cause metrics such as CPU, memory and queue length on dashboards and in lower-priority warnings that help diagnose the problem once a symptom alert fires."
+  }
+]

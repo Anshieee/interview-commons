@@ -1,0 +1,72 @@
+[
+  {
+    "id": 1,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is refactoring, and how do you refactor code safely?",
+    "explanation": "Refactoring means changing the internal structure of code to make it cleaner or easier to change, without changing what it does from the outside. The safe way is to have tests that cover the behaviour first, then make small steps such as renaming, extracting a function or removing duplication, and run the tests after each step. Keeping refactoring separate from feature work, ideally in its own commit or pull request, makes review much easier. A common pitfall is a big rewrite with no tests, where a subtle behaviour change slips in and nobody notices until production."
+  },
+  {
+    "id": 2,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is the difference between a container and a virtual machine?",
+    "explanation": "A virtual machine emulates a whole computer, with its own full guest operating system running on a hypervisor, so it is strongly isolated but heavy, taking gigabytes and often a minute or more to boot. A container packages an application with its libraries and dependencies but shares the host's operating system kernel, using kernel features to isolate processes, file systems and network. Containers are therefore much lighter and start in seconds, so many more can run on one machine. Docker is the best-known container tool and is commonly used so that the app runs the same way on a developer's laptop and in production. The trade-off is weaker isolation than a VM, and a Linux container needs a Linux kernel underneath."
+  },
+  {
+    "id": 3,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is a pull request, and what do you look for when reviewing someone's code?",
+    "explanation": "A pull request is a proposal to merge a branch into another, usually the main branch, where teammates can see the changes, discuss them and approve them before they are merged. Automated checks such as tests and linters usually run on it too. When reviewing, I first check that the change does what it claims and handles edge cases and errors correctly. Then I look at readability, naming, duplication, tests for the new behaviour, and security issues such as unvalidated input. Comments should be specific and polite and focus on the code rather than the person, and small pull requests are much easier to review well than huge ones."
+  },
+  {
+    "id": 4,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "Right after a deploy, CPU on one service jumps from 30 percent to 100 percent. How would you find the code responsible?",
+    "explanation": "Because it started with a deploy, I would first look at the list of changes in that release and, if users are affected, roll back while investigating. To find the exact code, I would take a CPU profile of a running instance with a sampling profiler and look at it as a flame graph, where the widest bars show the functions using the most time. Comparing it with a profile of the previous version makes the new hot spot stand out. Typical causes are an accidental loop inside a loop on growing data, a regular expression that backtracks badly, or a cache that stopped working so every request recomputes. Once fixed, a benchmark or a test on large input stops it coming back."
+  },
+  {
+    "id": 5,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "Some customers were charged twice for one order. Logs show the payment request was retried after a timeout. How do you fix the design?",
+    "explanation": "A timeout does not mean the request failed; the payment may have succeeded while the response was lost, so a blind retry charges again. The fix is to make the operation idempotent with an idempotency key, a unique ID created once per order and sent with every attempt. The payment service stores the key with the result and, if it sees the same key again, returns the stored result instead of charging again. On our side the order should record a state such as payment pending, so a retry checks the state before acting. For the customers already affected, I would find the duplicates from the records, refund them and tell them."
+  },
+  {
+    "id": 6,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "For a job that reads a CSV of exam scores, filters, groups and summarises them, would you design it with classes and objects or as a pipeline of functions?",
+    "explanation": "This is a data transformation: rows go in, a summary comes out, and nothing needs to remember state between steps. A pipeline of small functions, or a dataframe or stream API, matches that shape well, since each step is easy to test and the steps can be reordered or reused. Wrapping each step in a class with its own fields often adds ceremony without protecting any invariant. Objects become worthwhile when there are long-lived things with rules, such as a student account whose state changes over time, or when you need interchangeable implementations, like different report formats. So I would write the core as functions and perhaps use a small class only for the configurable parts."
+  },
+  {
+    "id": 7,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "A bug happens only in production. Would you turn on debug-level logging there, or use another approach?",
+    "explanation": "Turning on debug logging for the whole service gives you a lot of detail, but it can multiply log volume and cost, slow the service down and may write personal data such as tokens or phone numbers into the logs. A safer approach is to raise the log level only where it is needed, for example for one module, for one user or for requests carrying a special header, and only for a short time. Many logging libraries can change the level at runtime without a redeploy. Sampling helps too, keeping detailed logs for one request in a hundred. I would also add a few targeted log lines around the suspected code with request IDs, which usually tells you more than a flood of generic debug output."
+  },
+  {
+    "id": 8,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "How do you manage third-party dependencies in a project, and what is a lock file for?",
+    "explanation": "You declare dependencies in a manifest file with the version ranges you accept, and a lock file records the exact versions that were actually installed, including dependencies of dependencies. Committing the lock file means every developer and the build server install the same versions, so builds are reproducible. Dependencies should be updated regularly in small steps and scanned for known vulnerabilities, because each one is code you did not write but must trust. A common pitfall is ignoring the lock file, so a new minor release of some library quietly changes behaviour on the server while it works on your laptop."
+  },
+  {
+    "id": 9,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "What makes code readable and maintainable?",
+    "explanation": "Readable code uses clear, descriptive names for variables, functions and classes, so the reader understands the intent without guessing. Functions should be short and do one thing, with consistent formatting and a project-wide style, usually enforced by a formatter or linter. Comments should explain why something is done, not repeat what the code already says, and magic numbers should be replaced with named constants. Avoiding duplication and deep nesting, for example by returning early, also helps. A good test is whether a new teammate could understand and safely change the code without asking you."
+  },
+  {
+    "id": 10,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "A startup team of three developers is building its first product. Would you choose a monolith or microservices, and why?",
+    "explanation": "I would start with a well-structured monolith: one codebase, one deployment and one database, with clear modules inside it. For three people it is much faster to build, test and deploy, and a function call within one process is simpler and more reliable than a network call between services. Microservices pay off when many teams need to deploy independently or parts of the system need very different scaling, but they bring costs: service discovery, distributed tracing, network failures, data spread across many databases and much more operations work. If the product grows, a clean modular monolith can later be split along its module boundaries. So the choice depends on team size and real scaling needs, not on what large companies use."
+  }
+]

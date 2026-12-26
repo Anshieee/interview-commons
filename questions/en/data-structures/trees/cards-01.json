@@ -1,0 +1,86 @@
+[
+  {
+    "id": 1,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "How would you check whether a binary tree is height-balanced?",
+    "explanation": "A tree is height-balanced if, at every node, the heights of the left and right subtrees differ by at most one. Write a post-order function that returns the height of a subtree, counted in nodes so that an empty subtree has height 0, or a special value such as minus one when the subtree is already unbalanced. Each node checks its children's results and passes the failure upward at once. This is O(n), whereas calling a separate height function at every node repeats work and can cost O(n squared) on a skewed tree."
+  },
+  {
+    "id": 2,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "How would you find the lowest common ancestor of two nodes in a binary search tree?",
+    "explanation": "Start at the root and use the ordering. If both values are smaller than the current node, the answer lies in the left subtree; if both are larger, it lies in the right subtree; otherwise the two values split here, or one of them equals the current node, so the current node is the lowest common ancestor. This needs only one path from the root, so it costs O(h) time and O(1) space if written as a loop. In a general binary tree without the ordering you cannot choose a direction this way, and the usual approach is a full traversal costing O(n)."
+  },
+  {
+    "id": 3,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "To find the minimum depth of a binary tree, meaning the shortest path from the root to a leaf, would you use BFS or DFS?",
+    "explanation": "I would use BFS, because it visits the tree level by level and can return as soon as it removes the first leaf from the queue. If the tree has a leaf at depth 2 and one very long branch elsewhere, BFS touches only a few nodes, while a plain DFS must explore every path before it knows the minimum. A common bug in the recursive DFS version is treating a node with one child as if it were a leaf: taking the minimum of both sides counts the empty side as depth 0, so the answer comes out too small, and you must use only the side that exists. The trade-off is memory, since BFS may hold a whole level, up to about half the nodes in a complete tree, while DFS uses only O(height). For a tree that is wide and shallow DFS can be lighter, but for this question BFS's early stop usually wins."
+  },
+  {
+    "id": 4,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is the diameter of a binary tree, and how would you compute it?",
+    "explanation": "The diameter is the number of edges on the longest path between any two nodes, and that path does not have to pass through the root. Do a single post-order traversal where each call returns the height of its subtree, counted in nodes so that an empty subtree has height 0. At every node, the longest path that bends at that node is the left height plus the right height, so update a global best with that value. This takes O(n) time, while computing heights separately for every node would take O(n squared) in the worst case."
+  },
+  {
+    "id": 5,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "What is the difference between a full, a complete and a perfect binary tree?",
+    "explanation": "In a full binary tree every node has either zero or two children. In a complete binary tree every level is filled except possibly the last, and the last level is filled from left to right. A perfect binary tree has all internal nodes with two children and all leaves on the same level, so a perfect tree of height h, counted in edges, has 2 to the power (h + 1), minus 1, nodes. Completeness is what lets a binary heap be stored in an array without gaps, with the children of index i at 2i + 1 and 2i + 2."
+  },
+  {
+    "id": 6,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "AVL trees and red-black trees are both balanced search trees. When would you prefer one over the other?",
+    "explanation": "An AVL tree keeps the heights of every node's two subtrees within one of each other, so it is more strictly balanced, with a height of about 1.44 log n. A red-black tree allows a looser balance, with a height of up to 2 log n, so lookups can take slightly more steps. In exchange, a red-black tree does fewer rotations: an insert needs at most two and a delete at most three, while AVL deletions can rotate all the way up the tree. So AVL trees suit read-heavy workloads such as lookup tables, and red-black trees suit workloads with many inserts and deletes. That is why general-purpose libraries like Java's TreeMap and C++'s std::map use red-black trees."
+  },
+  {
+    "id": 7,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "How would you find the k-th smallest element in a binary search tree?",
+    "explanation": "An inorder traversal of a BST visits the keys in sorted order, so walk the tree inorder and stop at the k-th node visited. Done iteratively with a stack, this takes O(h + k) time, where h is the height. If the query is asked often on a changing tree, you can store in each node the size of its subtree; then you can decide at each node whether to go left, return the node or go right, which gives O(h) per query. On an unbalanced tree h can approach n, so balance matters."
+  },
+  {
+    "id": 8,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "Why can a trie use far more memory than a hash set holding the same words, and how can that be reduced?",
+    "explanation": "A plain trie creates one node per character, and if each node holds a fixed array of 26 child pointers, that is about 208 bytes of pointers per node on a 64-bit machine, most of them empty. A dictionary of a hundred thousand words can easily need a million nodes, which is far bigger than storing the words once in a hash set. One fix is to keep the children in a small map or sorted list, so a node only pays for children it actually has. Another is a compressed trie, also called a radix tree, which merges chains of single-child nodes into one edge labelled with a whole substring. The trade-off is slightly slower child lookups in return for much less memory, while keeping fast prefix search."
+  },
+  {
+    "id": 9,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "You can rebuild a binary tree from its preorder and inorder traversals. Why are preorder and postorder together not enough?",
+    "explanation": "Preorder gives the root first, and finding that root in the inorder list tells you exactly which nodes are in the left subtree and which are in the right, so you can recurse on each part. Using a hash map from value to inorder position, the whole rebuild takes O(n), assuming the values are distinct. Preorder and postorder both tell you the root, but neither says which side a single child belongs on. For example, a root A with only a left child B and a root A with only a right child B both have preorder A B and postorder B A. They are enough only if every node is known to have zero or two children, as in a full binary tree."
+  },
+  {
+    "id": 10,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "How would you serialize a binary tree into a string and rebuild exactly the same tree from it?",
+    "explanation": "Do a preorder traversal and write every node's value, and also write a marker such as \"#\" for every missing child. Because the null markers record the shape, the preorder sequence alone is enough to rebuild the tree: read values in the same order recursively, creating a node for a value and returning nothing for a marker. Both directions take O(n) time and space. A common mistake is to save only one traversal without null markers, which does not identify the tree uniquely; another is choosing a separator that can appear inside the values."
+  },
+  {
+    "id": 11,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is the space complexity of a recursive tree traversal, and how does the shape of the tree change it?",
+    "explanation": "A recursive traversal keeps one stack frame for each node on the path from the root to the current node, so its extra space is O(h), where h is the height of the tree. For a balanced tree with n nodes the height is about log n, so a million nodes need only around 20 frames. For a skewed tree, which is effectively a linked list, the height is n, so the stack grows to n frames and can overflow. That is why I give the answer as O(h) and then name both cases instead of just saying O(log n). BFS uses a queue whose size depends on the widest level instead, which can reach about n over 2 for a full tree."
+  },
+  {
+    "id": 12,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Why do databases and file systems use B-trees instead of binary search trees for their indexes?",
+    "explanation": "On disk, the expensive part is reading a block, which can take as long as millions of CPU operations, so the goal is to touch as few blocks as possible. A binary search tree has only two children per node, so a million keys need a height of about 20, which could mean 20 separate disk reads. A B-tree node fills a whole page and holds hundreds of keys with hundreds of children, so the same million keys fit in a tree only three or four levels deep. The top levels usually stay cached in memory, leaving just one or two real disk reads per lookup. B+ trees also link their leaves together, which makes range scans a simple sequential read."
+  }
+]

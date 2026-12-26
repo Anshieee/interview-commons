@@ -1,0 +1,128 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "In a wait-for graph, P1 waits for P2, P2 waits for P3, P3 waits for P4, P4 waits for P2, and P5 waits for P1. Which processes lie on the cycle?",
+    "options": [
+      "P1, P2 and P5",
+      "P2, P3 and P4",
+      "P1, P2, P3 and P4",
+      "P1, P2, P3, P4 and P5"
+    ],
+    "answer": 1,
+    "explanation": "Following the edges from P2 gives P2, P3, P4 and back to P2. P1 and P5 only lead into that cycle; nothing waits for them in a way that returns to them."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Three processes use one resource type. They hold 1, 1 and 4 units and still need 2, 5 and 6 more units to finish. What is the smallest number of free units for which this state is safe?",
+    "options": [
+      "6",
+      "2",
+      "4",
+      "5"
+    ],
+    "answer": 2,
+    "explanation": "With 4 free, the first process finishes (4 + 1 = 5 free), then the second, which needs 5 (5 + 1 = 6 free), then the third, which needs 6. With 3 free, the first can finish but that leaves only 4 free, which is too few for either of the others."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Every resource type in a system has exactly one instance. What does a cycle in its resource-allocation graph tell you?",
+    "options": [
+      "The state is unsafe, but nothing is deadlocked yet",
+      "A deadlock exists: with single instances a cycle is both necessary and sufficient",
+      "Nothing: cycles matter only when resources have several instances",
+      "A deadlock may or may not exist"
+    ],
+    "answer": 1,
+    "explanation": "With one instance each, every process on the cycle waits for a resource held by the next process on the cycle, and there is no spare instance that someone else could release. A cycle can exist without deadlock only when a resource has more than one instance."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A batch system makes each job obtain every device it will ever use before it starts; a job that cannot get them all gets none and waits. Which deadlock condition does this rule break?",
+    "options": [
+      "Mutual exclusion",
+      "No preemption",
+      "Hold and wait",
+      "Circular wait"
+    ],
+    "answer": 2,
+    "explanation": "A job is never holding some devices while waiting for others: it either has everything or holds nothing. The cost is poor device use, since devices sit idle until the job reaches the part that needs them."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "In a database engine, when a transaction has waited too long for a lock, the engine rolls the transaction back and gives the locks it held to others. Which deadlock condition is being removed?",
+    "options": [
+      "Hold and wait",
+      "No preemption",
+      "Mutual exclusion",
+      "Circular wait"
+    ],
+    "answer": 1,
+    "explanation": "The engine takes locks away from a transaction against its will, which is preemption. Locks are still exclusive, and transactions still hold some locks while asking for more."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Resource R1 has two instances: one is held by P1 and one by P3. Resource R2 has one instance, held by P2. P1 is waiting for R2, P2 is waiting for an instance of R1, and P3 is waiting for nothing. Which statement is true?",
+    "options": [
+      "P1, P2 and P3 are deadlocked together",
+      "The graph has a cycle, so P1 and P2 are deadlocked",
+      "The graph has no cycle, so there is no deadlock",
+      "The graph has a cycle, but there is no deadlock: when P3 releases its instance of R1, P2 can run"
+    ],
+    "answer": 3,
+    "explanation": "P1 waits for R2, R2 is held by P2, P2 waits for R1 and an instance of R1 is held by P1: that is a cycle. But R1 has a second instance, held by P3, which is not waiting; once P3 releases it, P2 proceeds and later frees R2 for P1. With several instances a cycle is necessary for deadlock but not enough."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A printer queue always serves the shortest job first. Short jobs keep arriving, so Kofi's 400-page job has waited for hours while other jobs print normally. What is this situation called?",
+    "options": [
+      "A race condition",
+      "Starvation",
+      "Deadlock",
+      "Livelock"
+    ],
+    "answer": 1,
+    "explanation": "The system as a whole keeps making progress; one job is passed over again and again. In a deadlock the processes involved wait on each other and none of them can ever proceed."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Every resource has one instance. P1 holds R1 and is waiting for R2. P2 holds R2 and is waiting for R3. P3 holds R3 and is waiting for nothing. What happens?",
+    "options": [
+      "Deadlock between P1 and P2 only",
+      "Deadlock among P1, P2 and P3",
+      "No deadlock: P1 finishes first, then P2, then P3",
+      "No deadlock: P3 finishes, then P2, then P1"
+    ],
+    "answer": 3,
+    "explanation": "The waiting forms a chain, not a cycle: P1 waits for P2, and P2 waits for P3, which is free to run. When P3 releases R3, P2 can finish and release R2, and then P1 can finish."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "During a safety check the Work vector is (3, 1, 2). The check first marks Q2 as able to finish (Allocation (2, 0, 1), Need (1, 1, 0)) and then Q4 (Allocation (1, 2, 0), Need (4, 1, 3)). What is Work after both?",
+    "options": [
+      "(6, 3, 3)",
+      "(3, 1, 2)",
+      "(5, 1, 3)",
+      "(8, 3, 5)"
+    ],
+    "answer": 0,
+    "explanation": "A process that finishes hands back its Allocation, not its Need. Work becomes (3,1,2) + (2,0,1) = (5,1,3), which covers Q4's need (4,1,3), and then (5,1,3) + (1,2,0) = (6,3,3)."
+  }
+]

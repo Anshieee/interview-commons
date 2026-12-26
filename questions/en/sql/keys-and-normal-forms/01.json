@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "In table Enrollment(student_id, course_id, grade), neither student_id nor course_id is unique alone, so (student_id, course_id) is used as the key. What is such a key called?",
+    "options": [
+      "Foreign key",
+      "Composite key",
+      "Alternate key",
+      "Surrogate key"
+    ],
+    "answer": 1,
+    "explanation": "A key made of two or more columns together is a composite key."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A shop stores \"9841000000, 9851000000\" as two phone numbers in one cell of the Customer table. Which normal form does this break?",
+    "options": [
+      "1NF",
+      "2NF",
+      "3NF",
+      "BCNF"
+    ],
+    "answer": 0,
+    "explanation": "1NF needs every cell to hold a single atomic value; a list of phone numbers in one cell breaks it."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A relation has only two attributes, X and Y. Whatever dependencies hold between them, which normal form is it always in?",
+    "options": [
+      "1NF only",
+      "BCNF",
+      "3NF but not always BCNF",
+      "2NF but not always 3NF"
+    ],
+    "answer": 1,
+    "explanation": "In a two-attribute relation any non-trivial dependency X → Y or Y → X has a left side that is a key, so BCNF always holds."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A hostel table Student(roll, hostel, warden) has the key roll, with roll → hostel and hostel → warden. Which dependency stops the table from being in 3NF?",
+    "options": [
+      "roll → hostel",
+      "roll → (hostel, warden)",
+      "hostel → warden",
+      "roll → roll"
+    ],
+    "answer": 2,
+    "explanation": "hostel is not a key, yet it determines the non-key warden, so warden depends on roll only through hostel; this transitive dependency breaks 3NF."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Table Staff(emp_id, dept_id, dept_name) has the key emp_id, and dept_id → dept_name holds. What is the highest normal form it is in?",
+    "options": [
+      "1NF",
+      "BCNF",
+      "2NF",
+      "3NF"
+    ],
+    "answer": 2,
+    "explanation": "A single-column key cannot have partial dependencies, so it is in 2NF; emp_id → dept_id → dept_name is transitive, so it fails 3NF."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A table Tutor(tutor, subject, language) stores every subject a tutor teaches against every language she speaks, though subjects and languages have nothing to do with each other. Which normal form removes this repetition?",
+    "options": [
+      "3NF",
+      "2NF",
+      "1NF",
+      "4NF"
+    ],
+    "answer": 3,
+    "explanation": "Two independent multivalued facts about the same tutor create a multivalued dependency, which 4NF removes by splitting into (tutor, subject) and (tutor, language)."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "In relation R(A, B, C), the dependencies A → B and AB → C hold. Which further dependency must also hold?",
+    "options": [
+      "A → C",
+      "C → A",
+      "C → B",
+      "B → C"
+    ],
+    "answer": 0,
+    "explanation": "A already gives B, so A on its own gives AB, and AB gives C; B alone was never shown to give C."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Relation R(A, B, C) has the dependencies A → BC, B → C and A → B. Which set is a minimal (canonical) cover?",
+    "options": [
+      "{A → BC}",
+      "{A → B, B → C}",
+      "{A → B, A → C, B → C}",
+      "{B → C}"
+    ],
+    "answer": 1,
+    "explanation": "A → BC splits into A → B and A → C; A → C follows from A → B and B → C, so it is dropped, leaving A → B and B → C."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A relation R(A, B, C, D) has the functional dependencies A → B, B → C and C → D. What is its candidate key?",
+    "options": [
+      "{A}",
+      "{B}",
+      "{C, D}",
+      "{A, B}"
+    ],
+    "answer": 0,
+    "explanation": "The closure of A is A → B → C → D, i.e. all four attributes, and A alone is minimal. {A, B} is a superkey but not minimal."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Table OrderLine(order_no, product_id, qty, product_name) has key (order_no, product_id) and product_id -> product_name. What is the highest normal form it is in?",
+    "options": [
+      "2NF",
+      "3NF",
+      "BCNF",
+      "1NF"
+    ],
+    "answer": 3,
+    "explanation": "product_name depends on only part of the composite key, which is a partial dependency, so the table fails 2NF."
+  }
+]

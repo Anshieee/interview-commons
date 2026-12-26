@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "The diameter of a graph is the largest of the shortest-path distances, counted in edges, over all pairs of vertices. What is the diameter of the undirected graph with edges A-B, B-C, C-D, D-E, B-F, F-G, C-G, E-H?",
+    "options": [
+      "5",
+      "6",
+      "4",
+      "3"
+    ],
+    "answer": 0,
+    "explanation": "The shortest route from A to H is A, B, C, D, E, H with 5 edges, and no pair of vertices is further apart than that."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A connected undirected graph has 8 vertices and 13 edges. How many edges does each of its spanning trees contain?",
+    "options": [
+      "8",
+      "6",
+      "13",
+      "7"
+    ],
+    "answer": 3,
+    "explanation": "A spanning tree joins all 8 vertices without a cycle, which always takes exactly 8 - 1 = 7 edges, however many edges the graph has."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Prim's algorithm starts at C on the undirected graph A-B (6), A-D (4), B-C (5), B-D (7), B-E (3), C-E (8), D-E (9), D-F (2), E-F (10). What is the total weight of the first three edges it adds?",
+    "options": [
+      "12",
+      "9",
+      "20",
+      "14"
+    ],
+    "answer": 3,
+    "explanation": "From C the lightest edge is C-B (5). From the tree B, C the lightest leaving edge is B-E (3), and after that A-B (6). The total is 5 + 3 + 6 = 14; the globally lightest edges D-F (2) and A-D (4) are not yet reachable."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Kenji stores an undirected graph as adjacency lists.\n| Vertex | Neighbours |\n| --- | --- |\n| P | Q, S |\n| Q | P, R |\n| R | Q, U |\n| S | P, T, U |\n| T | S, V |\n| U | R, S, V |\n| V | T, U |\nA breadth-first traversal begins at S and reads each list from left to right. Which visiting order results?",
+    "options": [
+      "S, P, Q, R, U, V, T",
+      "S, P, T, U, Q, V, R",
+      "S, U, T, P, V, R, Q",
+      "S, U, V, T, R, Q, P"
+    ],
+    "answer": 1,
+    "explanation": "S is visited first, then its whole list P, T, U. Next come the unvisited neighbours of P, then of T, then of U: Q, V, R. The order is S, P, T, U, Q, V, R."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "In a small social app the friendships are Ana-Bo, Ana-Cy, Bo-Di, Bo-Ed, Cy-Ed, Cy-Flo, Di-Gus, Flo-Gus, Ed-Hal. How many people are exactly two friendships away from Ana, by the shortest chain?",
+    "options": [
+      "4",
+      "5",
+      "3",
+      "2"
+    ],
+    "answer": 2,
+    "explanation": "Ana's friends are Bo and Cy. Their other friends, Di, Ed, Flo, are at distance 2, so the answer is 3; Gus and Hal are one step further."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this Python program print?\n```python\nfrom collections import deque\ng = {1: [3, 2], 2: [5], 3: [4, 5], 4: [6], 5: [6], 6: []}\nseen, queue = [1], deque([1])\nwhile queue:\n    u = queue.popleft()\n    for v in g[u]:\n        if v not in seen:\n            seen.append(v)\n            queue.append(v)\nprint(seen)\n```",
+    "options": [
+      "`[1, 2, 3, 5, 4, 6]`",
+      "`[1, 3, 4, 6, 5, 2]`",
+      "`[1, 3, 2, 4, 5, 6]`",
+      "`[1, 3, 2, 5, 4, 6]`"
+    ],
+    "answer": 2,
+    "explanation": "The queue makes this a breadth-first search, and each list is read as written, so 3 is seen before 2. Vertex 3 then adds 4 and 5, vertex 2 adds nothing new, and 4 adds 6."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Four warehouses are joined by two-way roads; the travel time in minutes is in brackets: W-X (4), X-Z (9), W-Y (7), Y-Z (3), X-Y (2). What is the shortest travel time from W to Z?",
+    "options": [
+      "13",
+      "7",
+      "9",
+      "10"
+    ],
+    "answer": 2,
+    "explanation": "W to X to Y to Z takes 4 + 2 + 3 = 9 minutes, which beats W, Y, Z (10) and W, X, Z (13)."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A network has the two-way links A-B, B-C, C-D, D-E, E-A, E-F, F-G, G-E, B-D. Which single vertex, if it fails and is removed together with its links, splits the remaining vertices into more than one piece?",
+    "options": [
+      "E",
+      "F",
+      "B",
+      "D"
+    ],
+    "answer": 0,
+    "explanation": "F and G are joined to the rest only through E, so removing E leaves F, G cut off from A, B, C, D. Removing any other single vertex leaves all the remaining vertices connected."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Bellman-Ford is run from S on the directed graph S → A (3), A → B (2), B → C (-5), C → A (1), C → D (4), followed by the usual extra checking pass. What does it conclude?",
+    "options": [
+      "It finds no negative cycle: A → B → C → A has total weight 8",
+      "It finds no negative cycle: one negative edge alone cannot make one",
+      "It reports a negative cycle: S → A → B → C has total weight 0",
+      "It reports a negative cycle: A → B → C → A has total weight -2"
+    ],
+    "answer": 3,
+    "explanation": "The cycle A → B → C → A weighs 2 - 5 + 1 = -2 and can be reached from S, so distances keep falling and the checking pass still finds an edge that can be relaxed."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "During a shortest-path computation the stored distances are U = 7, V = 12 and W = 15. The edge U → V of weight 3 is relaxed, and then the edge V → W of weight 4. What are the stored distances of V and W afterwards?",
+    "options": [
+      "V = 12, W = 15",
+      "V = 10, W = 14",
+      "V = 10, W = 16",
+      "V = 10, W = 15"
+    ],
+    "answer": 1,
+    "explanation": "Relaxing U → V compares 7 + 3 = 10 with 12 and keeps 10. Relaxing V → W then compares 10 + 4 = 14 with 15 and keeps 14."
+  }
+]

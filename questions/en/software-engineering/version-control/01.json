@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Halfway through a conflicted `git merge`, Camille decides she is not ready and wants the branch, the index and the files exactly as they were before the merge began. Which command does that?",
+    "options": [
+      "`git stash drop`",
+      "`git revert HEAD`",
+      "`git merge --abort`",
+      "`git merge --continue`"
+    ],
+    "answer": 2,
+    "explanation": "`git merge --abort` cancels a merge that is in progress and restores the state from before it started."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "With Git's default settings, Soraya creates the tag `v3.2` in her clone and then runs a plain `git push` on `main`. Is the tag on the server?",
+    "options": [
+      "Yes, but only because the tag is on the tip of `main`",
+      "Yes: every push sends all tags",
+      "No: tags can never be shared, only branches",
+      "No: an ordinary push does not send tags; she needs `git push origin v3.2` or `--tags`"
+    ],
+    "answer": 3,
+    "explanation": "By default a push sends the branch and nothing else. Tags are pushed by name, or all at once with `--tags`."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "```text\nA---B  main\n     \\\n      C---D  login\n```\nWith `main` checked out, Mele runs `git merge login`. What does Git do by default?",
+    "options": [
+      "Moves `login` back to B so that the two branches match",
+      "Creates a merge commit with parents B and D",
+      "Moves `main` forward to D without creating any new commit (a fast-forward)",
+      "Copies C and D onto `main` as new commits with new hashes"
+    ],
+    "answer": 2,
+    "explanation": "`main` has no commit that `login` lacks, so Git can simply slide the `main` pointer along to D. No merge commit is needed."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Isabela checked out an old commit, is in detached HEAD state, and has just made a commit there that she wants to keep. Which command, run right now, puts her work on a new branch?",
+    "options": [
+      "`git switch -c experiment`",
+      "`git reset --hard main`",
+      "`git switch main`",
+      "`git stash`"
+    ],
+    "answer": 0,
+    "explanation": "`git switch -c` creates a branch at the current commit and attaches HEAD to it, so the new commit is now on a branch."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Keiko pushed the branch `export` with commits D and E. Tomas fetched it and added his own commit H on top of E in his clone. Keiko then rebases `export` onto the latest `main` and force-pushes it. After his next `git fetch`, what does Tomas find?",
+    "options": [
+      "His commit H has been deleted from his clone by the fetch",
+      "His `export` and `origin/export` have diverged: his branch holds the old D and E plus H, while `origin/export` holds the rewritten copies D' and E'",
+      "His `export` is simply behind `origin/export` and can be fast-forwarded",
+      "Nothing differs, because a rebase keeps the hashes of D and E"
+    ],
+    "answer": 1,
+    "explanation": "A rebase makes new commits D' and E' with new hashes, so the old D and E in his clone are no longer part of `origin/export`. A fetch never deletes local commits, so the two histories now diverge."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Right after committing, Tunde notices that he forgot to include `helpers.py`. Nothing has been pushed. Which commands add the file to that last commit and keep its message?",
+    "options": [
+      "`git add helpers.py`, then `git commit --amend --no-edit`",
+      "`git stash`, then `git commit --amend --no-edit`",
+      "`git add helpers.py`, then `git revert HEAD`",
+      "`git add helpers.py`, then `git commit --no-edit`"
+    ],
+    "answer": 0,
+    "explanation": "Amend replaces the last commit with one built from the current index, so the file must be staged first. `--no-edit` reuses the old message."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Farid starts editing on `main` by mistake; nothing is committed yet. He runs:\n```bash\ngit stash\ngit switch -c fix-header\ngit stash pop\n```\nWhat is the outcome?",
+    "options": [
+      "His edits are committed to `fix-header` automatically",
+      "His edits are committed to `main`, and `fix-header` starts after that commit",
+      "Git refuses the `pop`, because a stash can only be applied on the branch where it was made",
+      "His edits are back in the working tree, now on the new branch `fix-header`; `main` has no new commit"
+    ],
+    "answer": 3,
+    "explanation": "A stash entry is not tied to a branch, so it can be applied anywhere. Popping it only changes the working tree; nothing is committed until he commits."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Ravi is on `feature` and runs `git rebase main`. It stops with a conflict in `menu.js`, and he runs `git checkout --ours menu.js`. Whose version of the file does he get?",
+    "options": [
+      "A version with the lines of both sides joined together",
+      "The version from his `feature` commit that is being replayed",
+      "The version from the common ancestor of the two branches",
+      "The version from `main` (with any `feature` commits already replayed), because during a rebase \"ours\" is the base being built on"
+    ],
+    "answer": 3,
+    "explanation": "A rebase checks out the new base and replays the branch's commits onto it one by one. So \"ours\" is the base side and \"theirs\" is the commit being replayed, the reverse of what the names suggest."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "On the shared branch `A-B-C-D-E`, commit C deleted `logo.png` by accident; D and E are good and already pulled by others. Which command brings the file back as it was just before C, ready to be committed as a new change? (C stands for its hash.)",
+    "options": [
+      "`git checkout C -- logo.png`",
+      "`git checkout C~1 -- logo.png`",
+      "`git reset --hard C~1`",
+      "`git revert logo.png`"
+    ],
+    "answer": 1,
+    "explanation": "`C~1` is the parent of C, the last commit that still has the file; checking out that path copies it into the index and the working tree without moving the branch. In C itself the file no longer exists, and a hard reset would throw D and E away."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "```text\nA---B---C  main (HEAD)\n     \\\n      D---E---F  labs\n```\nOn `main`, Yara runs `git cherry-pick` with the hash of E, and nothing conflicts. What is the result?",
+    "options": [
+      "A new commit E' on top of C that applies only the change E made; `labs` is unchanged",
+      "`main` now contains D and E with their original hashes",
+      "E is moved from `labs` to `main`, so `labs` becomes `A-B-D-F`",
+      "A merge commit with parents C and E"
+    ],
+    "answer": 0,
+    "explanation": "Cherry-pick takes the difference between E and its parent and applies it as a new commit on the current branch. The source branch is not altered, and D is not brought along."
+  }
+]

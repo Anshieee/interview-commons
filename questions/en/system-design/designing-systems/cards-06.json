@@ -1,0 +1,72 @@
+[
+  {
+    "id": 1,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "How would you make a message consumer safe when the same message may be delivered twice?",
+    "explanation": "The goal is idempotency, meaning processing a message twice has the same effect as processing it once. Each message carries a unique ID, and the consumer records processed IDs in a table with a unique constraint. Ideally it does this in the same database transaction as the actual work, so either both happen or neither does, and a duplicate fails the insert and is skipped. Another approach is to make the operation naturally idempotent, for example setting the order status to paid instead of adding an amount to a balance. Old processed IDs can be cleaned up after a period longer than the maximum redelivery time."
+  },
+  {
+    "id": 2,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Explain backpressure to a junior developer with a small example.",
+    "explanation": "Backpressure is a way for a slow part of a system to tell a faster part to slow down, instead of silently piling up work until it runs out of memory. Imagine an upload service that receives 500 photos a second while the resizing workers can only handle 200 a second. Without backpressure the in-memory queue grows by 300 items every second until the process crashes and loses everything in it. With backpressure the queue has a limit, and when it is full, new uploads either wait, get a 429 or 503 reply telling the client to retry later, or are stored durably on disk for later processing. The point is that every buffer must be bounded, and the system must have a clear rule for what happens when it is full."
+  },
+  {
+    "id": 3,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "Your app saves uploaded files to the server's local disk. Explain to a junior what breaks when you add a second server behind a load balancer, and how to fix it.",
+    "explanation": "With one server, a file saved to its local disk is always found, because every request goes to that same machine. Behind a load balancer, a user may upload a photo through server A and then load the page from server B, which has no such file, so the image is broken half the time. Local files are also lost if a server is replaced, which happens often with autoscaling or containers. The fix is to make the servers stateless: store files in shared object storage such as S3 or a shared network file system, and keep only the file key in the database. Then any server can serve any request, and servers can be added or removed freely."
+  },
+  {
+    "id": 4,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "A news site serves one million page views a day and each page with its images is about 2 MB. Roughly how much bandwidth does it need?",
+    "explanation": "One million views times 2 MB is about 2,000 GB, or 2 TB, of data a day. A day has 86,400 seconds, so the average is about 2,000,000 MB divided by 86,400, roughly 23 MB per second, which is about 185 megabits per second. Traffic is not flat, so if the peak hour is three times the average, we should plan for around 550 megabits per second. That is why a CDN is important here: if 90 percent of those bytes are images and scripts served from the CDN, the origin servers handle only about a tenth of it. The interviewer mainly wants the steps: total per day, divide by seconds, convert bytes to bits, then multiply for the peak."
+  },
+  {
+    "id": 5,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "In a system design interview, what should you do before you start drawing the architecture?",
+    "explanation": "Start by clarifying the requirements instead of jumping to technologies. Ask about the functional requirements, meaning the features, and the non-functional ones, such as expected users, requests per second, response time, availability and how fresh the data must be. Then make rough estimates of traffic and storage, outline the main APIs and the data model, and only then draw a high-level design and go deeper into the bottlenecks. For a chat app, for example, you would first ask whether it needs group chats, message history and read receipts, because each one changes the design."
+  },
+  {
+    "id": 6,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is the difference between an in-process cache and a distributed cache such as Redis, and when would you use each?",
+    "explanation": "An in-process cache lives in the memory of each application server, so reads take nanoseconds and need no network call. Its problems are that every server has its own copy, so the copies can disagree after an update, the memory is duplicated across servers, and the cache is empty after every restart. A distributed cache is a separate service that all servers share, so there is one copy, it survives application restarts and it can hold much more data, at the cost of a network round trip of about a millisecond. I would use an in-process cache for small, rarely changing data such as configuration, and a distributed cache for sessions and shared data that must be consistent. Many systems use both layers."
+  },
+  {
+    "id": 7,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "After moving your API to many small instances, the database starts refusing connections with 'too many clients'. Why, and what would you change?",
+    "explanation": "Each instance usually opens its own pool of database connections, so fifty instances with twenty connections each try to hold a thousand connections, more than the database allows. Every connection also costs memory and a process or thread on the database server, so even below the limit performance suffers. The fix is to shrink each instance's pool to what it really needs and put a connection pooler, such as PgBouncer for PostgreSQL, between the application and the database so many clients share a small number of real connections. With serverless functions, which may start hundreds of copies at once, such a proxy is almost required. I would also check for leaks where connections are taken from the pool and never returned."
+  },
+  {
+    "id": 8,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "What is a hot key or hot partition, and how would you deal with one?",
+    "explanation": "A hot key is a single key that gets far more traffic than the rest, so the one shard or cache node that owns it is overloaded while the others sit idle. A classic example is a celebrity's profile or a viral post: hashing spreads users evenly, but all requests for that one post land on the same node. For reads, you can keep a small local in-memory cache on each app server for the hottest items, or copy the key to several nodes under names like post:42#1 to post:42#8 and pick one at random. For writes such as a like counter, you can split the counter into several sub-counters and add them up when reading. The trade-off is extra complexity and slightly stale or delayed values."
+  },
+  {
+    "id": 9,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "What is a cache stampede, and how can you prevent it?",
+    "explanation": "A cache stampede, also called the thundering herd problem, happens when a popular cached item expires and hundreds of requests miss the cache at the same moment. All of them go to the database to rebuild the same value, and the sudden load can slow down or crash the database. One fix is to let only one request rebuild the value, using a lock on that key, while the others wait briefly or get the slightly old value. Another is to refresh hot items in the background before they expire, or to add a small random jitter to TTLs so that many keys do not expire together. Serving stale data for a few seconds is usually far better than overloading the database."
+  },
+  {
+    "id": 10,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "What is the difference between a point-to-point queue and publish-subscribe messaging?",
+    "explanation": "In a point-to-point queue each message is processed by exactly one of the consumers, so several workers share the load, like a group of cashiers serving one line. In publish-subscribe, a message published to a topic is delivered to every subscriber, so each interested service gets its own copy. For example, when a user registers, a pub-sub event can be received by the email service, the analytics service and the reward service independently. The publisher does not need to know who is listening, so new subscribers can be added without changing it. Often the two are combined: each subscribing service has its own queue, and several workers share that queue."
+  }
+]

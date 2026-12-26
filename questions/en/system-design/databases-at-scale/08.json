@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A site stores `like_count` on each post row instead of counting rows in the `likes` table on every view. Each like now inserts a `likes` row and increments the counter. What new risk does this bring?",
+    "options": [
+      "The `likes` table can no longer have a primary key",
+      "Viewing a post becomes slower, because the counter is recounted each time",
+      "The counter can drift from the real number of rows if the two writes are not atomic",
+      "Two different users can no longer like the same post"
+    ],
+    "answer": 2,
+    "explanation": "The same fact is now stored twice: as rows and as a number. If one write succeeds and the other fails, or concurrent increments are lost, the count is wrong until it is recomputed, so both writes belong in one transaction."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A table is sharded by `user_id` and has a global secondary index on `email`, itself partitioned by email across the nodes. Compared with a local index on each shard, what is the trade-off?",
+    "options": [
+      "Lookups by `user_id` must now visit every shard",
+      "Email lookups and writes both stay on a single node",
+      "Email lookups hit one index partition, but each write may also update an index on another node",
+      "Email lookups must visit every shard, but each write touches only one node"
+    ],
+    "answer": 2,
+    "explanation": "A global index is partitioned by the indexed value, so a lookup by email goes straight to one partition. The price is on writes: a row and its index entry usually live on different nodes, so a write touches both, and the index update is often applied asynchronously and can briefly lag."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A router picks a shard with `hash(key) mod N`. The cluster grows from N = 4 to N = 5 shards. Assuming evenly spread hash values, about what share of the keys must move to a different shard?",
+    "options": [
+      "About 80%",
+      "About 25%",
+      "About 50%",
+      "About 20%"
+    ],
+    "answer": 0,
+    "explanation": "A key stays only if its hash leaves the same remainder mod 4 and mod 5. Looking at the hash mod 20, that happens only for the remainders 0, 1, 2 and 3: 4 of 20, or 20%. The other 80% move, which is why plain modulo hashing makes resharding costly."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A site must search 30 million product descriptions for words typed by users, rank the results by relevance and tolerate small typing mistakes. Which fits best?",
+    "options": [
+      "A key-value store keyed by product id",
+      "A relational table queried with `LIKE '%word%'`",
+      "A graph database of products and categories",
+      "A search engine built on an inverted index"
+    ],
+    "answer": 3,
+    "explanation": "An inverted index maps each word to the documents that contain it, which makes word search and relevance ranking fast. A `LIKE` pattern that starts with a wildcard cannot use an ordinary index, so it scans every row, and it gives no ranking."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A store uses N = 7, W = 5 and R = 4. In the worst case, how many of the replicas contacted by one read hold the latest acknowledged write?",
+    "options": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
+    "answer": 1,
+    "explanation": "Only N − W = 2 replicas may lack the write. A read of 4 replicas can include at most those 2, so at least 4 − 2 = 2 have it; in general the smallest overlap is W + R − N = 5 + 4 − 7 = 2."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A shop's catalogue holds products whose attributes differ widely by type: a laptop has RAM and screen size, a shirt has fabric and sizes. A product is nearly always read and written as a whole, and shoppers filter by these attributes. Which kind of store fits best?",
+    "options": [
+      "A key-value store holding opaque values",
+      "A relational table with one column per possible attribute",
+      "A graph database",
+      "A document store"
+    ],
+    "answer": 3,
+    "explanation": "A document store keeps each product as one self-describing document, so every type can have its own fields, and it can index and query those fields. Opaque values cannot be filtered by attribute, and one column per possible attribute gives a huge, mostly empty table."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A six-node database needs a majority of its nodes to commit a write. A network fault splits it into two groups of three. What happens to writes?",
+    "options": [
+      "Only the group that contains the old leader can commit",
+      "Neither group can commit writes",
+      "Both groups can commit writes",
+      "Only the group that saw the most recent write can commit"
+    ],
+    "answer": 1,
+    "explanation": "A majority of 6 is 4, and each group has only 3 nodes. An even split leaves no side with a majority, which is one reason such clusters use an odd number of nodes."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A cluster of 9 nodes needs a majority to elect a leader. How big is a majority, and how many node failures can the cluster survive?",
+    "options": [
+      "4 nodes; 5 failures",
+      "6 nodes; 3 failures",
+      "5 nodes; 5 failures",
+      "5 nodes; 4 failures"
+    ],
+    "answer": 3,
+    "explanation": "A majority is more than half, so 5 of 9. With 4 nodes down, 5 remain and still form a majority; with 5 down, the remaining 4 do not."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A store has replicas in two data centres. The link between them fails, and each side keeps accepting writes from its local clients. In CAP terms, what has this design given up during the partition?",
+    "options": [
+      "Durability",
+      "Consistency",
+      "Partition tolerance",
+      "Availability"
+    ],
+    "answer": 1,
+    "explanation": "Both sides stay available, but each accepts writes the other cannot see, so the replicas diverge and clients on the two sides read different values. That is choosing availability over consistency (AP)."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Chidi reads a news thread. His first request is served by follower A, 1 second behind the leader, and shows a comment that Mei posted 3 seconds ago. He refreshes, is served by follower B, 10 seconds behind, and Mei's comment is gone. Which guarantee was broken, and what is the usual fix?",
+    "options": [
+      "Monotonic reads; send each user's reads to the same replica",
+      "Atomicity; wrap both page loads in a single transaction",
+      "Durability; make the leader flush its log to disk on every commit",
+      "Read-your-writes; send Chidi's reads to the leader after he writes"
+    ],
+    "answer": 0,
+    "explanation": "Chidi saw time move backwards: a later read returned older data than an earlier one, which breaks monotonic reads. Pinning a user to one replica, for example by hashing the user id, stops their view going back. Read-your-writes does not apply, since the comment was Mei's, not his."
+  }
+]

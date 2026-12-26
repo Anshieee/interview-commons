@@ -1,0 +1,72 @@
+[
+  {
+    "id": 1,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is a common table expression (CTE), and why would you use one?",
+    "explanation": "A CTE is a named temporary result defined with a WITH clause at the start of a query and used like a table in the main query, for example WITH big_orders AS (SELECT * FROM orders WHERE amount > 10000) SELECT customer_id, COUNT(*) FROM big_orders GROUP BY customer_id. It exists only for that one statement. CTEs make long queries readable by breaking them into named steps, and one CTE can be referred to several times instead of repeating the same subquery. They also allow recursive queries. Performance is usually similar to an equivalent subquery, though in some databases a CTE may be computed separately rather than merged into the main query, so check the plan if it is slow."
+  },
+  {
+    "id": 2,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "What are DDL, DML, DCL and TCL commands in SQL?",
+    "explanation": "They are the main groups of SQL statements, sorted by what they do. DDL, the data definition language, defines structure with statements such as CREATE, ALTER and DROP. DML, the data manipulation language, works with the data itself through SELECT, INSERT, UPDATE and DELETE, although some books put SELECT in its own query group. DCL, the data control language, manages permissions with GRANT and REVOKE. TCL, transaction control, groups changes with COMMIT, ROLLBACK and SAVEPOINT; note that in some databases DDL statements commit automatically and cannot be rolled back."
+  },
+  {
+    "id": 3,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "Explain the nested loop, hash join and merge join algorithms. When does the optimiser prefer each one?",
+    "explanation": "A nested loop join takes each row of the outer input and looks up matching rows in the inner input, ideally through an index, so it is excellent when the outer side is small, but cost grows with outer rows times lookup cost. A hash join builds an in-memory hash table on the smaller input and then streams the larger input through it, which is fast for large unsorted inputs joined on equality, but needs memory and spills to disk if the hash table does not fit. A merge join needs both inputs sorted on the join key and then walks them together like merging two sorted lists, which is very cheap if the data already comes sorted from an index. The optimiser picks based on estimated row counts, available indexes, memory settings and whether the join is an equality. When row estimates are wrong it often picks a nested loop for what is really a big join, which is a common cause of slow queries."
+  },
+  {
+    "id": 4,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "A job builds a query with WHERE id IN (...) holding 50,000 IDs, and it is slow or hits a limit on query size. What would you do instead?",
+    "explanation": "A huge IN list makes the query text very long, so parsing and planning take noticeable time, some drivers and databases limit the number of parameters, and the plan is rebuilt for every different list. If the IDs come from the database in the first place, the best fix is to replace the list with a join or subquery to wherever they come from, so they never leave the database. If they come from outside, such as an uploaded file, I would load them into a temporary table and join to it. In PostgreSQL another neat option is to pass all the IDs as one array parameter and write WHERE id = ANY(array_param), which keeps the statement short and identical every time. Splitting the list into batches of a few thousand also works and keeps each transaction small."
+  },
+  {
+    "id": 5,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "How does the LIKE operator work, and why can a search such as LIKE '%ram' be slow?",
+    "explanation": "LIKE matches text against a pattern in which the percent sign means any sequence of characters and the underscore means exactly one character. So name LIKE 'Ram%' finds names starting with Ram, and name LIKE '_a%' finds names whose second letter is a. A pattern with a fixed start can use a normal B-tree index, because the index is sorted and the database can jump to the part beginning with Ram. A pattern that starts with a wildcard, like '%ram', has no fixed start, so the database usually has to scan every row. For searching words inside long text, a full-text index is the right tool instead."
+  },
+  {
+    "id": 6,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is the difference between PARTITION BY in a window function and GROUP BY?",
+    "explanation": "GROUP BY collapses rows: each group becomes a single result row, and you can only select the grouping columns and aggregates. PARTITION BY in a window function divides rows into groups for the calculation but keeps every original row in the output. So with GROUP BY dept_id you get one row per department with its average salary, while AVG(salary) OVER (PARTITION BY dept_id) gives every employee's row together with their department's average. That makes window functions ideal for comparing each row with its group, such as finding employees who earn above their department average. The two can also be combined, since window functions run after GROUP BY and can work on the grouped results."
+  },
+  {
+    "id": 7,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "What is the difference between UNION and UNION ALL, and which one should you use by default?",
+    "explanation": "Both stack the results of two queries with the same columns, but UNION removes duplicate rows from the final result and UNION ALL keeps every row. To remove duplicates, the database must sort or hash the whole combined result, which costs time and memory on large data. So I use UNION ALL by default, and only use UNION when duplicates are really possible and really unwanted. For example, combining this year's orders table with an archive table of past years cannot produce the same order twice, so UNION ALL gives the same answer faster. A subtle trap is that UNION also removes duplicates that existed inside one of the inputs, not only across the two."
+  },
+  {
+    "id": 8,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "Why can a query with NOT IN and a subquery return no rows at all, and how do you avoid it?",
+    "explanation": "If the subquery returns even one NULL, NOT IN returns no rows. The condition x NOT IN (1, 2, NULL) means x <> 1 AND x <> 2 AND x <> NULL, and the last comparison is UNKNOWN, so the whole condition is never TRUE. For example, SELECT name FROM customers WHERE id NOT IN (SELECT customer_id FROM orders) silently returns nothing if any order has a NULL customer_id. The safer form is NOT EXISTS with a correlated subquery, which is not affected by NULLs, or adding WHERE customer_id IS NOT NULL inside the subquery."
+  },
+  {
+    "id": 9,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "Explain to a junior the difference between WHERE and HAVING with a small example.",
+    "explanation": "WHERE filters individual rows before they are grouped, and HAVING filters the groups after the aggregates have been computed. Suppose an orders table has customer and amount. SELECT customer, SUM(amount) FROM orders WHERE amount > 100 GROUP BY customer first throws away every small order and then adds up the rest for each customer. SELECT customer, SUM(amount) FROM orders GROUP BY customer HAVING SUM(amount) > 5000 adds up all orders and then keeps only customers whose total is above 5000. A condition that does not use an aggregate should go in WHERE, because removing rows early means less data to group, which is faster."
+  },
+  {
+    "id": 10,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "A report page uses LIMIT 20 OFFSET 200000 and takes several seconds, while the first page is instant. Why, and how would you fix it?",
+    "explanation": "With OFFSET the database still has to find and step over all the skipped rows before it can return the twenty you want, so the cost grows with the page number. The first page reads twenty rows, but the page at offset two hundred thousand reads over two hundred thousand rows and throws almost all of them away. The usual fix is keyset or cursor pagination: remember the last id or timestamp of the current page and ask for WHERE id greater than that value ORDER BY id LIMIT 20. With an index on that column, every page costs about the same no matter how deep it is. The trade-off is that you lose the ability to jump straight to an arbitrary page number, which most infinite-scroll or next-page screens do not need anyway."
+  }
+]

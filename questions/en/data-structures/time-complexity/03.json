@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Algorithm A always takes 100n steps and algorithm B takes $n^2$ steps on an input of size n. What is the smallest n for which B takes more steps than A?",
+    "options": [
+      "11",
+      "10",
+      "100",
+      "101"
+    ],
+    "answer": 3,
+    "explanation": "$n^2 > 100n$ means n > 100, and at n = 100 the two are equal at 10,000 steps, so the first n is 101."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Code A: for i = 1 to n { for j = 1 to i { work() } }. Code B: for i = 1 to n { for j = 1 to 10 { work() } }. (a loop 'for i = a to b' includes both a and b) For n = 100, how many times does each call work()?",
+    "options": [
+      "A: 10,000 times; B: 1,000 times",
+      "A: 5,050 times; B: 1,000 times",
+      "A: 1,000 times; B: 5,050 times",
+      "A: 5,050 times; B: 100 times"
+    ],
+    "answer": 1,
+    "explanation": "A runs 1 + 2 + ... + 100 = 5,050 times and B runs 100 x 10 = 1,000 times."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A lookup's running time is exactly proportional to $\\log_2 n$. It takes 20 ms when $n = 2^{10}$. How long does it take when $n = 2^{20}$?",
+    "options": [
+      "20,480 ms",
+      "200 ms",
+      "400 ms",
+      "40 ms"
+    ],
+    "answer": 3,
+    "explanation": "$\\log_2 n$ goes from 10 to 20, so the time only doubles, from 20 ms to 40 ms, even though n grows about a thousand times."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "An n log n sorting program takes 1 second for n = 2^10. About how long will it take for n = 2^20?",
+    "options": [
+      "1024 seconds",
+      "1 second",
+      "2048 seconds",
+      "20 seconds"
+    ],
+    "answer": 2,
+    "explanation": "The ratio is (2^20 x 20) / (2^10 x 10) = 2^10 x 2 = 2048, so it takes about 2048 seconds, not just 1024."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Solve the recurrence T(n) = 4T(n/2) + n, with T(1) = 1.",
+    "options": [
+      "$O(n^2 \\log n)$",
+      "$O(n^2)$",
+      "$O(n)$",
+      "$O(n \\log n)$"
+    ],
+    "answer": 1,
+    "explanation": "The tree has $4^k$ calls at depth k, so the bottom level alone has $4^{\\log_2 n} = n^2$ calls; that outweighs the n work at the top, giving $O(n^2)$."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A sieve-like program, for every k from 1 to n, walks through k, 2k, 3k, ... up to n and marks each number it lands on. How does the total number of marks grow?",
+    "options": [
+      "O(n^2)",
+      "O(n)",
+      "O(n log n)",
+      "O(n sqrt n)"
+    ],
+    "answer": 2,
+    "explanation": "Step k makes about n/k marks, and n/1 + n/2 + ... + n/n = n times the harmonic sum, which is about n ln n."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Code: for i = 1 to n { for j = 1 to n { total = total + i * j } }. What is its time complexity?",
+    "options": [
+      "O(n^2)",
+      "O(n)",
+      "O(2n)",
+      "O(n log n)"
+    ],
+    "answer": 0,
+    "explanation": "The inner statement runs n times for each of the n values of i, which is n x n times."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "What is the time complexity of two separate loops, one after the other, each running from 1 to n with constant work inside?",
+    "options": [
+      "O(n)",
+      "O(log n)",
+      "O(n log n)",
+      "O(n^2)"
+    ],
+    "answer": 0,
+    "explanation": "Loops in sequence add (n + n = 2n) rather than multiply, and constant factors are dropped, so it is O(n)."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A program sorts each of the n rows of an n by n grid separately using merge sort. What is the total running time?",
+    "options": [
+      "O(n^2 log n)",
+      "O(n log n)",
+      "O(n^3)",
+      "O(n^2)"
+    ],
+    "answer": 0,
+    "explanation": "One row of n items takes O(n log n), and there are n rows, so the total is O(n squared log n)."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "For very large n, which needs fewer steps: $n \\log_2 n$ or $n\\sqrt{n}$?",
+    "options": [
+      "They always need the same number",
+      "It depends only on the speed of the computer",
+      "$n \\log_2 n$",
+      "$n\\sqrt{n}$"
+    ],
+    "answer": 2,
+    "explanation": "$\\log_2 n$ grows much more slowly than $\\sqrt{n}$, so $n \\log_2 n$ is the smaller of the two for large n."
+  }
+]

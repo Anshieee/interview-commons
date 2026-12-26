@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A file's inode is already in memory and nothing else is cached. The inode has 12 direct pointers followed by a single indirect pointer, and blocks are 4,096 bytes. How many disk blocks must be read to fetch the byte at offset 60,000?",
+    "options": [
+      "3",
+      "2",
+      "1",
+      "15"
+    ],
+    "answer": 1,
+    "explanation": "Offset 60,000 lies in block 14 of the file (14 × 4,096 = 57,344), which is past the 12 direct blocks. The indirect block is read first, then the data block: two reads."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "With 2 KiB blocks and 4-byte block pointers, how much file data can one triple indirect pointer reach on its own?",
+    "options": [
+      "512 MiB",
+      "1 MiB",
+      "128 GiB",
+      "256 GiB"
+    ],
+    "answer": 3,
+    "explanation": "A block holds 2,048 ÷ 4 = 512 pointers, so three levels reach $512^3 = 2^{27}$ data blocks. $2^{27} \\times 2^{11}$ bytes = $2^{38}$ bytes = 256 GiB."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "On Linux, `ls -l` shows a symbolic link as `lrwxrwxrwx`. What decides whether a user may read the file that the link points to?",
+    "options": [
+      "Whether the user created the link",
+      "The link's own permissions, which give everyone full access",
+      "The permissions of the directory that holds the link, and nothing else",
+      "The permissions of the target file and of the directories on the way to it"
+    ],
+    "answer": 3,
+    "explanation": "The permission bits shown on a symbolic link are not used for access checks. Following the link leads to the target, and the usual checks are made there."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "The command `ln -s /data/reports/q3.txt latest` creates a symbolic link. What size does `ls -l` report for `latest` itself?",
+    "options": [
+      "4,096 bytes, one full block",
+      "The same size as `q3.txt`",
+      "0 bytes, because a link holds no data",
+      "20 bytes, the length of the path stored in the link"
+    ],
+    "answer": 3,
+    "explanation": "A symbolic link's content is the path it points to, and its size is the length of that path. `/data/reports/q3.txt` has 20 characters."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A journaling file system writes the blocks of a transaction into its journal. Which event makes that transaction one that crash recovery will replay?",
+    "options": [
+      "The transaction's commit record reaching the disk",
+      "The blocks being copied from the journal to their final places",
+      "The first block of the transaction being written to the journal",
+      "The application calling `close` on the file"
+    ],
+    "answer": 0,
+    "explanation": "Recovery replays only transactions that end with a commit record; that record is what makes the update all-or-nothing. Copying to the final places (checkpointing) happens afterwards."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A simple file system gives each file exactly one index block. Blocks are 512 bytes and a block number takes 2 bytes. Taking 1 KB = 1,024 bytes, what is the largest file it can hold?",
+    "options": [
+      "256 KB",
+      "512 KB",
+      "128 KB",
+      "64 KB"
+    ],
+    "answer": 2,
+    "explanation": "The index block holds 512 ÷ 2 = 256 block numbers, and 256 blocks × 512 bytes = 131,072 bytes = 128 KB."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A 4 GiB volume is formatted with one inode for every 8 KiB of space, and each inode takes 256 bytes. How much of the volume do the inodes occupy?",
+    "options": [
+      "32 MiB",
+      "128 MiB",
+      "256 MiB",
+      "64 MiB"
+    ],
+    "answer": 1,
+    "explanation": "$2^{32} \\div 2^{13} = 2^{19}$ = 524,288 inodes. At 256 bytes each that is $2^{27}$ bytes = 128 MiB."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "After a crash, the journal holds a transaction whose blocks were logged but whose commit record was never written. What does recovery do with it?",
+    "options": [
+      "Ignores it, leaving the file system as it was before that update began",
+      "Halts and asks for a full consistency check of the whole volume",
+      "Marks every file touched by the transaction as damaged",
+      "Replays the blocks that were logged, completing as much of the update as possible"
+    ],
+    "answer": 0,
+    "explanation": "Without a commit record the transaction is incomplete, and applying part of it could leave the structures inconsistent. Nothing had yet been written to the final places, so skipping it is safe."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "These commands are run in an empty directory. What does the last one print?\n```bash\necho hello > a.txt\nln a.txt b.txt\nrm a.txt\ncat b.txt\n```",
+    "options": [
+      "An error saying that `b.txt` does not exist",
+      "Nothing, because `b.txt` is now empty",
+      "`hello`",
+      "`a.txt`"
+    ],
+    "answer": 2,
+    "explanation": "`ln` without `-s` makes a hard link: a second name for the same inode. Removing `a.txt` only drops the link count from 2 to 1, so the data is still reachable as `b.txt`."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "An inode has 10 direct pointers, one single indirect pointer and one double indirect pointer. Blocks are 1 KB (1,024 bytes) and each block address is 4 bytes long. What is the maximum file size?",
+    "options": [
+      "65,802 KB",
+      "65,546 KB",
+      "65,792 KB",
+      "778 KB"
+    ],
+    "answer": 0,
+    "explanation": "A block holds 1,024 ÷ 4 = 256 addresses. Direct: 10 blocks; single indirect: 256; double indirect: 256 × 256 = 65,536. In all 65,802 blocks of 1 KB."
+  }
+]

@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Yusuf's router is joined to neighbour S by a link of cost 2 and to neighbour T by a link of cost 3. One round of distance-vector updates brings these figures.\n| Network | S says | T says |\n| --- | --- | --- |\n| N1 | 4 | 2 |\n| N2 | 1 | 1 |\n| N3 | 6 | 4 |\n| N4 | 5 | 3 |\nFor how many of the four networks does the router choose T as next hop?",
+    "options": [
+      "1",
+      "4",
+      "3",
+      "2"
+    ],
+    "answer": 2,
+    "explanation": "N1: 2 + 4 = 6 through S, 3 + 2 = 5 through T, so T. N2: 3 against 4, so S. N3: 8 against 7, so T. N4: 7 against 6, so T. That is three networks through T."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Kwame checks which exit a packet for 10.1.5.200 will take.\n| Route | Exit |\n| --- | --- |\n| 10.1.4.0/22 | E1 |\n| 10.1.5.0/24 | E2 |\n| 10.1.5.128/26 | E3 |\n| 10.1.5.192/27 | E4 |\nThe router uses the longest matching route. Which exit is it?",
+    "options": [
+      "E2",
+      "E4",
+      "E1",
+      "E3"
+    ],
+    "answer": 1,
+    "explanation": "10.1.5.128/26 covers host parts 128 to 191 and so misses 200. 10.1.5.192/27 covers 192 to 223 and is the longest of the matching routes, so E4 is used."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A switch carries three VLANs and joins one router interface by a trunk; the router has a subinterface for each VLAN. The router's second interface goes to another switch on which no VLANs have been set up. How many broadcast domains does this network have?",
+    "options": [
+      "2",
+      "5",
+      "4",
+      "3"
+    ],
+    "answer": 2,
+    "explanation": "Each VLAN is one broadcast domain, giving 3 behind the trunk. The plain switch on the second interface is one more, so there are 3 + 1 = 4."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "The VLAN identifier in an IEEE 802.1Q tag is 12 bits long. How many different values can a 12-bit field hold?",
+    "options": [
+      "65536",
+      "4096",
+      "2048",
+      "1024"
+    ],
+    "answer": 1,
+    "explanation": "A field of 12 bits has $2^{12} = 4096$ possible values."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A router has just three routes: 10.8.0.0/13 out of if0, 10.8.0.0/15 out of if1, and 0.0.0.0/0 out of if2. Packets arrive for 10.9.1.1, then 10.12.1.1, then 10.16.1.1. Which interfaces do they leave by, in that order?",
+    "options": [
+      "if1, if0, if2",
+      "if1, if0, if0",
+      "if1, if1, if2",
+      "if0, if0, if2"
+    ],
+    "answer": 0,
+    "explanation": "The /15 covers 10.8.0.0 to 10.9.255.255 and the /13 covers 10.8.0.0 to 10.15.255.255. So 10.9.1.1 takes the longer /15 (if1), 10.12.1.1 matches only the /13 (if0), and 10.16.1.1 matches only the default (if2)."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "The entries below are all that a core router knows.\n| Destination | Outgoing interface |\n| --- | --- |\n| 172.16.0.0/12 | eth0 |\n| 172.16.128.0/17 | eth1 |\n| 172.16.192.0/19 | eth2 |\n| 172.16.200.0/22 | eth3 |\nOut of which interface does a datagram for 172.16.204.1 leave?",
+    "options": [
+      "eth1",
+      "eth3",
+      "eth2",
+      "eth0"
+    ],
+    "answer": 2,
+    "explanation": "The /22 covers 172.16.200.0 to 172.16.203.255, so it misses 172.16.204.1. The /19 covers 172.16.192.0 to 172.16.223.255 and is the longest of the three entries that do match, so eth2 is used."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "On a 24-port switch, ports 1 to 8 are in VLAN 10, ports 9 to 16 in VLAN 20 and ports 17 to 24 in VLAN 30. Every port has a PC. The PC on port 3 sends a broadcast frame. Out of how many ports does the switch send it?",
+    "options": [
+      "15",
+      "7",
+      "23",
+      "8"
+    ],
+    "answer": 1,
+    "explanation": "Port 3 is in VLAN 10, which has 8 ports. The broadcast goes to the other ports of that VLAN only: 8 - 1 = 7."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "RIP counts hops and treats a metric of 16 as infinity. A RIP router hears from a neighbour, one hop away, a route with metric 15. What does it do with the route?",
+    "options": [
+      "Installs it with metric 15",
+      "Installs it with metric 14, because the neighbour is one hop closer",
+      "Installs it with metric 16 and forwards packets along it",
+      "Treats the destination as unreachable, because the metric becomes 16"
+    ],
+    "answer": 3,
+    "explanation": "The router adds the hop to its neighbour: 15 + 1 = 16. In RIP 16 means unreachable, so the route cannot be used."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A hub with several PCs hangs off port 2 of a switch. The switch's table shows MAC address M on port 2, and a frame addressed to M now arrives on port 2. What does the switch do with it?",
+    "options": [
+      "Discards it, since the destination is on the port it came from",
+      "Sends it back out of port 2",
+      "Removes M from its table and floods the frame",
+      "Floods it out of every other port"
+    ],
+    "answer": 0,
+    "explanation": "The destination is on the same segment the frame arrived from, so it has already reached it through the hub. The switch filters the frame and forwards nothing."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A NAT router keeps this translation table.\n| Inside address and port | Public address and port |\n| --- | --- |\n| 10.0.0.4:3345 | 198.51.100.2:5001 |\n| 10.0.0.9:3345 | 198.51.100.2:5002 |\n| 10.0.0.4:4100 | 198.51.100.2:5003 |\nA packet arrives from outside addressed to 198.51.100.2 port 5002. To which inside address and port is it delivered?",
+    "options": [
+      "10.0.0.4:3345",
+      "10.0.0.9:5002",
+      "10.0.0.4:4100",
+      "10.0.0.9:3345"
+    ],
+    "answer": 3,
+    "explanation": "The router matches the destination port 5002 against the public side of the table. That row maps to 10.0.0.9 port 3345, so the destination is rewritten to that pair."
+  }
+]

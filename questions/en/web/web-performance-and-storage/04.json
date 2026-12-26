@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "An image tag has `srcset=\"p-400.jpg 400w, p-800.jpg 800w, p-1200.jpg 1200w, p-1600.jpg 1600w\"` and `sizes=\"300px\"`. On a screen with a device pixel ratio of 2, which is the smallest file that still supplies one image pixel for every device pixel?",
+    "options": [
+      "`p-400.jpg`",
+      "`p-1200.jpg`",
+      "`p-1600.jpg`",
+      "`p-800.jpg`"
+    ],
+    "answer": 3,
+    "explanation": "The slot is 300 CSS pixels wide, which is 300 x 2 = 600 device pixels. The 400w file is too small, and 800w is the smallest that covers 600."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Images in a news feed arrive after the text, and each one pushes the paragraphs below it down as it appears. Which change stops the jumping?",
+    "options": [
+      "Serve the images in a smaller file format",
+      "Give each `<img>` its `width` and `height`, so the space is reserved before the file loads",
+      "Add `loading=\"lazy\"` to each image",
+      "Compress the HTML response with Brotli"
+    ],
+    "answer": 1,
+    "explanation": "With the dimensions known, the browser works out the aspect ratio and keeps a box of the right size, so nothing moves when the picture arrives. The other changes alter when or how fast the files load, not the space they take."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Which attribute on an `<img>` tag asks the browser to put off loading the image until it is near the viewport?",
+    "options": [
+      "`loading=\"lazy\"`",
+      "`defer`",
+      "`decoding=\"async\"`",
+      "`fetchpriority=\"low\"`"
+    ],
+    "answer": 0,
+    "explanation": "`loading=\"lazy\"` delays the request until the image is about to scroll into view. `decoding` and `fetchpriority` change how and how urgently it is handled, not whether it is fetched."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A server applies gzip to every response. Which of these files shrinks the least?",
+    "options": [
+      "An HTML page",
+      "An SVG icon set",
+      "A JPEG photo",
+      "A JSON data file"
+    ],
+    "answer": 2,
+    "explanation": "A JPEG is already compressed, so gzip finds almost nothing left to remove. HTML, JSON and SVG are repetitive text and shrink a great deal."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A build outputs `vendor.[hash].js` (800 kB of libraries) and `app.[hash].js` (150 kB), both cached for a year. Over 8 weekly releases the app code changes every time and the libraries change once. Zanele starts with both files cached and visits after every release. How much script does she download over the 8 releases, and how much if everything were one 950 kB file?",
+    "options": [
+      "7,600 kB either way",
+      "2,000 kB instead of 950 kB",
+      "2,000 kB instead of 7,600 kB",
+      "1,200 kB instead of 7,600 kB"
+    ],
+    "answer": 2,
+    "explanation": "Split: 8 x 150 + 1 x 800 = 2,000 kB, because the library file is fetched again only when its hash changes. As one file, every release changes the hash: 8 x 950 = 7,600 kB."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A browser lets one origin keep 5,000,000 characters in `localStorage`, counting keys and values. Each cached record uses a 100-character key and a 2,400-character JSON value. How many records fit?",
+    "options": [
+      "200",
+      "2,000",
+      "2,083",
+      "50,000"
+    ],
+    "answer": 1,
+    "explanation": "Each record takes 100 + 2400 = 2,500 characters, and 5,000,000 / 2,500 = 2,000."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "For user avatars a slightly outdated picture is fine, the answer should be instant, and the stored copy should catch up for next time. Which service worker strategy fits?",
+    "options": [
+      "Network first: wait for the network and use the cache only if it fails",
+      "Stale-while-revalidate: answer from the cache and refresh the cache from the network in the background",
+      "Cache only: never contact the network after the first save",
+      "Network only: never store an avatar"
+    ],
+    "answer": 1,
+    "explanation": "Stale-while-revalidate returns the cached copy without waiting and updates it behind the scenes, trading a little freshness for speed. Network first is slower, and cache only would never pick up a new picture."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A page's text resources total 1.5 MB, and gzip cuts them by 70%. On a connection of 4 megabits per second (1 MB = 8 megabits), how much download time does gzip save?",
+    "options": [
+      "2.1 seconds",
+      "0.26 seconds",
+      "3 seconds",
+      "0.9 seconds"
+    ],
+    "answer": 0,
+    "explanation": "Uncompressed: 1.5 x 8 = 12 megabits, which takes 12 / 4 = 3 s. Compressed: 0.45 MB = 3.6 megabits, which takes 0.9 s. The saving is 3 - 0.9 = 2.1 s."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A 600 kB script loses 30% of its size when minified, and Brotli then shrinks the minified file to a quarter of its size. How many kilobytes travel over the network?",
+    "options": [
+      "150 kB",
+      "270 kB",
+      "45 kB",
+      "105 kB"
+    ],
+    "answer": 3,
+    "explanation": "Minifying leaves 600 x 0.7 = 420 kB, and a quarter of that is 420 / 4 = 105 kB."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "On a product list, most visitors go on to open a product page. Which resource hint asks the browser to fetch that next page's script at low priority, ready for a likely future navigation?",
+    "options": [
+      "`<link rel=\"dns-prefetch\">`",
+      "`<link rel=\"preconnect\">`",
+      "`<link rel=\"preload\">`",
+      "`<link rel=\"prefetch\">`"
+    ],
+    "answer": 3,
+    "explanation": "`prefetch` is for resources a future navigation will probably need and is fetched when the browser is idle. `preload` is for the current page, and the other two only prepare a connection."
+  }
+]

@@ -1,0 +1,58 @@
+[
+  {
+    "id": 1,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Given a sorted array, how would you find a pair that adds up to a target, and why does your method work?",
+    "explanation": "I place one pointer at the start and one at the end and look at their sum. If the sum is too small, I move the left pointer right, because that is the only way to increase it; if it is too large, I move the right pointer left. Each step safely throws away one element: when the sum is too small, the left element cannot pair with anything, since even the largest remaining value was not enough. The loop runs at most n times, so it is O(n) time and O(1) extra space. I would mention that this depends on the array being sorted, and sorting an unsorted array first would cost O(n log n)."
+  },
+  {
+    "id": 2,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Code removes invalid items from an ArrayList by looping over indexes and calling remove(i) whenever an item is invalid. It is slow and also skips some invalid items. What is wrong?",
+    "explanation": "remove(i) shifts every later element one place to the left, so each removal costs O(n), and removing many items costs O(n squared). After the shift, the next element sits at index i, but the loop then increases i, so that element is never checked, which is why some invalid items survive. One correct way is to loop backwards, but that is still O(n squared) in the worst case. The best fix is a single pass that copies the items you keep to the front with a write pointer and then truncates the list, which is O(n); Java's removeIf and Python's list comprehension do exactly this. The same skipping bug appears when removing from a Python list inside a for loop over it."
+  },
+  {
+    "id": 3,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "How would you find the maximum sum of any k consecutive elements in an array?",
+    "explanation": "Use a sliding window of size k. Add up the first k elements, then move the window one step at a time: add the element that enters on the right and subtract the one that leaves on the left, keeping track of the best sum seen. Each step is O(1), so the whole scan is O(n), compared with O(n times k) for adding every window from scratch. The same idea of updating a window instead of recomputing it solves many substring and subarray problems."
+  },
+  {
+    "id": 4,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "An array of n plus 1 integers holds values from 1 to n, so at least one value repeats. How would you find a repeated value without modifying the array and with constant extra space?",
+    "explanation": "I would first list the simpler options and why they break the rules: sorting finds it but modifies the array, and a hash set uses O(n) extra space. The trick is to treat the array as a linked list in which each index points to the index given by its value. Starting from index 0, which no value points to, I follow the arrows; every value is a valid index, so the path must eventually repeat a node and enter a cycle. The node where the path enters the cycle has two arrows pointing to it, one from outside the cycle and one from inside, so it is a value that appears twice: the duplicate. I then apply Floyd's cycle detection: a slow and fast pointer meet inside the cycle, and then one pointer restarts from the beginning and both move one step until they meet at the entry. This runs in O(n) time with O(1) extra space and leaves the array unchanged."
+  },
+  {
+    "id": 5,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "How would you find the element that appears more than half the time in an array using O(1) extra space?",
+    "explanation": "The Boyer-Moore majority vote algorithm keeps one candidate and a counter. For each element, if the counter is zero you make that element the candidate; then you add one if the element equals the candidate and subtract one otherwise. The idea is that each non-majority element can cancel at most one copy of the majority, and since the majority appears more than n over 2 times, it survives as the final candidate. This takes O(n) time and O(1) space, compared with O(n) space for a hash map count or O(n log n) for sorting. If the array might not have a majority at all, you must do a second pass to count the candidate and confirm it."
+  },
+  {
+    "id": 6,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "How would you move all zeros in an array to the end, in place, while keeping the order of the other elements?",
+    "explanation": "A naive approach removes each zero and appends it at the end, but removing from the middle of an array shifts elements, giving O(n squared). Instead I keep a write pointer marking where the next non-zero element belongs. I scan with a read pointer, and each time I see a non-zero value I copy or swap it to the write position and move the write pointer forward. Because non-zero values are placed in the order I meet them, their relative order is kept. After the scan, every position from the write pointer to the end is set to zero, or is already zero if I used swaps. This is O(n) time and O(1) extra space."
+  },
+  {
+    "id": 7,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Two sorted arrays are given, and the first has enough empty space at its end to hold the second. How would you merge them in place?",
+    "explanation": "Merge from the back instead of the front. Keep one pointer at the last real element of each array and a third pointer at the last slot of the first array, and at each step copy the larger of the two pointed-to elements into that slot and move the pointers left. Filling from the end means you never overwrite an element of the first array that has not been placed yet. It takes O(m + n) time and no extra space. Once the second array is used up, the remaining elements of the first are already in place, but leftovers of the second must still be copied."
+  },
+  {
+    "id": 8,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "When a problem mentions a contiguous subarray or substring, which techniques do you consider, and how do you choose between them?",
+    "explanation": "Contiguous means the answer is a range of indices, so I think first of a sliding window, prefix sums and Kadane-style running values. A sliding window works when growing the window always moves the quantity in one direction, for example sums of non-negative numbers or counts of distinct characters. If the values can be negative, the window loses that property, so I switch to prefix sums, often combined with a hash map. If the question asks for the best value ending at each position, a running best that I update element by element is often enough. Checking which property holds before choosing saves me from writing a sliding window that fails on negative input."
+  }
+]

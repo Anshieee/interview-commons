@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Two indices walk toward each other and push the even numbers to the left of the odd ones. What does this JavaScript print?\n```js\nconst a = [7, 2, 9, 4, 6, 1, 8];\nlet i = 0, j = a.length - 1;\nwhile (i < j) {\n  if (a[i] % 2 === 0) i++;\n  else if (a[j] % 2 === 1) j--;\n  else {\n    [a[i], a[j]] = [a[j], a[i]];\n    i++;\n    j--;\n  }\n}\nconsole.log(a.join(\" \"));\n```",
+    "options": [
+      "`8 2 9 4 6 1 7`",
+      "`8 2 6 4 1 9 7`",
+      "`8 2 6 4 9 1 7`",
+      "`2 4 6 8 7 9 1`"
+    ],
+    "answer": 2,
+    "explanation": "7 (odd, left) and 8 (even, right) are exchanged first, giving 8 2 9 4 6 1 7. Then `i` passes 2 and stops on 9, `j` passes 1 and stops on 6, and those two are exchanged. The partition is not stable: the evens do not keep their first order."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "The majority-vote scan below keeps one candidate and a counter. What does it print for this input?\n```python\na = [5, 2, 5, 3, 5, 2, 2]\ncand, cnt = None, 0\nfor x in a:\n    if cnt == 0:\n        cand = x\n    cnt += 1 if x == cand else -1\nprint(cand, cnt)\n```",
+    "options": [
+      "`5 3`",
+      "`5 1`",
+      "`2 3`",
+      "`2 1`"
+    ],
+    "answer": 3,
+    "explanation": "The (candidate, counter) pairs run (5, 1), (5, 0), (5, 1), (5, 0), (5, 1), (5, 0), (2, 1). The scan ends on 2 even though no value fills more than half of the list, which is why the candidate must be confirmed by a second count."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "In a sorted list, the code counts the pairs of values that differ by at most `d`. What is printed?\n```python\na = [1, 4, 6, 7, 11, 13]\nd = 3\nlo = pairs = 0\nfor hi in range(len(a)):\n    while a[hi] - a[lo] > d:\n        lo += 1\n    pairs += hi - lo\nprint(pairs)\n```",
+    "options": [
+      "9",
+      "6",
+      "5",
+      "4"
+    ],
+    "answer": 2,
+    "explanation": "For each `hi`, `hi - lo` counts the earlier values within 3 of it: 0 for 1, 1 for 4 (with 1), 1 for 6 (with 4), 2 for 7 (with 4 and 6), 0 for 11 and 1 for 13 (with 11). The total is 5."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "The loop looks for an index whose left-hand total equals its right-hand total. Which index does it print?\n```python\na = [2, 7, -3, 4, 1, 5]\ntotal, left = sum(a), 0\nfor i, x in enumerate(a):\n    if left == total - left - x:\n        print(i)\n        break\n    left += x\n```",
+    "options": [
+      "2",
+      "1",
+      "3",
+      "4"
+    ],
+    "answer": 2,
+    "explanation": "At index 3 the values on the left add up to 2 + 7 - 3 = 6 and those on the right to 1 + 5 = 6. The earlier indices give 0 against 14, 2 against 7 and 9 against 10."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "`P` is a two-dimensional prefix-sum table with an extra row and column of zeros. What does the last line print?\n```python\ng = [[3, 1, 4, 2],\n     [5, 9, 2, 6],\n     [5, 3, 5, 8]]\nP = [[0] * 5 for _ in range(4)]\nfor r in range(3):\n    for c in range(4):\n        P[r + 1][c + 1] = g[r][c] + P[r][c + 1] + P[r + 1][c] - P[r][c]\nprint(P[3][3] - P[1][3] - P[3][1] + P[1][1])\n```",
+    "options": [
+      "37",
+      "16",
+      "24",
+      "19"
+    ],
+    "answer": 3,
+    "explanation": "The expression is the sum of rows 1 to 2 and columns 1 to 2 of `g`: 9 + 2 + 3 + 5 = 19. In numbers it is 37 - 8 - 13 + 3, where the corner 3 is added back because it was subtracted twice."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Two pointers close in on a pair with a given sum in a sorted list. What are the final `lo`, `hi` and `steps`?\n```python\na = [2, 5, 8, 11, 14, 19, 23]\ntarget = 22\nlo, hi, steps = 0, len(a) - 1, 0\nwhile a[lo] + a[hi] != target:\n    if a[lo] + a[hi] < target:\n        lo += 1\n    else:\n        hi -= 1\n    steps += 1\nprint(lo, hi, steps)\n```",
+    "options": [
+      "`2 4 4`",
+      "`2 4 3`",
+      "`2 4 5`",
+      "`1 5 4`"
+    ],
+    "answer": 0,
+    "explanation": "The sums tried are 2 + 23 = 25 (too big, `hi` moves to 19), 2 + 19 = 21 (too small, `lo` moves to 5), 5 + 19 = 24 (`hi` moves to 14), 5 + 14 = 19 (`lo` moves to 8), and then 8 + 14 = 22. That is 4 pointer moves, ending at `lo = 2` and `hi = 4`."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "This pass moves the non-zero values to the front, keeping their order. It prints the list once, part of the way through. What does it print?\n```python\na = [0, 3, 0, 0, 6, 2, 0, 9]\nw = 0\nfor r in range(len(a)):\n    if a[r] != 0:\n        a[w], a[r] = a[r], a[w]\n        w += 1\n    if r == 4:\n        print(a)\n```",
+    "options": [
+      "`[3, 6, 2, 0, 0, 0, 0, 9]`",
+      "`[3, 6, 0, 0, 0, 2, 0, 9]`",
+      "`[3, 0, 0, 0, 6, 2, 0, 9]`",
+      "`[3, 6, 2, 9, 0, 0, 0, 0]`"
+    ],
+    "answer": 1,
+    "explanation": "At `r = 1` the 3 is swapped to index 0. Indices 2 and 3 hold zeros, and at `r = 4` the 6 is swapped with the zero at index 1, which is when the list is printed. The 2 and the 9 have not been reached yet."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "The sorted list below holds repeated values, and the search uses a half-open range. Which index is printed?\n```python\na = [2, 4, 4, 4, 7, 9, 9, 12]\nlo, hi = 0, len(a)\nwhile lo < hi:\n    mid = (lo + hi) // 2\n    if a[mid] < 9:\n        lo = mid + 1\n    else:\n        hi = mid\nprint(lo)\n```",
+    "options": [
+      "7",
+      "4",
+      "5",
+      "6"
+    ],
+    "answer": 2,
+    "explanation": "The loop keeps every value left of `lo` below 9 and every value from `hi` onward at least 9, so it stops on the first 9. The steps are `mid = 4` (7, so `lo = 5`), `mid = 6` (9, so `hi = 6`), `mid = 5` (9, so `hi = 5`)."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "One pass tracks the largest and the runner-up. What does it print for a list whose largest value occurs twice?\n```python\na = [12, 45, 7, 45, 30]\nfirst = second = float(\"-inf\")\nfor x in a:\n    if x > first:\n        first, second = x, first\n    elif x > second:\n        second = x\nprint(second)\n```",
+    "options": [
+      "45",
+      "12",
+      "7",
+      "30"
+    ],
+    "answer": 0,
+    "explanation": "The second 45 is not greater than `first`, but it is greater than `second`, which is 12 at that moment, so `second` becomes 45. With these strict tests a repeated maximum is reported as the runner-up; 30 never replaces it."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A two-pointer loop that reverses a list in place is cut short after two swaps. What does it print?\n```python\na = [4, 9, 1, 7, 3, 8]\ni, j = 0, len(a) - 1\nfor _ in range(2):\n    a[i], a[j] = a[j], a[i]\n    i += 1\n    j -= 1\nprint(a)\n```",
+    "options": [
+      "`[8, 9, 1, 7, 3, 4]`",
+      "`[8, 3, 1, 7, 9, 4]`",
+      "`[8, 3, 7, 1, 9, 4]`",
+      "`[4, 3, 1, 7, 9, 8]`"
+    ],
+    "answer": 1,
+    "explanation": "The first swap exchanges `a[0]` and `a[5]`, giving [8, 9, 1, 7, 3, 4]; the second exchanges `a[1]` and `a[4]`, giving [8, 3, 1, 7, 9, 4]. The middle pair 1, 7 has not been swapped yet."
+  }
+]

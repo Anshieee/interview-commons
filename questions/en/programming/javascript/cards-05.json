@@ -1,0 +1,72 @@
+[
+  {
+    "id": 1,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "Compare CommonJS require with ES module import in Node.js. Which would you choose for a new project, and why?",
+    "explanation": "require is a normal function call that runs at runtime and loads the file synchronously, so it can sit inside an if statement, and it returns the module.exports object, so values you destructure from it are copies taken at load time. import statements are static and must be at the top level, so tools can see the whole dependency graph before running anything; this enables tree shaking, which removes unused code from bundles, and lets browsers load modules natively. ES modules also export live bindings, support top-level await, and run in strict mode automatically, while dynamic loading is still possible with import(). For a new project I choose ES modules, by setting type to module in package.json, because they are the standard for both browsers and Node. The cost is occasional friction with older packages that only ship CommonJS, and the loss of helpers such as __dirname, which you rebuild from import.meta.url."
+  },
+  {
+    "id": 2,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "Why does a callback passed to setTimeout with a delay of 0 not run immediately?",
+    "explanation": "JavaScript runs your code on a single thread with one call stack, and setTimeout only asks the environment to queue the callback once the timer expires. The event loop moves a queued task onto the stack only when the stack is empty, so the rest of the current code always finishes first, however short the delay. Promise callbacks go into a separate microtask queue that is emptied before the next task, so a resolved promise's then callback runs before a zero-delay timeout. For example, logging A, scheduling a timeout that logs B, a resolved promise that logs C, and then logging D prints A, D, C, B; and long synchronous code delays every timer and freezes the page."
+  },
+  {
+    "id": 3,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Sorting an array of numbers with arr.sort() gives [1, 10, 2, 25]. What is the cause, and what is the correct call?",
+    "explanation": "Without a compare function, Array.prototype.sort converts the elements to strings and sorts them in UTF-16 code unit order. As strings, '10' comes before '2' because the first character '1' is less than '2', which produces the strange order. The fix is to pass a compare function, arr.sort((a, b) => a - b), which returns a negative, zero or positive number to order numbers by value. Also note that sort changes the array in place, so if the original order is still needed you should sort a copy, or use toSorted in newer engines. Since 2019 the specification requires the sort to be stable, which matters when sorting objects by one field."
+  },
+  {
+    "id": 4,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is a closure in JavaScript? Give an example.",
+    "explanation": "A closure is a function together with the variables from the scope where it was created, which it keeps access to even after the outer function has returned. For example, a makeCounter function can declare let count = 0 and return an inner function that adds one to count and returns it; each counter made this way keeps its own private count. Closures are used for data privacy, function factories, event handlers and callbacks that need to remember some context. A pitfall is that a closure keeps its captured variables alive, so holding on to closures that capture large objects can waste memory."
+  },
+  {
+    "id": 5,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "A single-page app grows in memory every time a user opens and closes a dialog. What are typical causes of memory leaks in browser JavaScript, and how would you find this one?",
+    "explanation": "The JavaScript garbage collector frees only unreachable objects, so a leak means something still references the old dialog. Typical causes are event listeners added to window or document that are never removed, timers from setInterval that keep running, closures stored in a global array or cache, and detached DOM nodes still referenced from JavaScript. I would use the browser's memory tools: take a heap snapshot, open and close the dialog several times, take another snapshot and compare them. Detached elements and growing counts of the dialog's objects point to the holder through the retainers view. The fix is to remove listeners and clear timers in the close or unmount code, or use an AbortController signal to remove many listeners at once."
+  },
+  {
+    "id": 6,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Why is typeof null equal to \"object\" in JavaScript, and why is NaN === NaN false? How do you test for each correctly?",
+    "explanation": "typeof null returns \"object\" because of a bug in the first implementation, where values carried a type tag and null shared the tag used for objects; it was never fixed because too much code depends on it. So to test for null you use value === null. NaN is not equal to itself because the IEEE 754 floating-point standard defines NaN as unequal to every value, including itself. The global isNaN first converts its argument to a number, so isNaN(\"hello\") is true, which is misleading. Number.isNaN does no conversion and returns true only for the actual NaN value, so it is the one to use."
+  },
+  {
+    "id": 7,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "When would you use a WeakMap instead of a Map in JavaScript? Give a concrete example.",
+    "explanation": "A WeakMap holds its keys weakly, which means it does not stop the garbage collector from freeing a key object; when nothing else refers to the key, its entry disappears automatically. Keys must be objects, and a WeakMap cannot be iterated and has no size, because its contents can change whenever the collector runs. A good example is storing extra data for DOM elements, such as the time each button was last clicked: with a normal Map, removed buttons stay in memory forever because the Map still refers to them, which is a classic leak. With a WeakMap, once a button is removed from the page and dropped by your code, its entry goes too. I use a Map when I need to list or count the entries, and a WeakMap for private data or caches attached to objects owned by someone else."
+  },
+  {
+    "id": 8,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "What is the difference between == and === in JavaScript?",
+    "explanation": "The === operator is strict equality: it is true only if both values have the same type and the same value, with no conversion. The == operator first converts the values to a common type, which leads to surprises such as 0 == \"\" and \"1\" == 1 being true. Because of this, === is the safe default in almost all code. Two related facts are worth knowing: null == undefined is true, and NaN is not equal to anything, even itself, so use Number.isNaN to test for it."
+  },
+  {
+    "id": 9,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "Why does [10, 1, 2].sort() in JavaScript return [1, 10, 2], and how do you sort numbers correctly?",
+    "explanation": "Without a comparison function, Array.prototype.sort converts every element to a string and sorts by UTF-16 code units, so \"10\" comes before \"2\" just as a word starting with 1 comes before one starting with 2. To sort numbers you pass a comparator, as in arr.sort((a, b) => a - b), which returns a negative, zero or positive number to order each pair. Another pitfall is that sort changes the original array in place and also returns it, so code that expects a sorted copy may corrupt shared data. Use toSorted or sort a copy made with slice when you need to keep the original. Since ES2019 the sort is guaranteed to be stable."
+  },
+  {
+    "id": 10,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "An API returns an account id as a large 19-digit number, and the JavaScript client shows it with the last digits changed. Why, and how would you handle it?",
+    "explanation": "Ordinary JavaScript numbers are 64-bit floating-point doubles, which can represent integers exactly only up to 2 to the power 53 minus 1, about 9 times 10 to the 15. A 19-digit id is larger than that, so JSON.parse rounds it to the nearest representable double, and the last digits change silently. The safest fix is for the API to send such ids as strings, since ids are labels and nobody does arithmetic on them. If real arithmetic is needed, BigInt handles integers of any size, though it cannot be mixed directly with normal numbers. You can check whether a value is safe with Number.isSafeInteger."
+  }
+]

@@ -1,0 +1,93 @@
+:root {
+  color-scheme: light;
+  --space-3xs: 2px; --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px; --space-4xl: 144px;
+  --text-xs: 0.75rem; --text-sm: 0.875rem; --text-md: 1rem; --text-lg: 1.15rem; --text-xl: 1.4rem; --text-2xl: 1.75rem; --text-3xl: 2.25rem; --text-4xl: 2.9rem; --text-5xl: 3.8rem;
+  --text-display-s: 1.44rem; --text-display: 1.728rem; --text-section: 1.2rem; --text-title: 1rem; --text-lead: 1rem;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1); --ease-in: cubic-bezier(0.7, 0, 0.84, 0); --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --dur-micro: 140ms; --dur-short: 260ms; --dur-long: 600ms;
+  --container: 70rem; --container-read: 46rem; --gutter: 64px; --gap-columns: 32px;
+  --z-base: 1; --z-raised: 10; --z-dropdown: 100; --z-sticky: 200; --z-sticky-nav: 300; --z-modal: 400; --z-toast: 500; --z-tooltip: 600;
+
+  /* Paper and ink: a cool white and a deep navy, so the colours on top can be loud. */
+  --color-paper: oklch(98.4% 0.008 255); --color-paper-2: oklch(96% 0.014 255); --color-paper-3: oklch(93% 0.022 255);
+  --color-card: oklch(100% 0 0);
+  --color-ink: oklch(22% 0.06 255); --color-ink-2: oklch(34% 0.05 255); --color-muted: oklch(52% 0.035 255);
+  --color-rule: oklch(91% 0.018 255); --color-rule-2: oklch(82% 0.03 255);
+
+  /* The brand runs blue to teal to green. */
+  --brand-1: oklch(52% 0.21 262); --brand-2: oklch(66% 0.15 195); --brand-3: oklch(78% 0.18 140);
+  --gradient-brand: linear-gradient(120deg, var(--brand-1), var(--brand-2) 55%, var(--brand-3));
+  --color-accent: var(--brand-1); --color-accent-ink: oklch(99% 0.005 255); --color-focus: oklch(58% 0.22 262);
+  --color-error: oklch(58% 0.22 25); --color-error-soft: oklch(95% 0.035 25);
+  --color-success: oklch(60% 0.17 152); --color-success-soft: oklch(95% 0.05 152);
+  --color-gold: oklch(80% 0.16 85);
+
+  /* Each subject has its own pair of colours; a screen inside a subject picks them up from [data-exam]. */
+  --tone-a: var(--brand-1); --tone-b: var(--brand-2);
+  --gradient-tone: linear-gradient(135deg, var(--tone-a), var(--tone-b));
+  --tone-soft: color-mix(in oklab, var(--tone-a) 10%, var(--color-card));
+
+  --font-display: "Bricolage Grotesque Variable", "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Plus Jakarta Sans Variable", "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --control: 44px; --control-touch: 50px; --bar: 64px;
+  --radius-card: 22px; --radius-control: 14px; --radius-pill: 999px;
+  --rule-hair: 1px; --rule-heavy: 6px;
+  --shadow-card: 0 1px 2px oklch(22% 0.06 255 / 0.04), 0 12px 28px -18px oklch(35% 0.12 255 / 0.22);
+  --shadow-lift: 0 2px 4px oklch(22% 0.06 255 / 0.05), 0 28px 56px -24px oklch(35% 0.16 262 / 0.4);
+  --shadow-glow: 0 12px 28px -12px color-mix(in oklab, var(--tone-a) 50%, transparent);
+  /* The deep ink the opening picture sits on, and a curve with a small overshoot for things that land. */
+  --color-deep: oklch(19% 0.075 255); --ease-snap: cubic-bezier(0.2, 0.9, 0.25, 1.15);
+  --tracking-display: -0.025em; --display-weight: 800;
+}
+
+[data-exam="aptitude"] { --tone-a: oklch(60% 0.19 45); --tone-b: oklch(70% 0.17 75); }
+[data-exam="programming"] { --tone-a: oklch(54% 0.21 255); --tone-b: oklch(68% 0.17 320); }
+[data-exam="data-structures"] { --tone-a: oklch(57% 0.16 160); --tone-b: oklch(74% 0.16 135); }
+[data-exam="sql"] { --tone-a: oklch(56% 0.19 255); --tone-b: oklch(72% 0.14 215); }
+[data-exam="operating-systems"] { --tone-a: oklch(55% 0.2 20); --tone-b: oklch(70% 0.17 50); }
+[data-exam="networking"] { --tone-a: oklch(56% 0.14 205); --tone-b: oklch(74% 0.14 175); }
+[data-exam="system-design"] { --tone-a: oklch(52% 0.2 300); --tone-b: oklch(66% 0.17 265); }
+[data-exam="security"] { --tone-a: oklch(50% 0.17 10); --tone-b: oklch(62% 0.2 340); }
+[data-exam="web"] { --tone-a: oklch(58% 0.17 230); --tone-b: oklch(74% 0.15 160); }
+[data-exam="software-engineering"] { --tone-a: oklch(50% 0.11 240); --tone-b: oklch(66% 0.12 200); }
+[data-exam="hr"] { --tone-a: oklch(60% 0.2 350); --tone-b: oklch(72% 0.17 30); }
+/* The things built from the pair are worked out again wherever the pair changes. */
+[data-exam] {
+  --gradient-tone: linear-gradient(135deg, var(--tone-a), var(--tone-b));
+  --tone-soft: color-mix(in oklab, var(--tone-a) 10%, var(--color-card));
+  --shadow-glow: 0 12px 28px -12px color-mix(in oklab, var(--tone-a) 50%, transparent);
+}
+
+/* The dark theme: the same parts on deep navy paper. It is used when someone chooses it, or when
+   their device asks for dark and they have not chosen. */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --color-paper: oklch(17% 0.03 255); --color-paper-2: oklch(21% 0.035 255); --color-paper-3: oklch(26% 0.04 255);
+  --color-card: oklch(23% 0.035 255);
+  --color-ink: oklch(96% 0.01 255); --color-ink-2: oklch(87% 0.02 255); --color-muted: oklch(70% 0.03 255);
+  --color-rule: oklch(31% 0.035 255); --color-rule-2: oklch(41% 0.04 255);
+  --color-accent-ink: oklch(99% 0.005 255); --color-focus: oklch(74% 0.16 250);
+  --color-error-soft: oklch(30% 0.08 25); --color-success-soft: oklch(30% 0.07 152);
+  --brand-1: oklch(70% 0.16 255);
+  --tone-soft: color-mix(in oklab, var(--tone-a) 22%, var(--color-card));
+  --shadow-card: 0 1px 2px oklch(5% 0.02 255 / 0.5), 0 12px 28px -18px oklch(5% 0.05 255 / 0.8);
+  --shadow-lift: 0 2px 4px oklch(5% 0.02 255 / 0.5), 0 28px 56px -24px oklch(5% 0.08 255 / 0.9);
+}
+:root[data-theme="dark"] [data-exam] { --tone-soft: color-mix(in oklab, var(--tone-a) 22%, var(--color-card)); }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    color-scheme: dark;
+    --color-paper: oklch(17% 0.03 255); --color-paper-2: oklch(21% 0.035 255); --color-paper-3: oklch(26% 0.04 255);
+    --color-card: oklch(23% 0.035 255);
+    --color-ink: oklch(96% 0.01 255); --color-ink-2: oklch(87% 0.02 255); --color-muted: oklch(70% 0.03 255);
+    --color-rule: oklch(31% 0.035 255); --color-rule-2: oklch(41% 0.04 255);
+    --color-accent-ink: oklch(99% 0.005 255); --color-focus: oklch(74% 0.16 250);
+    --color-error-soft: oklch(30% 0.08 25); --color-success-soft: oklch(30% 0.07 152);
+    --brand-1: oklch(70% 0.16 255);
+    --tone-soft: color-mix(in oklab, var(--tone-a) 22%, var(--color-card));
+    --shadow-card: 0 1px 2px oklch(5% 0.02 255 / 0.5), 0 12px 28px -18px oklch(5% 0.05 255 / 0.8);
+    --shadow-lift: 0 2px 4px oklch(5% 0.02 255 / 0.5), 0 28px 56px -24px oklch(5% 0.08 255 / 0.9);
+  }
+  :root:not([data-theme]) [data-exam] { --tone-soft: color-mix(in oklab, var(--tone-a) 22%, var(--color-card)); }
+}

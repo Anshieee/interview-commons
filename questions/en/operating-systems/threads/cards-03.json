@@ -1,0 +1,58 @@
+[
+  {
+    "id": 1,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Why can using several threads speed up a program even on a single-core machine?",
+    "explanation": "Many programs spend most of their time waiting for disk, network or user input rather than computing. With several threads, while one thread waits for a slow operation the CPU can run another thread that has useful work, so the waits overlap instead of adding up. For example, a program that downloads ten files one after another waits ten times, while ten threads can wait for all of them at once. For purely CPU-bound work on a single core, however, extra threads give no speed-up and the switching overhead can make it slightly slower."
+  },
+  {
+    "id": 2,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Why would you use a thread pool instead of creating a new thread for every task?",
+    "explanation": "Creating a thread costs a system call, a new stack and scheduler bookkeeping, which can take tens of microseconds, so for many small tasks the setup can cost more than the work itself. A thread pool creates a fixed number of worker threads once and feeds them tasks through a queue, so each task pays only the cost of a queue operation. It also puts a cap on concurrency: if ten thousand requests arrive at once, a pool of, say, 32 threads keeps the machine from running out of memory or thrashing on context switches. The trade-off is choosing the size well; too few threads leaves cores idle when tasks block on I/O, and too many brings back the overhead. A rough rule is about one thread per core for CPU-bound work and more for I/O-bound work."
+  },
+  {
+    "id": 3,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is thread-local storage, and when is it useful?",
+    "explanation": "Thread-local storage gives each thread its own private copy of a variable that looks global in the code. Every thread reads and writes its own copy, so no locking is needed and threads cannot interfere with each other's values. It is useful for per-thread state such as an error code, a random number generator, a database connection or a request ID in a web server. The pitfall is with thread pools: because threads are reused, a value left behind by one task can leak into the next task unless it is cleared."
+  },
+  {
+    "id": 4,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "A worker thread waits for a job with a loop like while (!ready) {} and the program shows one core at 100 percent even when idle. What is wrong, and what should you use instead?",
+    "explanation": "The loop is busy waiting: the thread checks the flag millions of times a second and burns a whole core doing nothing useful. It is also unsafe, because without proper synchronisation the compiler or CPU may never show the new value of ready to that thread, so it can loop forever. The right tool is a blocking wait, such as a condition variable with a mutex, a semaphore, an event, or a blocking queue. With these the thread sleeps in the kernel and is woken only when another thread signals that work is ready, so idle CPU use drops to nearly zero. Spinning is only reasonable for a few microseconds inside low-level lock code, not for waiting on work."
+  },
+  {
+    "id": 5,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "What is the difference between a thread-safe function and a reentrant function?",
+    "explanation": "A thread-safe function gives correct results when called from several threads at the same time, which it may achieve by protecting shared data with locks. A reentrant function can be interrupted in the middle and safely called again before the first call finishes, for example from a signal handler on the same thread, so it usually avoids static or shared state and works only on its arguments and local variables. A reentrant function written that way is also thread-safe, but the two ideas are not the same: a thread-safe function that uses a lock is not reentrant, because re-entering it from a signal handler on the same thread could deadlock on its own lock. A classic example of neither is a string-splitting function that keeps its position in a static variable between calls."
+  },
+  {
+    "id": 6,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Your application needs to stop a worker thread that is in the middle of a long job. A teammate suggests forcibly killing the thread. What would you do instead, and why?",
+    "explanation": "Killing a thread from outside stops it at an arbitrary instruction, possibly while it holds a lock or is halfway through updating shared data, so the lock is never released and the data is left broken. That is why Java deprecated Thread.stop and most languages do not offer a safe kill. Instead I would use cooperative cancellation: the worker regularly checks a stop flag or a cancellation token, for example between batches, and when it sees it, it cleans up and returns. For a worker blocked waiting on I/O or a queue, the stop request must also wake it, such as by interrupting it in Java, closing the socket, or putting a special stop item in its queue. If the code truly cannot cooperate, run it in a separate process, which can be killed safely because the operating system reclaims everything."
+  },
+  {
+    "id": 7,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "What do the threads of one process share, and what does each thread keep for itself?",
+    "explanation": "Threads of the same process share the code, the global and static data, the heap and resources such as open files and network connections. Each thread has its own stack, its own program counter and registers, and its own thread identifier, so it can be at a different point in the code with its own local variables. Because the heap and globals are shared, threads can exchange data cheaply, but any shared data that is modified needs synchronisation. A common mistake is passing a pointer to a local variable on one thread's stack to another thread, which breaks once the first function returns."
+  },
+  {
+    "id": 8,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "According to Amdahl's law, why does doubling the number of cores not double a program's speed?",
+    "explanation": "Amdahl's law says the speed-up of a program is limited by the part that must run serially. If a fraction s of the work cannot be parallelised, the best possible speed-up with n cores is 1 divided by the sum of s and the remaining fraction divided by n, that is 1 / (s + (1 - s) / n). For example, if 10 percent of a program is serial, then even with unlimited cores it can never run more than 10 times faster. In practice the gains are lower still because of synchronisation, communication and contention for shared resources, so reducing the serial part often matters more than adding cores."
+  }
+]

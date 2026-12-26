@@ -1,0 +1,58 @@
+[
+  {
+    "id": 1,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "A zombie is a process that is still running after its parent has exited.",
+    "answer": false,
+    "explanation": "That is an orphan. A zombie has already terminated, and only its process-table entry remains because its parent has not yet collected its exit status."
+  },
+  {
+    "id": 2,
+    "kind": "tf",
+    "difficulty": 1,
+    "text": "The process control block holds the saved program counter and register values that let a suspended process resume where it stopped.",
+    "answer": true,
+    "explanation": "The kernel keeps one control block per process. Saving the CPU state there at a switch, and loading it back later, is what makes the pause invisible to the process."
+  },
+  {
+    "id": 3,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "After `fork()`, an assignment the child makes to a global variable changes the value the parent sees, because parent and child share that variable.",
+    "answer": false,
+    "explanation": "The child gets its own copy of the parent's memory. Pages may be shared at first by copy-on-write, but a write gives the writer a private copy, so the parent's value is unchanged."
+  },
+  {
+    "id": 4,
+    "kind": "tf",
+    "difficulty": 3,
+    "text": "Part of the cost of a context switch between processes is indirect: the incoming process usually runs slower for a while because the CPU caches and the TLB hold little of its data.",
+    "answer": true,
+    "explanation": "Besides saving and restoring registers, a switch leaves the caches and TLB filled with the previous process's entries, so the new process suffers extra misses until they warm up."
+  },
+  {
+    "id": 5,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "A successful `exec` call creates a new process with a new process ID to run the new program.",
+    "answer": false,
+    "explanation": "`exec` replaces the program image of the calling process. The process ID stays the same; creating a process is the job of `fork`."
+  },
+  {
+    "id": 6,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "On Unix-like systems, the kernel kills a child process at the moment its parent exits.",
+    "answer": false,
+    "explanation": "The child keeps running as an orphan. It is adopted by another process, normally the init process, which later collects its exit status."
+  },
+  {
+    "id": 7,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "When a running process is preempted because its time slice ran out, it goes to the ready state, not the blocked state.",
+    "answer": true,
+    "explanation": "The process is still able to run; it has only lost the CPU. Blocked is for processes that cannot continue until some event, such as I/O completion, happens."
+  }
+]

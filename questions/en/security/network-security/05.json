@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Jamila wants to block the host 10.2.0.77 from an internal web server while every other host in 10.2.0.0/16 may use it. Her firewall applies the first matching rule from the top.\n| Rule | Action | Protocol | Source | Destination port |\n| --- | --- | --- | --- | --- |\n| 1 | allow | TCP | 10.2.0.0/16 | 80 |\n| 2 | deny | TCP | 10.2.0.77 | 80 |\nWhat does this list do?",
+    "options": [
+      "No host reaches the server, because the two rules cancel each other",
+      "10.2.0.77 is blocked, because deny rules are applied before allow rules",
+      "10.2.0.77 still reaches the server, because rule 1 matches its packets first",
+      "10.2.0.77 is blocked, because the more specific rule always wins"
+    ],
+    "answer": 2,
+    "explanation": "With first-match evaluation the order decides: 10.2.0.77 lies inside 10.2.0.0/16, so rule 1 allows it and rule 2 is never reached. The deny rule has to be placed above the wider allow rule."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A network allows its workstations no outbound traffic except DNS. The security team sees one workstation sending thousands of queries an hour for long, random-looking names such as `x9f3k2q8ab7d.t.example.net`, all under one domain. What is the most likely explanation?",
+    "options": [
+      "Data is being carried out of the network hidden inside DNS queries",
+      "The workstation is validating DNSSEC signatures for that domain",
+      "The workstation is the target of a SYN flood from that domain",
+      "The workstation's DNS cache has been poisoned by an outside server"
+    ],
+    "answer": 0,
+    "explanation": "Many long, unique names under a single domain are the mark of DNS tunnelling: each name carries a piece of encoded data to the name server that the attacker runs for that domain. Normal lookups repeat a small set of readable names."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Kofi's laptop joins an attacker's access point that uses the same network name as his hotel's Wi-Fi. He opens his bank's site over HTTPS and the browser shows no warning. What can the attacker learn from this traffic?",
+    "options": [
+      "His password, since the attacker controls the access point he is using",
+      "Nothing at all, not even which server his laptop is talking to",
+      "Everything, because joining a fake access point switches HTTPS off",
+      "That he is connecting to the bank, but not his password or what the pages contain"
+    ],
+    "answer": 3,
+    "explanation": "The attacker carries the packets, so the destination is visible, but with no warning shown the TLS session was set up with the real bank, whose certificate the attacker cannot forge. The content, including the password, stays encrypted."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Servers in a private network have no public addresses. Administrators reach them only by first logging in to one hardened, closely logged machine that does have one. What is that machine called?",
+    "options": [
+      "A bastion host (jump host)",
+      "A name server",
+      "A honeypot",
+      "A load balancer"
+    ],
+    "answer": 0,
+    "explanation": "A bastion or jump host is the single guarded entry point for administration, so only one machine is exposed and all access can be controlled and logged there."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A stateful firewall has one rule: hosts inside may open TCP connections to port 443 anywhere; everything else is refused. Tomás, inside, loads a web page from an outside server. Why are the server's reply packets let in?",
+    "options": [
+      "A stateful firewall checks only outgoing packets and passes all incoming ones",
+      "The server's address was added to a permanent list of trusted hosts",
+      "The replies have destination port 443, which the rule allows",
+      "The firewall recorded the connection when it was opened and admits packets that belong to it"
+    ],
+    "answer": 3,
+    "explanation": "A stateful firewall keeps a table of open connections; a reply whose addresses and ports fit an entry is accepted without any inbound rule. The replies actually go to the client's temporary port, not to 443."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Amara joins a café's open Wi-Fi and connects to her company's VPN, which carries all her traffic. She then visits an old site that offers only plain HTTP. Who is able to read the page as it travels?",
+    "options": [
+      "Everybody on the path, because a VPN cannot carry plain HTTP",
+      "Nobody, because a VPN encrypts traffic all the way to the site",
+      "The café's network, but not the networks beyond the company's VPN server",
+      "Networks between the company's VPN server and the site, but not the café's network"
+    ],
+    "answer": 3,
+    "explanation": "The tunnel encrypts her traffic only between her laptop and the VPN server. From the VPN server onwards the plain-HTTP request and reply travel unencrypted, so that part of the path can read them, while the café sees only ciphertext."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A server's bandwidth and processor load are low, yet new clients time out. Its table of half-open TCP connections is full of entries from addresses that never complete the handshake. Which attack is this, and which defence answers it?",
+    "options": [
+      "A SYN flood; a longer TLS key",
+      "A DNS amplification attack; closing UDP port 53",
+      "A SYN flood; SYN cookies",
+      "A DNS amplification attack; SYN cookies"
+    ],
+    "answer": 2,
+    "explanation": "Many SYNs that are never followed by the final ACK fill the half-open queue: a SYN flood. With SYN cookies the server keeps no entry until the handshake completes, so the queue cannot be exhausted this way."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Two offices want every computer in one office to reach servers in the other across the internet, without installing anything on the computers. Which arrangement fits?",
+    "options": [
+      "A public address and an open port for each server",
+      "A site-to-site VPN between the two offices' gateways",
+      "A remote-access VPN client on each computer",
+      "A web proxy in one office for the other office's users"
+    ],
+    "answer": 1,
+    "explanation": "A site-to-site VPN joins the two networks at their gateways, which encrypt traffic between the sites, so the computers need no VPN software and the servers are not exposed to the internet."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A brand-new worm matches no known pattern, yet a detector raises an alert because an office printer has begun opening connections to hundreds of machines. What kind of detection is this?",
+    "options": [
+      "Checksum-based detection",
+      "Anomaly-based detection",
+      "Signature-based detection",
+      "Certificate-based detection"
+    ],
+    "answer": 1,
+    "explanation": "Anomaly-based detection learns what is normal and flags departures from it, so it can catch attacks never seen before. Signature-based detection needs a known pattern to match."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A firewall checks each packet against this list from top to bottom and applies the first rule that matches; a packet that matches no rule is dropped.\n| Rule | Action | Protocol | Source | Destination port |\n| --- | --- | --- | --- | --- |\n| 1 | allow | TCP | any | 443 |\n| 2 | deny | TCP | 10.0.5.0/24 | any |\n| 3 | allow | TCP | 10.0.0.0/8 | 22 |\nWhich packet is let through?",
+    "options": [
+      "TCP from 192.0.2.7 to port 22",
+      "TCP from 10.0.5.9 to port 443",
+      "TCP from 10.0.5.9 to port 22",
+      "UDP from 10.0.7.7 to port 22"
+    ],
+    "answer": 1,
+    "explanation": "Rule 1 matches any TCP packet to port 443 before rule 2 is reached, so 10.0.5.9 gets through on that port. Its packet to port 22 hits the deny in rule 2, and the other two packets match no rule and are dropped."
+  }
+]

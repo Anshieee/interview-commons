@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Fetching a small file over a new HTTPS connection costs three round trips here: one for TCP, one for TLS and one for the request. For Thabo a round trip to the origin server takes 240 ms, and one to the nearest CDN edge, which holds the file, takes 30 ms. How much time does the edge save him?",
+    "options": [
+      "210 ms",
+      "630 ms",
+      "720 ms",
+      "90 ms"
+    ],
+    "answer": 1,
+    "explanation": "From the origin: 3 x 240 = 720 ms. From the edge: 3 x 30 = 90 ms. The saving is 720 - 90 = 630 ms."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Which pairing of a page metric with what it measures is right?",
+    "options": [
+      "Largest Contentful Paint: loading",
+      "Cumulative Layout Shift: interactivity",
+      "Largest Contentful Paint: visual stability",
+      "Interaction to Next Paint: visual stability"
+    ],
+    "answer": 0,
+    "explanation": "Largest Contentful Paint is about loading, Interaction to Next Paint about responsiveness to input, and Cumulative Layout Shift about visual stability."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A response carries both an `Expires` header set one hour ahead and `Cache-Control: max-age=120`. For how long does a browser treat it as fresh?",
+    "options": [
+      "One hour and 120 seconds, because the two are added",
+      "120 seconds, because `max-age` overrides `Expires`",
+      "One hour, because `Expires` overrides `max-age`",
+      "Not at all, because conflicting headers make it uncacheable"
+    ],
+    "answer": 1,
+    "explanation": "When both are present, `max-age` takes priority and `Expires` is ignored, so the response is fresh for 120 seconds."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A blog is rendered only in the browser. When its links are shared, a chat app's preview bot, which does not run JavaScript, shows no title and no description. Why?",
+    "options": [
+      "Preview bots refuse pages that are served over HTTPS",
+      "The bot's request is rejected because it carries no cookies",
+      "The HTML the bot receives is an empty shell; the title and text are added later by script",
+      "The page's CSS hides the content from automated visitors"
+    ],
+    "answer": 2,
+    "explanation": "A client that does not run scripts sees only what is in the first HTML response. With client-side rendering that response has no content, which is why pages that must be previewed or indexed are rendered on the server or at build time."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A page's head has a stylesheet link whose file takes 2 seconds to arrive, followed by a small inline script. The parser pauses at the script for about 2 seconds, although the script needs no download. Why?",
+    "options": [
+      "A script may read computed styles, so the browser waits for pending stylesheets before running it",
+      "Stylesheets and scripts are fetched one after another on a single connection",
+      "The HTML parser cannot read anything that follows a stylesheet link until the CSS arrives",
+      "An inline script runs only after every image on the page has loaded"
+    ],
+    "answer": 0,
+    "explanation": "The parser itself does not stop for CSS, but a script cannot run while an earlier stylesheet is still loading, because it might ask for styles. The script blocks the parser, so the slow CSS delays parsing through it."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "On a 60 Hz display, each frame of an animation needs 11 ms of JavaScript followed by 8 ms of style, layout and paint work. What is the result?",
+    "options": [
+      "The 19 ms of work fits the frame budget of 60 ms, so the animation is smooth",
+      "The browser shortens the work to fit the budget, so no frame is dropped",
+      "The 19 ms of work exceeds the frame budget of about 16.7 ms, so frames are dropped",
+      "Only the JavaScript counts toward the budget, and 11 ms fits, so the animation is smooth"
+    ],
+    "answer": 2,
+    "explanation": "At 60 frames a second each frame has 1000 / 60, about 16.7 ms, for everything: script, style, layout and paint. 11 + 8 = 19 ms overruns it, so some frames are missed."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A layout shift's score is its impact fraction times its distance fraction. The impact fraction is the share of the viewport covered by the moved element's old and new positions taken together; the distance fraction is the distance moved as a share of the viewport's larger dimension, here its height. A full-width block that fills 40% of the viewport's height is pushed down by 10% of that height and stays inside the viewport. What is the score?",
+    "options": [
+      "0.05",
+      "0.5",
+      "0.04",
+      "0.1"
+    ],
+    "answer": 0,
+    "explanation": "The old and new positions together cover 40% + 10% = 50% of the viewport, so the impact fraction is 0.5. The distance fraction is 0.1, and 0.5 x 0.1 = 0.05."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A stylesheet is sent with `Cache-Control: max-age=600`. Kenji's browser stores it at 10:00:00, and a page needs it again at 10:08:00. What does the browser do?",
+    "options": [
+      "Sends a conditional request and waits for a 304 before using the copy",
+      "Downloads the whole stylesheet again, because 8 minutes is more than 600 milliseconds",
+      "Uses the stored copy only if the device is offline",
+      "Uses its stored copy without contacting the server"
+    ],
+    "answer": 3,
+    "explanation": "`max-age` is in seconds. Only 480 seconds have passed, less than the 600-second freshness lifetime, so the copy is fresh and is reused with no request."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Which `Cache-Control` directive forbids every cache, including the browser's own, from keeping any copy of a response?",
+    "options": [
+      "`must-revalidate`",
+      "`private`",
+      "`no-cache`",
+      "`no-store`"
+    ],
+    "answer": 3,
+    "explanation": "`no-store` means nothing may be written to any cache. `no-cache` still allows storing, but the copy must be revalidated before each use."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Which two structures does a browser combine to build the render tree?",
+    "options": [
+      "The CSSOM and the HTTP cache",
+      "The DOM and the JavaScript call stack",
+      "The DOM and the CSSOM",
+      "The DOM and the accessibility tree"
+    ],
+    "answer": 2,
+    "explanation": "The DOM, built from the HTML, says what is on the page, and the CSSOM, built from the CSS, says how it is styled. Together they give the render tree used for layout and paint."
+  }
+]

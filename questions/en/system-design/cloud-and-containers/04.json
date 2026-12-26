@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "What is the job of a hypervisor?",
+    "options": [
+      "To spread incoming requests over several servers",
+      "To restart containers that fail their health checks",
+      "To pack an application and its libraries into an image",
+      "To share one physical machine's hardware among virtual machines, each running its own operating system"
+    ],
+    "answer": 3,
+    "explanation": "A hypervisor presents virtual CPUs, memory and devices to each virtual machine and keeps the machines apart. Packaging, load balancing and restarting are the work of image builders, load balancers and orchestrators."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A platform runs untrusted code from many customers on shared servers. Why is a virtual machine usually seen as a stronger boundary between customers than an ordinary container?",
+    "options": [
+      "Virtual machines encrypt all of their network traffic by default",
+      "Container images cannot be scanned for known flaws",
+      "Containers cannot be given CPU or memory limits",
+      "All containers on a host call the same kernel, so one kernel flaw can expose every container there"
+    ],
+    "answer": 3,
+    "explanation": "Containers are separated by features of one shared kernel, so a flaw in that kernel can break the separation for all of them. Each virtual machine has its own kernel behind the much narrower interface of the hypervisor."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "On a typical container platform, what happens when a container tries to use more CPU than its CPU limit, and when it tries to use more memory than its memory limit?",
+    "options": [
+      "CPU: it is killed. Memory: it is slowed down",
+      "CPU: it is slowed down. Memory: it is slowed down",
+      "CPU: it is slowed down (throttled). Memory: it is killed",
+      "CPU: it is killed. Memory: it is killed"
+    ],
+    "answer": 2,
+    "explanation": "CPU time can simply be withheld, so a container over its CPU limit runs more slowly. Memory in use cannot be taken back, so a container over its memory limit is killed as out of memory."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A cluster has three nodes, and each node has room for at most 4 replicas of a service. The service is set to 9 replicas, spread 3 per node. One node loses power. Once the orchestrator has reacted, how many replicas are running and how many are waiting for room?",
+    "options": [
+      "8 running, 1 waiting",
+      "6 running, 0 waiting",
+      "9 running, 0 waiting",
+      "6 running, 3 waiting"
+    ],
+    "answer": 0,
+    "explanation": "The two remaining nodes hold 2 x 4 = 8 replicas, so the 6 survivors are joined by 2 replacements. The ninth cannot be placed until capacity returns."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A service answered 100 requests: 95 took 50 ms each and 5 took 2,000 ms each. What are the mean and the median response time?",
+    "options": [
+      "Mean 147.5 ms, median 1,025 ms",
+      "Mean 50 ms, median 147.5 ms",
+      "Mean 147.5 ms, median 50 ms",
+      "Mean 1,025 ms, median 50 ms"
+    ],
+    "answer": 2,
+    "explanation": "Mean: (95 x 50 + 5 x 2,000) / 100 = 14,750 / 100 = 147.5 ms. The median is the middle value, 50 ms; a few slow requests pull the mean far from what most users saw."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "An image is made of six layers. A new version differs only in the last layer. A server that already holds the old version pulls the new one. What does it download?",
+    "options": [
+      "All six layers, since an image is always transferred whole",
+      "Only the new last layer; the five layers it already holds are reused",
+      "The base layer and the last layer, since the base is always refreshed",
+      "Nothing, until the old version's containers have been removed"
+    ],
+    "answer": 1,
+    "explanation": "Layers are identified by their content, and a pull fetches only the layers that the machine does not yet have."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Replicas of a service are replaced often, and each new replica gets a new network address. How do other services normally keep reaching the service?",
+    "options": [
+      "Through a stable service name or virtual address that the platform keeps pointing at the healthy replicas",
+      "By scanning the whole network for the replicas before each request",
+      "Through a list of replica addresses written into each caller's code",
+      "By the platform giving every new replica the address of the one it replaces"
+    ],
+    "answer": 0,
+    "explanation": "Service discovery puts a fixed name or virtual address in front of the changing set of replicas, and the platform updates what stands behind it as replicas come and go."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "The twelve-factor method separates three stages: build, release and run. What does the release stage produce?",
+    "options": [
+      "An executable bundle made from the source code and its dependencies",
+      "A build joined with one deployment's configuration, ready to run and never changed afterwards",
+      "The running processes of the application",
+      "A copy of the production database for testing"
+    ],
+    "answer": 1,
+    "explanation": "The build stage turns code into an executable bundle, the release stage combines that bundle with a deployment's configuration, and the run stage starts its processes. A release is never edited; a change makes a new release."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Consider this Dockerfile.\n```dockerfile\nFROM alpine:3.20\nRUN echo \"preparing\"\nCMD [\"echo\", \"serving\"]\n```\nThe image is built once, and then three containers are started from it with no extra arguments. How many times is each `echo` command executed in total?",
+    "options": [
+      "The first once, the second three times",
+      "Each of them three times",
+      "The first three times, the second once",
+      "Each of them once"
+    ],
+    "answer": 0,
+    "explanation": "`RUN` executes during the build, which happened once, and its result is saved in a layer. `CMD` only records the default command, which runs each time a container starts."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "An application works on an old server because somebody once installed an image-conversion tool there by hand. Packaged into a clean container, it fails: the tool is missing. Which twelve-factor rule was broken?",
+    "options": [
+      "Logs: treat logs as a stream of events",
+      "Port binding: export the service by listening on a port",
+      "Config: keep the settings that differ between deployments in the environment",
+      "Dependencies: declare every dependency explicitly, and never rely on tools that happen to be installed"
+    ],
+    "answer": 3,
+    "explanation": "A twelve-factor app declares all that it needs and assumes nothing about the system it lands on. A tool that was present by chance is a hidden dependency."
+  }
+]

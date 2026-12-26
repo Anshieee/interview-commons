@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A bridge is an edge whose removal disconnects the graph. How many bridges does the undirected graph with edges A-B, B-C, C-A, C-D, D-E, E-F, F-D, F-G, G-H have?",
+    "options": [
+      "2",
+      "1",
+      "4",
+      "3"
+    ],
+    "answer": 3,
+    "explanation": "The edges of the triangles A, B, C and D, E, F each lie on a cycle, so none of them is a bridge. The remaining edges C-D, F-G and G-H lie on no cycle, and removing any of them disconnects the graph."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Dijkstra's algorithm runs from S on the undirected graph S-X (20), S-A (3), A-X (14), A-B (4), B-X (8), B-C (2), C-X (3). Every distance except that of S starts at infinity. How many times in all is the stored distance of X replaced by a smaller value?",
+    "options": [
+      "3",
+      "4",
+      "2",
+      "1"
+    ],
+    "answer": 1,
+    "explanation": "X is improved each time one of its neighbours is finalised: to 20 from S, to 17 from A (3 + 14), to 15 from B (7 + 8) and to 12 from C (9 + 3). That is 4 replacements."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "In the undirected, unweighted graph with edges S-A, S-B, A-B, A-C, A-D, B-D, B-E, C-T, D-T, E-T, how many different shortest paths (fewest edges) lead from S to T?",
+    "options": [
+      "2",
+      "3",
+      "5",
+      "4"
+    ],
+    "answer": 3,
+    "explanation": "T is three edges from S. One shortest path reaches T through C (S, A, C, T), two through D (from A or from B) and one through E (S, B, E, T): 1 + 2 + 1 = 4. The edge A-B never lies on a shortest path."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "In the undirected graph A-B (1), B-C (2), C-D (3), A-D (4), A-C (5), B-D (10), the edge B-D must be part of the spanning tree for safety reasons. What is the smallest total weight of a spanning tree that contains B-D?",
+    "options": [
+      "14",
+      "13",
+      "16",
+      "6"
+    ],
+    "answer": 1,
+    "explanation": "Start with B-D (10) and then add the lightest edges that close no cycle: A-B (1) and B-C (2). C-D would now close the cycle B, C, D, and the tree already has three edges, so the total is 10 + 1 + 2 = 13."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A courier may only drive along one-way streets, listed with their driving times: S → A (4), S → B (1), B → A (2), A → C (5), B → C (9), A → D (3), C → T (2), D → T (6). Which route from S to T takes the least total time?",
+    "options": [
+      "S → B → A → D → T",
+      "S → A → C → T",
+      "S → B → A → C → T",
+      "S → B → C → T"
+    ],
+    "answer": 2,
+    "explanation": "S → B → A costs 3, less than the direct 4. Going on through C gives 3 + 5 + 2 = 10; the other routes cost 11, 12 and 12."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Mateo writes depth-first search with an explicit stack. What does the program print?\n```python\ng = {\"a\": [\"b\", \"c\"], \"b\": [\"d\"], \"c\": [\"d\", \"e\"],\n     \"d\": [\"f\"], \"e\": [\"f\"], \"f\": []}\nstack, seen = [\"a\"], []\nwhile stack:\n    u = stack.pop()\n    if u in seen:\n        continue\n    seen.append(u)\n    for v in g[u]:\n        stack.append(v)\nprint(\"\".join(seen))\n```",
+    "options": [
+      "`acefdb`",
+      "`acdfeb`",
+      "`abdfce`",
+      "`abcdef`"
+    ],
+    "answer": 0,
+    "explanation": "The last neighbour pushed is popped first, so after `a` the program visits `c`, then `e`, then `f`. Only then does it pop `d`, and last of all `b`."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Breadth-first search runs from A on the undirected graph with edges A-B, A-D, B-C, B-E, C-F, D-E, E-F, E-G, F-H, G-H, taking neighbours in alphabetical order. Each vertex records the vertex that first discovered it as its parent. What is the parent of H?",
+    "options": [
+      "C",
+      "F",
+      "E",
+      "G"
+    ],
+    "answer": 1,
+    "explanation": "The queue order is A, B, D, C, E, F, G, H. Both F and G are neighbours of H, but F leaves the queue first, so F discovers H."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A topological sort is made by depth-first search on the directed graph A → C, B → C, B → D, C → E, D → E: the search is started from each unvisited vertex in alphabetical order, takes out-neighbours alphabetically, and the vertices are listed in reverse order of finishing. What list results?",
+    "options": [
+      "A, B, C, D, E",
+      "A, C, E, B, D",
+      "B, D, A, C, E",
+      "E, C, A, D, B"
+    ],
+    "answer": 2,
+    "explanation": "Starting at A the search finishes E, C, A. Starting next at B it finds only D new and finishes D, B. The finishing order is E, C, A, D, B, and reversing it gives B, D, A, C, E."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "An undirected graph on the vertices A to G has these edges.\n| Edge | Weight |\n| --- | --- |\n| A-B | 2 |\n| A-C | 6 |\n| B-C | 5 |\n| B-D | 9 |\n| C-D | 3 |\n| C-E | 11 |\n| D-E | 8 |\n| D-F | 4 |\n| E-G | 7 |\n| F-G | 10 |\n| E-F | 12 |\nWhich is the heaviest edge that its minimum spanning tree contains?",
+    "options": [
+      "E-F",
+      "E-G",
+      "B-D",
+      "D-E"
+    ],
+    "answer": 3,
+    "explanation": "Kruskal's algorithm accepts A-B (2), C-D (3), D-F (4), B-C (5), E-G (7), D-E (8), rejecting A-C (6) on the way. With D-E the tree has its six edges, so nothing heavier than 8 is needed."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Each option lists all the edges of a directed graph on the vertices W, X, Y and Z. Which of these graphs contains a directed cycle?",
+    "options": [
+      "W → X, X → Y, Y → Z, Z → X",
+      "W → X, X → Y, W → Y, Z → Y",
+      "X → W, Y → W, Z → W, Z → Y",
+      "W → X, X → Y, Y → Z, W → Z"
+    ],
+    "answer": 0,
+    "explanation": "Only the graph with Z → X has a cycle: X → Y → Z → X returns to its start following the arrows. In each of the others every route of arrows runs into a vertex with no way out."
+  }
+]

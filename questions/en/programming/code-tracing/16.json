@@ -1,0 +1,128 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Two indexes move towards each other and swap as they go.\n```python\na = [1, 2, 3, 4, 5, 6]\ni, j = 1, 4\nwhile i < j:\n    a[i], a[j] = a[j], a[i]\n    i += 1\n    j -= 1\nprint(a)\n```\nWhat does the program print?",
+    "options": [
+      "`[1, 5, 4, 3, 2, 6]`",
+      "`[1, 5, 3, 4, 2, 6]`",
+      "`[6, 5, 4, 3, 2, 1]`",
+      "`[1, 4, 3, 2, 5, 6]`"
+    ],
+    "answer": 0,
+    "explanation": "Indexes 1 and 4 are swapped (2 and 5), then indexes 2 and 3 (3 and 4), and then `i` passes `j`. Only the part from index 1 to index 4 is reversed; the two ends stay put."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this recursive function print for the two calls?\n```python\ndef depth(n):\n    if n < 2:\n        return 0\n    return 1 + depth(n // 2)\n\nprint(depth(1), depth(20))\n```",
+    "options": [
+      "1 4",
+      "0 5",
+      "1 5",
+      "0 4"
+    ],
+    "answer": 3,
+    "explanation": "`depth(1)` meets the base case straight away and returns 0. From 20 the argument runs 10, 5, 2, 1, which is four halvings before the base case, so the result is 4."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "This loop raises `b` to the power `e` by repeated squaring and counts every multiplication.\n```python\ndef power(b, e):\n    result, mults = 1, 0\n    while e > 0:\n        if e % 2 == 1:\n            result *= b\n            mults += 1\n        b *= b\n        mults += 1\n        e //= 2\n    return result, mults\n\nprint(power(3, 5))\n```\nWhat does it print?",
+    "options": [
+      "`(81, 5)`",
+      "`(243, 3)`",
+      "`(243, 4)`",
+      "`(243, 5)`"
+    ],
+    "answer": 3,
+    "explanation": "With e = 5, 2, 1 the loop runs three times and squares `b` each time (3 multiplications). `result` is multiplied when e is odd, at 5 and at 1 (2 more), giving 3 times 81 = 243 with 5 multiplications."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Five people stand in a circle and every second one leaves, until one is left.\n```python\npeople = [1, 2, 3, 4, 5]\ni = 0\nwhile len(people) > 1:\n    i = (i + 1) % len(people)\n    people.pop(i)\nprint(people[0])\n```\nWhat is printed?",
+    "options": [
+      "3",
+      "4",
+      "1",
+      "5"
+    ],
+    "answer": 0,
+    "explanation": "The index steps on by one and wraps round the shrinking list: 2 leaves, then 4, then the index wraps to 0 and 1 leaves, then 5 leaves. The person left is 3."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "The prefix is shortened by one letter at a time until every word starts with it. What is printed?\n```python\nwords = [\"interview\", \"internet\", \"interval\"]\nprefix = words[0]\nfor w in words[1:]:\n    while not w.startswith(prefix):\n        prefix = prefix[:-1]\nprint(prefix, len(prefix))\n```",
+    "options": [
+      "int 3",
+      "interv 6",
+      "inte 4",
+      "inter 5"
+    ],
+    "answer": 3,
+    "explanation": "\"internet\" does not start with \"interview\", so letters are dropped from the end until \"inter\" is left. \"interval\" also starts with \"inter\", so nothing more is removed, and the length is 5."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A write index `w` collects the non-zero values at the front of the list.\n```python\na = [0, 3, 0, 0, 5, 2]\nw = 0\nfor r in range(len(a)):\n    if a[r] != 0:\n        a[w], a[r] = a[r], a[w]\n        w += 1\nprint(a, w)\n```\nWhat does it print?",
+    "options": [
+      "`[3, 5, 2, 0, 5, 2] 3`",
+      "`[2, 3, 5, 0, 0, 0] 3`",
+      "`[3, 5, 2, 0, 0, 0] 6`",
+      "`[3, 5, 2, 0, 0, 0] 3`"
+    ],
+    "answer": 3,
+    "explanation": "Each non-zero value is swapped into position `w`, in the order met: 3 to index 0, 5 to index 1 and 2 to index 2. The zeros are pushed towards the back and `w` counts the three non-zero values."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "This loop is a binary search for 33, which is not in the list. It prints every value it examines.\n```python\nxs = [5, 9, 12, 20, 31, 40, 47]\nlo, hi = 0, len(xs) - 1\nwhile lo <= hi:\n    mid = (lo + hi) // 2\n    print(xs[mid], end=\" \")\n    if xs[mid] < 33:\n        lo = mid + 1\n    else:\n        hi = mid - 1\n```\nWhat is printed?",
+    "options": [
+      "20 40 31",
+      "20 40 47",
+      "12 31 40",
+      "20 31 40"
+    ],
+    "answer": 0,
+    "explanation": "The range 0 to 6 has midpoint 3 (20, too small), then 4 to 6 has midpoint 5 (40, too large), then 4 to 4 has midpoint 4 (31, too small). After that `lo` is 5 and `hi` is 4, so the loop ends."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Note that the second recursive call can go below zero. What is printed?\n```python\ndef f(n):\n    if n <= 1:\n        return 1\n    return f(n - 1) + f(n - 3)\n\nprint(f(6))\n```",
+    "options": [
+      "13",
+      "6",
+      "9",
+      "8"
+    ],
+    "answer": 2,
+    "explanation": "Every argument of 1 or less, including -1 and 0, returns 1. Then f(2) = 1 + 1 = 2, f(3) = 2 + 1 = 3, f(4) = 3 + 1 = 4, f(5) = 4 + 2 = 6 and f(6) = 6 + 3 = 9."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "The function counts how many times the loop body of a binary search runs.\n```python\ndef steps(xs, t):\n    lo, hi, n = 0, len(xs) - 1, 0\n    while lo <= hi:\n        n += 1\n        mid = (lo + hi) // 2\n        if xs[mid] == t:\n            break\n        if xs[mid] < t:\n            lo = mid + 1\n        else:\n            hi = mid - 1\n    return n\n\nprint(steps([2, 4, 6, 8, 10, 12, 14, 16, 18, 20], 14))\n```\nWhat does the program print?",
+    "options": [
+      "3",
+      "4",
+      "2",
+      "5"
+    ],
+    "answer": 1,
+    "explanation": "The midpoints are index 4 (10, too small), index 7 (16, too large), index 5 (12, too small) and index 6 (14, found). That is four passes through the loop."
+  }
+]

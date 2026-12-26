@@ -1,0 +1,72 @@
+[
+  {
+    "id": 1,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is an open redirect vulnerability, and how does it often appear in login pages?",
+    "explanation": "An open redirect happens when an application takes a destination URL from a parameter and redirects the user there without checking it. Login pages often have one, for example /login?next=https://evil.example, which sends the user to the attacker's site right after a real login. Because the link starts with the trusted domain, victims and spam filters trust it, which makes phishing much more convincing, and in OAuth flows it can even leak authorisation codes. The fix is to accept only relative paths or check the target against an allow-list of known hosts. Be careful with tricks like a path starting with two slashes, which browsers treat as a different host."
+  },
+  {
+    "id": 2,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "A developer says their app is safe from SQL injection because it hides database error messages from users. Why is that wrong?",
+    "explanation": "Hiding errors only removes one easy way for an attacker to learn about the database; the injection itself still works. In blind SQL injection the attacker asks yes-or-no questions through the input, such as adding a condition that the first letter of the admin password is a, and watches whether the page changes. In time-based blind injection they add a delay, such as sleep for five seconds if a condition is true, and measure the response time, so they can extract the whole database one bit at a time without seeing any error. Tools automate this, so it is quite fast in practice. The only real fix is parameterised queries, with hidden error messages as good hygiene on top."
+  },
+  {
+    "id": 3,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "What is the CIA triad in information security?",
+    "explanation": "The CIA triad names the three main goals of security: confidentiality, integrity and availability. Confidentiality means only authorised people can read the data, which encryption and access control protect. Integrity means the data is not changed without permission, which hashes, signatures and audit logs help to guarantee. Availability means the system and data are there when needed, which backups, redundancy and protection against denial-of-service attacks support. A useful habit is to ask which of the three a given attack or control affects."
+  },
+  {
+    "id": 4,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "When would an API use HTTP Basic authentication, and when bearer tokens?",
+    "explanation": "With Basic authentication, the client sends the username and password, encoded in Base64, in the Authorization header of every request. Base64 is not encryption, so it is only acceptable over HTTPS, and because the real password travels with every call, any leak in logs or a compromised client exposes the password itself. It also cannot express limited permissions or expiry, and logging out means changing the password. Bearer tokens are issued after one login, expire on their own, can be limited to certain scopes, and can be revoked without touching the password. Basic auth is still reasonable for simple machine-to-machine calls inside a private network or a quick internal tool, while anything used by real users or third parties should use tokens."
+  },
+  {
+    "id": 5,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Why do operating systems mark code pages read-only and data pages non-executable?",
+    "explanation": "Each page table entry carries permission bits, and the processor checks them on every access. Code pages are mapped read-only and executable, so a bug cannot overwrite the program's instructions. Stack and heap pages are mapped writable but not executable, using the NX bit, so if an attacker injects machine code into a buffer, the CPU refuses to run it and raises a fault. This policy is often called W xor X, because a page should be writable or executable but not both. It blocks the classic shellcode attack, although attackers then moved to techniques that reuse existing code, which is why it is combined with ASLR."
+  },
+  {
+    "id": 6,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Your small website suddenly receives fifty times its normal traffic. How would you tell whether it is an attack or a real surge of visitors, and how would you respond?",
+    "explanation": "I would look at the shape of the traffic in the logs. Real visitors usually arrive through a link or a post, load the page together with its images and scripts, come from many networks with normal browsers, and follow normal paths. Attack traffic often hits one URL again and again, such as a search or login endpoint, ignores static files, has odd or identical user agents, or comes from a small set of networks or a botnet. For a real surge, I would serve cached pages through a CDN and scale up. For an attack, I would put the site behind a CDN or DDoS protection service, rate-limit the targeted endpoint, and block or challenge the bad patterns, while making sure expensive pages cannot be triggered cheaply."
+  },
+  {
+    "id": 7,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "What is the difference between symmetric and asymmetric encryption?",
+    "explanation": "Symmetric encryption uses the same secret key to encrypt and decrypt, as in AES. It is very fast, but both sides must somehow share the key safely first. Asymmetric encryption uses a key pair: a public key that anyone may know and a private key that only the owner keeps, as in RSA or elliptic-curve schemes. Data encrypted with the public key can only be decrypted with the matching private key, which solves the key-sharing problem but is much slower."
+  },
+  {
+    "id": 8,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "For keeping users logged in across many servers, how do you choose between signed tokens such as JWTs and server-side sessions stored in Redis?",
+    "explanation": "With a JWT the user's identity and expiry are inside a signed token, so any server can check it without a database lookup, which scales easily and suits many services. The catch is revocation: a token stays valid until it expires, so logging a user out or blocking a stolen token needs short expiry times plus refresh tokens or a deny list. A server-side session gives the browser only a random session ID, and the real data lives in a shared store like Redis, so every request costs one fast lookup. In return you can end a session instantly and change its data at any time. For a single web app I usually prefer sessions in Redis, and for many services or mobile clients short-lived tokens with refresh tokens."
+  },
+  {
+    "id": 9,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Customers are receiving fake emails that appear to come from your company's domain, and your real emails often land in spam. What would you set up?",
+    "explanation": "Plain email lets anyone write any address in the From line, so receivers rely on three DNS-based checks. SPF publishes which servers are allowed to send mail for the domain, DKIM adds a cryptographic signature to each message that the receiver verifies with a public key in DNS, and DMARC requires at least one of those checks to pass for a domain that matches the From address, and tells receivers what to do with mail that does not. I would first list every service that sends mail for us, such as the office mail and the newsletter tool, and add them to SPF and set up DKIM signing for each. Then I would publish DMARC in monitoring mode to read the reports, and move step by step to quarantine and then reject. This both stops spoofing and improves delivery of our genuine mail."
+  },
+  {
+    "id": 10,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "Your site went down at night because its TLS certificate expired. How would you make sure this never happens again?",
+    "explanation": "The root cause is a manual process, so the main fix is automation: use the ACME protocol with a client such as certbot, or the managed certificates of your cloud provider, so certificates renew automatically long before expiry. With short-lived certificates like Let's Encrypt's, renewal normally runs when about a third of the lifetime is left, which leaves weeks to notice a failure. I would add monitoring that checks the certificate actually served on every public endpoint and alerts when fewer than, say, 14 days remain, because renewal can succeed on disk while the server keeps serving the old one until it reloads. Finally I would keep an inventory of every place that holds a certificate, including load balancers and internal services, since those are the ones usually forgotten."
+  }
+]

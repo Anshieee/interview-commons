@@ -1,0 +1,128 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Selection sort finds the smallest key in the unsorted part (the leftmost one on a tie) and swaps it with the first unsorted position. It sorts these records by key.\n| Position | Key | Label |\n| --- | --- | --- |\n| 0 | 40 | P |\n| 1 | 40 | Q |\n| 2 | 25 | R |\n| 3 | 10 | S |\nIn what order do the labels come out?",
+    "options": [
+      "S, R, P, Q",
+      "R, S, Q, P",
+      "S, R, Q, P",
+      "P, Q, R, S"
+    ],
+    "answer": 2,
+    "explanation": "Swapping S to the front throws P to the back: S, Q, R, P. Then R swaps with Q: S, R, Q, P. The two records with key 40 have changed places, which shows that selection sort by swapping is not stable."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "After the first left-to-right pass of an ascending bubble sort over distinct values, which statement is always true?",
+    "options": [
+      "At least half of the values are in their final positions",
+      "The largest value is in the last position",
+      "The smallest value is in the first position",
+      "The first two values are in ascending order"
+    ],
+    "answer": 1,
+    "explanation": "Once the pass reaches the largest value it wins every later comparison and is carried to the end. Nothing is promised about the smallest value, which moves left by at most one place per pass."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "How many comparisons between elements does selection sort make on an array of 9 elements?",
+    "options": [
+      "81",
+      "36",
+      "72",
+      "8"
+    ],
+    "answer": 1,
+    "explanation": "It scans the whole unsorted part on every pass whatever the input: 8 + 7 + ... + 1 = 36 comparisons."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A decision tree of height 10 has at most 1,024 leaves. By this counting argument, what is the largest number of distinct items that a comparison sort could possibly sort using at most 10 comparisons in the worst case?",
+    "options": [
+      "5",
+      "7",
+      "10",
+      "6"
+    ],
+    "answer": 3,
+    "explanation": "The tree needs a leaf for each of the n! orderings. 6! = 720 fits within 1,024 leaves but 7! = 5,040 does not, so 6 is the limit."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "For the keys [2, 0, 3, 2, 1, 2, 0], in the range 0 to 3, counting sort turns its counts into running totals so that entry k holds the number of keys less than or equal to k. What is the array of running totals?",
+    "options": [
+      "[0, 2, 3, 6]",
+      "[2, 1, 3, 1]",
+      "[2, 3, 6, 7]",
+      "[7, 5, 4, 1]"
+    ],
+    "answer": 2,
+    "explanation": "The counts are [2, 1, 3, 1]. Adding them up from the left gives 2, 2 + 1 = 3, 3 + 3 = 6 and 6 + 1 = 7."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A list of 50 distinct values has exactly 12 inversions (pairs that are out of order). What is the largest number of element comparisons a standard insertion sort can make on it?",
+    "options": [
+      "61",
+      "1225",
+      "600",
+      "12"
+    ],
+    "answer": 0,
+    "explanation": "Each of the 49 insertions makes one comparison per element it shifts, plus at most one more that stops it. The shifts total 12, one per inversion, so the comparisons are at most 12 + 49 = 61."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Counting sort on the keys [4, 2, 4, 1, 2, 4] has formed the running totals C[1] = 1, C[2] = 3 and C[4] = 6, where C[k] is the number of keys less than or equal to k. The output is filled by scanning the input from right to left: for each key, C[key] is reduced by one and the item is written at that index. At which output index, counting from 0, is the 4 from input index 0 written?",
+    "options": [
+      "5",
+      "3",
+      "0",
+      "4"
+    ],
+    "answer": 1,
+    "explanation": "Scanning from the right, the 4 at input index 5 goes to output index 5 and the 4 at input index 2 goes to index 4. The 4 at input index 0 is reached last and goes to index 3, so the three equal keys keep their input order."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Counting sort is run on the keys [3, 1, 4, 1, 5, 3, 1, 0], which lie in the range 0 to 5. What does the count array hold after the counting pass, before any running totals are formed?",
+    "options": [
+      "[1, 3, 0, 2, 1, 1]",
+      "[1, 4, 4, 6, 7, 8]",
+      "[0, 1, 1, 1, 3, 3, 4, 5]",
+      "[1, 3, 2, 1, 1]"
+    ],
+    "answer": 0,
+    "explanation": "Entry k holds how many times the key k occurs: one 0, three 1s, no 2s, two 3s, one 4 and one 5."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Python's `sorted` is stable. What does this print?\n```python\npairs = [(\"k\", 2), (\"m\", 1), (\"p\", 2), (\"t\", 1)]\na = sorted(pairs, key=lambda p: p[1], reverse=True)\nb = sorted(pairs, key=lambda p: p[1])[::-1]\nprint(\"\".join(x for x, n in a), \"\".join(x for x, n in b))\n```",
+    "options": [
+      "kpmt kpmt",
+      "pktm kpmt",
+      "pktm pktm",
+      "kpmt pktm"
+    ],
+    "answer": 3,
+    "explanation": "`reverse=True` sorts from high to low but still keeps equal keys in input order, giving kpmt. Sorting from low to high gives mtkp, and reversing that whole list also reverses the ties, giving pktm."
+  }
+]

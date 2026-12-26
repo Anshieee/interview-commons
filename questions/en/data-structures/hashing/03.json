@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Slots 1 to 4 of a 10-slot linear-probing table with h(k) = k mod 10 hold 31, 41, 51 and 61; the other slots are empty. Key 41 is deleted and its slot is marked with a tombstone. An insertion first probes on until it meets a truly empty slot, to be sure the key is not already stored, and then puts the key into the first tombstone it passed. How many slots does inserting 71 look at, and where is 71 stored?",
+    "options": [
+      "2 slots, and it is stored in slot 2",
+      "5 slots, and it is stored in slot 5",
+      "5 slots, and it is stored in slot 2",
+      "4 slots, and it is stored in slot 5"
+    ],
+    "answer": 2,
+    "explanation": "71 hashes to slot 1. The probe passes 31 (slot 1), the tombstone (slot 2), 51 (slot 3) and 61 (slot 4), and stops at the empty slot 5: five slots. Since 71 was not found, it reuses the tombstone in slot 2."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A hash table has 7 buckets, resolves collisions by chaining and uses h(k) = k mod 7. The keys 15, 22, 8, 30 and 12 are inserted. Which bucket ends up with the longest chain, and how many keys are in it?",
+    "options": [
+      "Bucket 2, with 2 keys",
+      "Bucket 1, with 3 keys",
+      "Bucket 5, with 3 keys",
+      "Bucket 1, with 2 keys"
+    ],
+    "answer": 1,
+    "explanation": "15, 22 and 8 all leave remainder 1 when divided by 7, so bucket 1 holds three keys. 30 goes to bucket 2 and 12 to bucket 5."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A set makes it cheap to ask whether a number is present. The code only begins counting at a number whose predecessor is missing. What does it print?\n```python\na = [10, 4, 20, 1, 3, 11, 2, 12, 5]\ns, starts, best = set(a), 0, 0\nfor x in s:\n    if x - 1 not in s:\n        starts += 1\n        y = x\n        while y + 1 in s:\n            y += 1\n        best = max(best, y - x + 1)\nprint(starts, best)\n```",
+    "options": [
+      "`3 3`",
+      "`3 5`",
+      "`1 5`",
+      "`9 5`"
+    ],
+    "answer": 1,
+    "explanation": "Only 1, 10 and 20 have no predecessor in the set, so three runs are started. They are 1 to 5 (length 5), 10 to 12 (length 3) and 20 alone, and the longest has 5 numbers."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A Bloom filter has 10 bits, numbered 0 to 9, all zero at the start. For a two-digit key it sets the bit numbered by the key's tens digit and the bit numbered by its units digit. After 23 and 47 have been added, which of these lookups is a false positive?",
+    "options": [
+      "34",
+      "52",
+      "47",
+      "71"
+    ],
+    "answer": 0,
+    "explanation": "Adding 23 and 47 sets bits 2, 3, 4 and 7. Looking up 34 checks bits 3 and 4, finds both set and answers 'possibly present', although 34 was never added. 52 and 71 each need a bit that is still zero (5 and 1), and 47 really is in the set."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A table of 8 slots uses h(k) = k mod 8, and attempt number $i$ (starting from 0) looks at slot $(h(k) + i(i+1)/2) \\bmod 8$. Slots 5, 6 and 0 are occupied; all others are free. In which slot is key 21 stored?",
+    "options": [
+      "7",
+      "1",
+      "3",
+      "2"
+    ],
+    "answer": 2,
+    "explanation": "21 mod 8 = 5. The offsets are 0, 1, 3, 6, ..., so the probes go to slot 5 (taken), 6 (taken), 8 mod 8 = 0 (taken) and 11 mod 8 = 3, which is free. With these triangular offsets and a power-of-two size, the first 8 probes visit every slot once."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A dictionary counts the words of a sentence. What does the code print?\n```python\nwords = \"red blue red green blue red gold\".split()\nfreq = {}\nfor w in words:\n    freq[w] = freq.get(w, 0) + 1\nprint(max(freq, key=freq.get), len(freq))\n```",
+    "options": [
+      "`red 3`",
+      "`red 7`",
+      "`red 4`",
+      "`blue 4`"
+    ],
+    "answer": 2,
+    "explanation": "`red` occurs three times, more than any other word, so it is the key with the largest count. The dictionary has one entry per different word: red, blue, green, gold, which is 4."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A set records the values already met, and the loop stops at the first repeat. What does it print?\n```python\na = [7, 3, 9, 4, 3, 7, 9]\nseen = set()\nfor i, x in enumerate(a):\n    if x in seen:\n        print(i, x)\n        break\n    seen.add(x)\n```",
+    "options": [
+      "`6 9`",
+      "`1 3`",
+      "`5 7`",
+      "`4 3`"
+    ],
+    "answer": 3,
+    "explanation": "The values 7, 3, 9 and 4 are new. At index 4 the value 3 is already in the set, so the loop prints the index 4 and the value 3 and stops, before the repeated 7 at index 5 is reached."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A hash table starts with 8 buckets. Straight after any insertion that leaves keys ÷ buckets above 0.75, the number of buckets is doubled. Beginning empty, how many buckets does the table have once 30 keys have been inserted?",
+    "options": [
+      "128",
+      "32",
+      "40",
+      "64"
+    ],
+    "answer": 3,
+    "explanation": "The 7th key gives 7 ÷ 8 = 0.875, so the table grows to 16. The 13th gives 13 ÷ 16 ≈ 0.81 (grow to 32) and the 25th gives 25 ÷ 32 ≈ 0.78 (grow to 64). 30 ÷ 64 is well under 0.75."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "`seen` maps each running total to the number of times it has occurred. How many runs of neighbouring values with sum `k` does the code count?\n```python\na = [3, -1, 2, 1, -2, 4, -3]\nk = 3\nseen, run, count = {0: 1}, 0, 0\nfor x in a:\n    run += x\n    count += seen.get(run - k, 0)\n    seen[run] = seen.get(run, 0) + 1\nprint(count)\n```",
+    "options": [
+      "4",
+      "3",
+      "2",
+      "5"
+    ],
+    "answer": 0,
+    "explanation": "The running totals are 3, 2, 4, 5, 3, 7, 4, after a starting 0. A run sums to 3 whenever the current total minus 3 was seen before: this happens at totals 3 (0 seen), 5 (2 seen), 3 (0 seen) and 7 (4 seen). The runs are 3; 2, 1; 3, -1, 2, 1, -2; and 1, -2, 4."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "In a linear-probing table with slots 0 to 9, slots 3, 4, 5 and 6 are occupied and the rest are free. The next key is equally likely to hash to any of the ten slots. What is the probability that it ends up stored in slot 7?",
+    "options": [
+      "0.4",
+      "0.5",
+      "0.6",
+      "0.1"
+    ],
+    "answer": 1,
+    "explanation": "A key that hashes to 3, 4, 5 or 6 slides along the cluster into slot 7, and a key that hashes to 7 goes there directly. That is 5 of the 10 equally likely hash values. This is primary clustering: the slot after a cluster is the most likely to be filled next."
+  }
+]

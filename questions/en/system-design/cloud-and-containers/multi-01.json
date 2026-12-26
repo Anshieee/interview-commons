@@ -1,0 +1,222 @@
+[
+  {
+    "id": 1,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "Which statements about Kubernetes objects are true?",
+    "options": [
+      "A Pod can hold more than one container",
+      "A Secret is the object meant for passwords and keys",
+      "Containers in one Pod can reach each other on `localhost`",
+      "A Service gives a stable address to a changing set of Pods",
+      "A Deployment keeps a set number of Pod replicas running",
+      "Each container in a Pod has an IP address of its own"
+    ],
+    "answer": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "explanation": "The containers of a Pod share one network namespace, so they have one IP address between them and meet on `localhost`. A Deployment keeps the replicas running, a Service fronts them, and a Secret holds confidential values."
+  },
+  {
+    "id": 2,
+    "kind": "multi",
+    "difficulty": 3,
+    "text": "A Kubernetes container declares a memory request of 256Mi with a limit of 512Mi, and a CPU request of 250m with a limit of 500m. Which statements are true?",
+    "options": [
+      "The scheduler chooses a node by the limits, not the requests",
+      "Going over the CPU limit gets the container killed",
+      "If the container's memory use goes over 512Mi, it is killed",
+      "250m of CPU means a quarter of one core",
+      "If the container tries to use more than half a core, it is slowed down, not killed",
+      "The scheduler places the pod only on a node that still has 256Mi of memory not requested by other pods"
+    ],
+    "answer": [
+      2,
+      3,
+      4,
+      5
+    ],
+    "explanation": "Requests are what the scheduler reserves; limits are enforced while the container runs. CPU is measured in thousandths of a core and is throttled at the limit, while memory cannot be throttled, so the container is killed for exceeding it."
+  },
+  {
+    "id": 3,
+    "kind": "multi",
+    "difficulty": 1,
+    "text": "A team rents plain virtual machines from a cloud provider (infrastructure as a service). Which of these does the team, not the provider, look after?",
+    "options": [
+      "Power and cooling of the data centre",
+      "The language runtime and libraries the application needs",
+      "The hypervisor",
+      "The application code",
+      "The physical servers",
+      "Patching the operating system inside the VMs"
+    ],
+    "answer": [
+      1,
+      3,
+      5
+    ],
+    "explanation": "With infrastructure as a service the provider runs the buildings, the hardware and the virtualisation layer. Everything inside the virtual machine, from the operating system up, is the customer's."
+  },
+  {
+    "id": 4,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "Which statements about ways of releasing a new version are true?",
+    "options": [
+      "A canary release shows the new version to every user at the same moment",
+      "A rolling update needs a second complete environment for its whole length",
+      "Rolling back a blue-green release means pointing traffic at the old environment again",
+      "Blue-green keeps two complete environments and moves the traffic from one to the other",
+      "A canary release sends a small share of traffic to the new version first",
+      "During a rolling update old and new instances serve side by side"
+    ],
+    "answer": [
+      2,
+      3,
+      4,
+      5
+    ],
+    "explanation": "Blue-green switches between two full environments, a canary tries the new version on a few users first, and a rolling update replaces instances a few at a time inside one environment."
+  },
+  {
+    "id": 5,
+    "kind": "multi",
+    "difficulty": 3,
+    "text": "A VM costs USD 0.20 per hour on demand, paid only for the hours it runs. A reserved VM costs USD 0.12 per hour but is paid for all 720 hours of a 30-day month, used or not. Which statements are true?",
+    "options": [
+      "On demand is the cheaper choice for a month in which the VM runs fewer than 432 hours",
+      "A VM that runs 8 hours a day for the 30 days costs USD 96 on demand",
+      "The reserved VM is the cheaper choice however few hours it runs",
+      "The reserved VM costs USD 86.40 for the month",
+      "Running all 720 hours costs USD 144 on demand"
+    ],
+    "answer": [
+      0,
+      3,
+      4
+    ],
+    "explanation": "720 × 0.20 = 144 and 720 × 0.12 = 86.40. On demand costs less than 86.40 below 86.40 ÷ 0.20 = 432 hours; 8 hours a day is 240 hours, which costs USD 48."
+  },
+  {
+    "id": 6,
+    "kind": "multi",
+    "difficulty": 3,
+    "text": "A Kubernetes HorizontalPodAutoscaler targets 60% average CPU and computes the desired replicas as the current replicas times (current average ÷ target), rounded up. The Deployment has 4 replicas, with a minimum of 2 and a maximum of 10. Which statements are true?",
+    "options": [
+      "At 15% average CPU it asks for 1 replica",
+      "At 60% average CPU it keeps 4 replicas",
+      "At 90% average CPU it asks for 6 replicas",
+      "At 30% average CPU it asks for 2 replicas",
+      "At 150% average CPU it asks for 10 replicas",
+      "At 90% average CPU it asks for 5 replicas"
+    ],
+    "answer": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "explanation": "4 × 90 ÷ 60 = 6, 4 × 30 ÷ 60 = 2, 4 × 60 ÷ 60 = 4 and 4 × 150 ÷ 60 = 10. At 15% the formula gives 1, but the minimum of 2 applies."
+  },
+  {
+    "id": 7,
+    "kind": "multi",
+    "difficulty": 1,
+    "text": "A container is removed and a new one is started from the same image. Which data is still there for the new container?",
+    "options": [
+      "Files the old container wrote into its own writable layer",
+      "Files in a host directory bind-mounted into both",
+      "Files in a named volume mounted into both",
+      "Rows in a database server running elsewhere",
+      "Variables set with `export` in a shell inside the old container"
+    ],
+    "answer": [
+      1,
+      2,
+      3
+    ],
+    "explanation": "A container's writable layer and its processes vanish with the container. Data lasts only if it lives outside: in a volume, a mounted host directory or another system."
+  },
+  {
+    "id": 8,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "Which statements about Kubernetes health probes are true?",
+    "options": [
+      "A container that fails its liveness probe is restarted",
+      "A pod that fails its readiness probe is taken out of the Service's endpoints",
+      "The liveness probe decides whether a pod receives traffic",
+      "A pod that needs a minute to load data should report not ready until it has finished",
+      "Failing the readiness probe gets the container restarted"
+    ],
+    "answer": [
+      0,
+      1,
+      3
+    ],
+    "explanation": "Readiness answers 'may this pod receive traffic now?' and only removes it from the Service. Liveness answers 'is this container stuck?' and restarts it."
+  },
+  {
+    "id": 9,
+    "kind": "multi",
+    "difficulty": 3,
+    "text": "A Kubernetes Deployment has 10 replicas and a rolling update with `maxUnavailable: 2` and `maxSurge: 3`. Which statements about the update are true?",
+    "options": [
+      "At least 8 pods are available at every moment",
+      "As few as 5 pods may be available at some moment",
+      "With `maxUnavailable: 0` and `maxSurge: 1` instead, at least 10 pods would be available throughout",
+      "No more than 10 pods ever exist at once",
+      "Not counting pods that are still shutting down, at most 13 pods exist at any moment"
+    ],
+    "answer": [
+      0,
+      2,
+      4
+    ],
+    "explanation": "`maxUnavailable` is how far availability may drop below the wanted count: 10 − 2 = 8. `maxSurge` is how many extra pods may exist: 10 + 3 = 13. Pods that are still shutting down are not counted in that limit."
+  },
+  {
+    "id": 10,
+    "kind": "multi",
+    "difficulty": 1,
+    "text": "One container image is to run unchanged in staging and in production. Which of these should be supplied from outside the image when it starts, not built into it?",
+    "options": [
+      "Passwords and API keys",
+      "The language runtime",
+      "Whether to call the payment provider's test endpoint or its live one",
+      "The database address",
+      "The application's compiled code"
+    ],
+    "answer": [
+      0,
+      2,
+      3
+    ],
+    "explanation": "Whatever differs between environments, and anything secret, is configuration and is passed in at start. The code and its runtime are the same everywhere and are what the image is for."
+  },
+  {
+    "id": 11,
+    "kind": "multi",
+    "difficulty": 1,
+    "text": "A team moves from running PostgreSQL on its own VMs to a managed database service. Which jobs does the provider now do?",
+    "options": [
+      "Replacing failed hardware",
+      "Patching the operating system of the database hosts",
+      "Deciding which employees may read customer data",
+      "Rewriting slow queries",
+      "Designing the tables and indexes",
+      "Taking the scheduled backups"
+    ],
+    "answer": [
+      0,
+      1,
+      5
+    ],
+    "explanation": "A managed service takes over running the database: hosts, patches, hardware, backups. What is stored, how it is queried and who may see it stay with the customer."
+  }
+]

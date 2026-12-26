@@ -1,0 +1,72 @@
+[
+  {
+    "id": 1,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is the difference between ACID and BASE, and what kind of system fits each?",
+    "explanation": "ACID means atomicity, consistency, isolation and durability: a transaction either completes fully or not at all, keeps the rules of the data, does not see half-finished work of others and survives a crash. BASE stands for basically available, soft state and eventually consistent: the system stays up and answers even during failures, but different copies may disagree for a short time before they converge. ACID is what you want for money, stock and bookings, where a wrong value even for a second causes real harm. BASE fits large distributed systems where availability matters more than exact freshness, like a like counter or a news feed. The trade-off is that BASE systems push the work of handling stale or conflicting data into the application."
+  },
+  {
+    "id": 2,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "How do you represent a many-to-many relationship in a relational database?",
+    "explanation": "A many-to-many relationship cannot be stored with a single foreign key, so you add a third table, often called a junction or bridge table. For students and courses, an enrolments table holds student_id and course_id, each a foreign key to its own table, and the pair together forms the primary key so the same enrolment cannot be added twice. The junction table is also the natural place for facts about the relationship itself, such as the enrolment date or the grade. Storing a list of course IDs inside the students table instead would break first normal form."
+  },
+  {
+    "id": 3,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is a partial or filtered index, and when is it a better choice than a normal index?",
+    "explanation": "A partial index stores entries only for the rows that match a condition given when the index is created, for example only the orders whose status is pending. It is useful when queries almost always look at a small, well-defined subset of a large table. Because it covers fewer rows, it is smaller, fits better in memory and costs less to maintain on every insert and update. A classic use is enforcing uniqueness on a subset, such as one active subscription per user while old cancelled rows may repeat. The catch is that the query's WHERE clause must clearly imply the index condition, otherwise the optimiser cannot use it."
+  },
+  {
+    "id": 4,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "A query on an orders table takes two seconds. Would you first add an index or put a cache in front of it, and why?",
+    "explanation": "I would first look at the query plan, and if it scans the whole table, add the right index, because that fixes the cause. An index can turn a two-second full scan into a few milliseconds for every caller, keeps results always fresh, and adds no new system to run. Its costs are some extra disk space and slightly slower inserts and updates, since the index must also be maintained. A cache only hides the slow query: the first request and every miss after expiry still take two seconds, and you now have to handle stale data. I add a cache when the query is already efficient but is repeated so often that even a fast query puts too much load on the database."
+  },
+  {
+    "id": 5,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "A user updates their profile, refreshes the page, and sees the old data. Why can this happen with read replicas, and how would you fix it?",
+    "explanation": "The write goes to the primary database, but the next read may go to a replica that has not yet received the change because replication is asynchronous and lags behind slightly. The user then sees their own update disappear, which breaks read-your-writes consistency. One fix is to send a user's reads to the primary for a short time, such as ten seconds, after they write. Another is to remember the position of the user's last write and read only from a replica that has caught up to it. For screens where it matters, such as one's own profile or account balance, you can simply always read from the primary."
+  },
+  {
+    "id": 6,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is sharding, and what makes a good shard key?",
+    "explanation": "Sharding splits one large table across several database servers, so that each server, or shard, holds only a subset of the rows, chosen by a shard key such as customer_id. It lets a system grow beyond what a single machine can store or write. A good shard key spreads data and traffic evenly and keeps the rows that are usually queried together on the same shard. A poor key, such as the order date, can send all new writes to one hot shard, and queries or joins that span many shards become slow and complicated, so sharding is usually a last step after indexing, caching and replication."
+  },
+  {
+    "id": 7,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "Under heavy traffic your API starts timing out with errors saying it could not get a database connection from the pool, yet the database itself is not busy. What would you look for?",
+    "explanation": "If the database is idle but the pool is empty, connections are being held without doing database work. A common cause is code that opens a transaction, then calls a slow external API or does heavy processing before committing, so the connection sits idle inside the transaction. Other causes are connections not returned because of a missing close in an error path, and long-running queries that hold connections for seconds. I would check the pool metrics for time spent waiting and time held, and look in the database for sessions that are idle in transaction. The fix is to keep transactions short, never make network calls while holding a connection, and always return connections in a finally block or a context manager. Simply making the pool bigger usually just moves the problem."
+  },
+  {
+    "id": 8,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "In a replicated data store with N copies, what does the rule R plus W greater than N mean?",
+    "explanation": "W is the number of replicas that must confirm a write and R is the number of replicas a read asks. If R plus W is greater than N, every read set overlaps every write set in at least one replica, so a read is guaranteed to see the latest acknowledged write, assuming versions are used to pick the newest value. A common setting is N equal to 3 with W equal to 2 and R equal to 2, which also tolerates one replica being down. Choosing W equal to 1 makes writes fast but reads must then ask all replicas, while R equal to 1 makes reads fast but writes slower. It is a trade-off between latency, availability and consistency."
+  },
+  {
+    "id": 9,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "The disk on your PostgreSQL server is almost full, but the tables have not grown. The pg_wal folder is huge. What would you check?",
+    "explanation": "The server keeps write-ahead log files until nothing needs them any more, and the most common reason they pile up is a replication slot whose consumer has stopped, such as a replica that was shut down or a change-data-capture tool that crashed. A slot promises to keep all WAL from the point its consumer last confirmed, so the files grow without limit until the disk fills and the primary itself stops. I would look at pg_replication_slots for slots that are inactive or far behind, then either restart the consumer or drop the slot if it is abandoned. Other causes are a failing archive_command, which leaves files waiting to be archived, or a very large wal_keep_size setting. To stop it happening again I would set max_slot_wal_keep_size and alert on slot lag and disk use."
+  },
+  {
+    "id": 10,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "A user edits their bio and the page still shows the old bio right after saving, because reads go to a replica. Explain why to a junior and how to fix it.",
+    "explanation": "The write went to the primary database, but the page reloaded from a read replica that copies changes asynchronously, often a few milliseconds and sometimes seconds behind. So for a short window the replica still had the old row, which is called replication lag. What the user expects is called read-your-writes consistency: you should always see your own changes. A common fix is to send a user's reads to the primary for a short time after they write, say 10 seconds, using a flag in their session. Another is to remember the position of the last write and only read from a replica that has caught up to it. Other users can still read from replicas, because seeing the change a second late does not bother them."
+  }
+]

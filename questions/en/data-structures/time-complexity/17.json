@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "This quicksort uses the last element of each part as its pivot. How does its running time grow when it sorts a list of n equal values, such as n sevens?\n```python\ndef quicksort(xs, lo, hi):\n    if lo >= hi:\n        return\n    pivot, k = xs[hi], lo\n    for i in range(lo, hi):\n        if xs[i] < pivot:\n            xs[i], xs[k] = xs[k], xs[i]\n            k += 1\n    xs[k], xs[hi] = xs[hi], xs[k]\n    quicksort(xs, lo, k - 1)\n    quicksort(xs, k + 1, hi)\n```",
+    "options": [
+      "$\\Theta(n)$",
+      "$\\Theta(n^2)$",
+      "$\\Theta(n \\log n)$",
+      "$\\Theta(\\log n)$"
+    ],
+    "answer": 1,
+    "explanation": "No value is smaller than the pivot, so `k` stays at `lo` and the split is as uneven as possible: an empty part and a part with one element fewer. The loops then do $(n-1) + (n-2) + \\dots + 1$ comparisons."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Which pair of functions has the same order of growth, each being $\\Theta$ of the other?",
+    "options": [
+      "$n^3$ and $3^n$",
+      "$2^{3n}$ and $2^n$",
+      "$(n+1)!$ and $n!$",
+      "$(2n)^3$ and $n^3$"
+    ],
+    "answer": 3,
+    "explanation": "$(2n)^3 = 8n^3$, a constant multiple of $n^3$. But $2^{3n} = 8^n$, and $(n+1)!$ is $n + 1$ times $n!$: those ratios grow without limit, as does $3^n / n^3$."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "For n = 1,000,000, roughly how large are $\\log_2 n$ and $\\sqrt{n}$?",
+    "options": [
+      "About 1,000 and 20",
+      "About 20 and 500,000",
+      "About 20 and 1,000",
+      "About 6 and 1,000"
+    ],
+    "answer": 2,
+    "explanation": "$2^{20}$ is a little over a million, so $\\log_2 n$ is about 20, and $1000^2$ is a million, so $\\sqrt{n} = 1000$. The logarithm is by far the smaller."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "The dictionary starts empty. How many times is the assignment to `memo[n]` carried out during the call `ways(30)`?\n```python\nmemo = {}\n\ndef ways(n):\n    if n <= 1:\n        return 1\n    if n not in memo:\n        memo[n] = ways(n - 1) + ways(n - 2)\n    return memo[n]\n\nways(30)\n```",
+    "options": [
+      "1,346,269",
+      "59",
+      "30",
+      "29"
+    ],
+    "answer": 3,
+    "explanation": "Each n from 2 to 30 is stored exactly once, which is 29 assignments. Any later request for the same n is answered from the dictionary without recomputing."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "For which `key` does `probes(xs, key)` return 1, the best case of this binary search?\n```python\ndef probes(xs, key):\n    lo, hi, count = 0, len(xs) - 1, 0\n    while lo <= hi:\n        count += 1\n        mid = (lo + hi) // 2\n        if xs[mid] == key:\n            break\n        if xs[mid] < key:\n            lo = mid + 1\n        else:\n            hi = mid - 1\n    return count\n\nxs = list(range(1, 1024))        # 1, 2, ..., 1023\n```",
+    "options": [
+      "512",
+      "1",
+      "511",
+      "1023"
+    ],
+    "answer": 0,
+    "explanation": "The first probe is at index (0 + 1022) // 2 = 511, and the value stored there is 512. Only that key is found on the first probe."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "One search program examines $n^{\\log_2 n}$ states and a brute-force one examines $2^n$. For large inputs, how do the two counts compare?",
+    "options": [
+      "$n^{\\log_2 n}$ is far larger, because its exponent keeps growing while the base of $2^n$ stays fixed at 2",
+      "$n^{\\log_2 n}$ is far larger, because it grows faster than every polynomial",
+      "$2^n$ is far larger, because $n^{\\log_2 n} = 2^{(\\log_2 n)^2}$ and $(\\log_2 n)^2$ grows more slowly than n",
+      "They stay within a constant factor of each other: both are $\\Theta(2^n)$"
+    ],
+    "answer": 2,
+    "explanation": "Writing both as powers of 2 gives exponents $(\\log_2 n)^2$ and n. A squared logarithm is far smaller than n for large n, so $2^n$ wins, even though $n^{\\log_2 n}$ does outgrow every polynomial."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A recurrence has $T(1) = 1$ and $T(n) = 3T(n/2) + n$ for n = 2, 4, 8, .... What is $T(8)$?",
+    "options": [
+      "27",
+      "57",
+      "65",
+      "35"
+    ],
+    "answer": 2,
+    "explanation": "$T(2) = 3 \\times 1 + 2 = 5$, $T(4) = 3 \\times 5 + 4 = 19$ and $T(8) = 3 \\times 19 + 8 = 65$."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Four programs need $n^2$, $2^n$, $100n$ and $n \\log_2 n$ steps. For n = 10, which of them needs the most steps?",
+    "options": [
+      "The one needing $2^n$ steps",
+      "The one needing $n^2$ steps",
+      "The one needing $n \\log_2 n$ steps",
+      "The one needing $100n$ steps"
+    ],
+    "answer": 0,
+    "explanation": "At n = 10 the counts are $2^{10} = 1024$, 100 x 10 = 1000, $10^2 = 100$ and about 33. The exponential is already ahead, though only just."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "`count_paths(n)` makes about $2^n$ calls in all. How much memory does its call stack need at its deepest point?\n```python\ndef count_paths(depth):\n    if depth == 0:\n        return 1\n    left = count_paths(depth - 1)\n    right = count_paths(depth - 1)\n    return left + right\n```",
+    "options": [
+      "$\\Theta(2^n)$",
+      "$\\Theta(n)$",
+      "$\\Theta(1)$",
+      "$\\Theta(\\log n)$"
+    ],
+    "answer": 1,
+    "explanation": "The left call has returned completely before the right call starts, so the stack only ever holds one chain of calls from depth n down to 0: n + 1 frames."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Yuki's divide-and-conquer routine recurses on both halves of its input and then needs only about $\\sqrt{n}$ steps to combine them: $T(n) = 2T(n/2) + \\sqrt{n}$. What is its running time?",
+    "options": [
+      "$\\Theta(n \\log n)$",
+      "$\\Theta(n)$",
+      "$\\Theta(\\sqrt{n} \\log n)$",
+      "$\\Theta(\\sqrt{n})$"
+    ],
+    "answer": 1,
+    "explanation": "$n^{\\log_2 2} = n$ grows faster than $\\sqrt{n}$, so the leaves dominate: there are n of them, and the work above them adds up to less than that."
+  }
+]

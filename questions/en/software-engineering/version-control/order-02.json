@@ -1,0 +1,125 @@
+[
+  {
+    "id": 1,
+    "kind": "order",
+    "difficulty": 1,
+    "text": "Put these four places in the order a change passes through them on its way from a developer's editor to teammates, first to last.",
+    "options": [
+      "Working directory",
+      "Staging area (index)",
+      "Local repository",
+      "Remote repository"
+    ],
+    "explanation": "An edit starts in the working directory, `git add` copies it to the staging area, `git commit` records it in the local repository, and `git push` sends it to the remote."
+  },
+  {
+    "id": 2,
+    "kind": "order",
+    "difficulty": 3,
+    "text": "Git runs client-side hooks at fixed points. For one `git commit` followed by one `git push`, put the hooks in the order they run, first to last.",
+    "options": [
+      "`pre-commit`",
+      "`prepare-commit-msg`",
+      "`commit-msg`",
+      "`post-commit`",
+      "`pre-push`"
+    ],
+    "explanation": "`pre-commit` runs before a message is even requested, `prepare-commit-msg` before the editor opens, `commit-msg` once the message is written, `post-commit` after the commit exists, and `pre-push` when the push starts."
+  },
+  {
+    "id": 3,
+    "kind": "order",
+    "difficulty": 2,
+    "text": "An API key was committed and pushed to a shared repository an hour ago. Put the response in order, first to last.",
+    "options": [
+      "Revoke the key at the provider and issue a new one",
+      "Rewrite the repository's history to remove the key from every commit",
+      "Force-push the rewritten history",
+      "Ask every teammate to make a fresh clone"
+    ],
+    "explanation": "The pushed key must be treated as stolen, so revoking it comes before any clean-up. History is then rewritten locally and force-pushed, and teammates re-clone so that old copies are not pushed back."
+  },
+  {
+    "id": 4,
+    "kind": "order",
+    "difficulty": 2,
+    "text": "Halfway through uncommitted work on `feature/report`, Farid must fix an urgent bug on `main`. Put his steps in order, first to last.",
+    "options": [
+      "`git stash`",
+      "`git switch main`",
+      "Make and commit the urgent fix",
+      "`git switch feature/report`",
+      "`git stash pop`"
+    ],
+    "explanation": "Stashing sets the unfinished work aside so he can switch branches cleanly. After the fix he returns to his branch and pops the stash to restore the work there."
+  },
+  {
+    "id": 5,
+    "kind": "order",
+    "difficulty": 2,
+    "text": "A test passes at tag `v1.4` and fails at the current commit. Put the steps of finding the faulty commit with `git bisect` in order, first to last.",
+    "options": [
+      "Run `git bisect start`",
+      "Mark the current commit bad and `v1.4` good",
+      "Test each commit Git checks out and mark it good or bad",
+      "Git reports the first bad commit",
+      "Run `git bisect reset` to return to the original branch"
+    ],
+    "explanation": "A session is started and given one bad and one good commit. Git then halves the range with each answer until one commit remains, and the reset ends the session."
+  },
+  {
+    "id": 6,
+    "kind": "order",
+    "difficulty": 2,
+    "text": "Release 1.2.0 is to be marked on the newest commit of the remote `main`. Put the commands in order, first to last.",
+    "options": [
+      "`git switch main`",
+      "`git pull`",
+      "`git tag -a v1.2.0 -m \"Release 1.2.0\"`",
+      "`git push origin v1.2.0`"
+    ],
+    "explanation": "She moves to `main` and pulls so that the local branch is at the remote's newest commit, creates the annotated tag there, and pushes the tag, since tags are not pushed by default."
+  },
+  {
+    "id": 7,
+    "kind": "order",
+    "difficulty": 1,
+    "text": "A bad commit `9f2c1ab` has already been pushed to the shared `main` branch. Starting from another branch, put the commands that undo it safely in order, first to last.",
+    "options": [
+      "`git switch main`",
+      "`git pull`",
+      "`git revert 9f2c1ab`",
+      "`git push origin main`"
+    ],
+    "explanation": "After moving to `main` and bringing it up to date, `git revert` adds a new commit that cancels the bad one without rewriting shared history, and the push publishes it."
+  },
+  {
+    "id": 8,
+    "kind": "order",
+    "difficulty": 3,
+    "text": "Yuki's branch `feature/export` is already on the remote and has fallen behind `main`. She brings it up to date by rebasing, and one conflict appears on the way. Put her steps in order, first to last.",
+    "options": [
+      "`git fetch origin`",
+      "`git rebase origin/main`",
+      "Fix the conflicting file and run `git add` on it",
+      "`git rebase --continue`",
+      "`git push --force-with-lease`"
+    ],
+    "explanation": "She fetches so that `origin/main` is current, starts the rebase, resolves and stages the conflict, lets the rebase continue, and force-pushes because the rebased commits have new IDs."
+  },
+  {
+    "id": 9,
+    "kind": "order",
+    "difficulty": 3,
+    "text": "A team following Git Flow prepares release 1.5. Put the steps in order, first to last.",
+    "options": [
+      "Create `release/1.5` from `develop`",
+      "Commit last-minute fixes on `release/1.5`",
+      "Merge `release/1.5` into `main`",
+      "Tag the merge commit on `main` as `v1.5`",
+      "Merge `release/1.5` back into `develop`",
+      "Delete `release/1.5`"
+    ],
+    "explanation": "The release branch is cut from `develop` and stabilised. Finishing it merges it into `main`, tags that commit, merges the release fixes back into `develop`, and then removes the branch."
+  }
+]

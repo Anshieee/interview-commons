@@ -1,0 +1,128 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "What does this print?\n```python\na = [3, 8, 8, 8, 15, 22]\nlo, hi = 0, len(a) - 1\nwhile lo < hi:\n    mid = (lo + hi + 1) // 2\n    if a[mid] <= 8:\n        lo = mid\n    else:\n        hi = mid - 1\nprint(lo)\n```",
+    "options": [
+      "3",
+      "4",
+      "1",
+      "2"
+    ],
+    "answer": 0,
+    "explanation": "The loop keeps the last position whose value is at most 8. mid = 3 holds 8, so lo becomes 3; mid = 4 holds 15, so hi becomes 3 and the loop ends with lo = 3, the last copy of 8. The midpoint is rounded up so that `lo = mid` always makes progress."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A binary search (lo and hi inclusive, midpoint rounded down) looks for 50, which is absent from [7, 14, 21, 28, 35, 42, 49, 56, 63, 70]. Which values does it compare 50 with before giving up?",
+    "options": [
+      "35, 56, 49",
+      "35, 56, 42, 49",
+      "35, 63, 49",
+      "42, 56, 49"
+    ],
+    "answer": 1,
+    "explanation": "The midpoints are index 4 (35), then index 7 (56), then index 5 (42), then index 6 (49). After that lo passes hi and the search stops."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Hana needs to look up one value, once, in an unsorted list of 1,000,000 numbers. Which approach does the least work?",
+    "options": [
+      "Sort it with merge sort, then use binary search",
+      "Sort it with insertion sort, then use binary search",
+      "Scan the list from start to end",
+      "Insert every number into a balanced search tree, then search the tree"
+    ],
+    "answer": 2,
+    "explanation": "A single scan costs at most 1,000,000 comparisons, $O(n)$. Any of the other plans spends at least $O(n \\log n)$ work organising the data before the fast search can begin, which only pays off when there are many lookups."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A list holds 99 different items, and a linear search is asked for one of them, each being equally likely. How many comparisons does it make on average?",
+    "options": [
+      "99",
+      "50",
+      "7",
+      "49.5"
+    ],
+    "answer": 1,
+    "explanation": "Finding the item in position k costs k comparisons, so the average is (1 + 2 + ... + 99) / 99 = (99 + 1) / 2 = 50."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A lower-bound search returns the first index whose value is greater than or equal to the target. What does it return for the target 80 in [11, 22, 33, 44, 55, 66]?",
+    "options": [
+      "0",
+      "5",
+      "6",
+      "-1"
+    ],
+    "answer": 2,
+    "explanation": "No element is 80 or more, so the answer is one past the last index: the length of the array, 6. That is also where 80 would be inserted."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Binary search is run on a sorted singly linked list of n nodes. To reach each midpoint it walks forward node by node from the start of the current range. How does the total work grow?",
+    "options": [
+      "$O(\\log n)$ comparisons, but $O(n^2)$ node visits",
+      "$O(n)$ comparisons and $O(n \\log n)$ node visits",
+      "$O(\\log n)$ comparisons and $O(\\log n)$ node visits",
+      "$O(\\log n)$ comparisons, but $O(n)$ node visits"
+    ],
+    "answer": 3,
+    "explanation": "The range still halves each time, so there are about $\\log_2 n$ comparisons. The walks cover about n/2, then n/4, then n/8 nodes, which sum to less than n, so the list is no faster to search than by a plain linear scan."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "By mistake, a binary search (inclusive bounds, midpoint rounded down, returning -1 when the range becomes empty) is run on the unsorted array [15, 8, 23, 4, 42, 16, 30] to look for 8. What does it return?",
+    "options": [
+      "1",
+      "3",
+      "5",
+      "-1"
+    ],
+    "answer": 3,
+    "explanation": "It probes index 3 (4, smaller than 8) and moves right, then index 5 (16) and index 4 (42), both too big, and the range becomes empty. The 8 at index 1 was thrown away at the first step, which is why binary search needs sorted data."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this print?\n```python\nfrom bisect import bisect_left, bisect_right\n\na = [3, 7, 7, 7, 12, 12, 19, 24]\nprint(bisect_right(a, 7) - bisect_left(a, 7), bisect_left(a, 13))\n```",
+    "options": [
+      "2 6",
+      "4 6",
+      "3 5",
+      "3 6"
+    ],
+    "answer": 3,
+    "explanation": "`bisect_left(a, 7)` is 1 and `bisect_right(a, 7)` is 4, so their difference, 3, is the number of 7s. The value 13 is absent and would be inserted before 19, at index 6."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A sorted array holds 7 distinct values and each is equally likely to be the target. What is the average number of probes binary search makes in a successful search?",
+    "options": [
+      "17/7, about 2.43",
+      "2",
+      "4",
+      "3"
+    ],
+    "answer": 0,
+    "explanation": "The middle value takes 1 probe, two values take 2 probes and four values take 3 probes. The average is $(1 + 2 \\times 2 + 4 \\times 3) / 7 = 17/7$."
+  }
+]

@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this print?\n```python\nsingle = (5)\npair = 5, 6\none_item = (5,)\nkind = type(single).__name__\nprint(kind, len(pair), one_item * 2)\n```",
+    "options": [
+      "`tuple 2 (10,)`",
+      "`int 2 (5, 5)`",
+      "`int 2 (10,)`",
+      "`tuple 2 (5, 5)`"
+    ],
+    "answer": 1,
+    "explanation": "It is the comma that makes a tuple, not the brackets: `(5)` is just the integer 5, while `5, 6` and `(5,)` are tuples. Multiplying a tuple by 2 repeats its items, giving `(5, 5)`."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this program print?\n```python\nvalues = [0, \"\", \"0\", [], [0], None, \" \", 0.0]\ntruthy = []\nfor v in values:\n    if v:\n        truthy.append(v)\nprint(len(truthy), truthy)\n```",
+    "options": [
+      "`4 ['0', [], [0], ' ']`",
+      "`1 [[0]]`",
+      "`2 ['0', [0]]`",
+      "`3 ['0', [0], ' ']`"
+    ],
+    "answer": 3,
+    "explanation": "Zero, `None` and empty strings or containers are falsy. A string holding the character 0 or a space is not empty, and a list holding one item is not empty, whatever the item is, so those three are kept."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "What does this print?\n```python\nx = 10\nsquares = [x * x for x in range(4)]\nodd_ones = [v for v in squares if v % 2]\ntotal = sum(odd_ones)\nprint(x, squares, total)\n```",
+    "options": [
+      "`10 [0, 1, 4, 9] 4`",
+      "`3 [0, 1, 4, 9] 14`",
+      "`10 [0, 1, 4, 9] 10`",
+      "`3 [0, 1, 4, 9] 10`"
+    ],
+    "answer": 2,
+    "explanation": "A comprehension has its own scope, so its loop variable `x` does not change the outer `x`, which stays 10. `v % 2` is truthy for odd values only, so the sum is `1 + 9 = 10`."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "What is the output of this program?\n```python\nrow = [0] * 3\ntable = [row] * 2\ntable[0][1] = 5\ntable[1] = [8, 8, 8]\nrow[2] = 4\nprint(table)\n```",
+    "options": [
+      "`[[0, 5, 4], [8, 8, 4]]`",
+      "`[[0, 5, 4], [0, 5, 4]]`",
+      "`[[0, 5, 0], [8, 8, 8]]`",
+      "`[[0, 5, 4], [8, 8, 8]]`"
+    ],
+    "answer": 3,
+    "explanation": "`[row] * 2` holds the same list twice. `table[0][1] = 5` changes that shared list, then `table[1]` is rebound to a separate list of 8s. `table[0]` is still `row`, so `row[2] = 4` shows in it but not in the new list."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this print?\n```python\ntools = [\"git\", \"Bash\", \"awk\", \"Vim\"]\nplain = sorted(tools)\nfolded = sorted(tools, key=str.lower)\nends_plain = plain[0] + \" \" + plain[-1]\nprint(ends_plain, folded[0], folded[-1])\n```",
+    "options": [
+      "`Bash git awk Vim`",
+      "`awk git Bash Vim`",
+      "`Bash Vim awk Vim`",
+      "`awk Vim awk Vim`"
+    ],
+    "answer": 0,
+    "explanation": "By default strings sort by code point, where capital letters come before all small letters: `Bash`, `Vim`, `awk`, `git`. With `key=str.lower` the comparison ignores case: `awk`, `Bash`, `git`, `Vim`."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "What is the output of this program?\n```python\nnums = [2, 0, 1]\ni = 0\ni, nums[i] = nums[i], 9\ntotal = sum(nums)\nprint(i, nums, total)\n```",
+    "options": [
+      "`2 [2, 0, 9] 11`",
+      "It raises `IndexError`",
+      "`2 [9, 0, 1] 10`",
+      "`9 [2, 0, 1] 3`"
+    ],
+    "answer": 0,
+    "explanation": "The right-hand side is evaluated first, giving `(2, 9)`. The targets are then assigned from left to right: `i` becomes 2, and only after that is `nums[i]` assigned, so the 9 goes to `nums[2]` and the sum is 11."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What is printed when this code runs?\n```python\ngrid = [[1, 2, 3], [4, 5, 6]]\nflat = [cell for row in grid for cell in row]\nturned = [[row[i] for row in grid] for i in range(3)]\nmiddle = turned[1]\nprint(flat[3], middle, len(turned))\n```",
+    "options": [
+      "`4 [4, 5, 6] 2`",
+      "`4 [2, 5] 3`",
+      "`3 [2, 5] 3`",
+      "`4 [2, 5] 2`"
+    ],
+    "answer": 1,
+    "explanation": "`flat` is `[1, 2, 3, 4, 5, 6]`, so `flat[3]` is 4. `turned` takes column `i` from every row for `i` = 0, 1, 2, giving `[[1, 4], [2, 5], [3, 6]]`: three lists, and the one at position 1 is `[2, 5]`."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What is the output of this program?\n```python\nmoves = [(\"north\", (0, 1)), (\"east\", (1, 0)), (\"north\", (0, 1))]\nx = y = 0\nfor name, (dx, dy) in moves:\n    x += dx\n    y += dy\nprint((x, y), name)\n```",
+    "options": [
+      "`(0, 0) north`",
+      "`(1, 2) north`",
+      "`(1, 2) east`",
+      "`(2, 1) north`"
+    ],
+    "answer": 1,
+    "explanation": "The loop target unpacks each item into a name and a nested pair. `x` gains 1 once (east) and `y` gains 1 twice (the two north moves), giving `(1, 2)`. After the loop `name` still holds the last value, `north`."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "What does this program print?\n```python\nmarks = [35, 82, 49, 50, 91]\nlabels = [\"P\" if m >= 50 else \"F\" for m in marks]\nabove = [m for m in marks if m > 50]\nsummary = \"\".join(labels)\nprint(summary, above)\n```",
+    "options": [
+      "`FPFFP [82, 91]`",
+      "`PPP [82, 91]`",
+      "`FPFPP [82, 91]`",
+      "`FPFPP [82, 50, 91]`"
+    ],
+    "answer": 2,
+    "explanation": "An `if ... else` before `for` chooses a value for every item, so there are five labels: 50 passes because the test is `>=`. An `if` after `for` filters, and `m > 50` leaves out 50 itself."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "What does this program print?\n```python\na = [1, 2]\nb = [1, 2]\nc = a\nequal = a == b\nsame = a is b\nprint(equal, same, a is c, b is not c)\n```",
+    "options": [
+      "`True False True True`",
+      "`True False True False`",
+      "`False False True True`",
+      "`True True True False`"
+    ],
+    "answer": 0,
+    "explanation": "`==` compares contents, so two lists with the same items are equal. `is` asks whether two names refer to the very same object: `a` and `b` were built separately, while `c` is another name for `a`."
+  }
+]

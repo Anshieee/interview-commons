@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "In table `rooms(no, floor, beds)` no column holds NULL. Which query returns every room except the rooms that are on floor 1 and also have exactly 1 bed?",
+    "options": [
+      "`SELECT no FROM rooms WHERE NOT floor = 1 AND beds = 1`",
+      "`SELECT no FROM rooms WHERE floor <> 1`",
+      "`SELECT no FROM rooms WHERE floor <> 1 AND beds <> 1`",
+      "`SELECT no FROM rooms WHERE floor <> 1 OR beds <> 1`"
+    ],
+    "answer": 3,
+    "explanation": "The rooms to leave out satisfy `floor = 1 AND beds = 1`, and the opposite of that is `floor <> 1 OR beds <> 1`. With `AND`, or with the floor test alone, a room on floor 1 with 2 beds is wrongly dropped, and `NOT floor = 1 AND beds = 1` negates only the first test."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Table `visits(id, patient_id, clinic)` has one row per visit, so a clinic is named in many rows. Which query gives a list in which each clinic appears one time only?",
+    "options": [
+      "`SELECT DISTINCT clinic, patient_id FROM visits`",
+      "`SELECT DISTINCT clinic FROM visits`",
+      "`SELECT COUNT(DISTINCT clinic) FROM visits`",
+      "`SELECT clinic FROM visits`"
+    ],
+    "answer": 1,
+    "explanation": "`DISTINCT` removes repeated rows from the result, leaving each clinic once. Adding `patient_id` makes the rows differ by patient, so a clinic repeats, and `COUNT(DISTINCT clinic)` gives a number, not a list."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Table `runners(name, club, secs)` stores each runner's finishing time in seconds. Which query lists the runners club by club, in alphabetical order of club, with the fastest runner of each club first?",
+    "options": [
+      "`SELECT name FROM runners ORDER BY club, secs DESC`",
+      "`SELECT name FROM runners ORDER BY club, secs`",
+      "`SELECT name FROM runners ORDER BY club DESC, secs`",
+      "`SELECT name FROM runners ORDER BY secs, club`"
+    ],
+    "answer": 1,
+    "explanation": "The first sort key is the club, and `secs` only orders the runners inside a club; ascending order puts the lowest time, the fastest runner, first. Swapping the keys sorts the whole table by time, and `DESC` on either key reverses that part."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Table `books(id, title, genre, pages)`. Which query returns the titles of the books of more than 300 pages whose genre is 'poetry' or 'drama'?",
+    "options": [
+      "`SELECT title FROM books WHERE genre = 'poetry' OR genre = 'drama' AND pages > 300`",
+      "`SELECT title FROM books WHERE (genre = 'poetry' OR pages > 300) AND genre = 'drama'`",
+      "`SELECT title FROM books WHERE genre IN ('poetry', 'drama') AND pages > 300`",
+      "`SELECT title FROM books WHERE genre = 'poetry' AND genre = 'drama' AND pages > 300`"
+    ],
+    "answer": 2,
+    "explanation": "`AND` binds tighter than `OR`, so without brackets the page test applies to drama only and every poetry book gets through; `IN` keeps the two genres together. A genre cannot be 'poetry' and 'drama' at once, so that version returns nothing."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Table `events(id, held_on)` stores each date as text in the form 'YYYY-MM-DD'. Which query returns every event held in March 2021, from the first day of the month to the last?",
+    "options": [
+      "`SELECT id FROM events WHERE held_on > '2021-03-01' AND held_on < '2021-03-31'`",
+      "`SELECT id FROM events WHERE held_on LIKE '%-03-%'`",
+      "`SELECT id FROM events WHERE held_on >= '2021-03-01' AND held_on < '2021-04-01'`",
+      "`SELECT id FROM events WHERE held_on BETWEEN '2021-03-01' AND '2021-03-30'`"
+    ],
+    "answer": 2,
+    "explanation": "Dates written as YYYY-MM-DD sort in date order as text, so the month is everything from '2021-03-01' up to but not including '2021-04-01'. Stopping at '2021-03-30' loses the 31st, the two strict comparisons lose the first and the last day, and the `LIKE` pattern also matches March of other years."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Table `staff(id, name, manager_id)` has one row per employee; `manager_id` is NULL for an employee who reports to nobody. Which query lists the names of the employees who report to nobody?",
+    "options": [
+      "`SELECT name FROM staff WHERE manager_id IS NULL`",
+      "`SELECT name FROM staff WHERE manager_id = 0`",
+      "`SELECT name FROM staff WHERE manager_id = NULL`",
+      "`SELECT name FROM staff WHERE manager_id IN (NULL)`"
+    ],
+    "answer": 0,
+    "explanation": "A comparison with NULL is never true, so `= NULL` and `IN (NULL)` return no rows; `IS NULL` is the test for a missing value. A missing manager is stored as NULL, not as 0."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Table `stock(item, qty, state)`. Which single statement sets `state` to 'out' on every row whose `qty` is 0 and to 'ok' on every other row?",
+    "options": [
+      "`UPDATE stock SET state = 'out' WHERE qty = 0`",
+      "`UPDATE stock SET state = CASE WHEN qty = 0 THEN 'out' ELSE 'ok' END`",
+      "`UPDATE stock SET state = CASE WHEN qty > 0 THEN 'out' ELSE 'ok' END`",
+      "`UPDATE stock SET state = CASE WHEN qty = 0 THEN 'out' END`"
+    ],
+    "answer": 1,
+    "explanation": "An `UPDATE` without `WHERE` touches every row, and the `CASE` chooses the value for each one. Updating only `WHERE qty = 0` leaves the other rows with their old state, and a `CASE` without `ELSE` sets them to NULL."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "In table `parcels(id, status)` the column `status` is NULL until a parcel is first scanned. Which query returns every parcel that is not marked 'lost', including the parcels that have not been scanned yet?",
+    "options": [
+      "`SELECT id FROM parcels WHERE status <> 'lost'`",
+      "`SELECT id FROM parcels WHERE status NOT IN ('lost', NULL)`",
+      "`SELECT id FROM parcels WHERE NOT (status = 'lost')`",
+      "`SELECT id FROM parcels WHERE status <> 'lost' OR status IS NULL`"
+    ],
+    "answer": 3,
+    "explanation": "For a row whose `status` is NULL, `status <> 'lost'` is unknown rather than true, so the row is dropped unless `OR status IS NULL` brings it back. `NOT (status = 'lost')` has the same gap, and a `NOT IN` list that contains NULL can never be true."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Table `plans(id, tier, fee)`. Which statement raises the fee by 10 percent on the plans of tier 'gold' and leaves every other plan as it is?",
+    "options": [
+      "`UPDATE plans SET fee = fee * 1.1 WHERE tier = 'gold'`",
+      "`UPDATE plans SET fee = fee * 1.1`",
+      "`UPDATE plans SET fee = fee + 10 WHERE tier = 'gold'`",
+      "`UPDATE plans SET fee = fee * 0.1 WHERE tier = 'gold'`"
+    ],
+    "answer": 0,
+    "explanation": "Multiplying by 1.1 adds 10 percent, and the `WHERE` clause limits the change to the gold plans. Without `WHERE` every plan changes, `fee + 10` adds 10 units, and `fee * 0.1` cuts the fee to a tenth."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Tables `spring_list(email)` and `autumn_list(email)` hold the people who signed up in each of two seasons. Which query returns the emails that are in the spring list but not in the autumn list?",
+    "options": [
+      "`SELECT email FROM spring_list INTERSECT SELECT email FROM autumn_list`",
+      "`SELECT email FROM autumn_list EXCEPT SELECT email FROM spring_list`",
+      "`SELECT email FROM spring_list EXCEPT SELECT email FROM autumn_list`",
+      "`SELECT email FROM spring_list UNION SELECT email FROM autumn_list`"
+    ],
+    "answer": 2,
+    "explanation": "`EXCEPT` returns the rows of the first query that are absent from the second, so spring must come first. The other way round gives the autumn-only emails, `INTERSECT` gives those in both lists and `UNION` gives everyone."
+  }
+]

@@ -1,0 +1,110 @@
+[
+  {
+    "id": 1,
+    "kind": "order",
+    "difficulty": 2,
+    "text": "A table of 300 million rows is in constant use. A new column `region` must end up NOT NULL without a long lock and without any insert failing on the way. Put the steps in order.",
+    "options": [
+      "Add `region` as a nullable column with no default",
+      "Release application code that fills `region` in every row it inserts or updates",
+      "Fill `region` in the old rows, a few thousand at a time",
+      "Check that no row is left with `region` NULL",
+      "Add the NOT NULL constraint"
+    ],
+    "explanation": "A nullable column can be added without rewriting the table or breaking the running code. New rows must be filled before the backfill, or NULLs would keep appearing behind it; the constraint goes on only when no NULL is left."
+  },
+  {
+    "id": 2,
+    "kind": "order",
+    "difficulty": 1,
+    "text": "Put the four actions for using an SQL cursor in the order they are carried out.",
+    "options": [
+      "`DECLARE` the cursor for a query",
+      "`OPEN` the cursor",
+      "`FETCH` rows from it one at a time",
+      "`CLOSE` the cursor"
+    ],
+    "explanation": "DECLARE ties a name to a query, OPEN runs it, FETCH reads the rows, and CLOSE releases the result."
+  },
+  {
+    "id": 3,
+    "kind": "order",
+    "difficulty": 2,
+    "text": "The plan of a query is a hash join of `orders` (5 million rows) with `regions` (200 rows), then a sort, then LIMIT 10. Put the work in the order it is done.",
+    "options": [
+      "Read `regions` and build a hash table on its join column",
+      "Read `orders` and look each row up in the hash table",
+      "Sort the joined rows",
+      "Return the first 10 rows of the sorted result"
+    ],
+    "explanation": "A hash join builds its table from the smaller input and then probes it with the rows of the larger one. The sort needs all the joined rows before it can give the first 10."
+  },
+  {
+    "id": 4,
+    "kind": "order",
+    "difficulty": 3,
+    "text": "Four table designs are described below. Put them in order of the highest normal form each one satisfies, lowest first.",
+    "options": [
+      "`trips (trip_id, stops)` with key `trip_id`, where `stops` holds a comma-separated list of stop names",
+      "`enrolments (student_id, course_id, course_title)` with key (`student_id`, `course_id`), where `course_title` depends on `course_id` alone",
+      "`staff (staff_id, dept_id, dept_name)` with key `staff_id`, where `dept_name` depends on `dept_id`",
+      "`depts (dept_id, dept_name)` with key `dept_id` and no other dependency"
+    ],
+    "explanation": "The list in one cell breaks 1NF. `course_title` depends on part of the key, so that table is in 1NF but not 2NF. `dept_name` depends on a non-key column, so `staff` is in 2NF but not 3NF. `depts` has only its key as a determinant and is in BCNF."
+  },
+  {
+    "id": 5,
+    "kind": "order",
+    "difficulty": 3,
+    "text": "The functional dependencies of R(A, B, C, D, E) are A → C, C → E, AE → B and B → D. The closure of {A} is built by adding one attribute as soon as a dependency allows it. Put the four attributes in the order they are added.",
+    "options": [
+      "C",
+      "E",
+      "B",
+      "D"
+    ],
+    "explanation": "From {A} only A → C applies, giving C. Then C → E gives E, then A and E together give B, and B → D gives D. At each step exactly one new dependency can fire."
+  },
+  {
+    "id": 6,
+    "kind": "order",
+    "difficulty": 2,
+    "text": "The column `legacy_code` is no longer wanted and is to be dropped from a table that a live application uses. Put the steps in order.",
+    "options": [
+      "Release code that no longer reads `legacy_code`",
+      "Release code that no longer writes `legacy_code`",
+      "Confirm from the query logs that nothing refers to the column",
+      "`ALTER TABLE items DROP COLUMN legacy_code`"
+    ],
+    "explanation": "Reads stop first, so that no code depends on values that are about to go stale; then writes stop. The drop is safe only after it is confirmed that no statement names the column."
+  },
+  {
+    "id": 7,
+    "kind": "order",
+    "difficulty": 2,
+    "text": "The column `fullname` of a busy table is to become `display_name` with no downtime, while old and new versions of the application run side by side. Put the steps in order.",
+    "options": [
+      "Add the new column `display_name`",
+      "Release code that writes every change to both columns",
+      "Copy `fullname` into `display_name` for the old rows",
+      "Release code that reads `display_name`",
+      "Release code that no longer writes `fullname`",
+      "Drop the column `fullname`"
+    ],
+    "explanation": "The new column must exist before anything writes to it, and writing to both must start before the copy so that no change is missed. Reads move once the new column is complete, the old writes stop after that, and the drop comes last."
+  },
+  {
+    "id": 8,
+    "kind": "order",
+    "difficulty": 1,
+    "text": "Put the stages a database goes through to answer one SELECT statement in order.",
+    "options": [
+      "Parse the text and check its syntax",
+      "Check that the tables and columns exist and that the user may read them",
+      "Choose an execution plan",
+      "Run the plan",
+      "Send the rows to the client"
+    ],
+    "explanation": "The statement is parsed, then its names and permissions are checked; the optimiser picks a plan for the valid query, the executor runs it, and the result goes back."
+  }
+]

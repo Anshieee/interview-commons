@@ -1,0 +1,72 @@
+[
+  {
+    "id": 1,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "What is Belady's anomaly?",
+    "explanation": "Belady's anomaly is the surprising case where giving a process more page frames causes more page faults instead of fewer. It happens with FIFO page replacement; the classic reference string 1, 2, 3, 4, 1, 2, 5, 1, 2, 3, 4, 5 gives 9 faults with three frames but 10 faults with four. LRU and Optimal never show this anomaly because they are stack algorithms: the pages kept with n frames are always a subset of those kept with n plus one frames. The lesson is that adding memory does not automatically help if the replacement policy is poor."
+  },
+  {
+    "id": 2,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "A server handling heavy network traffic is slow, and mpstat shows one core at 100 percent, mostly in softirq time, while the other cores are idle. What is happening, and how would you spread the load?",
+    "explanation": "Softirq time is the kernel processing network packets after the network card's interrupt, and here all of it is landing on one core, probably because the card has one receive queue or all its interrupts are routed to core zero. That core becomes the bottleneck while the others wait. If the card supports multiple queues, which most server cards do, you enable them and spread their interrupts across cores using IRQ affinity or the irqbalance service. This is called receive-side scaling, and it hashes each connection to a queue so the packets of one flow stay on one core. If the hardware has only one queue, the software version, RPS, can still hand packet processing to other cores, at a small extra cost."
+  },
+  {
+    "id": 3,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "What is a hypervisor, and what is the difference between a type 1 and a type 2 hypervisor?",
+    "explanation": "A hypervisor is the software layer that creates and runs virtual machines, giving each one the illusion of its own CPU, memory and devices. A type 1 hypervisor runs directly on the hardware with no host operating system underneath, so it has low overhead and is what data centres and cloud providers use. A type 2 hypervisor runs as an application on top of a normal operating system, which is convenient on a laptop for testing another system but adds an extra layer and is slower. Modern processors include hardware virtualisation support so that guest code can run directly on the CPU while sensitive instructions are trapped to the hypervisor."
+  },
+  {
+    "id": 4,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Under heavy load, your server starts failing with 'too many open files' and refuses new connections. What does that mean, and how would you investigate?",
+    "explanation": "In Unix every open socket uses a file descriptor, so a busy network server can hit the per-process limit, which on many systems defaults to only 1024. First I would compare the number of descriptors the process holds, from /proc/PID/fd or lsof, with its limit, shown by ulimit -n or in /proc/PID/limits. If the count keeps growing while traffic stays steady, the program is leaking descriptors, for example connections or files never closed, and raising the limit only delays the crash. If the count is stable but simply high, raising the soft and hard limits for the service, for example in its systemd unit, is the right fix. There is also a system-wide limit, but it is much higher and rarely the one that is hit first."
+  },
+  {
+    "id": 5,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is the dining philosophers problem, and how can deadlock be avoided in it?",
+    "explanation": "Five philosophers sit at a round table with one fork between each pair, and each needs both neighbouring forks to eat. If every philosopher picks up the left fork at the same moment, each waits forever for the right fork, which is a deadlock caused by circular wait. One fix is to number the forks and make everyone pick up the lower-numbered fork first, which breaks the cycle. Other fixes are to allow at most four philosophers at the table at once, or to pick up both forks only when both are free. The problem is a model for any set of threads that each need several shared locks."
+  },
+  {
+    "id": 6,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is the difference between buffering, caching and spooling?",
+    "explanation": "A buffer is a temporary area that holds data while it moves between two parties that work at different speeds or in different block sizes, such as a keyboard and a program. A cache keeps a copy of data that already lives somewhere slower so that repeated reads are fast; the original still exists elsewhere. Spooling queues whole jobs for a device that can serve only one job at a time, typically a printer, so that many programs can send their output at once and the device prints them one after another. In short, a buffer smooths a single transfer, a cache avoids repeating work, and a spool turns a shared device into a queue."
+  },
+  {
+    "id": 7,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is the difference between blocking, non-blocking and asynchronous I/O?",
+    "explanation": "With blocking I/O, a call like read does not return until data is available, and the thread sleeps meanwhile, so it is simple but needs one thread per thing you wait on. With non-blocking I/O, the call returns immediately with an error such as EAGAIN if no data is ready, and the program must try again later, usually after asking the kernel which descriptors are ready. With asynchronous I/O, the program submits the request and continues, and the kernel notifies it once the operation has actually completed, as with io_uring on Linux or IOCP on Windows. The difference between the last two is that non-blocking I/O tells you when you can do the operation, while asynchronous I/O tells you when it is done. Event-driven servers such as Nginx and Node.js are built on these models to handle many connections with few threads."
+  },
+  {
+    "id": 8,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "What is the Banker's algorithm, and what is a safe state?",
+    "explanation": "The Banker's algorithm is a deadlock avoidance method. Every process declares in advance the maximum number of each resource it may need, and the system tracks what is allocated and what is still available. A state is safe if there is some order in which every process can get its remaining need, finish and release its resources. Before granting a request, the system pretends to grant it and checks whether the result is still safe; if not, the process waits. Its weakness is practical: real programs rarely know their maximum needs in advance, so it is mostly taught rather than used in general-purpose operating systems."
+  },
+  {
+    "id": 9,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "What is an orphan process, and how is it different from a zombie?",
+    "explanation": "An orphan process is a child whose parent has finished or crashed while the child is still running. On Unix-like systems it is adopted by the init process (or another designated reaper), which later collects its exit status, so an orphan is usually harmless. A zombie is the opposite case: the child has already finished, but the parent has not yet called wait() to read its exit status, so its entry stays in the process table. Many zombies can fill the process table, while orphans keep running normally. A daemon is sometimes created on purpose as an orphan so that it runs independently of the terminal that started it."
+  },
+  {
+    "id": 10,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is an inode in a Unix file system?",
+    "explanation": "An inode is the on-disk record that describes a file: its size, owner, permissions, timestamps, link count and the pointers to the data blocks that hold its contents. Notably, it does not store the file's name; names live in directories, which map names to inode numbers. Because of this, one inode can have several names, which is how hard links work, and renaming a file within the same file system only changes a directory entry. Many file systems, such as ext4, have a fixed number of inodes set when they are created, so they can run out of inodes and refuse new files even with free disk space, which can happen with millions of tiny files. You can see inode numbers with ls -i."
+  }
+]

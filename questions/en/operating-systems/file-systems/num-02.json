@@ -1,0 +1,99 @@
+[
+  {
+    "id": 1,
+    "kind": "num",
+    "difficulty": 2,
+    "text": "A disk rotates at 12,000 revolutions per minute. What is its average rotational latency, taken as the time for half a revolution? Answer in ms to one decimal place.",
+    "answer": 2.5,
+    "unit": "ms",
+    "explanation": "12,000 revolutions a minute is 200 a second, so one revolution takes 5 ms and half a revolution takes 2.5 ms."
+  },
+  {
+    "id": 2,
+    "kind": "num",
+    "difficulty": 1,
+    "text": "Six disks of 4 TB each are combined in a RAID 5 array. How much space is left for data?",
+    "answer": 20,
+    "unit": "TB",
+    "explanation": "RAID 5 uses the equivalent of one disk for parity, spread across all the disks, so 5 × 4 = 20 TB holds data."
+  },
+  {
+    "id": 3,
+    "kind": "num",
+    "difficulty": 1,
+    "text": "A hard disk spins at 6,000 revolutions per minute. How long does one full revolution take?",
+    "answer": 10,
+    "unit": "ms",
+    "explanation": "6,000 revolutions a minute is 100 a second, so one revolution takes 1 / 100 s = 10 ms."
+  },
+  {
+    "id": 4,
+    "kind": "num",
+    "difficulty": 1,
+    "text": "A file system allocates space in whole blocks of 4,096 bytes. How many blocks does a file of 10,000 bytes occupy?",
+    "answer": 3,
+    "unit": "blocks",
+    "explanation": "Two blocks hold only 8,192 bytes, so a third block is needed for the remaining 1,808 bytes."
+  },
+  {
+    "id": 5,
+    "kind": "num",
+    "difficulty": 2,
+    "text": "Zanele saves three files of 1,500, 4,097 and 9,000 bytes on a file system that allocates whole 4,096-byte blocks. How many bytes of the allocated blocks hold no file data?",
+    "answer": 9979,
+    "unit": "bytes",
+    "explanation": "The files need 1, 2, 3 blocks, 6 in all, or 24,576 bytes. The data comes to 14,597 bytes, so 24,576 - 14,597 = 9,979 bytes are slack."
+  },
+  {
+    "id": 6,
+    "kind": "num",
+    "difficulty": 3,
+    "text": "A disk head is at cylinder 50, and requests arrive for cylinders 82, 17, 43, 140, 24, 16, 190, in that order. How many fewer cylinders does the head cross if the requests are served shortest seek time first, and not in order of arrival?",
+    "answer": 310,
+    "unit": "cylinders",
+    "explanation": "In arrival order the head moves 518 cylinders. Shortest seek time first serves 50 → 43 → 24 → 17 → 16 → 82 → 140 → 190, which is 208 cylinders. The saving is 518 - 208 = 310."
+  },
+  {
+    "id": 7,
+    "kind": "num",
+    "difficulty": 3,
+    "text": "A disk geometry has 16 heads and 63 sectors per track. Cylinders and heads are numbered from 0 and sectors from 1, and logical block numbers start at 0 and run along each track, then head by head, then cylinder by cylinder. What is the logical block number of cylinder 3, head 2, sector 5?",
+    "answer": 3154,
+    "explanation": "The block number is (cylinder × heads + head) × sectors per track + (sector - 1) = (3 × 16 + 2) × 63 + 4 = 50 × 63 + 4 = 3,154."
+  },
+  {
+    "id": 8,
+    "kind": "num",
+    "difficulty": 2,
+    "text": "The head of a disk is at cylinder 120 and moving towards lower numbers. Requests are queued for cylinders 40, 165, 95, 10, 140, 72, 188. LOOK scheduling is used, so the head turns round at the last request in each direction. How far does the head move in total?",
+    "answer": 288,
+    "unit": "cylinders",
+    "explanation": "The head goes down from 120 to 10 (110 cylinders) and then up to 188 (178 cylinders): 110 + 178 = 288."
+  },
+  {
+    "id": 9,
+    "kind": "num",
+    "difficulty": 2,
+    "text": "A disk has cylinders 0 to 199. The head is at cylinder 70, moving towards higher numbers, and requests are pending for cylinders 90, 30, 160, 52, 115, 12, 185. Under SCAN the head goes all the way to cylinder 199 before it reverses, and it stops at the last request it serves. What is the total head movement?",
+    "answer": 316,
+    "unit": "cylinders",
+    "explanation": "The head moves up from 70 to 199 (129 cylinders), then back down as far as the lowest request, 12 (187 cylinders): 129 + 187 = 316."
+  },
+  {
+    "id": 10,
+    "kind": "num",
+    "difficulty": 2,
+    "text": "With the head at cylinder 100, a disk has pending requests for cylinders 55, 142, 91, 180, 18, 120, 70. Shortest seek time first is used: the nearest pending request is always served next. How many cylinders does the head travel to serve them all?",
+    "answer": 244,
+    "unit": "cylinders",
+    "explanation": "The service order is 100 → 91 → 70 → 55 → 18 → 120 → 142 → 180, and the moves are 9 + 21 + 15 + 37 + 102 + 22 + 38 = 244 cylinders."
+  },
+  {
+    "id": 11,
+    "kind": "num",
+    "difficulty": 1,
+    "text": "A file is stored in 4 KiB blocks, and its blocks are numbered from 0. In which block of the file does the byte at offset 70,000 lie?",
+    "answer": 17,
+    "explanation": "70,000 / 4,096 = 17 remainder 368, so the byte is 368 bytes into block 17."
+  }
+]

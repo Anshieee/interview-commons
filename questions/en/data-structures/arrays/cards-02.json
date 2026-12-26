@@ -1,0 +1,65 @@
+[
+  {
+    "id": 1,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "You must add a value to every element in many index ranges of an array, and you only need the final array at the end. How would you do it efficiently?",
+    "explanation": "Updating every element of every range costs O(n) per update, so q updates take O(n times q). Instead I would use a difference array: to add v to positions l through r, add v to d[l] and subtract v from d[r+1], which is O(1) per update. At the end a single prefix sum over d gives the final array, so the total is O(n + q). For example, starting from five zeros and adding 3 to positions 1 to 3 gives d = [0, 3, 0, 0, -3], and its prefix sums are [0, 3, 3, 3, 0]. This only works when reads come after all updates; if you must read values in between, you need a Fenwick tree arranged for range updates or a segment tree with lazy propagation."
+  },
+  {
+    "id": 2,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "What is the difference between storing records as an array of structs and as a struct of arrays, and when does the choice matter?",
+    "explanation": "An array of structs keeps each record together, for example one array of particles each holding x, y, z and mass, while a struct of arrays keeps one separate array per field, such as an array of all masses. If a loop reads only one field, such as summing every mass, the struct of arrays reads just those bytes in order, so it uses far fewer cache lines and works well with vector instructions. For example, with a million 64-byte records and a 4-byte field to sum, the array of structs pulls about 64 MB through the cache while the struct of arrays reads about 4 MB. If the code uses all fields of one record together, the array of structs is better because the record sits in one or two cache lines. The struct of arrays makes the code less natural and every insert or delete must update several arrays, which is why it is used mainly in hot loops such as games, simulations and column-oriented databases."
+  },
+  {
+    "id": 3,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "For finding a subarray whose sum equals k, when does a sliding window work and when must you switch to prefix sums with a hash map?",
+    "explanation": "A sliding window works when all numbers are non-negative, because then growing the window can only increase the sum and shrinking it can only decrease it, so you always know which end to move. As soon as negative numbers are allowed that guarantee breaks: shrinking the window might make the sum larger, and the window can skip a valid answer. In that case you keep a running prefix sum and a hash map of how many times each prefix sum has appeared, and at each index you look up running sum minus k. That gives O(n) time with O(n) extra memory, while the sliding window uses O(1) memory. So in the interview I would first ask whether the values can be negative, because the answer decides which tool is correct."
+  },
+  {
+    "id": 4,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Summing a large 2D array row by row can be several times faster than summing it column by column, even though both are O(n squared). Why?",
+    "explanation": "C and NumPy store a 2D array in row-major order by default, and Java's array of arrays also keeps each row in one block, so the elements of one row sit next to each other in memory. The CPU loads memory in cache lines of about 64 bytes, so reading along a row uses every value in each loaded line, and the hardware prefetcher can predict the next line. Reading down a column jumps a whole row's width each time, so every access may land on a new cache line and miss the cache. For large matrices the column loop can be several times slower even though the operation count is identical. That is why matrix code orders its loops to match the memory layout, or works on small blocks that fit in the cache."
+  },
+  {
+    "id": 5,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "An array holds n - 1 distinct numbers taken from 1 to n, with one number missing. How would you find the missing one?",
+    "explanation": "The quickest idea is to use the sum formula: the numbers 1 to n add up to n(n + 1) / 2, so subtracting the actual sum of the array leaves the missing number. That is one pass, O(n) time and O(1) extra space, with no sorting needed. A pitfall is integer overflow for very large n in languages with fixed-size integers; XOR-ing all numbers from 1 to n with all array elements avoids it, because every present number cancels itself out and only the missing one remains."
+  },
+  {
+    "id": 6,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "A matrix with a million rows and a million columns has only about ten million non-zero values. How would you store it, and what do you give up?",
+    "explanation": "Storing it densely would need 10 to the 12 entries, about 8 TB with 8-byte numbers, so I would use a sparse format. Compressed sparse row, or CSR, keeps three arrays: the non-zero values, the column of each value, and for each row the position where its values start. That is about ten million values and ten million column indexes plus a million row pointers, roughly 124 MB, and multiplying the matrix by a vector costs O(number of non-zeros). The price is that random access to one element now needs a search inside its row, inserting a new non-zero means shifting arrays, and reading a column is slow. So the usual approach is to build the matrix as a list of row, column and value triples, convert it to CSR for the calculations, and use the column version, CSC, when column access is needed."
+  },
+  {
+    "id": 7,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "Explain to a junior developer how a prefix sum array speeds up repeated range-sum queries, with a small example.",
+    "explanation": "A prefix sum array stores at position i the total of all elements before i, so you build it once in O(n) time. After that, the sum of any range from l to r is just prefix of r plus one minus prefix of l, which is a single subtraction. For the array 3, 1, 4, 1, 5 the prefix array is 0, 3, 4, 8, 9, 14, and the sum of positions 1 to 3 is 9 minus 3, which gives 6. If you answered each query by looping over the range you would pay O(n) per query, so with many queries the prefix array wins clearly. The cost is O(n) extra memory, and it only works while the array does not change; if values are updated often you need something like a Fenwick tree instead."
+  },
+  {
+    "id": 8,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "How would you rotate an array to the right by k positions in place?",
+    "explanation": "First reduce k to k mod n, because rotating by n brings the array back to where it started. Then use three reversals: reverse the whole array, reverse the first k elements, and reverse the remaining n - k elements. Each element is moved a constant number of times, so it runs in O(n) time with O(1) extra space. For example, [1, 2, 3, 4, 5] with k = 2 becomes [5, 4, 3, 2, 1], then [4, 5, 3, 2, 1], then [4, 5, 1, 2, 3]. The simpler approach of shifting by one position k times costs O(nk), which is too slow for large inputs."
+  },
+  {
+    "id": 9,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "For many range-minimum queries on an array that never changes, would you use a sparse table or a segment tree?",
+    "explanation": "A sparse table stores the minimum of every block whose length is a power of two, which takes O(n log n) time and memory to build. A query then takes O(1), because any range is covered by two overlapping power-of-two blocks, and overlap does no harm for minimum since counting an element twice does not change the answer. A segment tree takes only O(n) memory and answers in O(log n), and unlike the sparse table it also supports updates. So for a fixed array with a huge number of queries I would choose the sparse table, and as soon as values change I would choose the segment tree. The memory is the cost to mention: for a million elements a sparse table holds about 20 million entries, roughly 80 MB with 4-byte integers, and the O(1) trick does not work for sums, where overlapping blocks would count elements twice."
+  }
+]

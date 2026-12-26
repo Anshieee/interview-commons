@@ -1,0 +1,127 @@
+[
+  {
+    "id": 1,
+    "kind": "order",
+    "difficulty": 3,
+    "text": "An administrator edits a zone on the primary DNS server. Put the steps that bring a secondary server up to date in order, first to last.",
+    "options": [
+      "The zone's SOA serial number is raised on the primary",
+      "The primary sends a NOTIFY message to the secondary",
+      "The secondary queries the SOA record and sees a higher serial number",
+      "The secondary requests a zone transfer",
+      "The secondary answers queries from the new zone data"
+    ],
+    "explanation": "The serial number in the SOA record is how a secondary tells that a zone has changed. NOTIFY only prompts it to check; the transfer happens when it finds a higher serial."
+  },
+  {
+    "id": 2,
+    "kind": "order",
+    "difficulty": 2,
+    "text": "`www.shop.example` is a CNAME for `edge.cdn.example`, which has an A record. A resolver with nothing cached is asked for the IPv4 address of `www.shop.example`. Put the events in order, first to last.",
+    "options": [
+      "The resolver asks for the A record of `www.shop.example`",
+      "It receives a CNAME record that points to `edge.cdn.example`",
+      "It asks for the A record of `edge.cdn.example`",
+      "It receives the IPv4 address",
+      "It returns the CNAME record and the address to the client"
+    ],
+    "explanation": "A CNAME says that the name is an alias, so the resolver must start again with the target name. The client gets both records, which shows how the address was reached."
+  },
+  {
+    "id": 3,
+    "kind": "order",
+    "difficulty": 2,
+    "text": "The domain `example.com` has four MX records: `mx-a` with preference 20, `mx-b` with preference 5, `mx-c` with preference 50 and `mx-d` with preference 10. Every one of the mail hosts turns out to be unreachable. Put the hosts in the order a sending mail server tries them, first to last.",
+    "options": [
+      "`mx-b`",
+      "`mx-d`",
+      "`mx-a`",
+      "`mx-c`"
+    ],
+    "explanation": "The lowest preference number is tried first: 5, then 10, then 20, then 50."
+  },
+  {
+    "id": 4,
+    "kind": "order",
+    "difficulty": 2,
+    "text": "Two parties use Diffie-Hellman to agree on a key over a link that an eavesdropper can read. Put the steps in order, first to last.",
+    "options": [
+      "They agree on public parameters: a prime and a generator",
+      "Each side picks a private number and keeps it secret",
+      "Each side computes a public value from its private number and sends it to the other",
+      "Each side combines the other's public value with its own private number",
+      "Both now hold the same shared secret and derive session keys from it"
+    ],
+    "explanation": "Only the parameters and the public values cross the link. The shared secret is computed separately at each end from one private number and the other side's public value."
+  },
+  {
+    "id": 5,
+    "kind": "order",
+    "difficulty": 2,
+    "text": "A browser set to use DNS over HTTPS needs an address and has no open connection to its resolver. Put the steps in order, first to last.",
+    "options": [
+      "It opens a TCP connection to port 443 of the resolver",
+      "It completes a TLS handshake with the resolver",
+      "It sends the DNS query inside an HTTP request",
+      "It receives the DNS answer inside the HTTP response",
+      "It connects to the address in the answer"
+    ],
+    "explanation": "DNS over HTTPS carries DNS messages in ordinary HTTPS, so a TCP connection and a TLS handshake must be in place before the query can go out."
+  },
+  {
+    "id": 6,
+    "kind": "order",
+    "difficulty": 2,
+    "text": "A resolver asks an authoritative server for a record set that is too large for a UDP reply. Put the events in order, first to last.",
+    "options": [
+      "The resolver sends the query over UDP",
+      "The server replies with the truncated (TC) flag set",
+      "The resolver opens a TCP connection to the server",
+      "The resolver sends the same query over TCP",
+      "The server returns the complete answer over TCP"
+    ],
+    "explanation": "DNS tries UDP first. A reply marked as truncated tells the resolver to ask again over TCP, which has no such size limit."
+  },
+  {
+    "id": 7,
+    "kind": "order",
+    "difficulty": 2,
+    "text": "Farid wants an HTTPS certificate for his new site. Put the steps in order, first to last.",
+    "options": [
+      "He generates a private key and the matching public key",
+      "He creates a certificate signing request that holds the public key and the domain name",
+      "The certificate authority checks that he controls the domain",
+      "The certificate authority signs and issues the certificate",
+      "He installs the certificate on his web server"
+    ],
+    "explanation": "The key pair comes first because the signing request carries the public key. The authority must validate the request before it signs, and only a signed certificate can be installed."
+  },
+  {
+    "id": 8,
+    "kind": "order",
+    "difficulty": 1,
+    "text": "In broad terms, what happens when a browser sets up TLS with a web server? Put the steps in order, first to last.",
+    "options": [
+      "The client's hello lists the TLS versions and cipher suites it supports",
+      "The server's hello names the version and cipher suite to use",
+      "The client checks the server's certificate against the certificate authorities it trusts",
+      "Finished messages confirm that both sides saw the same handshake",
+      "Web pages are exchanged as encrypted records"
+    ],
+    "explanation": "A handshake first agrees how to talk, then proves who the server is, then checks that nothing was altered on the way; only after that is application data sent."
+  },
+  {
+    "id": 9,
+    "kind": "order",
+    "difficulty": 2,
+    "text": "A browser visits an HTTPS site today and again tomorrow, and the server supports session tickets. Put the events in order, first to last.",
+    "options": [
+      "A full handshake, with the server's certificate, sets up the first connection",
+      "The server sends the browser a session ticket",
+      "The first connection is closed and the browser keeps the ticket",
+      "The browser presents the ticket in its ClientHello on the next visit",
+      "The server accepts the ticket and the new connection is set up without a certificate exchange"
+    ],
+    "explanation": "A ticket can only be issued inside a connection that a full handshake has already secured. Presented later, it lets both sides resume with a shorter handshake."
+  }
+]

@@ -1,0 +1,72 @@
+[
+  {
+    "id": 1,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "Why is a distributed lock harder to get right than a lock inside one program?",
+    "explanation": "Inside one program the lock lives in shared memory and the operating system knows when the holder dies. Across machines the lock is a record in a service such as Redis or ZooKeeper, so it needs an expiry, otherwise a crashed holder would block everyone forever. But with an expiry, a holder that pauses, for example during a long garbage collection, may keep working after its lock has expired and another node has taken it, so two nodes think they own it. The standard defence is a fencing token: each time the lock is granted it gets an increasing number, and the protected resource rejects writes carrying an older number. Because of these traps, it is often better to design so that a database constraint or an idempotent operation protects correctness."
+  },
+  {
+    "id": 2,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "Explain to a junior why one thread may not see another thread's write in the expected order, and what a memory barrier does.",
+    "explanation": "Suppose thread A writes data = 42 and then ready = true, while thread B waits until ready is true and then prints data. You might expect B always prints 42, but without synchronization the compiler or the CPU may reorder the two writes, or B's core may see ready before data, so B can print the old value. Both the compiler and modern processors reorder memory operations to run faster, and that is invisible within one thread but visible across threads. A memory barrier, also called a fence, forbids certain reorderings across it, so writes before it become visible before writes after it. In practice you rarely write barriers by hand; locks, atomics and volatile in Java insert them for you."
+  },
+  {
+    "id": 3,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Two admins edit the same record in a web app at the same time and one change silently overwrites the other. How would you prevent this lost update?",
+    "explanation": "This is the lost update problem: both read version 1, both make changes, and the second save replaces the first without anyone noticing. A simple fix is optimistic locking, where each row has a version column. The update says set the new values and version equal to version plus 1 where id matches and version equals the version I read. If another save happened first, the version no longer matches, zero rows are updated, and the app tells the user the record changed and asks them to reload. Optimistic locking is cheap when conflicts are rare; when they are frequent, pessimistic locking with SELECT FOR UPDATE inside a transaction is better."
+  },
+  {
+    "id": 4,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Several threads in a Java service share an ordinary HashMap as a cache. Occasionally entries go missing, and once a thread got stuck using 100 percent CPU inside a get call. What happened, and what is the fix?",
+    "explanation": "HashMap is not thread-safe, so when two threads insert at once, especially while the table is being resized, their updates can overwrite each other and entries disappear. In older Java versions, a resize racing with another resize could even link the bucket's nodes into a loop, so a later get walked around that loop forever, which is the stuck thread at 100 percent CPU. The fix is to use ConcurrentHashMap, which locks only small parts of the table and lets reads run without blocking. Wrapping the map with Collections.synchronizedMap also works but puts every access behind one lock, which can become a bottleneck. Restarting the stuck thread or retrying is not a fix, because a corrupted map gives wrong answers silently."
+  },
+  {
+    "id": 5,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Explain livelock to a junior and say how it differs from deadlock.",
+    "explanation": "Picture two people meeting in a narrow corridor who both step to the left to let the other pass, then both step to the right, and keep doing it forever. Nobody is blocked, both are busy moving, yet neither gets anywhere; that is livelock. In code it can happen when two threads use try-lock, and on failure both release what they hold and retry at the same moment, again and again. In a deadlock the threads are asleep and use no CPU, while in a livelock they burn CPU while making no progress. The usual fix is to add a random back-off before retrying, so the threads fall out of step."
+  },
+  {
+    "id": 6,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Code using a ConcurrentHashMap does: if the key is missing, compute an expensive value and put it. Logs show the expensive computation sometimes runs twice for the same key. Why, if the map is thread-safe?",
+    "explanation": "Each single call on the map is thread-safe, but the check and the put are two separate calls, so the combined action is not atomic. Two threads can both see that the key is missing, both compute the value, and both put it, with the second overwriting the first. This is a check-then-act race, and a thread-safe container cannot protect logic that spans several calls. The fix is to use one atomic operation, such as computeIfAbsent, which runs the computation at most once per key while other threads asking for the same key wait. Keep the computation short inside it, since it holds part of the map locked, or store a future in the map so the slow work runs outside the lock."
+  },
+  {
+    "id": 7,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "A producer thread reads records from a file much faster than consumer threads can save them, and the program eventually runs out of memory. How would you fix the design?",
+    "explanation": "The queue between them is unbounded, so whenever the producer is faster, the queue just keeps growing until memory runs out. The fix is a bounded blocking queue, for example one that holds a thousand records, so when it is full the producer's put call blocks until a consumer takes something. This is called backpressure: the fast side automatically slows to the pace of the slow side, and memory use stays fixed. The bound should be large enough to smooth short bursts but small enough that the memory is affordable. If the producer must never block, such as one receiving live events, you instead need a clear policy like dropping old items or rejecting new ones, and you should measure how often that happens."
+  },
+  {
+    "id": 8,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Compare coarse-grained locking, one lock for a whole structure, with fine-grained locking, many smaller locks. What are the trade-offs?",
+    "explanation": "With coarse-grained locking, say one lock around an entire hash table, the code is simple and it is easy to see that it is correct, but only one thread can use the table at a time, so it does not scale on many cores. With fine-grained locking you might give each bucket its own lock, so threads touching different buckets run in parallel. The costs are more memory for locks, more lock and unlock operations per action, and a higher chance of deadlock when an operation, like resizing, must take several locks at once. A middle ground is lock striping, where a fixed number of locks each guard a group of buckets. I start coarse and split locks only when contention is measured."
+  },
+  {
+    "id": 9,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is a recursive mutex, and why do many people consider it a warning sign?",
+    "explanation": "A recursive, or reentrant, mutex can be locked several times by the same thread without deadlocking; it keeps a count and is only released when the thread unlocks it as many times as it locked it. It is convenient when one locked method calls another method that takes the same lock. The problem is that it hides unclear design: the inner function cannot assume the data is consistent, because the outer function may have been in the middle of changing it when it made the call. It also makes it harder to use the mutex with a condition variable, since waiting releases only one level of the lock. A cleaner design is to have public methods take the lock and call private helpers that assume it is already held."
+  },
+  {
+    "id": 10,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "A consumer thread checks whether a queue is empty and, if so, waits on a condition variable. Very rarely it sleeps forever even though an item is sitting in the queue. What is the bug?",
+    "explanation": "This is a lost wakeup. Most likely the consumer checks the queue without holding the mutex, or the producer adds the item and signals without taking the mutex. Then the producer can add the item and signal in the short gap after the consumer saw an empty queue but before it started waiting, and since nobody was waiting yet, the signal is lost. The consumer then goes to sleep and no further signal comes. The fix is to always check the condition and call wait while holding the same mutex, and for the producer to change the queue under that mutex before signalling, because wait releases the mutex and goes to sleep in one atomic step. The check should also be in a while loop, so the consumer rechecks after every wakeup."
+  }
+]

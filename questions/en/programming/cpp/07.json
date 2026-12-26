@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "What does this program do?\n```cpp\n#include <iostream>\n#include <string>\n#include <utility>\n\nstruct Trail {\n    std::string path = \"long text\";\n    ~Trail() {}\n};\n\nint main() {\n    Trail a;\n    Trail b = std::move(a);\n    std::cout << a.path.size();\n}\n```",
+    "options": [
+      "It does not compile: `Trail` has no move constructor for `std::move` to call",
+      "It prints `9`: declaring the destructor stops the compiler from generating a move constructor, so `b` is made by the copy constructor",
+      "It does not compile: declaring a destructor deletes the copy constructor",
+      "It prints `0`: the compiler-made move constructor always leaves `a.path` empty"
+    ],
+    "answer": 1,
+    "explanation": "A user-declared destructor suppresses the implicit move operations but not the implicit copy constructor. The rvalue from `std::move(a)` binds to the copy constructor's `const Trail&`, so `a.path` keeps its 9 characters."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Which member function of this class does not compile?\n```cpp\nstruct Vault {\n    int balance = 0;\n    static int rate;\n    static int getRate() { return rate; }\n    static int getBalance() { return balance; }\n    int both() const { return balance + rate; }\n    void reset() { balance = 0; rate = 1; }\n};\n```",
+    "options": [
+      "`both`",
+      "`reset`",
+      "`getBalance`",
+      "`getRate`"
+    ],
+    "answer": 2,
+    "explanation": "A static member function has no `this` and belongs to no particular object, so it cannot name the non-static member `balance`. Ordinary member functions may use both static and non-static members."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "The marked call does not compile, because `SmartKnob::set` hides `Knob::set`. Which change makes that call compile and print `int`?\n```cpp\n#include <iostream>\n\nstruct Knob {\n    void set(int) { std::cout << \"int\"; }\n};\n\nstruct SmartKnob : Knob {\n    void set(const char*) { std::cout << \"text\"; }\n};\n\nint main() {\n    SmartKnob k;\n    k.set(\"low\");\n    k.set(5);    // error\n}\n```",
+    "options": [
+      "Declare `Knob::set` as `virtual`",
+      "Add `using Knob::set;` inside `SmartKnob`",
+      "Add `override` to `SmartKnob::set`",
+      "Change the call to `k.set(static_cast<int>(5));`"
+    ],
+    "answer": 1,
+    "explanation": "Name lookup stops at the first class where `set` is found, so the base overload is never considered. A using-declaration brings `Knob::set` into the scope of `SmartKnob`, where it joins overload resolution."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this program print?\n```cpp\n#include <iostream>\n\nstruct Base {\n    virtual char id() const { return 'B'; }\n};\nstruct Kid : Base {\n    char id() const override { return 'K'; }\n};\n\nvoid byValue(Base b) { std::cout << b.id(); }\nvoid byRef(const Base& b) { std::cout << b.id(); }\n\nint main() {\n    Kid k;\n    byValue(k);\n    byRef(k);\n}\n```",
+    "options": [
+      "`KB`",
+      "`BB`",
+      "`BK`",
+      "`KK`"
+    ],
+    "answer": 2,
+    "explanation": "Passing a `Kid` to a `Base` value parameter copies only the base part (slicing), so the parameter really is a `Base` and prints B. A reference still refers to the whole `Kid`, so the virtual call prints K."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Which of these function declarations does not compile?",
+    "options": [
+      "`void draw(int width, int height = 2);`",
+      "`void draw(int width = 1, int height = 2);`",
+      "`void draw(int width, int height);`",
+      "`void draw(int width = 1, int height);`"
+    ],
+    "answer": 3,
+    "explanation": "Once a parameter has a default argument, every parameter after it must have one too, because arguments are matched from the left. A default on `width` alone leaves `height` without one."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this program print?\n```cpp\n#include <iostream>\n#include <map>\n\nint main() {\n    std::map<char, int> seen;\n    seen['a'] = 1;\n    if (seen['b'] == 0) std::cout << \"zero \";\n    std::cout << seen.size() << \" \" << seen.count('c') << \" \" << seen.size();\n}\n```",
+    "options": [
+      "`zero 2 0 2`",
+      "`zero 2 0 3`",
+      "`zero 1 0 1`",
+      "`1 0 1`"
+    ],
+    "answer": 0,
+    "explanation": "Reading `seen['b']` inserts the key `b` with the value 0, so the size becomes 2. `count` only looks: it reports 0 for `c` and inserts nothing, so the size stays 2."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Given `Handle h;` after this definition (with `<utility>` included), which line compiles?\n```cpp\nstruct Handle {\n    Handle() = default;\n    Handle(const Handle&) = delete;\n    Handle& operator=(const Handle&) = delete;\n};\n```",
+    "options": [
+      "`Handle k; k = h;`",
+      "`Handle k = h;`",
+      "`Handle& r = h;`",
+      "`Handle k(std::move(h));`"
+    ],
+    "answer": 2,
+    "explanation": "Binding a reference copies nothing. Declaring the copy operations, even as deleted, stops the compiler from declaring move operations, so `std::move(h)` still selects the deleted copy constructor."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Given `Tile t;` after these definitions, which line does not compile?\n```cpp\nstruct Figure {\n    virtual double area() const = 0;\n};\n\nstruct Tile : Figure {\n    double side = 2;\n    double area() const override { return side * side; }\n};\n```",
+    "options": [
+      "`Figure f;`",
+      "`const Figure& c = Tile();`",
+      "`Figure* p = &t;`",
+      "`Figure& r = t;`"
+    ],
+    "answer": 0,
+    "explanation": "`Figure` has a pure virtual function, so it is abstract and no object of that exact type can be created. Pointers and references to it are fine, and they can refer to a `Tile`."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this program print?\n```cpp\n#include <iostream>\n#include <vector>\n\nint main() {\n    std::vector<int> steps = {10, 20, 30, 40, 50};\n    auto mid = steps.begin() + 2;\n    auto last = steps.end() - 1;\n    std::cout << *mid << \" \" << *last << \" \" << (last - mid) << \" \" << *(mid - 1);\n}\n```",
+    "options": [
+      "`20 50 3 10`",
+      "`30 50 2 20`",
+      "`30 50 3 20`",
+      "`30 40 1 20`"
+    ],
+    "answer": 1,
+    "explanation": "`begin() + 2` points at index 2 (30). `end()` is one past the last element, so `end() - 1` points at index 4 (50). The difference of the two iterators is 4 - 2 = 2, and `mid - 1` points at 20."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this program print?\n```cpp\n#include <iostream>\n\nvoid tag(int&) { std::cout << \"L\"; }\nvoid tag(const int&) { std::cout << \"C\"; }\n\nint main() {\n    int plain = 1;\n    const int fixed = 2;\n    tag(plain);\n    tag(fixed);\n    tag(plain + fixed);\n    tag(5);\n}\n```",
+    "options": [
+      "`LCCL`",
+      "`LCLC`",
+      "`LLCC`",
+      "`LCCC`"
+    ],
+    "answer": 3,
+    "explanation": "A non-const reference can bind only to a non-const variable, so only `tag(plain)` picks the overload taking `int&`. A const variable, the temporary result `plain + fixed` and the literal 5 can bind only to a reference to const."
+  }
+]

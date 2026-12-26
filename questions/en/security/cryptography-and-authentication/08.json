@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Pedro signs a contract with his private key and sends the contract and the signature, both unencrypted, over a public network. Someone captures both. What can that person do?",
+    "options": [
+      "Read the contract and attach Pedro's signature validly to a different contract",
+      "Nothing, because signed data can be read only with Pedro's public key",
+      "Recover Pedro's private key from the signature and the contract",
+      "Read the contract, but not change it without being detected"
+    ],
+    "answer": 3,
+    "explanation": "A signature gives integrity and proof of origin, not secrecy, so the contract is readable. The signature fits only this exact content and cannot be moved to another document or used to find the private key."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "An authenticator app shows a new six-digit code every 30 seconds, even with the phone offline. How can the server know which code to expect?",
+    "options": [
+      "The phone signs the time with a private key, and the server checks with the public key",
+      "Both hold a secret set up at enrolment and combine it with the current time",
+      "The code is computed from the user's password and the date",
+      "The server sends each code to the phone just before it is shown"
+    ],
+    "answer": 1,
+    "explanation": "Time-based codes are a keyed function of a shared secret and the current time step, so both sides compute the same value independently. That is why the phone needs a roughly correct clock but no network."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Priya lets a printing app fetch her pictures from a photo-storage site, approving the request on the storage site's own consent page. In OAuth terms, who is the resource owner?",
+    "options": [
+      "The storage site's login server",
+      "Priya",
+      "The printing app",
+      "The storage site's picture API"
+    ],
+    "answer": 1,
+    "explanation": "The resource owner is the party who owns the data and can grant access to it, here the user. The printing app is the client, and the storage site provides the authorization server and the resource server."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Mateo says: \"I encrypted the report with my private key, so it is confidential.\" What is wrong with this claim?",
+    "options": [
+      "The operation exposes his private key to whoever receives the report",
+      "Nothing is wrong: only the intended reader's private key can undo the operation",
+      "The report is now unreadable even to people who hold his public key",
+      "Anyone holding his public key can undo the operation"
+    ],
+    "answer": 3,
+    "explanation": "What a private key does is undone by the matching public key, which is meant to be handed out. The operation can show that the report came from Mateo, as a signature does, but it gives no secrecy."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "In password storage, what is a salt?",
+    "options": [
+      "One secret value, the same for every user, hashed with the password and kept outside the database",
+      "A random value, different for each user, hashed with the password and stored beside the hash",
+      "A second password that the user must type in after the first one",
+      "A random value, different for each login, hashed with the password and then thrown away"
+    ],
+    "answer": 1,
+    "explanation": "A salt is random, unique per user and stored with the hash so that the login check can use it again. It makes equal passwords hash differently and defeats tables computed in advance."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A server stores only a salt and a salted hash for each user. How does it check the password typed at login?",
+    "options": [
+      "It asks the browser to send back the hash that it saved at sign-up",
+      "It decrypts the stored hash and compares the result with the typed password",
+      "It hashes the typed password with a fresh random salt and compares the result with the stored hash",
+      "It hashes the typed password with the stored salt and compares with the stored hash"
+    ],
+    "answer": 3,
+    "explanation": "A hash cannot be reversed, so the server repeats the same computation with the same salt and compares outputs. A fresh salt would give a different hash even for the right password."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Leila's mail program encrypts a 40 MB attachment for Tomas. It creates a random symmetric key, encrypts the attachment with it, and then encrypts only that key with Tomas's public key. Why is the attachment not encrypted directly with the public key?",
+    "options": [
+      "Anything encrypted with a public key can be decrypted again with that same public key",
+      "Symmetric ciphertext is smaller than the plaintext, so the attachment shrinks on the way",
+      "Public-key operations are slow and suit only short inputs such as a key",
+      "Encrypting a large file directly with a public key would reveal the matching private key"
+    ],
+    "answer": 2,
+    "explanation": "Public-key algorithms cost far more per byte and work on short inputs, so real systems use them only to wrap a symmetric key. The fast symmetric cipher then handles the 40 MB."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "In the OAuth authorization code flow, the user's browser returns to the client carrying a short-lived code. What does the client's server do with it?",
+    "options": [
+      "Stores it as the user's long-term login for the client",
+      "Sends it to the resource server with each API call as proof of access",
+      "Exchanges it at the authorization server, with its own credentials, for an access token",
+      "Decodes it in order to read the user's password"
+    ],
+    "answer": 2,
+    "explanation": "The code is a one-time voucher. The client exchanges it at the authorization server's token endpoint, proving its own identity, and it is the resulting access token that the API accepts."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "An API returns a small image inside a JSON reply as Base64 text. What is the Base64 step for?",
+    "options": [
+      "To carry binary bytes in a text-only format; anyone can decode it",
+      "To stop anyone but the intended client from viewing the image",
+      "To let the client detect that the image was altered on the way",
+      "To shrink the image so that the reply is smaller"
+    ],
+    "answer": 0,
+    "explanation": "Base64 rewrites arbitrary bytes using 64 safe text characters so they survive text-only formats. It gives no secrecy and no integrity, and it makes the data about a third larger."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "To protect messages on an untrusted network, a sender appends the plain SHA-256 hash of each message. Why does this not stop tampering?",
+    "options": [
+      "An attacker can change the message and compute a new hash for it",
+      "The receiver cannot recompute the hash without the sender's private key",
+      "The hash reveals the message to anyone who intercepts it",
+      "A SHA-256 output is too short to cover a whole message"
+    ],
+    "answer": 0,
+    "explanation": "A plain hash can be computed by anyone, so the attacker replaces both the message and its hash. Integrity against an active attacker needs a secret: an HMAC key or a signing key."
+  }
+]

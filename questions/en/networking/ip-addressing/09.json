@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "From 192.168.40.0/24, the blocks 192.168.40.0/25 and 192.168.40.128/26 are already in use. Which block is still free?",
+    "options": [
+      "192.168.40.128/25",
+      "192.168.40.160/27",
+      "192.168.40.192/26",
+      "192.168.40.64/26"
+    ],
+    "answer": 2,
+    "explanation": "The /25 covers addresses 0 to 127 and the /26 covers 128 to 191, so only 192 to 255 is unused. That is the block 192.168.40.192/26."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Ingrid shortens 2001:0db8:0000:0000:0000:00a1:0000:0000 as far as the rules allow. What does she write?",
+    "options": [
+      "2001:db8::a1:0:0",
+      "2001:db8:0:0:0:a1::",
+      "2001:db8::a1::",
+      "2001:db8::a1"
+    ],
+    "answer": 0,
+    "explanation": "`::` may be used only once, and it saves most on the longer run of zero groups (three, against two). The two trailing zero groups are then each written as 0: 2001:db8::a1:0:0."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "What is the longest prefix under which 10.10.63.250 and 10.10.64.3 fall in one subnet?",
+    "options": [
+      "/23",
+      "/17",
+      "/18",
+      "/19"
+    ],
+    "answer": 1,
+    "explanation": "63 is 00111111 and 64 is 01000000, so the third octets agree only in their first bit. The addresses share 16 + 1 = 17 leading bits, so /17 is the longest prefix that holds both."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Fatima must number a lab that will never be routed on the internet. Which address comes from an RFC 1918 block?",
+    "options": [
+      "172.15.4.4",
+      "192.169.0.1",
+      "11.10.10.10",
+      "192.168.255.1"
+    ],
+    "answer": 3,
+    "explanation": "The RFC 1918 blocks are 10.0.0.0/8, 172.16.0.0/12 and 192.168.0.0/16. 192.168.255.1 is in the third; 192.169, 172.15 and 11 each fall just outside a block."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A host is 10.3.58.130 with the mask 255.255.254.0. What is the broadcast address of its subnet?",
+    "options": [
+      "10.3.58.255",
+      "10.3.63.255",
+      "10.3.59.255",
+      "10.3.59.254"
+    ],
+    "answer": 2,
+    "explanation": "255.255.254.0 is /23, which joins the third-octet values 58 and 59 into one subnet, 10.3.58.0 to 10.3.59.255. The last address is the broadcast."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "The subnet 192.168.12.64/26 is split into two equal halves. Which is the upper half?",
+    "options": [
+      "192.168.12.96/27",
+      "192.168.12.128/27",
+      "192.168.12.64/27",
+      "192.168.12.96/26"
+    ],
+    "answer": 0,
+    "explanation": "The /26 covers 64 to 127. Its halves are /27 blocks of 32 addresses: 64 to 95 and 96 to 127, so the upper half is 192.168.12.96/27."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A campus network has 2000 hosts today and must allow for 25% growth in one subnet. What is the longest prefix that is large enough?",
+    "options": [
+      "/19",
+      "/20",
+      "/22",
+      "/21"
+    ],
+    "answer": 1,
+    "explanation": "2000 × 1.25 = 2500 hosts. A /21 has 2046 usable addresses, too few, and a /20 has 4094, so /20 is the longest prefix that fits."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "The routes 192.168.16.0/22, 192.168.20.0/22 and 192.168.24.0/21 are replaced by one route covering exactly the same addresses. Which is it?",
+    "options": [
+      "192.168.16.0/21",
+      "192.168.16.0/19",
+      "192.168.0.0/19",
+      "192.168.16.0/20"
+    ],
+    "answer": 3,
+    "explanation": "The three routes cover third-octet values 16 to 19, 20 to 23 and 24 to 31: 16 values in all, starting at a multiple of 16. That is exactly 192.168.16.0/20."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "The shared address space 100.64.0.0/10, set aside for carrier-grade NAT, ends at which address?",
+    "options": [
+      "100.255.255.255",
+      "100.64.255.255",
+      "100.127.255.255",
+      "100.95.255.255"
+    ],
+    "answer": 2,
+    "explanation": "A /10 spans 64 values of the second octet, here 64 to 127. The last address is 100.127.255.255."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "The usable addresses of a subnet run from 172.16.40.1 to 172.16.43.254. How many usable addresses is that?",
+    "options": [
+      "1022",
+      "1016",
+      "510",
+      "1024"
+    ],
+    "answer": 0,
+    "explanation": "The subnet runs from 172.16.40.0 to 172.16.43.255: four values of the third octet, so 4 × 256 = 1024 addresses. Less the network and broadcast addresses, that is 1022."
+  }
+]

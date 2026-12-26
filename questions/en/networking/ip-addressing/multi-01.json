@@ -1,0 +1,178 @@
+[
+  {
+    "id": 1,
+    "kind": "multi",
+    "difficulty": 1,
+    "text": "Which statements comparing IPv4 and IPv6 are true?",
+    "options": [
+      "IPv6 routers fragment packets that are too big for the next link",
+      "An IPv6 address is 128 bits long",
+      "IPv6 has no broadcast addresses",
+      "An IPv4 address is 32 bits long",
+      "The IPv6 header carries a header checksum, as the IPv4 header does"
+    ],
+    "answer": [
+      1,
+      2,
+      3
+    ],
+    "explanation": "IPv4 addresses have 32 bits and IPv6 addresses 128. IPv6 dropped broadcast in favour of multicast, dropped the header checksum, and lets only the sending host fragment."
+  },
+  {
+    "id": 2,
+    "kind": "multi",
+    "difficulty": 3,
+    "text": "A router's table holds these routes, and it always uses the longest prefix that matches.\n| Destination | Next hop |\n| --- | --- |\n| 10.0.0.0/8 | A |\n| 10.20.0.0/16 | B |\n| 10.20.30.0/24 | C |\n| 0.0.0.0/0 | D |\nWhich of these destination addresses are sent to next hop B?",
+    "options": [
+      "10.20.31.5",
+      "10.21.1.1",
+      "10.20.30.77",
+      "10.20.0.9",
+      "10.20.255.255",
+      "11.20.1.1"
+    ],
+    "answer": [
+      0,
+      3,
+      4
+    ],
+    "explanation": "An address goes to B when it starts with 10.20 but not with 10.20.30, since the /24 is a longer match. 10.20.30.77 goes to C, 10.21.1.1 matches only the /8 and goes to A, and 11.20.1.1 matches only the default route, D."
+  },
+  {
+    "id": 3,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "Each line pairs a prefix length with a subnet mask. Which pairs are right?",
+    "options": [
+      "/22 and 255.255.252.0",
+      "/18 and 255.255.224.0",
+      "/13 and 255.248.0.0",
+      "/29 and 255.255.255.252",
+      "/27 and 255.255.255.224",
+      "/20 and 255.255.240.0"
+    ],
+    "answer": [
+      0,
+      2,
+      4,
+      5
+    ],
+    "explanation": "Count the ones: /20 leaves 4 ones in the third octet (240), /22 leaves 6 (252), /27 leaves 3 in the fourth (224) and /13 leaves 5 in the second (248). A /18 is 255.255.192.0 and a /29 is 255.255.255.248."
+  },
+  {
+    "id": 4,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "Which of these addresses can be given to a host on the network 10.20.30.0/27?",
+    "options": [
+      "10.20.30.1",
+      "10.20.30.31",
+      "10.20.30.33",
+      "10.20.30.30",
+      "10.20.30.17",
+      "10.20.30.0"
+    ],
+    "answer": [
+      0,
+      3,
+      4
+    ],
+    "explanation": "A /27 holds 32 addresses: 10.20.30.0 is the network address, 10.20.30.31 the broadcast address, and .1 to .30 are for hosts. 10.20.30.33 belongs to the next subnet."
+  },
+  {
+    "id": 5,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "Which of these IPv4 addresses are multicast addresses?",
+    "options": [
+      "239.255.255.250",
+      "255.255.255.255",
+      "240.0.0.1",
+      "223.255.255.255",
+      "232.1.1.1",
+      "224.0.0.5"
+    ],
+    "answer": [
+      0,
+      4,
+      5
+    ],
+    "explanation": "Multicast addresses are those from 224.0.0.0 to 239.255.255.255, the block 224.0.0.0/4. 223.255.255.255 is just below it, 240.0.0.1 is just above it, and 255.255.255.255 is the limited broadcast address."
+  },
+  {
+    "id": 6,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "Which of these are correct ways to write the IPv6 address 2001:0db8:0000:0000:0000:0000:0000:0001?",
+    "options": [
+      "2001:db80::1",
+      "2001:0db8::0001",
+      "2001::db8::1",
+      "2001:db8:0:0:0:0:0:1",
+      "2001:db8::1",
+      "2001:db8:1"
+    ],
+    "answer": [
+      1,
+      3,
+      4
+    ],
+    "explanation": "Leading zeros in a group may be dropped and one run of all-zero groups may be written as a double colon. 2001:db8:1 has too few groups, a double colon may appear only once, and db80 drops a zero from the wrong end of 0db8."
+  },
+  {
+    "id": 7,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "An administrator divides 192.168.50.0/24 into four subnets of equal size. Which of these are among the four?",
+    "options": [
+      "192.168.50.192/26",
+      "192.168.50.128/26",
+      "192.168.50.96/26",
+      "192.168.50.32/26",
+      "192.168.50.64/26"
+    ],
+    "answer": [
+      0,
+      1,
+      4
+    ],
+    "explanation": "Four equal parts need two more network bits, so each is a /26 of 64 addresses, starting at .0, .64, .128 and .192. A /26 cannot start at .32 or .96, which are not multiples of 64."
+  },
+  {
+    "id": 8,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "A host has the address 172.16.37.200 with the mask 255.255.240.0. Which of these addresses are on its subnet?",
+    "options": [
+      "172.16.47.254",
+      "172.16.32.5",
+      "172.16.40.40",
+      "172.16.48.1",
+      "172.16.31.200"
+    ],
+    "answer": [
+      0,
+      1,
+      2
+    ],
+    "explanation": "The mask is /20, so subnets step by 16 in the third octet and 37 falls in the one from 32 to 47: 172.16.32.0 to 172.16.47.255. Third octets 31 and 48 are in the neighbouring subnets."
+  },
+  {
+    "id": 9,
+    "kind": "multi",
+    "difficulty": 3,
+    "text": "Every host below has the mask 255.255.255.224. Which pairs of hosts are on the same subnet, so that they can exchange frames without a router?",
+    "options": [
+      "192.168.1.30 and 192.168.1.33",
+      "192.168.1.100 and 192.168.1.130",
+      "192.168.1.65 and 192.168.1.94",
+      "192.168.1.33 and 192.168.1.62",
+      "192.168.1.126 and 192.168.1.129"
+    ],
+    "answer": [
+      2,
+      3
+    ],
+    "explanation": "The mask is /27, so subnets hold 32 addresses and start at .0, .32, .64, .96, .128 and so on. Addresses .33 and .62 share the subnet starting at .32, and .65 and .94 share the one starting at .64; each of the other pairs straddles a boundary at .32 or .128."
+  }
+]

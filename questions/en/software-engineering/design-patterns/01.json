@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Which of these designs is the State pattern and not Strategy?",
+    "options": [
+      "A `Connection` holds a `phase` object, and `phase.send()` may replace it with a `Closed` phase",
+      "A `Sorter` receives a comparison object as an argument to `sort`",
+      "A `Router` is given a `PathFinder` when it is constructed and uses it for every request",
+      "A `Printer` uses `DraftQuality` or `FineQuality`, whichever the user last chose from a menu"
+    ],
+    "answer": 0,
+    "explanation": "In State the delegate stands for the object's current condition and transitions happen from inside as a result of calls. In the other three an outside party chooses an algorithm, which is Strategy."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "An algorithm has three steps that vary independently, and each step has 2 variants. With Template Method alone, every combination of variants needs its own subclass. With one strategy interface per step, each variant is one class. How many concrete classes does each approach need to cover every combination?",
+    "options": [
+      "8 subclasses against 3 strategy classes",
+      "6 subclasses against 6 strategy classes",
+      "8 subclasses against 6 strategy classes",
+      "9 subclasses against 6 strategy classes"
+    ],
+    "answer": 2,
+    "explanation": "Inheritance needs one subclass per combination: 2 × 2 × 2 = 8. Composition needs one class per variant, 3 × 2 = 6, and the combinations are made by plugging them together."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "In a bill of materials, an assembly contains parts and other assemblies, nested to any depth. Code that asks for `cost()` should not care whether it holds a single part or a whole assembly. Which pattern fits?",
+    "options": [
+      "Composite",
+      "Iterator",
+      "Decorator",
+      "Abstract Factory"
+    ],
+    "answer": 0,
+    "explanation": "Parts and assemblies share one interface, and an assembly answers `cost()` by asking its children. Clients treat single objects and whole trees alike, which is Composite."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A Java loop walks an `ArrayList` through an explicit `Iterator` and must delete some elements as it goes. Which is the supported way to delete the element that `next()` has just returned?",
+    "options": [
+      "Assign `null` to the loop variable that holds the element",
+      "Call `remove()` on the iterator",
+      "Call `remove(element)` on the list from inside the loop",
+      "Call `next()` a second time to skip over the element"
+    ],
+    "answer": 1,
+    "explanation": "The iterator owns the traversal state, so only its own `remove()` can delete the current element and keep that state consistent. Changing the list directly during the walk makes the iterator fail."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Three wrapper classes are described in the table.\n| Wrapper | Interface it offers | What it stands in front of |\n| --- | --- | --- |\n| W1 | the same as the wrapped class | one object, and it decides whether each call goes through |\n| W2 | a different one, which existing clients already expect | one object |\n| W3 | a new, simpler one | a group of many classes |\nWhich patterns are W1, W2 and W3, in that order?",
+    "options": [
+      "Proxy, Facade, Adapter",
+      "Adapter, Proxy, Facade",
+      "Decorator, Facade, Adapter",
+      "Proxy, Adapter, Facade"
+    ],
+    "answer": 3,
+    "explanation": "A proxy keeps the subject's interface and controls access to it. An adapter converts one object's interface into another that clients expect. A facade puts a new simple interface over a whole subsystem."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "`LazyImage` and `RealImage` both offer `draw()`. Which pattern is `LazyImage`?\n```python\nclass LazyImage:\n    def __init__(self, path):\n        self.path = path\n        self._real = None\n\n    def draw(self):\n        if self._real is None:\n            self._real = RealImage(self.path)  # slow: reads the file\n        self._real.draw()\n```",
+    "options": [
+      "Proxy",
+      "Composite",
+      "Builder",
+      "Adapter"
+    ],
+    "answer": 0,
+    "explanation": "`LazyImage` stands in for the real object with the same interface and creates it only when it is first needed. This is a virtual proxy."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "In Template Method, the base class gives one step an empty or default body, and subclasses may override it if they wish. What is such a step called?",
+    "options": [
+      "An abstract operation",
+      "A hook",
+      "A guard clause",
+      "A factory method"
+    ],
+    "answer": 1,
+    "explanation": "A hook is an optional extension point with a default, often empty, body. An abstract operation, by contrast, must be supplied by every concrete subclass."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Which pattern does this Java call chain show?\n```java\nReport r = Report.builder()\n        .title(\"Sales\")\n        .pageSize(40)\n        .landscape(true)\n        .build();\n```",
+    "options": [
+      "Prototype",
+      "Abstract Factory",
+      "Builder",
+      "Decorator"
+    ],
+    "answer": 2,
+    "explanation": "Settings are collected one call at a time on a helper object, and `build()` returns the finished `Report`. That is the fluent form of Builder."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "`PasteText` holds a reference to a document, the text to insert and the position, and offers `execute()` and `undo()`. `Formatter` is handed to an exporter, which calls it with whatever document it is working on. Which reading is right?",
+    "options": [
+      "Both are Commands, since each wraps behaviour in an object",
+      "Both are Strategies, since each can be swapped for another object",
+      "`PasteText` is a Strategy (a way of doing a job); `Formatter` is a Command (one request with its receiver and arguments)",
+      "`PasteText` is a Command (one request with its receiver and arguments); `Formatter` is a Strategy (a way of doing a job)"
+    ],
+    "answer": 3,
+    "explanation": "A command packages one particular request so that it can be stored, run later and undone. A strategy is a reusable algorithm that its context calls with fresh data each time."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What role does `make_writer` play in this Python code?\n```python\nclass Exporter:\n    def export(self, rows):\n        writer = self.make_writer()\n        for row in rows:\n            writer.write(row)\n\n    def make_writer(self):\n        raise NotImplementedError\n\nclass CsvExporter(Exporter):\n    def make_writer(self):\n        return CsvWriter()\n\nclass JsonExporter(Exporter):\n    def make_writer(self):\n        return JsonWriter()\n```",
+    "options": [
+      "A builder step: it assembles one writer piece by piece before `export` returns",
+      "A strategy: the caller passes the writer in when it calls `export`",
+      "A factory method: each subclass decides which writer class `export` will use",
+      "An adapter: it converts the interface of `CsvWriter` into that of `Exporter`"
+    ],
+    "answer": 2,
+    "explanation": "`export` asks `self.make_writer()` for an object without knowing its class, and each subclass overrides that method to return its own writer. Nothing is passed in by the caller, so it is not Strategy."
+  }
+]

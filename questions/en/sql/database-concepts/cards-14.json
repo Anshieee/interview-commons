@@ -1,0 +1,72 @@
+[
+  {
+    "id": 1,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Would you change the production database schema with hand-written SQL run manually, or with a migration tool such as Alembic or Flyway? Why?",
+    "explanation": "A migration tool keeps every schema change as a numbered file in Git, records in the database which ones have run, and applies the missing ones the same way on every developer machine, test server and production. Running SQL by hand works for a single database, but soon nobody knows exactly which changes the production schema has, and a new teammate cannot rebuild the database from scratch. With migrations, a code review can see the schema change next to the code that needs it. The tool does not make a change safe by itself, so a migration that rewrites a big table still needs care, and you should check what the generated SQL actually does. Manual SQL is fine only for one-off data fixes, and even those are better saved in a script."
+  },
+  {
+    "id": 2,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "What is write skew under snapshot isolation? Give an example.",
+    "explanation": "Write skew happens when two transactions read the same data, each makes a decision based on it, and then each writes to different rows, so neither sees the other's change and no write conflict is detected. A classic example is a hospital rule that at least one doctor must be on call. Two doctors are on call; each starts a transaction, sees that two are on call, and takes themselves off. Both commit, because they updated different rows, and now nobody is on call. Snapshot isolation, which many databases give at repeatable read, does not prevent this. You fix it with true serializable isolation, by locking the rows you read with SELECT FOR UPDATE, or by putting the rule into a constraint or a single row that both transactions must update."
+  },
+  {
+    "id": 3,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "Your team takes a database backup every night and has never needed one. How would you make sure those backups will actually work when you need them?",
+    "explanation": "A backup is only proven once it has been restored, so I would schedule regular restore tests, ideally automated, that restore the latest backup onto a separate server and run checks on it. The checks should go beyond the restore finishing: row counts of key tables, the time of the newest row, and a few application queries that must succeed. I would also measure how long the restore takes, because a backup that needs ten hours to restore may not meet the business's recovery time. Backups should be stored away from the database server, ideally in another location and protected from deletion, so a ransomware attack or a lost server does not take them too. Finally I would monitor that each night's backup really ran and alert when it did not, since silently failing backup jobs are a common surprise."
+  },
+  {
+    "id": 4,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "What is an advisory lock, and when would you use one instead of locking a row?",
+    "explanation": "An advisory lock is a lock on an arbitrary number or name that the database keeps for you but does not attach to any table or row; it only has meaning because your code agrees to take it. A row lock with SELECT FOR UPDATE protects a specific row and is the right tool when the thing you protect is that row. An advisory lock fits when there is no single row to lock, for example making sure only one server runs the nightly invoice job at a time, or serialising work for one customer across several tables. In PostgreSQL you could call pg_try_advisory_lock(42) at the start of the job and simply exit if it returns false. The risk is that the database cannot enforce it: any code path that forgets to take the lock is not protected."
+  },
+  {
+    "id": 5,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is the CAP theorem?",
+    "explanation": "The CAP theorem says that a distributed data store cannot guarantee all three of consistency, availability and partition tolerance at the same time. Consistency means every read sees the latest write, availability means every request gets a non-error response, and partition tolerance means the system keeps working when the network between nodes fails. Since network partitions cannot be ruled out in practice, the real choice is what to give up while a partition lasts: refuse some requests to stay consistent, or keep answering and possibly return stale data. A banking ledger usually leans toward consistency, while a shopping cart or a social media feed often leans toward availability."
+  },
+  {
+    "id": 6,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "What is the entity-attribute-value (EAV) model, and what are its drawbacks?",
+    "explanation": "In an EAV design, instead of one column per attribute, you store rows of the form entity id, attribute name, value, so a product with ten properties becomes ten rows. It looks attractive when different items have very different attributes, such as phones having RAM and books having an author, because new attributes need no schema change. The drawbacks are serious: every value usually ends up as text, so you lose proper data types, NOT NULL and foreign key checks; queries to rebuild a single product need many self-joins or pivoting; and the optimiser has poor statistics, so performance suffers as data grows. For most cases a few typed tables per category, or a JSON column for the variable attributes, is easier to query and validate. EAV still has a place in some systems, such as clinical data with thousands of optional measurements, where flexibility truly matters most."
+  },
+  {
+    "id": 7,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "An orders table has is_paid, is_shipped and is_cancelled boolean columns. Would you keep them or replace them with one status column?",
+    "explanation": "Separate booleans allow combinations that make no sense, such as an order that is cancelled and shipped at the same time, and every query must check several columns to know where an order stands. A single status column with values like pending, paid, shipped and cancelled allows exactly one state at a time, is easy to index and is easy to read in reports. If you need to know when each step happened, you can add paid_at and shipped_at timestamp columns, or a status history table. Booleans still make sense for independent facts that can really combine, such as is_gift and is_express on the same order. So I use one status column for a lifecycle and booleans for unrelated yes-or-no flags."
+  },
+  {
+    "id": 8,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "Explain the difference between an index scan, an index-only scan and a bitmap scan that you might see in a PostgreSQL query plan.",
+    "explanation": "In an index scan the database walks the index to find matching entries and then fetches each matching row from the table, which means one random read per row. An index-only scan happens when every column the query needs is in the index, so the table is not touched at all, apart from a quick visibility check, which makes it much faster. A bitmap scan is a middle path used when many rows match: the database first collects all matching row locations from one or more indexes into a bitmap, sorts them by physical page, and then reads each table page only once in order. Bitmap scans can also combine two indexes with AND or OR. Seeing which of these the planner chose tells you whether adding a column to an index, or changing a condition, could save a lot of random reads."
+  },
+  {
+    "id": 9,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Your app must show pharmacies within 5 km of the user. The current query computes the distance to every pharmacy and then filters, and it is getting slow. How would you improve it?",
+    "explanation": "Computing the distance formula for every row is a full scan, and a normal B-tree index on latitude and longitude cannot answer a circle query well, because it orders by only one dimension at a time. A quick improvement is to filter first by a bounding box, a range of latitude and longitude around the user, which an index can narrow, and then compute exact distances only for the rows left. The proper fix is a spatial index, such as a GiST index on a PostGIS geography column or a spatial index in MySQL, which groups points by area in an R-tree-like structure. Then a condition like ST_DWithin(location, user_point, 5000) uses the index and checks only nearby points. For a nearest-N query, PostGIS can also order by distance using the same index."
+  },
+  {
+    "id": 10,
+    "kind": "qa",
+    "difficulty": 3,
+    "text": "How does a database handle a deadlock between two transactions, and how can you make deadlocks less likely?",
+    "explanation": "A deadlock occurs when transaction A holds a lock that B needs while B holds a lock that A needs, so both wait forever. The database's lock manager detects this, typically by finding a cycle in a graph of which transaction waits for which, or by a lock timeout. It then chooses one transaction as the victim, rolls it back and returns an error, which lets the other one continue. The application should catch that error and retry the transaction. To make deadlocks rarer, keep transactions short, touch tables and rows in the same order everywhere, and have indexes in place so statements lock fewer rows."
+  }
+]

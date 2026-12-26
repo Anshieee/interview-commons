@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "After a crash, why is recovery on a journaling file system usually much quicker than a full consistency check of the volume?",
+    "options": [
+      "Only the journal, a small area of fixed size, has to be read and replayed",
+      "The file system keeps a second copy of every block and simply switches to it",
+      "A crash cannot interrupt an update on a journaling file system",
+      "The check runs on the data blocks only and skips all metadata"
+    ],
+    "answer": 0,
+    "explanation": "A full check must walk every inode, directory and allocation map, which grows with the size of the volume. Journal recovery looks only at the recent transactions in the log."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A shared directory has mode 1777: everyone may write to it and the sticky bit is set. Ingrid creates a file there. Besides the superuser, who may delete or rename that file?",
+    "options": [
+      "Only members of the directory's group",
+      "Nobody, because the sticky bit makes files in the directory permanent",
+      "Any user, because everyone has write permission on the directory",
+      "Ingrid, as the file's owner, and the owner of the directory"
+    ],
+    "answer": 3,
+    "explanation": "Without the sticky bit, write permission on the directory would let anyone remove any entry. The sticky bit limits removal and renaming to the file's owner, the directory's owner and the superuser."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A Unix-style inode holds 12 direct block pointers and one single indirect pointer. Blocks are 4 KB (1 KB = 1,024 bytes) and a block number takes 4 bytes. What is the largest file this inode can describe?",
+    "options": [
+      "4,108 KB",
+      "4,096 KB",
+      "1,036 KB",
+      "4,144 KB"
+    ],
+    "answer": 3,
+    "explanation": "An indirect block holds 4,096 ÷ 4 = 1,024 pointers, so the file can have 12 + 1,024 = 1,036 blocks, and 1,036 × 4 KB = 4,144 KB."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A file's permissions are shown as `rwxr-x--x`. What is the matching octal mode?",
+    "options": [
+      "715",
+      "751",
+      "741",
+      "755"
+    ],
+    "answer": 1,
+    "explanation": "`rwx` = 4 + 2 + 1 = 7, `r-x` = 4 + 1 = 5 and `--x` = 1, giving 751."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A 2 GiB volume is divided into 4 KiB clusters, and its file allocation table keeps one 4-byte entry per cluster. How large is the table?",
+    "options": [
+      "2 MiB",
+      "512 KiB",
+      "8 MiB",
+      "4 MiB"
+    ],
+    "answer": 0,
+    "explanation": "$2^{31} \\div 2^{12} = 2^{19}$ = 524,288 clusters. At 4 bytes each the table is $2^{21}$ bytes = 2 MiB."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "What does a journaling file system chiefly protect against?",
+    "options": [
+      "Loss of data when the disk itself wears out or breaks",
+      "Files being read by users who have no permission",
+      "The file system's own structures being left inconsistent by a crash or power cut in the middle of an update",
+      "Files being deleted by mistake by their owner"
+    ],
+    "answer": 2,
+    "explanation": "Updates are first recorded in a journal, so after a crash they can be completed or dropped as a whole. Journaling does nothing about hardware failure, human error or access control."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A file is stored with linked allocation: the directory holds the address of the first block, and each block holds the address of the next. Nothing is cached. How many disk blocks must be read to reach the file's 10th block?",
+    "options": [
+      "1",
+      "10",
+      "9",
+      "2"
+    ],
+    "answer": 1,
+    "explanation": "The address of each block is found only inside the block before it, so blocks 1 to 9 must be read to find the 10th, which is then read itself: 10 reads."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A program file is owned by root and has the setuid bit set. Thandi, an ordinary user, runs it. With whose privileges does the program run?",
+    "options": [
+      "Thandi's, because a process always runs as the user who started it",
+      "Nobody's, because setuid programs run without any privileges",
+      "Those of the file's group, because setuid switches the group ID",
+      "Root's, because setuid makes a program run with the effective user ID of the file's owner"
+    ],
+    "answer": 3,
+    "explanation": "The setuid bit sets the effective user ID of the new process to the owner of the program file. That is how tools such as password changers perform privileged steps for ordinary users."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A volume using contiguous allocation has free runs of 5, 12, 8 and 20 blocks. A new 7-block file is placed by best fit. Which run is chosen, and how many of its blocks stay free?",
+    "options": [
+      "The 5-block run, with the other 2 blocks placed in the next run",
+      "The 20-block run, leaving 13 blocks free",
+      "The 8-block run, leaving 1 block free",
+      "The 12-block run, leaving 5 blocks free"
+    ],
+    "answer": 2,
+    "explanation": "Best fit takes the smallest run that is large enough. The 5-block run is too small, and of 8, 12 and 20 the smallest is 8, which leaves 8 − 7 = 1 block."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A folder holds 1,000 files, each just 1 byte long, on a file system that hands out space in whole 4 KB blocks. How much disk space do the files' data blocks take up?",
+    "options": [
+      "4 KB",
+      "4,000 KB",
+      "1,000 bytes",
+      "1,000 KB"
+    ],
+    "answer": 1,
+    "explanation": "A block cannot be shared between files, so each 1-byte file occupies a whole 4 KB block: 1,000 × 4 KB = 4,000 KB."
+  }
+]

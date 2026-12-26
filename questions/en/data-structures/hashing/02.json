@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Under the hash function h(k) = k mod 9, which two of the keys 14, 31, 47, 59 and 62 collide?",
+    "options": [
+      "31 and 47",
+      "47 and 62",
+      "14 and 31",
+      "14 and 59"
+    ],
+    "answer": 3,
+    "explanation": "The remainders are 14 → 5, 31 → 4, 47 → 2, 59 → 5 and 62 → 8. Only 14 and 59 share a remainder, so only they land in the same bucket."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "With h(k) = k mod 9 and linear probing, an empty 9-slot table receives 18, 27, 10, 28 and 36 in that order. How many slots must an unsuccessful search for 45 examine before it can stop?",
+    "options": [
+      "9",
+      "6",
+      "1",
+      "5"
+    ],
+    "answer": 1,
+    "explanation": "The five keys end up in slots 0, 1, 2, 3 and 4, forming one cluster. 45 hashes to slot 0, so the search passes all five occupied slots and stops at the empty slot 5: six slots in all."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A linear-probing table of 7 slots with h(k) = k mod 7 holds 10, 17 and 24, inserted in that order. Key 17 is then deleted by simply marking its slot as empty, with no deletion marker. What does a later lookup of 24 do?",
+    "options": [
+      "It reports 24 as absent after looking at 2 slots",
+      "It finds 24 after looking at 2 slots",
+      "It finds 24 after looking at 3 slots",
+      "It reports 24 as absent after looking at all 7 slots"
+    ],
+    "answer": 0,
+    "explanation": "All three keys hash to slot 3, so they sit in slots 3, 4 and 5. The lookup sees 10 in slot 3, then the emptied slot 4, and an empty slot ends a probe: 24 in slot 5 is never reached. A deletion marker in slot 4 would have let the search continue."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "In Python, keys that compare equal must have equal hashes, and a dictionary treats them as one key. What does this print?\n```python\nd = {1: \"a\", 1.0: \"b\", True: \"c\"}\nprint(len(d), d[1])\n```",
+    "options": [
+      "`3 a`",
+      "`1 c`",
+      "`1 a`",
+      "`2 c`"
+    ],
+    "answer": 1,
+    "explanation": "`1 == 1.0 == True`, and all three hash to the same value, so they are one key. The first key object is kept and each later assignment replaces the value, leaving a single entry whose value is `c`."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A JavaScript `Map` and a plain object are each given the same two keys. What is logged?\n```js\nconst m = new Map();\nm.set(1, \"a\");\nm.set(\"1\", \"b\");\nconst o = {};\no[1] = \"a\";\no[\"1\"] = \"b\";\nconsole.log(m.size, Object.keys(o).length);\n```",
+    "options": [
+      "`2 2`",
+      "`1 1`",
+      "`2 1`",
+      "`1 2`"
+    ],
+    "answer": 2,
+    "explanation": "A `Map` keeps keys of any type apart, so the number 1 and the string `\"1\"` are two entries. A plain object turns property keys into strings, so both assignments write the same property `\"1\"`."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Keys 12, 22, 32, 45 and 55 are put, in that order, into an empty 10-slot table that uses h(k) = k mod 10 and linear probing. Each of the five keys is then looked up once. What is the average number of slots examined per lookup?",
+    "options": [
+      "1.4",
+      "2.25",
+      "1.0",
+      "1.8"
+    ],
+    "answer": 3,
+    "explanation": "12 sits in slot 2 (1 look), 22 in slot 3 (2), 32 in slot 4 (3), 45 in slot 5 (1), and 55 finds slot 5 taken and sits in slot 6 (2). The average is (1 + 2 + 3 + 1 + 2) ÷ 5 = 1.8."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A table of 11 slots uses quadratic probing: attempt number $i$ for key $k$ looks at slot $(k \\bmod 11 + i^2) \\bmod 11$, for $i = 0, 1, 2, \\dots$ The keys 22, 33, 44 and 55 arrive in that order. Where is 55 placed?",
+    "options": [
+      "Slot 3",
+      "Slot 6",
+      "Slot 9",
+      "Slot 4"
+    ],
+    "answer": 2,
+    "explanation": "All four keys hash to slot 0. 22 takes 0, 33 takes 0 + 1 = 1, 44 takes 0 + 4 = 4, and 55 finds 0, 1 and 4 taken and lands on 0 + 9 = 9."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A chained hash table stores 40 keys in 16 buckets. What is its load factor, which is also the average length of a chain?",
+    "options": [
+      "2.5",
+      "56",
+      "0.4",
+      "24"
+    ],
+    "answer": 0,
+    "explanation": "Load factor = keys ÷ buckets = 40 ÷ 16 = 2.5. With chaining it may be above 1, because one bucket can hold several keys."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A string hash adds up the alphabet positions of the letters (a = 1, b = 2, ..., z = 26) and takes the total mod 7. Which bucket does the word `lime` go to?",
+    "options": [
+      "0",
+      "3",
+      "4",
+      "5"
+    ],
+    "answer": 2,
+    "explanation": "l = 12, i = 9, m = 13, e = 5, which add up to 39. 39 = 5 × 7 + 4, so the word goes to bucket 4."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A table has 8 slots, and attempt number $i$ for key $k$ probes slot $(k \\bmod 8 + i^2) \\bmod 8$, for $i = 0, 1, 2, \\dots$ Slots 0, 1 and 4 are occupied and the other five are free. What happens when key 16 is inserted?",
+    "options": [
+      "The probes only ever reach slots 0, 1 and 4, so no free slot is found",
+      "It is stored in slot 2 on the third attempt",
+      "It is stored in slot 3 after the probes wrap around",
+      "It is stored in slot 5 on the fourth attempt"
+    ],
+    "answer": 0,
+    "explanation": "16 hashes to slot 0, and the squares 0, 1, 4, 9, 16, 25, ... leave only the remainders 0, 1 and 4 when divided by 8. The sequence therefore cycles through three occupied slots for ever, which is why quadratic probing is normally used with a prime table size kept at most half full."
+  }
+]

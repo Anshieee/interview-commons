@@ -1,0 +1,58 @@
+[
+  {
+    "id": 1,
+    "kind": "tf",
+    "difficulty": 1,
+    "text": "A switch that receives a frame for a destination MAC address it has not yet learned sends the frame out of every port except the one it came in on.",
+    "answer": true,
+    "explanation": "This is flooding: the switch cannot know where the destination is, so it tries every other port. It learns the right port when the destination sends a frame of its own."
+  },
+  {
+    "id": 2,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "The round-trip time of a ping between two distant cities is set mainly by the bandwidth of the link, so moving from 100 Mbit/s to 1 Gbit/s cuts it to about a tenth.",
+    "answer": false,
+    "explanation": "Bandwidth is how much data fits through per second. A small ping's delay comes mostly from the distance the signal travels and from queuing in routers, and neither changes with a faster link."
+  },
+  {
+    "id": 3,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "A load balancer that works only at layer 4 can send requests for `/images` to one group of servers and requests for `/api` to another.",
+    "answer": false,
+    "explanation": "The URL path is inside the HTTP message. A layer-4 balancer sees only IP addresses and port numbers, so routing by path needs a layer-7 balancer that reads the request."
+  },
+  {
+    "id": 4,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "A switch placed between two hosts replaces the source MAC address of each frame with its own MAC address before passing the frame on.",
+    "answer": false,
+    "explanation": "A switch forwards frames unchanged and the hosts cannot see it. It is a router that puts the packet into a new frame carrying its own MAC address as the source."
+  },
+  {
+    "id": 5,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "Yuki runs traceroute and sees a row of asterisks at hop 6 followed by normal replies from hops 7 to 12; this shows that the router at hop 6 is dropping the traffic that passes through it.",
+    "answer": false,
+    "explanation": "The later hops answered, so packets are getting past hop 6. That router is simply not sending, or is rate-limiting, the ICMP Time Exceeded messages that traceroute depends on."
+  },
+  {
+    "id": 6,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "When a packet crosses several routers with no NAT on the way, its source and destination IP addresses stay the same from end to end, while the MAC addresses on the frame that carries it change at every hop.",
+    "answer": true,
+    "explanation": "IP addresses name the two end hosts. MAC addresses only name the two ends of the current link, so each router builds a fresh frame for the next link."
+  },
+  {
+    "id": 7,
+    "kind": "tf",
+    "difficulty": 2,
+    "text": "An ARP request is sent as a broadcast frame to the whole local network, while the ARP reply normally goes back as a unicast frame to the host that asked.",
+    "answer": true,
+    "explanation": "The asker does not know the target's MAC address, so it has to broadcast. The target learns the asker's MAC address from the request and can answer it directly."
+  }
+]

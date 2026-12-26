@@ -1,0 +1,128 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Product(product_id, price) holds today's price, yet Order_Line(order_id, product_id, qty, unit_price) stores a price too. Why is unit_price in Order_Line not a normalisation mistake?",
+    "options": [
+      "Normal forms apply only to key columns, not to prices",
+      "A column may be copied freely when two tables are joined often",
+      "It is a mistake: unit_price should be removed and read from Product",
+      "It records the price charged on that order, which product_id no longer determines once prices change"
+    ],
+    "answer": 3,
+    "explanation": "The price charged on an order is a fact about that order line, fixed at the time of sale. Today's price in Product is a different fact, so neither copy is redundant."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "A reviewer writes on a design: \"this non-key column depends on another non-key column, not directly on the key\". Which normal form is the reviewer checking?",
+    "options": [
+      "3NF",
+      "4NF",
+      "1NF",
+      "2NF"
+    ],
+    "answer": 0,
+    "explanation": "3NF forbids transitive dependencies, where a non-key column is determined by another non-key column. 2NF is about dependence on part of a composite key."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Enrol has the primary key (student_id, course_id) and holds the rows (1, 10), (1, 20) and (2, 10). Which new row is rejected?",
+    "options": [
+      "(2, 10)",
+      "(2, 20)",
+      "(1, 30)",
+      "(3, 10)"
+    ],
+    "answer": 0,
+    "explanation": "A composite key forbids repeating the whole pair, and (2, 10) is already stored. The other rows repeat one value but form a new pair."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Sale(sale_id, shop_id, shop_address, amount) holds 3,000 sales made by 12 shops, so each shop's address is repeated on every one of its sales. The address is moved into Shop(shop_id, shop_address). How many fewer address values are stored?",
+    "options": [
+      "3,000",
+      "2,999",
+      "2,988",
+      "12"
+    ],
+    "answer": 2,
+    "explanation": "Before, there is one address value per sale: 3,000. Afterwards there is one per shop: 12. The saving is $3000 - 12 = 2988$."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "These are five rows of a Session table.\n| lab | day | slot | tutor |\n| --- | --- | --- | --- |\n| L1 | Mon | 1 | Ito |\n| L2 | Mon | 1 | Ito |\n| L2 | Mon | 2 | Ito |\n| L3 | Tue | 1 | Ito |\n| L3 | Tue | 2 | Okoye |\nNo single column is unique here. Judging only from these rows, which pair of columns could be a candidate key?",
+    "options": [
+      "(day, slot)",
+      "(lab, tutor)",
+      "(lab, day)",
+      "(lab, slot)"
+    ],
+    "answer": 3,
+    "explanation": "The five (lab, slot) pairs are all different: L1-1, L2-1, L2-2, L3-1 and L3-2. L2 with Mon, Mon with slot 1 and L2 with Ito each appear twice, so the other pairs repeat."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "Employee(emp_id, national_no, name) has two candidate keys, emp_id and national_no, and emp_id is the primary key. A reviewer says the chain emp_id → national_no → name is a transitive dependency that breaks 3NF. Is the reviewer right?",
+    "options": [
+      "Yes, but only because national_no is not the primary key",
+      "No: national_no is a candidate key, so the table is in 3NF and in BCNF",
+      "No: the table breaks 2NF, not 3NF",
+      "Yes: name must move to a table keyed by national_no"
+    ],
+    "answer": 1,
+    "explanation": "3NF and BCNF are broken only when the determinant is not a key. national_no is a candidate key, so national_no → name is harmless; the normal forms treat every candidate key alike, whichever is chosen as primary."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Pupil.class_id is a nullable foreign key to Class.id, and Class holds the ids 10, 20 and 30. Four pupils are inserted one at a time with class_id 20, NULL, 40 and 10. How many of the four inserts succeed?",
+    "options": [
+      "4",
+      "3",
+      "2",
+      "1"
+    ],
+    "answer": 1,
+    "explanation": "20 and 10 exist in Class, and a NULL foreign key is not checked, so those three rows are accepted. 40 matches no Class row and is rejected."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Order_Line.product_id is a foreign key to Product.id, written with no ON DELETE clause. Someone tries to delete a product that three order lines refer to. What happens by default?",
+    "options": [
+      "The product and its three order lines are deleted",
+      "The product is deleted, and product_id becomes NULL in the three lines",
+      "The delete is rejected",
+      "The product is deleted, and the three lines keep the old id"
+    ],
+    "answer": 2,
+    "explanation": "With no ON DELETE clause the rule is NO ACTION: a delete that would leave referring rows without a match fails. Cascading or setting NULL happens only when asked for."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "These are the rows of Shift(worker, day, site, van).\n| worker | day | site | van |\n| --- | --- | --- | --- |\n| Ana | Mon | North | V1 |\n| Ana | Tue | South | V2 |\n| Ben | Mon | South | V2 |\n| Ben | Tue | North | V3 |\n| Chi | Mon | North | V3 |\n| Chi | Tue | North | V1 |\nWhich functional dependency do these rows prove false?",
+    "options": [
+      "(worker, van) → day",
+      "site → van",
+      "(worker, day) → site",
+      "van → site"
+    ],
+    "answer": 1,
+    "explanation": "North appears with V1 and with V3, so the site does not fix the van. V1 and V3 are always at North and V2 always at South, and no two rows share the same (worker, day) or the same (worker, van), so the other three are not contradicted."
+  }
+]

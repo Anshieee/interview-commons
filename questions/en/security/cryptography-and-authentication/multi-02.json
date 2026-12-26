@@ -1,0 +1,199 @@
+[
+  {
+    "id": 1,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "Attackers are trying username and password pairs leaked from other sites against a shop's login page. Which of these measures reduce the number of accounts they get into?",
+    "options": [
+      "Requiring a second factor at login",
+      "Refusing, at sign-up and at password change, passwords that appear in lists from known breaches",
+      "Serving the login page over HTTPS",
+      "Adding a per-user salt to the stored password hashes",
+      "Showing the typed password as dots in the form",
+      "Limiting login attempts for each account and for each source address"
+    ],
+    "answer": [
+      0,
+      1,
+      5
+    ],
+    "explanation": "A second factor makes a correct password insufficient, limits slow the trying, and a breach-list check keeps reused passwords out. Salts protect a stolen table, HTTPS protects the connection and dots protect against onlookers; none of them stops a correct password typed by an attacker."
+  },
+  {
+    "id": 2,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "A fake login page passes on everything a victim types to the real site within seconds, and so obtains a signed-in session. Against which of these second steps does that relay fail, because the response is tied to the address of the site that asked for it?",
+    "options": [
+      "A code from a printed list of one-time backup codes",
+      "A FIDO2 hardware security key used through WebAuthn",
+      "A six-digit code from an authenticator app",
+      "A passkey kept on the user's phone",
+      "A six-digit code sent by text message"
+    ],
+    "answer": [
+      1,
+      3
+    ],
+    "explanation": "Security keys and passkeys sign a challenge together with the address of the site the browser is really on, so a response made for the fake site is worthless on the real one. Any code that the user reads and types can be typed into the fake page and passed on."
+  },
+  {
+    "id": 3,
+    "kind": "multi",
+    "difficulty": 3,
+    "text": "A group of 20 people wants every pair to be able to talk privately. With symmetric keys alone, each pair needs its own secret key. With public-key encryption, each person has one key pair. Which of these statements are true?",
+    "options": [
+      "The symmetric scheme needs 190 keys in all",
+      "In the symmetric scheme each person holds 20 keys",
+      "The public-key scheme needs 20 key pairs in all",
+      "When a 21st person joins, the public-key scheme needs 21 new key pairs",
+      "When a 21st person joins, the symmetric scheme needs 20 new keys"
+    ],
+    "answer": [
+      0,
+      2,
+      4
+    ],
+    "explanation": "There are $20 \\times 19 / 2 = 190$ pairs, and each person shares a key with the 19 others. A newcomer needs one key with each of the 20 members under the symmetric scheme, but only one new key pair under the public-key scheme."
+  },
+  {
+    "id": 4,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "Which of these feats would count as breaking a cryptographic hash function such as SHA-256?",
+    "options": [
+      "Computing the hash of a 1 GB file in a few seconds",
+      "Finding two different inputs that have the same hash",
+      "Given only a hash value, finding an input that produces it, far faster than by trying inputs one after another",
+      "Showing that changing one letter of the input changes about half of the output bits",
+      "Recovering a four-digit PIN from its hash by hashing all 10,000 PINs",
+      "Given an input, finding a different input with the same hash"
+    ],
+    "answer": [
+      1,
+      2,
+      5
+    ],
+    "explanation": "Collisions, preimages and second preimages are the three things a cryptographic hash must make infeasible. Speed and the avalanche of changed bits are intended, and searching a tiny set of inputs says nothing against the function."
+  },
+  {
+    "id": 5,
+    "kind": "multi",
+    "difficulty": 1,
+    "text": "Lucas says the customer notes in an export file are \"encrypted\". Which of these treatments would in fact leave the notes readable by anyone who obtains the file, with no key needed?",
+    "options": [
+      "URL percent-encoding",
+      "Base64 encoding",
+      "Hex encoding",
+      "AES encryption",
+      "gzip compression",
+      "RSA encryption with the recipient's public key"
+    ],
+    "answer": [
+      0,
+      1,
+      2,
+      4
+    ],
+    "explanation": "Encodings and compression are public, keyless transformations that anyone can reverse. Only AES and RSA depend on a key that the finder of the file does not have."
+  },
+  {
+    "id": 6,
+    "kind": "multi",
+    "difficulty": 3,
+    "text": "A stolen table holds 200,000 password hashes, each made with a slow function and its own random salt. An attacker's machines compute 20,000 of these hashes a second, and the attacker has a list of 1,000,000 likely passwords. Which of these statements are true?",
+    "options": [
+      "Trying the whole list against one user takes 50 seconds",
+      "If each hash took twice as long to compute, each of these times would double",
+      "Trying the whole list against every user takes 10,000,000 seconds, which is more than 100 days",
+      "Had there been no salts, one 50-second pass over the list would have tested every user at once",
+      "Because of the salts, cracking one chosen user takes 200,000 times as long as it would without them"
+    ],
+    "answer": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "explanation": "One user costs 1,000,000 / 20,000 = 50 seconds, with or without a salt. With salts the work is repeated for each of the 200,000 users, 10,000,000 seconds or about 116 days; without them one pass serves for all."
+  },
+  {
+    "id": 7,
+    "kind": "multi",
+    "difficulty": 3,
+    "text": "Two services protect their messages with AES-GCM, an authenticated encryption mode, under one shared key. Which of these statements are true?",
+    "options": [
+      "The receiver decrypts with a different key from the one the sender encrypted with",
+      "The nonce may travel with the message in the clear",
+      "A message altered in transit is rejected when the receiver decrypts it",
+      "The same nonce must never be used for two messages under the same key",
+      "The authentication tag proves to an outside party which of the two services wrote a message"
+    ],
+    "answer": [
+      1,
+      2,
+      3
+    ],
+    "explanation": "Authenticated encryption checks a tag on decryption, so tampering is detected, and its nonce need only be unique, not secret; a repeated nonce breaks both secrecy and integrity. The mode is symmetric: both services hold the same key, so the tag cannot show which of them wrote a message."
+  },
+  {
+    "id": 8,
+    "kind": "multi",
+    "difficulty": 3,
+    "text": "An app stores each user's 4-digit PIN as its SHA-256 hash, with no salt. An attacker copies the table. Which of these statements are true?",
+    "options": [
+      "There are only 10,000 possible PINs to try",
+      "Adding a random salt for each user would make the PINs safe from this attacker",
+      "The attacker can hash every possible PIN once and then look up every user's PIN in the result",
+      "Even if a slow hash held the attacker to 10 guesses a second, one user's PIN would be found within 17 minutes",
+      "As SHA-256 gives 256-bit outputs, the attacker faces about $2^{256}$ guesses"
+    ],
+    "answer": [
+      0,
+      2,
+      3
+    ],
+    "explanation": "The strength of a hashed secret is limited by the number of possible inputs, here 10,000, not by the size of the output. At 10 guesses a second that is 1,000 seconds, under 17 minutes, and a salt only makes the attacker repeat that small search for each user."
+  },
+  {
+    "id": 9,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "A site emails a link containing a token to users who have forgotten their password. Which of these are properties the token should have?",
+    "options": [
+      "It comes from a cryptographically secure random generator",
+      "It is shown on the web page right after the reset is requested, as well as emailed",
+      "It stops working once it has been used",
+      "It is the same for a given user every time, so that old emails keep working",
+      "It expires after a short time, such as an hour",
+      "It is computed from the user's email address and the current date"
+    ],
+    "answer": [
+      0,
+      2,
+      4
+    ],
+    "explanation": "The token stands in for the password, so it must be unguessable, usable once and short-lived. A fixed or computable token can be reused or worked out, and showing it on the page gives it to whoever typed the address, not to the owner of the mailbox."
+  },
+  {
+    "id": 10,
+    "kind": "multi",
+    "difficulty": 2,
+    "text": "A browser connects to `https://mail.example.org`. Which of these does it check before it trusts the connection?",
+    "options": [
+      "The certificate chains, through valid signatures, to a root authority that the browser already trusts",
+      "The certificate comes from the same authority as that of the last site the user visited",
+      "The server proves in the handshake that it holds the private key matching the certificate",
+      "The certificate contains the server's private key",
+      "The certificate lists the name `mail.example.org`",
+      "Today's date lies inside the certificate's validity period"
+    ],
+    "answer": [
+      0,
+      2,
+      4,
+      5
+    ],
+    "explanation": "The name, the dates, the chain of signatures and proof of the private key together show that the server is the one named. A certificate never holds a private key, and any trusted authority will do."
+  }
+]

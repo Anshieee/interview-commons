@@ -1,0 +1,65 @@
+[
+  {
+    "id": 1,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "In Cache-Control, what is the difference between no-cache and no-store?",
+    "explanation": "The names are confusing, so interviewers like this one. no-store means no cache, neither the browser nor a proxy, may keep any copy of the response at all, so every request goes to the server and downloads the full body again. no-cache means a cache may keep a copy, but it must check with the server before using it, usually with an ETag or Last-Modified validator. If nothing changed, the server answers 304 Not Modified with no body, which saves bandwidth while still guaranteeing fresh data. So no-store is for sensitive data like a bank statement, while no-cache is for content that changes often but is safe to keep on disk."
+  },
+  {
+    "id": 2,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is the Host header for, and how can one server host many websites on a single IP address?",
+    "explanation": "The Host header tells the server which domain name the client wants, for example Host: shop.example.com. Since many domain names can point to the same IP address, the server reads this header to decide which site's content and configuration to use; this is called name-based virtual hosting. With HTTPS the server must pick the right certificate before it sees any HTTP header, so the client also sends the domain name in the TLS handshake through an extension called SNI. A misconfigured server that ignores the Host header might show the wrong site or its default page."
+  },
+  {
+    "id": 3,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "Why is HTTP called a stateless protocol, and how do web applications remember a logged-in user?",
+    "explanation": "HTTP is stateless because each request is handled on its own, and the server keeps no built-in memory of earlier requests from the same client. That makes servers simpler and easier to scale, since any server behind a load balancer can answer any request. To remember a user, the application sends something with every request that identifies them, usually a cookie holding a session ID or a token in the Authorization header. For example, after login the server sets a session cookie, the browser returns it on every later request, and the server looks up who the user is."
+  },
+  {
+    "id": 4,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "What is a persistent (keep-alive) connection in HTTP, and why does it help?",
+    "explanation": "A persistent connection keeps one TCP connection open so several HTTP requests and responses can travel over it, instead of opening a new connection for every request. Each new connection costs a TCP handshake and, with HTTPS, a TLS handshake, so reusing one saves round trips and CPU time. HTTP/1.1 keeps connections open by default unless a side sends Connection: close. The trade-off is that the server holds idle connections in memory, so servers close them after a timeout. A page with fifty small images loads noticeably faster when those requests reuse a few open connections."
+  },
+  {
+    "id": 5,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "Some users suddenly get 400 or 431 errors on every page of your site, while others are fine. Clearing cookies fixes it for them. What is happening?",
+    "explanation": "The cookies sent with each request have become too large for the server or proxy, which limit the total size of request headers, often to around 8 KB. This usually happens when the app or analytics scripts keep adding cookies, or store large data such as a cart or a JWT with many claims inside a cookie, and it builds up only for some users. Status 431 means request header fields too large, and some servers report it as a plain 400. The fix is to store large data on the server and keep only a small ID in the cookie, remove unused cookies, and set narrow Path and Domain values so cookies are not sent where they are not needed. Raising the header limit on the server only hides the problem."
+  },
+  {
+    "id": 6,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "Should API responses be compressed with gzip, and what is the trade-off?",
+    "explanation": "Compressing text responses such as JSON, HTML and CSS usually shrinks them by 70 to 90 percent, so a 200 KB response may travel as about 30 KB. That saves bandwidth costs and makes pages much faster on slow mobile networks. The cost is CPU time on the server to compress and on the client to decompress, which is small for text but not free at very high request rates. It is pointless for images, videos and zip files, which are already compressed, and for tiny responses of a few hundred bytes, where the saving is lost in headers. So I would enable compression for text above about 1 KB, ideally at the reverse proxy or CDN, and skip it for already compressed media."
+  },
+  {
+    "id": 7,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "After moving a site to HTTPS, should you close port 80 completely or keep it open to redirect to HTTPS?",
+    "explanation": "If you close port 80, users who type the address without https, or follow old links, get a connection error instead of your site, which looks like an outage. Keeping port 80 open with a permanent 301 redirect to the HTTPS version sends those users to the right place. The weak point is that the very first plain HTTP request can be intercepted on a hostile network before the redirect happens. That is why you add the HSTS header on the HTTPS responses, so the browser goes straight to HTTPS on later visits, and you can submit the domain to the browser preload list to cover even the first visit. The redirect should send no sensitive content and should not serve the real site over HTTP."
+  },
+  {
+    "id": 8,
+    "kind": "qa",
+    "difficulty": 2,
+    "text": "After you add a rule that redirects HTTP to HTTPS, the site goes into an endless redirect loop. TLS is handled by a load balancer in front of the app. What is happening?",
+    "explanation": "The load balancer accepts HTTPS from the user, removes the TLS, and forwards the request to the app over plain HTTP. The app sees an HTTP request, applies the new rule and redirects to HTTPS, the browser follows it, and the same thing happens again forever. The fix is to make the app look at the X-Forwarded-Proto header set by the load balancer to learn the scheme the user actually used, and only redirect when that header says http. Many frameworks have a trusted-proxy setting that does this for you. Another option is to do the redirect at the load balancer itself, which is often the simplest."
+  },
+  {
+    "id": 9,
+    "kind": "qa",
+    "difficulty": 1,
+    "text": "What do the HEAD and OPTIONS methods in HTTP do?",
+    "explanation": "HEAD asks for exactly the same response as GET but without the body, so the client gets only the status code and headers. It is useful to check whether a resource exists, how large it is or whether it has changed, without downloading it. OPTIONS asks the server which methods and features are allowed for a URL, and the answer lists them in the Allow header. Browsers send OPTIONS automatically as the preflight check for some cross-origin requests. Both methods are safe, meaning they should never change data on the server."
+  }
+]

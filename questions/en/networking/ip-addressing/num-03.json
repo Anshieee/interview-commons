@@ -1,0 +1,86 @@
+[
+  {
+    "id": 1,
+    "kind": "num",
+    "difficulty": 1,
+    "text": "An IPv6 address is 128 bits long. How many bytes does it take up in a packet header?",
+    "answer": 16,
+    "unit": "bytes",
+    "explanation": "128 bits ÷ 8 bits per byte = 16 bytes."
+  },
+  {
+    "id": 2,
+    "kind": "num",
+    "difficulty": 2,
+    "text": "A printer is at 192.168.14.77/28. What is the last octet of its subnet's broadcast address?",
+    "answer": 79,
+    "explanation": "A /28 has blocks of 16 addresses. 77 lies in the block 64 to 79, and the last address of the block, 192.168.14.79, is the broadcast."
+  },
+  {
+    "id": 3,
+    "kind": "num",
+    "difficulty": 3,
+    "text": "One route must cover both 192.168.90.0/24 and 192.168.101.0/24 and be as specific as possible. What is its prefix length? Type only the number after the slash.",
+    "answer": 18,
+    "explanation": "In binary 90 is 01011010 and 101 is 01100101, which share only their first 2 bits. The route keeps 16 + 2 = 18 bits: 192.168.64.0/18."
+  },
+  {
+    "id": 4,
+    "kind": "num",
+    "difficulty": 2,
+    "text": "A /20 block is cut into equal subnets, each the smallest size that still holds 100 hosts. How many subnets does the block give?",
+    "answer": 32,
+    "unit": "subnets",
+    "explanation": "100 hosts need a /25 (126 usable addresses). From /20 to /25 is 5 more bits, so the block gives $2^5 = 32$ subnets."
+  },
+  {
+    "id": 5,
+    "kind": "num",
+    "difficulty": 3,
+    "text": "Two servers, 172.16.37.10 and 172.16.44.200, must sit in one subnet that is as small as possible. What is its prefix length? Type only the number after the slash.",
+    "answer": 20,
+    "explanation": "In binary 37 is 00100101 and 44 is 00101100: the third octets agree in their first 4 bits only. So 16 + 4 = 20 bits are shared, and both hosts are in 172.16.32.0/20."
+  },
+  {
+    "id": 6,
+    "kind": "num",
+    "difficulty": 2,
+    "text": "A router advertises the single summary route 172.16.64.0/18. How many /24 networks does that route cover?",
+    "answer": 64,
+    "unit": "networks",
+    "explanation": "From /18 to /24 there are 6 more bits, so the route covers $2^6 = 64$ networks, 172.16.64.0/24 to 172.16.127.0/24."
+  },
+  {
+    "id": 7,
+    "kind": "num",
+    "difficulty": 1,
+    "text": "The last non-zero octet of a subnet mask is 11110000 in binary. What is that octet in decimal?",
+    "answer": 240,
+    "explanation": "The four leading ones are worth 128 + 64 + 32 + 16 = 240."
+  },
+  {
+    "id": 8,
+    "kind": "num",
+    "difficulty": 2,
+    "text": "The host 10.37.150.9 has a /19 prefix. What is the third octet of its network address?",
+    "answer": 128,
+    "explanation": "A /19 keeps the top three bits of the third octet, so its subnets start every 32: ... 96, 128, 160. 150 falls in the block that starts at 128 (network 10.37.128.0)."
+  },
+  {
+    "id": 9,
+    "kind": "num",
+    "difficulty": 3,
+    "text": "Used as one subnet, a /23 has a certain number of usable host addresses. If it is cut into /27 subnets instead, how many fewer usable host addresses are there in all?",
+    "answer": 30,
+    "unit": "addresses",
+    "explanation": "One /23 has 510 usable addresses. Cut up, it makes 16 subnets of 30 usable each, 480 in all, so 30 are lost: each of the 16 subnets needs its own network and broadcast address instead of one pair for the whole block."
+  },
+  {
+    "id": 10,
+    "kind": "num",
+    "difficulty": 2,
+    "text": "Tunde needs room for exactly 63 hosts in one subnet. What is the longest prefix length that works? Type only the number after the slash.",
+    "answer": 25,
+    "explanation": "A /26 has 64 addresses but only 62 usable ones, one too few. The next size up, /25, has 126."
+  }
+]

@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "What is the output of this program?\n```python\nfrom dataclasses import dataclass\n\n@dataclass\nclass Book:\n    title: str\n    pages: int = 100\n\na = Book(\"Dune\", 412)\nb = Book(\"Dune\", 412)\nprint(a == b, a is b, Book(\"Emma\"))\n```",
+    "options": [
+      "`True False Book('Emma', 100)`",
+      "`True False Book(title='Emma', pages=100)`",
+      "`True False` and then a default text such as `<__main__.Book object at 0x...>`",
+      "`False False Book(title='Emma', pages=100)`"
+    ],
+    "answer": 1,
+    "explanation": "`@dataclass` writes an `__eq__` that compares the fields and a `__repr__` that shows the class name and every field. `a` and `b` are equal but are two separate objects, and `pages` takes its default of 100."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "What does this print?\n```python\nfrom itertools import accumulate\nimport operator\n\nsteps = [3, 1, 4, 1, 5]\npeaks = list(accumulate(steps, max))\ngrown = list(accumulate([2, 3, 4], operator.mul, initial=1))\nprint(peaks, grown)\n```",
+    "options": [
+      "`[3, 4, 8, 9, 14] [1, 2, 6, 24]`",
+      "`[3, 3, 4, 4, 5] [2, 6, 24]`",
+      "`[5, 5, 5, 5, 5] [1, 2, 6, 24]`",
+      "`[3, 3, 4, 4, 5] [1, 2, 6, 24]`"
+    ],
+    "answer": 3,
+    "explanation": "With `max` as the function each output is the largest value so far: 3, 3, 4, 4, 5. With `initial=1` the output starts with 1 and has one more item than the input: 1, 1 × 2 = 2, 2 × 3 = 6 and 6 × 4 = 24."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this program print?\n```python\nflags = {\"\": True, 0: True}\nnames = [\"\", \"0\", \" \"]\nprint(any(flags), any(flags.values()), all(names[1:]), any(names[:1]))\n```",
+    "options": [
+      "`True True True False`",
+      "`False True False False`",
+      "`False True True True`",
+      "`False True True False`"
+    ],
+    "answer": 3,
+    "explanation": "Iterating over a dictionary gives its keys, and both keys, the empty string and 0, are falsy. The values are true. The strings `\"0\"` and `\" \"` are not empty, so both are truthy, while the empty string is not."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "What is the output of this program?\n```python\nfrom functools import partial\n\ndef power(base, exponent):\n    return base ** exponent\n\nsquare = partial(power, exponent=2)\ntwo_to = partial(power, 2)\nprint(square(7), two_to(5), two_to(exponent=3))\n```",
+    "options": [
+      "`49 32 8`",
+      "`49 25 8`",
+      "`128 32 8`",
+      "`49 32 9`"
+    ],
+    "answer": 0,
+    "explanation": "`partial` fixes some arguments ahead of time. `square(7)` is `power(7, exponent=2)`, which is 49, and `two_to` fixes `base` at 2, giving 2 ** 5 = 32 and 2 ** 3 = 8."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this program print?\n```python\ngroups = {frozenset(\"ab\"), frozenset(\"ba\"), frozenset(\"abc\")}\nkey = frozenset([\"b\", \"a\"])\nprint(len(groups), key in groups, {\"a\", \"b\"} == key, len({(1, 2), (2, 1)}))\n```",
+    "options": [
+      "`2 True True 1`",
+      "`2 True False 2`",
+      "`2 True True 2`",
+      "`3 True True 2`"
+    ],
+    "answer": 2,
+    "explanation": "Frozensets with the same items are equal whatever order they were built in, so the set holds 2 of them and `key` is found. A set equals a frozenset with the same items. Tuples are ordered, so `(1, 2)` and `(2, 1)` are different."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this program print?\n```python\nd = dict(a=1, b=2, c=3)\nd[\"a\"] = 9\nlast = d.popitem()\ngone = d.pop(\"z\", 0)\nfirst = next(iter(d))\nprint(last, gone, first, d)\n```",
+    "options": [
+      "`('c', 3) None a {'a': 9, 'b': 2}`",
+      "`('a', 9) 0 b {'b': 2, 'c': 3}`",
+      "`('c', 3) 0 a {'a': 9, 'b': 2}`",
+      "Nothing: it raises `KeyError`, because `z` is not a key"
+    ],
+    "answer": 2,
+    "explanation": "`popitem` removes the most recently inserted key; changing the value of `a` did not move it, so the pair removed is `('c', 3)`. `pop` with a default returns 0 for the missing key instead of raising an error."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "What is printed when this code runs?\n```python\nfrom pathlib import PurePosixPath\n\na = PurePosixPath(\"src//pkg/./mod.py\")\nb = PurePosixPath(\"src/pkg/../pkg/mod.py\")\nsame = a == PurePosixPath(\"src/pkg/mod.py\")\nprint(a, same, a == b, len(b.parts), a.relative_to(\"src\"))\n```",
+    "options": [
+      "`src/pkg/mod.py True False 5 pkg/mod.py`",
+      "`src/pkg/mod.py True True 3 pkg/mod.py`",
+      "`src//pkg/./mod.py False False 5 pkg/mod.py`",
+      "`src/pkg/mod.py True False 5 /pkg/mod.py`"
+    ],
+    "answer": 0,
+    "explanation": "A pure path drops repeated slashes and single dots but keeps `..`, because removing it could point somewhere else when a link is involved. So `a` equals `src/pkg/mod.py`, `b` keeps all five of its parts and differs from `a`, and `relative_to` strips the leading `src`."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What does this program print?\n```python\ntasks = [(\"write\", False), (\"test\", True), (\"plan\", True), (\"ship\", False), (\"fix\", True)]\ntasks.sort(key=lambda t: not t[1])\nprint([name for name, urgent in tasks])\n```",
+    "options": [
+      "`['test', 'plan', 'fix', 'write', 'ship']`",
+      "`['write', 'ship', 'test', 'plan', 'fix']`",
+      "`['test', 'plan', 'fix', 'ship', 'write']`",
+      "`['fix', 'plan', 'test', 'ship', 'write']`"
+    ],
+    "answer": 0,
+    "explanation": "The key is `False` for urgent tasks and `True` for the others, and `False` sorts before `True`. Because the sort is stable, each group keeps its original order: test, plan, fix and then write, ship."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What is the output of this program?\n```python\nfrom operator import itemgetter\n\nrows = [(\"b\", 2, \"x\"), (\"a\", 2, \"y\"), (\"c\", 1, \"z\"), (\"a\", 1, \"w\")]\nrows.sort(key=itemgetter(1, 0))\nprint(\"\".join(r[2] for r in rows), itemgetter(2, 0)(rows[0]))\n```",
+    "options": [
+      "`wzyx ('a', 'w')`",
+      "`wyxz ('w', 'a')`",
+      "`wzyx ('w', 'a')`",
+      "`zwxy ('z', 'c')`"
+    ],
+    "answer": 2,
+    "explanation": "`itemgetter(1, 0)` builds the key `(number, letter)`, so the rows sort as (1, a), (1, c), (2, a), (2, b), whose third fields spell `wzyx`. `itemgetter(2, 0)` applied to the first row `('a', 1, 'w')` returns `('w', 'a')`."
+  },
+  {
+    "id": 10,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "What is the output of this program?\n```python\nprint(f\"[{'ab':-^7}] [{'abc':-^6}] [{5:->4}] [{5:-<4}]\")\n```",
+    "options": [
+      "`[---ab--] [--abc-] [---5] [5---]`",
+      "`[--ab---] [-abc--] [---5] [5---]`",
+      "`[--ab--] [-abc-] [---5] [5---]`",
+      "`[--ab---] [-abc--] [5---] [---5]`"
+    ],
+    "answer": 1,
+    "explanation": "`^` centres the text, and when the padding cannot be split evenly the extra fill character goes on the right: 2 and 3 around `ab`, 1 and 2 around `abc`. `>` aligns to the right and `<` to the left."
+  }
+]

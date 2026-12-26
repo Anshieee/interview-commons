@@ -1,0 +1,128 @@
+[
+  {
+    "id": 1,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "Which field of the IPv4 header tells the receiving host whether a packet's payload goes to TCP or to UDP, and with which values?",
+    "options": [
+      "The Time to Live field: 64 for TCP and 128 for UDP",
+      "The Identification field: even for TCP and odd for UDP",
+      "The Protocol field: 17 for TCP and 6 for UDP",
+      "The Protocol field: 6 for TCP and 17 for UDP"
+    ],
+    "answer": 3,
+    "explanation": "The 8-bit Protocol field names the next header: 6 means TCP and 17 means UDP. Only after that choice does the transport layer look at the port numbers."
+  },
+  {
+    "id": 2,
+    "kind": "mcq",
+    "difficulty": 1,
+    "text": "Ngozi's browser sends a request from port 53,211 on her laptop to port 443 on a web server. Which port numbers does the server's reply segment carry?",
+    "options": [
+      "Source 53,211, destination 443",
+      "Source 443, destination 53,211",
+      "Source 80, destination 53,211",
+      "Source 443, destination 443"
+    ],
+    "answer": 1,
+    "explanation": "A reply swaps the two ports of the request: it leaves the server's port 443 and goes to the browser's temporary port 53,211."
+  },
+  {
+    "id": 3,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "In passive-mode FTP, how is the data connection for a file set up?",
+    "options": [
+      "The client opens it to the server's port 20",
+      "The client opens it to a high-numbered port that the server announced",
+      "The server opens it from its port 20 to the client",
+      "The data travels over the existing control connection on port 21"
+    ],
+    "answer": 1,
+    "explanation": "In passive mode the server names a port and waits, and the client connects out to it. This suits clients behind firewalls or address translation, which block the inbound connection that active mode needs."
+  },
+  {
+    "id": 4,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A host's firewall lets in TCP ports 22 and 443 and blocks everything else, including all UDP. Which of these services on the host stops working for outside clients?",
+    "options": [
+      "Serving web pages over HTTPS",
+      "File transfers with SFTP",
+      "Answering ordinary DNS lookups",
+      "Remote logins over SSH"
+    ],
+    "answer": 2,
+    "explanation": "Ordinary DNS lookups use UDP port 53, which is blocked. HTTPS uses TCP 443, and both SSH and SFTP (which runs inside SSH) use TCP 22."
+  },
+  {
+    "id": 5,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A TCP server listens on port 9,000 and calls accept, which returns a new socket for a client that has just connected. Which local port does that new socket use?",
+    "options": [
+      "Port 9,000, the same as the listening socket",
+      "Port 9,001, the next one up",
+      "The same port number that the client is using",
+      "A fresh temporary port chosen by the operating system"
+    ],
+    "answer": 0,
+    "explanation": "Accepted sockets keep the listening port. Connections are told apart by the client's address and port, not by a new server port."
+  },
+  {
+    "id": 6,
+    "kind": "mcq",
+    "difficulty": 3,
+    "text": "A load tester opens TCP connections from one IP address to one server address and port. It closes each connection itself, which leaves that client port unusable for the same destination for 60 seconds. With 30,000 usable client ports, what is the highest rate of new connections it can keep up?",
+    "options": [
+      "60 per second",
+      "500 per second",
+      "30,000 per second",
+      "1,800,000 per second"
+    ],
+    "answer": 1,
+    "explanation": "Each port can be used once every 60 seconds, so 30,000 ports allow 30,000 / 60 = 500 new connections a second. Beyond that the client runs out of ports."
+  },
+  {
+    "id": 7,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A secondary DNS server copies a whole zone from the primary server with a zone transfer. Which transport and port does the transfer use?",
+    "options": [
+      "TCP port 43",
+      "UDP port 53",
+      "TCP port 53",
+      "UDP port 5353"
+    ],
+    "answer": 2,
+    "explanation": "Zone transfers are large and must arrive complete, so they run over TCP, on the same port number 53 that ordinary lookups use over UDP."
+  },
+  {
+    "id": 8,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A test program binds a TCP socket to port 0 and then starts listening. What does the operating system do?",
+    "options": [
+      "It rejects the call, because port 0 does not exist",
+      "It makes the socket listen on every port at once",
+      "It picks a free temporary port for the socket",
+      "It binds the socket to port 1, the lowest usable port"
+    ],
+    "answer": 2,
+    "explanation": "Asking for port 0 means 'any free port': the system assigns an unused ephemeral port, which the program can then look up."
+  },
+  {
+    "id": 9,
+    "kind": "mcq",
+    "difficulty": 2,
+    "text": "A home router shares one public address among its devices by port address translation. Two laptops each use source port 50,000 to connect to the same server on port 80. How does the router keep the two connections' replies apart?",
+    "options": [
+      "It compares the TCP sequence numbers in the replies",
+      "It reads the laptop's MAC address from each reply",
+      "It holds the second connection back until the first has closed",
+      "It rewrites at least one of the source ports to a different free port and records the mapping in its table"
+    ],
+    "answer": 3,
+    "explanation": "Seen from outside, both connections would have the same four values. The router gives one a different public source port and uses its translation table to send each reply to the right laptop."
+  }
+]
