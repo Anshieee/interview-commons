@@ -8,7 +8,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import type { ReactNode } from "react";
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 
 import { GoIcon } from "../components/Motion";
 import { Explanation, QuestionBlock } from "../components/QuestionBlock";
@@ -113,7 +113,16 @@ function Field({ label, hint, children }: { label: string; hint?: ReactNode; chi
 }
 
 function Writer({ index }: { index: Index }) {
-  const kept = useMemo(load, []);
+  // A link can open the form on a topic and a kind (#/write?subject=sql&topic=schema-design&kind=tf),
+  // as the starter issues do. Work already under way is never thrown away for it.
+  const [params] = useSearchParams();
+  const kept = useMemo(() => {
+    const saved = load();
+    if (saved.items?.length) return saved;
+    const kind = KINDS.find((item) => item.key === params.get("kind"))?.key;
+    return { ...saved, subject: params.get("subject") ?? saved.subject, topic: params.get("topic") ?? saved.topic, ...(kind ? { kind, draft: blank(kind) } : {}) };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
   const [subject, setSubject] = useState(kept.subject && index.subjects.some((item) => item.slug === kept.subject) ? kept.subject : index.subjects[0].slug);
   const subjectNow = index.subjects.find((item) => item.slug === subject) ?? index.subjects[0];
   const [topic, setTopic] = useState(kept.topic && subjectNow.topics.some((item) => item.slug === kept.topic) ? kept.topic : subjectNow.topics[0].slug);
