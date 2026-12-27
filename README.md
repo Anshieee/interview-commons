@@ -1,5 +1,9 @@
 # Interview Commons
 
+[![Checks](https://github.com/brishabkc24/interview-commons/actions/workflows/checks.yml/badge.svg)](https://github.com/brishabkc24/interview-commons/actions/workflows/checks.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+[![Good first issues](https://img.shields.io/github/issues/brishabkc24/interview-commons/good%20first%20issue?label=good%20first%20issues&color=7057ff)](https://github.com/brishabkc24/interview-commons/labels/good%20first%20issue)
+
 Free, open-source practice for tech interviews and aptitude tests.
 
 No ads, no account and no paywall. Every question comes with its answer and
@@ -7,6 +11,8 @@ the working behind it, and every question is a few lines in a small file that
 anyone can read, fix or translate.
 
 **Practise:** https://brishabkc24.github.io/interview-commons/
+
+[![The home page of Interview Commons](docs/screenshots/home.webp)](https://brishabkc24.github.io/interview-commons/)
 
 ## What is in it
 
@@ -42,6 +48,12 @@ anyone can read, fix or translate.
   a backup file to move them to another device.
 - **Light and dark themes**, and it installs as an app and works offline for
   what you have already opened.
+
+<p align="center">
+  <img src="docs/screenshots/question.webp" width="32%" alt="A Python question answered, with its explanation, in the dark theme">
+  <img src="docs/screenshots/result.webp" width="32%" alt="The result of a full mock round: 28 right out of 35">
+  <img src="docs/screenshots/write.webp" width="32%" alt="The Write questions form">
+</p>
 
 ## Contribute
 
