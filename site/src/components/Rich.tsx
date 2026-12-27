@@ -98,9 +98,9 @@ function Formulas({ text, ready }: { text: string; ready: Katex | null }) {
         index % 2 === 0 ? (
           part
         ) : ready ? (
-          <span key={index} dangerouslySetInnerHTML={{ __html: ready.renderToString(part, { throwOnError: false }) }} />
+          <span key={index} dir="ltr" dangerouslySetInnerHTML={{ __html: ready.renderToString(part, { throwOnError: false }) }} />
         ) : (
-          <span key={index} className="formula-source">
+          <span key={index} className="formula-source" dir="ltr">
             {part}
           </span>
         ),
@@ -114,7 +114,7 @@ function Prose({ text, ready }: { text: string; ready: Katex | null }) {
   return (
     <>
       {text.split(INLINE).map((piece, index) => {
-        if (index % 2) return <code key={index}>{piece.slice(1, -1)}</code>;
+        if (index % 2) return <code key={index} dir="ltr">{piece.slice(1, -1)}</code>;
         // Splitting on a pattern with two groups gives: words, size, strokes, words, size, strokes, words...
         const parts = piece.split(FIGURE);
         return (
@@ -212,7 +212,7 @@ export function Rich({ text }: { text: string }) {
         index % 3 === 0 ? (
           <Words key={index} text={piece} ready={ready} />
         ) : index % 3 === 2 ? (
-          <span key={index} className="codebox">
+          <span key={index} className="codebox" dir="ltr">
             {pieces[index - 1] && <span className="codebox__lang">{pieces[index - 1]}</span>}
             <code className="codebox__code">{piece}</code>
           </span>

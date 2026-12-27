@@ -16,7 +16,7 @@ import { FocusBar } from "../components/Shell";
 import { Empty, ErrorNote, Skeleton } from "../components/States";
 import { loadByUids, loadPool, nextSet } from "../lib/bank";
 import type { Question } from "../lib/bank";
-import { useBank, useLang, useLoad, useTitle } from "../lib/hooks";
+import { useBank, useDir, useLang, useLoad, useTitle } from "../lib/hooks";
 import { dueCards, getStore, rateCard } from "../lib/store";
 
 const DECK_SIZE = 10;
@@ -67,6 +67,7 @@ export function Cards() {
 type DeckProps = { subject: string; lang: string; cards: Question[]; title: string; back: string; backName: string; onAgain: () => void };
 
 function Deck({ subject, lang, cards, title, back, backName, onAgain }: DeckProps) {
+  const dir = useDir();
   const [index, setIndex] = useState(0);
   const [open, setOpen] = useState(false);
   const [known, setKnown] = useState(0);
@@ -121,7 +122,7 @@ function Deck({ subject, lang, cards, title, back, backName, onAgain }: DeckProp
       </FocusBar>
       <main className="container container--read sitting__body">
         {/* Keyed on the card, so each new one is dealt in. The edges behind it are the cards still to come. */}
-        <article key={card.uid} className={more > 0 ? "card__face card__face--more" : "card__face"}>
+        <article key={card.uid} dir={dir} className={more > 0 ? "card__face card__face--more" : "card__face"}>
           <div className="question__head">
             <small className="card__topic">{card.topicName}</small>
             <SaveButton uid={card.uid} />
