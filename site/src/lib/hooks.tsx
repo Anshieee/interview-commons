@@ -4,6 +4,7 @@ import type { DependencyList, ReactNode } from "react";
 import { loadIndex } from "./bank";
 import type { Index } from "./bank";
 import { SITE_NAME } from "./brand";
+import { directionOf } from "./direction";
 import { useStore } from "./store";
 
 export type Loaded<T> = { data: T | undefined; error: string | undefined; loading: boolean; reload: () => void };
@@ -50,6 +51,12 @@ export function useLang(): string {
   const { lang } = useStore();
   const bank = useBank();
   return bank.data && !bank.data.languages.some((language) => language.code === lang) ? "en" : lang;
+}
+
+/** The text direction of the language questions are shown in. */
+export function useDir(): "rtl" | "ltr" {
+  const lang = useLang();
+  return directionOf(useBank().data?.languages ?? [], lang);
 }
 
 export function useTitle(title: string): void {

@@ -12,6 +12,7 @@
 import { useState } from "react";
 import type { ReactNode } from "react";
 
+import { useDir } from "../lib/hooks";
 import { isGiven, isRight } from "../lib/bank";
 import type { Given, Question } from "../lib/bank";
 import { REPO } from "../lib/brand";
@@ -66,6 +67,7 @@ function Cross() {
 
 export function QuestionBlock({ question, order, given, reveal = false, onGive, live = false, number, label, tools, lang, children }: Props) {
   const kind = question.kind;
+  const dir = useDir();
   // In practice the kinds that take more than one tap are worked on here, then handed over with "Check".
   const [draft, setDraft] = useState<Given | null>(kind === "order" ? order : null);
   const drafted = !live && (kind === "multi" || kind === "num" || kind === "order");
@@ -210,7 +212,7 @@ export function QuestionBlock({ question, order, given, reveal = false, onGive, 
 
   const ready = kind === "num" ? typeof draft === "string" && draft.trim() !== "" : kind === "multi" ? Array.isArray(draft) && draft.length > 0 : true;
   return (
-    <article className="question">
+    <article className="question" dir={dir}>
       <div className="question__head">
         <div className="question__label">
           {number !== undefined && (
